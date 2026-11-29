@@ -754,7 +754,7 @@ function dnChkAllVis(v) { Object.keys(DN.mgIds || {}).forEach(c => DN.mgIds[c].f
 const FENCE = '`'.repeat(3);
 const DNF = {
   en: '補上 en（英文解說）',
-  col: '補上 collocations（常用搭配＋每個搭配的例句；搭配若只是單字，要加 ipa）；若現有詳解有舊的 col 字串，把裡面的搭配轉成 collocations 後刪掉 col',
+  col: '補上 collocations（常用搭配＋每個搭配的例句；搭配若只是單字，要加 ipa；內容與 zh 的寫法依上面「常用搭配 collocations」規則，含【語域】與【非直覺】標示）；現有的搭配一律保留在原位置、原樣抄回（只補缺的例句），新增的搭配接在陣列最後面；若現有詳解有舊的 col 字串，把裡面的搭配轉成 collocations 後刪掉 col',
   forms: '補齊 forms（只放屈折變化：單複數、第三人稱單數、過去式、過去分詞、現在分詞、比較級等；每一筆都要有 label、pos、zh、ipa，以及一句 example { en, zh }：例句 8–15 字、商務情境、必須真的用到該屈折形、同程度，且不要與 examples、collocations 的例句重複；缺的筆數與缺的例句都要補；既有的 w、label、pos、zh、ipa 原樣保留；衍生字不要放這裡；若這個字沒有屈折變化，輸出 "forms": []）',
   fam: '補齊 family（每一個都要有 ipa、pos、zh，以及至少 1 句 example）',
   deriv: '新增或補齊 derived（衍生字：同詞幹、由這個字加字首／字尾長出來的常見單字；每一筆都要有 w、ipa、pos、zh、link、example（en + zh））；其他欄位一律原樣保留',
@@ -849,7 +849,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '【內容規則（單字、片語）】',
     '- 英文解說 en：用同程度的簡單英文一句話解釋，不要用比該字更難的字。',
     '- 例句 examples 數量不限：依這個字或片語實際常見的用法與情境判斷。只有一種常見用法就 2–3 句；有多個詞義、詞性或情境（會議、電子郵件、採購、出差…）就每個情境各 1–2 句，通常 3–6 句、最多 8 句。每句加 tag 標示情境（如「會議」「電子郵件」）；不要為了湊數寫重複的句型。',
-    '- 常用搭配 collocations（單字）：列出多益常見的搭配（通常 2–5 個；搭配本身若只是單字，要加 ipa），每個搭配都要有自己的例句 example，例句必須真的用到該搭配，且不要與 examples 重複（網頁會把這些例句放進「例句」區並標上「常用搭配」）。',
+    '- 常用搭配 collocations（單字）：列出母語人士在日常、職場、商業溝通中真正會用的搭配，依序涵蓋 ① 常見搭配（Adj+N、V+Adv、N+V、介系詞+字等）② 非直覺搭配（字面推不出真正意思，如 fast asleep、pull a fast one）③ 慣用語與固定片語；通常 5–12 個，優先選自然、常用的，不要為了湊數列罕見或不自然的搭配。每一筆都要有 phrase、zh、example（en + zh：8–15 字、必須真的用到該搭配、不要與 examples 重複；網頁會把這些例句放進「例句」區並標上「常用搭配」）；搭配本身若只是單字（沒有空格）要加 ipa。zh 的寫法：先寫中文意思，後面加【語域】，語域從【正式】【口語】【非正式】【商業】擇一或並列；字面推不出來的再加【非直覺】並用一句話說明字面與實際意思的差別，例如「熟睡【口語・非直覺：fast 在此是「牢固」，不是「快」】」。慣用語的 zh 要寫真正含義，不是字面翻譯。不要新增 collocations 以外的欄位（不要加 register、group 等），語域與非直覺說明一律寫在 zh 裡。',
     '- 屈折變化 forms（單字，Inflections）：只列同一個字「拼法變化」的屈折形（例：work → works、worked、working）——名詞的單數／複數、動詞的第三人稱單數／過去式／過去分詞／現在分詞、形容詞的比較級與副詞形式等；不規則變化一定要列。每一筆都要有 label（如「複數」「過去式」）、pos、zh、ipa，以及 example（en + zh）：例句 8–15 字、商務情境、同程度，必須真的用到「這個屈折形本身」（複數就要真的寫 invoices、過去式就要真的寫 invoiced），讓人從句子看出這個形態怎麼用，且不要與 examples、collocations 的例句重複；同一個拼法有多個 label（如 submitted 的過去式與形容詞）時，每一筆各寫一句不同用法的例句。加字尾或字首長出來的新字（worker、workable）不是屈折變化，一律放 derived，不要放 forms。若這個字沒有屈折變化（如介系詞、連接詞、多數副詞），輸出 "forms": []（空陣列，網頁會視為已確認、不再列入未完整）。',
     R_CONF,
     R_SIM,

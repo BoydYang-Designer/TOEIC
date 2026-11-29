@@ -1,0 +1,431 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "fast",
+      "type": "word",
+      "ipa": "/fæst/",
+      "pos": "adj.",
+      "zh": "快的、快速的",
+      "en": "moving or happening with high speed",
+      "note": "多益最常見的是形容詞與副詞用法，如 fast delivery、fast service，也常形容成長與變化。語氣中性，商務郵件與口語都能用。",
+      "grammar_note": "fast 當副詞時不加 -ly，不能寫 fastly，例如 work fast、grow fast。",
+      "forms": [
+        {
+          "w": "faster",
+          "label": "比較級",
+          "pos": "adj./adv.",
+          "zh": "更快的／更快地",
+          "ipa": "/ˈfæstər/",
+          "example": {
+            "en": "We need a faster way to process customer orders.",
+            "zh": "我們需要更快的方式來處理客戶訂單。"
+          }
+        },
+        {
+          "w": "fastest",
+          "label": "最高級",
+          "pos": "adj./adv.",
+          "zh": "最快的／最快地",
+          "ipa": "/ˈfæstɪst/",
+          "example": {
+            "en": "This is the fastest route to the airport from our office.",
+            "zh": "這是從我們辦公室到機場最快的路線。"
+          }
+        },
+        {
+          "w": "fasts",
+          "label": "第三人稱單數（動詞）",
+          "pos": "v.",
+          "zh": "禁食",
+          "ipa": "/fæsts/",
+          "example": {
+            "en": "Everyone who fasts before the test must drink only water.",
+            "zh": "檢查前禁食的人只能喝水。"
+          }
+        },
+        {
+          "w": "fasted",
+          "label": "過去式／過去分詞（動詞）",
+          "pos": "v.",
+          "zh": "禁食",
+          "ipa": "/ˈfæstɪd/",
+          "example": {
+            "en": "I fasted for twelve hours before my health check.",
+            "zh": "我在健康檢查前禁食了十二小時。"
+          }
+        },
+        {
+          "w": "fasting",
+          "label": "現在分詞／動名詞（動詞）",
+          "pos": "v./n.",
+          "zh": "禁食",
+          "ipa": "/ˈfæstɪŋ/",
+          "example": {
+            "en": "Fasting is required before the blood test tomorrow morning.",
+            "zh": "明天早上的血液檢查前需要禁食。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "fast delivery",
+          "zh": "快速送貨",
+          "example": {
+            "en": "Customers like our fast delivery and low prices.",
+            "zh": "客戶喜歡我們的快速送貨與低價。"
+          }
+        },
+        {
+          "phrase": "grow fast",
+          "zh": "快速成長",
+          "example": {
+            "en": "Small companies need to grow fast to compete.",
+            "zh": "小公司需要快速成長才能競爭。"
+          }
+        },
+        {
+          "phrase": "as fast as possible",
+          "zh": "盡快",
+          "example": {
+            "en": "Please call the supplier as fast as possible.",
+            "zh": "請盡快打電話給供應商。"
+          }
+        },
+        {
+          "phrase": "fast food",
+          "zh": "速食",
+          "example": {
+            "en": "Several fast food chains opened new stores downtown last year.",
+            "zh": "去年有幾家速食連鎖店在市中心開了新店。"
+          }
+        },
+        {
+          "phrase": "fast asleep",
+          "zh": "熟睡【口語・非直覺：fast 在此是「牢固」，不是「快」】",
+          "example": {
+            "en": "Our night guard was fast asleep when the alarm rang.",
+            "zh": "警報響起時，我們的夜班警衛正睡得很熟。"
+          }
+        },
+        {
+          "phrase": "hold fast",
+          "zh": "堅守、堅持不放棄【正式・非直覺：fast 在此是「牢固地」，不是「快」】",
+          "example": {
+            "en": "Despite pressure from buyers, the company decided to hold fast to its price.",
+            "zh": "儘管買家施壓，公司仍決定堅守價格。"
+          }
+        },
+        {
+          "phrase": "pull a fast one",
+          "zh": "耍花招騙人【口語・非直覺：字面是「拉一個快的」，實際指狡猾的欺騙手段】",
+          "example": {
+            "en": "The supplier tried to pull a fast one on us with hidden fees.",
+            "zh": "供應商想用隱藏費用對我們耍花招。"
+          }
+        },
+        {
+          "phrase": "stand fast",
+          "zh": "堅守立場、不退讓【正式・非直覺：fast 在此是「牢固地」，不是「快」】",
+          "example": {
+            "en": "The negotiators chose to stand fast and refused the lower offer.",
+            "zh": "談判代表選擇堅守立場，拒絕了較低的報價。"
+          }
+        },
+        {
+          "phrase": "fast and furious",
+          "zh": "接連不斷、又快又猛【口語・非直覺：furious 字面是「憤怒」，在此指緊湊激烈】",
+          "example": {
+            "en": "Questions came fast and furious during the press conference.",
+            "zh": "記者會上問題接連不斷地丟出來。"
+          }
+        },
+        {
+          "phrase": "fast friends",
+          "zh": "摯友、密友【非正式・非直覺：fast 在此是「牢固」，不是「快」】",
+          "example": {
+            "en": "The two managers became fast friends after the business trip.",
+            "zh": "這兩位經理在出差後成了摯友。"
+          }
+        },
+        {
+          "phrase": "fast buck",
+          "zh": "輕鬆賺來的快錢【口語・非直覺：暗示不費力或手段不太正當，常帶貶意】",
+          "example": {
+            "en": "Some investors only want to make a fast buck from the stock.",
+            "zh": "有些投資人只想靠這支股票賺一筆快錢。"
+          }
+        },
+        {
+          "phrase": "hard and fast rules",
+          "zh": "硬性規定、不能變通的規則【正式・非直覺：fast 在此是「固定不動」，不是「快」】",
+          "example": {
+            "en": "There are no hard and fast rules for writing a good report.",
+            "zh": "寫出好報告並沒有一成不變的規則。"
+          }
+        },
+        {
+          "phrase": "fast track",
+          "zh": "快速通道、加速進行【商業】",
+          "example": {
+            "en": "The manager asked us to fast track the new product plan.",
+            "zh": "經理要求我們加速推動新產品計畫。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "採購",
+          "en": "Our new printer is fast, quiet, and easy to use.",
+          "zh": "我們的新印表機又快又安靜，而且好操作。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Thank you for your fast reply to my question.",
+          "zh": "謝謝你這麼快回覆我的問題。"
+        },
+        {
+          "tag": "出差",
+          "en": "The fast train gets you to Taipei in two hours.",
+          "zh": "搭快速列車兩小時就能到台北。"
+        },
+        {
+          "tag": "會議",
+          "en": "The team must work fast to finish before the deadline.",
+          "zh": "團隊必須加快速度，才能在期限前完成。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "slow",
+          "ipa": "/sloʊ/",
+          "diff": "slow 是反義字，表示慢的；fast 表示快的。",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "The slow network made it hard to join the video call.",
+            "zh": "網路很慢，讓人很難加入視訊通話。"
+          }
+        },
+        {
+          "word": "last",
+          "ipa": "/læst/",
+          "diff": "last 是最後的、上一個；字形只差一個字母，發音也押韻。",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Please check the notes from our last meeting on Friday.",
+            "zh": "請查看我們上星期五最後一次會議的筆記。"
+          }
+        },
+        {
+          "word": "first",
+          "ipa": "/fɜːrst/",
+          "diff": "first 是第一的；開頭 f 與結尾 st 和 fast 相同，容易看錯或聽錯。",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The first step is to check the invoice number.",
+            "zh": "第一步是檢查發票號碼。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "quick",
+          "ipa": "/kwɪk/",
+          "diff": "quick 多形容動作或花的時間很短（a quick call）；fast 強調速度高。",
+          "example": {
+            "en": "Let's have a quick meeting before the client arrives.",
+            "zh": "我們在客戶抵達前開個簡短的會吧。"
+          }
+        },
+        {
+          "word": "rapid",
+          "ipa": "/ˈræpɪd/",
+          "diff": "rapid 較正式，常形容成長或變化；fast 比較口語。",
+          "example": {
+            "en": "The company has seen rapid growth in the past two years.",
+            "zh": "這家公司在過去兩年成長迅速。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "speed",
+          "pos": "n.",
+          "zh": "速度",
+          "ipa": "/spiːd/",
+          "example": {
+            "en": "Delivery speed is important to our online customers.",
+            "zh": "送貨速度對我們的網路客戶很重要。"
+          }
+        },
+        {
+          "w": "hurry",
+          "pos": "v.",
+          "zh": "趕快、匆忙",
+          "ipa": "/ˈhɜːri/",
+          "example": {
+            "en": "We must hurry if we want to catch the early flight.",
+            "zh": "如果想趕上早班飛機，我們得趕快。"
+          }
+        },
+        {
+          "w": "pace",
+          "pos": "n.",
+          "zh": "步調",
+          "ipa": "/peɪs/",
+          "example": {
+            "en": "Our team works at a steady pace every day.",
+            "zh": "我們團隊每天都以穩定的步調工作。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "fasten",
+          "pos": "v.",
+          "zh": "繫緊、固定",
+          "ipa": "/ˈfæsən/",
+          "link": "fast 本來有「牢固」的意思，+ -en 變成動詞「使牢固」，像 tighten、shorten",
+          "example": {
+            "en": "Please fasten your seat belt before the plane takes off.",
+            "zh": "飛機起飛前請繫好安全帶。"
+          }
+        },
+        {
+          "w": "fastener",
+          "pos": "n.",
+          "zh": "扣件、緊固件",
+          "ipa": "/ˈfæsənər/",
+          "link": "fasten + -er，做事的東西，像 opener、printer",
+          "example": {
+            "en": "The factory orders metal fasteners from three different suppliers.",
+            "zh": "這家工廠向三家不同的供應商訂購金屬扣件。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "adj.",
+          "ipa": "/fæst/",
+          "zh": "快的、快速的",
+          "example": {
+            "en": "We offer fast and reliable service to all our clients.",
+            "zh": "我們為所有客戶提供快速又可靠的服務。"
+          }
+        },
+        {
+          "pos": "adv.",
+          "ipa": "/fæst/",
+          "zh": "快地、迅速地",
+          "example": {
+            "en": "Sales have been rising fast since we launched the new app.",
+            "zh": "自從推出新應用程式後，銷售一直快速上升。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/fæst/",
+          "zh": "禁食、齋戒",
+          "example": {
+            "en": "Patients must fast for twelve hours before the blood test.",
+            "zh": "病人在血液檢查前必須禁食十二小時。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/fæst/",
+          "zh": "禁食（期間）",
+          "example": {
+            "en": "A short fast is needed before the medical exam.",
+            "zh": "健康檢查前需要短時間禁食。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adj.",
+          "ipa": "/fæst/",
+          "zh": "快速的",
+          "en": "able to move or work at high speed",
+          "distinguish": "修飾人、事物或服務，表示速度高",
+          "example": {
+            "en": "The company needs a fast Internet connection for video meetings.",
+            "zh": "公司需要快速的網路連線來開視訊會議。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/fæst/",
+          "zh": "（鐘錶）走得快的",
+          "en": "showing a time that is later than the real time",
+          "distinguish": "只用在鐘錶，常放在 be 動詞後面，後面可接時間",
+          "example": {
+            "en": "The meeting room clock is five minutes fast.",
+            "zh": "會議室的時鐘快了五分鐘。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/fæst/",
+          "zh": "牢固的、固定不動的",
+          "en": "firmly fixed and not able to move or change",
+          "distinguish": "沒有速度的意思，多出現在 hard and fast（rules）等固定說法，指不能變通",
+          "example": {
+            "en": "The company has no hard and fast rules about dress code.",
+            "zh": "公司對服裝規定沒有硬性要求。"
+          }
+        },
+        {
+          "pos": "adv.",
+          "ipa": "/fæst/",
+          "zh": "牢固地、深深地",
+          "en": "firmly or deeply, in a way that is not easy to change",
+          "distinguish": "只和少數動詞或形容詞搭配，如 hold fast、stand fast、fast asleep",
+          "example": {
+            "en": "The workers held fast to their plan despite the delay.",
+            "zh": "儘管延誤，工人們仍堅持原定計畫。"
+          }
+        }
+      ],
+      "ex_done": [
+        {
+          "id": "xmx1b87c2kzh4",
+          "result": "added"
+        },
+        {
+          "id": "xmx1b8iffdqcc",
+          "result": "added"
+        },
+        {
+          "id": "xmx1b8xmk7kow",
+          "result": "added"
+        },
+        {
+          "id": "xmx1b94o4a5ri",
+          "result": "added"
+        },
+        {
+          "id": "xmx1b9bx9eg21",
+          "result": "added"
+        },
+        {
+          "id": "xmx1b9syeocxl",
+          "result": "added"
+        },
+        {
+          "id": "xmx1ba9325ni6",
+          "result": "added"
+        }
+      ]
+    }
+  ]
+}

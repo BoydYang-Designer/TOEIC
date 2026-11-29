@@ -99869,6 +99869,39 @@
                 "en": "This is the fastest route to the airport from our office.",
                 "zh": "這是從我們辦公室到機場最快的路線。"
               }
+            },
+            {
+              "w": "fasts",
+              "label": "第三人稱單數（動詞）",
+              "pos": "v.",
+              "zh": "禁食",
+              "ipa": "/fæsts/",
+              "example": {
+                "en": "Everyone who fasts before the test must drink only water.",
+                "zh": "檢查前禁食的人只能喝水。"
+              }
+            },
+            {
+              "w": "fasted",
+              "label": "過去式／過去分詞（動詞）",
+              "pos": "v.",
+              "zh": "禁食",
+              "ipa": "/ˈfæstɪd/",
+              "example": {
+                "en": "I fasted for twelve hours before my health check.",
+                "zh": "我在健康檢查前禁食了十二小時。"
+              }
+            },
+            {
+              "w": "fasting",
+              "label": "現在分詞／動名詞（動詞）",
+              "pos": "v./n.",
+              "zh": "禁食",
+              "ipa": "/ˈfæstɪŋ/",
+              "example": {
+                "en": "Fasting is required before the blood test tomorrow morning.",
+                "zh": "明天早上的血液檢查前需要禁食。"
+              }
             }
           ],
           "collocations": [
@@ -99902,6 +99935,78 @@
               "example": {
                 "en": "Several fast food chains opened new stores downtown last year.",
                 "zh": "去年有幾家速食連鎖店在市中心開了新店。"
+              }
+            },
+            {
+              "phrase": "fast asleep",
+              "zh": "熟睡【口語・非直覺：fast 在此是「牢固」，不是「快」】",
+              "example": {
+                "en": "Our night guard was fast asleep when the alarm rang.",
+                "zh": "警報響起時，我們的夜班警衛正睡得很熟。"
+              }
+            },
+            {
+              "phrase": "hold fast",
+              "zh": "堅守、堅持不放棄【正式・非直覺：fast 在此是「牢固地」，不是「快」】",
+              "example": {
+                "en": "Despite pressure from buyers, the company decided to hold fast to its price.",
+                "zh": "儘管買家施壓，公司仍決定堅守價格。"
+              }
+            },
+            {
+              "phrase": "pull a fast one",
+              "zh": "耍花招騙人【口語・非直覺：字面是「拉一個快的」，實際指狡猾的欺騙手段】",
+              "example": {
+                "en": "The supplier tried to pull a fast one on us with hidden fees.",
+                "zh": "供應商想用隱藏費用對我們耍花招。"
+              }
+            },
+            {
+              "phrase": "stand fast",
+              "zh": "堅守立場、不退讓【正式・非直覺：fast 在此是「牢固地」，不是「快」】",
+              "example": {
+                "en": "The negotiators chose to stand fast and refused the lower offer.",
+                "zh": "談判代表選擇堅守立場，拒絕了較低的報價。"
+              }
+            },
+            {
+              "phrase": "fast and furious",
+              "zh": "接連不斷、又快又猛【口語・非直覺：furious 字面是「憤怒」，在此指緊湊激烈】",
+              "example": {
+                "en": "Questions came fast and furious during the press conference.",
+                "zh": "記者會上問題接連不斷地丟出來。"
+              }
+            },
+            {
+              "phrase": "fast friends",
+              "zh": "摯友、密友【非正式・非直覺：fast 在此是「牢固」，不是「快」】",
+              "example": {
+                "en": "The two managers became fast friends after the business trip.",
+                "zh": "這兩位經理在出差後成了摯友。"
+              }
+            },
+            {
+              "phrase": "fast buck",
+              "zh": "輕鬆賺來的快錢【口語・非直覺：暗示不費力或手段不太正當，常帶貶意】",
+              "example": {
+                "en": "Some investors only want to make a fast buck from the stock.",
+                "zh": "有些投資人只想靠這支股票賺一筆快錢。"
+              }
+            },
+            {
+              "phrase": "hard and fast rules",
+              "zh": "硬性規定、不能變通的規則【正式・非直覺：fast 在此是「固定不動」，不是「快」】",
+              "example": {
+                "en": "There are no hard and fast rules for writing a good report.",
+                "zh": "寫出好報告並沒有一成不變的規則。"
+              }
+            },
+            {
+              "phrase": "fast track",
+              "zh": "快速通道、加速進行【商業】",
+              "example": {
+                "en": "The manager asked us to fast track the new product plan.",
+                "zh": "經理要求我們加速推動新產品計畫。"
               }
             }
           ],
@@ -100030,6 +100135,17 @@
                 "en": "Please fasten your seat belt before the plane takes off.",
                 "zh": "飛機起飛前請繫好安全帶。"
               }
+            },
+            {
+              "w": "fastener",
+              "pos": "n.",
+              "zh": "扣件、緊固件",
+              "ipa": "/ˈfæsənər/",
+              "link": "fasten + -er，做事的東西，像 opener、printer",
+              "example": {
+                "en": "The factory orders metal fasteners from three different suppliers.",
+                "zh": "這家工廠向三家不同的供應商訂購金屬扣件。"
+              }
             }
           ],
           "pos_uses": [
@@ -100049,6 +100165,24 @@
               "example": {
                 "en": "Sales have been rising fast since we launched the new app.",
                 "zh": "自從推出新應用程式後，銷售一直快速上升。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/fæst/",
+              "zh": "禁食、齋戒",
+              "example": {
+                "en": "Patients must fast for twelve hours before the blood test.",
+                "zh": "病人在血液檢查前必須禁食十二小時。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/fæst/",
+              "zh": "禁食（期間）",
+              "example": {
+                "en": "A short fast is needed before the medical exam.",
+                "zh": "健康檢查前需要短時間禁食。"
               }
             }
           ],
@@ -100074,6 +100208,58 @@
                 "en": "The meeting room clock is five minutes fast.",
                 "zh": "會議室的時鐘快了五分鐘。"
               }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/fæst/",
+              "zh": "牢固的、固定不動的",
+              "en": "firmly fixed and not able to move or change",
+              "distinguish": "沒有速度的意思，多出現在 hard and fast（rules）等固定說法，指不能變通",
+              "example": {
+                "en": "The company has no hard and fast rules about dress code.",
+                "zh": "公司對服裝規定沒有硬性要求。"
+              }
+            },
+            {
+              "pos": "adv.",
+              "ipa": "/fæst/",
+              "zh": "牢固地、深深地",
+              "en": "firmly or deeply, in a way that is not easy to change",
+              "distinguish": "只和少數動詞或形容詞搭配，如 hold fast、stand fast、fast asleep",
+              "example": {
+                "en": "The workers held fast to their plan despite the delay.",
+                "zh": "儘管延誤，工人們仍堅持原定計畫。"
+              }
+            }
+          ],
+          "ex_done": [
+            {
+              "id": "xmx1b87c2kzh4",
+              "result": "added"
+            },
+            {
+              "id": "xmx1b8iffdqcc",
+              "result": "added"
+            },
+            {
+              "id": "xmx1b8xmk7kow",
+              "result": "added"
+            },
+            {
+              "id": "xmx1b94o4a5ri",
+              "result": "added"
+            },
+            {
+              "id": "xmx1b9bx9eg21",
+              "result": "added"
+            },
+            {
+              "id": "xmx1b9syeocxl",
+              "result": "added"
+            },
+            {
+              "id": "xmx1ba9325ni6",
+              "result": "added"
             }
           ]
         }
@@ -107128,6 +107314,312 @@
               "example": {
                 "en": "Please pay the invoice within thirty days of delivery.",
                 "zh": "請在交貨後三十天內支付請款單上的款項。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "plant",
+          "type": "word",
+          "ipa": "/plænt/",
+          "pos": "n.",
+          "zh": "工廠；植物",
+          "en": "a place where goods are made or power is produced",
+          "note": "在這個句子裡 plant 指「工廠」，at the plant 表示安全檢查在工廠現場進行。這個意思最常見於多益的製造、參訪與安全通知情境。",
+          "grammar_note": "plant 當「工廠」時是可數名詞，單數前要加 the 或 a；表示在工廠現場用 at the plant。",
+          "forms": [
+            {
+              "w": "plants",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "工廠（複數）",
+              "ipa": "/plænts/",
+              "example": {
+                "en": "The company runs three plants in Taiwan and one in Vietnam.",
+                "zh": "這家公司在台灣有三間工廠，在越南有一間。"
+              }
+            },
+            {
+              "w": "plants",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "種植",
+              "ipa": "/plænts/",
+              "example": {
+                "en": "The company plants trees around its new office every spring.",
+                "zh": "這家公司每年春天都在新辦公室周圍種樹。"
+              }
+            },
+            {
+              "w": "planted",
+              "label": "過去式／過去分詞",
+              "pos": "v.",
+              "zh": "種植",
+              "ipa": "/ˈplæntɪd/",
+              "example": {
+                "en": "The firm planted fifty trees near the new factory last year.",
+                "zh": "這家公司去年在新工廠附近種了五十棵樹。"
+              }
+            },
+            {
+              "w": "planting",
+              "label": "現在分詞／動名詞",
+              "pos": "v.",
+              "zh": "種植",
+              "ipa": "/ˈplæntɪŋ/",
+              "example": {
+                "en": "Planting more trees will improve the look of our campus.",
+                "zh": "多種一些樹會讓我們的園區更好看。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "manufacturing plant",
+              "zh": "製造工廠【商業】",
+              "example": {
+                "en": "Our new manufacturing plant will open in Kaohsiung next spring.",
+                "zh": "我們的新製造工廠明年春天將在高雄開幕。"
+              }
+            },
+            {
+              "phrase": "power plant",
+              "zh": "發電廠【正式】",
+              "example": {
+                "en": "The power plant provides electricity to the whole industrial park.",
+                "zh": "這座發電廠供電給整個工業園區。"
+              }
+            },
+            {
+              "phrase": "plant manager",
+              "zh": "廠長【商業】",
+              "example": {
+                "en": "The plant manager approved the plan to add a night shift.",
+                "zh": "廠長核准了增加夜班的計畫。"
+              }
+            },
+            {
+              "phrase": "plant tour",
+              "zh": "參觀工廠【商業】",
+              "example": {
+                "en": "Visitors must wear helmets during the plant tour.",
+                "zh": "訪客在參觀工廠時必須戴安全帽。"
+              }
+            },
+            {
+              "phrase": "assembly plant",
+              "zh": "組裝廠【商業】",
+              "example": {
+                "en": "The car company built an assembly plant near the port.",
+                "zh": "這家汽車公司在港口附近蓋了一座組裝廠。"
+              }
+            },
+            {
+              "phrase": "shut down a plant",
+              "zh": "關閉工廠【商業】",
+              "example": {
+                "en": "The company had to shut down a plant after the fire.",
+                "zh": "火災後，公司不得不關閉一座工廠。"
+              }
+            },
+            {
+              "phrase": "plant a tree",
+              "zh": "種樹【口語】",
+              "example": {
+                "en": "Employees will plant a tree for each new customer this year.",
+                "zh": "今年每增加一位新客戶，員工就會種一棵樹。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "The plant produces ten thousand bicycles every month.",
+              "zh": "這間工廠每個月生產一萬輛腳踏車。"
+            },
+            {
+              "tag": "出差",
+              "en": "Our client will visit the plant on Thursday afternoon.",
+              "zh": "我們的客戶星期四下午會參觀工廠。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please send the safety report to the plant by noon.",
+              "zh": "請在中午前把安全報告寄到工廠。"
+            },
+            {
+              "tag": "辦公室",
+              "en": "Please water the plant near the window every Monday.",
+              "zh": "請每個星期一幫窗邊的植物澆水。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "plan",
+              "ipa": "/plæn/",
+              "diff": "plan 是計畫；字形只比 plant 少一個 t，發音也很接近。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "usage": "plan 可當名詞（計畫）或動詞（打算）；plant 當名詞是工廠或植物。",
+              "example": {
+                "en": "Our plan is to open a second factory in Vietnam.",
+                "zh": "我們的計畫是在越南開第二間工廠。"
+              }
+            },
+            {
+              "word": "planet",
+              "ipa": "/ˈplænɪt/",
+              "diff": "planet 是行星或地球；字形開頭很像 plant，但意思完全不同。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "Many businesses try to protect the planet by using less energy.",
+                "zh": "許多企業努力少用能源以保護地球。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "factory",
+              "ipa": "/ˈfæktəri/",
+              "diff": "factory 較口語、泛指製造東西的工廠；plant 常指設備齊全的大型工廠或發電廠。",
+              "example": {
+                "en": "The factory makes parts for several large car companies.",
+                "zh": "這間工廠為好幾家大型汽車公司製造零件。"
+              }
+            },
+            {
+              "word": "facility",
+              "ipa": "/fəˈsɪləti/",
+              "diff": "facility 泛指設施，範圍更廣，不一定是製造東西的地方。",
+              "example": {
+                "en": "The company will build a new facility near the airport.",
+                "zh": "公司將在機場附近蓋一處新設施。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "equipment",
+              "pos": "n.",
+              "zh": "設備",
+              "ipa": "/ɪˈkwɪpmənt/",
+              "example": {
+                "en": "All safety equipment must be checked before each shift.",
+                "zh": "所有安全設備必須在每個班次前檢查。"
+              }
+            },
+            {
+              "w": "production",
+              "pos": "n.",
+              "zh": "生產",
+              "ipa": "/prəˈdʌkʃən/",
+              "example": {
+                "en": "Production at the plant stopped for two days last week.",
+                "zh": "上星期工廠的生產停了兩天。"
+              }
+            },
+            {
+              "w": "warehouse",
+              "pos": "n.",
+              "zh": "倉庫",
+              "ipa": "/ˈwerhaʊs/",
+              "example": {
+                "en": "Finished products are stored in the warehouse next to the plant.",
+                "zh": "成品存放在工廠旁邊的倉庫。"
+              }
+            },
+            {
+              "w": "machine",
+              "pos": "n.",
+              "zh": "機器",
+              "ipa": "/məˈʃiːn/",
+              "example": {
+                "en": "One machine broke down during the night shift.",
+                "zh": "有一台機器在夜班期間故障了。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "planter",
+              "pos": "n.",
+              "zh": "花盆；種植者",
+              "ipa": "/ˈplæntər/",
+              "link": "plant + -er，做事的人或東西，像 worker、printer",
+              "example": {
+                "en": "She put a small planter on each desk in the office.",
+                "zh": "她在辦公室每張桌上都放了一個小花盆。"
+              }
+            },
+            {
+              "w": "plantation",
+              "pos": "n.",
+              "zh": "大型農場",
+              "ipa": "/plænˈteɪʃən/",
+              "link": "plant + -ation，種植的地方或事情，像 information、organization",
+              "example": {
+                "en": "The company owns a large coffee plantation in Colombia.",
+                "zh": "這家公司在哥倫比亞擁有一座大型咖啡農場。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "n.",
+              "ipa": "/plænt/",
+              "zh": "工廠",
+              "in_passage": true,
+              "example": {
+                "en": "The plant will be closed for repairs next weekend.",
+                "zh": "工廠下週末將因維修而關閉。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/plænt/",
+              "zh": "種植",
+              "example": {
+                "en": "We plan to plant small trees along the parking lot.",
+                "zh": "我們打算沿著停車場種一些小樹。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/plænt/",
+              "zh": "工廠",
+              "en": "a place where goods are made or power is produced",
+              "in_passage": true,
+              "example": {
+                "en": "The plant hires more workers during the busy season.",
+                "zh": "工廠在旺季會多僱用一些工人。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/plænt/",
+              "zh": "植物",
+              "en": "a living thing that grows in soil, like a flower or tree",
+              "distinguish": "出現在辦公室擺設、園藝情境，句中常有 water、grow 等字",
+              "example": {
+                "en": "A small plant on her desk makes the office feel warm.",
+                "zh": "她桌上的小植物讓辦公室感覺很溫馨。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/plænt/",
+              "zh": "廠房設備",
+              "en": "the machines and buildings a company uses to make things",
+              "distinguish": "多出現在財務或會計文件，常和 equipment 並列成 plant and equipment",
+              "example": {
+                "en": "The report lists plant and equipment as the largest asset.",
+                "zh": "這份報告把廠房設備列為最大的資產。"
               }
             }
           ]
