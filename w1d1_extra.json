@@ -1,0 +1,204 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "signed form",
+      "type": "phrase",
+      "zh": "已簽名的表格",
+      "en": "a form that has someone's signature on it",
+      "note": "在這句裡，signed 是形容詞，表示表格已經簽好名。公司要求員工把簽好名的表格交回人事部，語氣是客氣但明確的行政要求。",
+      "pattern": "the + signed + N（form / contract / copy）",
+      "grammar_note": "signed form 是「已簽名的表格」，signed 放在名詞前當形容詞；若要表示動作，要用 sign a form，例如 Please sign the form。",
+      "examples": [
+        { "tag": "人事", "en": "Please return the signed form to the HR office today.", "zh": "請今天把簽好名的表格交回人資辦公室。" },
+        { "tag": "電子郵件", "en": "I have attached the signed form to this e-mail.", "zh": "我已把簽好名的表格附在這封電子郵件裡。" },
+        { "tag": "採購", "en": "We cannot process your order without a signed form.", "zh": "沒有已簽名的表格，我們無法處理你的訂單。" },
+        { "tag": "訪客", "en": "Visitors must show a signed form at the front desk.", "zh": "訪客必須在櫃檯出示已簽名的表格。" }
+      ],
+      "similar": [
+        {
+          "phrase": "completed form",
+          "diff": "強調表格「填寫完整」，不一定有簽名；signed form 強調有簽名。",
+          "example": { "en": "Please submit the completed form before the meeting starts.", "zh": "請在會議開始前提交填寫完整的表格。" }
+        },
+        {
+          "phrase": "filled-out form",
+          "diff": "意思和 completed form 接近，語氣較口語，只說明欄位已經填好。",
+          "example": { "en": "Please bring the filled-out form to the office on Monday.", "zh": "請在星期一把填好的表格帶到辦公室。" }
+        }
+      ],
+      "confusable": [
+        {
+          "word": "signature",
+          "ipa": "/ˈsɪɡnətʃər/",
+          "diff": "signature 是「簽名」本身；signed form 是「有簽名的表格」。",
+          "kind": ["root", "meaning"],
+          "usage": "signature 是名詞，signed 是過去分詞當形容詞，所以要說 a signed form 或 your signature，不能互換。",
+          "example": { "en": "Your signature is required at the bottom of this form.", "zh": "這份表格的最下方需要你的簽名。" }
+        },
+        {
+          "word": "unsigned",
+          "ipa": "/ʌnˈsaɪnd/",
+          "diff": "unsigned 是「沒有簽名的」，和 signed 意思正好相反。",
+          "kind": ["antonym", "root"],
+          "example": { "en": "We cannot accept an unsigned form from any employee.", "zh": "我們不能接受任何員工交來的未簽名表格。" }
+        }
+      ]
+    },
+    {
+      "text": "cabinet",
+      "type": "word",
+      "ipa": "/ˈkæbɪnət/",
+      "pos": "n.",
+      "zh": "櫃子、櫥櫃",
+      "en": "a piece of furniture with doors or drawers for keeping things",
+      "note": "在這句裡，cabinet 是辦公室用來存放人事檔案的櫃子。locked 表示檔案是機密資料，需要上鎖保護。",
+      "grammar_note": "cabinet 是可數名詞，單數前面要加 a 或 the；東西放在櫃子裡面用 in a cabinet。",
+      "forms": [
+        {
+          "w": "cabinets",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "櫃子（複數）",
+          "ipa": "/ˈkæbɪnəts/",
+          "example": { "en": "The new cabinets will arrive at our office next week.", "zh": "新的櫃子下週會送到我們辦公室。" }
+        }
+      ],
+      "collocations": [
+        { "phrase": "filing cabinet", "zh": "檔案櫃【商業】", "example": { "en": "Please put these papers in the filing cabinet.", "zh": "請把這些文件放進檔案櫃裡。" } },
+        { "phrase": "locked cabinet", "zh": "上鎖的櫃子【商業】", "example": { "en": "The keys to the locked cabinet are in my desk.", "zh": "那個上鎖櫃子的鑰匙放在我的桌子裡。" } },
+        { "phrase": "storage cabinet", "zh": "儲物櫃【商業】", "example": { "en": "We bought a storage cabinet for the office supplies.", "zh": "我們買了一個放辦公用品的儲物櫃。" } },
+        { "phrase": "kitchen cabinet", "zh": "廚房櫥櫃【口語】", "example": { "en": "The cups are in the kitchen cabinet next to the sink.", "zh": "杯子放在水槽旁邊的廚房櫥櫃裡。" } },
+        { "phrase": "medicine cabinet", "zh": "藥櫃、醫藥箱【口語】", "example": { "en": "There is a first-aid kit in the medicine cabinet.", "zh": "急救箱放在藥櫃裡。" } },
+        { "phrase": "cabinet door", "zh": "櫃門【口語】", "example": { "en": "The cabinet door is broken and needs repair.", "zh": "這個櫃門壞了，需要修理。" } },
+        { "phrase": "lock the cabinet", "zh": "把櫃子上鎖【口語】", "example": { "en": "Please lock the cabinet before you leave the office.", "zh": "離開辦公室前請把櫃子上鎖。" } },
+        { "phrase": "cabinet minister", "zh": "內閣部長【正式・非直覺：cabinet 在此不是「櫃子」，而是「內閣」，指國家領導人身邊的高階官員團隊】", "example": { "en": "The cabinet minister will visit our factory next month.", "zh": "這位內閣部長下個月會參觀我們的工廠。" } }
+      ],
+      "examples": [
+        { "tag": "辦公室", "en": "The accountant keeps all contracts in a locked cabinet.", "zh": "會計把所有合約都放在上鎖的櫃子裡。" },
+        { "tag": "採購", "en": "We need to order two new cabinets for the storage room.", "zh": "我們需要為儲藏室訂兩個新櫃子。" },
+        { "tag": "電子郵件", "en": "Please check the cabinet in Room A for the missing files.", "zh": "請到 A 室的櫃子裡找找不見的檔案。" },
+        { "tag": "廠商介紹", "en": "This cabinet has four drawers and a strong lock.", "zh": "這個櫃子有四個抽屜和一個堅固的鎖。" }
+      ],
+      "confusable": [
+        {
+          "word": "cabin",
+          "ipa": "/ˈkæbɪn/",
+          "diff": "cabin 是機艙或小木屋；cabinet 多了 -et，才是放東西的櫃子。",
+          "kind": ["spell", "sound"],
+          "example": { "en": "The pilot spoke to the passengers in the cabin.", "zh": "機長在機艙裡向乘客說話。" }
+        },
+        {
+          "word": "locker",
+          "ipa": "/ˈlɑːkər/",
+          "diff": "locker 是個人使用、可以上鎖的置物櫃，如員工或健身房；cabinet 多用來放文件或物品，不一定上鎖。",
+          "kind": ["meaning"],
+          "example": { "en": "Employees can keep their bags in a locker at work.", "zh": "員工可以把包包放在公司的置物櫃裡。" }
+        },
+        {
+          "word": "cupboard",
+          "ipa": "/ˈkʌbərd/",
+          "diff": "cupboard 多指廚房放餐具、食物的有門櫃子，較口語；cabinet 在辦公室更常見，可放檔案。",
+          "kind": ["meaning", "zhsame"],
+          "example": { "en": "The cups and plates are in the kitchen cupboard.", "zh": "杯子和盤子放在廚房的櫥櫃裡。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "drawer",
+          "pos": "n.",
+          "zh": "抽屜",
+          "ipa": "/drɔːr/",
+          "example": { "en": "The contract is in the top drawer of my desk.", "zh": "合約放在我桌子最上面的抽屜裡。" }
+        },
+        {
+          "w": "shelf",
+          "pos": "n.",
+          "zh": "架子、層板",
+          "ipa": "/ʃelf/",
+          "example": { "en": "Please put the new manuals on the bottom shelf.", "zh": "請把新的手冊放在最下層的架子上。" }
+        },
+        {
+          "w": "file",
+          "pos": "n.",
+          "zh": "檔案、文件夾",
+          "ipa": "/faɪl/",
+          "example": { "en": "Please add this letter to the customer's file.", "zh": "請把這封信放進客戶的檔案裡。" }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈkæbɪnət/",
+          "zh": "櫃子",
+          "en": "a piece of furniture with doors or drawers for keeping things",
+          "in_passage": true,
+          "example": { "en": "She locked the cabinet and put the key in her bag.", "zh": "她把櫃子鎖上，並把鑰匙放進包包裡。" }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈkæbɪnət/",
+          "zh": "內閣",
+          "en": "a group of top leaders who help run a country",
+          "distinguish": "指政府時通常寫成 the Cabinet，後面常接 minister、meeting 等字；指櫃子時是實體家具。",
+          "example": { "en": "The Cabinet approved the new budget plan yesterday.", "zh": "內閣昨天通過了新的預算計畫。" }
+        }
+      ]
+    },
+    {
+      "text": "customer service",
+      "type": "phrase",
+      "zh": "客戶服務、客服",
+      "en": "the help and support that a company gives to its customers",
+      "note": "在這句裡，customer service 指和顧客接觸的客服工作。句子強調這種工作需要友善的個性，因為要常常面對客人的問題。",
+      "pattern": "customer service + N（job / team / line / manager）",
+      "grammar_note": "customer service 是不可數名詞，不加 s；放在別的名詞前面當修飾語時，customer 要用單數，如 customer service job。",
+      "examples": [
+        { "tag": "電話", "en": "Please call our customer service line if you need help.", "zh": "如果需要協助，請撥打我們的客服專線。" },
+        { "tag": "電子郵件", "en": "Our customer service team will reply within two business days.", "zh": "我們的客服團隊會在兩個工作天內回覆。" },
+        { "tag": "面試", "en": "She has five years of experience in customer service.", "zh": "她有五年的客服工作經驗。" },
+        { "tag": "管理", "en": "Good customer service helps the company keep its clients.", "zh": "良好的客戶服務能幫公司留住客戶。" },
+        { "tag": "公告", "en": "Customer service is open from 9:00 A.M. to 6:00 P.M.", "zh": "客服部門的服務時間是上午九點到下午六點。" }
+      ],
+      "similar": [
+        {
+          "phrase": "customer support",
+          "diff": "意思很接近，但更常指協助解決產品或技術問題，科技公司常用。",
+          "example": { "en": "Customer support can fix the problem with your account.", "zh": "客戶支援部門可以解決你帳號的問題。" }
+        },
+        {
+          "phrase": "after-sales service",
+          "diff": "只指買了東西之後的服務，如維修或保固；customer service 範圍更廣，購買前後都包含。",
+          "example": { "en": "We provide free after-sales service for one full year.", "zh": "我們提供整整一年的免費售後服務。" }
+        }
+      ],
+      "confusable": [
+        {
+          "word": "client",
+          "ipa": "/ˈklaɪənt/",
+          "diff": "client 多指接受專業服務的客戶，如律師、會計師的客戶；customer 是一般買東西的顧客。",
+          "kind": ["meaning", "zhsame"],
+          "example": { "en": "Our law firm treats every client with great respect.", "zh": "我們的律師事務所很尊重每一位客戶。" }
+        },
+        {
+          "word": "consumer",
+          "ipa": "/kənˈsuːmər/",
+          "diff": "consumer 指使用或消費產品的人（消費者）；customer 指向店家購買的人，不一定是使用者。",
+          "kind": ["meaning", "zhsame"],
+          "example": { "en": "Each consumer received a free sample after taking the survey.", "zh": "每位消費者在填完問卷後都收到一份免費試用品。" }
+        },
+        {
+          "word": "customs",
+          "ipa": "/ˈkʌstəmz/",
+          "diff": "customs 是「海關」，和 customer（顧客）拼法與發音都很像，但意思完全不同。",
+          "kind": ["spell", "sound"],
+          "usage": "customs 指海關時永遠用複數形、前面不加 a，常見搭配是 go through customs。",
+          "example": { "en": "Customs officers checked our boxes at the airport.", "zh": "海關人員在機場檢查了我們的箱子。" }
+        }
+      ]
+    }
+  ]
+}
