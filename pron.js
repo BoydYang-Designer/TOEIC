@@ -115,7 +115,7 @@ function prMicMark(m, k) { // 詳解頁：🎙 圖示保留，底色依最高分
   else { delete m.dataset.sc; m.style.removeProperty('--p'); m.title = '練習發音（評分並記錄最高分）'; }
 }
 /* 聽力次數：S.pron[文字].pl＝在詳解頁按 🔊 播放的次數（存在同一筆紀錄裡，跟著最高分一起同步）；5 次＝滿格 */
-const PR_PL_FULL = 5;
+const PR_PL_FULL = 3;
 const prPlays = k => ((S.pron || {})[k] || {}).pl || 0;
 function prPlayCount(k) { // 記一次播放
   if (!k) return;

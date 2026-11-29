@@ -99637,6 +99637,445 @@
               }
             }
           ]
+        },
+        {
+          "text": "synthesis",
+          "type": "word",
+          "ipa": "/ˈsɪnθəsɪs/",
+          "pos": "n.",
+          "zh": "綜合、整合；合成",
+          "en": "the act of putting different ideas or parts together into one whole",
+          "note": "在多益商務情境多半指把多份資料或意見整合成一份結論，常見於報告與會議。語氣偏正式，口語常用 summary 代替。",
+          "grammar_note": "表示整合的對象時用 synthesis of + 名詞（如 a synthesis of the reports），不用 for 或 about。",
+          "forms": [
+            {
+              "w": "syntheses",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "綜合（複數）",
+              "ipa": "/ˈsɪnθəˌsiːz/",
+              "example": {
+                "en": "The two syntheses helped us compare the results from both offices.",
+                "zh": "這兩份整合報告幫助我們比較兩間辦公室的結果。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "a synthesis of",
+              "zh": "…的整合",
+              "example": {
+                "en": "This chapter is a synthesis of three years of market research.",
+                "zh": "這一章是三年市場研究的整合。"
+              }
+            },
+            {
+              "phrase": "synthesis report",
+              "zh": "綜合報告",
+              "example": {
+                "en": "The analyst will present the synthesis report at Monday's meeting.",
+                "zh": "分析師將在星期一的會議上報告這份綜合報告。"
+              }
+            },
+            {
+              "phrase": "data synthesis",
+              "zh": "資料整合",
+              "example": {
+                "en": "Data synthesis took our team two days to finish.",
+                "zh": "資料整合花了我們團隊兩天才完成。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "報告",
+              "en": "The report offers a clear synthesis of the survey results.",
+              "zh": "這份報告清楚整合了問卷調查的結果。"
+            },
+            {
+              "tag": "會議",
+              "en": "Our manager asked for a synthesis of all the team's ideas.",
+              "zh": "我們的經理要求整合全隊所有的想法。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please send me a short synthesis of last month's sales feedback.",
+              "zh": "請寄給我一份上個月銷售回饋的簡短整合。"
+            },
+            {
+              "tag": "製造",
+              "en": "The plant uses a new synthesis process to make cleaner materials.",
+              "zh": "這間工廠用新的合成製程製造更乾淨的材料。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "analysis",
+              "ipa": "/əˈnæləsɪs/",
+              "diff": "analysis 是把資料拆開來仔細研究；synthesis 是把不同資料合在一起。",
+              "kind": [
+                "antonym",
+                "sound"
+              ],
+              "example": {
+                "en": "Our analysis shows that sales fell in the second quarter.",
+                "zh": "我們的分析顯示第二季銷售下滑。"
+              }
+            },
+            {
+              "word": "synopsis",
+              "ipa": "/sɪˈnɑːpsɪs/",
+              "diff": "synopsis 是內容的簡短摘要；synthesis 是把多個來源整合成新的整體。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "Please attach a one-page synopsis of the project to your email.",
+                "zh": "請在你的電子郵件附上一頁的專案摘要。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "combination",
+              "ipa": "/ˌkɑːmbəˈneɪʃən/",
+              "diff": "combination 只是把東西放在一起；synthesis 強調整合成新的整體。",
+              "example": {
+                "en": "The new plan is a combination of two older proposals.",
+                "zh": "這個新計畫是兩個舊提案的結合。"
+              }
+            },
+            {
+              "word": "integration",
+              "ipa": "/ˌɪntəˈɡreɪʃən/",
+              "diff": "integration 強調讓系統或部門接在一起運作；synthesis 偏重想法或資訊。",
+              "example": {
+                "en": "The integration of the two systems will take three months.",
+                "zh": "這兩套系統的整合將需要三個月。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "summary",
+              "pos": "n.",
+              "zh": "摘要",
+              "ipa": "/ˈsʌməri/",
+              "example": {
+                "en": "Please read the summary of the contract before tomorrow's meeting.",
+                "zh": "請在明天的會議前先讀合約摘要。"
+              }
+            },
+            {
+              "w": "overview",
+              "pos": "n.",
+              "zh": "概述",
+              "ipa": "/ˈoʊvərvjuː/",
+              "example": {
+                "en": "The first slide gives a short overview of our plan.",
+                "zh": "第一張投影片簡短概述了我們的計畫。"
+              }
+            },
+            {
+              "w": "outline",
+              "pos": "n.",
+              "zh": "大綱",
+              "ipa": "/ˈaʊtlaɪn/",
+              "example": {
+                "en": "I wrote an outline of the report this morning.",
+                "zh": "我今天早上寫了報告的大綱。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "synthesize",
+              "pos": "v.",
+              "zh": "綜合、整合",
+              "ipa": "/ˈsɪnθəsaɪz/",
+              "link": "synthes- + -ize，變成動詞「做整合這件事」，像 organize、summarize",
+              "example": {
+                "en": "We need to synthesize the feedback from all five stores.",
+                "zh": "我們需要整合五間店的所有回饋。"
+              }
+            },
+            {
+              "w": "synthetic",
+              "pos": "adj.",
+              "zh": "人工合成的",
+              "ipa": "/sɪnˈθetɪk/",
+              "link": "synthes- 同詞幹，加形容詞字尾 -tic，意思是「合成的、人造的」，像 realistic、automatic 的 -tic",
+              "example": {
+                "en": "The company makes shoes from synthetic materials instead of leather.",
+                "zh": "這家公司用合成材料而不是皮革製作鞋子。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/ˈsɪnθəsɪs/",
+              "zh": "綜合、整合",
+              "en": "the act of putting different ideas or parts together",
+              "distinguish": "出現在報告、會議、研究情境，對象是資料、意見或想法",
+              "example": {
+                "en": "Her synthesis of the two reports saved us a lot of time.",
+                "zh": "她對這兩份報告的整合替我們省了很多時間。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ˈsɪnθəsɪs/",
+              "zh": "合成（製造）",
+              "en": "the making of a new material by joining simple parts",
+              "distinguish": "出現在化學、製造、製藥情境，通常和材料或產品有關",
+              "example": {
+                "en": "The synthesis of this plastic needs high heat and careful control.",
+                "zh": "這種塑膠的合成需要高溫與謹慎的控制。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "fast",
+          "type": "word",
+          "ipa": "/fæst/",
+          "pos": "adj.",
+          "zh": "快的、快速的",
+          "en": "moving or happening with high speed",
+          "note": "多益最常見的是形容詞與副詞用法，如 fast delivery、fast service，也常形容成長與變化。語氣中性，商務郵件與口語都能用。",
+          "grammar_note": "fast 當副詞時不加 -ly，不能寫 fastly，例如 work fast、grow fast。",
+          "forms": [
+            {
+              "w": "faster",
+              "label": "比較級",
+              "pos": "adj./adv.",
+              "zh": "更快的／更快地",
+              "ipa": "/ˈfæstər/",
+              "example": {
+                "en": "We need a faster way to process customer orders.",
+                "zh": "我們需要更快的方式來處理客戶訂單。"
+              }
+            },
+            {
+              "w": "fastest",
+              "label": "最高級",
+              "pos": "adj./adv.",
+              "zh": "最快的／最快地",
+              "ipa": "/ˈfæstɪst/",
+              "example": {
+                "en": "This is the fastest route to the airport from our office.",
+                "zh": "這是從我們辦公室到機場最快的路線。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "fast delivery",
+              "zh": "快速送貨",
+              "example": {
+                "en": "Customers like our fast delivery and low prices.",
+                "zh": "客戶喜歡我們的快速送貨與低價。"
+              }
+            },
+            {
+              "phrase": "grow fast",
+              "zh": "快速成長",
+              "example": {
+                "en": "Small companies need to grow fast to compete.",
+                "zh": "小公司需要快速成長才能競爭。"
+              }
+            },
+            {
+              "phrase": "as fast as possible",
+              "zh": "盡快",
+              "example": {
+                "en": "Please call the supplier as fast as possible.",
+                "zh": "請盡快打電話給供應商。"
+              }
+            },
+            {
+              "phrase": "fast food",
+              "zh": "速食",
+              "example": {
+                "en": "Several fast food chains opened new stores downtown last year.",
+                "zh": "去年有幾家速食連鎖店在市中心開了新店。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "採購",
+              "en": "Our new printer is fast, quiet, and easy to use.",
+              "zh": "我們的新印表機又快又安靜，而且好操作。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for your fast reply to my question.",
+              "zh": "謝謝你這麼快回覆我的問題。"
+            },
+            {
+              "tag": "出差",
+              "en": "The fast train gets you to Taipei in two hours.",
+              "zh": "搭快速列車兩小時就能到台北。"
+            },
+            {
+              "tag": "會議",
+              "en": "The team must work fast to finish before the deadline.",
+              "zh": "團隊必須加快速度，才能在期限前完成。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "slow",
+              "ipa": "/sloʊ/",
+              "diff": "slow 是反義字，表示慢的；fast 表示快的。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "The slow network made it hard to join the video call.",
+                "zh": "網路很慢，讓人很難加入視訊通話。"
+              }
+            },
+            {
+              "word": "last",
+              "ipa": "/læst/",
+              "diff": "last 是最後的、上一個；字形只差一個字母，發音也押韻。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Please check the notes from our last meeting on Friday.",
+                "zh": "請查看我們上星期五最後一次會議的筆記。"
+              }
+            },
+            {
+              "word": "first",
+              "ipa": "/fɜːrst/",
+              "diff": "first 是第一的；開頭 f 與結尾 st 和 fast 相同，容易看錯或聽錯。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The first step is to check the invoice number.",
+                "zh": "第一步是檢查發票號碼。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "quick",
+              "ipa": "/kwɪk/",
+              "diff": "quick 多形容動作或花的時間很短（a quick call）；fast 強調速度高。",
+              "example": {
+                "en": "Let's have a quick meeting before the client arrives.",
+                "zh": "我們在客戶抵達前開個簡短的會吧。"
+              }
+            },
+            {
+              "word": "rapid",
+              "ipa": "/ˈræpɪd/",
+              "diff": "rapid 較正式，常形容成長或變化；fast 比較口語。",
+              "example": {
+                "en": "The company has seen rapid growth in the past two years.",
+                "zh": "這家公司在過去兩年成長迅速。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "speed",
+              "pos": "n.",
+              "zh": "速度",
+              "ipa": "/spiːd/",
+              "example": {
+                "en": "Delivery speed is important to our online customers.",
+                "zh": "送貨速度對我們的網路客戶很重要。"
+              }
+            },
+            {
+              "w": "hurry",
+              "pos": "v.",
+              "zh": "趕快、匆忙",
+              "ipa": "/ˈhɜːri/",
+              "example": {
+                "en": "We must hurry if we want to catch the early flight.",
+                "zh": "如果想趕上早班飛機，我們得趕快。"
+              }
+            },
+            {
+              "w": "pace",
+              "pos": "n.",
+              "zh": "步調",
+              "ipa": "/peɪs/",
+              "example": {
+                "en": "Our team works at a steady pace every day.",
+                "zh": "我們團隊每天都以穩定的步調工作。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "fasten",
+              "pos": "v.",
+              "zh": "繫緊、固定",
+              "ipa": "/ˈfæsən/",
+              "link": "fast 本來有「牢固」的意思，+ -en 變成動詞「使牢固」，像 tighten、shorten",
+              "example": {
+                "en": "Please fasten your seat belt before the plane takes off.",
+                "zh": "飛機起飛前請繫好安全帶。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "adj.",
+              "ipa": "/fæst/",
+              "zh": "快的、快速的",
+              "example": {
+                "en": "We offer fast and reliable service to all our clients.",
+                "zh": "我們為所有客戶提供快速又可靠的服務。"
+              }
+            },
+            {
+              "pos": "adv.",
+              "ipa": "/fæst/",
+              "zh": "快地、迅速地",
+              "example": {
+                "en": "Sales have been rising fast since we launched the new app.",
+                "zh": "自從推出新應用程式後，銷售一直快速上升。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "adj.",
+              "ipa": "/fæst/",
+              "zh": "快速的",
+              "en": "able to move or work at high speed",
+              "distinguish": "修飾人、事物或服務，表示速度高",
+              "example": {
+                "en": "The company needs a fast Internet connection for video meetings.",
+                "zh": "公司需要快速的網路連線來開視訊會議。"
+              }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/fæst/",
+              "zh": "（鐘錶）走得快的",
+              "en": "showing a time that is later than the real time",
+              "distinguish": "只用在鐘錶，常放在 be 動詞後面，後面可接時間",
+              "example": {
+                "en": "The meeting room clock is five minutes fast.",
+                "zh": "會議室的時鐘快了五分鐘。"
+              }
+            }
+          ]
         }
       ]
     },
