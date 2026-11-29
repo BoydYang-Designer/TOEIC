@@ -100262,6 +100262,84 @@
               "result": "added"
             }
           ]
+        },
+        {
+          "text": "a knight in shining armor",
+          "type": "phrase",
+          "zh": "救星；在危急時出手相救的人（也可指白馬王子）",
+          "en": "a person who comes to help you when you are in trouble",
+          "note": "在商務情境中，常用來幽默地形容在危機時及時出手相助的人或公司，如同事、客戶或投資人。這是口語說法，語氣輕鬆，正式文件裡較少使用。",
+          "pattern": "N + be / come as + a knight in shining armor（for + 人）",
+          "grammar_note": "這是固定說法，shining 不能改成 shined；前面常接 like 或 as，如 come in like a knight in shining armor。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "When the server failed, Tom came in like a knight in shining armor.",
+              "zh": "伺服器故障時，Tom 像救星一樣出現了。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for being our knight in shining armor this week.",
+              "zh": "謝謝你這個星期成為我們的救星。"
+            },
+            {
+              "tag": "融資",
+              "en": "When our budget ran out, a new investor became our knight in shining armor.",
+              "zh": "我們的預算用完時，一位新投資人成了我們的救星。"
+            },
+            {
+              "tag": "職場態度",
+              "en": "She was not waiting for a knight in shining armor to fix the problem.",
+              "zh": "她沒有在等救星來解決這個問題。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "lifesaver",
+              "ipa": "/ˈlaɪfseɪvər/",
+              "diff": "更常見的口語說法，指在需要時幫上大忙的人或東西，不帶英雄色彩。",
+              "example": {
+                "en": "Thanks for the extra copies; you are a real lifesaver.",
+                "zh": "謝謝你多印的影本，你真是幫了大忙。"
+              }
+            },
+            {
+              "phrase": "white knight",
+              "diff": "商業用語，常指在公司被惡意收購時出手相救的友善買家；a knight in shining armor 則是一般的救星。",
+              "example": {
+                "en": "A white knight bought the company before the rival could.",
+                "zh": "一位友善的買家在對手出手前買下了公司。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "night",
+              "ipa": "/naɪt/",
+              "diff": "night 和 knight 發音完全相同（k 不發音），但 night 是夜晚，knight 是騎士。",
+              "kind": [
+                "sound",
+                "spell"
+              ],
+              "example": {
+                "en": "We worked until late at night to finish the report.",
+                "zh": "我們工作到深夜才完成報告。"
+              }
+            },
+            {
+              "word": "shiny",
+              "ipa": "/ˈʃaɪni/",
+              "diff": "shiny 是形容物品表面「有光澤的」；shining 是「閃耀的」，在片語中帶有美好、理想的感覺。",
+              "kind": [
+                "root",
+                "spell"
+              ],
+              "example": {
+                "en": "The shiny new sign makes our store easy to see.",
+                "zh": "這個閃亮的新招牌讓我們的店很容易被看到。"
+              }
+            }
+          ]
         }
       ]
     },
@@ -107620,6 +107698,389 @@
               "example": {
                 "en": "The report lists plant and equipment as the largest asset.",
                 "zh": "這份報告把廠房設備列為最大的資產。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "signed form",
+          "type": "phrase",
+          "zh": "已簽名的表格",
+          "en": "a form that has someone's signature on it",
+          "note": "在這句裡，signed 是形容詞，表示表格已經簽好名。公司要求員工把簽好名的表格交回人事部，語氣是客氣但明確的行政要求。",
+          "pattern": "the + signed + N（form / contract / copy）",
+          "grammar_note": "signed form 是「已簽名的表格」，signed 放在名詞前當形容詞；若要表示動作，要用 sign a form，例如 Please sign the form。",
+          "examples": [
+            {
+              "tag": "人事",
+              "en": "Please return the signed form to the HR office today.",
+              "zh": "請今天把簽好名的表格交回人資辦公室。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "I have attached the signed form to this e-mail.",
+              "zh": "我已把簽好名的表格附在這封電子郵件裡。"
+            },
+            {
+              "tag": "採購",
+              "en": "We cannot process your order without a signed form.",
+              "zh": "沒有已簽名的表格，我們無法處理你的訂單。"
+            },
+            {
+              "tag": "訪客",
+              "en": "Visitors must show a signed form at the front desk.",
+              "zh": "訪客必須在櫃檯出示已簽名的表格。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "completed form",
+              "diff": "強調表格「填寫完整」，不一定有簽名；signed form 強調有簽名。",
+              "example": {
+                "en": "Please submit the completed form before the meeting starts.",
+                "zh": "請在會議開始前提交填寫完整的表格。"
+              }
+            },
+            {
+              "phrase": "filled-out form",
+              "diff": "意思和 completed form 接近，語氣較口語，只說明欄位已經填好。",
+              "example": {
+                "en": "Please bring the filled-out form to the office on Monday.",
+                "zh": "請在星期一把填好的表格帶到辦公室。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "signature",
+              "ipa": "/ˈsɪɡnətʃər/",
+              "diff": "signature 是「簽名」本身；signed form 是「有簽名的表格」。",
+              "kind": [
+                "root",
+                "meaning"
+              ],
+              "usage": "signature 是名詞，signed 是過去分詞當形容詞，所以要說 a signed form 或 your signature，不能互換。",
+              "example": {
+                "en": "Your signature is required at the bottom of this form.",
+                "zh": "這份表格的最下方需要你的簽名。"
+              }
+            },
+            {
+              "word": "unsigned",
+              "ipa": "/ʌnˈsaɪnd/",
+              "diff": "unsigned 是「沒有簽名的」，和 signed 意思正好相反。",
+              "kind": [
+                "antonym",
+                "root"
+              ],
+              "example": {
+                "en": "We cannot accept an unsigned form from any employee.",
+                "zh": "我們不能接受任何員工交來的未簽名表格。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "cabinet",
+          "type": "word",
+          "ipa": "/ˈkæbɪnət/",
+          "pos": "n.",
+          "zh": "櫃子、櫥櫃",
+          "en": "a piece of furniture with doors or drawers for keeping things",
+          "note": "在這句裡，cabinet 是辦公室用來存放人事檔案的櫃子。locked 表示檔案是機密資料，需要上鎖保護。",
+          "grammar_note": "cabinet 是可數名詞，單數前面要加 a 或 the；東西放在櫃子裡面用 in a cabinet。",
+          "forms": [
+            {
+              "w": "cabinets",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "櫃子（複數）",
+              "ipa": "/ˈkæbɪnəts/",
+              "example": {
+                "en": "The new cabinets will arrive at our office next week.",
+                "zh": "新的櫃子下週會送到我們辦公室。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "filing cabinet",
+              "zh": "檔案櫃【商業】",
+              "example": {
+                "en": "Please put these papers in the filing cabinet.",
+                "zh": "請把這些文件放進檔案櫃裡。"
+              }
+            },
+            {
+              "phrase": "locked cabinet",
+              "zh": "上鎖的櫃子【商業】",
+              "example": {
+                "en": "The keys to the locked cabinet are in my desk.",
+                "zh": "那個上鎖櫃子的鑰匙放在我的桌子裡。"
+              }
+            },
+            {
+              "phrase": "storage cabinet",
+              "zh": "儲物櫃【商業】",
+              "example": {
+                "en": "We bought a storage cabinet for the office supplies.",
+                "zh": "我們買了一個放辦公用品的儲物櫃。"
+              }
+            },
+            {
+              "phrase": "kitchen cabinet",
+              "zh": "廚房櫥櫃【口語】",
+              "example": {
+                "en": "The cups are in the kitchen cabinet next to the sink.",
+                "zh": "杯子放在水槽旁邊的廚房櫥櫃裡。"
+              }
+            },
+            {
+              "phrase": "medicine cabinet",
+              "zh": "藥櫃、醫藥箱【口語】",
+              "example": {
+                "en": "There is a first-aid kit in the medicine cabinet.",
+                "zh": "急救箱放在藥櫃裡。"
+              }
+            },
+            {
+              "phrase": "cabinet door",
+              "zh": "櫃門【口語】",
+              "example": {
+                "en": "The cabinet door is broken and needs repair.",
+                "zh": "這個櫃門壞了，需要修理。"
+              }
+            },
+            {
+              "phrase": "lock the cabinet",
+              "zh": "把櫃子上鎖【口語】",
+              "example": {
+                "en": "Please lock the cabinet before you leave the office.",
+                "zh": "離開辦公室前請把櫃子上鎖。"
+              }
+            },
+            {
+              "phrase": "cabinet minister",
+              "zh": "內閣部長【正式・非直覺：cabinet 在此不是「櫃子」，而是「內閣」，指國家領導人身邊的高階官員團隊】",
+              "example": {
+                "en": "The cabinet minister will visit our factory next month.",
+                "zh": "這位內閣部長下個月會參觀我們的工廠。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "辦公室",
+              "en": "The accountant keeps all contracts in a locked cabinet.",
+              "zh": "會計把所有合約都放在上鎖的櫃子裡。"
+            },
+            {
+              "tag": "採購",
+              "en": "We need to order two new cabinets for the storage room.",
+              "zh": "我們需要為儲藏室訂兩個新櫃子。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please check the cabinet in Room A for the missing files.",
+              "zh": "請到 A 室的櫃子裡找找不見的檔案。"
+            },
+            {
+              "tag": "廠商介紹",
+              "en": "This cabinet has four drawers and a strong lock.",
+              "zh": "這個櫃子有四個抽屜和一個堅固的鎖。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "cabin",
+              "ipa": "/ˈkæbɪn/",
+              "diff": "cabin 是機艙或小木屋；cabinet 多了 -et，才是放東西的櫃子。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The pilot spoke to the passengers in the cabin.",
+                "zh": "機長在機艙裡向乘客說話。"
+              }
+            },
+            {
+              "word": "locker",
+              "ipa": "/ˈlɑːkər/",
+              "diff": "locker 是個人使用、可以上鎖的置物櫃，如員工或健身房；cabinet 多用來放文件或物品，不一定上鎖。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Employees can keep their bags in a locker at work.",
+                "zh": "員工可以把包包放在公司的置物櫃裡。"
+              }
+            },
+            {
+              "word": "cupboard",
+              "ipa": "/ˈkʌbərd/",
+              "diff": "cupboard 多指廚房放餐具、食物的有門櫃子，較口語；cabinet 在辦公室更常見，可放檔案。",
+              "kind": [
+                "meaning",
+                "zhsame"
+              ],
+              "example": {
+                "en": "The cups and plates are in the kitchen cupboard.",
+                "zh": "杯子和盤子放在廚房的櫥櫃裡。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "drawer",
+              "pos": "n.",
+              "zh": "抽屜",
+              "ipa": "/drɔːr/",
+              "example": {
+                "en": "The contract is in the top drawer of my desk.",
+                "zh": "合約放在我桌子最上面的抽屜裡。"
+              }
+            },
+            {
+              "w": "shelf",
+              "pos": "n.",
+              "zh": "架子、層板",
+              "ipa": "/ʃelf/",
+              "example": {
+                "en": "Please put the new manuals on the bottom shelf.",
+                "zh": "請把新的手冊放在最下層的架子上。"
+              }
+            },
+            {
+              "w": "file",
+              "pos": "n.",
+              "zh": "檔案、文件夾",
+              "ipa": "/faɪl/",
+              "example": {
+                "en": "Please add this letter to the customer's file.",
+                "zh": "請把這封信放進客戶的檔案裡。"
+              }
+            }
+          ],
+          "derived": [],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/ˈkæbɪnət/",
+              "zh": "櫃子",
+              "en": "a piece of furniture with doors or drawers for keeping things",
+              "in_passage": true,
+              "example": {
+                "en": "She locked the cabinet and put the key in her bag.",
+                "zh": "她把櫃子鎖上，並把鑰匙放進包包裡。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ˈkæbɪnət/",
+              "zh": "內閣",
+              "en": "a group of top leaders who help run a country",
+              "distinguish": "指政府時通常寫成 the Cabinet，後面常接 minister、meeting 等字；指櫃子時是實體家具。",
+              "example": {
+                "en": "The Cabinet approved the new budget plan yesterday.",
+                "zh": "內閣昨天通過了新的預算計畫。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "customer service",
+          "type": "phrase",
+          "zh": "客戶服務、客服",
+          "en": "the help and support that a company gives to its customers",
+          "note": "在這句裡，customer service 指和顧客接觸的客服工作。句子強調這種工作需要友善的個性，因為要常常面對客人的問題。",
+          "pattern": "customer service + N（job / team / line / manager）",
+          "grammar_note": "customer service 是不可數名詞，不加 s；放在別的名詞前面當修飾語時，customer 要用單數，如 customer service job。",
+          "examples": [
+            {
+              "tag": "電話",
+              "en": "Please call our customer service line if you need help.",
+              "zh": "如果需要協助，請撥打我們的客服專線。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Our customer service team will reply within two business days.",
+              "zh": "我們的客服團隊會在兩個工作天內回覆。"
+            },
+            {
+              "tag": "面試",
+              "en": "She has five years of experience in customer service.",
+              "zh": "她有五年的客服工作經驗。"
+            },
+            {
+              "tag": "管理",
+              "en": "Good customer service helps the company keep its clients.",
+              "zh": "良好的客戶服務能幫公司留住客戶。"
+            },
+            {
+              "tag": "公告",
+              "en": "Customer service is open from 9:00 A.M. to 6:00 P.M.",
+              "zh": "客服部門的服務時間是上午九點到下午六點。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "customer support",
+              "diff": "意思很接近，但更常指協助解決產品或技術問題，科技公司常用。",
+              "example": {
+                "en": "Customer support can fix the problem with your account.",
+                "zh": "客戶支援部門可以解決你帳號的問題。"
+              }
+            },
+            {
+              "phrase": "after-sales service",
+              "diff": "只指買了東西之後的服務，如維修或保固；customer service 範圍更廣，購買前後都包含。",
+              "example": {
+                "en": "We provide free after-sales service for one full year.",
+                "zh": "我們提供整整一年的免費售後服務。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "client",
+              "ipa": "/ˈklaɪənt/",
+              "diff": "client 多指接受專業服務的客戶，如律師、會計師的客戶；customer 是一般買東西的顧客。",
+              "kind": [
+                "meaning",
+                "zhsame"
+              ],
+              "example": {
+                "en": "Our law firm treats every client with great respect.",
+                "zh": "我們的律師事務所很尊重每一位客戶。"
+              }
+            },
+            {
+              "word": "consumer",
+              "ipa": "/kənˈsuːmər/",
+              "diff": "consumer 指使用或消費產品的人（消費者）；customer 指向店家購買的人，不一定是使用者。",
+              "kind": [
+                "meaning",
+                "zhsame"
+              ],
+              "example": {
+                "en": "Each consumer received a free sample after taking the survey.",
+                "zh": "每位消費者在填完問卷後都收到一份免費試用品。"
+              }
+            },
+            {
+              "word": "customs",
+              "ipa": "/ˈkʌstəmz/",
+              "diff": "customs 是「海關」，和 customer（顧客）拼法與發音都很像，但意思完全不同。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "usage": "customs 指海關時永遠用複數形、前面不加 a，常見搭配是 go through customs。",
+              "example": {
+                "en": "Customs officers checked our boxes at the airport.",
+                "zh": "海關人員在機場檢查了我們的箱子。"
               }
             }
           ]
@@ -641702,6 +642163,444 @@
             {
               "id": "nmwvh38u7u24r",
               "result": "added"
+            }
+          ]
+        },
+        {
+          "text": "along the way",
+          "type": "phrase",
+          "zh": "一路上、在過程中",
+          "en": "during a trip or a process, from the start to the end",
+          "note": "文中指人生這趟旅程裡，沿途經歷的一切才是價值所在。這裡不是實際的路，而是比喻「過程」。",
+          "pattern": "V + N + along the way",
+          "examples": [
+            {
+              "tag": "專案",
+              "en": "We learned several useful lessons along the way during the project.",
+              "zh": "我們在專案過程中學到了幾個有用的教訓。"
+            },
+            {
+              "tag": "出差",
+              "en": "The sales team met many new clients along the way.",
+              "zh": "業務團隊一路上認識了許多新客戶。"
+            },
+            {
+              "tag": "職涯",
+              "en": "She received a lot of support from her colleagues along the way.",
+              "zh": "她一路上得到同事許多的支持。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "throughout the process",
+              "diff": "throughout the process 較正式，強調從頭到尾的整個過程。",
+              "example": {
+                "en": "Our manager gave us clear advice throughout the process.",
+                "zh": "整個過程中，經理都給了我們明確的建議。"
+              }
+            },
+            {
+              "phrase": "en route",
+              "diff": "en route 偏指實際路程中，常見於交通與出貨的通知。",
+              "example": {
+                "en": "Your order is en route and will arrive on Tuesday.",
+                "zh": "您的訂單正在運送途中，星期二會送達。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "along with",
+              "diff": "along with 是「連同、和…一起」，不是「一路上」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "Please send the invoice along with the signed contract.",
+                "zh": "請把發票連同簽好的合約一起寄出。"
+              }
+            },
+            {
+              "phrase": "on the way",
+              "diff": "on the way 指「在途中」，常表示快到了；along the way 指整段路程或過程。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The package is on the way and should arrive soon.",
+                "zh": "包裹在途中，應該很快會到。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "take for granted",
+          "type": "phrase",
+          "zh": "把…視為理所當然（而不珍惜）",
+          "en": "to forget to value something because you always have it",
+          "note": "文中用在關係子句：我們常視為理所當然的小事。語氣帶一點提醒，勸讀者珍惜身邊平常的事物。",
+          "pattern": "take + N + for granted",
+          "grammar_note": "受詞放在 take 和 for granted 中間，如 take it for granted；也可用被動 be taken for granted。",
+          "examples": [
+            {
+              "tag": "客戶",
+              "en": "We should never take our loyal customers for granted.",
+              "zh": "我們絕不能把忠實客戶視為理所當然。"
+            },
+            {
+              "tag": "職場",
+              "en": "Employees feel upset when their hard work is taken for granted.",
+              "zh": "員工的努力被視為理所當然時會感到難過。"
+            },
+            {
+              "tag": "團隊",
+              "en": "Many managers take good teamwork for granted until a problem appears.",
+              "zh": "許多經理在出現問題前，都把良好的團隊合作視為理所當然。"
+            }
+          ],
+          "similar": [
+            {
+              "word": "overlook",
+              "ipa": "/ˌoʊvərˈlʊk/",
+              "diff": "overlook 是沒注意到、忽略；take for granted 是知道但不珍惜。",
+              "example": {
+                "en": "Please do not overlook the small details in the contract.",
+                "zh": "請不要忽略合約中的小細節。"
+              }
+            },
+            {
+              "phrase": "fail to appreciate",
+              "diff": "fail to appreciate 較正式，直接說明「沒有懂得感謝或重視」。",
+              "example": {
+                "en": "Some managers fail to appreciate the effort of new staff.",
+                "zh": "有些經理沒有重視新進員工的努力。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "take advantage of",
+              "diff": "take advantage of 是「利用（機會）」，有時也指占人便宜；take for granted 是不珍惜。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Customers can take advantage of the discount until the end of May.",
+                "zh": "客戶可以在五月底前利用這項折扣。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "above all",
+          "type": "phrase",
+          "zh": "最重要的是、尤其",
+          "en": "most importantly",
+          "note": "文中用來引出最重要的一件事：愛。語氣是強調，把前面幾項（觀察、學習、成長）之上的最終重點提出來。",
+          "pattern": "Above all, + 句子",
+          "grammar_note": "above all 常放句首並加逗號，也可放在動詞前；後面接完整句子，不直接接名詞。",
+          "examples": [
+            {
+              "tag": "簡報",
+              "en": "Above all, we must protect the privacy of our customers.",
+              "zh": "最重要的是，我們必須保護客戶的隱私。"
+            },
+            {
+              "tag": "面試",
+              "en": "A good leader should, above all, listen carefully to the team.",
+              "zh": "好的領導者最重要的是要認真傾聽團隊。"
+            },
+            {
+              "tag": "服務",
+              "en": "Above all, our clients want fast and honest communication from us.",
+              "zh": "客戶最希望我們做到的，就是快速而誠實的溝通。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "most importantly",
+              "diff": "most importantly 較中性，常用於列點說明最後一項。",
+              "example": {
+                "en": "Most importantly, please confirm the schedule with the client.",
+                "zh": "最重要的是，請和客戶確認時程。"
+              }
+            },
+            {
+              "phrase": "first and foremost",
+              "diff": "first and foremost 強調「首要」，常放在最前面。",
+              "example": {
+                "en": "First and foremost, we need a clear budget for the project.",
+                "zh": "首要的是，專案需要一份明確的預算。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "after all",
+              "diff": "after all 是「畢竟」，用來補充理由；above all 是「最重要的是」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "We should accept the offer because, after all, the price is fair.",
+                "zh": "我們應該接受報價，畢竟價格很合理。"
+              }
+            },
+            {
+              "word": "overall",
+              "ipa": "/ˌoʊvərˈɔːl/",
+              "diff": "overall 是「整體而言」，用來總結；above all 是挑出最重要的一點。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Overall, the quarterly results were better than we expected.",
+                "zh": "整體而言，本季成果比我們預期的好。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "After all",
+          "type": "phrase",
+          "zh": "畢竟、別忘了",
+          "en": "used to give a reason that people may forget",
+          "note": "文末用來收束全文：畢竟我們都只是過客。語氣像提醒對方一個大家都明白、卻容易忘記的理由。",
+          "pattern": "After all, + 理由句",
+          "grammar_note": "After all 不是「在所有事情之後」，而是補充理由；放句首要加逗號，放句尾時前面不加逗號也很常見。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "Let’s give the new staff more time; after all, they just started.",
+              "zh": "我們多給新進員工一點時間吧，畢竟他們才剛開始。"
+            },
+            {
+              "tag": "客服",
+              "en": "After all, the customer is always the reason we are in business.",
+              "zh": "畢竟客戶永遠是我們做生意的原因。"
+            },
+            {
+              "tag": "談判",
+              "en": "We should accept the offer; it is a fair price after all.",
+              "zh": "我們應該接受這個提議，畢竟這是合理的價格。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "at the end of the day",
+              "diff": "at the end of the day 較口語，也可表示「說到底」，常用於商業討論。",
+              "example": {
+                "en": "At the end of the day, customer trust matters most to us.",
+                "zh": "說到底，客戶的信任對我們最重要。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "in the end",
+              "diff": "in the end 是「最後、結果」，描述事情的結局；after all 是補充理由。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "In the end, the board approved the new budget plan.",
+                "zh": "最後董事會通過了新的預算計畫。"
+              }
+            },
+            {
+              "phrase": "above all",
+              "diff": "above all 是「最重要的是」，用來強調重點；after all 是補充理由。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "Above all, we need a plan that every team can follow.",
+                "zh": "最重要的是，我們需要一個每個團隊都能遵循的計畫。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "one another",
+          "type": "phrase",
+          "zh": "彼此、互相",
+          "en": "each of two or more people doing something to the others",
+          "note": "文中指人與人之間互相關心：care for one another。語氣溫暖、稍正式，常出現在演講與團隊價值的說明裡。",
+          "pattern": "V + one another / one another’s + N",
+          "grammar_note": "one another 是受詞，前面的動詞若需要介系詞要保留，如 care for、listen to；所有格為 one another’s。",
+          "examples": [
+            {
+              "tag": "團隊",
+              "en": "Team members should respect one another’s opinions during the discussion.",
+              "zh": "團隊成員在討論時應尊重彼此的意見。"
+            },
+            {
+              "tag": "會議",
+              "en": "The two departments agreed to support one another this quarter.",
+              "zh": "兩個部門同意本季互相支援。"
+            },
+            {
+              "tag": "職場",
+              "en": "Good colleagues listen to one another and share useful information.",
+              "zh": "好同事會彼此傾聽，並分享有用的資訊。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "each other",
+              "diff": "each other 意思幾乎相同，更口語、更常見；one another 稍正式，常指三人以上。",
+              "example": {
+                "en": "The two managers often call each other before big meetings.",
+                "zh": "兩位經理在重要會議前常互相通電話。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "another one",
+              "diff": "another one 是「再一個」，指數量；one another 是「彼此」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "The printer is broken, so please order another one today.",
+                "zh": "印表機壞了，請今天再訂一台。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "make a positive difference",
+          "type": "phrase",
+          "zh": "帶來正面的改變、產生好影響",
+          "en": "to change something in a good way",
+          "note": "文中指愛的行動能為別人的生活帶來好的改變。語氣積極、有理想性，常見於公益、領導力與企業責任的演講。",
+          "pattern": "make a (positive) difference + in / to + N",
+          "grammar_note": "difference 前面要有 a；介系詞常用 in 或 to，如 make a difference in the lives of…。相反說法是 make no difference。",
+          "examples": [
+            {
+              "tag": "公益",
+              "en": "Our volunteer program makes a positive difference in the local community.",
+              "zh": "我們的志工計畫為在地社區帶來正面改變。"
+            },
+            {
+              "tag": "領導",
+              "en": "A caring manager can make a positive difference to the whole team.",
+              "zh": "關心員工的經理能為整個團隊帶來正面影響。"
+            },
+            {
+              "tag": "面試",
+              "en": "I want a job where I can make a positive difference.",
+              "zh": "我想要一份能帶來正面改變的工作。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "have a positive impact on",
+              "diff": "have a positive impact on 較正式，後面直接接受影響的對象。",
+              "example": {
+                "en": "The new policy should have a positive impact on employee morale.",
+                "zh": "新政策應該會對員工士氣有正面影響。"
+              }
+            },
+            {
+              "phrase": "make an impact",
+              "diff": "make an impact 強調「造成明顯影響」，不一定是好的。",
+              "example": {
+                "en": "The young designer wants to make an impact in her first month.",
+                "zh": "那位年輕的設計師想在第一個月就造成明顯影響。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "make no difference",
+              "diff": "make no difference 是「沒有差別、沒影響」，和 make a difference 相反。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Changing the font will make no difference to our sales.",
+                "zh": "更換字型對我們的銷售不會有任何影響。"
+              }
+            },
+            {
+              "phrase": "make the difference",
+              "diff": "make the difference 指「成為關鍵差別」，常用在比較與競爭的情境。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "Excellent service can make the difference between two similar stores.",
+                "zh": "優良的服務能成為兩家相似商店之間的關鍵差別。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "in the lives of others",
+          "type": "phrase",
+          "zh": "在他人的生活中",
+          "en": "in the daily life of other people",
+          "note": "文中接在 make a positive difference 後面，說明改變發生的地方是別人的生活。lives 是 life 的複數，因為 others 指許多人。",
+          "pattern": "make a difference in the lives of + 人",
+          "grammar_note": "lives 是複數名詞，唸 /laɪvz/；指單一個人時要改成 in the life of + 人。",
+          "examples": [
+            {
+              "tag": "公益",
+              "en": "The charity makes a real difference in the lives of others.",
+              "zh": "這個慈善機構對他人的生活帶來真正的改變。"
+            },
+            {
+              "tag": "領導",
+              "en": "She wants to improve working conditions in the lives of others.",
+              "zh": "她希望改善他人的生活與工作條件。"
+            },
+            {
+              "tag": "簡報",
+              "en": "Technology should play a helpful role in the lives of others.",
+              "zh": "科技應該在他人的生活中扮演有幫助的角色。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "in other people’s lives",
+              "diff": "in other people’s lives 較口語自然，意思相同。",
+              "example": {
+                "en": "Good teachers play a big part in other people’s lives.",
+                "zh": "好老師在別人的生活中扮演重要的角色。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "in the life of",
+              "diff": "in the life of 用於單一對象，如 in the life of a manager；others 是複數，要用 lives。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "A typical day in the life of a manager is very busy.",
+                "zh": "經理典型的一天非常忙碌。"
+              }
+            },
+            {
+              "word": "lives",
+              "ipa": "/lɪvz/",
+              "diff": "動詞 lives（居住）唸 /lɪvz/；名詞 lives（生活）唸 /laɪvz/，拼法相同但念法不同。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Mr. Chen lives near the office and walks to work.",
+                "zh": "陳先生住在辦公室附近，走路上班。"
+              }
             }
           ]
         }
