@@ -407,11 +407,27 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
   });
   const seen = new Set(); return out.filter(r => { const k = r.dir + r.name + '|' + r.suf + '|' + r.text; if (seen.has(k)) return false; seen.add(k); return true; });
 }
-function dnAuOrphans(slots) { // 這個字名下、檔名像 {單字slug}_xx 的 mp3，但目前詳解沒有任何 🔊 會用到它
+/* 孤兒檔判斷（與 auto-speech.py 的檔名規則一致）：檔名＝{單字slug}_{後綴}{第幾筆}[x{第幾句}].mp3
+   後綴對應的詳解欄位見 DN_AU_FLD；「共用庫」那幾類現在放 words/，舊的 vocab/ 檔不會再被播放。 */
+const DN_AU_RE = /^(.*?)_(lm|en|cp|cf|cw|c|fx|f|mx|m|dx|d|pw|pr|p|sw|se|sm|sx|s|kw|hp|hs|e)(\d*)(?:x(\d+))?\.mp3$/;
+const DN_AU_FLD = { p: 'pos_uses', pw: 'pos_uses', hp: 'pos_uses', s: 'senses', sw: 'senses', se: 'senses', hs: 'senses', c: 'collocations', cp: 'collocations', cf: 'confusable', cw: 'confusable', f: 'forms', fx: 'forms', m: 'family', mx: 'family', d: 'derived', dx: 'derived', sm: 'similar', sx: 'similar', kw: 'key_words', pr: 'paraphrase', e: 'examples' };
+const DN_AU_SHARED = new Set(['lm', 'pw', 'sw', 'cp', 'cw', 'f', 'm', 'd', 'sm', 'kw']); // 現在走共用庫 words/
+function dnAuWhy(m, e) { // 為什麼判成孤兒（給人核對用）
+  const sfx = m[2], k = +m[3] || 0, j = +m[4] || 0, lab = dnAuLabel('_' + sfx + (m[3] || '') + (m[4] ? 'x' + m[4] : ''));
+  if (DN_AU_SHARED.has(sfx)) return `【${lab}】舊格式：這類單字發音現在放共用庫 words/，vocab/ 的這個檔不會再被播放`;
+  if (sfx === 'hp' || sfx === 'hs') return `【${lab}】這個字目前不是「同字不同音」，不需要專屬念法檔`;
+  if (sfx === 'en') return `【${lab}】詳解目前沒有這句英文解說（en${m[3] ? m[3] : ''}）`;
+  const fld = DN_AU_FLD[sfx], arr = dnArr(e[fld]);
+  if (!k) return `【${lab}】檔名沒有編號，無法對應到詳解的 ${fld}`;
+  if (k > arr.length) return `【${lab}】詳解的 ${fld} 現在只有 ${arr.length} 筆，第 ${k} 筆已不存在`;
+  if (j) { const n = dnArr(arr[k - 1] && arr[k - 1].extra_examples).length; return `【${lab}】${fld} 第 ${k} 筆底下的追加例句現在只有 ${n} 句，第 ${j} 句已不存在`; }
+  return `【${lab}】${fld} 第 ${k} 筆還在，但它現在沒有要念的文字（例如例句被刪掉了）`;
+}
+function dnAuOrphans(slots) { // 這個字名下、檔名像 {單字slug}_xx 的 mp3，但目前詳解沒有任何 🔊 會用到它；回傳 [{ name, why }]
   const D = dnDetailData(); if (!D || !VA.files) return [];
   const bases = new Set([dnSlug(D.e.at || D.e.text), dnSlug(D.e.text)]), used = new Set(slots.map(r => r.name)), out = [];
-  VA.files.forEach(f => { const m = /^(.*?)(_(?:e|c|cf|cp|cw|f|fx|m|mx|d|p|pw|s|sw|sm|sx|kw|pr|en|lm)\d*)\.mp3$/.exec(f); if (m && bases.has(m[1]) && !used.has(f)) out.push(f); });
-  return out.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  VA.files.forEach(f => { const m = DN_AU_RE.exec(f); if (m && bases.has(m[1]) && !used.has(f)) out.push({ name: f, why: dnAuWhy(m, D.e) }); });
+  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 async function dnAuMeta(r) { // HEAD 取得檔案大小與修改時間（只有透過 http 開啟時才有）
   try { const x = await fetch(r.dir + r.name, { method: 'HEAD', cache: 'no-cache' }); if (!x.ok) return {}; const lm = x.headers.get('Last-Modified'), len = +x.headers.get('Content-Length'); return { size: len || 0, mtime: lm ? new Date(lm).getTime() : 0 }; } catch (e) { return {}; }
@@ -422,7 +438,7 @@ async function dnOpenAudioFix() {
   dnModal(`<div class="${card} w-full max-w-4xl p-5 text-sm text-slate-500">掃描音檔中…</div>`);
   const slots = dnAuSlots(), orph = dnAuOrphans(slots), log = await dnAuLoadLog();
   await Promise.all(slots.filter(r => r.has).map(async r => { Object.assign(r, await dnAuMeta(r)); const rec = log && log[r.dir + r.name]; if (rec) { r.rec = rec.date || ''; r.voice = rec.voice || ''; } }));
-  for (const f of orph) { const r = { dir: 'audio/daily/vocab/', name: f }; Object.assign(r, await dnAuMeta(r)); const rec = log && log[r.dir + f]; if (rec) r.rec = rec.date || ''; orph[orph.indexOf(f)] = r; }
+  for (const o of orph) { o.dir = 'audio/daily/vocab/'; Object.assign(o, await dnAuMeta(o)); const rec = log && log[o.dir + o.name]; if (rec) o.rec = rec.date || ''; }
   const fam = s => String(s).replace(/\d+$/, ''), grp = {}; // 同一組（例如 _fx1~_fx5）錄音時間差太多＝可能只補錄了一部分
   slots.forEach(r => { if (r.has && r.suf) { const t = r.rec ? new Date(r.rec.replace(' ', 'T')).getTime() : r.mtime; if (t) (grp[fam(r.suf)] = grp[fam(r.suf)] || []).push(t); } });
   const odd = new Set(Object.keys(grp).filter(k => grp[k].length > 1 && Math.max(...grp[k]) - Math.min(...grp[k]) > 30 * 60 * 1000));
@@ -441,11 +457,11 @@ function dnAuRender() {
     <td class="p-1.5"><button onclick="dnAuPlayOne(${i})" class="${dnSm}" ${r.has ? '' : 'disabled'}>▶</button></td>
     <td class="p-1.5 text-xs break-all"><span class="${r.has ? 'text-slate-500' : 'text-rose-500 font-semibold'}">${esc(r.tag)}</span><br><code>${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}</td>
     <td class="p-1.5 text-xs whitespace-nowrap text-slate-500">${r.has ? `${r.rec ? '錄 ' + esc(r.rec) : '改 ' + fm(r.mtime)}<br>${kb(r.size)}${r.voice ? '<br>' + esc(r.voice.replace('en-US-', '').replace(':DragonHDLatestNeural', ' HD').replace('MultilingualNeural', ' Multi')) : ''}` : '—'}</td></tr>`).join('');
-  const orows = A.orph.map(r => `<li class="flex flex-wrap items-center gap-2"><input type="checkbox" class="dn-au-ok" data-n="${esc(r.name)}"><code class="text-xs">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : r.mtime ? '改 ' + fm(r.mtime) : ''} ${kb(r.size)}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button></li>`).join('');
+  const orows = A.orph.map(r => `<li class="flex flex-wrap items-center gap-2"><input type="checkbox" class="dn-au-ok" data-n="${esc(r.name)}"><code class="text-xs">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : r.mtime ? '改 ' + fm(r.mtime) : ''} ${kb(r.size)}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button><span class="basis-full text-[0.6875rem] text-amber-700 dark:text-amber-300">判斷理由：${esc(r.why || '')}</span></li>`).join('');
   dnModal(`<div class="${card} w-full max-w-4xl p-4 md:p-5"><div class="flex items-center justify-between mb-2"><h2 class="font-bold">🔧 音檔修復 · ${esc(A.e)}</h2><button onclick="dnAuStop();dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
     <p class="text-xs text-slate-500 mb-2 leading-relaxed">▶ 只播 mp3 本身（不會退回語音合成），聽到的內容和左邊文字不同＝這個檔過期了。${A.hasLog ? '' : '（讀不到 voices-log.json，錄音時間改用檔案修改時間；用 file:// 開啟則兩者都沒有。）'}</p>
     <div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="dnAuPlayAll()" class="${dnSm}">▶ 依序播放全部</button><button onclick="dnAuStop()" class="${dnSm}">■ 停止</button>
-      <button onclick="dnAuCk(true)" class="${dnSm}">勾選有異常的</button><button onclick="dnAuCopy('path')" class="${dnSm}">複製勾選的路徑</button><button onclick="dnAuCopy('del')" class="${dnSm}">複製刪除指令（勾選）</button>
+      <button onclick="dnAuCk(true)" class="${dnSm}">勾選有異常的</button><button onclick="dnAuCopy('path')" class="${dnSm}">複製勾選的路徑</button><button onclick="dnAuCopy('del')" class="${dnSm}">複製刪除指令（勾選）</button><button onclick="dnAuCopyMissing()" class="${dnSm}" title="貼到 auto-speech.py 的「只補單字詳解」欄位，只補這些缺檔">複製缺的檔名${miss ? '（' + miss + '）' : ''}</button>
       <span class="text-xs text-slate-500">共 ${A.slots.length} 個 🔊；<b class="${miss ? 'text-rose-500' : ''}">沒有 mp3 ${miss}</b>；<b class="${oddN ? 'text-amber-600' : ''}">時間不一致 ${oddN}</b>；孤兒 ${A.orph.length}</span></div>
     <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5"></th><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead><tbody>${rows}</tbody></table></div>
     <h3 class="text-xs font-bold text-slate-400 mt-4 mb-1">孤兒檔（在 vocab/ 裡、名字屬於這個字，但目前詳解沒有任何 🔊 用到它）</h3>
@@ -478,6 +494,13 @@ function dnAuCopy(mode) {
   const uniq = [...new Set(ps)]; if (!uniq.length) { dnToast('請先勾選'); return; }
   const txt = mode === 'del' ? uniq.map(p => `del "${p.replace(/\//g, '\\')}"`).join('\r\n') : uniq.join('\r\n');
   (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => dnToast(`已複製 ${uniq.length} 筆`), () => { dnDownload('audio-fix.txt', txt, 'text/plain'); dnToast('已下載 audio-fix.txt'); });
+}
+function dnAuCopyMissing() { // 複製「現在詳解頁上缺 mp3」的檔名（逗號分隔）：貼到 auto-speech.py 的「只補單字詳解」→「勾選並開始」，或命令列 w:檔名
+  const A = DN.au; if (!A) return;
+  const ns = [...new Set(A.slots.filter(r => !r.has).map(r => r.name))];
+  if (!ns.length) { dnToast('沒有缺檔 ✔'); return; }
+  const txt = ns.join(', ');
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => dnToast(`已複製 ${ns.length} 個缺檔名，貼到 auto-speech.py 的「只補單字詳解」`), () => { dnDownload('missing-mp3.txt', txt, 'text/plain'); dnToast('已下載 missing-mp3.txt'); });
 }
 function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i）開核心單字詳解，其他開入庫單字的詳解
   dnSelClear();
@@ -1282,20 +1305,26 @@ function dnReviseBox() { // 放在「⚑ 回報問題」視窗裡（從詳解頁
 }
 /* 詳解頁「在文章裡」要顯示的所在句：入庫時存的 ctx 若沒有、或只是文章裡那一句的片段（例如只存「caught up」），改用文章裡這個字所在的完整一句。
    詳解頁（dnRenderDetail）與語音練習計分（pron.js 的 prDetailKeys）共用這一份，顯示的句子、🔊 的 mp3、評分的項目才會是同一句。 */
+/* 這個字在這篇文章「原文」裡的位置；找不到（-1）＝這個字其實不在這篇文章裡。單字容許字尾變化（submit → submitted），片語須完整出現。 */
+function dnInPassage(x, text) {
+  const p = String((x && x.passage) || ''), t = String(text || '').trim(); if (!p || !t) return -1;
+  if (/\s/.test(t)) return p.toLowerCase().indexOf(t.toLowerCase());
+  const mm = new RegExp('\\b' + t.replace(/e$/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*', 'i').exec(p);
+  return mm ? mm.index : -1;
+}
+const dnMkInArt = q => { const a = dnArt(q.qid); return !!a && q.src !== 'detail' && dnInPassage(a, q.text) >= 0; }; // 這筆入庫真的是從那篇文章選出來的
 function dnFullCtx(x, text, m, T) {
-  let ctx = m && m.ctx ? dnCleanUi(m.ctx) : (m && m.ctx);
-  if (T !== 'sentence') { // 所在句要是文章裡完整的一句：沒存、或只存了片段（例如只存「caught up」）→ 從文章找出這個字所在的整句，和同一句裡的片語（caught up）顯示同一句；🔊 是依句子內容找 mp3，所以也念同一個檔
-    const p = String(x.passage || ''), lp = p.toLowerCase(), lt = String(text).toLowerCase(), i = m && m.to > m.from && lp.slice(m.from, m.to) === lt ? m.from : lp.indexOf(lt);
-    if (i >= 0) {
-      let full = dnCtxOf(p, i, i + text.length, text);
-      if (full.length <= String(text).length) { // 切句函式沒有切到（回傳的只有字本身）→ 自己用標點切出這一句
-        const a = Math.max(p.lastIndexOf('.', i - 1), p.lastIndexOf('?', i - 1), p.lastIndexOf('!', i - 1), p.lastIndexOf('\n', i - 1)) + 1, r = /[.!?]+(?=\s|$)|\n/.exec(p.slice(i)), b = r ? i + r.index + (r[0] === '\n' ? 0 : r[0].length) : p.length;
-        full = p.slice(a, b).trim() || full;
-      }
-      if (!ctx || (full.length > String(ctx).length && full.toLowerCase().includes(String(ctx).trim().toLowerCase()))) ctx = full;
-    }
+  if (T === 'sentence') return m && m.ctx ? dnCleanUi(m.ctx) : (m && m.ctx);
+  // 所在句一律從「這篇文章的原文」找：字不在文章裡就回傳空字串（從詳解頁入庫的字，存的 ctx 只是字本身或別處的例句，不能當成文章裡的句子）
+  const p = String(x.passage || ''), lt = String(text).toLowerCase(), i0 = dnInPassage(x, text);
+  if (i0 < 0) return '';
+  const i = m && m.to > m.from && p.toLowerCase().slice(m.from, m.to) === lt ? m.from : i0;
+  let full = dnCtxOf(p, i, i + String(text).length, text);
+  if (full.length <= String(text).length) { // 切句函式沒有切到（回傳的只有字本身）→ 自己用標點切出這一句
+    const a = Math.max(p.lastIndexOf('.', i - 1), p.lastIndexOf('?', i - 1), p.lastIndexOf('!', i - 1), p.lastIndexOf('\n', i - 1)) + 1, r = /[.!?]+(?=\s|$)|\n/.exec(p.slice(i)), b = r ? i + r.index + (r[0] === '\n' ? 0 : r[0].length) : p.length;
+    full = p.slice(a, b).trim() || full;
   }
-  return ctx;
+  return full;
 }
 function dnRenderDetail() {
   const D = dnDetailData();
@@ -1328,7 +1357,7 @@ function dnRenderDetail() {
     const uk = t => { const mm = /W(\d+)\D+(\d+)/i.exec(String(t || '')); return mm ? mm[1] + '-' + mm[2] : String(t || '').trim(); };
     const us = T === 'sentence' ? [] : dnArr(e.usages).filter(u => u && typeof u === 'object' && (u.zh || u.ctx));
     const done = new Set(us.map(u => uk(u.src))), owner = idOf(xs), kk = dnKey(e.text);
-    const pend = T === 'sentence' ? [] : dnMarks().filter(q => q.type !== 'sentence' && dnKey(q.text) === kk && dnArt(q.qid) && !isLib(dnArt(q.qid)) && q.qid !== owner && !done.has(uk(dnLabel(dnArt(q.qid)))));
+    const pend = T === 'sentence' ? [] : dnMarks().filter(q => q.type !== 'sentence' && dnKey(q.text) === kk && dnArt(q.qid) && !isLib(dnArt(q.qid)) && q.qid !== owner && dnMkInArt(q) && !done.has(uk(dnLabel(dnArt(q.qid)))));
     const row = (lab, a, ctx, zh, wait, px) => `<li class="border-l-2 border-indigo-300 dark:border-indigo-700 pl-3"><div class="flex flex-wrap items-center gap-1.5 mb-0.5">${a ? `<button onclick="dnGoArt('${idOf(a)}')" class="${dnChip} underline cursor-pointer">${esc(lab)}</button>` : `<span class="${dnChip}">${esc(lab)}</span>`}${a && idOf(a) === idOf(x) ? '<span class="text-[0.6875rem] text-slate-400">（本篇）</span>' : ''}${wait ? '<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">待 AI 補解說</span>' : ''}</div>${ctx ? `<div class="flex items-start gap-2"><p class="text-sm leading-relaxed flex-1">${dnHiCtx(ctx, e.text, px)}</p><button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button></div>` : ''}${zh ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed whitespace-pre-line">${esc(zh)}</p>` : ''}</li>`;
     // 「在文章裡」＝本篇那一句，接續其他文章的句子（同一區塊，不再另開「其他文章的用法」）：別篇入庫就自動接在後面；AI 補好的解說（usages）會顯示在該句下面
     const ck = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(), seenC = new Set(ctx ? [ck(ctx)] : []);

@@ -317,12 +317,16 @@ def match_key(key, p):
 
 
 def select_by_words(groups, text):
-    """依單字／片語勾選詳解：text 可用逗號、分號分隔多個。每個字先比「完全相同」（比 text 或原形 lemma，不分大小寫）；
+    """依單字／片語（或缺檔的檔名 xxx.mp3）勾選詳解：text 可用逗號、分號分隔多個。每個字先比「完全相同」（比 text 或原形 lemma，不分大小寫）；
     完全相同找不到，才退一步找「包含」（例：輸入 submit 也會找到 submitted、submit to）。只看詳解項目，不含文章。"""
     chosen = set()
-    for tok in re.split(r"[,，;；]+", str(text)):
+    for tok in re.split(r"[,，;；\s]+" if ".mp3" in str(text).lower() else r"[,，;；]+", str(text)):
         q = re.sub(r"\s+", " ", tok).strip().lower()
         if not q:
+            continue
+        if q.endswith(".mp3"):   # 直接貼檔名（網頁「🔧 音檔修復」的「複製缺的檔名」）：選出「含這個缺檔」的那一組；共用庫 words/ 的檔也找得到
+            q = q.replace("\\", "/").split("/")[-1]
+            chosen.update(i for i, g in enumerate(groups) if any(j["name"].lower() == q for j in g["jobs"]))
             continue
         pool = [(i, g) for i, g in enumerate(groups) if g.get("word")]
         hit = [i for i, g in pool if q in (g["word"].lower(), g.get("lemma", "").lower())]
@@ -787,7 +791,7 @@ def collect_entries(root, items):
             k = (m["qid"], norm(t))
             e = ents.setdefault(k, dict(qid=m["qid"], text=t, type=m.get("type") or "word", ctx=None, examples=[],
                                         collocations=[], forms=[], family=[], derived=[], confusable=[], pos_uses=[], senses=[], lemma="", en="", key_words=[], paraphrase=[]))
-            if m.get("ctx"):
+            if m.get("ctx") and m.get("src") != "detail" and norm(m["ctx"]) != norm(t):   # 從詳解頁入庫的字，ctx 只是字本身或別處的例句，不是文章裡的句子：不要拿來錄「所在句」
                 e["ctx"] = str(m["ctx"]).strip()
     out = []
     for e in ents.values():
@@ -2281,7 +2285,7 @@ def run_gui(root: Path, spec: Spec):
         word_ent.bind("<Return>", lambda _e: by_word(False))
         ttk.Button(bar3, text="勾選", command=lambda: by_word(False)).pack(side="left")
         ttk.Button(bar3, text="勾選並開始", command=lambda: by_word(True)).pack(side="left", padx=4)
-        ttk.Label(bar3, text="例：submit　或　submit, invoice（只會列出「缺檔」的詳解；完全相同優先，找不到才找包含）", foreground="#555").pack(side="left", padx=6)
+        ttk.Label(bar3, text="例：submit　或　submit, invoice　或貼檔名 surcharge_p1.mp3, bill.mp3（只會列出「缺檔」的詳解；完全相同優先，找不到才找包含）", foreground="#555").pack(side="left", padx=6)
 
     def start():
         jobs = [j for i in sorted(S["checked"], key=int) for j in S["groups"][int(i)]["jobs"]]
@@ -2489,7 +2493,8 @@ def parse_selection(ans, groups):
             if 0 <= int(tok) - 1 < len(groups):
                 chosen.append(int(tok) - 1)
         elif tok.startswith(("w:", "字:")):   # w:submit　要含空格的片語用底線：w:no_later_than
-            chosen += select_by_words(groups, tok.split(":", 1)[1].replace("_", " "))
+            arg = tok.split(":", 1)[1]
+            chosen += select_by_words(groups, arg if arg.lower().endswith(".mp3") else arg.replace("_", " "))   # 檔名（含底線）不能把底線換成空格
         else:
             chosen += [i for i, g in enumerate(groups) if match_key(g["key"], tok)]
     return sorted(set(chosen))
@@ -2536,7 +2541,7 @@ def run_cli(root: Path, spec: Spec, dry: bool):
     print("\n請選擇這次要做哪些（可混用，用逗號分隔）：")
     print(f"  全部：all　　前 N {unit}：前10　　編號：1,3,5-8　　{spec.cli_prefix}　　直接 Enter：取消")
     if spec.daily:
-        print("  只補某個單字的詳解：w:submit（可多個：w:submit,w:invoice；片語用底線：w:no_later_than）")
+        print("  只補某個單字的詳解：w:submit（可多個：w:submit,w:invoice；片語用底線：w:no_later_than；也可用缺檔名：w:surcharge_p1.mp3）")
     sel = parse_selection(input("> "), groups)
     if not sel:
         print(f"沒有選任何{unit}，已取消。")
