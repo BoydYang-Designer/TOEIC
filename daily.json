@@ -111351,6 +111351,811 @@
               }
             }
           ]
+        },
+        {
+          "text": "break through",
+          "type": "phrase",
+          "zh": "突破；衝破（障礙）",
+          "en": "to get past a barrier or problem, or to make an important new discovery",
+          "note": "這篇通知沒有直接出現這個片語，但商務簡報與新聞常用它形容突破市場、技術或銷售上的障礙。語氣中性偏正面，帶有「終於成功」的感覺。",
+          "pattern": "S + break through + N（障礙／市場）",
+          "grammar_note": "break through 是兩個字的動詞片語，可直接接受詞；名詞 breakthrough（突破）要連寫，不加空格。",
+          "examples": [
+            {
+              "tag": "市場",
+              "en": "Our new product helped us break through in the Asian market.",
+              "zh": "我們的新產品幫助我們打進亞洲市場。"
+            },
+            {
+              "tag": "研發",
+              "en": "The team finally broke through after months of testing.",
+              "zh": "團隊在經過數月測試後終於取得突破。"
+            },
+            {
+              "tag": "會議",
+              "en": "We need a plan to break through this sales barrier.",
+              "zh": "我們需要一個計畫來突破這個銷售瓶頸。"
+            },
+            {
+              "tag": "天氣",
+              "en": "The sun broke through the clouds before the outdoor event.",
+              "zh": "戶外活動開始前，太陽穿透了雲層。"
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/ˌoʊvərˈkʌm/",
+              "diff": "overcome 是「克服」困難，語氣較正式；break through 強調「衝破」障礙、打開新局面。",
+              "example": {
+                "en": "The company overcame many problems during its first year.",
+                "zh": "公司在第一年克服了許多問題。"
+              },
+              "word": "overcome"
+            },
+            {
+              "phrase": "make a breakthrough",
+              "diff": "make a breakthrough 是用名詞表達「取得突破」，常接 in + 領域，語氣較正式。",
+              "example": {
+                "en": "Researchers made a breakthrough in battery design last month.",
+                "zh": "研究人員上個月在電池設計上取得突破。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "breakthrough",
+              "ipa": "/ˈbreɪkθruː/",
+              "diff": "breakthrough 連寫是名詞「突破、重大進展」；break through 分開寫是動詞片語「突破」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "usage": "連寫的 breakthrough 是名詞，常說 a breakthrough in；分開寫的 break through 是動詞，後面接受詞。",
+              "example": {
+                "en": "The new method was a breakthrough for our research team.",
+                "zh": "這個新方法是我們研究團隊的重大突破。"
+              }
+            },
+            {
+              "phrase": "break down",
+              "diff": "break down 是「故障；崩潰；分解」，和 break through「突破」方向相反，容易搞混。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The printer broke down during the important meeting.",
+                "zh": "印表機在重要會議中故障了。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "setback",
+          "type": "word",
+          "ipa": "/ˈsetbæk/",
+          "pos": "n.",
+          "zh": "挫折；阻礙；延誤",
+          "en": "a problem that stops or slows progress",
+          "note": "指計畫或進度遇到的挫折，語氣中性偏負面，常和 face、suffer、overcome 搭配，商業報告與新聞都很常見。",
+          "grammar_note": "setback 是可數名詞，說一次挫折要加 a（a setback），多次則用 setbacks。",
+          "forms": [
+            {
+              "w": "setbacks",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "挫折（複數）",
+              "ipa": "/ˈsetbæks/",
+              "example": {
+                "en": "The company faced several setbacks during its first year.",
+                "zh": "公司在第一年遇到了好幾次挫折。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "suffer a setback",
+              "zh": "遭遇挫折【正式・商業】",
+              "example": {
+                "en": "The project suffered a setback when funding was cut.",
+                "zh": "資金被削減時，這個專案遭遇了挫折。"
+              }
+            },
+            {
+              "phrase": "a major setback",
+              "zh": "重大挫折【正式・商業】",
+              "example": {
+                "en": "Losing our biggest client was a major setback for sales.",
+                "zh": "失去最大客戶對銷售是個重大打擊。"
+              }
+            },
+            {
+              "phrase": "a temporary setback",
+              "zh": "暫時的挫折【商業】",
+              "example": {
+                "en": "Please treat this delay as a temporary setback only.",
+                "zh": "請把這次延誤只當作暫時的挫折。"
+              }
+            },
+            {
+              "phrase": "overcome a setback",
+              "zh": "克服挫折【正式】",
+              "example": {
+                "en": "The team worked hard to overcome the setback quickly.",
+                "zh": "團隊努力工作，很快克服了挫折。"
+              }
+            },
+            {
+              "phrase": "recover from a setback",
+              "zh": "從挫折中恢復【正式】",
+              "example": {
+                "en": "It took the firm two years to recover from that setback.",
+                "zh": "這間公司花了兩年才從那次挫折中恢復。"
+              }
+            },
+            {
+              "phrase": "set someone back",
+              "zh": "讓某人花掉（多少錢）【口語・非直覺：不是「向後放」，而是「花費」】",
+              "example": {
+                "en": "The new laptop set me back about eight hundred dollars.",
+                "zh": "這台新筆電花了我大約八百美元。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "專案",
+              "en": "The delay was a serious setback for the whole project.",
+              "zh": "這次延誤對整個專案是嚴重的挫折。"
+            },
+            {
+              "tag": "業績",
+              "en": "Despite the setback, our sales team met its yearly goal.",
+              "zh": "儘管遇到挫折，我們的業務團隊仍達成年度目標。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "We apologize for the setback and will update you soon.",
+              "zh": "我們為這次延誤致歉，並會盡快向您更新進度。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "drawback",
+              "ipa": "/ˈdrɔːbæk/",
+              "diff": "drawback 是方案或產品的「缺點」；setback 是進度上遇到的「挫折、延誤」。兩字都以 -back 結尾，發音也相近。",
+              "kind": [
+                "spell",
+                "sound",
+                "meaning"
+              ],
+              "example": {
+                "en": "The main drawback of this plan is its high cost.",
+                "zh": "這個計畫的主要缺點是成本太高。"
+              }
+            },
+            {
+              "word": "setup",
+              "ipa": "/ˈsetʌp/",
+              "diff": "setup 是「設置、安排」，字首 set- 相同、重音位置也一樣，但意思無關。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "usage": "名詞連寫 setup（設置），動詞要分開寫 set up；setback 一定連寫。",
+              "example": {
+                "en": "Please check the setup of the meeting room today.",
+                "zh": "請今天檢查一下會議室的佈置。"
+              }
+            },
+            {
+              "word": "progress",
+              "ipa": "/ˈprɑːɡres/",
+              "diff": "progress 是「進展」，和 setback「挫折」意思相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "We made good progress on the project this week.",
+                "zh": "我們這週在專案上有不錯的進展。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "obstacle",
+              "ipa": "/ˈɑːbstəkəl/",
+              "diff": "obstacle 是「擋在前面的障礙」本身；setback 是障礙造成的「挫折或延誤」結果。",
+              "example": {
+                "en": "The lack of funding is the biggest obstacle for us.",
+                "zh": "缺乏資金是我們最大的障礙。"
+              }
+            },
+            {
+              "word": "delay",
+              "ipa": "/dɪˈleɪ/",
+              "diff": "delay 只指時間上的延遲；setback 還包含計畫受挫、退步的意味。",
+              "example": {
+                "en": "A delay in shipping caused problems for our customers.",
+                "zh": "出貨延遲給我們的客戶造成了困擾。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "failure",
+              "pos": "n.",
+              "zh": "失敗",
+              "ipa": "/ˈfeɪljər/",
+              "example": {
+                "en": "The failure of the system caused a long delay.",
+                "zh": "系統故障造成了長時間的延誤。"
+              }
+            },
+            {
+              "w": "challenge",
+              "pos": "n.",
+              "zh": "挑戰；難題",
+              "ipa": "/ˈtʃælɪndʒ/",
+              "example": {
+                "en": "Finding new customers is our biggest challenge this year.",
+                "zh": "尋找新客戶是我們今年最大的挑戰。"
+              }
+            },
+            {
+              "w": "decline",
+              "pos": "n.",
+              "zh": "下降；衰退",
+              "ipa": "/dɪˈklaɪn/",
+              "example": {
+                "en": "There was a decline in sales last quarter.",
+                "zh": "上一季的銷售額下滑了。"
+              }
+            }
+          ],
+          "derived": [],
+          "pos_uses": [],
+          "senses": []
+        },
+        {
+          "text": "major step forward",
+          "type": "phrase",
+          "zh": "重大進展；向前邁出一大步",
+          "en": "an important move that helps something make progress",
+          "note": "用來肯定一項決定或成果對整體計畫的推進，語氣正面，常見於簡報、新聞稿與會議總結。",
+          "pattern": "N + be + a major step forward + in / for / toward + N",
+          "grammar_note": "step forward 後面常用 in（領域）、for（對象）或 toward（目標）：a major step forward in research、for the team、toward our goal。",
+          "examples": [
+            {
+              "tag": "簡報",
+              "en": "The new contract is a major step forward for our company.",
+              "zh": "這份新合約對我們公司是重大的進展。"
+            },
+            {
+              "tag": "會議",
+              "en": "Choosing a supplier was a major step forward in our planning.",
+              "zh": "選定供應商是我們規劃上的重大進展。"
+            },
+            {
+              "tag": "新聞",
+              "en": "This agreement marks a major step forward in trade talks.",
+              "zh": "這項協議是貿易談判的重大進展。"
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/ˈmaɪlstoʊn/",
+              "diff": "milestone 是「里程碑」，指計畫中的關鍵節點；major step forward 強調這件事讓進度大幅前進。",
+              "example": {
+                "en": "Opening the new office was an important milestone for us.",
+                "zh": "新辦公室開幕對我們是重要的里程碑。"
+              },
+              "word": "milestone"
+            },
+            {
+              "ipa": "/ˈbreɪkθruː/",
+              "diff": "breakthrough 強調突破困難、出現關鍵發現，語氣比 major step forward 更強烈。",
+              "example": {
+                "en": "The test result was a breakthrough for the research team.",
+                "zh": "這個測試結果對研究團隊是重大突破。"
+              },
+              "word": "breakthrough"
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "a step backward",
+              "diff": "a step backward 是「退步、倒退」，和 a step forward 正好相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Delaying the launch again would be a step backward.",
+                "zh": "再度延後上市會是一種倒退。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "clear improvement",
+          "type": "phrase",
+          "zh": "明顯的進步；明確的改善",
+          "en": "a change that is easy to see and makes something better",
+          "note": "用來說明改善是看得出來、有證據的，語氣客觀正面，常用在報告、客服信與績效討論。",
+          "pattern": "There + be + a clear improvement + in + N",
+          "grammar_note": "improvement 後面接 in 表示「哪方面變好」（improvement in sales）；接 on 表示「比舊版更好」（an improvement on last year's design）。",
+          "examples": [
+            {
+              "tag": "報告",
+              "en": "There has been a clear improvement in sales since January.",
+              "zh": "自一月以來，銷售額有明顯的進步。"
+            },
+            {
+              "tag": "會議",
+              "en": "The survey shows a clear improvement in employee satisfaction.",
+              "zh": "調查顯示員工滿意度有明顯的改善。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for the clear improvement in your delivery times.",
+              "zh": "謝謝你們明顯縮短了送貨時間。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "noticeable improvement",
+              "diff": "noticeable improvement 強調「被注意到」的改善，口氣比 clear improvement 稍軟。",
+              "example": {
+                "en": "We saw a noticeable improvement in call center response times.",
+                "zh": "我們看到客服中心的回應時間有明顯改善。"
+              }
+            },
+            {
+              "phrase": "significant improvement",
+              "diff": "significant improvement 強調改善幅度「很大」，更正式，常搭配數據。",
+              "example": {
+                "en": "The new system brought a significant improvement in efficiency.",
+                "zh": "新系統大幅提升了效率。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "development",
+              "ipa": "/dɪˈveləpmənt/",
+              "diff": "development 是「發展、開發」，不一定變好；improvement 一定是變得更好。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The development of the new app took about six months.",
+                "zh": "新應用程式的開發花了大約六個月。"
+              }
+            },
+            {
+              "word": "decline",
+              "ipa": "/dɪˈklaɪn/",
+              "diff": "decline 當名詞是「下降、衰退」，和 improvement「改善」意思相反。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Last quarter showed a decline in new customers.",
+                "zh": "上一季的新客戶數出現下滑。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "method",
+          "type": "word",
+          "ipa": "/ˈmeθəd/",
+          "pos": "n.",
+          "zh": "方法；做法",
+          "en": "a way of doing something",
+          "note": "在這句中 method 與 idea、product 並列，指「新的做事方式」，是 innovation 的一種。商務上常指有步驟、有系統的做法。",
+          "forms": [
+            {
+              "w": "methods",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "方法（複數）",
+              "ipa": "/ˈmeθədz/",
+              "example": {
+                "en": "We tested three methods to reduce shipping costs.",
+                "zh": "我們測試了三種降低運費的方法。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "an effective method",
+              "zh": "有效的方法【正式・商業】",
+              "example": {
+                "en": "Email is an effective method of reaching new customers.",
+                "zh": "電子郵件是接觸新客戶的有效方法。"
+              }
+            },
+            {
+              "phrase": "a traditional method",
+              "zh": "傳統的方法【正式】",
+              "example": {
+                "en": "Many farms still use a traditional method of harvesting.",
+                "zh": "許多農場仍使用傳統的收割方法。"
+              }
+            },
+            {
+              "phrase": "method of payment",
+              "zh": "付款方式【商業】",
+              "example": {
+                "en": "Please tell us your preferred method of payment.",
+                "zh": "請告訴我們您偏好的付款方式。"
+              }
+            },
+            {
+              "phrase": "teaching method",
+              "zh": "教學方法【正式】",
+              "example": {
+                "en": "The trainer uses a new teaching method for staff courses.",
+                "zh": "講師在員工課程中使用新的教學方法。"
+              }
+            },
+            {
+              "phrase": "there is method in the madness",
+              "zh": "看似雜亂其實有章法【口語・非直覺：method 在此是「條理」，不是一般的「方法」】",
+              "example": {
+                "en": "His desk looks messy, but there is method in the madness.",
+                "zh": "他的桌子看起來很亂，但其實自有章法。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "We need a faster method for processing customer orders.",
+              "zh": "我們需要更快的客戶訂單處理方法。"
+            },
+            {
+              "tag": "簡報",
+              "en": "This method saves both time and money for small firms.",
+              "zh": "這個方法為小公司同時節省時間與金錢。"
+            },
+            {
+              "tag": "研發",
+              "en": "The lab compared two methods before choosing the cheaper one.",
+              "zh": "實驗室比較了兩種方法後，選擇了較便宜的那一種。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "manner",
+              "ipa": "/ˈmænər/",
+              "diff": "manner 指做事的「態度、方式」（in a polite manner）；method 指有步驟的「方法」。",
+              "kind": [
+                "meaning"
+              ],
+              "usage": "manner 常用 in a ... manner；method 常用 a method of / for + N。",
+              "example": {
+                "en": "She answered the customer in a polite manner.",
+                "zh": "她以有禮貌的態度回覆了客戶。"
+              }
+            },
+            {
+              "word": "means",
+              "ipa": "/miːnz/",
+              "diff": "means 是「手段、工具」，字形含 m、e，常和 method 混用；method 強調做法，means 強調達成目的的途徑。",
+              "kind": [
+                "meaning"
+              ],
+              "usage": "means 當「手段」時，單複數同形，如 a means of transport。",
+              "example": {
+                "en": "E-mail is a quick means of contacting our clients.",
+                "zh": "電子郵件是聯絡客戶的快速手段。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/əˈproʊtʃ/",
+              "diff": "approach 是處理問題的「整體思路」；method 是比較具體的「做法」。",
+              "example": {
+                "en": "We took a new approach to solving the problem.",
+                "zh": "我們用新的思路來解決這個問題。"
+              },
+              "word": "approach"
+            },
+            {
+              "ipa": "/tekˈniːk/",
+              "diff": "technique 強調需要技巧的「做法」，常用在專業或技術領域。",
+              "example": {
+                "en": "The engineer showed us a new cutting technique.",
+                "zh": "工程師向我們示範了一種新的切割技術。"
+              },
+              "word": "technique"
+            }
+          ],
+          "family": [
+            {
+              "w": "process",
+              "pos": "n.",
+              "zh": "流程；過程",
+              "ipa": "/ˈprɑːses/",
+              "example": {
+                "en": "The hiring process takes about three weeks.",
+                "zh": "招募流程大約要三週。"
+              }
+            },
+            {
+              "w": "procedure",
+              "pos": "n.",
+              "zh": "程序；步驟",
+              "ipa": "/prəˈsiːdʒər/",
+              "example": {
+                "en": "Please follow the safety procedure when using this machine.",
+                "zh": "使用這台機器時請遵守安全程序。"
+              }
+            },
+            {
+              "w": "system",
+              "pos": "n.",
+              "zh": "系統；制度",
+              "ipa": "/ˈsɪstəm/",
+              "example": {
+                "en": "Our new filing system is easy to use.",
+                "zh": "我們新的歸檔系統很容易使用。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "methodical",
+              "pos": "adj.",
+              "zh": "有條理的；按部就班的",
+              "ipa": "/məˈθɑːdɪkəl/",
+              "link": "method + -ical，變成形容詞，像 practical、logical",
+              "example": {
+                "en": "She is a methodical worker who checks every detail twice.",
+                "zh": "她是個有條理的員工，每個細節都檢查兩次。"
+              }
+            },
+            {
+              "w": "methodology",
+              "pos": "n.",
+              "zh": "方法論；研究方法",
+              "ipa": "/ˌmeθəˈdɑːlədʒi/",
+              "link": "method + -ology（…學），像 technology、biology，指「方法的整套學問」",
+              "example": {
+                "en": "Please explain the methodology used in this market survey.",
+                "zh": "請說明這份市場調查所使用的研究方法。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": []
+        },
+        {
+          "text": "drive innovation",
+          "type": "phrase",
+          "zh": "推動創新",
+          "en": "to make new ideas and new ways of working happen more",
+          "note": "這裡的 drive 是「推動、帶動」，不是「開車」。常見於公司願景、簡報與新聞稿，語氣正式、正面。",
+          "pattern": "N（人／因素）+ drive + innovation + in + 領域",
+          "grammar_note": "drive 在此是及物動詞（過去式 drove、過去分詞 driven）；innovation 是不可數名詞，不加 a 也不加 s。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "Open communication helps teams drive innovation across the company.",
+              "zh": "開放的溝通幫助各團隊在公司內推動創新。"
+            },
+            {
+              "tag": "簡報",
+              "en": "Competition can drive innovation in the electronics industry.",
+              "zh": "競爭能推動電子業的創新。"
+            },
+            {
+              "tag": "人事",
+              "en": "We hire creative people to drive innovation in our products.",
+              "zh": "我們聘請有創意的人才來推動產品創新。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "promote innovation",
+              "diff": "promote innovation 是「鼓勵、促進」創新，語氣較溫和；drive 更強調有力的「推動」。",
+              "example": {
+                "en": "The government wants to promote innovation in small businesses.",
+                "zh": "政府希望促進小型企業的創新。"
+              }
+            },
+            {
+              "phrase": "foster innovation",
+              "diff": "foster innovation 是「培養」創新的環境，語氣較正式，常搭配 culture、environment。",
+              "example": {
+                "en": "A friendly culture can foster innovation among staff.",
+                "zh": "友善的文化能培養員工的創新力。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "invention",
+              "ipa": "/ɪnˈvenʃən/",
+              "diff": "invention 是「發明」，指全新的東西；innovation 是「創新」，也可以是改良舊東西。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The invention of the telephone changed how companies communicate.",
+                "zh": "電話的發明改變了公司溝通的方式。"
+              }
+            },
+            {
+              "word": "renovation",
+              "ipa": "/ˌrenəˈveɪʃən/",
+              "diff": "renovation 是「翻新、整修」建築；innovation 是「創新」。兩字字尾 -novation 相同，重音位置也一樣。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The renovation of our office will finish by next week.",
+                "zh": "我們辦公室的整修下週前會完成。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "invest in",
+          "type": "phrase",
+          "zh": "投資；投入（資金、時間）",
+          "en": "to use money or time on something so it will give a good result later",
+          "note": "常用來說明公司把資金或資源投入某個項目，期待未來有回報，語氣正式、正面，常見於簡報與年報。",
+          "pattern": "S + invest + (金額) + in + N",
+          "grammar_note": "invest 後面接投資的對象時一定要加 in：invest in new technology；有金額時順序是 invest + 金額 + in + N。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "We plan to invest in better training for our staff.",
+              "zh": "我們打算投資在更好的員工訓練上。"
+            },
+            {
+              "tag": "簡報",
+              "en": "Many firms invest in renewable energy to cut long-term costs.",
+              "zh": "許多公司投資再生能源以降低長期成本。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for choosing to invest in our new program.",
+              "zh": "謝謝您選擇投資我們的新方案。"
+            },
+            {
+              "tag": "採購",
+              "en": "We should invest in higher-quality equipment instead of repairing old ones.",
+              "zh": "我們應該投資更高品質的設備，而不是修理舊的。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "put money into",
+              "diff": "put money into 較口語，只說「把錢放進去」，不一定強調回報。",
+              "example": {
+                "en": "We decided to put money into a new warehouse system.",
+                "zh": "我們決定投錢到新的倉儲系統。"
+              }
+            },
+            {
+              "phrase": "spend on",
+              "diff": "spend on 只是「花錢在…上」，不一定期待回報；invest in 強調未來的收益。",
+              "example": {
+                "en": "The firm spends heavily on research and development.",
+                "zh": "這間公司在研發上花費很多。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "investigate",
+              "ipa": "/ɪnˈvestɪɡeɪt/",
+              "diff": "investigate 是「調查」，拼法與 invest 開頭相同，容易看錯。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Our team will investigate the cause of the delay.",
+                "zh": "我們的團隊會調查延誤的原因。"
+              }
+            },
+            {
+              "word": "invent",
+              "ipa": "/ɪnˈvent/",
+              "diff": "invent 是「發明」，拼法與發音都和 invest 只差一個字母。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "They plan to invent a new tool for testing batteries.",
+                "zh": "他們打算發明一種測試電池的新工具。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "real estate",
+          "type": "phrase",
+          "zh": "房地產；不動產",
+          "en": "land and buildings, or the business of buying and selling them",
+          "note": "指土地與房屋，也可指房地產行業。常見於 real estate agent（房仲）、real estate market（房市）等固定說法，語氣中性。",
+          "pattern": "real estate + N（agent / market / company）",
+          "grammar_note": "real estate 是不可數名詞，不加 s，前面也不加 a；修飾別的名詞時直接放前面，如 real estate agent，不說 real estates agent。",
+          "examples": [
+            {
+              "tag": "簡報",
+              "en": "The real estate market has become much slower this year.",
+              "zh": "今年房地產市場變得慢多了。"
+            },
+            {
+              "tag": "職業",
+              "en": "She works as a real estate agent in downtown Taipei.",
+              "zh": "她在台北市中心擔任房地產經紀人。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please send me the real estate listings near the station.",
+              "zh": "請寄給我車站附近的房地產物件清單。"
+            },
+            {
+              "tag": "投資",
+              "en": "Many investors put their money into real estate for steady income.",
+              "zh": "許多投資人把錢投入房地產以獲得穩定收入。"
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/ˈprɑːpərti/",
+              "diff": "property 可指一棟具體的房產或土地，也可指任何財產；real estate 強調土地與建物整體或行業。",
+              "example": {
+                "en": "The company sold its property in the city center.",
+                "zh": "公司賣掉了市中心的房產。"
+              },
+              "word": "property"
+            },
+            {
+              "ipa": "/ˈhaʊzɪŋ/",
+              "diff": "housing 只指住宅，常用在 housing market、housing prices；real estate 還包含商辦與土地。",
+              "example": {
+                "en": "Housing prices in the area have risen sharply this year.",
+                "zh": "這個地區的房價今年大幅上漲。"
+              },
+              "word": "housing"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "state",
+              "ipa": "/steɪt/",
+              "diff": "state 是「州、狀態」或動詞「陳述」；estate 前面多一個 e，容易看漏。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "Please report the state of the housing market today.",
+                "zh": "請報告今天房市的狀況。"
+              }
+            },
+            {
+              "word": "estimate",
+              "ipa": "/ˈestɪmeɪt/",
+              "diff": "estimate 是「估價、估計」；和 estate 開頭拼法相似，商務上常一起出現在房屋案件中。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "Please send us an estimate for the office renovation.",
+                "zh": "請寄給我們辦公室整修的估價單。"
+              }
+            }
+          ]
         }
       ],
       "prosody": {
