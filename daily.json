@@ -101233,6 +101233,7 @@
               "word": "send",
               "ipa": "/send/",
               "diff": "send 只是寄出或傳送，比較日常；submit 強調正式交出去讓對方審閱或處理。",
+              "zh": "寄送、傳送",
               "kind": [
                 "meaning"
               ],
@@ -101242,15 +101243,42 @@
               }
             },
             {
-              "word": "hand in",
-              "ipa": "/send/",
+              "phrase": "hand in",
               "diff": "hand in 是口語說法，意思接近，但 submit 更適合公文與書面通知。",
+              "zh": "交出、繳交",
               "kind": [
                 "meaning"
               ],
               "example": {
                 "en": "Just hand in the form at the desk when you arrive.",
                 "zh": "到時候把表格交到櫃檯就好。"
+              }
+            },
+            {
+              "word": "summit",
+              "ipa": "/ˈsʌmɪt/",
+              "diff": "summit 是高峰會議或山頂；submit 是提交，兩字只差一個字母、發音也很接近。",
+              "zh": "高峰會議、頂峰",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The CEOs will meet at a summit in Singapore next month.",
+                "zh": "各公司的執行長下個月將在新加坡的高峰會上會面。"
+              }
+            },
+            {
+              "word": "withdraw",
+              "ipa": "/wɪðˈdrɔː/",
+              "diff": "withdraw 是撤回、收回；submit 是交出，兩者動作相反，常用在申請或提案上。",
+              "zh": "撤回、提領",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "You may withdraw your application at any time before the deadline.",
+                "zh": "在截止日期前，你隨時可以撤回你的申請。"
               }
             }
           ],
@@ -102465,6 +102493,7 @@
               "word": "check",
               "ipa": "/tʃek/",
               "diff": "check 比較口語、簡單，隨時都能用；inspection 更正式、更仔細，常有固定的檢查程序。",
+              "zh": "檢查、查看",
               "example": {
                 "en": "Please do a quick check of the stock before you leave.",
                 "zh": "離開前請快速檢查一下庫存。"
@@ -102474,6 +102503,7 @@
               "word": "examination",
               "ipa": "/ɪɡˌzæməˈneɪʃən/",
               "diff": "examination 指更詳細的檢查，也常用於健康檢查與考試；inspection 多用在貨物、設備與場所。",
+              "zh": "詳細檢查、考試",
               "example": {
                 "en": "A full examination of the machine will take two hours.",
                 "zh": "對這台機器做完整檢查要花兩個小時。"
@@ -102485,6 +102515,7 @@
               "word": "inspiration",
               "ipa": "/ˌɪnspəˈreɪʃən/",
               "diff": "inspiration 是靈感、啟發；inspection 是檢查，兩個字開頭和字尾都很像。",
+              "zh": "靈感、啟發",
               "kind": [
                 "spell",
                 "sound"
@@ -102498,12 +102529,27 @@
               "word": "investigation",
               "ipa": "/ɪnˌvestɪˈɡeɪʃən/",
               "diff": "investigation 是針對問題或錯誤找原因的調查；inspection 是例行性的檢查。",
+              "zh": "調查",
               "kind": [
                 "meaning"
               ],
               "example": {
                 "en": "The company began an investigation into the late delivery.",
                 "zh": "公司開始調查這次延遲交貨的原因。"
+              }
+            },
+            {
+              "word": "instruction",
+              "ipa": "/ɪnˈstrʌkʃən/",
+              "diff": "instruction 是指示、使用說明；inspection 是檢查，兩字字形接近、重音位置相同、字尾都念 -ʃən。",
+              "zh": "指示、說明",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Follow the instruction sheet before the factory inspection begins tomorrow.",
+                "zh": "在明天工廠檢查開始前，請照著說明書做。"
               }
             }
           ],
@@ -103832,6 +103878,7 @@
               "word": "creativity",
               "ipa": "/ˌkriːeɪˈtɪvəti/",
               "diff": "creativity 是想出新點子的能力；innovation 是把新點子真的做成新產品或新做法。",
+              "zh": "創造力、創意",
               "example": {
                 "en": "The job requires creativity and strong writing skills.",
                 "zh": "這份工作需要創意與優秀的寫作能力。"
@@ -103840,9 +103887,20 @@
             {
               "phrase": "new idea",
               "diff": "new idea 是白話說法，只說新的想法；innovation 更正式，強調可行且有價值的新做法。",
+              "zh": "新想法、新點子",
               "example": {
                 "en": "Please send me any new idea for reducing our costs.",
                 "zh": "請把任何能降低成本的新想法寄給我。"
+              }
+            },
+            {
+              "word": "breakthrough",
+              "ipa": "/ˈbreɪkθruː/",
+              "diff": "breakthrough 是重大的突破性進展，通常是一次大成果；innovation 範圍較廣，小改良也算。",
+              "zh": "突破、重大進展",
+              "example": {
+                "en": "The new battery was a major breakthrough for our electric products.",
+                "zh": "這款新電池是我們電動產品的一大突破。"
               }
             }
           ],
@@ -103851,6 +103909,7 @@
               "word": "renovation",
               "ipa": "/ˌrɛnəˈveɪʃən/",
               "diff": "renovation 是整修翻新；innovation 是創新，兩個字發音和拼法都很像，只差開頭。",
+              "zh": "整修、翻新",
               "kind": [
                 "spell",
                 "sound"
@@ -103864,6 +103923,7 @@
               "word": "invention",
               "ipa": "/ɪnˈvenʃən/",
               "diff": "invention 是第一次做出的新東西；innovation 是把已有的東西改良成新做法或新產品。",
+              "zh": "發明",
               "kind": [
                 "meaning",
                 "spell"
@@ -103871,6 +103931,19 @@
               "example": {
                 "en": "The invention of the telephone changed business communication forever.",
                 "zh": "電話的發明永遠改變了商業溝通。"
+              }
+            },
+            {
+              "word": "tradition",
+              "ipa": "/trəˈdɪʃən/",
+              "diff": "tradition 是傳統、沿用已久的做法；innovation 是新的做法，兩者意思相反，常放在一起比較。",
+              "zh": "傳統",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Tradition keeps the brand stable, while innovation helps it grow.",
+                "zh": "傳統讓品牌穩定，而創新幫助它成長。"
               }
             }
           ],
@@ -240816,6 +240889,7 @@
               "word": "updated",
               "ipa": "/ʌpˈdeɪtɪd/",
               "diff": "updated 是「更新為最新的」；revised 是「經過修改、訂正的」，不一定是最新資訊。",
+              "zh": "最新的、更新過的",
               "kind": [
                 "meaning"
               ],
@@ -240828,6 +240902,7 @@
               "word": "corrected",
               "ipa": "/kəˈrektɪd/",
               "diff": "corrected 只指改正錯誤；revised 可能是因為需求改變而調整內容。",
+              "zh": "更正過的",
               "kind": [
                 "meaning"
               ],
@@ -240840,6 +240915,7 @@
               "word": "reviewed",
               "ipa": "/rɪˈvjuːd/",
               "diff": "reviewed 是「檢查過、審閱過」，不一定有修改；revised 是「已經改過」。",
+              "zh": "審閱過的",
               "kind": [
                 "spell",
                 "sound"
@@ -240853,6 +240929,7 @@
               "word": "reversed",
               "ipa": "/rɪˈvɜːrst/",
               "diff": "reversed 是「顛倒、撤銷的」；revised 是「修改過的」，兩者拼法與發音很像。",
+              "zh": "顛倒的、被撤銷的",
               "kind": [
                 "spell",
                 "sound"
@@ -240860,6 +240937,33 @@
               "example": {
                 "en": "The reversed decision means we must cancel the order.",
                 "zh": "這項被撤銷的決定表示我們必須取消訂單。"
+              }
+            },
+            {
+              "word": "original",
+              "ipa": "/əˈrɪdʒənəl/",
+              "diff": "original 是最初、未修改的版本；revised 是改過之後的版本，兩者常成對比較。",
+              "zh": "原本的、最初的",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "The revised schedule replaces the original one we sent last week.",
+                "zh": "修訂後的時程取代了我們上週寄出的原始版本。"
+              }
+            },
+            {
+              "word": "advised",
+              "ipa": "/ədˈvaɪzd/",
+              "diff": "advised 是「被建議的、建議了」（advise 的過去式）；revised 是「修改過的」，字形與發音都很接近。",
+              "zh": "建議了、被建議的",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "We were advised to confirm the revised order before Friday.",
+                "zh": "我們被建議在週五前確認修訂後的訂單。"
               }
             }
           ],
