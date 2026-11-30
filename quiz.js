@@ -1,7 +1,7 @@
 /* quiz.js — TOEIC Daily Coach 的「🧪 綜合測驗」（每一篇一個）：🔤 單字測驗（單字＋聽力，本檔）＋ 📖 文章測驗（quizart.js，需在本檔之後載入）
    載入順序：…→ newwords.js → quiz.js → tsl.js → daily.js（函式都是執行時才用到，放前放後都可以）
    依賴（執行時才用到）：daily.js／notes.js 的全域 S／cur／DATA／main／find／idOf／esc／card／btn／render／up／isLib／setVoice／spStop／skStopAll／
-   dnNav／dnToast／dnKey／dnExtraOf／dnLine／dnPri／dnSm／dnChip／dnBackBtn／vplay（單字、英文解釋、例句的 mp3 走詳解頁同一套，沒有檔案就機器發音）
+   splitSentences（timing.js，切原文句子）／skPlay（speak.js，播原文句子）／dnNav／dnToast／dnKey／dnExtraOf／dnLine／dnPri／dnSm／dnChip／dnBackBtn／vplay（單字、英文解釋、例句的 mp3 走詳解頁同一套，沒有檔案就機器發音）
 
    題庫：不寫死，每次打開設定頁時，從「這一篇現在」的詳解資料（核心單字 vocab＋extra_vocab）即時組出來。
      🔤 單字：英文解釋選單字／中文選英文／例句克漏字／詞形／搭配／多義／易混淆／近義／衍生字／相關字／（句子）同義改寫；答完可播整句 mp3
@@ -13,9 +13,9 @@
    紀錄：localStorage 鍵 toeicQuizV1（以 toeic 開頭 → cloud-sync 自動同步）。每筆都有 id、t → 兩台裝置依 id 合併。
      面向：{ id:'w1d1|confirm|col|abc', n:考過幾次, ok:答對幾次, last:最近一次對錯(1/0), t:最後考的時間 }
      一回：{ id:'S|w1d1|<ts>', a:'w1d1', n, ok, t, secs:{ vocab:[對,題], listen:[對,題] } }
-   出題範圍（單字測驗）：全部／📄 文章內／🔍 詳解延伸（每題建立時標 q.scope，由 qzScopeOf 依題型決定；改分類只要改 QZ_ART_KINDS）。
-     📄 文章內＝答案就是文章裡那個字本身：英文解釋→單字、中文→英文、例句克漏字、多義、聽例句選中文、聽解釋選字、核心單字（沒詳解的）的搭配。
-     🔍 詳解延伸＝從詳解往外延伸：詞形、搭配詞、衍生字、近義字、易混淆、相關字、同義改寫、聽詞形、聽音辨字、聽搭配。
+   出題範圍（單字測驗）：全部／📄 文章內／🔍 詳解延伸（每題建立時標 q.scope：有 q.art 記號＝文章內，其餘＝詳解延伸；依「題目內容」判斷，不是依題型名稱）。
+     📄 文章內＝答案的字真的出現在文章裡（qzArtWords），句子只用原文，選項只取文章裡的字／意思：英文解釋→單字、中文→英文、聽解釋選字（這三種只限文章裡的字）、原文克漏字、原文字義、聽原文選字。
+     🔍 詳解延伸＝其他全部：詳解的例句（例句克漏字、聽例句選中文、多義）、詞形、搭配詞、衍生字、近義字、易混淆、相關字、同義改寫、聽詞形、聽音辨字、聽搭配，以及不在文章裡的字。
      範圍只影響「抽哪些題」，作答紀錄的鍵不變；一回紀錄多存 scope。
    偏好（段落勾選、題數、範圍）：qzPrefV1（只存在這台裝置）。 */
 
@@ -98,6 +98,51 @@ function qzDistract(x, ans, pos, type, k, pref, ban) { // 干擾選項：先用 
   return out;
 }
 
+/* ---------- 文章內：只用原文的字和句子 ---------- */
+function qzSents(x) { // 原文句子（切法和 timing 相同，所以有 timing 就能播 mp3 的那一句）；To:／Subject: 等信件標頭不算
+  const p = String(x.passage || ''), tm = qzArr(x.timing);
+  return splitSentences(p).map(([from, to]) => { const t = tm.find(v => v && v.from === from && v.to === to); return Object.assign({ from, to, t: p.slice(from, to) }, t ? { start: t.start, end: t.end, words: t.words, stress: t.stress, acc: t.acc } : {}); })
+    .filter(s => !/^(?:To|From|Subject|Date|Cc|Re)\s*:/i.test(s.t));
+}
+function qzSurf(e, sent) { // 這句裡出現的這個字：原形，或同詞性的詞形變化（不算衍生成別的詞性）
+  const base = qzFind(sent, e.text); if (base) return base;
+  for (const f of qzArr(e.forms)) { if (!f || !f.w || (f.pos && e.pos && f.pos !== e.pos)) continue; const m = qzFind(sent, f.w); if (m) return m; }
+  return null;
+}
+function qzArtWords(x) { // Map：qzKey(字) → 出現在原文裡的字（詳解＋核心單字）
+  const out = new Map(), p = String(x.passage || '');
+  const add = (e, wk) => { if (out.has(qzKey(e.text))) return; const m = qzSurf(e, p); if (m) out.set(qzKey(e.text), { e, wk, w: e.text, surf: m.s, pos: e.pos || '', type: e.type || (/\s/.test(e.text) ? 'phrase' : 'word'), zh: e.zh || '' }); };
+  qzExtras(x).forEach(e => { if (e && e.text && e.type !== 'sentence') add(e, qzKey(e.lemma || e.text)); });
+  const has = new Set(qzExtras(x).flatMap(e => e ? [qzKey(e.lemma || e.text || ''), qzKey(e.text || '')] : []));
+  (x.vocab || []).forEach(v => { if (v && v.word && !has.has(qzKey(v.word))) add({ text: v.word, ipa: v.ipa, pos: v.pos, zh: v.zh, type: /\s/.test(v.word) ? 'phrase' : 'word' }, qzKey(v.word)); });
+  return out;
+}
+function qzArtPick(A, a, field, ban) { // 文章內的干擾選項：只從原文的字裡挑（同類型同詞性 → 同類型 → 其他），不夠就少一個選項，不拿外面的字補
+  const seen = new Set([a.wk, qzKey(a.w)].concat(qzArr(ban).map(qzKey))), L = qzShuf([...A.values()]).filter(o => !seen.has(o.wk) && !seen.has(qzKey(o.w)) && o[field]);
+  const rank = o => (o.type === a.type ? 0 : 2) + (o.pos === a.pos ? 0 : 1);
+  return [...new Set(L.sort((p, q) => rank(p) - rank(q)).map(o => o[field]))].filter(v => v !== a[field]).slice(0, 3);
+}
+function qzArtSent(x) { // 用原文句子出的題：原文克漏字、原文字義、聽原文選字
+  const Q = [], A = qzArtWords(x), S = qzSents(x), list = [...A.values()];
+  const au = s => ({ kind: 'passage', seg: s, fb: s.t });
+  const add = (sec, q) => { q.sec = sec; q.art = 1; q.min = 3; const r = qzMake(q); if (r) Q.push(r); };
+  list.forEach(a => {
+    const e = a.e, why0 = qzWhyWord(e), sim = qzArr(e.similar).map(v => v && (v.phrase || v.word));
+    S.forEach(s => {
+      if (skWcQz(s.t) < 4) return;
+      const m = qzSurf(e, s.t); if (!m) return;
+      const here = list.filter(o => qzSurf(o.e, s.t)).map(o => o.w), base = 'ps|' + qzH(s.t), h = qzH(s.t); // 同一句原文一回只出一次，避免前一題洩漏答案
+      const up = m.from === 0, ds = qzArtPick(A, Object.assign({}, a, { surf: m.s }), 'surf', here.concat(sim));
+      add('vocab', { key: `${a.wk}|pc|${h}`, w: a.wk, base, kind: '原文克漏字', sentAu: au(s), stem: qzStemCloze(qzBlankAt(s.t, m.from, m.to), '文章原句'), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, why: `<p>${esc(s.t)}</p>${why0}` });
+      add('listen', { key: `${a.wk}|pl|${h}`, w: a.wk, base, kind: '聽原文選字', au: au(s), stem: '<p class="text-lg leading-relaxed">🎧 聽文章裡的一句話，選出這句有出現的單字／片語。</p>', ans: a.w, ds: qzArtPick(A, a, 'w', here), why: `<p>${esc(s.t)}</p>${why0}` });
+      const sn = qzArr(e.senses).find(v => v && v.in_passage && v.zh);
+      if (sn) add('vocab', { key: `${a.wk}|ps|${h}`, w: a.wk, base, kind: '原文字義', sentAu: au(s), stem: `<p class="text-xs text-slate-500 mb-1">文章這句話裡的 <b>${esc(m.s)}</b> 是什麼意思？</p><p class="text-lg leading-relaxed">${esc(s.t)}</p>`, stemAu: au(s), ans: sn.zh, ds: qzArtPick(A, Object.assign({}, a, { zh: sn.zh }), 'zh', here), why: `${sn.en ? `<p class="text-slate-500">${esc(sn.en)}</p>` : ''}${why0}` });
+    });
+  });
+  return Q;
+}
+const skWcQz = t => (String(t).match(/\S*[A-Za-z0-9]\S*/g) || []).length;
+
 /* ---------- 做一題 ---------- */
 function qzMake(o) {
   const ans = String(o.ans), seen = new Set([ans.toLowerCase()]), ds = [];
@@ -106,7 +151,7 @@ function qzMake(o) {
   let opts = [{ t: ans, c: 1 }].concat(ds.map(t => ({ t })));
   if (!o.fixed) opts = qzShuf(opts);
   if (o.optAu) opts.forEach(p => { p.au = { kind: 'vplay', text: p.t, suf: '', fb: p.t }; });
-  return { key: o.key, sec: o.sec, kind: o.kind, w: o.w || '', cap: o.cap || QZ_WORD_CAP, base: o.base || '', stem: o.stem, stemAu: o.stemAu || null, au: o.au || null, opts, ans: opts.findIndex(p => p.c), why: o.why || '', sentAu: o.sentAu || null };
+  return { key: o.key, art: o.art ? 1 : 0, sec: o.sec, kind: o.kind, w: o.w || '', cap: o.cap || QZ_WORD_CAP, base: o.base || '', stem: o.stem, stemAu: o.stemAu || null, au: o.au || null, opts, ans: opts.findIndex(p => p.c), why: o.why || '', sentAu: o.sentAu || null };
 }
 const qzWhyWord = e => `<p><b>${esc(e.text)}</b>${e.ipa ? ` <span class="text-slate-400">${esc(e.ipa)}</span>` : ''}${e.pos ? ' ' + esc(e.pos) : ''}${e.zh ? ' — ' + esc(e.zh) : ''}</p>${e.en ? `<p class="text-slate-500">${esc(e.en)}</p>` : ''}`;
 const qzStemCloze = (sent, hint) => `<p class="text-lg leading-relaxed">${esc(sent).replace(qzBlankStr, '<span class="inline-block min-w-[4rem] border-b-2 border-indigo-500 text-center text-indigo-500">？</span>')}</p>${hint ? `<p class="text-xs text-slate-400 mt-1">${hint}</p>` : ''}`;
@@ -114,6 +159,7 @@ const qzStemCloze = (sent, hint) => `<p class="text-lg leading-relaxed">${esc(se
 /* ===== 🔤 單字 ===== */
 function qzVocab(x) {
   const Q = [], add = q => { if (q) { q.sec = 'vocab'; Q.push(qzMake(q)); } };
+  const A = qzArtWords(x);
   const extras = qzExtras(x), has = new Set(extras.map(e => qzKey(e.lemma || e.text)).concat(extras.map(e => qzKey(e.text))));
   const SW = o => qzArr(o).map(v => v && (v.word || v.phrase || v.w)).filter(Boolean);
   const PREPS = ['by', 'to', 'for', 'of', 'on', 'in', 'at', 'with', 'from', 'about', 'into', 'as', 'over', 'under', 'through', 'after', 'before', 'within'];
@@ -126,7 +172,7 @@ function qzVocab(x) {
   extras.forEach(e => {
     if (!e || !e.text) return;
     const aid = idOf(x), wk = qzKey(e.lemma || e.text), id = (suf) => `${wk}|${suf}`, T = e.text, ph = e.type === 'phrase', pos = e.pos || '';
-    const why0 = qzWhyWord(e);
+    const why0 = qzWhyWord(e), a = A.get(qzKey(T)); // a 有值＝這個字出現在原文 → 定義題算「文章內」，選項只用原文的字
     if (e.type === 'sentence') { // 句子：同義改寫
       const pp = qzArr(e.paraphrase)[0]; if (!pp || !pp.en) return;
       const others = extras.filter(o => o !== e && o.type === 'sentence').flatMap(o => [qzArr(o.paraphrase)[0] && qzArr(o.paraphrase)[0].en, o.text]).filter(Boolean);
@@ -136,9 +182,9 @@ function qzVocab(x) {
     const conf = SW(e.confusable), sim = SW(e.similar), fam = SW(e.family);
     const sameTy = a => a.filter(s => /\s/.test(s) === ph);
     /* 英文解釋選單字（可播解釋、可播每個候選字） */
-    if (e.en) add({ key: id('en'), w: wk, kind: '英文解釋 → 單字', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-lg leading-relaxed">${esc(qzMask(e.en, T))}</p>`, stemAu: { kind: 'vplay', text: T, suf: '_en', fb: e.en }, ans: T, ds: qzDistract(x, T, pos, e.type, 3, sameTy(conf.concat(sim, fam))), optAu: true, why: why0 });
+    if (e.en) add({ key: id('en'), w: wk, kind: '英文解釋 → 單字', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-lg leading-relaxed">${esc(qzMask(e.en, T))}</p>`, stemAu: { kind: 'vplay', text: T, suf: '_en', fb: e.en }, ans: T, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, T, pos, e.type, 3, sameTy(conf.concat(sim, fam))), optAu: true, why: why0 });
     /* 中文選英文 */
-    if (e.zh) add({ key: id('zh'), w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-xl font-bold">${esc(e.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: T, ds: qzDistract(x, T, pos, e.type, 3, sameTy(conf)), optAu: true, why: why0 });
+    if (e.zh) add({ key: id('zh'), w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-xl font-bold">${esc(e.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: T, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, T, pos, e.type, 3, sameTy(conf)), optAu: true, why: why0 });
     /* 例句：原形 → 克漏字；出現的是屈折形 → 詞形題 */
     qzArr(e.examples).slice(0, 8).forEach((ex, ei) => {
       if (!ex || !ex.en) return;
@@ -190,8 +236,8 @@ function qzVocab(x) {
   /* 核心單字（vocab）：沒有詳解的才補 */
   (x.vocab || []).forEach(v => {
     if (!v || !v.word || has.has(qzKey(v.word))) return;
-    const wk = qzKey(v.word), pos = v.pos || '';
-    if (v.zh) add({ key: `${wk}|zh`, w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字的意思是：</p><p class="text-xl font-bold">${esc(v.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: v.word, ds: qzDistract(x, v.word, pos, 'word', 3), optAu: true, why: `<p><b>${esc(v.word)}</b> ${esc(v.ipa || '')} ${esc(pos)} — ${esc(v.zh || '')}</p>${v.col ? `<p class="text-slate-500">${esc(v.col)}</p>` : ''}` });
+    const wk = qzKey(v.word), pos = v.pos || '', a = A.get(wk);
+    if (v.zh) add({ key: `${wk}|zh`, w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字的意思是：</p><p class="text-xl font-bold">${esc(v.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: v.word, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, v.word, pos, 'word', 3), optAu: true, why: `<p><b>${esc(v.word)}</b> ${esc(v.ipa || '')} ${esc(pos)} — ${esc(v.zh || '')}</p>${v.col ? `<p class="text-slate-500">${esc(v.col)}</p>` : ''}` });
     const seg = String(v.col || '').split('/')[0].trim(), m = seg && qzFind(seg, v.word);
     if (m) { const up = m.from === 0, ds = qzDistract(x, m.s, pos, 'word', 3); add({ key: `${wk}|vc`, w: wk, kind: '搭配詞', stem: qzStemCloze(qzBlankAt(seg, m.from, m.to), (v.zh ? esc(v.zh) : '')), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(v.col)}</p><p class="text-slate-500">${esc(v.word)} ${esc(pos)} ${esc(v.zh || '')}</p>` }); }
   });
@@ -216,6 +262,7 @@ function qzListen(x) {
   const extras = qzExtras(x).filter(e => e && e.text && e.type !== 'sentence');
   const vp = (T, suf, fb) => ({ kind: 'vplay', text: T, suf, fb }); // 詳解頁同一套檔名：vocab/<字><後綴>.mp3，沒有檔案就機器發音
   const stemOf = t => `<p class="text-lg leading-relaxed">🎧 ${t}</p>`;
+  const A = qzArtWords(x);
   const allZh = extras.flatMap(o => qzArr(o.examples).map(z => z && z.zh)).filter(Boolean);
   const allCol = extras.flatMap(o => qzArr(o.collocations).map(c => c && c.phrase)).filter(Boolean);
   const SB = ['sound', 'spell'];
@@ -253,7 +300,7 @@ function qzListen(x) {
     if (e.en) {
       const conf = qzArr(e.confusable).map(c => c && (c.word || c.phrase)), sim = qzArr(e.similar).map(c => c && (c.phrase || c.word)), fam = qzArr(e.family).map(c => c && c.w), tyOk = a => a.filter(s => s && /\s/.test(s) === ph);
       add({ key: id('le'), w: wk, kind: '聽解釋選字', au: vp(T, '_en', e.en), stem: stemOf('聽英文解釋，選出它說的單字／片語。'),
-        ans: T, ds: qzDistract(x, T, pos, e.type, 3, tyOk(conf.concat(sim, fam))), optAu: true, why: qzWhyWord(e) });
+        ans: T, art: A.get(qzKey(T)), min: A.has(qzKey(T)) ? 3 : 4, ds: A.has(qzKey(T)) ? qzArtPick(A, A.get(qzKey(T)), 'w') : qzDistract(x, T, pos, e.type, 3, tyOk(conf.concat(sim, fam))), optAu: true, why: qzWhyWord(e) });
     }
     /* ⑤ 聽搭配：播搭配例句，選句子裡用到的搭配 */
     qzArr(e.collocations).forEach((c, ci) => {
@@ -266,16 +313,15 @@ function qzListen(x) {
   return Q.filter(Boolean);
 }
 function qzBuild(x) {
-  const aid = idOf(x), Q = [].concat(qzVocab(x), qzListen(x)), seen = new Map();
+  const aid = idOf(x), Q = [].concat(qzVocab(x), qzListen(x), qzArtSent(x)), seen = new Map();
   Q.filter(Boolean).forEach(q => { q.key = aid + '|' + q.key; q.scope = qzScopeOf(q); if (!seen.has(q.key)) seen.set(q.key, q); });
   return [...seen.values()];
 }
 
 /* ===== 出題範圍：全部／文章內／詳解延伸 ===== */
 const QZ_SCOPES = [['all', '全部'], ['art', '📄 文章內'], ['ext', '🔍 詳解延伸']];
-const QZ_SCOPE_DESC = { all: '文章內 ＋ 詳解延伸，全部題型都會出。', art: '答案就是文章裡那個字本身：英文解釋、中文、例句克漏字、多義，以及聽例句、聽英文解釋。', ext: '從詳解往外延伸：詞形、搭配、衍生字、相關字、近義、易混淆、同義改寫，以及聽詞形、聽音辨字、聽搭配。' };
-const QZ_ART_KINDS = new Set(['英文解釋 → 單字', '中文 → 英文', '例句克漏字', '多義', '聽例句選中文', '聽解釋選字']); // 其餘題型一律算「詳解延伸」
-const qzScopeOf = q => (QZ_ART_KINDS.has(q.kind) || /\|vc$/.test(q.key)) ? 'art' : 'ext'; // |vc＝核心單字（沒詳解的）的搭配，屬於文章裡的字
+const QZ_SCOPE_DESC = { all: '文章內 ＋ 詳解延伸，全部題型都會出。', art: '只考出現在文章裡的字，句子只用文章原句，選項也只取文章裡的字／意思：原文克漏字、原文字義、聽原文選字，以及英文解釋、中文、聽英文解釋。', ext: '文章以外的詳解內容：詳解例句（克漏字、多義、聽例句）、詞形、搭配、衍生字、相關字、近義、易混淆、同義改寫、聽詞形、聽音辨字、聽搭配，以及不在文章裡的字。' };
+const qzScopeOf = q => q.art ? 'art' : 'ext'; // 只有建題時確認「內容出自原文」的題目才標 art；新題型預設算詳解延伸
 const qzScoped = pool => QZ.scope === 'all' ? pool : pool.filter(q => q.scope === QZ.scope);
 
 /* ===== 選題：每個段落 70% 沒考過／25% 答錯過／5% 答對過 ===== */
@@ -352,14 +398,19 @@ function qzSelect(pool, secs, n) {
 let QT = 0;
 function qzStopAudio() { QT++; try { if (typeof qmCancel === 'function') qmCancel(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); } catch (e) {} }
 function qzTts(text) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text)); if (typeof setVoice === 'function') setVoice(u); else u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { dnToast('這個瀏覽器不支援語音朗讀'); } }
+function qzPlayPassage(sp) { // 原文的一句：有 timing 播文章 mp3 的那一段，沒有就機器發音
+  if (typeof skPlay === 'function') skPlay(QZ.x, sp.seg, 'qz' + sp.seg.from); else qzTts(sp.fb);
+}
 function qzPlay() { // 聽力題的「▶ 播放」：用詳解頁同一套 mp3（單字、英文解釋、例句、搭配例句），沒有檔案就機器發音
   const q = QZ.qs[QZ.i], sp = q && q.au; if (!sp) return;
-  qzStopAudio(); if (typeof vplay === 'function') vplay(QZ.a, sp.text, sp.suf, sp.fb); else qzTts(sp.fb || sp.text);
+  qzStopAudio(); if (sp.kind === 'passage') return qzPlayPassage(sp);
+  if (typeof vplay === 'function') vplay(QZ.a, sp.text, sp.suf, sp.fb); else qzTts(sp.fb || sp.text);
 }
 function qzSay(which, q) { // q 省略＝目前這一題（結果頁會指定那一題）
   q = q || QZ.qs[QZ.i]; if (!q) return;
   const sp = which === 's' ? q.stemAu : which === 'f' ? q.sentAu : which === 'a' ? q.au : (q.opts[which] && q.opts[which].au); if (!sp) return;
   qzStopAudio();
+  if (sp.kind === 'passage') return qzPlayPassage(sp);
   if (sp.kind === 'vplay' && typeof vplay === 'function') vplay(QZ.a, sp.text, sp.suf, sp.fb); else qzTts(sp.text);
 }
 const qzSpk = (arg, cls, ri) => `<button type="button" onclick="event.stopPropagation();qzSay(${arg}${ri == null ? '' : ',QZ.res[' + ri + '].q'})" class="${cls || 'text-slate-400 hover:text-indigo-600 text-lg shrink-0'}" aria-label="發音">🔊</button>`;
@@ -380,7 +431,7 @@ function qzRender() {
   if (QZ.st === 'run') return qzRun(); if (QZ.st === 'result') return qzResult(); qzSetup();
 }
 const qzHead = (t, back) => `<header class="mb-4 flex items-center justify-between gap-2"><div><h2 class="text-xl md:text-2xl font-bold">🧪 綜合測驗</h2><p class="text-xs text-slate-500 mt-0.5">${esc(t)}</p></div>${back || dnBackBtn()}</header>`;
-const qzTabs = () => `<div class="flex gap-2 mb-4">${[['word', '🔤 單字測驗'], ['art', '📖 文章測驗']].map(([k, t]) => `<button onclick="qzPart('${k}')" class="${btn} flex-1 ${QZ.part === k ? dnPri : dnLine}">${t}</button>`).join('')}</div>`;
+const qzTabs = () => `<div class="flex gap-2 mb-2">${[['word', '🔤 單字測驗'], ['art', '📖 文章測驗']].map(([k, t]) => `<button onclick="qzPart('${k}')" class="${btn} flex-1 ${QZ.part === k ? dnPri : dnLine}">${t}</button>`).join('')}</div><div class="flex justify-end mb-3"><button onclick="qzDownRecs(this)" class="${btn} ${dnLine} !py-1.5 text-xs">⬇️ 下載測驗紀錄</button></div>`;
 function qzPart(k) { if (QZ.part === k) return; qzStopAudio(); QZ.part = k; qzPrefSave(); if (typeof qaReset === 'function') qaReset(); QZ.st = 'setup'; qzRender(); window.scrollTo({ top: 0 }); }
 function qzSetup() {
   if (QZ.part === 'art' && typeof qaRender === 'function') return qaRender();
@@ -390,24 +441,24 @@ function qzSetup() {
   pool.forEach(q => { st[q.sec][qzBucketOf(rm, q)]++; });
   const tot = k => st[k].never + st[k].wrong + st[k].right, on = QZ_SECS.filter(s => QZ.sec[s[0]]), avail = on.reduce((a, s) => a + tot(s[0]), 0), n = avail ? qzSelect(pool, QZ.sec, QZ.n).length : 0; // 試抽一次，算出實際會出幾題（有些題共用同一句，會互斥）
   const l = qzLast(QZ.a);
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + qzTabs() + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">出題範圍</p><div class="flex flex-wrap gap-2">${QZ_SCOPES.map(([k, nm]) => `<button onclick="qzSetScope('${k}')" class="${dnSm} ${QZ.scope === k ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${nm}（${cnt[k]}）</button>`).join('')}</div><p class="text-xs text-slate-400 mt-1.5 mb-4">${QZ_SCOPE_DESC[QZ.scope]}</p><p class="text-sm font-bold mb-2">測驗項目</p><div class="space-y-2">${QZ_SECS.map(([k, ic, nm]) => `<label class="flex items-start gap-3 rounded-lg border ${QZ.sec[k] ? 'border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800'} p-3 cursor-pointer"><input type="checkbox" ${QZ.sec[k] ? 'checked' : ''} ${tot(k) ? '' : 'disabled'} onchange="qzToggle('${k}')" class="mt-1"><span class="flex-1"><b>${ic} ${nm}</b> <span class="text-xs text-slate-500">${tot(k) ? `題庫 ${tot(k)} 題：沒考過 ${st[k].never}・答錯過 ${st[k].wrong}・答對過 ${st[k].right}` : '這篇沒有可出的題'}</span><span class="block text-xs text-slate-400">${{ listen: '聽例句選中文、聽詞形、聽音辨字、聽英文解釋選字、聽搭配（題幹只能聽，答完才顯示文字）', vocab: '英文解釋、中文、例句克漏字、詞形、搭配、多義、易混淆、近義、衍生字' }[k]}</span></span></label>`).join('')}</div>
+  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + qzTabs() + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">出題範圍</p><div class="flex flex-wrap gap-2">${QZ_SCOPES.map(([k, nm]) => `<button onclick="qzSetScope('${k}')" class="${dnSm} ${QZ.scope === k ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${nm}（${cnt[k]}）</button>`).join('')}</div><p class="text-xs text-slate-400 mt-1.5 mb-4">${QZ_SCOPE_DESC[QZ.scope]}</p><p class="text-sm font-bold mb-2">測驗項目</p><div class="space-y-2">${QZ_SECS.map(([k, ic, nm]) => `<label class="flex items-start gap-3 rounded-lg border ${QZ.sec[k] ? 'border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800'} p-3 cursor-pointer"><input type="checkbox" ${QZ.sec[k] ? 'checked' : ''} ${tot(k) ? '' : 'disabled'} onchange="qzToggle('${k}')" class="mt-1"><span class="flex-1"><b>${ic} ${nm}</b> <span class="text-xs text-slate-500">${tot(k) ? `題庫 ${tot(k)} 題：沒考過 ${st[k].never}・答錯過 ${st[k].wrong}・答對過 ${st[k].right}` : '這篇沒有可出的題'}</span><span class="block text-xs text-slate-400">${{ listen: '聽原文選字、聽例句選中文、聽詞形、聽音辨字、聽英文解釋選字、聽搭配（題幹只能聽，答完才顯示文字）', vocab: '英文解釋、中文、原文克漏字、原文字義、例句克漏字、詞形、搭配、多義、易混淆、近義、衍生字' }[k]}</span></span></label>`).join('')}</div>
     <div class="flex flex-wrap gap-2 mt-3"><button onclick="qzPreset('all')" class="${dnSm}">全部</button><button onclick="qzPreset('vocab')" class="${dnSm}">只考單字</button><button onclick="qzPreset('listen')" class="${dnSm}">只考聽力</button><button onclick="qzShowInfo()" class="${dnSm} ml-auto">📋 資料（給 AI）</button></div>
     <div class="flex flex-wrap items-center gap-2 mt-4 text-sm"><span>題數</span>${[10, 15, 20].map(v => `<button onclick="qzSetN(${v})" class="${dnSm} ${QZ.n === v ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${v}</button>`).join('')}<span class="text-xs text-slate-500">約 ${Math.max(1, Math.round(n * 0.7))} 分鐘</span></div>
     <p class="text-xs text-slate-500 mt-3 leading-relaxed">每個項目的題目：約 70% 沒考過的、25% 答錯過的、5% 答對過的；某一類不夠就依序補（沒考過 → 答錯過 → 最久沒考的答對題）。每個字這一回隨機問 1–3 題，再跳到別的字，相鄰題盡量不重複同一個字或題型。${l ? `<br>最近一次：${Math.round(l.ok / l.n * 100)}%（${l.ok}/${l.n}），${new Date(l.t).toLocaleString('zh-TW', { hour12: false })}` : ''}</p>
     <button onclick="qzStart()" ${avail ? '' : 'disabled'} class="${btn} ${dnPri} w-full mt-4 disabled:opacity-40">開始（${n} 題）</button></div>`;
 }
-/* ===== 資料頁：之後要請 AI 增修綜合測驗時，需要提供哪些檔案＋可一鍵複製的說明 ===== */
+/* ===== 資料頁：之後要請 AI 增修綜合測驗時，需要提供哪些檔案（按鈕＝下載檔案）＋給 AI 的說明（可下載或複製） ===== */
 /* 注意：修改綜合測驗後，要同步檢查這份說明（QZ_AI_TEXT）和下面的 QZ_FILES 是否需要更新，才不會誤導下一位 AI */
 const QZ_AI_TEXT = [
   '【TOEIC Daily Coach — 綜合測驗（quiz.js）修改說明】',
-  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 借用它的函式）、daily.js、notes.js、daily.html，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
+  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 與原文句子播放借用它的函式）、daily.js、notes.js、daily.html、timing.js，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
   '',
   '■ 單字測驗的範圍：只考「單字」與「聽力」（聽力＝只用單字詳解內容出題，每題都有現成 mp3）。閱讀／文法的出題已移除；文章內容的出題改由「文章測驗」負責（見下一條）。',
   '■ 文章測驗（quizart.js，狀態物件 QA）：綜合測驗分「單字測驗」（quiz.js）與「文章測驗」（quizart.js）兩個分頁（QZ.part：word／art）；文章測驗再分 A／B／C 三種（QA.mode，存在 qzPrefV1）。A 文章克漏字：整篇文章（超過約 170 字依段落／句子分頁）隨機挖空單字／片語／詞形，來源是該篇 vocab＋extra_vocab，不足時補「別篇詳解的字剛好出現在這篇」；下方球標池＝答案＋約 50% 干擾字（取易混淆、詞形、同詞性，近義字不當干擾）；點空格→點球標填入，點已填的空格球標回池，交卷後逐空顯示對錯與詳解。B 口說挖空：整篇顯示，部分句子（一句最多一個空格）挖掉一個字或片語，點句子→🎤把整句念出來，語音辨識後用 speak.js 的 skCompare 逐字比對；空格題算對＝空格字念對且整句 ≥ 80%（SK_PASS）；有 💡 提示。C 跟讀：一次一句、隨機，🔊 用 skPlay 播 mp3 的那一句（最多 3 次）→🎤 跟讀→評分，可重念、可遮住文字。B、C 的句子清單用 speak.js 的 skBuild（和語音練習頁同一份）。選空格／選句子都依 沒考過 70／答錯（句子＝上次沒到 80）25／答對 5。紀錄與單字測驗同存 toeicQuizV1：A 空格鍵＝文章id|字|az|雜湊，B 空格鍵＝文章id|字|sb|雜湊，句子（B、C 共用）＝文章id|ss|句子雜湊（多存 p 最近分數、b 最佳分數）；一回總成績鍵＝A|文章id|時間（mode：az／sb／ss；不影響「✓ 已通過」）。B、C 的麥克風是 quizart.js 自己的小型辨識器（QM），不走 speak.js 的 SK 錄音流程；speak.js 的「常駐麥克風定時釋放」多了一個條件 !(qaNeedMic())，口說測驗進行中不放掉。借用 quiz.js 的 qzRecord／qzDistract／qzWhyWord／qzHead／qzTabs 等，所以 quizart.js 要在 quiz.js 之後載入，B／C 還需要 speak.js。',
-  '■ 出題範圍（單字測驗設定頁最上方）：全部／📄 文章內／🔍 詳解延伸（QZ.scope，存在 qzPrefV1）。每題建立時由 qzScopeOf 標 q.scope：QZ_ART_KINDS 裡的題型（英文解釋→單字、中文→英文、例句克漏字、多義、聽例句選中文、聽解釋選字）＋核心單字搭配（key 以 |vc 結尾）算文章內，其餘（詞形、搭配詞、衍生字、近義字、易混淆、相關字、同義改寫、聽詞形、聽音辨字、聽搭配）算詳解延伸；新增題型時要決定它屬於哪一邊。範圍只影響抽題（qzScoped），題目紀錄鍵不變；一回紀錄多存 scope。',
+  '■ 出題範圍（單字測驗設定頁最上方）：全部／📄 文章內／🔍 詳解延伸（QZ.scope，存在 qzPrefV1）。依題目內容判斷：建題時確認出自原文才設 art 記號（qzScopeOf：有 art＝文章內，否則＝詳解延伸）。文章內規則：答案的字（原形或同詞性詞形）要出現在 passage（qzArtWords）；句子只用原文（qzSents，用 timing.js 的 splitSentences，略過 To:／Subject: 標頭）；干擾選項只取原文的字或其中文（qzArtPick，不足時只出 3 個選項，不拿文章外的字補）。文章內題型：原文克漏字、原文字義（詳解 senses 標 in_passage 的字）、聽原文選字（用 speak.js 的 skPlay 播原文那一句），以及原文字的英文解釋→單字、中文→英文、聽解釋選字（解釋與中文取自詳解）。同一句原文一回只出一題（base）。詳解例句的例句克漏字／聽例句選中文／多義、其他延伸題型、不在文章裡的字都算詳解延伸。範圍只影響抽題（qzScoped，先篩範圍再依紀錄分類），所以詳解延伸答錯的題不會進文章內；一回紀錄多存 scope。新增題型預設算詳解延伸。',
   '■ 單字測驗題庫：每次開測驗時，從該篇「當下」的資料（核心單字 + extra_vocab 詳解）即時產生；新增單字只要有詳解就自動進題庫。',
   '■ 選題：各項目依 70% 沒考過 / 25% 答錯過 / 5% 答對過；不足時依 沒考過→答錯→答對（最久沒考的先）補。每個字每回隨機 1–3 題再換字，相鄰題避免同字、同題型。題數可選 10/15/20（約 10 分鐘）。',
-  '■ 記錄：localStorage「toeicQuizV1」（跨裝置雲端同步，key 以 toeic 開頭）；題目 key＝「文章id|單字|題型|hash」；偏好在「qzPrefV1」（僅本機）。通過門檻 80%，通過後入口卡顯示「✓ 已通過」。',
+  '■ 記錄：localStorage「toeicQuizV1」（跨裝置雲端同步，key 以 toeic 開頭）；題目 key＝「文章id|單字|題型|hash」（原文題：pc 克漏字、ps 字義、pl 聽原文）；偏好在「qzPrefV1」（僅本機）。分頁下方的「⬇️ 下載測驗紀錄」（qzDownRecs）把全部紀錄存成 JSON 檔（只有匯出，沒有匯入）。通過門檻 80%，通過後入口卡顯示「✓ 已通過」。',
   '■ 音檔：用 notes.js 的 vplay(qid, text, suf, fallback)；檔案 audio/daily/vocab/<slug(text)><suf>.mp3。suf：_en 英文解釋；_e{i} 例句；_c{i} 搭配例句；_fx{i} 詞形例句；_s{i} 多義例句；_cf{i} 易混淆例句；_sx{i} 近義例句；_mx{i} 相關字例句；_dx{i} 衍生字例句；空字串＝單字本身。',
   '■ 接點：daily.js 的 qzEntry(x)（入口卡，位於「語音練習」下方）、render 的 V map 的 quiz、離開頁面時呼叫 qzStopAudio()；notes.js 的 dnUp 把 quiz 視為子頁（返回鍵）。',
   '■ 改檔注意：原檔是 CRLF 換行（notes.js 有 12 行是 LF），請保留原換行，不要整檔轉換；請直接回傳「完整檔案」供我覆蓋。介面為繁體中文、Tailwind、純前端靜態網站。',
@@ -420,23 +471,19 @@ const QZ_FILES = [
   ['daily.js', '綜合測驗有三個地方接在這裡：入口卡片（qzEntry）、頁面登記（quiz）、離開頁面時停止播放。', 1, ['daily.js']],
   ['notes.js', '裡面有 quiz.js 用到的 vplay（播 mp3）、dnKey、dnExtraOf 等函式，還有返回鍵對 quiz 頁的處理。', 1, ['notes.js']],
   ['daily.html', '要看 quiz.js 的載入順序。', 1, ['daily.html']],
-  ['daily.json 的一小段', '只貼一篇有 extra_vocab 的文章（例如 W1D1）即可，整個檔案太大不需要。複製的是目前這一篇（extra_vocab 只取前 5 筆）。', 1, 'json'],
-  ['單字詳解 AI 提示檔', '說明每個詳解欄位的意思，AI 才知道能出哪些題型。複製的是目前這一篇第 1 個核心單字的提示詞（含完整欄位規則）。', 1, 'prompt'],
+  ['timing.js', '「文章內」的原文題用它的 splitSentences 切句子（和 timing 的切法一致，才能播到 mp3 的同一句）。', 1, ['timing.js']],
+  ['daily.json 的一小段', '只貼一篇有 extra_vocab 的文章（例如 W1D1）即可，整個檔案太大不需要。內容是目前這一篇（extra_vocab 只取前 5 筆）。', 1, 'json'],
+  ['單字詳解 AI 提示檔', '說明每個詳解欄位的意思，AI 才知道能出哪些題型。內容是目前這一篇第 1 個核心單字的提示詞（含完整欄位規則）。', 1, 'prompt'],
   ['pron.js', '詳解頁的「發音練習」；只有改 B／C 的麥克風流程、想參考它時才需要。', 0, ['pron.js']],
-  ['audio.js、timing.js', '只有要改音檔命名或時間軸時才需要。', 0, ['audio.js', 'timing.js']]
+  ['audio.js', '只有要改音檔命名時才需要。', 0, ['audio.js']]
 ];
 function qzShowInfo() { QZ.st = 'info'; qzInfo(); window.scrollTo({ top: 0 }); }
 function qzInfoBack() { QZ.st = 'setup'; qzSetup(); }
 function qzInfo() {
   const back = `<button onclick="qzInfoBack()" class="${btn}">← 返回</button>`;
   main.innerHTML = qzHead('要請 AI 增修綜合測驗時，請提供這些資料', back)
-    + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">① 需要提供的檔案</p><ul class="space-y-2 text-sm">${QZ_FILES.map((f, i) => `<li class="flex items-start gap-2"><span class="shrink-0">${f[2] ? '✅' : '➕'}</span><span class="flex-1 min-w-0"><b>${esc(f[0])}</b>${f[2] ? '' : ' <span class="text-xs text-slate-400">（視需求）</span>'}<br><span class="text-xs text-slate-500">${esc(f[1])}</span></span><button onclick="qzCopyFile(this,${i})" class="${btn} ${dnLine} !py-1 !px-2 text-xs shrink-0">📋 複製</button></li>`).join('')}</ul></div>`
-    + `<div class="${card} p-4 mb-4"><div class="flex items-center justify-between gap-2 mb-2"><p class="text-sm font-bold">② 一鍵複製：貼給 AI 的說明</p><button onclick="qzCopyInfo(this)" class="${btn} ${dnPri}">📋 複製</button></div><textarea id="qzAiText" readonly rows="14" class="w-full text-xs leading-relaxed rounded-lg border border-slate-200 dark:border-slate-800 bg-transparent p-2" onclick="this.select()">${esc(QZ_AI_TEXT)}</textarea><p class="text-xs text-slate-500 mt-2">貼上說明後，再把①的檔案一起附上即可。</p></div>`;
-}
-async function qzClip(t) { // 先用 clipboard API；不行（例如非 https）就用暫時的 textarea＋execCommand
-  if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(t); return true; } catch (e) {} }
-  const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select();
-  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+    + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">① 需要提供的檔案</p><ul class="space-y-2 text-sm">${QZ_FILES.map((f, i) => `<li class="flex items-start gap-2"><span class="shrink-0">${f[2] ? '✅' : '➕'}</span><span class="flex-1 min-w-0"><b>${esc(f[0])}</b>${f[2] ? '' : ' <span class="text-xs text-slate-400">（視需求）</span>'}<br><span class="text-xs text-slate-500">${esc(f[1])}</span></span><button onclick="qzDownFile(this,${i})" class="${btn} ${dnLine} !py-1 !px-2 text-xs shrink-0">⬇️ 下載</button></li>`).join('')}</ul></div>`
+    + `<div class="${card} p-4 mb-4"><div class="flex items-center justify-between gap-2 mb-2"><p class="text-sm font-bold">② 給 AI 的說明</p><div class="flex gap-2 shrink-0"><button onclick="qzDownInfo(this)" class="${btn} ${dnPri}">⬇️ 下載</button><button onclick="qzCopyInfo(this)" class="${btn} ${dnLine}">📋 複製</button></div></div><textarea id="qzAiText" readonly rows="14" class="w-full text-xs leading-relaxed rounded-lg border border-slate-200 dark:border-slate-800 bg-transparent p-2" onclick="this.select()">${esc(QZ_AI_TEXT)}</textarea><p class="text-xs text-slate-500 mt-2">把這份說明和①下載的檔案一起附給 AI 即可。</p></div>`;
 }
 function qzJsonSample() { // daily.json 的一小段：目前這一篇，extra_vocab 只留前 5 筆
   const x = QZ.x; if (!x) return '';
@@ -444,22 +491,32 @@ function qzJsonSample() { // daily.json 的一小段：目前這一篇，extra_v
   const ev = Array.isArray(o.extra_vocab) ? o.extra_vocab : [], n = ev.length; o.extra_vocab = ev.slice(0, 5);
   return `【daily.json 的一小段：${idOf(x)}（extra_vocab 共 ${n} 筆，這裡只附前 ${o.extra_vocab.length} 筆）】\n` + JSON.stringify(o, null, 2);
 }
-async function qzFileText(f) {
-  if (f === 'json') return qzJsonSample();
-  if (f === 'prompt') { const x = QZ.x, v = x && (x.vocab || [])[0]; return v ? dnTempPrompt(idOf(x), [v]) : ''; }
-  const out = [];
-  for (const name of f) { const r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw new Error(name); out.push(`【檔案：${name}】\n` + await r.text()); }
-  return out.join('\n\n');
+function qzSave(name, blob) { // 下載成檔案
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-async function qzCopyFile(b, i) {
-  const f = QZ_FILES[i][3], o = b.dataset.o || b.textContent; b.dataset.o = o;
-  const say = s => { b.textContent = s; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = o; }, 1500); };
+const qzTextBlob = t => new Blob([t], { type: 'text/plain;charset=utf-8' });
+async function qzFileData(f) { // → { name, blob }；程式檔原封不動下載（保留原本的換行與內容）
+  const id = QZ.x ? idOf(QZ.x) : '';
+  if (f === 'json') { const t = qzJsonSample(); return t ? { name: `daily.json片段_${id}.txt`, blob: qzTextBlob(t) } : null; }
+  if (f === 'prompt') { const x = QZ.x, v = x && (x.vocab || [])[0], t = v ? dnTempPrompt(id, [v]) : ''; return t ? { name: `單字詳解AI提示_${id}.txt`, blob: qzTextBlob(t) } : null; }
+  const r = await fetch(f[0], { cache: 'no-store' }); if (!r.ok) throw new Error(f[0]);
+  return { name: f[0], blob: new Blob([await r.arrayBuffer()], { type: 'application/octet-stream' }) };
+}
+const qzSay1 = (b, s) => { const o = b.dataset.o || b.textContent; b.dataset.o = o; b.textContent = s; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = o; }, 1500); };
+async function qzDownFile(b, i) {
   try {
-    const t = await qzFileText(f);
-    if (!t) { dnToast('這一篇沒有可複製的內容'); return; }
-    if (await qzClip(t)) say('✓ 已複製'); else dnToast('無法複製（請用 https 或 localhost 開啟）');
+    const d = await qzFileData(QZ_FILES[i][3]);
+    if (!d) { dnToast('這一篇沒有可下載的內容'); return; }
+    qzSave(d.name, d.blob); qzSay1(b, '✓ 已下載');
   } catch (e) { dnToast('讀不到檔案：' + (e && e.message || e) + '（請用 https 或 localhost 開啟，不要直接開檔案）'); }
 }
+function qzDownRecs(b) { // 下載這個瀏覽器目前的全部測驗紀錄（所有文章；單字測驗＋文章測驗）
+  const L = qzReload(); if (!L.length) { dnToast('目前還沒有測驗紀錄'); return; }
+  const d = new Date(), day = d.getFullYear() + qzPad(d.getMonth() + 1) + qzPad(d.getDate()) + '-' + qzPad(d.getHours()) + qzPad(d.getMinutes());
+  qzSave(`${QZ_KEY}_${day}.json`, new Blob([JSON.stringify(L, null, 2)], { type: 'application/json' })); qzSay1(b, `✓ 已下載（${L.length} 筆）`);
+}
+function qzDownInfo(b) { qzSave('綜合測驗修改說明.txt', qzTextBlob(QZ_AI_TEXT)); qzSay1(b, '✓ 已下載'); }
 function qzCopyInfo(b) {
   const t = QZ_AI_TEXT, ok = () => { const o = b.textContent; b.textContent = '✓ 已複製'; setTimeout(() => { b.textContent = o; }, 1500); };
   const fb = () => { const ta = document.getElementById('qzAiText'); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { dnToast('請手動長按選取複製'); } };

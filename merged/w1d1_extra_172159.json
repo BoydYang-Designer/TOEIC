@@ -1,0 +1,156 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "newly",
+      "type": "word",
+      "ipa": "/ˈnuːli/",
+      "pos": "adv.",
+      "zh": "最近、新近",
+      "en": "very recently",
+      "note": "在這句裡 newly renovated 是「最近剛翻新的」，newly 修飾後面的過去分詞。",
+      "grammar_note": "newly 通常放在過去分詞前（newly hired、newly built），不修飾名詞；修飾名詞要用 new。",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "newly hired",
+          "zh": "新聘的",
+          "example": {
+            "en": "The newly hired employees will attend training on Monday morning.",
+            "zh": "新進員工星期一早上要參加訓練。"
+          }
+        },
+        {
+          "phrase": "newly opened",
+          "zh": "新開幕的",
+          "example": {
+            "en": "The newly opened restaurant near our office is always crowded.",
+            "zh": "我們公司附近新開的餐廳總是很擠。"
+          }
+        },
+        {
+          "phrase": "newly appointed",
+          "zh": "新任命的",
+          "example": {
+            "en": "The newly appointed manager will introduce herself tomorrow.",
+            "zh": "新上任的經理明天會自我介紹。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "公告",
+          "en": "We are proud to announce our newly designed website.",
+          "zh": "我們很榮幸宣布全新設計的網站上線。"
+        },
+        {
+          "tag": "人事",
+          "en": "The newly promoted director will lead the sales team.",
+          "zh": "剛升任的主管將帶領業務團隊。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "new",
+          "ipa": "/nuː/",
+          "diff": "new 是形容詞，直接修飾名詞；newly 是副詞，修飾過去分詞。",
+          "zh": "新的",
+          "kind": [
+            "root",
+            "spell"
+          ],
+          "usage": "new office 正確，newly office 錯誤；newly built office 正確。",
+          "example": {
+            "en": "The new office has a large meeting room.",
+            "zh": "新辦公室有一間大會議室。"
+          }
+        },
+        {
+          "word": "recently",
+          "ipa": "/ˈriːsntli/",
+          "diff": "recently 可以修飾各種動詞與時態，newly 主要放在過去分詞前。",
+          "zh": "最近",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "We recently moved our office to a larger building.",
+            "zh": "我們最近把辦公室搬到比較大的大樓。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "freshly",
+          "ipa": "/ˈfreʃli/",
+          "diff": "freshly 強調剛剛才完成、很新鮮，常用於 freshly painted、freshly baked。",
+          "zh": "剛剛；新鮮地",
+          "example": {
+            "en": "The freshly painted walls make the office look much brighter.",
+            "zh": "剛粉刷好的牆讓辦公室看起來亮多了。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "latest",
+          "pos": "adj.",
+          "zh": "最新的",
+          "ipa": "/ˈleɪtɪst/",
+          "example": {
+            "en": "Please send me the latest version of the contract.",
+            "zh": "請把合約的最新版本寄給我。"
+          }
+        },
+        {
+          "w": "recent",
+          "pos": "adj.",
+          "zh": "最近的",
+          "ipa": "/ˈriːsnt/",
+          "example": {
+            "en": "The recent price increase surprised many of our customers.",
+            "zh": "最近的漲價讓許多客戶很驚訝。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "renew",
+          "pos": "v.",
+          "zh": "更新、續約",
+          "ipa": "/rɪˈnuː/",
+          "link": "re- 再一次 + new，再變新一次，像 return、repeat",
+          "example": {
+            "en": "Please renew your membership before the end of this month.",
+            "zh": "請在本月底前續辦你的會員資格。"
+          }
+        },
+        {
+          "w": "news",
+          "pos": "n.",
+          "zh": "消息、新聞",
+          "ipa": "/nuːz/",
+          "link": "new + -s，新的事情就是消息",
+          "example": {
+            "en": "We have good news about the contract with Singapore.",
+            "zh": "關於新加坡的合約，我們有好消息。"
+          }
+        },
+        {
+          "w": "newcomer",
+          "pos": "n.",
+          "zh": "新來的人",
+          "ipa": "/ˈnuːkʌmər/",
+          "link": "new + comer，新來的人，像 comer 是 come 的人",
+          "example": {
+            "en": "Newcomers should register at the front desk on arrival.",
+            "zh": "新來的人抵達時應在櫃台登記。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": []
+    }
+  ]
+}
