@@ -1,0 +1,288 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "the way",
+      "type": "phrase",
+      "zh": "…的方式、…的樣子（the way + 子句）",
+      "en": "how something is done or how it happens",
+      "note": "在這句裡，the way 後面直接接子句 living things slowly change，意思是「生物慢慢改變的方式」，不需要再加 how。",
+      "pattern": "the way + S + V",
+      "grammar_note": "the way 後面直接接完整子句，不能寫成 the way how；the way 和 how 擇一使用即可（the way we work = how we work）。",
+      "examples": [
+        { "tag": "會議", "en": "I like the way our manager runs the weekly meeting.", "zh": "我喜歡經理主持每週會議的方式。" },
+        { "tag": "客服", "en": "Customers are happy with the way we handle their complaints.", "zh": "客戶對我們處理客訴的方式很滿意。" },
+        { "tag": "電子郵件", "en": "Please explain the way this new system calculates overtime pay.", "zh": "請說明這個新系統計算加班費的方式。" },
+        { "tag": "簡報", "en": "The way the team presented the plan impressed everyone.", "zh": "團隊報告計畫的方式讓大家印象深刻。" }
+      ],
+      "similar": [
+        { "word": "how", "ipa": "/haʊ/", "diff": "how 可直接取代 the way，語氣較口語，但不能和 the way 同時使用。", "example": { "en": "I like how our manager runs the weekly meeting.", "zh": "我喜歡經理主持每週會議的方式。" } },
+        { "phrase": "the way in which", "diff": "語氣較正式，in which 後面接子句，常見於書面文章。", "example": { "en": "The way in which we train staff has changed this year.", "zh": "我們訓練員工的方式今年已經改變。" } }
+      ],
+      "confusable": [
+        { "phrase": "by the way", "diff": "by the way 是「順帶一提」，用來轉換話題，和 the way 的「方式」無關。", "kind": ["spell"], "example": { "en": "By the way, the meeting room has changed to Room A.", "zh": "順帶一提，會議室已經改到 A 室。" } }
+      ]
+    },
+    {
+      "text": "different from what",
+      "type": "phrase",
+      "zh": "和…（的那個東西）不同",
+      "en": "not the same as the thing that was said or expected before",
+      "note": "在這句裡，what 等於 the thing that，整個片語表示「和以前的東西不同」，用來說明新事物和過去的差別。",
+      "pattern": "different from + what + S + V",
+      "grammar_note": "different 後面標準的介系詞是 from（美式口語也有 than），不用 with；what 引導名詞子句當 from 的受詞，意思是「…的那個東西」。",
+      "examples": [
+        { "tag": "產品", "en": "The final design is different from what we planned in May.", "zh": "最終設計和我們五月規劃的不同。" },
+        { "tag": "客戶", "en": "The service was different from what the brochure promised.", "zh": "這項服務和手冊上承諾的不同。" },
+        { "tag": "會議", "en": "Today's schedule is very different from what you told me.", "zh": "今天的行程和你告訴我的很不一樣。" },
+        { "tag": "人事", "en": "The job turned out to be different from what she expected.", "zh": "這份工作和她原本預期的不同。" }
+      ],
+      "similar": [
+        { "word": "unlike", "ipa": "/ˌʌnˈlaɪk/", "diff": "unlike 後面通常接名詞，比 different from 簡短，語氣較書面。", "example": { "en": "Unlike last year, this year's sales grew in every quarter.", "zh": "和去年不同，今年每一季的銷售都成長了。" } },
+        { "phrase": "not the same as what", "diff": "意思幾乎相同，語氣較口語。", "example": { "en": "The new price is not the same as what we discussed.", "zh": "新價格和我們討論的不一樣。" } }
+      ],
+      "confusable": [
+        { "phrase": "different than", "diff": "意思幾乎相同，美式口語常用，但 different from 較正式、較不會出錯。", "kind": ["meaning"], "example": { "en": "This plan is different than the one we used last year.", "zh": "這個計畫和我們去年用的不同。" } },
+        { "phrase": "the same as", "diff": "意思相反，表示「和…相同」。", "kind": ["antonym"], "example": { "en": "Your order is the same as what we shipped last week.", "zh": "你的訂單和我們上週出貨的相同。" } }
+      ]
+    },
+    {
+      "text": "exhibit",
+      "type": "word",
+      "ipa": "/ˈɪɡzɪbɪt/",
+      "pos": "n.",
+      "zh": "展覽、展覽品",
+      "en": "something that is shown to the public, such as in a museum",
+      "note": "在這句裡是可數名詞，指博物館裡的一項展覽，也可以指其中一件展品。",
+      "grammar_note": "名詞重音在前 /ˈɪɡzɪbɪt/，動詞重音在後 /ɪɡˈzɪbɪt/；當動詞時是及物動詞，後面直接接展出的東西，如 exhibit new products。",
+      "forms": [
+        { "w": "exhibits", "label": "複數", "pos": "n.", "zh": "展覽、展品（複數）", "ipa": "/ˈɪɡzɪbɪts/", "example": { "en": "The museum opened three new exhibits for visitors this spring.", "zh": "博物館今年春天為參觀者推出三個新展覽。" } },
+        { "w": "exhibits", "label": "第三人稱單數", "pos": "v.", "zh": "展出", "ipa": "/ɪɡˈzɪbɪts/", "example": { "en": "Our company exhibits its newest products at the trade fair.", "zh": "我們公司在商展上展出最新的產品。" } },
+        { "w": "exhibited", "label": "過去式／過去分詞", "pos": "v.", "zh": "展出了", "ipa": "/ɪɡˈzɪbɪtɪd/", "example": { "en": "The artist exhibited ten paintings at the downtown gallery last week.", "zh": "這位藝術家上週在市中心畫廊展出十幅畫。" } },
+        { "w": "exhibiting", "label": "現在分詞", "pos": "v.", "zh": "正在展出", "ipa": "/ɪɡˈzɪbɪtɪŋ/", "example": { "en": "We are exhibiting our new line at the Taipei show.", "zh": "我們正在台北展覽會上展出新產品系列。" } }
+      ],
+      "collocations": [
+        { "phrase": "a new exhibit", "zh": "新的展覽【口語】", "example": { "en": "The library has a new exhibit about local history.", "zh": "圖書館有一個關於在地歷史的新展覽。" } },
+        { "phrase": "art exhibit", "zh": "藝術展【口語】", "example": { "en": "We visited an art exhibit during our lunch break.", "zh": "我們在午休時間參觀了一場藝術展。" } },
+        { "phrase": "interactive exhibit", "zh": "互動式展品【口語】", "example": { "en": "Children enjoy the interactive exhibit at the science center.", "zh": "孩子們很喜歡科學中心的互動式展品。" } },
+        { "phrase": "on exhibit", "zh": "展出中【正式・非直覺：on 在此表示「處於…狀態」，不是「在…上面」】", "example": { "en": "The old maps are on exhibit until the end of June.", "zh": "這些老地圖展出到六月底。" } },
+        { "phrase": "exhibit hall", "zh": "展覽廳【商業】", "example": { "en": "Please meet me at the main exhibit hall at nine.", "zh": "請九點在主展覽廳和我碰面。" } },
+        { "phrase": "exhibit a product", "zh": "展示產品【商業】", "example": { "en": "Our team will exhibit a new phone at the show.", "zh": "我們的團隊將在展覽上展示一款新手機。" } },
+        { "phrase": "exhibit signs of", "zh": "顯現…的跡象【正式・非直覺：exhibit 在此是「表現出」，不是「展覽」】", "example": { "en": "The market is starting to exhibit signs of recovery.", "zh": "市場開始出現復甦的跡象。" } },
+        { "phrase": "exhibit great skill", "zh": "展現高超的技巧【正式】", "example": { "en": "The new designer exhibits great skill in every project.", "zh": "這位新設計師在每個專案都展現高超的技巧。" } },
+        { "phrase": "Exhibit A", "zh": "附件 A【正式・商業・非直覺：和展覽無關，指合約或文件後面附上的資料】", "example": { "en": "Please see Exhibit A for the full price list.", "zh": "完整價目表請見附件 A。" } }
+      ],
+      "examples": [
+        { "tag": "博物館", "en": "The museum has a new exhibit about space travel.", "zh": "博物館有一個關於太空旅行的新展覽。" },
+        { "tag": "商展", "en": "Many firms will exhibit their products at the trade show.", "zh": "許多公司將在商展上展出他們的產品。" },
+        { "tag": "合約", "en": "The payment terms are listed in Exhibit B of the contract.", "zh": "付款條件列在合約的附件 B。" },
+        { "tag": "報告", "en": "Sales exhibit a steady rise over the past six months.", "zh": "銷售額在過去六個月呈現穩定上升。" }
+      ],
+      "confusable": [
+        { "word": "exhaust", "ipa": "/ɪɡˈzɔːst/", "diff": "exhaust 是「用完、耗盡」，開頭 exh- 的拼法與讀音都和 exhibit 很像。", "kind": ["spell", "sound"], "example": { "en": "We will exhaust our budget if we exhibit at every show.", "zh": "如果每場展覽都參展，我們的預算會用完。" } },
+        { "word": "exhibition", "ipa": "/ˌeksɪˈbɪʃn/", "diff": "exhibition 通常指大型的展覽活動；exhibit 常指單一展品或一個展覽。", "kind": ["root", "meaning"], "example": { "en": "The exhibition has more than fifty exhibits from ten countries.", "zh": "這場展覽有來自十個國家的五十多件展品。" } }
+      ],
+      "similar": [
+        { "word": "display", "ipa": "/dɪˈspleɪ/", "diff": "display 較通用，可指任何擺出來給人看的東西，不一定是正式展覽。", "example": { "en": "We display our new products near the store entrance.", "zh": "我們把新產品陳列在店門口附近。" } },
+        { "word": "show", "ipa": "/ʃoʊ/", "diff": "show 最口語；exhibit 較正式，常用在博物館或展覽。", "example": { "en": "The company will show its new line at the fair.", "zh": "公司將在展覽會上展示新的產品系列。" } }
+      ],
+      "family": [
+        { "w": "display", "pos": "n.", "zh": "陳列、展示", "ipa": "/dɪˈspleɪ/", "example": { "en": "The window display attracted many customers to the store.", "zh": "櫥窗陳列吸引了許多顧客進店。" } },
+        { "w": "booth", "pos": "n.", "zh": "攤位", "ipa": "/buːθ/", "example": { "en": "Our booth is at the back of the hall.", "zh": "我們的攤位在展廳的後方。" } },
+        { "w": "gallery", "pos": "n.", "zh": "畫廊、展覽館", "ipa": "/ˈɡæləri/", "example": { "en": "The gallery opens a new show every month.", "zh": "這間畫廊每個月都推出新展覽。" } },
+        { "w": "fair", "pos": "n.", "zh": "博覽會", "ipa": "/fer/", "example": { "en": "Our firm will join the job fair next week.", "zh": "我們公司下週會參加就業博覽會。" } }
+      ],
+      "derived": [
+        { "w": "exhibition", "pos": "n.", "zh": "展覽會", "ipa": "/ˌeksɪˈbɪʃn/", "link": "exhibit + -ion，動詞變名詞，像 decide → decision", "example": { "en": "The art exhibition will run until the end of May.", "zh": "這場藝術展會持續到五月底。" } },
+        { "w": "exhibitor", "pos": "n.", "zh": "參展者", "ipa": "/ɪɡˈzɪbɪtər/", "link": "exhibit + -or，做事的人，像 actor、visitor", "example": { "en": "Each exhibitor must register before the show begins.", "zh": "每位參展者必須在展覽開始前報名。" } }
+      ],
+      "pos_uses": [
+        { "pos": "n.", "ipa": "/ˈɪɡzɪbɪt/", "zh": "展覽品、展覽", "in_passage": true, "example": { "en": "The museum's new exhibit attracted thousands of visitors.", "zh": "博物館的新展覽吸引了數千名參觀者。" } },
+        { "pos": "v.", "ipa": "/ɪɡˈzɪbɪt/", "zh": "展出、展示", "example": { "en": "Our firm will exhibit at the trade show in May.", "zh": "我們公司將參加五月的商展並展出產品。" } }
+      ],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈɪɡzɪbɪt/", "zh": "展覽、展覽品", "en": "a thing or a group of things shown to the public", "in_passage": true, "example": { "en": "The art museum has an exhibit about modern design.", "zh": "這間美術館有一個關於現代設計的展覽。" } },
+        { "pos": "n.", "ipa": "/ˈɪɡzɪbɪt/", "zh": "附件、證物", "en": "a paper that is added to a contract or shown in court", "distinguish": "出現在合約或法律文件裡，常寫成 Exhibit A，和展覽無關", "example": { "en": "Exhibit A shows the list of items in the contract.", "zh": "附件 A 列出了合約中的項目。" } }
+      ]
+    },
+    {
+      "text": "revolutionary period",
+      "type": "phrase",
+      "zh": "革命時期",
+      "en": "a time when a country goes through big and sudden change",
+      "note": "在這句裡，revolutionary 是形容詞「革命的」，period 指一段時期；the revolutionary period of the country 指國家發生革命的那段歷史。",
+      "pattern": "the + 形容詞 + period of + N",
+      "grammar_note": "要用形容詞 revolutionary 修飾 period，不說 revolution period；period 是可數名詞，單數前要加 the 或 a。",
+      "examples": [
+        { "tag": "歷史", "en": "Our guide explained daily life during the revolutionary period in France.", "zh": "導遊說明了法國革命時期的日常生活。" },
+        { "tag": "書籍", "en": "The book covers the revolutionary period in two long chapters.", "zh": "這本書用兩個長章節介紹革命時期。" },
+        { "tag": "商業", "en": "Online shopping is in a revolutionary period for retail stores.", "zh": "網路購物讓零售商店進入劇變的時期。" }
+      ],
+      "similar": [
+        { "phrase": "period of revolution", "diff": "意思相同，語氣較平實，of revolution 說明是什麼時期。", "example": { "en": "The museum shows life in the period of revolution.", "zh": "博物館展示革命時期的生活。" } },
+        { "phrase": "revolutionary era", "diff": "era 比 period 更長、更有代表性，語氣較文學。", "example": { "en": "Many famous leaders appeared during the revolutionary era of France.", "zh": "許多著名的領袖出現在法國的革命年代。" } }
+      ],
+      "confusable": [
+        { "phrase": "evolutionary period", "diff": "evolutionary 是「逐步演變的」，revolutionary 是「劇烈、徹底改變的」。", "kind": ["spell", "root"], "example": { "en": "The company went through an evolutionary period of small steady changes.", "zh": "公司經歷了一段小幅穩定改變的演進期。" } }
+      ]
+    },
+    {
+      "text": "industry",
+      "type": "word",
+      "ipa": "/ˈɪndəstri/",
+      "pos": "n.",
+      "zh": "產業、行業",
+      "en": "all the businesses that make one kind of thing or give one kind of service",
+      "note": "在這句裡，the car industry 指汽車這個行業；industry 前面加上行業名稱，常見於新聞和商務文章。",
+      "grammar_note": "指「某個行業」時是可數名詞（the car industry、many industries）；泛指整體工業活動時不可數（Industry is growing）。industry 的形容詞是 industrial。",
+      "forms": [
+        { "w": "industries", "label": "複數", "pos": "n.", "zh": "產業（複數）", "ipa": "/ˈɪndəstriz/", "example": { "en": "Technology and finance are the two biggest industries in this city.", "zh": "科技和金融是這個城市最大的兩個產業。" } }
+      ],
+      "collocations": [
+        { "phrase": "car industry", "zh": "汽車業【口語】", "example": { "en": "The car industry is hiring more engineers this year.", "zh": "汽車業今年正在雇用更多工程師。" } },
+        { "phrase": "tourism industry", "zh": "觀光業【商業】", "example": { "en": "The tourism industry grew fast after the new airport opened.", "zh": "新機場啟用後，觀光業快速成長。" } },
+        { "phrase": "in the industry", "zh": "在業界【商業】", "example": { "en": "She has worked in the industry for ten years.", "zh": "她已經在這個行業工作十年了。" } },
+        { "phrase": "industry leader", "zh": "業界龍頭【商業】", "example": { "en": "Our company is now an industry leader in solar power.", "zh": "我們公司現在是太陽能領域的業界龍頭。" } },
+        { "phrase": "industry standard", "zh": "業界標準【商業】", "example": { "en": "This software is the industry standard for design work.", "zh": "這套軟體是設計工作的業界標準。" } },
+        { "phrase": "industry trends", "zh": "產業趨勢【商業】", "example": { "en": "Please send me a short report on industry trends.", "zh": "請寄給我一份關於產業趨勢的簡短報告。" } },
+        { "phrase": "heavy industry", "zh": "重工業【正式】", "example": { "en": "Heavy industry needs a lot of power and workers.", "zh": "重工業需要大量的電力和工人。" } },
+        { "phrase": "cottage industry", "zh": "家庭手工業、小規模產業【口語・非直覺：cottage 是「小屋」，指在家中經營的小生意】", "example": { "en": "Her candle business started as a small cottage industry.", "zh": "她的蠟燭生意一開始只是小規模的家庭手工業。" } },
+        { "phrase": "industry insider", "zh": "業界內部人士【口語】", "example": { "en": "An industry insider told us about the new prices.", "zh": "一位業界內部人士告訴我們新的價格。" } }
+      ],
+      "examples": [
+        { "tag": "新聞", "en": "The new engine caused a big change in the car industry.", "zh": "新引擎讓汽車業產生了很大的改變。" },
+        { "tag": "求職", "en": "I want to work in the food industry after college.", "zh": "我大學畢業後想在食品業工作。" },
+        { "tag": "市場", "en": "Prices in the travel industry rise during the summer holidays.", "zh": "旅遊業的價格在暑假期間會上漲。" },
+        { "tag": "政策", "en": "The government gave support to local industry this year.", "zh": "政府今年支持本地工業。" }
+      ],
+      "confusable": [
+        { "word": "industrious", "ipa": "/ɪnˈdʌstriəs/", "diff": "industrious 是形容詞，形容人勤勉；industry 是名詞，指行業。", "kind": ["spell", "root"], "usage": "industrious 不是 industry 的形容詞；industry 的形容詞是 industrial（工業的）。", "example": { "en": "Our industrious team finished the report two days early.", "zh": "我們勤奮的團隊提早兩天完成了報告。" } },
+        { "word": "factory", "ipa": "/ˈfæktəri/", "diff": "factory 指實際生產東西的工廠；industry 指整個行業。", "kind": ["zhsame"], "example": { "en": "The factory in Tainan makes parts for the car industry.", "zh": "台南的工廠為汽車業製造零件。" } }
+      ],
+      "similar": [
+        { "word": "sector", "ipa": "/ˈsektər/", "diff": "sector 常指經濟中的一大塊，如 public sector、banking sector，範圍較大或較抽象。", "example": { "en": "The banking sector hired many new staff last year.", "zh": "銀行業去年雇用了許多新員工。" } },
+        { "word": "business", "ipa": "/ˈbɪznəs/", "diff": "business 可指一家公司或做生意，industry 才是整個行業。", "example": { "en": "The tourism business is busy during the summer months.", "zh": "夏季期間，觀光生意非常忙碌。" } }
+      ],
+      "family": [
+        { "w": "business", "pos": "n.", "zh": "生意、企業", "ipa": "/ˈbɪznəs/", "example": { "en": "She started her own business two years ago.", "zh": "她兩年前創立了自己的事業。" } },
+        { "w": "market", "pos": "n.", "zh": "市場", "ipa": "/ˈmɑːrkɪt/", "example": { "en": "The market for electric cars is growing fast.", "zh": "電動車的市場正在快速成長。" } },
+        { "w": "trade", "pos": "n.", "zh": "貿易、行業", "ipa": "/treɪd/", "example": { "en": "Trade between the two countries has increased this year.", "zh": "這兩國之間的貿易今年增加了。" } },
+        { "w": "company", "pos": "n.", "zh": "公司", "ipa": "/ˈkʌmpəni/", "example": { "en": "Our company has offices in five different countries.", "zh": "我們公司在五個不同的國家設有辦公室。" } }
+      ],
+      "derived": [
+        { "w": "industrial", "pos": "adj.", "zh": "工業的", "ipa": "/ɪnˈdʌstriəl/", "link": "industry + -al，變成形容詞「…的」，像 national、personal", "example": { "en": "The industrial area is outside the city center.", "zh": "工業區在市中心的外面。" } },
+        { "w": "industrialize", "pos": "v.", "zh": "使工業化", "ipa": "/ɪnˈdʌstriəlaɪz/", "link": "industrial + -ize，變成動詞「使…化」，像 modernize", "example": { "en": "The country began to industrialize in the early 1900s.", "zh": "這個國家在二十世紀初開始工業化。" } },
+        { "w": "industrialist", "pos": "n.", "zh": "實業家", "ipa": "/ɪnˈdʌstriəlɪst/", "link": "industrial + -ist，做這行的人，像 artist、tourist", "example": { "en": "The industrialist gave money to build a new school.", "zh": "這位實業家捐錢興建了一所新學校。" } }
+      ],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈɪndəstri/", "zh": "產業、行業", "en": "all the companies that make one kind of product or service", "in_passage": true, "example": { "en": "She has many friends in the music industry.", "zh": "她在音樂產業有很多朋友。" } },
+        { "pos": "n.", "ipa": "/ˈɪndəstri/", "zh": "工業（整體）", "en": "the making of goods in factories", "distinguish": "不指特定行業，通常不加冠詞，泛指工廠生產活動", "example": { "en": "Industry in this region depends on cheap electricity.", "zh": "這個地區的工業依賴便宜的電力。" } }
+      ]
+    },
+    {
+      "text": "thousands of dollars",
+      "type": "phrase",
+      "zh": "數千美元",
+      "en": "a large amount of money, more than one thousand dollars",
+      "note": "thousands of 是模糊的說法，表示好幾個一千，不是剛好某個數字；在這句裡表示公司省下的錢相當多。",
+      "pattern": "thousands of + 複數名詞",
+      "grammar_note": "thousand 前面有明確數字時不加 s、不加 of（three thousand dollars）；沒有明確數字時才用 thousands of，後面的名詞要用複數。",
+      "examples": [
+        { "tag": "預算", "en": "The new software saved us thousands of dollars last year.", "zh": "這套新軟體去年幫我們省下數千美元。" },
+        { "tag": "採購", "en": "We spent thousands of dollars on office chairs this quarter.", "zh": "我們這一季花了數千美元買辦公椅。" },
+        { "tag": "帳務", "en": "A mistake in the invoice cost us thousands of dollars.", "zh": "發票上的一個錯誤讓我們損失數千美元。" }
+      ],
+      "similar": [
+        { "phrase": "a lot of money", "diff": "語氣更口語，也沒有明確金額。", "example": { "en": "The repair cost a lot of money for our small shop.", "zh": "這次維修對我們的小店來說花了很多錢。" } },
+        { "phrase": "several thousand dollars", "diff": "several thousand 有較明確的數字感，約三到七千；thousands of 較模糊，可能更多。", "example": { "en": "The repair will cost several thousand dollars in total.", "zh": "這次維修總共會花數千美元。" } }
+      ],
+      "confusable": [
+        { "phrase": "three thousand dollars", "diff": "有明確數字時，thousand 不加 s、不加 of，表示確切的金額。", "kind": ["spell"], "usage": "數字 + thousand 不加 s 也不加 of；沒有數字才用 thousands of。", "example": { "en": "The conference fee is three thousand dollars per person.", "zh": "研討會的費用是每人三千美元。" } },
+        { "phrase": "millions of dollars", "diff": "millions of 表示數百萬，金額比 thousands of 大得多。", "kind": ["meaning"], "example": { "en": "The merger could save millions of dollars every year.", "zh": "這次合併每年可能省下數百萬美元。" } }
+      ]
+    },
+    {
+      "text": "evolutionary approach",
+      "type": "phrase",
+      "zh": "漸進式的做法、演進式的方法",
+      "en": "a way of making change slowly, step by step",
+      "note": "在這句裡，evolutionary 指「逐步演變的」，和後面 small changes each month 呼應，與突然大改的 revolutionary approach 相對。",
+      "pattern": "an evolutionary approach, with + N",
+      "grammar_note": "evolutionary 以母音發音開頭，前面的冠詞要用 an，不是 a。",
+      "examples": [
+        { "tag": "管理", "en": "An evolutionary approach lets staff adjust to new rules easily.", "zh": "漸進式的做法讓員工容易適應新規定。" },
+        { "tag": "產品", "en": "The team chose an evolutionary approach to update the app.", "zh": "團隊選擇用漸進式的方法更新這個應用程式。" },
+        { "tag": "專案", "en": "We took an evolutionary approach, adding one new feature each quarter.", "zh": "我們採取漸進式的做法，每一季增加一項新功能。" }
+      ],
+      "similar": [
+        { "phrase": "gradual approach", "diff": "gradual 強調速度慢、逐步進行，語氣較中性。", "example": { "en": "A gradual approach will reduce risk for our customers.", "zh": "漸進的做法會降低客戶的風險。" } },
+        { "phrase": "step-by-step approach", "diff": "強調一步接一步、有順序地進行。", "example": { "en": "A step-by-step approach helped us finish the project safely.", "zh": "一步一步的做法幫助我們安全地完成專案。" } }
+      ],
+      "confusable": [
+        { "phrase": "revolutionary approach", "diff": "revolutionary 指突然、徹底的改變，與 evolutionary 的逐步改變相反。", "kind": ["antonym", "spell"], "example": { "en": "The firm chose a revolutionary approach and replaced all its systems.", "zh": "公司選擇了徹底改變的做法，換掉所有系統。" } }
+      ]
+    },
+    {
+      "text": "known",
+      "type": "word",
+      "lemma": "know",
+      "ipa": "/noʊn/",
+      "pos": "v.（過去分詞）",
+      "zh": "（被）知道、以…聞名",
+      "en": "if you are known for something, many people know this about you",
+      "note": "在這句裡，is known for 是被動語態，表示公司「以創新的行銷方式聞名」；known 是 know 的過去分詞。",
+      "grammar_note": "be known for + 特色（因…而出名）；be known as + 身分或名稱（被稱為…）；be known to + 人（為某人所知）。三個介系詞意思不同。",
+      "forms": [
+        { "w": "knows", "label": "第三人稱單數", "pos": "v.", "zh": "知道", "ipa": "/noʊz/", "example": { "en": "She knows the schedule for the new project.", "zh": "她知道新專案的時程。" } },
+        { "w": "knew", "label": "過去式", "pos": "v.", "zh": "知道（過去）", "ipa": "/nuː/", "example": { "en": "Nobody knew that the meeting time had changed.", "zh": "沒有人知道會議時間已經改了。" } },
+        { "w": "knowing", "label": "現在分詞", "pos": "v.", "zh": "知道（進行）", "ipa": "/ˈnoʊɪŋ/", "example": { "en": "Knowing the deadline helps us plan our work.", "zh": "知道截止日期能幫助我們規劃工作。" } }
+      ],
+      "collocations": [
+        { "phrase": "be known for", "zh": "以…聞名【口語】", "example": { "en": "This hotel is known for its friendly service.", "zh": "這間飯店以親切的服務聞名。" } },
+        { "phrase": "be known as", "zh": "被稱為【口語】", "example": { "en": "The new branch is known as the Taipei Office.", "zh": "這個新分公司被稱為台北辦事處。" } },
+        { "phrase": "well-known", "ipa": "/ˌwel ˈnoʊn/", "zh": "著名的【口語】", "example": { "en": "She is a well-known speaker in the retail industry.", "zh": "她是零售業著名的演講者。" } },
+        { "phrase": "widely known", "zh": "廣為人知【正式】", "example": { "en": "It is widely known that the store closes at nine.", "zh": "大家都知道這間店九點關門。" } },
+        { "phrase": "best known for", "zh": "最廣為人知的是【口語】", "example": { "en": "The firm is best known for its fast delivery.", "zh": "這家公司最有名的是快速送貨。" } },
+        { "phrase": "known issue", "zh": "已知問題【商業】", "example": { "en": "This bug is a known issue in the current software.", "zh": "這個錯誤是目前軟體的已知問題。" } },
+        { "phrase": "known to be", "zh": "已知是…、公認是…【正式】", "example": { "en": "The supplier is known to be very reliable.", "zh": "這家供應商公認非常可靠。" } },
+        { "phrase": "make known", "zh": "公布、讓人知道【正式・非直覺：make known 是「使被知道」，不是「製造已知」】", "example": { "en": "Please make your needs known to the team early.", "zh": "請及早讓團隊知道你的需求。" } },
+        { "phrase": "let it be known", "zh": "讓大家知道、正式宣告【正式・非直覺：固定句型，用命令口吻通知所有人】", "example": { "en": "The director let it be known that no overtime is allowed.", "zh": "主任宣告不得加班。" } }
+      ],
+      "examples": [
+        { "tag": "公司介紹", "en": "Our company is known for fast and friendly service.", "zh": "我們公司以快速又親切的服務聞名。" },
+        { "tag": "人物", "en": "Ms. Chen is known as the best planner in our office.", "zh": "陳小姐被公認是我們辦公室最好的規劃人員。" },
+        { "tag": "通知", "en": "The new price is not yet known to our customers.", "zh": "我們的客戶還不知道新的價格。" },
+        { "tag": "產品", "en": "It is known that the old model has some problems.", "zh": "大家都知道舊款有一些問題。" }
+      ],
+      "confusable": [
+        { "word": "unknown", "ipa": "/ʌnˈnoʊn/", "diff": "unknown 是 known 的反義，表示不為人知、不明的。", "kind": ["antonym", "spell"], "example": { "en": "An unknown company won the contract this morning.", "zh": "一家沒沒無聞的公司今天早上拿下了合約。" } },
+        { "word": "shown", "ipa": "/ʃoʊn/", "diff": "shown 是 show 的過去分詞，拼法和發音都只差一個字母或音。", "kind": ["spell", "sound"], "example": { "en": "The results are shown in the table below.", "zh": "結果顯示在下方的表格裡。" } }
+      ],
+      "similar": [
+        { "word": "famous", "ipa": "/ˈfeɪməs/", "diff": "famous 強調非常有名、人人認識；known 較中性，通常要接 for 說明理由。", "example": { "en": "Our city is famous for its night markets and food.", "zh": "我們的城市以夜市和美食聞名。" } },
+        { "word": "recognized", "ipa": "/ˈrekəɡnaɪzd/", "diff": "recognized 是「被公認、受到認可」，較正式，常搭配 as。", "example": { "en": "She is recognized as an expert in digital marketing.", "zh": "她被公認是數位行銷的專家。" } }
+      ],
+      "family": [
+        { "w": "understand", "pos": "v.", "zh": "了解", "ipa": "/ˌʌndərˈstænd/", "example": { "en": "I understand why the meeting time had to change.", "zh": "我了解為什麼會議時間必須更改。" } },
+        { "w": "recognize", "pos": "v.", "zh": "認出、認可", "ipa": "/ˈrekəɡnaɪz/", "example": { "en": "Customers can recognize our logo from far away.", "zh": "顧客從很遠的地方就能認出我們的標誌。" } },
+        { "w": "aware", "pos": "adj.", "zh": "察覺的、知道的", "ipa": "/əˈwer/", "example": { "en": "Are you aware of the new rules for travel?", "zh": "你知道出差的新規定嗎？" } },
+        { "w": "familiar", "pos": "adj.", "zh": "熟悉的", "ipa": "/fəˈmɪljər/", "example": { "en": "Are you familiar with the new filing system?", "zh": "你熟悉新的檔案系統嗎？" } }
+      ],
+      "derived": [
+        { "w": "knowledge", "pos": "n.", "zh": "知識", "ipa": "/ˈnɑːlɪdʒ/", "link": "know + -ledge，把「知道」變成名詞「知識」", "example": { "en": "She has deep knowledge of the car industry.", "zh": "她對汽車業有深入的認識。" } },
+        { "w": "knowledgeable", "pos": "adj.", "zh": "知識豐富的", "ipa": "/ˈnɑːlɪdʒəbəl/", "link": "knowledge + -able，變成形容詞「有…能力的」，像 comfortable", "example": { "en": "Our knowledgeable staff can answer every question about the product.", "zh": "我們知識豐富的員工能回答所有關於產品的問題。" } },
+        { "w": "unknown", "pos": "adj.", "zh": "不知道的、未知的", "ipa": "/ʌnˈnoʊn/", "link": "un- + known，加 un- 表示「不」，像 unhappy、unable", "example": { "en": "The cause of the delay is still unknown.", "zh": "延誤的原因仍然不明。" } }
+      ],
+      "pos_uses": [
+        { "pos": "v.", "ipa": "/noʊ/", "zh": "知道；（be known for）以…聞名", "in_passage": true, "example": { "en": "We know the new schedule starts on Monday.", "zh": "我們知道新的時程從星期一開始。" } },
+        { "w": "known", "pos": "adj.", "ipa": "/noʊn/", "zh": "已知的、有名的", "example": { "en": "Please report any known problems to the support team.", "zh": "請把任何已知的問題回報給支援團隊。" } }
+      ],
+      "senses": [
+        { "pos": "v.", "ipa": "/noʊ/", "zh": "以…聞名（be known for）", "en": "to be thought of by many people because of one thing", "in_passage": true, "example": { "en": "This bakery is known for its fresh bread.", "zh": "這間麵包店以新鮮的麵包聞名。" } },
+        { "pos": "v.", "ipa": "/noʊ/", "zh": "知道", "en": "to have information in your mind", "distinguish": "後面接子句或名詞，表示掌握某個資訊", "example": { "en": "Do you know when the manager will return?", "zh": "你知道經理什麼時候回來嗎？" } },
+        { "pos": "v.", "ipa": "/noʊ/", "zh": "認識、熟悉", "en": "to be familiar with a person or a place", "distinguish": "受詞是人或地方，表示熟悉，不只是聽過", "example": { "en": "I know the owner of that new restaurant well.", "zh": "我很熟悉那家新餐廳的老闆。" } }
+      ]
+    }
+  ]
+}

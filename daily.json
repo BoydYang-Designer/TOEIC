@@ -102826,6 +102826,19 @@
                 "en": "The evolution of our product took ten years of small improvements.",
                 "zh": "我們產品的演進經歷了十年一點一滴的改良。"
               }
+            },
+            {
+              "word": "innovation",
+              "ipa": "/ˌɪnəˈveɪʃən/",
+              "diff": "innovation 是新點子或新方法，規模可大可小；revolution 是徹底改變整個局面的大變革。兩者都是四音節、-tion 結尾，發音節奏也很像。",
+              "kind": [
+                "meaning",
+                "sound"
+              ],
+              "example": {
+                "en": "Small innovations help us improve, but a revolution changes the whole industry.",
+                "zh": "小創新幫助我們進步，但大變革會改變整個產業。"
+              }
             }
           ],
           "family": [
@@ -102906,6 +102919,12 @@
                 "en": "The factory was closed during the revolution many years ago.",
                 "zh": "這間工廠在多年前的革命期間關閉了。"
               }
+            }
+          ],
+          "nw_done": [
+            {
+              "id": "nmx1qxy5h7asa",
+              "result": "added"
             }
           ]
         },
@@ -108107,6 +108126,3228 @@
               "example": {
                 "en": "Customs officers checked our boxes at the airport.",
                 "zh": "海關人員在機場檢查了我們的箱子。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "revolve",
+          "type": "word",
+          "ipa": "/rɪˈvɑːlv/",
+          "pos": "v.",
+          "zh": "圍繞…轉動；以…為中心",
+          "en": "to move in a circle around something, or to have something as the main topic",
+          "note": "這篇文章沒有直接用到這個字，但新會議時間正是「圍繞」新加坡同事的時差而調整。商務上常用 revolve around 表示「以…為主軸」，語氣中性偏正式。",
+          "grammar_note": "revolve 是不及物動詞，後面要接介系詞 around 再接名詞或 V-ing，不能直接接受詞，也不用被動語態。",
+          "forms": [
+            {
+              "w": "revolves",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "圍繞；以…為中心",
+              "ipa": "/rɪˈvɑːlvz/",
+              "example": {
+                "en": "The weekly meeting revolves around the new marketing plan.",
+                "zh": "每週會議以新的行銷計畫為主軸。"
+              }
+            },
+            {
+              "w": "revolved",
+              "label": "過去式／過去分詞",
+              "pos": "v.",
+              "zh": "圍繞；以…為中心",
+              "ipa": "/rɪˈvɑːlvd/",
+              "example": {
+                "en": "Our discussion revolved around the budget for next year.",
+                "zh": "我們的討論圍繞著明年的預算。"
+              }
+            },
+            {
+              "w": "revolving",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "圍繞；以…為中心",
+              "ipa": "/rɪˈvɑːlvɪŋ/",
+              "example": {
+                "en": "Our plans are revolving around the client's new request this week.",
+                "zh": "我們本週的計畫都圍繞著客戶的新要求。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "revolve around",
+              "zh": "以…為中心、圍繞【正式・商業】",
+              "example": {
+                "en": "Everything in this project revolves around the client's deadline.",
+                "zh": "這個專案的一切都圍繞著客戶的截止日。"
+              }
+            },
+            {
+              "phrase": "revolve around the sun",
+              "zh": "繞著太陽轉【正式】",
+              "example": {
+                "en": "It takes one year for Earth to revolve around the sun.",
+                "zh": "地球繞太陽轉一圈需要一年。"
+              }
+            },
+            {
+              "phrase": "the world revolves around",
+              "zh": "以…為世界的中心，指某人自私、只顧自己【口語・非直覺：字面是「世界繞著他轉」，實際在批評人太自我中心】",
+              "example": {
+                "en": "He acts as if the world revolves around his schedule.",
+                "zh": "他表現得好像全世界都該配合他的行程。"
+              }
+            },
+            {
+              "phrase": "a revolving door",
+              "zh": "旋轉門；人員進進出出的情況【口語・非直覺：不只是旋轉門，也指員工不斷離職又補人】",
+              "example": {
+                "en": "The sales team has become a revolving door lately.",
+                "zh": "業務團隊最近人員不斷進進出出。"
+              }
+            },
+            {
+              "phrase": "revolving credit",
+              "zh": "循環信用額度【商業】",
+              "example": {
+                "en": "The company uses revolving credit to manage its cash flow.",
+                "zh": "公司用循環信用額度來管理現金流。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "Our weekly meeting revolves around sales results and new goals.",
+              "zh": "我們的每週會議以銷售成績與新目標為主軸。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Most questions in this e-mail revolve around the new meeting time.",
+              "zh": "這封電子郵件裡大部分問題都圍繞著新的會議時間。"
+            },
+            {
+              "tag": "簡報",
+              "en": "The presentation will revolve around three main ideas.",
+              "zh": "這場簡報會圍繞三個主要想法。"
+            },
+            {
+              "tag": "排程",
+              "en": "The new schedule revolves around the Singapore office's working hours.",
+              "zh": "新的時程是以新加坡辦公室的上班時間為中心。"
+            },
+            {
+              "tag": "設備",
+              "en": "The large wheel revolves slowly when the machine starts.",
+              "zh": "機器啟動時，那個大輪子會慢慢轉動。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "rotate",
+              "ipa": "/ˈroʊteɪt/",
+              "diff": "rotate 是繞自己的軸轉，也可指輪流；revolve 是繞著另一個中心轉，或以某主題為中心。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Staff rotate between desks each month to share the workload.",
+                "zh": "員工每個月輪流換座位以分攤工作量。"
+              }
+            },
+            {
+              "word": "involve",
+              "ipa": "/ɪnˈvɑːlv/",
+              "diff": "involve 是「涉及、包含」；revolve 是「圍繞、轉動」，只差一個字母，字尾也相同。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "usage": "involve 是及物動詞，後面直接接受詞或 V-ing；revolve 一定要加 around 才接受詞。",
+              "example": {
+                "en": "This job involves traveling to the Singapore office each month.",
+                "zh": "這份工作需要每個月到新加坡辦公室出差。"
+              }
+            },
+            {
+              "word": "evolve",
+              "ipa": "/ɪˈvɑːlv/",
+              "diff": "evolve 是逐漸演變發展；revolve 是繞著轉或以…為中心，兩者拼法與發音都很像。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Our marketing plan has evolved over the past five years.",
+                "zh": "我們的行銷計畫在過去五年逐步演變。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "center on",
+              "diff": "意思接近 revolve around，指討論或計畫以某個重點為主；語氣更直接，常和 discussion、plan 搭配。",
+              "example": {
+                "en": "The discussion will center on next quarter's marketing goals.",
+                "zh": "討論將以下一季的行銷目標為重點。"
+              }
+            },
+            {
+              "phrase": "focus on",
+              "diff": "focus on 強調把注意力放在某事上，不一定表示「以它為主軸」，在口語與書信中都很常見。",
+              "example": {
+                "en": "The meeting will focus on the new product launch.",
+                "zh": "這場會議將聚焦在新產品上市。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "orbit",
+              "pos": "n.",
+              "zh": "軌道",
+              "ipa": "/ˈɔːrbɪt/",
+              "example": {
+                "en": "The satellite's orbit around the Earth takes ninety minutes.",
+                "zh": "這顆衛星繞地球的軌道一圈要九十分鐘。"
+              }
+            },
+            {
+              "w": "spin",
+              "pos": "v.",
+              "zh": "旋轉",
+              "ipa": "/spɪn/",
+              "example": {
+                "en": "The machine spins at high speed during the test.",
+                "zh": "測試時機器會高速旋轉。"
+              }
+            },
+            {
+              "w": "circle",
+              "pos": "v.",
+              "zh": "圈起來；繞圈",
+              "ipa": "/ˈsɜːrkəl/",
+              "example": {
+                "en": "Please circle the new meeting time on your schedule.",
+                "zh": "請在你的行程表上圈出新的會議時間。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "revolution",
+              "pos": "n.",
+              "zh": "革命；重大變革",
+              "ipa": "/ˌrevəˈluːʃən/",
+              "link": "revolve 的詞幹 + -ion，變成名詞，像 action、decision；轉了一整圈，就是大改變",
+              "example": {
+                "en": "The internet caused a revolution in how we do business.",
+                "zh": "網路徹底改變了我們做生意的方式。"
+              }
+            },
+            {
+              "w": "revolutionary",
+              "pos": "adj.",
+              "zh": "革命性的；創新的",
+              "ipa": "/ˌrevəˈluːʃəneri/",
+              "link": "revolution + -ary，變成形容詞「有…性質的」，像 necessary、temporary",
+              "example": {
+                "en": "The company released a revolutionary product last month.",
+                "zh": "公司上個月推出了一款革命性的產品。"
+              }
+            },
+            {
+              "w": "revolutionize",
+              "pos": "v.",
+              "zh": "徹底改變",
+              "ipa": "/ˌrevəˈluːʃənaɪz/",
+              "link": "revolution + -ize，「使變成…」，像 organize、realize",
+              "example": {
+                "en": "This software will revolutionize how we manage our schedules.",
+                "zh": "這套軟體將徹底改變我們管理行程的方式。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "v.",
+              "ipa": "/rɪˈvɑːlv/",
+              "zh": "以…為中心、主題是",
+              "en": "to have something as the main topic or concern",
+              "distinguish": "主詞是會議、計畫、討論等抽象事物，around 後面接主題時，就是這個比喻義。",
+              "example": {
+                "en": "Our new sales plan revolves around customer feedback.",
+                "zh": "我們的新銷售計畫以客戶意見為核心。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/rɪˈvɑːlv/",
+              "zh": "圍繞…轉動",
+              "en": "to move in a circle around a point or an object",
+              "distinguish": "主詞是行星、輪子等實體物件，描述真實的轉動時，就是這個本義。",
+              "example": {
+                "en": "The planets revolve around the sun in fixed paths.",
+                "zh": "行星沿著固定的軌道繞著太陽轉。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "overhaul",
+          "type": "word",
+          "ipa": "/ˌoʊvərˈhɔːl/",
+          "pos": "v.",
+          "zh": "全面改革；徹底檢修",
+          "en": "to change or fix something completely so that it works better",
+          "note": "文章提到 Conference Room B 因 renovations 無法使用，overhaul 和它語意相近，但範圍更廣，可指制度、系統或機器的整體改造。語氣偏正式，常見於公告與新聞。",
+          "grammar_note": "動詞重音在後 /ˌoʊvərˈhɔːl/，名詞重音在前 /ˈoʊvərˌhɔːl/；當動詞時直接接受詞（overhaul the system），當名詞常用 an overhaul of + N。",
+          "forms": [
+            {
+              "w": "overhauls",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "大修、大改革（複數）",
+              "ipa": "/ˈoʊvərˌhɔːlz/",
+              "example": {
+                "en": "The factory schedules two major overhauls of its machines each year.",
+                "zh": "工廠每年安排兩次機器的大修。"
+              }
+            },
+            {
+              "w": "overhauls",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "全面改革",
+              "ipa": "/ˌoʊvərˈhɔːlz/",
+              "example": {
+                "en": "The manager overhauls the filing system every spring.",
+                "zh": "經理每年春天都會全面整頓歸檔系統。"
+              }
+            },
+            {
+              "w": "overhauled",
+              "label": "過去式／過去分詞",
+              "pos": "v.",
+              "zh": "全面改革了",
+              "ipa": "/ˌoʊvərˈhɔːld/",
+              "example": {
+                "en": "The company overhauled its website last quarter to attract clients.",
+                "zh": "公司上一季全面改版網站以吸引客戶。"
+              }
+            },
+            {
+              "w": "overhauling",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "正在全面改革",
+              "ipa": "/ˌoʊvərˈhɔːlɪŋ/",
+              "example": {
+                "en": "We are overhauling the entire training program this year.",
+                "zh": "我們今年正在全面改革整個訓練課程。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "overhaul the system",
+              "zh": "全面改革系統【商業・非直覺：over 在此是「徹底、從頭到尾」，不是「超過」】",
+              "example": {
+                "en": "The IT team will overhaul the system this weekend.",
+                "zh": "資訊團隊本週末將全面改造這套系統。"
+              }
+            },
+            {
+              "phrase": "a major overhaul",
+              "zh": "大幅度的改革或大修【正式・商業】",
+              "example": {
+                "en": "Our travel policy needs a major overhaul before next year.",
+                "zh": "我們的差旅政策在明年前需要大幅改革。"
+              }
+            },
+            {
+              "phrase": "overhaul an engine",
+              "zh": "大修引擎【口語・技術】",
+              "example": {
+                "en": "The technician overhauled the engine of our delivery truck.",
+                "zh": "技師大修了我們貨車的引擎。"
+              }
+            },
+            {
+              "phrase": "undergo an overhaul",
+              "zh": "接受大修或全面改革【正式】",
+              "example": {
+                "en": "The old factory will undergo a thorough overhaul this winter.",
+                "zh": "這間舊工廠今年冬天將接受徹底的大修。"
+              }
+            },
+            {
+              "phrase": "overhaul the process",
+              "zh": "全面改善流程【商業】",
+              "example": {
+                "en": "We plan to overhaul the hiring process this year.",
+                "zh": "我們計畫今年全面改善招募流程。"
+              }
+            },
+            {
+              "phrase": "an overhaul of",
+              "zh": "…的全面改革【正式・商業】",
+              "example": {
+                "en": "An overhaul of our pricing strategy is long overdue.",
+                "zh": "我們的定價策略早就該全面調整了。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "The manager wants to overhaul the meeting schedule next month.",
+              "zh": "經理想在下個月全面調整會議時程。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for your e-mail about the overhaul of our website.",
+              "zh": "謝謝你來信詢問我們網站改版的事。"
+            },
+            {
+              "tag": "設備",
+              "en": "The factory will close for a week to overhaul its machines.",
+              "zh": "工廠將關閉一週來大修機器。"
+            },
+            {
+              "tag": "公司政策",
+              "en": "The board approved a complete overhaul of the vacation policy.",
+              "zh": "董事會核准了休假政策的全面改革。"
+            },
+            {
+              "tag": "公告",
+              "en": "Conference Room B will be closed during the overhaul of its equipment.",
+              "zh": "B 會議室將在設備大修期間關閉。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "renovate",
+              "ipa": "/ˈrenəveɪt/",
+              "diff": "renovate 主要指翻新建築或房間；overhaul 範圍更廣，也可用在機器、系統與政策。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "We will renovate the lobby before the new staff arrives.",
+                "zh": "我們會在新員工到職前翻新大廳。"
+              }
+            },
+            {
+              "word": "overlook",
+              "ipa": "/ˌoʊvərˈlʊk/",
+              "diff": "overlook 是「忽略」或「俯瞰」；overhaul 是「全面改革或大修」，開頭相同、重音位置也很像。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Please do not overlook the deadline in this schedule.",
+                "zh": "請不要忽略這份時程表裡的截止日。"
+              }
+            },
+            {
+              "word": "overhear",
+              "ipa": "/ˌoʊvərˈhɪr/",
+              "diff": "overhear 是「無意間聽到」；overhaul 是「全面改革」，兩者前半段拼法與發音都相同。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "I overheard two clients talking about the new schedule.",
+                "zh": "我無意間聽到兩位客戶在討論新時程。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "revamp",
+              "ipa": "/ˌriːˈvæmp/",
+              "diff": "revamp 常指改變外觀、格式或形象，語氣較口語；overhaul 更強調徹底、從根本改。",
+              "example": {
+                "en": "We plan to revamp our website to attract more clients.",
+                "zh": "我們打算更新網站以吸引更多客戶。"
+              }
+            },
+            {
+              "phrase": "restructure",
+              "ipa": "/ˌriːˈstrʌktʃər/",
+              "diff": "restructure 專指重新組織架構，如部門或公司；overhaul 的對象可以是系統、流程或機器。",
+              "example": {
+                "en": "The company will restructure its sales department next year.",
+                "zh": "公司明年將重組業務部門。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "renovation",
+              "pos": "n.",
+              "zh": "翻新、整修",
+              "ipa": "/ˌrenəˈveɪʃən/",
+              "example": {
+                "en": "The renovation of the lobby will take two weeks.",
+                "zh": "大廳的整修將需要兩週。"
+              }
+            },
+            {
+              "w": "reform",
+              "pos": "n.",
+              "zh": "改革",
+              "ipa": "/rɪˈfɔːrm/",
+              "example": {
+                "en": "The company announced a reform of its payment system.",
+                "zh": "公司宣布了付款制度的改革。"
+              }
+            },
+            {
+              "w": "repair",
+              "pos": "v.",
+              "zh": "修理",
+              "ipa": "/rɪˈper/",
+              "example": {
+                "en": "Please repair the printer before the meeting starts.",
+                "zh": "請在會議開始前修好印表機。"
+              }
+            },
+            {
+              "w": "upgrade",
+              "pos": "n.",
+              "zh": "升級",
+              "ipa": "/ˈʌpɡreɪd/",
+              "example": {
+                "en": "The IT team installed a system upgrade last night.",
+                "zh": "資訊團隊昨晚安裝了系統升級。"
+              }
+            }
+          ],
+          "derived": [],
+          "pos_uses": [
+            {
+              "pos": "v.",
+              "ipa": "/ˌoʊvərˈhɔːl/",
+              "zh": "全面改革；徹底檢修",
+              "example": {
+                "en": "The firm decided to overhaul its customer service system.",
+                "zh": "公司決定全面改革客服系統。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ˈoʊvərˌhɔːl/",
+              "zh": "大修；全面改革",
+              "example": {
+                "en": "The machine needs an overhaul after ten years of use.",
+                "zh": "這台機器使用十年後需要大修。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "v.",
+              "ipa": "/ˌoʊvərˈhɔːl/",
+              "zh": "大幅改革（制度、計畫）",
+              "en": "to change a system or plan completely to make it better",
+              "distinguish": "受詞是 system、policy、plan、website 等抽象或數位事物時，是這個意思。",
+              "example": {
+                "en": "The marketing team overhauled its plan after the poor results.",
+                "zh": "行銷團隊在成績不佳後全面修改了計畫。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/ˌoʊvərˈhɔːl/",
+              "zh": "徹底檢修（機器）",
+              "en": "to check a machine carefully and repair all the parts it needs",
+              "distinguish": "受詞是 engine、machine、aircraft 等實體設備時，是這個意思。",
+              "example": {
+                "en": "Mechanics overhauled the aircraft engines during the winter break.",
+                "zh": "技師在寒假期間大修了飛機引擎。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "the way",
+          "type": "phrase",
+          "zh": "…的方式、…的樣子（the way + 子句）",
+          "en": "how something is done or how it happens",
+          "note": "在這句裡，the way 後面直接接子句 living things slowly change，意思是「生物慢慢改變的方式」，不需要再加 how。",
+          "pattern": "the way + S + V",
+          "grammar_note": "the way 後面直接接完整子句，不能寫成 the way how；the way 和 how 擇一使用即可（the way we work = how we work）。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "I like the way our manager runs the weekly meeting.",
+              "zh": "我喜歡經理主持每週會議的方式。"
+            },
+            {
+              "tag": "客服",
+              "en": "Customers are happy with the way we handle their complaints.",
+              "zh": "客戶對我們處理客訴的方式很滿意。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please explain the way this new system calculates overtime pay.",
+              "zh": "請說明這個新系統計算加班費的方式。"
+            },
+            {
+              "tag": "簡報",
+              "en": "The way the team presented the plan impressed everyone.",
+              "zh": "團隊報告計畫的方式讓大家印象深刻。"
+            }
+          ],
+          "similar": [
+            {
+              "word": "how",
+              "ipa": "/haʊ/",
+              "diff": "how 可直接取代 the way，語氣較口語，但不能和 the way 同時使用。",
+              "example": {
+                "en": "I like how our manager runs the weekly meeting.",
+                "zh": "我喜歡經理主持每週會議的方式。"
+              }
+            },
+            {
+              "phrase": "the way in which",
+              "diff": "語氣較正式，in which 後面接子句，常見於書面文章。",
+              "example": {
+                "en": "The way in which we train staff has changed this year.",
+                "zh": "我們訓練員工的方式今年已經改變。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "by the way",
+              "diff": "by the way 是「順帶一提」，用來轉換話題，和 the way 的「方式」無關。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "By the way, the meeting room has changed to Room A.",
+                "zh": "順帶一提，會議室已經改到 A 室。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "different from what",
+          "type": "phrase",
+          "zh": "和…（的那個東西）不同",
+          "en": "not the same as the thing that was said or expected before",
+          "note": "在這句裡，what 等於 the thing that，整個片語表示「和以前的東西不同」，用來說明新事物和過去的差別。",
+          "pattern": "different from + what + S + V",
+          "grammar_note": "different 後面標準的介系詞是 from（美式口語也有 than），不用 with；what 引導名詞子句當 from 的受詞，意思是「…的那個東西」。",
+          "examples": [
+            {
+              "tag": "產品",
+              "en": "The final design is different from what we planned in May.",
+              "zh": "最終設計和我們五月規劃的不同。"
+            },
+            {
+              "tag": "客戶",
+              "en": "The service was different from what the brochure promised.",
+              "zh": "這項服務和手冊上承諾的不同。"
+            },
+            {
+              "tag": "會議",
+              "en": "Today's schedule is very different from what you told me.",
+              "zh": "今天的行程和你告訴我的很不一樣。"
+            },
+            {
+              "tag": "人事",
+              "en": "The job turned out to be different from what she expected.",
+              "zh": "這份工作和她原本預期的不同。"
+            }
+          ],
+          "similar": [
+            {
+              "word": "unlike",
+              "ipa": "/ˌʌnˈlaɪk/",
+              "diff": "unlike 後面通常接名詞，比 different from 簡短，語氣較書面。",
+              "example": {
+                "en": "Unlike last year, this year's sales grew in every quarter.",
+                "zh": "和去年不同，今年每一季的銷售都成長了。"
+              }
+            },
+            {
+              "phrase": "not the same as what",
+              "diff": "意思幾乎相同，語氣較口語。",
+              "example": {
+                "en": "The new price is not the same as what we discussed.",
+                "zh": "新價格和我們討論的不一樣。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "different than",
+              "diff": "意思幾乎相同，美式口語常用，但 different from 較正式、較不會出錯。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "This plan is different than the one we used last year.",
+                "zh": "這個計畫和我們去年用的不同。"
+              }
+            },
+            {
+              "phrase": "the same as",
+              "diff": "意思相反，表示「和…相同」。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Your order is the same as what we shipped last week.",
+                "zh": "你的訂單和我們上週出貨的相同。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "exhibit",
+          "type": "word",
+          "ipa": "/ˈɪɡzɪbɪt/",
+          "pos": "n.",
+          "zh": "展覽、展覽品",
+          "en": "something that is shown to the public, such as in a museum",
+          "note": "在這句裡是可數名詞，指博物館裡的一項展覽，也可以指其中一件展品。",
+          "grammar_note": "名詞重音在前 /ˈɪɡzɪbɪt/，動詞重音在後 /ɪɡˈzɪbɪt/；當動詞時是及物動詞，後面直接接展出的東西，如 exhibit new products。",
+          "forms": [
+            {
+              "w": "exhibits",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "展覽、展品（複數）",
+              "ipa": "/ˈɪɡzɪbɪts/",
+              "example": {
+                "en": "The museum opened three new exhibits for visitors this spring.",
+                "zh": "博物館今年春天為參觀者推出三個新展覽。"
+              }
+            },
+            {
+              "w": "exhibits",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "展出",
+              "ipa": "/ɪɡˈzɪbɪts/",
+              "example": {
+                "en": "Our company exhibits its newest products at the trade fair.",
+                "zh": "我們公司在商展上展出最新的產品。"
+              }
+            },
+            {
+              "w": "exhibited",
+              "label": "過去式／過去分詞",
+              "pos": "v.",
+              "zh": "展出了",
+              "ipa": "/ɪɡˈzɪbɪtɪd/",
+              "example": {
+                "en": "The artist exhibited ten paintings at the downtown gallery last week.",
+                "zh": "這位藝術家上週在市中心畫廊展出十幅畫。"
+              }
+            },
+            {
+              "w": "exhibiting",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "正在展出",
+              "ipa": "/ɪɡˈzɪbɪtɪŋ/",
+              "example": {
+                "en": "We are exhibiting our new line at the Taipei show.",
+                "zh": "我們正在台北展覽會上展出新產品系列。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "a new exhibit",
+              "zh": "新的展覽【口語】",
+              "example": {
+                "en": "The library has a new exhibit about local history.",
+                "zh": "圖書館有一個關於在地歷史的新展覽。"
+              }
+            },
+            {
+              "phrase": "art exhibit",
+              "zh": "藝術展【口語】",
+              "example": {
+                "en": "We visited an art exhibit during our lunch break.",
+                "zh": "我們在午休時間參觀了一場藝術展。"
+              }
+            },
+            {
+              "phrase": "interactive exhibit",
+              "zh": "互動式展品【口語】",
+              "example": {
+                "en": "Children enjoy the interactive exhibit at the science center.",
+                "zh": "孩子們很喜歡科學中心的互動式展品。"
+              }
+            },
+            {
+              "phrase": "on exhibit",
+              "zh": "展出中【正式・非直覺：on 在此表示「處於…狀態」，不是「在…上面」】",
+              "example": {
+                "en": "The old maps are on exhibit until the end of June.",
+                "zh": "這些老地圖展出到六月底。"
+              }
+            },
+            {
+              "phrase": "exhibit hall",
+              "zh": "展覽廳【商業】",
+              "example": {
+                "en": "Please meet me at the main exhibit hall at nine.",
+                "zh": "請九點在主展覽廳和我碰面。"
+              }
+            },
+            {
+              "phrase": "exhibit a product",
+              "zh": "展示產品【商業】",
+              "example": {
+                "en": "Our team will exhibit a new phone at the show.",
+                "zh": "我們的團隊將在展覽上展示一款新手機。"
+              }
+            },
+            {
+              "phrase": "exhibit signs of",
+              "zh": "顯現…的跡象【正式・非直覺：exhibit 在此是「表現出」，不是「展覽」】",
+              "example": {
+                "en": "The market is starting to exhibit signs of recovery.",
+                "zh": "市場開始出現復甦的跡象。"
+              }
+            },
+            {
+              "phrase": "exhibit great skill",
+              "zh": "展現高超的技巧【正式】",
+              "example": {
+                "en": "The new designer exhibits great skill in every project.",
+                "zh": "這位新設計師在每個專案都展現高超的技巧。"
+              }
+            },
+            {
+              "phrase": "Exhibit A",
+              "zh": "附件 A【正式・商業・非直覺：和展覽無關，指合約或文件後面附上的資料】",
+              "example": {
+                "en": "Please see Exhibit A for the full price list.",
+                "zh": "完整價目表請見附件 A。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "博物館",
+              "en": "The museum has a new exhibit about space travel.",
+              "zh": "博物館有一個關於太空旅行的新展覽。"
+            },
+            {
+              "tag": "商展",
+              "en": "Many firms will exhibit their products at the trade show.",
+              "zh": "許多公司將在商展上展出他們的產品。"
+            },
+            {
+              "tag": "合約",
+              "en": "The payment terms are listed in Exhibit B of the contract.",
+              "zh": "付款條件列在合約的附件 B。"
+            },
+            {
+              "tag": "報告",
+              "en": "Sales exhibit a steady rise over the past six months.",
+              "zh": "銷售額在過去六個月呈現穩定上升。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "exhaust",
+              "ipa": "/ɪɡˈzɔːst/",
+              "diff": "exhaust 是「用完、耗盡」，開頭 exh- 的拼法與讀音都和 exhibit 很像。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "We will exhaust our budget if we exhibit at every show.",
+                "zh": "如果每場展覽都參展，我們的預算會用完。"
+              }
+            },
+            {
+              "word": "exhibition",
+              "ipa": "/ˌeksɪˈbɪʃn/",
+              "diff": "exhibition 通常指大型的展覽活動；exhibit 常指單一展品或一個展覽。",
+              "kind": [
+                "root",
+                "meaning"
+              ],
+              "example": {
+                "en": "The exhibition has more than fifty exhibits from ten countries.",
+                "zh": "這場展覽有來自十個國家的五十多件展品。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "display",
+              "ipa": "/dɪˈspleɪ/",
+              "diff": "display 較通用，可指任何擺出來給人看的東西，不一定是正式展覽。",
+              "example": {
+                "en": "We display our new products near the store entrance.",
+                "zh": "我們把新產品陳列在店門口附近。"
+              }
+            },
+            {
+              "word": "show",
+              "ipa": "/ʃoʊ/",
+              "diff": "show 最口語；exhibit 較正式，常用在博物館或展覽。",
+              "example": {
+                "en": "The company will show its new line at the fair.",
+                "zh": "公司將在展覽會上展示新的產品系列。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "display",
+              "pos": "n.",
+              "zh": "陳列、展示",
+              "ipa": "/dɪˈspleɪ/",
+              "example": {
+                "en": "The window display attracted many customers to the store.",
+                "zh": "櫥窗陳列吸引了許多顧客進店。"
+              }
+            },
+            {
+              "w": "booth",
+              "pos": "n.",
+              "zh": "攤位",
+              "ipa": "/buːθ/",
+              "example": {
+                "en": "Our booth is at the back of the hall.",
+                "zh": "我們的攤位在展廳的後方。"
+              }
+            },
+            {
+              "w": "gallery",
+              "pos": "n.",
+              "zh": "畫廊、展覽館",
+              "ipa": "/ˈɡæləri/",
+              "example": {
+                "en": "The gallery opens a new show every month.",
+                "zh": "這間畫廊每個月都推出新展覽。"
+              }
+            },
+            {
+              "w": "fair",
+              "pos": "n.",
+              "zh": "博覽會",
+              "ipa": "/fer/",
+              "example": {
+                "en": "Our firm will join the job fair next week.",
+                "zh": "我們公司下週會參加就業博覽會。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "exhibition",
+              "pos": "n.",
+              "zh": "展覽會",
+              "ipa": "/ˌeksɪˈbɪʃn/",
+              "link": "exhibit + -ion，動詞變名詞，像 decide → decision",
+              "example": {
+                "en": "The art exhibition will run until the end of May.",
+                "zh": "這場藝術展會持續到五月底。"
+              }
+            },
+            {
+              "w": "exhibitor",
+              "pos": "n.",
+              "zh": "參展者",
+              "ipa": "/ɪɡˈzɪbɪtər/",
+              "link": "exhibit + -or，做事的人，像 actor、visitor",
+              "example": {
+                "en": "Each exhibitor must register before the show begins.",
+                "zh": "每位參展者必須在展覽開始前報名。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "n.",
+              "ipa": "/ˈɪɡzɪbɪt/",
+              "zh": "展覽品、展覽",
+              "in_passage": true,
+              "example": {
+                "en": "The museum's new exhibit attracted thousands of visitors.",
+                "zh": "博物館的新展覽吸引了數千名參觀者。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/ɪɡˈzɪbɪt/",
+              "zh": "展出、展示",
+              "example": {
+                "en": "Our firm will exhibit at the trade show in May.",
+                "zh": "我們公司將參加五月的商展並展出產品。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/ˈɪɡzɪbɪt/",
+              "zh": "展覽、展覽品",
+              "en": "a thing or a group of things shown to the public",
+              "in_passage": true,
+              "example": {
+                "en": "The art museum has an exhibit about modern design.",
+                "zh": "這間美術館有一個關於現代設計的展覽。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ˈɪɡzɪbɪt/",
+              "zh": "附件、證物",
+              "en": "a paper that is added to a contract or shown in court",
+              "distinguish": "出現在合約或法律文件裡，常寫成 Exhibit A，和展覽無關",
+              "example": {
+                "en": "Exhibit A shows the list of items in the contract.",
+                "zh": "附件 A 列出了合約中的項目。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "revolutionary period",
+          "type": "phrase",
+          "zh": "革命時期",
+          "en": "a time when a country goes through big and sudden change",
+          "note": "在這句裡，revolutionary 是形容詞「革命的」，period 指一段時期；the revolutionary period of the country 指國家發生革命的那段歷史。",
+          "pattern": "the + 形容詞 + period of + N",
+          "grammar_note": "要用形容詞 revolutionary 修飾 period，不說 revolution period；period 是可數名詞，單數前要加 the 或 a。",
+          "examples": [
+            {
+              "tag": "歷史",
+              "en": "Our guide explained daily life during the revolutionary period in France.",
+              "zh": "導遊說明了法國革命時期的日常生活。"
+            },
+            {
+              "tag": "書籍",
+              "en": "The book covers the revolutionary period in two long chapters.",
+              "zh": "這本書用兩個長章節介紹革命時期。"
+            },
+            {
+              "tag": "商業",
+              "en": "Online shopping is in a revolutionary period for retail stores.",
+              "zh": "網路購物讓零售商店進入劇變的時期。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "period of revolution",
+              "diff": "意思相同，語氣較平實，of revolution 說明是什麼時期。",
+              "example": {
+                "en": "The museum shows life in the period of revolution.",
+                "zh": "博物館展示革命時期的生活。"
+              }
+            },
+            {
+              "phrase": "revolutionary era",
+              "diff": "era 比 period 更長、更有代表性，語氣較文學。",
+              "example": {
+                "en": "Many famous leaders appeared during the revolutionary era of France.",
+                "zh": "許多著名的領袖出現在法國的革命年代。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "evolutionary period",
+              "diff": "evolutionary 是「逐步演變的」，revolutionary 是「劇烈、徹底改變的」。",
+              "kind": [
+                "spell",
+                "root"
+              ],
+              "example": {
+                "en": "The company went through an evolutionary period of small steady changes.",
+                "zh": "公司經歷了一段小幅穩定改變的演進期。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "industry",
+          "type": "word",
+          "ipa": "/ˈɪndəstri/",
+          "pos": "n.",
+          "zh": "產業、行業",
+          "en": "all the businesses that make one kind of thing or give one kind of service",
+          "note": "在這句裡，the car industry 指汽車這個行業；industry 前面加上行業名稱，常見於新聞和商務文章。",
+          "grammar_note": "指「某個行業」時是可數名詞（the car industry、many industries）；泛指整體工業活動時不可數（Industry is growing）。industry 的形容詞是 industrial。",
+          "forms": [
+            {
+              "w": "industries",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "產業（複數）",
+              "ipa": "/ˈɪndəstriz/",
+              "example": {
+                "en": "Technology and finance are the two biggest industries in this city.",
+                "zh": "科技和金融是這個城市最大的兩個產業。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "car industry",
+              "zh": "汽車業【口語】",
+              "example": {
+                "en": "The car industry is hiring more engineers this year.",
+                "zh": "汽車業今年正在雇用更多工程師。"
+              }
+            },
+            {
+              "phrase": "tourism industry",
+              "zh": "觀光業【商業】",
+              "example": {
+                "en": "The tourism industry grew fast after the new airport opened.",
+                "zh": "新機場啟用後，觀光業快速成長。"
+              }
+            },
+            {
+              "phrase": "in the industry",
+              "zh": "在業界【商業】",
+              "example": {
+                "en": "She has worked in the industry for ten years.",
+                "zh": "她已經在這個行業工作十年了。"
+              }
+            },
+            {
+              "phrase": "industry leader",
+              "zh": "業界龍頭【商業】",
+              "example": {
+                "en": "Our company is now an industry leader in solar power.",
+                "zh": "我們公司現在是太陽能領域的業界龍頭。"
+              }
+            },
+            {
+              "phrase": "industry standard",
+              "zh": "業界標準【商業】",
+              "example": {
+                "en": "This software is the industry standard for design work.",
+                "zh": "這套軟體是設計工作的業界標準。"
+              }
+            },
+            {
+              "phrase": "industry trends",
+              "zh": "產業趨勢【商業】",
+              "example": {
+                "en": "Please send me a short report on industry trends.",
+                "zh": "請寄給我一份關於產業趨勢的簡短報告。"
+              }
+            },
+            {
+              "phrase": "heavy industry",
+              "zh": "重工業【正式】",
+              "example": {
+                "en": "Heavy industry needs a lot of power and workers.",
+                "zh": "重工業需要大量的電力和工人。"
+              }
+            },
+            {
+              "phrase": "cottage industry",
+              "zh": "家庭手工業、小規模產業【口語・非直覺：cottage 是「小屋」，指在家中經營的小生意】",
+              "example": {
+                "en": "Her candle business started as a small cottage industry.",
+                "zh": "她的蠟燭生意一開始只是小規模的家庭手工業。"
+              }
+            },
+            {
+              "phrase": "industry insider",
+              "zh": "業界內部人士【口語】",
+              "example": {
+                "en": "An industry insider told us about the new prices.",
+                "zh": "一位業界內部人士告訴我們新的價格。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "新聞",
+              "en": "The new engine caused a big change in the car industry.",
+              "zh": "新引擎讓汽車業產生了很大的改變。"
+            },
+            {
+              "tag": "求職",
+              "en": "I want to work in the food industry after college.",
+              "zh": "我大學畢業後想在食品業工作。"
+            },
+            {
+              "tag": "市場",
+              "en": "Prices in the travel industry rise during the summer holidays.",
+              "zh": "旅遊業的價格在暑假期間會上漲。"
+            },
+            {
+              "tag": "政策",
+              "en": "The government gave support to local industry this year.",
+              "zh": "政府今年支持本地工業。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "industrious",
+              "ipa": "/ɪnˈdʌstriəs/",
+              "diff": "industrious 是形容詞，形容人勤勉；industry 是名詞，指行業。",
+              "kind": [
+                "spell",
+                "root"
+              ],
+              "usage": "industrious 不是 industry 的形容詞；industry 的形容詞是 industrial（工業的）。",
+              "example": {
+                "en": "Our industrious team finished the report two days early.",
+                "zh": "我們勤奮的團隊提早兩天完成了報告。"
+              }
+            },
+            {
+              "word": "factory",
+              "ipa": "/ˈfæktəri/",
+              "diff": "factory 指實際生產東西的工廠；industry 指整個行業。",
+              "kind": [
+                "zhsame"
+              ],
+              "example": {
+                "en": "The factory in Tainan makes parts for the car industry.",
+                "zh": "台南的工廠為汽車業製造零件。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "sector",
+              "ipa": "/ˈsektər/",
+              "diff": "sector 常指經濟中的一大塊，如 public sector、banking sector，範圍較大或較抽象。",
+              "example": {
+                "en": "The banking sector hired many new staff last year.",
+                "zh": "銀行業去年雇用了許多新員工。"
+              }
+            },
+            {
+              "word": "business",
+              "ipa": "/ˈbɪznəs/",
+              "diff": "business 可指一家公司或做生意，industry 才是整個行業。",
+              "example": {
+                "en": "The tourism business is busy during the summer months.",
+                "zh": "夏季期間，觀光生意非常忙碌。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "business",
+              "pos": "n.",
+              "zh": "生意、企業",
+              "ipa": "/ˈbɪznəs/",
+              "example": {
+                "en": "She started her own business two years ago.",
+                "zh": "她兩年前創立了自己的事業。"
+              }
+            },
+            {
+              "w": "market",
+              "pos": "n.",
+              "zh": "市場",
+              "ipa": "/ˈmɑːrkɪt/",
+              "example": {
+                "en": "The market for electric cars is growing fast.",
+                "zh": "電動車的市場正在快速成長。"
+              }
+            },
+            {
+              "w": "trade",
+              "pos": "n.",
+              "zh": "貿易、行業",
+              "ipa": "/treɪd/",
+              "example": {
+                "en": "Trade between the two countries has increased this year.",
+                "zh": "這兩國之間的貿易今年增加了。"
+              }
+            },
+            {
+              "w": "company",
+              "pos": "n.",
+              "zh": "公司",
+              "ipa": "/ˈkʌmpəni/",
+              "example": {
+                "en": "Our company has offices in five different countries.",
+                "zh": "我們公司在五個不同的國家設有辦公室。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "industrial",
+              "pos": "adj.",
+              "zh": "工業的",
+              "ipa": "/ɪnˈdʌstriəl/",
+              "link": "industry + -al，變成形容詞「…的」，像 national、personal",
+              "example": {
+                "en": "The industrial area is outside the city center.",
+                "zh": "工業區在市中心的外面。"
+              }
+            },
+            {
+              "w": "industrialize",
+              "pos": "v.",
+              "zh": "使工業化",
+              "ipa": "/ɪnˈdʌstriəlaɪz/",
+              "link": "industrial + -ize，變成動詞「使…化」，像 modernize",
+              "example": {
+                "en": "The country began to industrialize in the early 1900s.",
+                "zh": "這個國家在二十世紀初開始工業化。"
+              }
+            },
+            {
+              "w": "industrialist",
+              "pos": "n.",
+              "zh": "實業家",
+              "ipa": "/ɪnˈdʌstriəlɪst/",
+              "link": "industrial + -ist，做這行的人，像 artist、tourist",
+              "example": {
+                "en": "The industrialist gave money to build a new school.",
+                "zh": "這位實業家捐錢興建了一所新學校。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/ˈɪndəstri/",
+              "zh": "產業、行業",
+              "en": "all the companies that make one kind of product or service",
+              "in_passage": true,
+              "example": {
+                "en": "She has many friends in the music industry.",
+                "zh": "她在音樂產業有很多朋友。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ˈɪndəstri/",
+              "zh": "工業（整體）",
+              "en": "the making of goods in factories",
+              "distinguish": "不指特定行業，通常不加冠詞，泛指工廠生產活動",
+              "example": {
+                "en": "Industry in this region depends on cheap electricity.",
+                "zh": "這個地區的工業依賴便宜的電力。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "thousands of dollars",
+          "type": "phrase",
+          "zh": "數千美元",
+          "en": "a large amount of money, more than one thousand dollars",
+          "note": "thousands of 是模糊的說法，表示好幾個一千，不是剛好某個數字；在這句裡表示公司省下的錢相當多。",
+          "pattern": "thousands of + 複數名詞",
+          "grammar_note": "thousand 前面有明確數字時不加 s、不加 of（three thousand dollars）；沒有明確數字時才用 thousands of，後面的名詞要用複數。",
+          "examples": [
+            {
+              "tag": "預算",
+              "en": "The new software saved us thousands of dollars last year.",
+              "zh": "這套新軟體去年幫我們省下數千美元。"
+            },
+            {
+              "tag": "採購",
+              "en": "We spent thousands of dollars on office chairs this quarter.",
+              "zh": "我們這一季花了數千美元買辦公椅。"
+            },
+            {
+              "tag": "帳務",
+              "en": "A mistake in the invoice cost us thousands of dollars.",
+              "zh": "發票上的一個錯誤讓我們損失數千美元。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "a lot of money",
+              "diff": "語氣更口語，也沒有明確金額。",
+              "example": {
+                "en": "The repair cost a lot of money for our small shop.",
+                "zh": "這次維修對我們的小店來說花了很多錢。"
+              }
+            },
+            {
+              "phrase": "several thousand dollars",
+              "diff": "several thousand 有較明確的數字感，約三到七千；thousands of 較模糊，可能更多。",
+              "example": {
+                "en": "The repair will cost several thousand dollars in total.",
+                "zh": "這次維修總共會花數千美元。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "three thousand dollars",
+              "diff": "有明確數字時，thousand 不加 s、不加 of，表示確切的金額。",
+              "kind": [
+                "spell"
+              ],
+              "usage": "數字 + thousand 不加 s 也不加 of；沒有數字才用 thousands of。",
+              "example": {
+                "en": "The conference fee is three thousand dollars per person.",
+                "zh": "研討會的費用是每人三千美元。"
+              }
+            },
+            {
+              "phrase": "millions of dollars",
+              "diff": "millions of 表示數百萬，金額比 thousands of 大得多。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The merger could save millions of dollars every year.",
+                "zh": "這次合併每年可能省下數百萬美元。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "evolutionary approach",
+          "type": "phrase",
+          "zh": "漸進式的做法、演進式的方法",
+          "en": "a way of making change slowly, step by step",
+          "note": "在這句裡，evolutionary 指「逐步演變的」，和後面 small changes each month 呼應，與突然大改的 revolutionary approach 相對。",
+          "pattern": "an evolutionary approach, with + N",
+          "grammar_note": "evolutionary 以母音發音開頭，前面的冠詞要用 an，不是 a。",
+          "examples": [
+            {
+              "tag": "管理",
+              "en": "An evolutionary approach lets staff adjust to new rules easily.",
+              "zh": "漸進式的做法讓員工容易適應新規定。"
+            },
+            {
+              "tag": "產品",
+              "en": "The team chose an evolutionary approach to update the app.",
+              "zh": "團隊選擇用漸進式的方法更新這個應用程式。"
+            },
+            {
+              "tag": "專案",
+              "en": "We took an evolutionary approach, adding one new feature each quarter.",
+              "zh": "我們採取漸進式的做法，每一季增加一項新功能。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "gradual approach",
+              "diff": "gradual 強調速度慢、逐步進行，語氣較中性。",
+              "example": {
+                "en": "A gradual approach will reduce risk for our customers.",
+                "zh": "漸進的做法會降低客戶的風險。"
+              }
+            },
+            {
+              "phrase": "step-by-step approach",
+              "diff": "強調一步接一步、有順序地進行。",
+              "example": {
+                "en": "A step-by-step approach helped us finish the project safely.",
+                "zh": "一步一步的做法幫助我們安全地完成專案。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "revolutionary approach",
+              "diff": "revolutionary 指突然、徹底的改變，與 evolutionary 的逐步改變相反。",
+              "kind": [
+                "antonym",
+                "spell"
+              ],
+              "example": {
+                "en": "The firm chose a revolutionary approach and replaced all its systems.",
+                "zh": "公司選擇了徹底改變的做法，換掉所有系統。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "known",
+          "type": "word",
+          "lemma": "know",
+          "ipa": "/noʊn/",
+          "pos": "v.（過去分詞）",
+          "zh": "（被）知道、以…聞名",
+          "en": "if you are known for something, many people know this about you",
+          "note": "在這句裡，is known for 是被動語態，表示公司「以創新的行銷方式聞名」；known 是 know 的過去分詞。",
+          "grammar_note": "be known for + 特色（因…而出名）；be known as + 身分或名稱（被稱為…）；be known to + 人（為某人所知）。三個介系詞意思不同。",
+          "forms": [
+            {
+              "w": "knows",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "知道",
+              "ipa": "/noʊz/",
+              "example": {
+                "en": "She knows the schedule for the new project.",
+                "zh": "她知道新專案的時程。"
+              }
+            },
+            {
+              "w": "knew",
+              "label": "過去式",
+              "pos": "v.",
+              "zh": "知道（過去）",
+              "ipa": "/nuː/",
+              "example": {
+                "en": "Nobody knew that the meeting time had changed.",
+                "zh": "沒有人知道會議時間已經改了。"
+              }
+            },
+            {
+              "w": "knowing",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "知道（進行）",
+              "ipa": "/ˈnoʊɪŋ/",
+              "example": {
+                "en": "Knowing the deadline helps us plan our work.",
+                "zh": "知道截止日期能幫助我們規劃工作。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "be known for",
+              "zh": "以…聞名【口語】",
+              "example": {
+                "en": "This hotel is known for its friendly service.",
+                "zh": "這間飯店以親切的服務聞名。"
+              }
+            },
+            {
+              "phrase": "be known as",
+              "zh": "被稱為【口語】",
+              "example": {
+                "en": "The new branch is known as the Taipei Office.",
+                "zh": "這個新分公司被稱為台北辦事處。"
+              }
+            },
+            {
+              "phrase": "well-known",
+              "ipa": "/ˌwel ˈnoʊn/",
+              "zh": "著名的【口語】",
+              "example": {
+                "en": "She is a well-known speaker in the retail industry.",
+                "zh": "她是零售業著名的演講者。"
+              }
+            },
+            {
+              "phrase": "widely known",
+              "zh": "廣為人知【正式】",
+              "example": {
+                "en": "It is widely known that the store closes at nine.",
+                "zh": "大家都知道這間店九點關門。"
+              }
+            },
+            {
+              "phrase": "best known for",
+              "zh": "最廣為人知的是【口語】",
+              "example": {
+                "en": "The firm is best known for its fast delivery.",
+                "zh": "這家公司最有名的是快速送貨。"
+              }
+            },
+            {
+              "phrase": "known issue",
+              "zh": "已知問題【商業】",
+              "example": {
+                "en": "This bug is a known issue in the current software.",
+                "zh": "這個錯誤是目前軟體的已知問題。"
+              }
+            },
+            {
+              "phrase": "known to be",
+              "zh": "已知是…、公認是…【正式】",
+              "example": {
+                "en": "The supplier is known to be very reliable.",
+                "zh": "這家供應商公認非常可靠。"
+              }
+            },
+            {
+              "phrase": "make known",
+              "zh": "公布、讓人知道【正式・非直覺：make known 是「使被知道」，不是「製造已知」】",
+              "example": {
+                "en": "Please make your needs known to the team early.",
+                "zh": "請及早讓團隊知道你的需求。"
+              }
+            },
+            {
+              "phrase": "let it be known",
+              "zh": "讓大家知道、正式宣告【正式・非直覺：固定句型，用命令口吻通知所有人】",
+              "example": {
+                "en": "The director let it be known that no overtime is allowed.",
+                "zh": "主任宣告不得加班。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "公司介紹",
+              "en": "Our company is known for fast and friendly service.",
+              "zh": "我們公司以快速又親切的服務聞名。"
+            },
+            {
+              "tag": "人物",
+              "en": "Ms. Chen is known as the best planner in our office.",
+              "zh": "陳小姐被公認是我們辦公室最好的規劃人員。"
+            },
+            {
+              "tag": "通知",
+              "en": "The new price is not yet known to our customers.",
+              "zh": "我們的客戶還不知道新的價格。"
+            },
+            {
+              "tag": "產品",
+              "en": "It is known that the old model has some problems.",
+              "zh": "大家都知道舊款有一些問題。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "unknown",
+              "ipa": "/ʌnˈnoʊn/",
+              "diff": "unknown 是 known 的反義，表示不為人知、不明的。",
+              "kind": [
+                "antonym",
+                "spell"
+              ],
+              "example": {
+                "en": "An unknown company won the contract this morning.",
+                "zh": "一家沒沒無聞的公司今天早上拿下了合約。"
+              }
+            },
+            {
+              "word": "shown",
+              "ipa": "/ʃoʊn/",
+              "diff": "shown 是 show 的過去分詞，拼法和發音都只差一個字母或音。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The results are shown in the table below.",
+                "zh": "結果顯示在下方的表格裡。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "famous",
+              "ipa": "/ˈfeɪməs/",
+              "diff": "famous 強調非常有名、人人認識；known 較中性，通常要接 for 說明理由。",
+              "example": {
+                "en": "Our city is famous for its night markets and food.",
+                "zh": "我們的城市以夜市和美食聞名。"
+              }
+            },
+            {
+              "word": "recognized",
+              "ipa": "/ˈrekəɡnaɪzd/",
+              "diff": "recognized 是「被公認、受到認可」，較正式，常搭配 as。",
+              "example": {
+                "en": "She is recognized as an expert in digital marketing.",
+                "zh": "她被公認是數位行銷的專家。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "understand",
+              "pos": "v.",
+              "zh": "了解",
+              "ipa": "/ˌʌndərˈstænd/",
+              "example": {
+                "en": "I understand why the meeting time had to change.",
+                "zh": "我了解為什麼會議時間必須更改。"
+              }
+            },
+            {
+              "w": "recognize",
+              "pos": "v.",
+              "zh": "認出、認可",
+              "ipa": "/ˈrekəɡnaɪz/",
+              "example": {
+                "en": "Customers can recognize our logo from far away.",
+                "zh": "顧客從很遠的地方就能認出我們的標誌。"
+              }
+            },
+            {
+              "w": "aware",
+              "pos": "adj.",
+              "zh": "察覺的、知道的",
+              "ipa": "/əˈwer/",
+              "example": {
+                "en": "Are you aware of the new rules for travel?",
+                "zh": "你知道出差的新規定嗎？"
+              }
+            },
+            {
+              "w": "familiar",
+              "pos": "adj.",
+              "zh": "熟悉的",
+              "ipa": "/fəˈmɪljər/",
+              "example": {
+                "en": "Are you familiar with the new filing system?",
+                "zh": "你熟悉新的檔案系統嗎？"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "knowledge",
+              "pos": "n.",
+              "zh": "知識",
+              "ipa": "/ˈnɑːlɪdʒ/",
+              "link": "know + -ledge，把「知道」變成名詞「知識」",
+              "example": {
+                "en": "She has deep knowledge of the car industry.",
+                "zh": "她對汽車業有深入的認識。"
+              }
+            },
+            {
+              "w": "knowledgeable",
+              "pos": "adj.",
+              "zh": "知識豐富的",
+              "ipa": "/ˈnɑːlɪdʒəbəl/",
+              "link": "knowledge + -able，變成形容詞「有…能力的」，像 comfortable",
+              "example": {
+                "en": "Our knowledgeable staff can answer every question about the product.",
+                "zh": "我們知識豐富的員工能回答所有關於產品的問題。"
+              }
+            },
+            {
+              "w": "unknown",
+              "pos": "adj.",
+              "zh": "不知道的、未知的",
+              "ipa": "/ʌnˈnoʊn/",
+              "link": "un- + known，加 un- 表示「不」，像 unhappy、unable",
+              "example": {
+                "en": "The cause of the delay is still unknown.",
+                "zh": "延誤的原因仍然不明。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "v.",
+              "ipa": "/noʊ/",
+              "zh": "知道；（be known for）以…聞名",
+              "in_passage": true,
+              "example": {
+                "en": "We know the new schedule starts on Monday.",
+                "zh": "我們知道新的時程從星期一開始。"
+              }
+            },
+            {
+              "w": "known",
+              "pos": "adj.",
+              "ipa": "/noʊn/",
+              "zh": "已知的、有名的",
+              "example": {
+                "en": "Please report any known problems to the support team.",
+                "zh": "請把任何已知的問題回報給支援團隊。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "v.",
+              "ipa": "/noʊ/",
+              "zh": "以…聞名（be known for）",
+              "en": "to be thought of by many people because of one thing",
+              "in_passage": true,
+              "example": {
+                "en": "This bakery is known for its fresh bread.",
+                "zh": "這間麵包店以新鮮的麵包聞名。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/noʊ/",
+              "zh": "知道",
+              "en": "to have information in your mind",
+              "distinguish": "後面接子句或名詞，表示掌握某個資訊",
+              "example": {
+                "en": "Do you know when the manager will return?",
+                "zh": "你知道經理什麼時候回來嗎？"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/noʊ/",
+              "zh": "認識、熟悉",
+              "en": "to be familiar with a person or a place",
+              "distinguish": "受詞是人或地方，表示熟悉，不只是聽過",
+              "example": {
+                "en": "I know the owner of that new restaurant well.",
+                "zh": "我很熟悉那家新餐廳的老闆。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "electric cars",
+          "type": "phrase",
+          "zh": "電動車",
+          "en": "cars that run on electric power instead of gas",
+          "note": "在這句裡指「電動車」，是新聞與科技文章常見的名詞片語。主詞 electric cars 是複數，所以後面接 will lead to。",
+          "pattern": "electric + N（電動的＋產品）",
+          "grammar_note": "electric cars 是複數主詞，動詞用 are／will；單數說 an electric car。electric 是形容詞，放在名詞前，不加 s。",
+          "examples": [
+            {
+              "tag": "新聞",
+              "en": "Electric cars are becoming more popular in many large cities.",
+              "zh": "電動車在許多大城市越來越受歡迎。"
+            },
+            {
+              "tag": "採購",
+              "en": "Our company plans to buy ten electric cars for the sales team.",
+              "zh": "我們公司打算為業務團隊買十輛電動車。"
+            },
+            {
+              "tag": "會議",
+              "en": "Electric cars cost less to run, but they are still expensive to buy.",
+              "zh": "電動車的使用成本較低，但購買價格仍然偏高。"
+            },
+            {
+              "tag": "簡報",
+              "en": "The city will add more charging stations for electric cars next year.",
+              "zh": "這個城市明年會為電動車增設更多充電站。"
+            },
+            {
+              "tag": "行銷",
+              "en": "Our new ad shows how electric cars can save drivers money.",
+              "zh": "我們的新廣告說明電動車如何幫駕駛省錢。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "electric vehicles",
+              "diff": "vehicles 範圍更大，包含電動卡車與巴士；語氣較正式，報告與新聞常縮寫成 EVs。",
+              "example": {
+                "en": "The government will give money to people who buy electric vehicles.",
+                "zh": "政府將補助購買電動車輛的人。"
+              }
+            },
+            {
+              "phrase": "battery-powered cars",
+              "diff": "強調用電池當動力，口語較少用；意思與 electric cars 接近。",
+              "example": {
+                "en": "Battery-powered cars need fewer repairs than cars with gas engines.",
+                "zh": "電池驅動的車比汽油引擎車需要的維修更少。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "electrical",
+              "ipa": "/ɪˈlektrɪkəl/",
+              "diff": "electrical 指「與電有關的」，常搭配 engineer、system；electric 多指靠電運作或帶電的設備。",
+              "kind": [
+                "meaning",
+                "spell"
+              ],
+              "usage": "說電動車用 electric cars，不說 electrical cars；說電機工程師才用 electrical engineer。",
+              "example": {
+                "en": "Our electrical engineer will check the wiring in the new office.",
+                "zh": "我們的電機工程師會檢查新辦公室的電線。"
+              }
+            },
+            {
+              "word": "electronic",
+              "ipa": "/ɪˌlekˈtrɑːnɪk/",
+              "diff": "electronic 指「電子的」，如 electronic devices、electronic mail；electric 指用電力驅動。",
+              "kind": [
+                "meaning",
+                "spell"
+              ],
+              "example": {
+                "en": "Please send the electronic copy of the contract by Friday.",
+                "zh": "請在星期五前寄出合約的電子檔。"
+              }
+            },
+            {
+              "phrase": "gas cars",
+              "diff": "gas cars 指用汽油的車，和 electric cars 意思相反；較正式的說法是 gasoline cars。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Many drivers are changing from gas cars to electric cars.",
+                "zh": "許多駕駛正從汽油車改開電動車。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "lead",
+          "type": "word",
+          "ipa": "/liːd/",
+          "pos": "v.",
+          "zh": "導致；帶領",
+          "en": "to cause something to happen, or to guide a group",
+          "note": "在這句裡 lead to 表示「導致、引發」，說明電動車會為運輸業帶來大改變。常用在新聞與報告中描述結果。",
+          "grammar_note": "lead to 的 to 是介系詞，後面接名詞或 V-ing，不接原形動詞（lead to an increase ✓）。過去式是不規則的 led，不是 leaded。",
+          "forms": [
+            {
+              "w": "leads",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "導致；帶領",
+              "ipa": "/liːdz/",
+              "example": {
+                "en": "Poor planning often leads to delays in the project.",
+                "zh": "糟糕的規劃常導致專案延誤。"
+              }
+            },
+            {
+              "w": "leads",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "潛在客戶；線索",
+              "ipa": "/liːdz/",
+              "example": {
+                "en": "The sales team has three new leads from the trade show.",
+                "zh": "業務團隊從展覽中得到三位新的潛在客戶。"
+              }
+            },
+            {
+              "w": "led",
+              "label": "過去式",
+              "pos": "v.",
+              "zh": "帶領（過去式）",
+              "ipa": "/led/",
+              "example": {
+                "en": "Last year, she led our sales team in the Asia market.",
+                "zh": "去年她帶領我們的業務團隊負責亞洲市場。"
+              }
+            },
+            {
+              "w": "led",
+              "label": "過去分詞",
+              "pos": "v.",
+              "zh": "導致（過去分詞）",
+              "ipa": "/led/",
+              "example": {
+                "en": "This mistake has led to several customer complaints.",
+                "zh": "這個錯誤已經導致數起客訴。"
+              }
+            },
+            {
+              "w": "leading",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "帶領；主持",
+              "ipa": "/ˈliːdɪŋ/",
+              "example": {
+                "en": "Ms. Park is leading the meeting about the new budget today.",
+                "zh": "朴小姐今天主持關於新預算的會議。"
+              }
+            },
+            {
+              "w": "leading",
+              "label": "形容詞",
+              "pos": "adj.",
+              "zh": "主要的；領先的",
+              "ipa": "/ˈliːdɪŋ/",
+              "example": {
+                "en": "We are a leading supplier of office furniture in Asia.",
+                "zh": "我們是亞洲領先的辦公家具供應商。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "lead to",
+              "zh": "導致、引發【商業】",
+              "example": {
+                "en": "Late shipments can lead to unhappy customers and lost sales.",
+                "zh": "延遲出貨可能導致客戶不滿與業績損失。"
+              }
+            },
+            {
+              "phrase": "lead a team",
+              "zh": "帶領團隊【商業】",
+              "example": {
+                "en": "She will lead a team of ten engineers in the new project.",
+                "zh": "她將在新專案中帶領十位工程師的團隊。"
+              }
+            },
+            {
+              "phrase": "lead the market",
+              "zh": "領先市場、居市場龍頭【商業】",
+              "example": {
+                "en": "Our new phone helped us lead the market in sales this year.",
+                "zh": "我們的新手機讓我們今年的銷售領先市場。"
+              }
+            },
+            {
+              "phrase": "lead the way",
+              "zh": "帶頭、做示範【口語・商業】",
+              "example": {
+                "en": "Our company wants to lead the way in clean energy.",
+                "zh": "我們公司想在清潔能源方面帶頭示範。"
+              }
+            },
+            {
+              "phrase": "take the lead",
+              "zh": "帶頭、取得主導權【商業】",
+              "example": {
+                "en": "Ms. Lee will take the lead on the budget report.",
+                "zh": "李小姐將負責主導預算報告。"
+              }
+            },
+            {
+              "phrase": "lead by example",
+              "zh": "以身作則【口語・商業】",
+              "example": {
+                "en": "Good managers lead by example and always arrive on time.",
+                "zh": "好的主管以身作則，總是準時到場。"
+              }
+            },
+            {
+              "phrase": "lead time",
+              "zh": "前置時間（從下單到交貨所需的時間）【商業・非直覺：lead 在此不是「帶領」，而是「從開始到完成的前置期間」】",
+              "example": {
+                "en": "The lead time for this product is about three weeks.",
+                "zh": "這項產品的前置時間大約是三週。"
+              }
+            },
+            {
+              "phrase": "lead someone on",
+              "zh": "誤導某人、讓人抱持不實的期待【口語・非直覺：lead on 不是「往前帶」，而是「讓人相信不是真的事」】",
+              "example": {
+                "en": "Please be honest and do not lead customers on about delivery dates.",
+                "zh": "請誠實說明，不要誤導客戶交貨日期。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "新聞",
+              "en": "Experts say high prices could lead to fewer customers.",
+              "zh": "專家說，高價格可能導致顧客減少。"
+            },
+            {
+              "tag": "會議",
+              "en": "Mr. Brown will lead today's meeting because Ms. Chen is away.",
+              "zh": "陳小姐不在，所以今天的會議由布朗先生主持。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "These changes will lead to faster delivery for all customers.",
+              "zh": "這些改變會讓所有客戶更快收到貨。"
+            },
+            {
+              "tag": "業績",
+              "en": "Our team has a two-point lead in this month's sales contest.",
+              "zh": "我們這組在本月的業績競賽中領先兩分。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "follow",
+              "ipa": "/ˈfɑːloʊ/",
+              "diff": "lead 是走在前面、帶領別人；follow 是跟在後面，兩者常成對出現、意思相反。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "New staff will follow the manager and learn the daily routine.",
+                "zh": "新進員工會跟著經理學習每天的工作流程。"
+              }
+            },
+            {
+              "word": "lend",
+              "ipa": "/lend/",
+              "diff": "lend 是「借出」，拼法與 lead 只差一個字母，意思完全不同。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "Could you lend me the sales report before the meeting?",
+                "zh": "開會前你能把銷售報告借我嗎？"
+              }
+            },
+            {
+              "word": "leave",
+              "ipa": "/liːv/",
+              "diff": "leave 是「離開；留下」，開頭拼法與發音都和 lead 相近，但意思不同。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Employees may leave early if the meeting ends before noon.",
+                "zh": "如果會議在中午前結束，員工可以提早離開。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "result in",
+              "diff": "意思接近 lead to，但 result in 更強調「最後的結果」；後面同樣接名詞。",
+              "example": {
+                "en": "Poor service may result in fewer returning customers.",
+                "zh": "服務不佳可能導致回頭客減少。"
+              }
+            },
+            {
+              "word": "cause",
+              "ipa": "/kɔːz/",
+              "diff": "cause 直接接受詞（cause problems），不加 to；多半用在負面的結果。",
+              "example": {
+                "en": "The heavy rain may cause a long delay at the airport.",
+                "zh": "大雨可能造成機場嚴重延誤。"
+              }
+            },
+            {
+              "phrase": "bring about",
+              "diff": "語氣較正式，常指「促成」某種改變；lead to 則較中性。",
+              "example": {
+                "en": "The new system helped bring about big changes in our work.",
+                "zh": "新系統促成了我們工作上的大改變。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "guide",
+              "pos": "v.",
+              "zh": "引導；帶領",
+              "ipa": "/ɡaɪd/",
+              "example": {
+                "en": "This manual will guide you through each step of the setup.",
+                "zh": "這份手冊會引導你完成每個設定步驟。"
+              }
+            },
+            {
+              "w": "head",
+              "pos": "v.",
+              "zh": "領導；擔任負責人",
+              "ipa": "/hed/",
+              "example": {
+                "en": "Ms. Wang will head the new marketing department next month.",
+                "zh": "王小姐下個月將負責新的行銷部門。"
+              }
+            },
+            {
+              "w": "manage",
+              "pos": "v.",
+              "zh": "管理",
+              "ipa": "/ˈmænɪdʒ/",
+              "example": {
+                "en": "He manages a team of twelve people in the Taipei office.",
+                "zh": "他在台北辦公室管理一個十二人的團隊。"
+              }
+            },
+            {
+              "w": "direct",
+              "pos": "v.",
+              "zh": "指導；管理",
+              "ipa": "/dəˈrekt/",
+              "example": {
+                "en": "Mr. Kim directs the work of all the sales staff.",
+                "zh": "金先生指導所有業務人員的工作。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "leader",
+              "ipa": "/ˈliːdər/",
+              "pos": "n.",
+              "zh": "領導者",
+              "link": "lead + -er，做這件事的人，像 worker、teacher",
+              "example": {
+                "en": "A good leader listens to every member of the team.",
+                "zh": "好的領導者會傾聽團隊裡每位成員的意見。"
+              }
+            },
+            {
+              "w": "leadership",
+              "ipa": "/ˈliːdərʃɪp/",
+              "pos": "n.",
+              "zh": "領導力；領導階層",
+              "link": "leader + -ship，表示身分或能力，像 friendship、membership",
+              "example": {
+                "en": "She won an award for her leadership in the company.",
+                "zh": "她因為在公司的領導表現而獲獎。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "v.",
+              "ipa": "/liːd/",
+              "zh": "導致；帶領",
+              "in_passage": true,
+              "example": {
+                "en": "Hard work will lead to better results for the team.",
+                "zh": "努力工作會為團隊帶來更好的成果。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/liːd/",
+              "zh": "領先；潛在客戶",
+              "example": {
+                "en": "Our company has a small lead over its competitors this year.",
+                "zh": "我們公司今年小幅領先競爭對手。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "v.",
+              "ipa": "/liːd/",
+              "zh": "導致",
+              "en": "to cause something to happen",
+              "in_passage": true,
+              "example": {
+                "en": "Careless mistakes can lead to expensive problems later.",
+                "zh": "粗心的錯誤之後可能導致昂貴的問題。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/liːd/",
+              "zh": "帶領；主持",
+              "en": "to guide or be in charge of a group",
+              "distinguish": "後面接 team、meeting、project 等人事物，主詞通常是人。",
+              "example": {
+                "en": "Ms. Hall will lead the training session this afternoon.",
+                "zh": "霍爾小姐今天下午將主持訓練課程。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/liːd/",
+              "zh": "領先",
+              "en": "to be first or ahead of others",
+              "distinguish": "常接 the industry、the market，或用 lead in 說明哪方面領先。",
+              "example": {
+                "en": "Our company leads the industry in customer service.",
+                "zh": "我們公司在客戶服務方面領先業界。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/liːd/",
+              "zh": "通往",
+              "en": "to go to a place, like a road or door",
+              "distinguish": "主詞是走廊、道路、門等地點，不是人。",
+              "example": {
+                "en": "This hallway leads to the main conference room.",
+                "zh": "這條走廊通往主要會議室。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "competitive",
+          "type": "word",
+          "ipa": "/kəmˈpetətɪv/",
+          "pos": "adj.",
+          "zh": "有競爭力的；競爭激烈的",
+          "en": "able to do well against others in business",
+          "note": "在這句裡 stay competitive 指公司要「保持競爭力」，才能在市場上不輸給對手。商業文章與新聞稿常用。",
+          "grammar_note": "stay 在這裡是連綴動詞，後面接形容詞 competitive，不接副詞 competitively。名詞是 competition，競爭對手是 competitor。",
+          "forms": [],
+          "collocations": [
+            {
+              "phrase": "competitive advantage",
+              "zh": "競爭優勢【商業】",
+              "example": {
+                "en": "Fast delivery gives our company a competitive advantage over others.",
+                "zh": "快速交貨讓我們公司比其他公司更有競爭優勢。"
+              }
+            },
+            {
+              "phrase": "competitive price",
+              "zh": "有競爭力的價格【商業】",
+              "example": {
+                "en": "We offer a competitive price for orders of over one hundred.",
+                "zh": "訂購超過一百件，我們提供有競爭力的價格。"
+              }
+            },
+            {
+              "phrase": "competitive salary",
+              "zh": "有競爭力的薪資【商業】",
+              "example": {
+                "en": "The company offers a competitive salary and good health benefits.",
+                "zh": "公司提供具競爭力的薪資與良好的健康福利。"
+              }
+            },
+            {
+              "phrase": "highly competitive",
+              "zh": "競爭非常激烈的【正式・商業】",
+              "example": {
+                "en": "The mobile phone market is highly competitive right now.",
+                "zh": "手機市場目前競爭非常激烈。"
+              }
+            },
+            {
+              "phrase": "stay competitive",
+              "zh": "保持競爭力【商業】",
+              "example": {
+                "en": "We must keep improving our products to stay competitive.",
+                "zh": "我們必須持續改善產品，才能保持競爭力。"
+              }
+            },
+            {
+              "phrase": "remain competitive",
+              "zh": "持續保有競爭力【正式・商業】",
+              "example": {
+                "en": "Lower costs will help the factory remain competitive next year.",
+                "zh": "較低的成本將幫助工廠明年保持競爭力。"
+              }
+            },
+            {
+              "phrase": "competitive edge",
+              "zh": "競爭優勢（略勝對手的一點優勢）【商業・非直覺：edge 在此不是「邊緣」，而是「略勝一籌的優勢」】",
+              "example": {
+                "en": "Good customer service gives us a competitive edge in this market.",
+                "zh": "良好的客戶服務讓我們在這個市場具有競爭優勢。"
+              }
+            },
+            {
+              "phrase": "competitive bid",
+              "zh": "有競爭力的投標【正式・商業】",
+              "example": {
+                "en": "Three companies sent a competitive bid for the building project.",
+                "zh": "有三家公司為這項建築案提出有競爭力的投標。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "We need a more competitive plan to win this large contract.",
+              "zh": "我們需要更有競爭力的方案來贏得這份大合約。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for your offer; the price is very competitive.",
+              "zh": "謝謝您的報價，這個價格很有競爭力。"
+            },
+            {
+              "tag": "人資",
+              "en": "This competitive job market makes it hard to find good staff.",
+              "zh": "這個競爭激烈的就業市場讓人很難找到好員工。"
+            },
+            {
+              "tag": "行銷",
+              "en": "Our competitive prices have brought many new customers this month.",
+              "zh": "我們有競爭力的價格本月吸引了許多新客戶。"
+            },
+            {
+              "tag": "人物",
+              "en": "She is a very competitive person and hates to lose.",
+              "zh": "她是個很好勝的人，討厭輸。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "competent",
+              "ipa": "/ˈkɑːmpətənt/",
+              "diff": "competent 指人「有能力、能勝任」；competitive 指「有競爭力」或「好勝」。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "She is a competent manager who solves problems quickly.",
+                "zh": "她是位能幹的經理，很快就能解決問題。"
+              }
+            },
+            {
+              "word": "comparative",
+              "ipa": "/kəmˈpærətɪv/",
+              "diff": "comparative 是「比較的」，用在比較研究或比較級；不是「競爭」的意思。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The report includes a comparative study of three suppliers.",
+                "zh": "這份報告包含對三家供應商的比較研究。"
+              }
+            },
+            {
+              "word": "cooperative",
+              "ipa": "/koʊˈɑːpərətɪv/",
+              "diff": "cooperative 是願意合作的；competitive 是想勝過別人，兩者常被拿來對比。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Our suppliers are cooperative and always deliver on time.",
+                "zh": "我們的供應商很願意配合，總是準時交貨。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "tough",
+              "ipa": "/tʌf/",
+              "diff": "tough market 與 competitive market 都指競爭大的市場，但 tough 較口語，也可指困難的狀況。",
+              "example": {
+                "en": "It is a tough market, so we need a new plan.",
+                "zh": "這是個艱難的市場，所以我們需要新計畫。"
+              }
+            },
+            {
+              "word": "attractive",
+              "ipa": "/əˈtræktɪv/",
+              "diff": "attractive price 強調讓人想買；competitive price 強調和對手相比不貴。",
+              "example": {
+                "en": "We offer an attractive price for new members this month.",
+                "zh": "本月我們為新會員提供很吸引人的價格。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "rival",
+              "pos": "n.",
+              "zh": "競爭對手",
+              "ipa": "/ˈraɪvəl/",
+              "example": {
+                "en": "Our main rival just opened a new store downtown.",
+                "zh": "我們的主要對手剛在市中心開了新店。"
+              }
+            },
+            {
+              "w": "advantage",
+              "pos": "n.",
+              "zh": "優勢",
+              "ipa": "/ədˈvæntɪdʒ/",
+              "example": {
+                "en": "Low prices are our biggest advantage in this market.",
+                "zh": "低價是我們在這個市場最大的優勢。"
+              }
+            },
+            {
+              "w": "challenge",
+              "pos": "n.",
+              "zh": "挑戰",
+              "ipa": "/ˈtʃælɪndʒ/",
+              "example": {
+                "en": "Finding skilled workers is a big challenge for us.",
+                "zh": "找到有技術的員工對我們是很大的挑戰。"
+              }
+            },
+            {
+              "w": "market",
+              "pos": "n.",
+              "zh": "市場",
+              "ipa": "/ˈmɑːrkɪt/",
+              "example": {
+                "en": "The company wants to enter the Asian market next year.",
+                "zh": "公司想在明年進入亞洲市場。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "compete",
+              "ipa": "/kəmˈpiːt/",
+              "pos": "v.",
+              "zh": "競爭；參賽",
+              "link": "這是詞幹，最基礎的動詞「競爭」；後面加 -itive 變成形容詞",
+              "example": {
+                "en": "Several firms compete for the same large customers.",
+                "zh": "好幾家公司在爭取同樣的大客戶。"
+              }
+            },
+            {
+              "w": "competition",
+              "ipa": "/ˌkɑːmpəˈtɪʃən/",
+              "pos": "n.",
+              "zh": "競爭；比賽",
+              "link": "compete 去 e + -ition，把「競爭」變成名詞，像 repeat → repetition",
+              "example": {
+                "en": "The competition in this market gets stronger every year.",
+                "zh": "這個市場的競爭每年都更激烈。"
+              }
+            },
+            {
+              "w": "competitor",
+              "ipa": "/kəmˈpetətər/",
+              "pos": "n.",
+              "zh": "競爭對手",
+              "link": "-itor 表示「做這件事的人」，像 visitor、inventor",
+              "example": {
+                "en": "Our competitor lowered its prices by ten percent last week.",
+                "zh": "我們的競爭對手上週把價格降了百分之十。"
+              }
+            },
+            {
+              "w": "competitively",
+              "ipa": "/kəmˈpetətɪvli/",
+              "pos": "adv.",
+              "zh": "有競爭力地",
+              "link": "competitive + -ly，形容詞變副詞，像 quickly、carefully",
+              "example": {
+                "en": "The new laptop is competitively priced for students.",
+                "zh": "這款新筆電針對學生訂了有競爭力的價格。"
+              }
+            },
+            {
+              "w": "competitiveness",
+              "ipa": "/kəmˈpetətɪvnəs/",
+              "pos": "n.",
+              "zh": "競爭力",
+              "link": "competitive + -ness，形容詞變名詞「…的程度」，像 kindness、readiness",
+              "example": {
+                "en": "Lower costs improved the competitiveness of our products.",
+                "zh": "較低的成本提升了我們產品的競爭力。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "adj.",
+              "ipa": "/kəmˈpetətɪv/",
+              "zh": "有競爭力的",
+              "en": "good enough to win against others",
+              "in_passage": true,
+              "example": {
+                "en": "Our prices are competitive, so more customers choose us.",
+                "zh": "我們的價格有競爭力，所以更多客戶選擇我們。"
+              }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/kəmˈpetətɪv/",
+              "zh": "競爭激烈的",
+              "en": "with many companies trying to win",
+              "distinguish": "修飾 market、industry 等環境，而不是修飾人。",
+              "example": {
+                "en": "The hotel business is very competitive in this area.",
+                "zh": "這個地區的飯店業競爭非常激烈。"
+              }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/kəmˈpetətɪv/",
+              "zh": "好勝的",
+              "en": "wanting to win very much",
+              "distinguish": "修飾人或運動，如 a competitive person。",
+              "example": {
+                "en": "He is very competitive and always wants to be the top seller.",
+                "zh": "他非常好勝，總是想當業績第一名。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "technological revolution",
+          "type": "phrase",
+          "zh": "科技革命；技術大變革",
+          "en": "a very big change caused by new technology",
+          "note": "在這句裡指新科技帶來的巨大改變；adapt to the technological revolution 表示公司必須適應新科技的潮流。",
+          "pattern": "the + 形容詞 + revolution（某領域的大變革）",
+          "grammar_note": "adapt 後面接 to（介系詞），不能直接接受詞：adapt to the technological revolution。revolution 是可數名詞，指特定的那一場時用 the。",
+          "examples": [
+            {
+              "tag": "新聞",
+              "en": "The technological revolution has changed how people shop and work.",
+              "zh": "科技革命改變了人們購物與工作的方式。"
+            },
+            {
+              "tag": "會議",
+              "en": "Our industry must keep up with the technological revolution.",
+              "zh": "我們的產業必須跟上科技革命。"
+            },
+            {
+              "tag": "簡報",
+              "en": "Small firms can also benefit from the technological revolution.",
+              "zh": "小公司也能從科技革命中獲益。"
+            },
+            {
+              "tag": "教育",
+              "en": "Schools are teaching new skills for the technological revolution.",
+              "zh": "學校正在教導科技革命所需的新技能。"
+            },
+            {
+              "tag": "人資",
+              "en": "Workers need training to succeed in the technological revolution.",
+              "zh": "員工需要訓練才能在科技革命中成功。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "digital revolution",
+              "diff": "專指電腦與網路帶來的改變；technological revolution 的範圍更廣。",
+              "example": {
+                "en": "The digital revolution made online shopping part of daily life.",
+                "zh": "數位革命讓網路購物成為日常生活的一部分。"
+              }
+            },
+            {
+              "phrase": "technological change",
+              "diff": "語氣比較中性，指一般的技術改變，不一定是巨大轉變。",
+              "example": {
+                "en": "Technological change makes it important to keep learning new skills.",
+                "zh": "科技改變讓持續學習新技能變得很重要。"
+              }
+            },
+            {
+              "phrase": "Industrial Revolution",
+              "diff": "特指十八至十九世紀由機器帶動的工業變革，是專有名詞要大寫；technological revolution 泛指任何時期的科技大變革。",
+              "example": {
+                "en": "The Industrial Revolution moved many workers from farms to factories.",
+                "zh": "工業革命讓許多工人從農場轉到工廠。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "technical",
+              "ipa": "/ˈteknɪkəl/",
+              "diff": "technical 指專業的技術細節或操作，如 technical support；technological 指和科技發展有關。",
+              "kind": [
+                "spell",
+                "meaning",
+                "root"
+              ],
+              "example": {
+                "en": "Please call our technical support team if the system stops.",
+                "zh": "如果系統停止運作，請致電我們的技術支援團隊。"
+              }
+            },
+            {
+              "word": "evolution",
+              "ipa": "/ˌevəˈluːʃən/",
+              "diff": "evolution 是慢慢的演變；revolution 是突然、劇烈的大改變。",
+              "kind": [
+                "spell",
+                "sound",
+                "meaning"
+              ],
+              "example": {
+                "en": "The evolution of phones took many years of small changes.",
+                "zh": "手機的演進經歷了許多年的小改變。"
+              }
+            },
+            {
+              "word": "technology",
+              "ipa": "/tekˈnɑːlədʒi/",
+              "diff": "technology 是名詞「科技」；technological 是形容詞，修飾 revolution 這類名詞。",
+              "kind": [
+                "root"
+              ],
+              "usage": "technology 是名詞，technological 是形容詞；正式寫法多用 technological revolution。",
+              "example": {
+                "en": "Our company invests in new technology every year.",
+                "zh": "我們公司每年都投資新科技。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "stay ahead",
+          "type": "phrase",
+          "zh": "保持領先；走在前面",
+          "en": "to stay in front of others and not fall behind",
+          "note": "在這句裡 stay ahead of its competitors 表示公司靠創新持續領先對手。常見於商業與行銷文章，強調「維持」領先的狀態。",
+          "pattern": "stay ahead of + 對手／趨勢／時間",
+          "grammar_note": "stay ahead 後面接對象時一定要加 of：stay ahead of competitors；of 不可省略。stay 是連綴動詞，ahead 在這裡是副詞。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "We must work harder to stay ahead of our rivals.",
+              "zh": "我們必須更努力，才能領先對手。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "This tool helps us stay ahead of changing customer needs.",
+              "zh": "這個工具幫助我們走在客戶需求變化的前面。"
+            },
+            {
+              "tag": "專案",
+              "en": "She planned early to stay ahead of the project deadline.",
+              "zh": "她提早規劃，好讓進度領先專案截止日。"
+            },
+            {
+              "tag": "行銷",
+              "en": "Regular market research helps us stay ahead in this field.",
+              "zh": "定期的市場調查幫助我們在這個領域保持領先。"
+            },
+            {
+              "tag": "人資",
+              "en": "Training lets employees stay ahead of new technology.",
+              "zh": "訓練讓員工能走在新科技的前面。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "keep ahead of",
+              "diff": "意思幾乎相同；keep 稍微強調努力去維持，stay 則比較中性。",
+              "example": {
+                "en": "Good planning helps us keep ahead of the other teams.",
+                "zh": "良好的規劃幫助我們領先其他團隊。"
+              }
+            },
+            {
+              "phrase": "stay one step ahead of",
+              "diff": "較口語，強調只比對手快「一步」，意思是提前預料、先做準備。",
+              "example": {
+                "en": "We try to stay one step ahead of our biggest competitor.",
+                "zh": "我們努力比最大的競爭對手快一步。"
+              }
+            },
+            {
+              "phrase": "stay competitive",
+              "diff": "強調「有競爭力」，不一定要領先對手；stay ahead 則是走在最前面。",
+              "example": {
+                "en": "Lower costs will help us stay competitive in this market.",
+                "zh": "較低的成本會幫助我們在這個市場保持競爭力。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "keep up with",
+              "diff": "keep up with 只是不落後、跟得上；stay ahead 是走在前面。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "We must keep up with changes in customer needs.",
+                "zh": "我們必須跟上客戶需求的變化。"
+              }
+            },
+            {
+              "phrase": "fall behind",
+              "diff": "fall behind 是落後，和 stay ahead 意思相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "If we stop training staff, we may fall behind our rivals.",
+                "zh": "如果我們停止訓練員工，可能會落後對手。"
+              }
+            },
+            {
+              "phrase": "get ahead",
+              "diff": "get ahead 常指個人在事業上成功、出人頭地；stay ahead 指維持領先。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Many young workers study at night to get ahead in their careers.",
+                "zh": "許多年輕員工晚上進修，希望在事業上有所成就。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "trend",
+          "type": "word",
+          "ipa": "/trend/",
+          "pos": "n.",
+          "zh": "趨勢；潮流",
+          "en": "the general way something is changing or developing",
+          "note": "表示事物長時間的整體走向，常見於市場、銷售、科技等報告；常與 market、sales、consumer 搭配。",
+          "grammar_note": "trend 是可數名詞，常說 a trend 或 trends；表示趨勢的對象用 in 或 toward，如 a trend in online shopping、a trend toward smaller cars。",
+          "forms": [
+            {
+              "w": "trends",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "趨勢（複數）",
+              "ipa": "/trendz/",
+              "example": {
+                "en": "Marketing staff study consumer trends before they plan new products.",
+                "zh": "行銷人員在規劃新產品前會研究消費趨勢。"
+              }
+            },
+            {
+              "w": "trends",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "成為熱門話題",
+              "ipa": "/trendz/",
+              "example": {
+                "en": "Our hashtag trends online whenever we post a new video.",
+                "zh": "每次我們發布新影片，我們的主題標籤都會在網路上爆紅。"
+              }
+            },
+            {
+              "w": "trended",
+              "label": "過去式",
+              "pos": "v.",
+              "zh": "成為熱門話題（過去式）",
+              "ipa": "/ˈtrendɪd/",
+              "example": {
+                "en": "Our new ad trended on social media for two days.",
+                "zh": "我們的新廣告在社群媒體上熱門了兩天。"
+              }
+            },
+            {
+              "w": "trending",
+              "label": "現在分詞／形容詞",
+              "pos": "v.",
+              "zh": "正在流行的；熱門的",
+              "ipa": "/ˈtrendɪŋ/",
+              "example": {
+                "en": "Our new video is trending on social media today.",
+                "zh": "我們的新影片今天在社群媒體上很熱門。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "market trend",
+              "zh": "市場趨勢【商業】",
+              "example": {
+                "en": "The report explains the latest market trend in online sales.",
+                "zh": "這份報告說明網路銷售最新的市場趨勢。"
+              }
+            },
+            {
+              "phrase": "current trend",
+              "zh": "目前的趨勢【正式・商業】",
+              "example": {
+                "en": "The current trend is to work from home two days a week.",
+                "zh": "目前的趨勢是每週在家工作兩天。"
+              }
+            },
+            {
+              "phrase": "upward trend",
+              "zh": "上升趨勢【商業】",
+              "example": {
+                "en": "Sales show an upward trend after we lowered our prices.",
+                "zh": "我們降價後，銷售呈現上升趨勢。"
+              }
+            },
+            {
+              "phrase": "downward trend",
+              "zh": "下降趨勢【商業】",
+              "example": {
+                "en": "The downward trend in orders worries the whole sales team.",
+                "zh": "訂單下降的趨勢讓整個業務團隊擔心。"
+              }
+            },
+            {
+              "phrase": "follow a trend",
+              "zh": "跟隨潮流【口語】",
+              "example": {
+                "en": "Many small shops follow a trend instead of making their own style.",
+                "zh": "許多小店跟隨潮流，而不是建立自己的風格。"
+              }
+            },
+            {
+              "phrase": "set a trend",
+              "zh": "引領潮流【口語・商業】",
+              "example": {
+                "en": "Our new design may set a trend in office furniture.",
+                "zh": "我們的新設計可能會在辦公家具界引領潮流。"
+              }
+            },
+            {
+              "phrase": "buck the trend",
+              "zh": "逆勢而行（在大家都下滑時獨自成長）【商業・非直覺：buck 在此是「反抗、不順從」，不是「公鹿」或「美元」】",
+              "example": {
+                "en": "Our sales managed to buck the trend and rise last quarter.",
+                "zh": "我們的銷售在上一季逆勢成長。"
+              }
+            },
+            {
+              "phrase": "on trend",
+              "zh": "符合潮流的、很時髦的【口語・非直覺：on 在此不是「在…上面」，而是「跟上、符合」潮流】",
+              "example": {
+                "en": "The bright colors in this collection are very on trend.",
+                "zh": "這個系列的亮色調非常符合潮流。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "市場",
+              "en": "Online shopping is a growing trend among young customers.",
+              "zh": "網路購物在年輕顧客之間是日漸成長的趨勢。"
+            },
+            {
+              "tag": "會議",
+              "en": "The sales trend shows that demand is rising every month.",
+              "zh": "銷售趨勢顯示需求每個月都在上升。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please send me the sales trend for the last quarter.",
+              "zh": "請把上一季的銷售趨勢寄給我。"
+            },
+            {
+              "tag": "行銷",
+              "en": "Our team studies each trend before we plan a new campaign.",
+              "zh": "我們團隊在規劃新活動前，會研究每一個趨勢。"
+            },
+            {
+              "tag": "社群",
+              "en": "Posts about the sale began to trend quickly on social media.",
+              "zh": "關於這次特賣的貼文在社群媒體上迅速爆紅。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "tendency",
+              "ipa": "/ˈtendənsi/",
+              "diff": "tendency 多指人或事物的一種習性；trend 指整體或長期的走向。",
+              "kind": [
+                "meaning",
+                "spell"
+              ],
+              "example": {
+                "en": "Our team has a tendency to finish work after the deadline.",
+                "zh": "我們團隊常有在截止日後才完成工作的傾向。"
+              }
+            },
+            {
+              "word": "tend",
+              "ipa": "/tend/",
+              "diff": "tend 是動詞「傾向於」；trend 是名詞「趨勢」，拼法只差一個字母。",
+              "kind": [
+                "spell",
+                "root"
+              ],
+              "usage": "tend to + V 表示「通常會…」，如 tend to arrive early；trend 是名詞，不能這樣用。",
+              "example": {
+                "en": "Customers tend to buy more during the holiday season.",
+                "zh": "顧客在假期期間往往買得比較多。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "pattern",
+              "ipa": "/ˈpætərn/",
+              "diff": "pattern 指反覆出現的規律；trend 指往某個方向的變化。",
+              "example": {
+                "en": "The data shows a clear pattern in customer orders.",
+                "zh": "數據顯示客戶訂單有明顯的規律。"
+              }
+            },
+            {
+              "word": "shift",
+              "ipa": "/ʃɪft/",
+              "diff": "shift 是一次較明顯的轉變；trend 是持續進行中的走向。",
+              "example": {
+                "en": "There was a big shift in how people buy books.",
+                "zh": "人們買書的方式出現了很大的轉變。"
+              }
+            },
+            {
+              "word": "fashion",
+              "ipa": "/ˈfæʃən/",
+              "diff": "fashion 偏重服裝與風格的流行；trend 的範圍更廣，也用於市場與數據。",
+              "example": {
+                "en": "Bright colors are in fashion for this year's office wear.",
+                "zh": "亮色系是今年上班服裝的流行。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "growth",
+              "pos": "n.",
+              "zh": "成長",
+              "ipa": "/ɡroʊθ/",
+              "example": {
+                "en": "The company expects strong growth in the next year.",
+                "zh": "公司預期明年會有強勁成長。"
+              }
+            },
+            {
+              "w": "forecast",
+              "pos": "n.",
+              "zh": "預測",
+              "ipa": "/ˈfɔːrkæst/",
+              "example": {
+                "en": "The forecast shows that sales will rise in June.",
+                "zh": "預測顯示六月銷售會上升。"
+              }
+            },
+            {
+              "w": "change",
+              "pos": "n.",
+              "zh": "改變",
+              "ipa": "/tʃeɪndʒ/",
+              "example": {
+                "en": "We saw a big change in customer habits last year.",
+                "zh": "去年我們看到客戶習慣有很大的改變。"
+              }
+            },
+            {
+              "w": "demand",
+              "pos": "n.",
+              "zh": "需求",
+              "ipa": "/dɪˈmænd/",
+              "example": {
+                "en": "Demand for electric cars is rising quickly this year.",
+                "zh": "今年對電動車的需求快速上升。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "trendy",
+              "ipa": "/ˈtrendi/",
+              "pos": "adj.",
+              "zh": "流行的；時髦的",
+              "link": "trend + -y，變成形容詞「有…特色的」，像 rainy、sunny",
+              "example": {
+                "en": "The cafe near our office is trendy and always busy.",
+                "zh": "我們辦公室附近的咖啡店很時髦，總是很忙。"
+              }
+            },
+            {
+              "w": "trendsetter",
+              "ipa": "/ˈtrendˌsetər/",
+              "pos": "n.",
+              "zh": "引領潮流的人（或公司）",
+              "link": "trend + set + -er，「設定潮流的人」，像 teacher、worker",
+              "example": {
+                "en": "Our brand wants to become a trendsetter in office design.",
+                "zh": "我們的品牌想成為辦公室設計領域的潮流領導者。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "n.",
+              "ipa": "/trend/",
+              "zh": "趨勢；潮流",
+              "in_passage": true,
+              "example": {
+                "en": "Experts see a trend toward working from home.",
+                "zh": "專家看到居家工作的趨勢。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/trend/",
+              "zh": "呈現走勢；成為熱門話題",
+              "example": {
+                "en": "The price of oil has started to trend down.",
+                "zh": "油價已開始呈現下跌走勢。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/trend/",
+              "zh": "趨勢（整體走向）",
+              "en": "the general direction in which something is changing",
+              "in_passage": true,
+              "example": {
+                "en": "Experts study the trend in housing prices each year.",
+                "zh": "專家每年都研究房價的趨勢。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/trend/",
+              "zh": "流行；潮流",
+              "en": "something that many people like for a short time",
+              "distinguish": "指一時的風潮，常和 fashion、style、latest 一起出現。",
+              "example": {
+                "en": "Plant-based food is the latest trend in restaurants.",
+                "zh": "植物性食物是餐廳最新的流行。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "over millions of years",
+          "type": "phrase",
+          "zh": "經過數百萬年；歷時數百萬年",
+          "en": "during a very long time of millions of years",
+          "note": "表示變化在極長的時間裡慢慢發生；常和 slowly、gradually、change、develop 等動詞一起使用。",
+          "pattern": "over + 數量 + of + 時間（years／decades）",
+          "grammar_note": "over 在這裡是介系詞，表示「在…的時間裡」，後面接複數的時間名詞。millions of years 沒有確切數字；有數字時 million 不加 s，如 over two million years。",
+          "examples": [
+            {
+              "tag": "科學",
+              "en": "Scientists say the mountains formed over millions of years.",
+              "zh": "科學家說這些山脈是經過數百萬年形成的。"
+            },
+            {
+              "tag": "能源",
+              "en": "Oil formed over millions of years, so it cannot be replaced quickly.",
+              "zh": "石油是歷經數百萬年形成的，所以無法很快補充。"
+            },
+            {
+              "tag": "旅遊",
+              "en": "The guide explained how rivers shaped this valley over millions of years.",
+              "zh": "導遊說明河流如何在數百萬年間塑造出這個山谷。"
+            },
+            {
+              "tag": "簡報",
+              "en": "The speaker showed how some animals changed over millions of years.",
+              "zh": "講者展示了有些動物如何在數百萬年間改變。"
+            },
+            {
+              "tag": "環保",
+              "en": "Coal took shape over millions of years, but we use it in days.",
+              "zh": "煤炭是歷經數百萬年形成的，但我們幾天就用掉了。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "for millions of years",
+              "diff": "for 強調持續了多久（一直存在）；over 強調在這段時間裡逐漸發生變化。",
+              "example": {
+                "en": "Sharks have lived in the oceans for millions of years.",
+                "zh": "鯊魚已經在海洋裡生活了數百萬年。"
+              }
+            },
+            {
+              "phrase": "over time",
+              "diff": "over time 是「隨著時間」，沒有說明多久；over millions of years 明確指出時間非常長。",
+              "example": {
+                "en": "Prices usually rise over time in this city.",
+                "zh": "這個城市的物價通常會隨著時間上升。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "in a few years",
+              "diff": "in a few years 指「幾年之後」的未來時間點；over millions of years 指「歷經」一段時間的過程。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "We will open three more stores in a few years.",
+                "zh": "幾年後我們會再開三家分店。"
+              }
+            },
+            {
+              "word": "ago",
+              "ipa": "/əˈɡoʊ/",
+              "diff": "millions of years ago 是過去很久以前的「時間點」；over millions of years 是一段「過程」。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Dinosaurs lived on Earth millions of years ago.",
+                "zh": "恐龍在數百萬年前生活在地球上。"
+              }
+            },
+            {
+              "word": "during",
+              "ipa": "/ˈdʊrɪŋ/",
+              "diff": "during 後面接特定事件或期間（during the meeting）；over 常接一段長時間，並強調逐漸變化。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Please do not use your phone during the meeting.",
+                "zh": "會議期間請不要使用手機。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "living things",
+          "type": "phrase",
+          "zh": "生物；有生命的東西",
+          "en": "plants, animals, and other things that are alive",
+          "note": "泛指所有有生命的東西，包含動物、植物與人；常見於科學、環保與教育的文章。",
+          "pattern": "all／many + living things + V（複數）",
+          "grammar_note": "things 是複數，當主詞時動詞用複數（Living things need water）；單數說 a living thing。living 在這裡是形容詞「活的」。",
+          "examples": [
+            {
+              "tag": "教育",
+              "en": "All living things need water and food to survive.",
+              "zh": "所有生物都需要水與食物才能生存。"
+            },
+            {
+              "tag": "環保",
+              "en": "Chemicals from the factory may harm living things near the river.",
+              "zh": "工廠排出的化學物質可能傷害河邊的生物。"
+            },
+            {
+              "tag": "簡報",
+              "en": "The talk is about how living things adapt to cold weather.",
+              "zh": "這場演講是關於生物如何適應寒冷的天氣。"
+            },
+            {
+              "tag": "新聞",
+              "en": "Scientists found many new living things in the deep ocean.",
+              "zh": "科學家在深海發現了許多新的生物。"
+            },
+            {
+              "tag": "行銷",
+              "en": "Our eco-friendly soap is safe for living things in nearby rivers.",
+              "zh": "我們的環保肥皂對附近河流裡的生物是安全的。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "living creatures",
+              "diff": "語氣較文學；creature 通常指動物或想像中的生物，常不包含植物。",
+              "example": {
+                "en": "Many living creatures depend on this forest for food.",
+                "zh": "許多生物靠這片森林取得食物。"
+              }
+            },
+            {
+              "phrase": "life forms",
+              "diff": "較科學或科幻的說法，指任何形式的生命，也包含很小的生命。",
+              "example": {
+                "en": "Scientists are looking for life forms on other planets.",
+                "zh": "科學家正在其他星球上尋找生命形式。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "alive",
+              "ipa": "/əˈlaɪv/",
+              "diff": "alive 是「活著的」，通常放在 be 動詞後；living 可以直接放在名詞前。",
+              "kind": [
+                "meaning"
+              ],
+              "usage": "alive 不能直接放在名詞前說 alive things；要說 living things 或 things that are alive。",
+              "example": {
+                "en": "The old tree is still alive after the storm.",
+                "zh": "那棵老樹在暴風雨後仍然活著。"
+              }
+            },
+            {
+              "word": "lively",
+              "ipa": "/ˈlaɪvli/",
+              "diff": "lively 是「生氣勃勃、熱鬧的」，不是「有生命的」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "The new cafe has a lively atmosphere on weekends.",
+                "zh": "這家新咖啡店週末氣氛很熱鬧。"
               }
             }
           ]
@@ -686108,6 +689349,323 @@
           "derived": [],
           "pos_uses": [],
           "senses": []
+        },
+        {
+          "text": "fill",
+          "type": "word",
+          "ipa": "/fɪl/",
+          "pos": "v.",
+          "zh": "填滿；填補",
+          "en": "to make a space, time, or container full",
+          "note": "在這篇文章裡，fill the silence 是指用說話來填補談話中的空檔。作者說自己不覺得一定要這麼做，語氣輕鬆自在。",
+          "grammar_note": "fill A with B 表示用 B 把 A 填滿；填表單常說 fill out 或 fill in，後面直接接表單，不加 with。",
+          "forms": [
+            {
+              "w": "fills",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "填補",
+              "ipa": "/fɪlz/",
+              "example": {
+                "en": "The new software fills the gap in our reporting process.",
+                "zh": "這套新軟體填補了我們報表流程的缺口。"
+              }
+            },
+            {
+              "w": "filled",
+              "label": "過去式／過去分詞",
+              "pos": "v.",
+              "zh": "填滿了",
+              "ipa": "/fɪld/",
+              "example": {
+                "en": "He filled the room with chairs before the meeting began.",
+                "zh": "他在會議開始前把房間擺滿了椅子。"
+              }
+            },
+            {
+              "w": "filled",
+              "label": "形容詞",
+              "pos": "adj.",
+              "zh": "被填滿的、坐滿的",
+              "ipa": "/fɪld/",
+              "example": {
+                "en": "All seats in the conference room were filled.",
+                "zh": "會議室的座位全都坐滿了。"
+              }
+            },
+            {
+              "w": "filling",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "正在填補",
+              "ipa": "/ˈfɪlɪŋ/",
+              "example": {
+                "en": "We are filling three open positions in the sales department.",
+                "zh": "我們正在補業務部門的三個職缺。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "fill a vacancy",
+              "zh": "補職缺【正式・商業】",
+              "example": {
+                "en": "We hope to fill the vacancy by the end of May.",
+                "zh": "我們希望在五月底前補上這個職缺。"
+              }
+            },
+            {
+              "phrase": "fill out a form",
+              "zh": "填寫表單【口語・非直覺：out 表示「完整填完」；英式英語常說 fill in】",
+              "example": {
+                "en": "Please fill out this form and return it to Ms. Chen.",
+                "zh": "請填寫這份表單並交給陳小姐。"
+              }
+            },
+            {
+              "phrase": "fill in for someone",
+              "zh": "代班、暫時代替某人【口語・非直覺：in 不是「填入」，而是「暫時頂替」】",
+              "example": {
+                "en": "Mr. Lin will fill in for me at the meeting.",
+                "zh": "林先生會在會議上代替我出席。"
+              }
+            },
+            {
+              "phrase": "fill someone in",
+              "zh": "向某人說明最新狀況【口語・非直覺：不是填入東西，而是補充資訊給對方】",
+              "example": {
+                "en": "Can you fill me in on yesterday's meeting?",
+                "zh": "你能跟我說明一下昨天會議的內容嗎？"
+              }
+            },
+            {
+              "phrase": "fill an order",
+              "zh": "處理並出貨訂單【商業・非直覺：不是「填滿」訂單，而是依訂單把貨供應出去】",
+              "example": {
+                "en": "We can fill your order within three business days.",
+                "zh": "我們可以在三個工作天內完成您的訂單出貨。"
+              }
+            },
+            {
+              "phrase": "fill a gap",
+              "zh": "填補缺口、補足不足【商業】",
+              "example": {
+                "en": "This new product fills a gap in our market.",
+                "zh": "這項新產品填補了我們市場上的空缺。"
+              }
+            },
+            {
+              "phrase": "fill up",
+              "zh": "加滿；坐滿【口語】",
+              "example": {
+                "en": "Please fill up the tank before returning the car.",
+                "zh": "還車前請把油箱加滿。"
+              }
+            },
+            {
+              "phrase": "fill the silence",
+              "zh": "用話語填補沉默【口語】",
+              "example": {
+                "en": "He talked nonstop to fill the silence during the meeting.",
+                "zh": "他在會議中不停說話來填補沉默。"
+              }
+            },
+            {
+              "phrase": "be filled with",
+              "zh": "充滿…【正式】",
+              "example": {
+                "en": "The report is filled with useful customer data.",
+                "zh": "這份報告裡滿是有用的客戶資料。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "人際溝通",
+              "en": "She never rushes to fill the silence during a conversation.",
+              "zh": "她在交談中從不急著填補沉默。"
+            },
+            {
+              "tag": "人事",
+              "en": "The company is trying to fill two open positions soon.",
+              "zh": "公司正想盡快補上兩個職缺。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please fill out the attached form and send it back.",
+              "zh": "請填寫附件的表格並寄回。"
+            },
+            {
+              "tag": "活動",
+              "en": "Hundreds of people will fill the hall for the speech.",
+              "zh": "數百人將坐滿禮堂聽這場演講。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "full",
+              "ipa": "/fʊl/",
+              "diff": "fill 是動詞「填滿」；full 是形容詞「滿的」，兩者字形、發音接近，full 是 fill 的字根來源。",
+              "kind": [
+                "spell",
+                "sound",
+                "root"
+              ],
+              "usage": "fill 是動詞（fill the tank）；full 是形容詞（The tank is full），後面常接 of。",
+              "example": {
+                "en": "Our conference room is full, so please book another room.",
+                "zh": "我們的會議室已經滿了，請另外預約一間。"
+              }
+            },
+            {
+              "word": "feel",
+              "ipa": "/fiːl/",
+              "diff": "feel 是「感覺」；fill 是「填滿」。兩字只差母音長短（/iː/ 與 /ɪ/），這句裡也剛好前後出現。",
+              "kind": [
+                "sound",
+                "spell"
+              ],
+              "example": {
+                "en": "Many staff feel nervous before the quarterly review meeting.",
+                "zh": "許多員工在季度檢討會議前都會緊張。"
+              }
+            },
+            {
+              "word": "empty",
+              "ipa": "/ˈempti/",
+              "diff": "empty 當動詞是「清空」，意思正好和 fill「裝滿」相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Please empty the box, then fill it with new files.",
+                "zh": "請把箱子清空，再裝入新的檔案。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "occupy",
+              "ipa": "/ˈɑːkjəpaɪ/",
+              "diff": "occupy 強調佔據空間或時間，語氣較正式；fill 強調把空間裝滿或補上空缺。",
+              "example": {
+                "en": "A large desk occupies most of the small office.",
+                "zh": "一張大桌子佔了小辦公室的大半空間。"
+              }
+            },
+            {
+              "phrase": "complete",
+              "ipa": "/kəmˈpliːt/",
+              "diff": "complete 在填表時比 fill out 更正式，常用在書面指示或官方文件。",
+              "example": {
+                "en": "Please complete the application form before the interview starts.",
+                "zh": "請在面試開始前完成申請表。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "empty",
+              "pos": "adj.",
+              "zh": "空的",
+              "ipa": "/ˈempti/",
+              "example": {
+                "en": "The meeting room was empty when I arrived this morning.",
+                "zh": "我今早到的時候，會議室是空的。"
+              }
+            },
+            {
+              "w": "vacancy",
+              "pos": "n.",
+              "zh": "職缺；空房",
+              "ipa": "/ˈveɪkənsi/",
+              "example": {
+                "en": "We have a vacancy in the accounting department now.",
+                "zh": "我們會計部門目前有一個職缺。"
+              }
+            },
+            {
+              "w": "gap",
+              "pos": "n.",
+              "zh": "缺口；空檔",
+              "ipa": "/ɡæp/",
+              "example": {
+                "en": "There is a gap between sales and our goals.",
+                "zh": "業績與我們的目標之間還有差距。"
+              }
+            },
+            {
+              "w": "pack",
+              "pos": "v.",
+              "zh": "打包；裝箱",
+              "ipa": "/pæk/",
+              "example": {
+                "en": "Please pack the samples carefully before they are shipped today.",
+                "zh": "請在今天出貨前小心打包樣品。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "refill",
+              "pos": "v.",
+              "zh": "再裝滿；補充",
+              "ipa": "/ˌriːˈfɪl/",
+              "link": "re- + fill，「再一次」填滿，像 rewrite、redo",
+              "example": {
+                "en": "Please refill the water bottles before the guests arrive.",
+                "zh": "請在客人抵達前把水瓶補滿。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "v.",
+              "ipa": "/fɪl/",
+              "zh": "填補（空白、沉默、空缺）",
+              "en": "to use something to take the place of an empty space or time",
+              "in_passage": true,
+              "distinguish": "受詞是 silence、gap、time 等抽象的空白時，是「填補」的意思。",
+              "example": {
+                "en": "The new hire will fill the gap in our design team.",
+                "zh": "這位新進員工將補上設計團隊的缺口。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/fɪl/",
+              "zh": "裝滿（容器、空間）",
+              "en": "to put things in a space until it is full",
+              "distinguish": "受詞是 box、room、tank 等實體容器或空間時，是這個本義。",
+              "example": {
+                "en": "Workers fill the boxes with samples before shipping.",
+                "zh": "工人在出貨前把樣品裝滿箱子。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/fɪl/",
+              "zh": "填寫（表格）",
+              "en": "to write information in the empty spaces of a form",
+              "distinguish": "和 out 或 in 連用，後面接 form、application 等文件時，是這個意思。",
+              "example": {
+                "en": "Visitors must fill out a badge request form first.",
+                "zh": "訪客必須先填寫臨時證申請表。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/fɪl/",
+              "zh": "補（職位）",
+              "en": "to find a person to do a job that is open",
+              "distinguish": "受詞是 position、role、vacancy 等職務時，是「補上人選」的意思。",
+              "example": {
+                "en": "The company must fill the manager role by June.",
+                "zh": "公司必須在六月前補上經理一職。"
+              }
+            }
+          ]
         }
       ]
     },

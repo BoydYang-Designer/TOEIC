@@ -1,0 +1,19 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "revolution",
+      "confusable_add": [
+        {
+          "word": "innovation",
+          "ipa": "/ˌɪnəˈveɪʃən/",
+          "diff": "innovation 是新點子或新方法，規模可大可小；revolution 是徹底改變整個局面的大變革。兩者都是四音節、-tion 結尾，發音節奏也很像。",
+          "kind": ["meaning", "sound"],
+          "example": { "en": "Small innovations help us improve, but a revolution changes the whole industry.", "zh": "小創新幫助我們進步，但大變革會改變整個產業。" }
+        }
+      ],
+      "nw_done": [ { "id": "nmx1qxy5h7asa", "result": "added" } ]
+    }
+  ]
+}
