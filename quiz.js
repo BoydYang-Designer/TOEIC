@@ -13,15 +13,19 @@
    紀錄：localStorage 鍵 toeicQuizV1（以 toeic 開頭 → cloud-sync 自動同步）。每筆都有 id、t → 兩台裝置依 id 合併。
      面向：{ id:'w1d1|confirm|col|abc', n:考過幾次, ok:答對幾次, last:最近一次對錯(1/0), t:最後考的時間 }
      一回：{ id:'S|w1d1|<ts>', a:'w1d1', n, ok, t, secs:{ vocab:[對,題], listen:[對,題] } }
-   偏好（段落勾選、題數）：qzPrefV1（只存在這台裝置）。 */
+   出題範圍（單字測驗）：全部／📄 文章內／🔍 詳解延伸（每題建立時標 q.scope，由 qzScopeOf 依題型決定；改分類只要改 QZ_ART_KINDS）。
+     📄 文章內＝答案就是文章裡那個字本身：英文解釋→單字、中文→英文、例句克漏字、多義、聽例句選中文、聽解釋選字、核心單字（沒詳解的）的搭配。
+     🔍 詳解延伸＝從詳解往外延伸：詞形、搭配詞、衍生字、近義字、易混淆、相關字、同義改寫、聽詞形、聽音辨字、聽搭配。
+     範圍只影響「抽哪些題」，作答紀錄的鍵不變；一回紀錄多存 scope。
+   偏好（段落勾選、題數、範圍）：qzPrefV1（只存在這台裝置）。 */
 
 const QZ_KEY = 'toeicQuizV1', QZ_PREF = 'qzPrefV1', QZ_PASS = 0.8;
 const QZ_SECS = [['vocab', '🔤', '單字', 2], ['listen', '🎧', '聽力', 1]]; // 最後一欄＝分配題數的權重（15 題＝單字 10＋聽力 5）
 const QZ_MIX = [['never', 0.70], ['wrong', 0.25], ['right', 0.05]];
 const QZ_WORD_CAP = 2;
-const QZ = { st: 'setup', part: 'word', a: null, x: null, pool: null, sec: { vocab: 1, listen: 1 }, n: 15, qs: [], i: 0, picked: null, res: [], t0: 0 };
-try { const p = JSON.parse(localStorage.getItem(QZ_PREF) || '{}'); if (p.sec) Object.keys(QZ.sec).forEach(k => { if (k in p.sec) QZ.sec[k] = p.sec[k] ? 1 : 0; }); if ([10, 15, 20].includes(p.n)) QZ.n = p.n; if (p.part === 'art') QZ.part = 'art'; } catch (e) {}
-const qzPrefSave = () => { try { localStorage.setItem(QZ_PREF, JSON.stringify({ sec: QZ.sec, n: QZ.n, part: QZ.part, den: typeof QA !== 'undefined' ? QA.den : 1 })); } catch (e) {} };
+const QZ = { st: 'setup', part: 'word', scope: 'all', a: null, x: null, pool: null, sec: { vocab: 1, listen: 1 }, n: 15, qs: [], i: 0, picked: null, res: [], t0: 0 };
+try { const p = JSON.parse(localStorage.getItem(QZ_PREF) || '{}'); if (p.sec) Object.keys(QZ.sec).forEach(k => { if (k in p.sec) QZ.sec[k] = p.sec[k] ? 1 : 0; }); if ([10, 15, 20].includes(p.n)) QZ.n = p.n; if (p.part === 'art') QZ.part = 'art'; if (['all', 'art', 'ext'].includes(p.scope)) QZ.scope = p.scope; } catch (e) {}
+const qzPrefSave = () => { try { localStorage.setItem(QZ_PREF, JSON.stringify({ sec: QZ.sec, n: QZ.n, part: QZ.part, scope: QZ.scope, ...(typeof qaPrefOut === 'function' ? qaPrefOut() : {}) })); } catch (e) {} };
 
 /* ---------- 小工具 ---------- */
 const qzShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -61,7 +65,7 @@ function qzLast(aid) { let b = null; qzRecs().forEach(r => { if (r && r.a === ai
 function qzSaveSession(aid, res) {
   const secs = {}; res.forEach(o => { const s = secs[o.q.sec] || (secs[o.q.sec] = [0, 0]); s[1]++; if (o.ok) s[0]++; });
   const t = Date.now(), n = res.length, ok = res.filter(o => o.ok).length, L = qzRecs();
-  L.push({ id: 'S|' + aid + '|' + t, a: aid, n, ok, t, secs });
+  L.push({ id: 'S|' + aid + '|' + t, a: aid, n, ok, t, secs, scope: QZ.scope });
   const mine = L.filter(r => r && r.a === aid && String(r.id).startsWith('S|')).sort((p, q) => q.t - p.t).slice(30); // 每篇只留最近 30 回
   if (mine.length) { const drop = new Set(mine.map(r => r.id)); QZ_R = L.filter(r => !drop.has(r && r.id)); }
   qzSaveR();
@@ -263,9 +267,16 @@ function qzListen(x) {
 }
 function qzBuild(x) {
   const aid = idOf(x), Q = [].concat(qzVocab(x), qzListen(x)), seen = new Map();
-  Q.filter(Boolean).forEach(q => { q.key = aid + '|' + q.key; if (!seen.has(q.key)) seen.set(q.key, q); });
+  Q.filter(Boolean).forEach(q => { q.key = aid + '|' + q.key; q.scope = qzScopeOf(q); if (!seen.has(q.key)) seen.set(q.key, q); });
   return [...seen.values()];
 }
+
+/* ===== 出題範圍：全部／文章內／詳解延伸 ===== */
+const QZ_SCOPES = [['all', '全部'], ['art', '📄 文章內'], ['ext', '🔍 詳解延伸']];
+const QZ_SCOPE_DESC = { all: '文章內 ＋ 詳解延伸，全部題型都會出。', art: '答案就是文章裡那個字本身：英文解釋、中文、例句克漏字、多義，以及聽例句、聽英文解釋。', ext: '從詳解往外延伸：詞形、搭配、衍生字、相關字、近義、易混淆、同義改寫，以及聽詞形、聽音辨字、聽搭配。' };
+const QZ_ART_KINDS = new Set(['英文解釋 → 單字', '中文 → 英文', '例句克漏字', '多義', '聽例句選中文', '聽解釋選字']); // 其餘題型一律算「詳解延伸」
+const qzScopeOf = q => (QZ_ART_KINDS.has(q.kind) || /\|vc$/.test(q.key)) ? 'art' : 'ext'; // |vc＝核心單字（沒詳解的）的搭配，屬於文章裡的字
+const qzScoped = pool => QZ.scope === 'all' ? pool : pool.filter(q => q.scope === QZ.scope);
 
 /* ===== 選題：每個段落 70% 沒考過／25% 答錯過／5% 答對過 ===== */
 function qzLrm(total, ws) { // 最大餘數法：把 total 依權重分成整數，加總剛好 = total
@@ -339,7 +350,7 @@ function qzSelect(pool, secs, n) {
 
 /* ===== 播放（整篇／單句 mp3；解釋與單字走詳解頁同一套 vplay）===== */
 let QT = 0;
-function qzStopAudio() { QT++; try { speechSynthesis.cancel(); } catch (e) {} try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); } catch (e) {} }
+function qzStopAudio() { QT++; try { if (typeof qmCancel === 'function') qmCancel(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); } catch (e) {} }
 function qzTts(text) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text)); if (typeof setVoice === 'function') setVoice(u); else u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { dnToast('這個瀏覽器不支援語音朗讀'); } }
 function qzPlay() { // 聽力題的「▶ 播放」：用詳解頁同一套 mp3（單字、英文解釋、例句、搭配例句），沒有檔案就機器發音
   const q = QZ.qs[QZ.i], sp = q && q.au; if (!sp) return;
@@ -375,11 +386,11 @@ function qzSetup() {
   if (QZ.part === 'art' && typeof qaRender === 'function') return qaRender();
   const x = QZ.x; qzReload();
   if (!QZ.pool) QZ.pool = qzBuild(x);
-  const rm = qzRecMap(), st = {}; QZ_SECS.forEach(([k]) => { st[k] = { never: 0, wrong: 0, right: 0 }; });
-  QZ.pool.forEach(q => { st[q.sec][qzBucketOf(rm, q)]++; });
-  const tot = k => st[k].never + st[k].wrong + st[k].right, on = QZ_SECS.filter(s => QZ.sec[s[0]]), avail = on.reduce((a, s) => a + tot(s[0]), 0), n = avail ? qzSelect(QZ.pool, QZ.sec, QZ.n).length : 0; // 試抽一次，算出實際會出幾題（有些題共用同一句，會互斥）
+  const rm = qzRecMap(), st = {}, pool = qzScoped(QZ.pool), cnt = { all: QZ.pool.length, art: QZ.pool.filter(q => q.scope === 'art').length, ext: QZ.pool.filter(q => q.scope === 'ext').length }; QZ_SECS.forEach(([k]) => { st[k] = { never: 0, wrong: 0, right: 0 }; });
+  pool.forEach(q => { st[q.sec][qzBucketOf(rm, q)]++; });
+  const tot = k => st[k].never + st[k].wrong + st[k].right, on = QZ_SECS.filter(s => QZ.sec[s[0]]), avail = on.reduce((a, s) => a + tot(s[0]), 0), n = avail ? qzSelect(pool, QZ.sec, QZ.n).length : 0; // 試抽一次，算出實際會出幾題（有些題共用同一句，會互斥）
   const l = qzLast(QZ.a);
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + qzTabs() + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">測驗項目</p><div class="space-y-2">${QZ_SECS.map(([k, ic, nm]) => `<label class="flex items-start gap-3 rounded-lg border ${QZ.sec[k] ? 'border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800'} p-3 cursor-pointer"><input type="checkbox" ${QZ.sec[k] ? 'checked' : ''} ${tot(k) ? '' : 'disabled'} onchange="qzToggle('${k}')" class="mt-1"><span class="flex-1"><b>${ic} ${nm}</b> <span class="text-xs text-slate-500">${tot(k) ? `題庫 ${tot(k)} 題：沒考過 ${st[k].never}・答錯過 ${st[k].wrong}・答對過 ${st[k].right}` : '這篇沒有可出的題'}</span><span class="block text-xs text-slate-400">${{ listen: '聽例句選中文、聽詞形、聽音辨字、聽英文解釋選字、聽搭配（題幹只能聽，答完才顯示文字）', vocab: '英文解釋、中文、例句克漏字、詞形、搭配、多義、易混淆、近義、衍生字' }[k]}</span></span></label>`).join('')}</div>
+  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + qzTabs() + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">出題範圍</p><div class="flex flex-wrap gap-2">${QZ_SCOPES.map(([k, nm]) => `<button onclick="qzSetScope('${k}')" class="${dnSm} ${QZ.scope === k ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${nm}（${cnt[k]}）</button>`).join('')}</div><p class="text-xs text-slate-400 mt-1.5 mb-4">${QZ_SCOPE_DESC[QZ.scope]}</p><p class="text-sm font-bold mb-2">測驗項目</p><div class="space-y-2">${QZ_SECS.map(([k, ic, nm]) => `<label class="flex items-start gap-3 rounded-lg border ${QZ.sec[k] ? 'border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800'} p-3 cursor-pointer"><input type="checkbox" ${QZ.sec[k] ? 'checked' : ''} ${tot(k) ? '' : 'disabled'} onchange="qzToggle('${k}')" class="mt-1"><span class="flex-1"><b>${ic} ${nm}</b> <span class="text-xs text-slate-500">${tot(k) ? `題庫 ${tot(k)} 題：沒考過 ${st[k].never}・答錯過 ${st[k].wrong}・答對過 ${st[k].right}` : '這篇沒有可出的題'}</span><span class="block text-xs text-slate-400">${{ listen: '聽例句選中文、聽詞形、聽音辨字、聽英文解釋選字、聽搭配（題幹只能聽，答完才顯示文字）', vocab: '英文解釋、中文、例句克漏字、詞形、搭配、多義、易混淆、近義、衍生字' }[k]}</span></span></label>`).join('')}</div>
     <div class="flex flex-wrap gap-2 mt-3"><button onclick="qzPreset('all')" class="${dnSm}">全部</button><button onclick="qzPreset('vocab')" class="${dnSm}">只考單字</button><button onclick="qzPreset('listen')" class="${dnSm}">只考聽力</button><button onclick="qzShowInfo()" class="${dnSm} ml-auto">📋 資料（給 AI）</button></div>
     <div class="flex flex-wrap items-center gap-2 mt-4 text-sm"><span>題數</span>${[10, 15, 20].map(v => `<button onclick="qzSetN(${v})" class="${dnSm} ${QZ.n === v ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${v}</button>`).join('')}<span class="text-xs text-slate-500">約 ${Math.max(1, Math.round(n * 0.7))} 分鐘</span></div>
     <p class="text-xs text-slate-500 mt-3 leading-relaxed">每個項目的題目：約 70% 沒考過的、25% 答錯過的、5% 答對過的；某一類不夠就依序補（沒考過 → 答錯過 → 最久沒考的答對題）。每個字這一回隨機問 1–3 題，再跳到別的字，相鄰題盡量不重複同一個字或題型。${l ? `<br>最近一次：${Math.round(l.ok / l.n * 100)}%（${l.ok}/${l.n}），${new Date(l.t).toLocaleString('zh-TW', { hour12: false })}` : ''}</p>
@@ -389,10 +400,11 @@ function qzSetup() {
 /* 注意：修改綜合測驗後，要同步檢查這份說明（QZ_AI_TEXT）和下面的 QZ_FILES 是否需要更新，才不會誤導下一位 AI */
 const QZ_AI_TEXT = [
   '【TOEIC Daily Coach — 綜合測驗（quiz.js）修改說明】',
-  '我會一併提供：quiz.js、quizart.js、daily.js、notes.js、daily.html，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
+  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 借用它的函式）、daily.js、notes.js、daily.html，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
   '',
-  '■ 範圍：只考「單字」與「聽力」（聽力＝只用單字詳解內容出題，每題都有現成 mp3）。閱讀／文法／文章內容的出題已移除。',
-  '■ 文章測驗（quizart.js，狀態物件 QA）：綜合測驗分「單字測驗」（quiz.js）與「文章測驗」（quizart.js）兩個分頁（QZ.part：word／art），目前文章測驗只有 A 文章克漏字。整篇文章（超過約 170 字依段落／句子分頁）隨機挖空單字／片語／詞形，來源是該篇 vocab＋extra_vocab，不足時補「別篇詳解的字剛好出現在這篇」；下方球標池＝答案＋約 50% 干擾字（取易混淆、詞形、同詞性，近義字不當干擾）。操作：點空格→點球標填入，點已填的空格球標回池，交卷後逐空顯示對錯與詳解。選空格依 沒考過 70／答錯 25／答對 5。紀錄與單字測驗同存 toeicQuizV1：空格鍵＝文章id|字|az|雜湊；一回總成績鍵＝A|文章id|時間（不影響「✓ 已通過」）。借用 quiz.js 的 qzRecord／qzDistract／qzWhyWord／qzHead／qzTabs 等，所以 quizart.js 要在 quiz.js 之後載入。',
+  '■ 單字測驗的範圍：只考「單字」與「聽力」（聽力＝只用單字詳解內容出題，每題都有現成 mp3）。閱讀／文法的出題已移除；文章內容的出題改由「文章測驗」負責（見下一條）。',
+  '■ 文章測驗（quizart.js，狀態物件 QA）：綜合測驗分「單字測驗」（quiz.js）與「文章測驗」（quizart.js）兩個分頁（QZ.part：word／art）；文章測驗再分 A／B／C 三種（QA.mode，存在 qzPrefV1）。A 文章克漏字：整篇文章（超過約 170 字依段落／句子分頁）隨機挖空單字／片語／詞形，來源是該篇 vocab＋extra_vocab，不足時補「別篇詳解的字剛好出現在這篇」；下方球標池＝答案＋約 50% 干擾字（取易混淆、詞形、同詞性，近義字不當干擾）；點空格→點球標填入，點已填的空格球標回池，交卷後逐空顯示對錯與詳解。B 口說挖空：整篇顯示，部分句子（一句最多一個空格）挖掉一個字或片語，點句子→🎤把整句念出來，語音辨識後用 speak.js 的 skCompare 逐字比對；空格題算對＝空格字念對且整句 ≥ 80%（SK_PASS）；有 💡 提示。C 跟讀：一次一句、隨機，🔊 用 skPlay 播 mp3 的那一句（最多 3 次）→🎤 跟讀→評分，可重念、可遮住文字。B、C 的句子清單用 speak.js 的 skBuild（和語音練習頁同一份）。選空格／選句子都依 沒考過 70／答錯（句子＝上次沒到 80）25／答對 5。紀錄與單字測驗同存 toeicQuizV1：A 空格鍵＝文章id|字|az|雜湊，B 空格鍵＝文章id|字|sb|雜湊，句子（B、C 共用）＝文章id|ss|句子雜湊（多存 p 最近分數、b 最佳分數）；一回總成績鍵＝A|文章id|時間（mode：az／sb／ss；不影響「✓ 已通過」）。B、C 的麥克風是 quizart.js 自己的小型辨識器（QM），不走 speak.js 的 SK 錄音流程；speak.js 的「常駐麥克風定時釋放」多了一個條件 !(qaNeedMic())，口說測驗進行中不放掉。借用 quiz.js 的 qzRecord／qzDistract／qzWhyWord／qzHead／qzTabs 等，所以 quizart.js 要在 quiz.js 之後載入，B／C 還需要 speak.js。',
+  '■ 出題範圍（單字測驗設定頁最上方）：全部／📄 文章內／🔍 詳解延伸（QZ.scope，存在 qzPrefV1）。每題建立時由 qzScopeOf 標 q.scope：QZ_ART_KINDS 裡的題型（英文解釋→單字、中文→英文、例句克漏字、多義、聽例句選中文、聽解釋選字）＋核心單字搭配（key 以 |vc 結尾）算文章內，其餘（詞形、搭配詞、衍生字、近義字、易混淆、相關字、同義改寫、聽詞形、聽音辨字、聽搭配）算詳解延伸；新增題型時要決定它屬於哪一邊。範圍只影響抽題（qzScoped），題目紀錄鍵不變；一回紀錄多存 scope。',
   '■ 單字測驗題庫：每次開測驗時，從該篇「當下」的資料（核心單字 + extra_vocab 詳解）即時產生；新增單字只要有詳解就自動進題庫。',
   '■ 選題：各項目依 70% 沒考過 / 25% 答錯過 / 5% 答對過；不足時依 沒考過→答錯→答對（最久沒考的先）補。每個字每回隨機 1–3 題再換字，相鄰題避免同字、同題型。題數可選 10/15/20（約 10 分鐘）。',
   '■ 記錄：localStorage「toeicQuizV1」（跨裝置雲端同步，key 以 toeic 開頭）；題目 key＝「文章id|單字|題型|hash」；偏好在「qzPrefV1」（僅本機）。通過門檻 80%，通過後入口卡顯示「✓ 已通過」。',
@@ -403,13 +415,14 @@ const QZ_AI_TEXT = [
 ].join('\n');
 const QZ_FILES = [
   ['quiz.js', '綜合測驗全部的出題、選題、記錄和畫面邏輯都在這裡，大部分修改只動這個檔。', 1, ['quiz.js']],
-  ['quizart.js', '綜合測驗「文章測驗」（目前是 A 文章克漏字）的挖空、球標、畫面、記錄都在這裡；會借用 quiz.js 的函式。', 1, ['quizart.js']],
+  ['quizart.js', '綜合測驗「文章測驗」（A 文章克漏字、B 口說挖空、C 跟讀）的出題、畫面、記錄、麥克風都在這裡；會借用 quiz.js 和 speak.js 的函式。', 1, ['quizart.js']],
+  ['speak.js', '文章測驗 B／C 借用它的句子清單（skBuild）、逐字評分（skCompare）、原音播放（skPlay）；另有一處小改動：常駐麥克風定時釋放要放行口說測驗（qaNeedMic）。', 1, ['speak.js']],
   ['daily.js', '綜合測驗有三個地方接在這裡：入口卡片（qzEntry）、頁面登記（quiz）、離開頁面時停止播放。', 1, ['daily.js']],
   ['notes.js', '裡面有 quiz.js 用到的 vplay（播 mp3）、dnKey、dnExtraOf 等函式，還有返回鍵對 quiz 頁的處理。', 1, ['notes.js']],
   ['daily.html', '要看 quiz.js 的載入順序。', 1, ['daily.html']],
   ['daily.json 的一小段', '只貼一篇有 extra_vocab 的文章（例如 W1D1）即可，整個檔案太大不需要。複製的是目前這一篇（extra_vocab 只取前 5 筆）。', 1, 'json'],
   ['單字詳解 AI 提示檔', '說明每個詳解欄位的意思，AI 才知道能出哪些題型。複製的是目前這一篇第 1 個核心單字的提示詞（含完整欄位規則）。', 1, 'prompt'],
-  ['speak.js、pron.js', '只有要做口說測驗時才需要。', 0, ['speak.js', 'pron.js']],
+  ['pron.js', '詳解頁的「發音練習」；只有改 B／C 的麥克風流程、想參考它時才需要。', 0, ['pron.js']],
   ['audio.js、timing.js', '只有要改音檔命名或時間軸時才需要。', 0, ['audio.js', 'timing.js']]
 ];
 function qzShowInfo() { QZ.st = 'info'; qzInfo(); window.scrollTo({ top: 0 }); }
@@ -453,11 +466,12 @@ function qzCopyInfo(b) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
 }
 function qzToggle(k) { QZ.sec[k] = QZ.sec[k] ? 0 : 1; qzPrefSave(); qzSetup(); }
+function qzSetScope(k) { if (QZ.scope === k) return; QZ.scope = k; qzPrefSave(); qzSetup(); }
 function qzSetN(v) { QZ.n = v; qzPrefSave(); qzSetup(); }
 function qzPreset(p) { const m = { all: ['vocab', 'listen'], vocab: ['vocab'], listen: ['listen'] }[p]; QZ_SECS.forEach(([k]) => { QZ.sec[k] = m.includes(k) ? 1 : 0; }); qzPrefSave(); qzSetup(); }
 function qzStart() {
   qzReload(); if (!QZ.pool) QZ.pool = qzBuild(QZ.x);
-  const qs = qzSelect(QZ.pool, QZ.sec, QZ.n); if (!qs.length) { dnToast('沒有可出的題目'); return; }
+  const qs = qzSelect(qzScoped(QZ.pool), QZ.sec, QZ.n); if (!qs.length) { dnToast('沒有可出的題目'); return; }
   QZ.qs = qs; QZ.i = 0; QZ.picked = null; QZ.res = []; QZ.t0 = Date.now(); QZ.st = 'run'; qzStopAudio(); render(); window.scrollTo({ top: 0 });
 }
 function qzAgain() { QZ.pool = null; QZ.st = 'setup'; qzSetup(); qzStart(); }
