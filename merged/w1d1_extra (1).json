@@ -1,0 +1,226 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "confirm",
+      "type": "word",
+      "ipa": "/kənˈfɜːrm/",
+      "pos": "v.",
+      "zh": "確認、確定",
+      "en": "to say or show that something is true or will happen",
+      "note": "在這篇文章裡，confirm your attendance 是請員工回覆，表示自己會參加會議。商務郵件中常用來要求對方回覆，讓主辦方掌握人數與安排。",
+      "forms": [
+        {
+          "w": "confirms",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "確認",
+          "ipa": "/kənˈfɜːrmz/",
+          "example": {
+            "en": "The system confirms your booking and sends a receipt by e-mail.",
+            "zh": "系統會確認你的預約，並用電子郵件寄出收據。"
+          }
+        },
+        {
+          "w": "confirmed",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "確認了、已確認的",
+          "ipa": "/kənˈfɜːrmd/",
+          "example": {
+            "en": "Mr. Park confirmed that he will join the call on Tuesday.",
+            "zh": "朴先生已確認他會參加星期二的電話會議。"
+          }
+        },
+        {
+          "w": "confirming",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在確認",
+          "ipa": "/kənˈfɜːrmɪŋ/",
+          "example": {
+            "en": "I am confirming the delivery time with the warehouse manager now.",
+            "zh": "我現在正在和倉庫經理確認送貨時間。"
+          }
+        },
+        {
+          "w": "confirmation",
+          "label": "名詞",
+          "pos": "n.",
+          "zh": "確認、確認通知",
+          "ipa": "/ˌkɑːnfərˈmeɪʃn/",
+          "example": {
+            "en": "Please keep the confirmation number until your payment is processed.",
+            "zh": "在付款處理完成之前，請保留確認編號。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "confirm a reservation",
+          "zh": "確認訂位／訂房",
+          "example": {
+            "en": "Please call the hotel to confirm a reservation for Monday.",
+            "zh": "請打電話給飯店，確認星期一的訂房。"
+          }
+        },
+        {
+          "phrase": "confirm receipt of",
+          "zh": "確認收到…",
+          "example": {
+            "en": "Please confirm receipt of this e-mail as soon as possible.",
+            "zh": "請盡快回覆確認收到這封電子郵件。"
+          }
+        },
+        {
+          "phrase": "confirm a time",
+          "zh": "確認時間",
+          "example": {
+            "en": "Could you confirm a time for our next meeting?",
+            "zh": "你可以確認下次會議的時間嗎？"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "電子郵件",
+          "en": "I am writing to confirm our appointment on Friday.",
+          "zh": "我寫信是要確認我們星期五的約定。"
+        },
+        {
+          "tag": "會議",
+          "en": "Please confirm whether you can attend the meeting.",
+          "zh": "請確認你是否能參加這場會議。"
+        },
+        {
+          "tag": "出差",
+          "en": "The travel agent confirmed my flight to Singapore.",
+          "zh": "旅行社已確認我飛往新加坡的班機。"
+        },
+        {
+          "tag": "採購",
+          "en": "The supplier will confirm the order by tomorrow.",
+          "zh": "供應商明天前會確認這筆訂單。"
+        },
+        {
+          "en": "Please call the airline on Friday to confirm your flight reservation for Saturday.",
+          "zh": "請在星期五打電話給航空公司，確認你星期六的機位預訂。",
+          "added": 1
+        }
+      ],
+      "confusable": [
+        {
+          "word": "check",
+          "ipa": "/tʃek/",
+          "diff": "check 是「查看、檢查」是否正確；confirm 是「確認並表示肯定」，通常要給對方明確回覆。",
+          "zh": "檢查；查看",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "I will check the report first and then confirm the date.",
+            "zh": "我會先檢查報告，再確認日期。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "confirmation",
+          "pos": "n.",
+          "zh": "確認、確認通知",
+          "ipa": "/ˌkɑːnfərˈmeɪʃn/",
+          "example": {
+            "en": "You will receive a confirmation e-mail after booking.",
+            "zh": "訂位後你會收到一封確認電子郵件。"
+          }
+        },
+        {
+          "w": "confirmed",
+          "pos": "adj.",
+          "zh": "已確認的",
+          "ipa": "/kənˈfɜːrmd/",
+          "example": {
+            "en": "We have a confirmed seat on the morning flight.",
+            "zh": "我們在早班飛機上有已確認的座位。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "reconfirm",
+          "ipa": "/ˌriːkənˈfɜːrm/",
+          "pos": "v.",
+          "zh": "再確認",
+          "link": "re-（再次）+ confirm，像 redo、rewrite，再確認一次",
+          "example": {
+            "en": "Please reconfirm the meeting room booking one day before the event.",
+            "zh": "請在活動前一天再次確認會議室的預訂。"
+          },
+          "extra_examples": [
+            {
+              "en": "Please reconfirm your flight 24 hours before you leave.",
+              "zh": "請在出發前 24 小時再次確認你的班機。"
+            }
+          ]
+        },
+        {
+          "w": "unconfirmed",
+          "ipa": "/ˌʌnkənˈfɜːrmd/",
+          "pos": "adj.",
+          "zh": "未經確認的",
+          "link": "un-（不）+ confirmed，像 unhappy、unable，還沒確認的",
+          "example": {
+            "en": "Several unconfirmed orders are still waiting in our system.",
+            "zh": "有幾筆未經確認的訂單還留在我們的系統裡。"
+          },
+          "extra_examples": [
+            {
+              "en": "The unconfirmed reservation may be canceled without notice.",
+              "zh": "未經確認的訂位可能會在沒有通知的情況下被取消。"
+            }
+          ]
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/kənˈfɜːrm/",
+          "zh": "確認（安排、預約、出席）",
+          "en": "to tell someone that a plan or arrangement is definite",
+          "in_passage": true,
+          "example": {
+            "en": "The hotel confirmed our booking for three nights in May.",
+            "zh": "飯店已確認我們五月三晚的訂房。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/kənˈfɜːrm/",
+          "zh": "證實（事實、消息）",
+          "en": "to show that something is true",
+          "distinguish": "受詞是事實、結果或消息時，意思是「證實」，不是確認安排。",
+          "example": {
+            "en": "The test results confirmed that the new design is safe.",
+            "zh": "測試結果證實新設計是安全的。"
+          }
+        }
+      ],
+      "ex_done": [
+        {
+          "id": "xmwx09k1a1juz",
+          "result": "added"
+        },
+        {
+          "id": "xmwx09llqynb2",
+          "result": "added"
+        },
+        {
+          "id": "xmwxfdqjrgvpy",
+          "result": "added"
+        }
+      ]
+    }
+  ]
+}
