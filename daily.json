@@ -360255,6 +360255,93 @@
             }
           ],
           "senses": []
+        },
+        {
+          "text": "over time",
+          "type": "phrase",
+          "zh": "隨著時間；逐漸地",
+          "en": "slowly, as a long period of time goes by",
+          "note": "文章用它說明嬰兒汽座系統如何一步一步演變，強調的是「長時間下來慢慢改變」的過程，語氣中性，簡報、報告都很常用。",
+          "pattern": "S + 變化動詞（change / grow / improve）+ over time",
+          "grammar_note": "over time 是兩個字的副詞片語，通常放在句尾或句首（句首要加逗號），前面不加 the，也常搭配 change、grow、improve 這類表示變化的動詞。",
+          "examples": [
+            {
+              "tag": "產品",
+              "en": "Car seat designs have changed a lot over time.",
+              "zh": "汽座的設計隨著時間改變了很多。"
+            },
+            {
+              "tag": "業務",
+              "en": "Our sales grew steadily over time after the new campaign.",
+              "zh": "新活動推出後，我們的銷售額隨時間穩定成長。"
+            },
+            {
+              "tag": "會議",
+              "en": "Customer needs change over time, so we update our plan often.",
+              "zh": "客戶需求會隨時間改變，所以我們常更新計畫。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "The cost of this service may increase over time.",
+              "zh": "這項服務的費用可能會隨時間上漲。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "gradually",
+              "ipa": "/ˈɡrædʒuəli/",
+              "diff": "gradually 是單字副詞，強調「一步一步慢慢地」；over time 強調「經過一段長時間」，兩者常可替換。",
+              "example": {
+                "en": "Our market share gradually increased during the past two years.",
+                "zh": "我們的市占率在過去兩年逐漸提高。"
+              }
+            },
+            {
+              "phrase": "with time",
+              "diff": "with time 語氣較口語，常搭配 will，表示「時間久了就會…」；over time 則可描述已發生的變化。",
+              "example": {
+                "en": "With time, new employees learn how our system works.",
+                "zh": "時間久了，新員工就會了解我們的系統如何運作。"
+              }
+            },
+            {
+              "phrase": "eventually",
+              "ipa": "/ɪˈventʃuəli/",
+              "diff": "eventually 強調「最後終於」的結果；over time 強調慢慢變化的過程。",
+              "example": {
+                "en": "The old design was eventually replaced by a simpler one.",
+                "zh": "舊的設計最後被更簡單的設計取代了。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "overtime",
+              "ipa": "/ˈoʊvərtaɪm/",
+              "diff": "overtime 寫成一個字，意思是「加班（時間）」；over time 分開寫才是「隨著時間」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "usage": "overtime 是一個字，可當名詞或副詞（work overtime）；over time 是兩個字的副詞片語。",
+              "example": {
+                "en": "Staff worked overtime to finish the report before Friday.",
+                "zh": "員工加班在星期五前完成了報告。"
+              }
+            },
+            {
+              "phrase": "on time",
+              "diff": "on time 是「準時、不遲到」；over time 是「隨著時間」，兩者都有 time，但意思完全不同。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "Please make sure the shipment arrives on time.",
+                "zh": "請確保貨物準時送達。"
+              }
+            }
+          ]
         }
       ],
       "edited": "2026-10-29",
