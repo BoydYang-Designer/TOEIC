@@ -95,6 +95,41 @@ function prZhMap() {
   PR_ZH = m; PR_ZH_N = sig; return m;
 }
 function prZhOf(text) { try { return prZhMap().get(prNorm(text)) || ''; } catch (e) { return ''; } }
+/* ---------- 詞性：中文翻譯旁邊顯示（n.／v.／adj. …）。從核心單字、詳解（主字、多詞性、多義、屈折、同字族、相關字、重點字詞）收集 {字: [{pos, zh}]}；
+   同一個字有多個詞性時，優先挑「中文翻譯相同」的那一筆；對不到就把出現過的詞性都列出（n. / v.）。句子、超過 3 個字的片語不顯示。 */
+let PR_POS = null, PR_POS_N = -1;
+function prPosMap() {
+  const D = prArts();
+  const sig = D.length * 100000 + D.reduce((n, x) => n + ((x && x.extra_vocab) ? x.extra_vocab.length : 0) + ((x && x.vocab) ? x.vocab.length : 0), 0);
+  if (PR_POS && PR_POS_N === sig) return PR_POS;
+  const m = new Map(), arr = a => Array.isArray(a) ? a : [];
+  const add = (w, pos, zh) => {
+    w = prNorm(w); pos = String(pos == null ? '' : pos).trim(); zh = String(zh == null ? '' : zh).trim();
+    if (!w || !pos) return;
+    const a = m.get(w) || []; if (!a.some(o => o.pos === pos && o.zh === zh)) a.push({ pos, zh }); m.set(w, a);
+  };
+  D.forEach(x => {
+    arr(x.vocab).forEach(v => v && add(v.word, v.pos, v.zh));
+    arr(x.extra_vocab).forEach(e => {
+      if (!e || typeof e !== 'object') return;
+      const base = e.lemma || e.text || e.word;
+      add(e.text || e.word, e.pos, e.zh);
+      ['forms', 'family', 'derived', 'key_words'].forEach(k => arr(e[k]).forEach(o => o && typeof o === 'object' && add(o.w, o.pos, o.zh)));
+      arr(e.pos_uses).forEach(o => o && typeof o === 'object' && add(o.w || base, o.pos, o.zh));
+      arr(e.senses).forEach(o => o && typeof o === 'object' && add(base, o.pos, o.zh));
+    });
+  });
+  PR_POS = m; PR_POS_N = sig; return m;
+}
+function prPosOf(text, zh, het) { // 找不到回傳空字串；het＝同字不同音（念的是 the record／to record，要先去掉前面的小字）
+  try {
+    let t = prNorm(text); if (het) t = t.replace(/^(the|to|very)\s+/, '');
+    if (prWc(t) > 3) return '';
+    const a = prPosMap().get(t); if (!a || !a.length) return '';
+    const hit = zh ? a.filter(o => o.zh && o.zh === zh) : [];
+    return [...new Set((hit.length ? hit : a).map(o => o.pos))].join(' / ');
+  } catch (e) { return ''; }
+}
 const prBest = k => ((S.pron || {})[k] || {}).b || 0;
 
 /* ---------- 紀錄 ---------- */
@@ -694,7 +729,7 @@ function prRender() {
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
-      ${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：請連同前面的小字一起念（用來分辨詞性）。語音辨識只比對「有沒有念到這些字」，聽不出重音位置，所以請先按「聽範例」，聽清楚重音再念；每個念法的分數各自記錄。</p>' : ''); })()}`}${(() => { const z = S.prZh ? (PR.zh || prZhOf(PR.text)) : ''; return z ? `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${esc(z)}</p>` : ''; })()}
+      ${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：請連同前面的小字一起念（用來分辨詞性）。語音辨識只比對「有沒有念到這些字」，聽不出重音位置，所以請先按「聽範例」，聽清楚重音再念；每個念法的分數各自記錄。</p>' : ''); })()}`}${(() => { const z = S.prZh ? (PR.zh || prZhOf(PR.text)) : ''; if (!z) return ''; const ps = prPosOf(PR.text, z, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z)}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
       <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>
         <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
