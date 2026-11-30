@@ -330,6 +330,7 @@ function prFilesPanel() { // 詳解頁底部補上「📦 資料」面板（整�
 
 /* ---------- 練習視窗 ---------- */
 function prOpen(text, src, seg) {
+  try { if (typeof dnSelClear === 'function') dnSelClear(); } catch (e) {} // 換一句：清掉上一句的選取與入庫列
   prKeepTouch(); prKeepLog('開視窗');
   prCancel(); prMineDrop();
   if (PR.ex === 'play') prExFinish(true);
@@ -340,6 +341,7 @@ function prOpen(text, src, seg) {
   prRender();
 }
 function prClose() {
+  try { if (typeof dnSelClear === 'function') dnSelClear(); } catch (e) {} // 關視窗：一併收掉入庫列
   prKeepTouch(); prKeepLog('關視窗'); // 關視窗後仍保留常駐麥克風一段時間，下次開視窗才不用重新取得
   prCancel(); prMineDrop();
   if (PR.ex === 'play') prExFinish(true);
@@ -678,7 +680,7 @@ function prRender() {
     else res = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}</div>
       <p class="leading-relaxed">${skWordsH(r.words)}</p>${r.pct >= 100 ? '' : skDiffH({ heard: r.heard, diff: r.diff })}`; // 100 分不顯示「你說的」對照與紅字／括號說明，有錯才出現
   }
-  if (PR.blob) res += `<div class="flex flex-wrap items-center gap-2 mt-3"><button onclick="prPlayMine()" ${SK.mineRel ? 'disabled' : ''} class="${skCtl} ${SK.mineRel ? 'opacity-50' : ''}">${SK.mineRel ? '⏳ 關閉中…' : prPlaying() ? '⏹ 停止回放' : '▶ 聽我的錄音'}</button><span class="text-[0.6875rem] text-slate-400">錄音只暫存在這個視窗，關閉就刪除</span></div>`;
+  if (PR.blob) res += `<div class="flex flex-wrap items-center gap-2 mt-3"><button onclick="prPlayMine()" title="鍵盤 O" ${SK.mineRel ? 'disabled' : ''} class="${skCtl} ${SK.mineRel ? 'opacity-50' : ''}">${SK.mineRel ? '⏳ 關閉中…' : prPlaying() ? '⏹ 停止回放' : '▶ 聽我的錄音'}</button><span class="text-[0.6875rem] text-slate-400">錄音只暫存在這個視窗，關閉就刪除</span></div>`;
   const hot = PR.dead || PR.fail >= 2 || !!PR.err; // 平常是不顯眼的小字；麥克風全靜音、連續沒收到聲音或出錯時變成明顯的橘色提示
   const reset = hot
     ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${PR.dead ? 'iPhone 的麥克風被系統卡住了（錄到的是全靜音），這個狀態在這個頁面裡救不回來。' : PR.fail >= 2 ? '連續 ' + PR.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(PR.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<p>請按「重新載入頁面」；還是不行，請把 App 從多工畫面上滑關掉再開。</p><button onclick="location.reload()" class="${skCtl} mt-2">🔄 重新載入頁面</button></div>`
@@ -692,18 +694,18 @@ function prRender() {
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
-      ${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：請連同前面的小字一起念（用來分辨詞性）。語音辨識只比對「有沒有念到這些字」，聽不出重音位置，所以請先按「聽範例」，聽清楚重音再念；每個念法的分數各自記錄。</p>' : ''); })()}`}${(() => { const z = S.prZh ? (PR.zh || prZhOf(PR.text)) : ''; return z ? `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${esc(z)}</p>` : ''; })()}
+      ${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：請連同前面的小字一起念（用來分辨詞性）。語音辨識只比對「有沒有念到這些字」，聽不出重音位置，所以請先按「聽範例」，聽清楚重音再念；每個念法的分數各自記錄。</p>' : ''); })()}`}${(() => { const z = S.prZh ? (PR.zh || prZhOf(PR.text)) : ''; return z ? `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${esc(z)}</p>` : ''; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
       <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>
-        <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" class="${skCtl}">${S.prEn ? '👁 顯示英文' : '🙈 隱藏英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" class="${skCtl}">${S.prZh ? '🙈 隱藏中文翻譯' : '👁 顯示中文翻譯'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
+        <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
       <section class="sticky top-0 z-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md px-3 py-2 mb-2"><div class="flex items-center gap-3">
         <button onclick="prToggle()" ${busy ? 'disabled' : ''} class="h-12 w-12 shrink-0 rounded-full text-xl shadow ${micCls}" aria-label="錄音">${rec ? '⏹' : '🎙'}</button>
         <div class="min-w-0 flex-1"><p class="text-xs text-slate-500 leading-snug">${lbl}</p>
-          <p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p></div>${nv ? [[-1, '⏮', nv.prev, '上一句'], [1, '⏭', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '←' : '→'}）">${ic}</button>`).join('') : ''}</div></section>
+          <p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p></div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div></section>
       <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
       ${dbg}
-      <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，空白鍵＝聽我的錄音，Enter＝聽範例，←／→＝上一句／下一句，Esc＝關閉</p>
+      <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
     </div></div>`;
 }
 function prZhToggle() { S.prZh = !S.prZh; save(); prRender(); }
@@ -925,16 +927,62 @@ function prScore(record) {
   if (record) { PR.nb = prRecord(PR.key, best.c.pct); prRefreshBadges(); if (PR.nb) { try { dnToast('🏆 新的最高分 ' + best.c.pct + '%'); } catch (e) {} } }
 }
 
-/* ---------- 快捷鍵（視窗開著時） ---------- */
+/* ---------- 快捷鍵（視窗開著時） ----------
+   P＝錄音／停止　O＝聽我的錄音（再按一次停止）　Enter＝聽範例
+   ↑／↓＝上一句／下一句　←＝顯示／隱藏英文　→＝顯示／隱藏中文翻譯　Esc＝關閉
+   空白鍵不再有功能（只擋掉預設行為，避免焦點還在按鈕上時被當成再點一次按鈕）。 */
 document.addEventListener('keydown', e => {
   if (!document.getElementById('pron-ov') || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   if (e.key === 'Escape') { e.preventDefault(); prClose(); }
-  else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (e.repeat) return; if (PR.blob) prPlayMine(); else { try { dnToast('還沒有錄音，先按 P 錄一次再聽'); } catch (x) {} } } // 空白＝聽我的錄音（再按一次停止）
+  else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); } // 空白鍵不再有功能，只擋掉捲動／誤觸焦點按鈕
+  else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); if (e.repeat) return; if (PR.blob) prPlayMine(); else { try { dnToast('還沒有錄音，先按 P 錄一次再聽'); } catch (x) {} } } // O＝聽我的錄音（再按一次停止）
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); prNav(e.key === 'ArrowUp' ? -1 : 1); } // ↑ 上一句／↓ 下一句（長按可連續切換）
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); if (e.repeat) return; prEnToggle(); } // ←＝顯示／隱藏英文
+  else if (e.key === 'ArrowRight') { e.preventDefault(); if (e.repeat) return; if (PR.zh || prZhOf(PR.text)) prZhToggle(); else { try { dnToast('這一句沒有中文翻譯'); } catch (x) {} } } // →＝顯示／隱藏中文翻譯
   else if (e.key === 'Enter') { e.preventDefault(); prListen(); }
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); prNav(e.key === 'ArrowLeft' ? -1 : 1); } // ← 上一句／→ 下一句
   else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); if (e.repeat) return; prToggle(); } // P＝錄音／停止
 }, true);
 document.addEventListener('keyup', e => { if (document.getElementById('pron-ov') && (e.key === ' ' || e.key === 'Spacebar')) e.preventDefault(); }, true);
+/* ---------- 在練習視窗裡選取英文字／片語／句子 → 入庫 ----------
+   做法與 notes.js 詳解頁的 dnSelDetail 相同：選取後在畫面下方跳出入庫列（dnBar），入庫、看詳解、本篇複習等按鈕都沿用 notes.js，
+   入庫範圍是全域（不分週次），所在文章（qid）取自目前的詳解頁；不在詳解頁就用目前開著的那一篇。 */
+let PR_SELT;
+document.addEventListener('selectionchange', () => { clearTimeout(PR_SELT); PR_SELT = setTimeout(prSelRead, 250); });
+function prSelRead() {
+  try {
+    const el = document.getElementById('pr-text'); if (!document.getElementById('pron-ov') || !el) return; // 英文被隱藏時沒有 #pr-text
+    const s = window.getSelection(); if (!s || !s.rangeCount || s.isCollapsed) return;
+    const rg = s.getRangeAt(0); if (!el.contains(rg.startContainer) || !el.contains(rg.endContainer)) return;
+    let qid = '', head = '';
+    const D = (typeof cur !== 'undefined' && cur.view === 'detail' && typeof dnDetailData === 'function') ? dnDetailData() : null;
+    if (D) { qid = idOf(D.x); head = (D.e && D.e.text) || ''; }
+    else { const x = find(cur.w, cur.d); if (x) qid = idOf(x); }
+    if (!qid) return;
+    const full = el.textContent || '';
+    const off = (node, o) => { const r = document.createRange(); r.selectNodeContents(el); r.setEnd(node, o); return r.toString().length; };
+    let a = off(rg.startContainer, rg.startOffset), b = off(rg.endContainer, rg.endOffset);
+    if (b < a) [a, b] = [b, a];
+    const wc = /[A-Za-z0-9'’$%-]/;
+    while (a < b && /[\s,;:"“”()]/.test(full[a])) a++;               // 去掉頭尾的空白與標點
+    while (b > a && /[\s,;:"“”()]/.test(full[b - 1])) b--;
+    while (a > 0 && wc.test(full[a]) && wc.test(full[a - 1])) a--;     // 選到字的一半 → 補成整個字
+    while (b < full.length && wc.test(full[b - 1]) && wc.test(full[b])) b++;
+    let text = full.slice(a, b).trim();
+    if (dnWordN(text) <= 6) text = text.replace(/[.!?]+$/, '');
+    if (!text || !/[A-Za-z]/.test(text) || /[\u4e00-\u9fff]/.test(text) || text.length > 300) return;
+    const n = dnWordN(text);
+    DN.sel = { qid, text, type: n <= 1 ? 'word' : n <= 6 ? 'phrase' : 'sentence', ctx: full.length > 400 ? text : full, src: 'detail', head };
+    dnBar();
+    const bar = document.getElementById('dn-bar'); if (bar) bar.style.zIndex = '55'; // 練習視窗是 z-50、對話框是 z-60：入庫列夾在中間
+  } catch (e) { console.error(e); }
+}
+(function () { // 從入庫列進入別的詳解／學習頁時（dnNav），先把練習視窗關掉，不然視窗會蓋在新頁面上
+  if (typeof dnNav !== 'function' || dnNav._pr) return;
+  const orig = dnNav;
+  dnNav = function () { try { if (document.getElementById('pron-ov')) prClose(); } catch (e) {} return orig.apply(this, arguments); };
+  dnNav._pr = true;
+})();
+
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (PR.ex === 'play') prExFinish(true); if (document.getElementById('pron-ov')) { prCancel(); prRender(); } } });
 window.addEventListener('pagehide', () => { try { if (PR.ex === 'play') prExFinish(true); } catch (e) {} prCancel(); });
