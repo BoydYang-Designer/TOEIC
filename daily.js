@@ -1264,6 +1264,79 @@ function renderAudioAdmin() {
       <div class="mt-3 space-y-3">${dyPanel(x)}${timingPanel(x)}<button onclick="openItem(${x.week},${x.day})" class="${sb}">開啟這篇的維護頁</button></div></details>`).join('');
 }
 
+/* ===== 單字・片語・句子（整合：核心單字＋我的入庫＋簡報句型）；文章區／延伸區 ===== */
+function dyVocabCard(x, v, i) {
+  const id = idOf(x), k = `v:${id}:${i}`;
+  return `<div class="${card} p-4 flex flex-col justify-between">
+    <div>
+      <div class="flex items-start justify-between">
+        <div>
+          <button onclick="dnOpenVocab(${i})" class="text-base font-bold text-left underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(v.word)}</button>
+          <span class="text-xs text-slate-500 italic ml-1">${esc(v.pos)}</span>
+          <p class="text-xs text-slate-400">${esc(v.ipa)}</p>
+        </div>
+        <button onclick="vplay('${id}', this.dataset.w, '', this.dataset.w)" data-w="${esc(v.word)}" data-vq="${id}" data-vi="${i}" class="text-slate-400 hover:text-indigo-600 text-lg">🔊</button>
+      </div>
+      <p class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(v.zh)}</p>
+      <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">搭配詞：${esc(v.col)}</p>${dyMulti(x, v)}
+    </div>
+    <button onclick="dnOpenVocab(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>
+    <button onclick="toggleSave('${k}')" class="${btn} mt-2 text-xs w-full border border-slate-200 dark:border-slate-800 ${S.saved[k] ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950 dark:text-amber-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}">${S.saved[k] ? '★ 已加入生詞本' : '☆ 收藏單字'}</button>
+  </div>`;
+}
+function dyPPCard(x, p, i) {
+  return `<div class="${card} p-4">
+    <div class="flex items-start justify-between gap-2">
+      <button onclick="dnOpenPP(${i})" class="font-bold text-sm text-left underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(p.phrase)}</button>
+      <button onclick="speakPhrase(${i})" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0" aria-label="播放發音">🔊</button>
+    </div>
+    <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(p.meaning)}</p>
+    <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">${esc(p.usage)}</p>
+    <button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>
+  </div>`;
+}
+function dyLibItems(x) {
+  const id = idOf(x), pp = Array.isArray(x.presentation_phrases) ? x.presentation_phrases : [];
+  const coreK = new Set((x.vocab || []).map(v => dnKey(v.word))), ppK = new Set(pp.map(p => dnKey(p.phrase)));
+  const mk = () => ({ word: [], phrase: [], sentence: [] }), art = mk(), ext = mk();
+  (x.vocab || []).forEach((v, i) => (/\s/.test(String(v.word || '').trim()) ? art.phrase : art.word).push({ k: 'core', v, i }));
+  dnMarksOf(id).forEach(m => {
+    const k = dnKey(m.text); if (coreK.has(k) || ppK.has(k)) return; // 已經以核心單字／句型卡片顯示
+    (m.src === 'detail' ? ext : art)[DNT[m.type] ? m.type : 'word'].push({ k: 'mark', m });
+  });
+  pp.forEach((p, i) => art.sentence.push({ k: 'pp', p, i }));
+  return { art, ext };
+}
+const dyItemHtml = (x, o) => o.k === 'core' ? dyVocabCard(x, o.v, o.i) : o.k === 'pp' ? dyPPCard(x, o.p, o.i) : dnMyCard(o.m);
+const dyCnt = g => g.word.length + g.phrase.length + g.sentence.length;
+function dyGroup(x, label, arr, extra) {
+  if (!arr.length) return '';
+  return `<div class="flex items-center gap-2 flex-wrap mb-2"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${label}（${arr.length}）</p>${extra || ''}</div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">${arr.map(o => dyItemHtml(x, o)).join('')}</div>`;
+}
+function dyZone(x, key, title, hint, g, tools) {
+  const n = dyCnt(g), open = cur['z' + key] === true;
+  const sum = n ? `<span class="text-xs font-normal text-slate-500 dark:text-slate-400">　單字 ${g.word.length}・片語 ${g.phrase.length}・句子 ${g.sentence.length}</span>` : '';
+  let h = `<div class="flex items-center justify-between ${open ? 'mb-3' : 'mb-6'} gap-2 flex-wrap"><button onclick="dyToggleZone('${key}')" class="font-bold text-lg cursor-pointer text-left">${open ? '▾' : '▸'} ${title}（${n}）${sum}</button>${tools || ''}</div>`;
+  if (!open) return h;
+  if (!n) return h + `<p class="text-xs text-slate-400 mb-8">${hint}</p>`;
+  const miss = key === 'art' && typeof dnPPMissing === 'function' ? dnPPMissing(x).length : 0;
+  const ppBtn = miss ? `<button onclick="dnPPCopy('${idOf(x)}')" class="${btn} !py-1 !px-2.5 text-xs border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">複製 AI 提示詞（${miss} 句還沒有詳解）</button>` : '';
+  const f = cur['zf' + key] || 'all', T = [['all', '全部', n], ['word', '單字', g.word.length], ['phrase', '片語', g.phrase.length], ['sentence', '句子', g.sentence.length]];
+  const chips = `<div class="flex flex-wrap gap-2 mb-3">${T.map(([k, lb, c]) => `<button onclick="dyZoneFilter('${key}','${k}')" ${c ? '' : 'disabled'} class="${btn} !py-1 !px-3 text-xs ${f === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${c ? '' : ' opacity-40 cursor-not-allowed'}">${lb} <span class="opacity-70">${c}</span></button>`).join('')}</div>`;
+  const show = k => f === 'all' || f === k;
+  return h + chips + (show('word') ? dyGroup(x, '單字', g.word) : '') + (show('phrase') ? dyGroup(x, '片語', g.phrase) : '') + (show('sentence') ? dyGroup(x, '句子', g.sentence, ppBtn) : '') + '<div class="mb-2"></div>';
+}
+function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
+function dyToggleZone(k) { cur['z' + k] = cur['z' + k] !== true; render(); }
+function dyLibSec(x) { // 兩個並列區塊：本篇文章（文章裡的字句）／詳解延伸（在詳解頁看到後才入庫的）
+  const { art, ext } = dyLibItems(x);
+  const tools = `<div class="flex gap-2 flex-wrap"><button onclick="toggleHl()" class="${btn} ${cur.hl ? 'bg-amber-100 text-slate-900 dark:bg-amber-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.hl ? '取消標示單字' : '🔍 標示核心單字'}</button>
+    <button onclick="dnToggleMhl()" class="${btn} ${cur.mhl ? 'bg-sky-100 text-slate-900 dark:bg-sky-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.mhl ? '取消標示入庫' : '🔍 標示入庫'}</button></div>`;
+  return dyZone(x, 'art', '📄 本篇文章', '這篇文章還沒有核心單字、句型或選字入庫的項目。', art, tools)
+    + dyZone(x, 'ext', '🔗 詳解延伸', '在詳解頁選取英文字、片語或句子按「＋ 入庫」，會出現在這裡。', ext);
+}
+
 function renderDay() {
   const x = find(cur.w, cur.d);
   if (!x) {
@@ -1277,7 +1350,7 @@ function renderDay() {
   const enOpen = cur.enOpen !== undefined ? cur.enOpen : dflt.en;
   const zhOpen = cur.zhOpen !== undefined ? cur.zhOpen : dflt.zh;
   const txMode = textModeOf(x).eff; // 'en' | 'zh' | 'pair' | ''（收合）
-  const vOpen = !!cur.vocabOpen, qOpen = !!cur.quizOpen; // 預設收合
+  const qOpen = !!cur.quizOpen; // 預設收合
 
   let h = `<header class="mb-6">
     ${tFrom() ? `<button onclick="goBack()" class="block text-xs text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer mb-2">← ${tLabel()}</button>` : ''}<div class="grid grid-cols-4 gap-1.5 mb-3 md:w-96">${nextBtnHtml(x)}</div>
@@ -1325,59 +1398,12 @@ function renderDay() {
   }
   h += `</section>`;
 
-  // 核心單字
-  h += `<div class="flex items-center justify-between ${vOpen ? 'mb-3' : 'mb-8'} gap-2 flex-wrap"><button onclick="toggleSec('vocab')" class="font-bold text-lg cursor-pointer">${vOpen ? '▾' : '▸'} 核心多益單字（${x.vocab.length}）</button>
-  <button onclick="toggleHl()" class="${btn} ${cur.hl ? 'bg-amber-100 text-slate-900 dark:bg-amber-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.hl ? '取消標示單字' : '🔍 在英文文稿標示單字'}</button></div>`;
-  if (vOpen) h += `<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-8">`;
-  if (vOpen) x.vocab.forEach((v, i) => {
-    const k = `v:${id}:${i}`;
-    h += `<div class="${card} p-4 flex flex-col justify-between">
-      <div>
-        <div class="flex items-start justify-between">
-          <div>
-            <button onclick="dnOpenVocab(${i})" class="text-base font-bold text-left underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(v.word)}</button>
-            <span class="text-xs text-slate-500 italic ml-1">${esc(v.pos)}</span>
-            <p class="text-xs text-slate-400">${esc(v.ipa)}</p>
-          </div>
-          <button onclick="vplay('${id}', this.dataset.w, '', this.dataset.w)" data-w="${esc(v.word)}" data-vq="${id}" data-vi="${i}" class="text-slate-400 hover:text-indigo-600 text-lg">🔊</button>
-        </div>
-        <p class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(v.zh)}</p>
-        <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">搭配詞：${esc(v.col)}</p>${dyMulti(x, v)}
-      </div>
-      <button onclick="dnOpenVocab(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>
-      <button onclick="toggleSave('${k}')" class="${btn} mt-2 text-xs w-full border border-slate-200 dark:border-slate-800 ${S.saved[k] ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950 dark:text-amber-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}">
-        ${S.saved[k] ? '★ 已加入生詞本' : '☆ 收藏單字'}
-      </button>
-    </div>`;
-  });
-  if (vOpen) h += `</div>`;
+  // 單字・片語・句子（核心單字＋入庫＋簡報句型）
+  h += dyLibSec(x);
 
-  // 簡報常用句型（僅資料含 presentation_phrases 時顯示，通常為 D7 會議、簡報與提案）
-  const pp = Array.isArray(x.presentation_phrases) ? x.presentation_phrases : [];
-  if (pp.length) {
-    const pOpen = !!cur.phrasesOpen;
-    const ppMiss = pOpen && typeof dnPPMissing === 'function' ? dnPPMissing(x).length : 0;
-    h += `<div class="flex items-center justify-between ${pOpen ? 'mb-3' : 'mb-8'} gap-2 flex-wrap"><button onclick="toggleSec('phrases')" class="font-bold text-lg cursor-pointer">${pOpen ? '▾' : '▸'} ${x.day > CORE_DAYS ? '常用句型' : '簡報常用句型'}（${pp.length}）</button>${ppMiss ? `<button onclick="dnPPCopy('${id}')" class="${btn} text-xs border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">複製 AI 提示詞（${ppMiss} 句還沒有詳解）</button>` : ''}</div>`;
-    if (pOpen) {
-      h += `<div class="grid sm:grid-cols-2 gap-3 mb-8">`;
-      pp.forEach((p, i) => {
-        h += `<div class="${card} p-4">
-          <div class="flex items-start justify-between gap-2">
-            <button onclick="dnOpenPP(${i})" class="font-bold text-sm text-left underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(p.phrase)}</button>
-            <button onclick="speakPhrase(${i})" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0" aria-label="播放發音">🔊</button>
-          </div>
-          <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(p.meaning)}</p>
-          <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">${esc(p.usage)}</p>
-          <button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>
-        </div>`;
-      });
-      h += `</div>`;
-    }
-  }
 
   // 我的入庫（選字入庫）
   h += mySection(x);
-  h += dnDaySec(x);
 
   // 隨堂測驗
   h += qStaleBanner(x);
