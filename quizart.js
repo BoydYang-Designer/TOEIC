@@ -39,7 +39,7 @@ const QA_MAXW = 170, QA_MAXB = 10, QA_OK = /^[A-Za-z][A-Za-z' -]{2,}$/;
 try { const p = JSON.parse(localStorage.getItem(QZ_PREF) || '{}'); if ([0, 1, 2].includes(p.den)) QA.den = p.den; if (['a', 'b', 'c'].includes(p.mode)) QA.mode = p.mode; if (QC_N.includes(p.cn)) QA.cn = p.cn; if (p.ctxt === 0) QA.ctxt = 0; } catch (e) {}
 const qaPrefOut = () => ({ den: QA.den, mode: QA.mode, cn: QA.cn, ctxt: QA.ctxt });
 const qaPassS = () => typeof SK_PASS === 'number' ? SK_PASS : 80;
-const qaNeedMic = () => QA.st === 'run' && (QA.mode === 'b' || QA.mode === 'c') && typeof cur !== 'undefined' && cur.view === 'quiz';
+const qaNeedMic = () => (QA.st === 'run' && (QA.mode === 'b' || QA.mode === 'c') && typeof cur !== 'undefined' && cur.view === 'quiz') || (typeof qzNeedMic === 'function' && qzNeedMic()); // 單字測驗的口說題（quiz.js qzNeedMic）進行中也不要放掉麥克風
 const qaReset = () => { qmCancel(); QA.st = 'setup'; QA.pages = []; QA.pi = 0; QA.res = []; QA.cq = []; QA.ci = 0; QA.rec = null; };
 
 /* ---------- 字庫：文章裡哪些字可以挖 ---------- */
