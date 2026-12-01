@@ -49,6 +49,16 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      {"text":"against","collocation_add":[{"phrase":"race against time","zh":"與時間賽跑","example":{"en":"…","zh":"…"}}],"ex_done":[{"id":"x…","result":"added"}]}
      每筆要有 phrase、zh、example.en（單字型搭配另要 ipa）；接在 collocations 最後面（重複的略過），既有 mp3 編號 _cp{n}／_c{n} 不位移；
      新搭配的 phrase 與 example 音檔（{字}_cp{n}.mp3、{字}_c{n}.mp3）由自動語音產生。example_add 可以是空陣列（視為沒有）。
+  3h. 單字等級補丁（CEFR；網頁維護區「AI prompts 維護更新」的「補評等級」專用，放在 w1d1_extra.json 的 extra_vocab 裡）：
+     {"text":"submit","cefr":"B1","level_set":[{"block":"derived","w":"resubmit","cefr":"B2"},{"block":"collocations","phrase":"submit a report","cefr":"B1"},{"block":"confusable","word":"summit","cefr":"C1"}]}
+     只標等級、不動其他內容：頂層 cefr＝詞條本身；level_set 每筆指到現有詳解的某一項（block：derived／family／confusable／similar／collocations；
+     鍵：derived、family 用 w，confusable 用 word 或 phrase，similar 用 phrase 或 word，collocations 用 phrase），在該項寫入 cefr。沒有延伸字要標時 level_set 寫 []。
+     cefr 值只能是 A1／A2／A2+／B1／B1+／B2／B2+／C1／C2；找不到對應項目會擋下。不影響音檔。完整詳解（整筆取代）也可以直接帶 cefr 欄位，缺的會提醒。
+  3g. 綜合測驗題（方案 B）：選上方「綜合測驗題（quiz_items.json）」。副檔 w1d1_quiz.json（網頁綜合測驗「📋 資料（給 AI）」的提示詞，AI 回傳）：
+     {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算),"why"}],"skipped":[…給人看，不合併]}
+     合併進獨立的主檔 quiz_items.json（第一次會自動建立）；不會動 daily.json。以 id 為鍵：同 id 覆蓋（作答紀錄也以 id 為鍵，所以不要隨便改 id）。
+     檢查：id 格式與不重複、a 是 daily.json 裡有的文章、選項 3~4 個且不重複、ans 在範圍內、題幹與解析不為空；w 不在該篇詳解裡或 id 與不同的字撞名只給提醒。
+     只能檢查格式，檢查不了「答案是否唯一」，合併前請自己抽看幾題。
   5. 文稿比對（每日文章）：錄完音後又改了文稿（例如刪掉 "The man :" 才錄），按底部「文稿比對修改…」（或錄音視窗的「文稿比對（依音檔）」）：
      用 whisper 聽 mp3，把「音檔真的有唸的字」當標準，與 daily.json 的 passage 逐字比對；每一處差異預設都不勾，
      人工勾選要採用的 →「套用並重新對時」（自動備份；只改該篇的 passage 與 timing）→ 可接著執行 Scan總表與音檔.py。辨識結果會快取在 backup/asr_cache/。
@@ -161,7 +171,10 @@ def audio_slot_report(old_v, new_v):
 # 所以 mp3 的位置編號（_cf1、_cf2…）不會位移；AI 根本碰不到既有項目。
 # collocation_add（網頁常用搭配的「＋ 搭配」）：{phrase, ipa（單字才要）, zh, example:{en,zh}}，同樣接在 collocations 最後面
 ADD_FIELDS = (('confusable_add', 'confusable'), ('similar_add', 'similar'), ('collocation_add', 'collocations'))
-ADD_ALLOWED = {'text', 'type', 'confusable_add', 'similar_add', 'collocation_add', 'nw_done', 'example_add', 'ex_done'}
+ADD_ALLOWED = {'text', 'type', 'confusable_add', 'similar_add', 'collocation_add', 'nw_done', 'example_add', 'ex_done', 'cefr', 'level_set'}
+# 單字等級（CEFR）：詞條頂層 cefr；延伸字用 level_set 指到 derived／family／confusable／similar／collocations 的某一項
+CEFR_VALUES = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
+LV_BLOCKS = {'derived': ('w',), 'family': ('w',), 'confusable': ('word', 'phrase'), 'similar': ('phrase', 'word'), 'collocations': ('phrase', 'p')}
 CF_KINDS = ('spell', 'sound', 'meaning', 'root', 'zhsame', 'antonym')
 
 
@@ -169,7 +182,7 @@ def is_add_entry(v):
     """只追加格式：有 confusable_add／similar_add；或只有 text（＋type）＋nw_done（AI 找不到合適的字，只回報處理結果）。"""
     if not isinstance(v, dict):
         return False
-    return any(k in v for k, _ in ADD_FIELDS) or 'example_add' in v \
+    return any(k in v for k, _ in ADD_FIELDS) or 'example_add' in v or 'level_set' in v \
         or (('nw_done' in v or 'ex_done' in v) and set(v) <= {'text', 'type', 'nw_done', 'ex_done'})
 
 
@@ -181,6 +194,65 @@ def _add_key(o):
     else:
         t = ''
     return re.sub(r'\s+', ' ', str(t).strip().lower())
+
+
+def _lv_norm(t):
+    return re.sub(r'\s+', ' ', str(t or '').strip().lower())
+
+
+def _lv_key(o, blk):
+    """level_set 的一筆（或詳解裡的一項）在 blk 區塊的鍵：依該區塊的欄位順序取第一個有值的。"""
+    if isinstance(o, str):
+        return _lv_norm(o)
+    if not isinstance(o, dict):
+        return ''
+    return next((_lv_norm(o[f]) for f in LV_BLOCKS[blk] if o.get(f)), '')
+
+
+def _lv_find(v, blk, a):
+    """在詳解 v 的 blk 區塊裡找 level_set 這一筆 a 指的項目（dict）；找不到回傳 None。"""
+    k = _lv_key(a, blk)
+    if not k:
+        return None
+    return next((o for o in (v.get(blk) or []) if isinstance(o, dict) and _lv_key(o, blk) == k), None)
+
+
+def apply_level_set(m, nv):
+    """把 nv 的 cefr／level_set 就地寫進詳解 m（呼叫端已 deepcopy）：只改 cefr 欄位。"""
+    if nv.get('cefr') in CEFR_VALUES:
+        m['cefr'] = nv['cefr']
+    for a in nv.get('level_set') or []:
+        if isinstance(a, dict) and a.get('block') in LV_BLOCKS and a.get('cefr') in CEFR_VALUES:
+            o = _lv_find(m, a['block'], a)
+            if o is not None:
+                o['cefr'] = a['cefr']
+
+
+def level_set_applied(old_v, nv):
+    """cefr／level_set 是不是都已經是現有詳解的值（重複合併同一個檔案時視為相同）。"""
+    if nv.get('cefr') in CEFR_VALUES and old_v.get('cefr') != nv['cefr']:
+        return False
+    for a in nv.get('level_set') or []:
+        if isinstance(a, dict) and a.get('block') in LV_BLOCKS and a.get('cefr') in CEFR_VALUES:
+            o = _lv_find(old_v, a['block'], a)
+            if o is None or o.get('cefr') != a['cefr']:
+                return False
+    return True
+
+
+def level_set_lines(ov, nv):
+    """合併確認視窗：這個補丁會把哪些項目的 cefr 改成什麼。"""
+    ch = []
+    if nv.get('cefr') in CEFR_VALUES and ov.get('cefr') != nv['cefr']:
+        ch.append('詞條本身 %s → %s' % (ov.get('cefr') or '（未標）', nv['cefr']))
+    for a in nv.get('level_set') or []:
+        if isinstance(a, dict) and a.get('block') in LV_BLOCKS and a.get('cefr') in CEFR_VALUES:
+            o = _lv_find(ov, a['block'], a)
+            if o is not None and o.get('cefr') != a['cefr']:
+                ch.append('%s「%s」%s → %s' % (a['block'], a.get(LV_BLOCKS[a['block']][0]) or a.get('word') or a.get('phrase'), o.get('cefr') or '（未標）', a['cefr']))
+    if not ch:
+        return []
+    return ['     ＋ 只標 CEFR 等級 %d 筆（不影響音檔）：%s' % (len(ch), '；'.join(ch[:6]) + ('…' if len(ch) > 6 else ''))]
 
 
 def apply_add_entry(old_v, nv):
@@ -203,6 +275,7 @@ def apply_add_entry(old_v, nv):
     ea = nv.get('example_add')
     if isinstance(ea, list) and ea:
         apply_example_add(m, ea)
+    apply_level_set(m, nv)
     for dk in ('nw_done', 'ex_done'):
         nd = nv.get(dk)
         if isinstance(nd, list) and nd:
@@ -221,6 +294,8 @@ def add_applied(old_v, nv):
     for a in nv.get('example_add') or []:
         if not example_add_applied(old_v, a):
             return False
+    if not level_set_applied(old_v, nv):
+        return False
     for dk in ('nw_done', 'ex_done'):
         ids = {o.get('id') for o in (old_v.get(dk) or []) if isinstance(o, dict)}
         if not all(isinstance(o, dict) and o.get('id') in ids for o in (nv.get(dk) or [])):
@@ -502,7 +577,8 @@ def n_words(s):
 
 
 def cefr_of_score(s):
-    return 'A2+' if s <= 550 else 'B1' if s == 600 else 'B1+' if s == 650 else 'B2' if s <= 750 else 'B2+'
+    # 與 daily.js 的 cefrOf、daily.json _spec 的 rules.difficulty.cefr 同一套（≤550 A2+、600 B1、650 B1+、700–750 B2、800 B2+、≥850 C1；中間值依區間）
+    return 'A2+' if s < 575 else 'B1' if s < 625 else 'B1+' if s < 675 else 'B2' if s < 775 else 'B2+' if s < 825 else 'C1'
 
 
 def similar(a, b, th=0.85):
@@ -657,6 +733,7 @@ class Profile(object):
     main_name = ''       # 主檔檔名
     backup_prefix = ''
     has_dups = False     # 是否要做「問句雷同」人工確認（part2）
+    compact = False      # 主檔寫回時是否去掉縮排與換行（檔案很大的 daily.json、quiz_items.json 用）
     empty_hint = ''
     done_note = ''
 
@@ -768,6 +845,7 @@ class Daily(Profile):
     empty_hint = '資料夾內沒有找到其他 .json 檔。\n請按「新增檔案…」手動選取，例如 w1d3.json。'
     done_note = '記得把對應的 mp3 放進 audio 資料夾（例如 audio/daily/w1d3.mp3），並完成 timing 對時。（若合併的是 _extra 或 _fix 補丁，重新整理網頁即可看到；文稿補丁需要重錄 mp3 並重新對時。）'
     XTYPES = ('word', 'phrase', 'sentence')
+    compact = True   # daily.json 很大：寫回時不縮排（約 18.8MB → 8MB，內容完全相同）
 
     @staticmethod
     def is_patch(e):
@@ -884,10 +962,10 @@ class Daily(Profile):
 
     def is_candidate(self, fname):
         stem = os.path.splitext(fname)[0]
-        return not ID_RE.match(stem) and not fname.lower().startswith('p2_')
+        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith('_quiz.json')
 
     def is_auto(self, fname):
-        return bool(self.name_re.match(fname))
+        return bool(self.name_re.match(fname)) and not fname.lower().endswith('_quiz.json')
 
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
@@ -1127,6 +1205,9 @@ class Daily(Profile):
                                 else:
                                     blk += ['     ＋ 新增的例句音檔（第 %s 筆）要錄音；既有的 %d 筆 mp3 編號不變' % (('%d' % (n0 + 1)) if len(ws) == 1 else ('%d–%d' % (n0 + 1, n0 + len(ws))), n0)]
                         blk += example_add_lines(ov, nv)
+                        _lsl = level_set_lines(ov, nv)
+                        if _lsl:
+                            blk += ['   「%s」：' % nv.get('text')] + _lsl
                         continue
                     nv2, lost = carry_extras(ov, nv)   # 整筆取代：使用者追加的例句會自動帶過去，只有對不上的才會丟
                     if lost:
@@ -1215,7 +1296,7 @@ class Daily(Profile):
         """只追加格式（confusable_add／similar_add）：不是完整詳解，只檢查要追加的項目，以及它要接的那筆現有詳解在不在。"""
         extra = [k for k in v if k not in ADD_ALLOWED]
         if extra:
-            er.append('「%s」是「只追加」格式，只能有 text、confusable_add、similar_add、collocation_add、example_add、nw_done、ex_done（type 可省略），多了：%s。要改其他欄位請用整筆詳解的格式，不要混用' % (t, '、'.join(extra)))
+            er.append('「%s」是「只追加」格式，只能有 text、confusable_add、similar_add、collocation_add、example_add、cefr／level_set、nw_done、ex_done（type 可省略），多了：%s。要改其他欄位請用整筆詳解的格式，不要混用' % (t, '、'.join(extra)))
         k = self.xkey(v)
         owner = (ctx.get('extras') or {}).get(k)
         ov = None
@@ -1272,6 +1353,8 @@ class Daily(Profile):
                         wa.append(p + '（%s）kind 缺少或不合法（值：%s）' % (w, '／'.join(CF_KINDS)))
                 if ' ' not in w and not str(o.get('ipa') or '').strip():
                     wa.append(p + '（%s）是單字但缺 ipa' % w)
+        if 'level_set' in v or 'cefr' in v:
+            n_add += self.validate_level_set(v, t, ov, er, wa)
         if 'example_add' in v and v['example_add'] != []:   # 空陣列＝這次沒有要追加的例句（例如只新增搭配），不報錯
             n_add += self.validate_example_add(v, t, ov, er, wa)
         done_ok = lambda d: isinstance(d, list) and d and all(isinstance(o, dict) and str(o.get('id') or '').strip() and o.get('result') in ('added', 'covered', 'unclear') for o in d)
@@ -1283,6 +1366,51 @@ class Daily(Profile):
             er.append('「%s」ex_done 必須是非空陣列，每一項需含 id 與 result（added／covered／unclear）' % t)
         if not n_add and nd is None and xd is None and not extra:
             er.append('「%s」沒有任何可追加的新項目，也沒有 nw_done／ex_done；這個檔案合併了也不會有任何變化' % t)
+
+    def validate_level_set(self, v, t, ov, er, wa):
+        """cefr（詞條本身）與 level_set（延伸字）：值要合法、指到的項目要在現有詳解裡。回傳會改動的筆數。"""
+        n = 0
+        if 'cefr' in v:
+            if v['cefr'] not in CEFR_VALUES:
+                er.append('「%s」cefr 只能是 %s，目前是 %r' % (t, '／'.join(CEFR_VALUES), v['cefr']))
+            else:
+                n += 1
+        if 'level_set' not in v:
+            return n
+        ls = v['level_set']
+        if not isinstance(ls, list):
+            er.append('「%s」level_set 必須是陣列（沒有延伸字要標就寫 []）' % t)
+            return n
+        seen = set()
+        for j, a in enumerate(ls, 1):
+            p = '「%s」level_set 第 %d 筆' % (t, j)
+            if not isinstance(a, dict):
+                er.append(p + '不是物件')
+                continue
+            blk = a.get('block')
+            if blk not in LV_BLOCKS:
+                er.append(p + ' block 必須是 %s，目前是 %r' % ('／'.join(LV_BLOCKS), blk))
+                continue
+            k = _lv_key(a, blk)
+            if not k:
+                er.append(p + '缺少 %s（%s 區塊的鍵）' % ('／'.join(LV_BLOCKS[blk]), blk))
+                continue
+            if a.get('cefr') not in CEFR_VALUES:
+                er.append(p + '（%s）cefr 只能是 %s，目前是 %r' % (k, '／'.join(CEFR_VALUES), a.get('cefr')))
+                continue
+            bad = [x for x in a if x not in ('block', 'cefr') + LV_BLOCKS[blk]]
+            if bad:
+                er.append(p + '（%s）多了欄位：%s；level_set 每筆只能有 block、鍵、cefr' % (k, '、'.join(bad)))
+                continue
+            if (blk, k) in seen:
+                wa.append(p + '（%s）在這個檔案裡重複，只採用第一筆' % k)
+                continue
+            seen.add((blk, k))
+            if ov is not None and _lv_find(ov, blk, a) is None:
+                er.append(p + '：現有詳解的 %s 裡找不到「%s」（鍵要照抄現有項目的拼法）' % (blk, k))
+                continue
+            n += 1
+        return n
 
     def validate_example_add(self, v, t, ov, er, wa):
         """example_add：每一筆指到現有詳解的某個用法，examples 每句都要有 en 與 zh。回傳會新增的句數。"""
@@ -1484,6 +1612,15 @@ class Daily(Profile):
                         ks.append(usage_key(u))
                     if len(ks) != len(set(ks)):
                         wa.append('「%s」usages 有同一篇重複的項目，合併時會只留一筆' % t)
+            if v.get('type') in ('word', 'phrase'):   # 單字等級：詞條本身與延伸字各自的 CEFR（不是文章的程度）
+                _cfs = [('詞條本身', v)] + [(b, o) for b in LV_BLOCKS for o in (v.get(b) or []) if isinstance(o, dict)]
+                _bad = ['%s：%r' % (b, o.get('cefr')) for b, o in _cfs if 'cefr' in o and o['cefr'] not in CEFR_VALUES]
+                if _bad:
+                    er.append('「%s」cefr 只能是 %s，有不合法的值：%s' % (t, '／'.join(CEFR_VALUES), '；'.join(_bad[:5])))
+                elif not v.get('cefr'):
+                    wa.append('「%s」缺少 cefr（詞條本身的 CEFR 等級；網頁維護區可請 AI 補評）' % t)
+                elif any('cefr' not in o for _, o in _cfs[1:]):
+                    wa.append('「%s」derived／family／confusable／similar／collocations 有項目缺 cefr（舊資料可忽略，新詳解每一筆都要有）' % t)
             nd = v.get('nw_done')   # 新單字備註的處理結果（網頁靠它把新單字標成「已更新」）
             if nd is not None and not (isinstance(nd, list) and nd and all(isinstance(o, dict) and str(o.get('id') or '').strip() and o.get('result') in ('added', 'covered', 'unclear') for o in nd)):
                 er.append('「%s」nw_done 必須是非空陣列，每一項需含 id 與 result（added／covered／unclear）' % t)
@@ -3052,6 +3189,155 @@ class Part7(IdProfile):
         return er, wa
 
 
+# ───── quiz（AI 補寫的綜合測驗選擇題；主檔 quiz_items.json，與 daily.json 分開）─────
+
+_QUIZ_ART = {'sig': None, 'arts': {}}
+
+
+def quiz_articles():
+    """daily.json 的文章 id（w1d1）→ 該篇詳解字（_nz 後）。找不到 daily.json 回傳 {}；依檔案修改時間快取。"""
+    p = os.path.join(BASE, 'daily.json')
+    try:
+        sig = (os.path.getmtime(p), os.path.getsize(p))
+    except OSError:
+        return {}
+    if _QUIZ_ART['sig'] == sig:
+        return _QUIZ_ART['arts']
+    arts = {}
+    try:
+        data, err = read_json(p)
+        items, _ = split_main(data) if not err else (None, err)
+        for x in items or []:
+            if isinstance(x, dict) and not x.get('library') and isinstance(x.get('week'), int) and isinstance(x.get('day'), int):
+                arts['w%dd%d' % (x['week'], x['day'])] = {_nz(ev.get('text')) for ev in (x.get('extra_vocab') or [])
+                                                          if isinstance(ev, dict) and ev.get('text')}
+    except Exception:
+        arts = {}
+    _QUIZ_ART['sig'], _QUIZ_ART['arts'] = sig, arts
+    return arts
+
+
+class Quiz(IdProfile):
+    name = 'quiz'
+    title = '綜合測驗題'
+    main_name = 'quiz_items.json'
+    backup_prefix = 'quiz'
+    compact = True
+    KINDS = ('文法', '片語句型', '句型', '重點')
+    SRCS = ('grammar_note', 'pattern', 'sentence', 'note')
+    ID_OK = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.\-]*$')
+    A_OK = re.compile(r'^w(\d+)d(\d+)$')
+    FIELDS = ('id', 'a', 'w', 'src', 'kind', 'stem', 'opts', 'ans', 'why')
+    empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 w1d1_quiz.json 這類檔名（結尾是 _quiz.json），'
+                  '放在這個資料夾，或按「新增檔案…」手動選取。')
+    done_note = '重新整理網頁，新題目就會進題池。之後要改同一題，請用同一個 id 覆蓋（作答紀錄以 id 為鍵）。'
+
+    def is_candidate(self, fname):
+        return fname.lower().endswith('_quiz.json')
+
+    def is_auto(self, fname):
+        return self.is_candidate(fname)
+
+    def get_entries(self, data):
+        if isinstance(data, dict) and isinstance(data.get('quiz_items'), list):
+            a = str(data.get('a') or '').strip().lower()
+            out = []
+            for it in data['quiz_items']:
+                if isinstance(it, dict) and a and not it.get('a'):
+                    it = dict(it, a=a)
+                out.append(it)
+            return out, None
+        return IdProfile.get_entries(self, data)
+
+    def label_of(self, e):
+        return str(e.get('id') or '（無 id）') if isinstance(e, dict) else '（內容不是物件）'
+
+    def key_sort(self, k):
+        return str(k)
+
+    @staticmethod
+    def _a_sort(a):
+        m = Quiz.A_OK.match(str(a or ''))
+        return (int(m.group(1)), int(m.group(2))) if m else (999, 0)
+
+    def sort_items(self, items):
+        items.sort(key=lambda x: (self._a_sort(x.get('a')) if isinstance(x, dict) else (999, 0), str(x.get('id')) if isinstance(x, dict) else ''))
+
+    def describe(self, e):
+        return '%s／%s' % (e.get('w', ''), e.get('kind', '')) if isinstance(e, dict) else ''
+
+    def make_ctx(self, items, data):
+        return {'arts': quiz_articles(), 'ids': {x.get('id'): x for x in items if isinstance(x, dict)}}
+
+    def validate(self, e, ctx):
+        er, wa = [], []
+        if not isinstance(e, dict):
+            return ['內容不是物件'], wa
+        s = lambda k: e.get(k).strip() if isinstance(e.get(k), str) else ''
+        qid = s('id')
+        if not qid:
+            er.append('缺少 id')
+        elif not self.ID_OK.match(qid):
+            er.append('id 只能用英數字與 - _ .（不能有空白、| 或中文）：%r' % qid)
+        a = s('a')
+        arts = ctx.get('arts') or {}
+        if not self.A_OK.match(a):
+            er.append('a（文章代號）必須像 w1d1：%r' % e.get('a'))
+        elif arts and a not in arts:
+            er.append('daily.json 裡找不到文章 %s' % a)
+        elif not arts:
+            wa.append('找不到 daily.json（或裡面沒有文章），無法確認 a=%s 是否存在' % a)
+        w = s('w')
+        if not w:
+            er.append('缺少 w（對應的詳解字）')
+        elif arts.get(a) is not None and _nz(w) not in arts[a]:
+            wa.append('w「%s」不在 %s 的詳解字裡（網頁會把這題當成不屬於文章單字）' % (w[:40], a))
+        if not s('kind'):
+            er.append('缺少 kind（題型標籤）')
+        elif s('kind') not in self.KINDS:
+            wa.append('kind「%s」不是慣用的 %s' % (s('kind'), '／'.join(self.KINDS)))
+        if 'src' not in e:
+            wa.append('沒有 src（來源欄位：%s），「已出過題」的統計會對不上' % '／'.join(self.SRCS))
+        elif e.get('src') not in self.SRCS:
+            wa.append('src「%s」不是 %s' % (e.get('src'), '／'.join(self.SRCS)))
+        if not s('stem'):
+            er.append('題幹（stem）是空的')
+        opts = e.get('opts')
+        if not isinstance(opts, list) or not all(isinstance(o, str) and o.strip() for o in opts):
+            er.append('opts 必須是字串陣列，且每個選項不能是空的')
+        else:
+            if not 3 <= len(opts) <= 4:
+                er.append('opts 要 3～4 個選項（目前 %d 個）' % len(opts))
+            elif len(opts) == 3:
+                wa.append('只有 3 個選項（一般是 4 個）')
+            if len({_nz(o) for o in opts}) != len(opts):
+                er.append('選項有重複（忽略大小寫與空白後相同）')
+        ans = e.get('ans')
+        if isinstance(ans, bool) or not isinstance(ans, int):
+            er.append('ans 必須是整數（正解在 opts 的位置，從 0 算）：%r' % (ans,))
+        elif isinstance(opts, list) and not 0 <= ans < len(opts):
+            er.append('ans=%d 超出選項範圍（0～%d）' % (ans, len(opts) - 1))
+        if not s('why'):
+            wa.append('沒有 why（解析是空的）')
+        old = ctx.get('ids', {}).get(qid)
+        if old and _nz(old.get('w')) != _nz(w):
+            wa.append('id「%s」已存在而且對應不同的字（舊：%s）；合併會覆蓋它' % (qid, old.get('w')))
+        extra = [k for k in e if k not in self.FIELDS]
+        if extra:
+            wa.append('含多的欄位（網頁不使用）：%s' % '、'.join(extra))
+        return er, wa
+
+    def finalize(self, e, old):
+        clean = {k: e[k] for k in self.FIELDS if k in e}
+        clean.update({k: v for k, v in e.items() if k not in clean})
+        for k in ('id', 'a', 'w', 'src', 'kind', 'stem', 'why'):
+            if isinstance(clean.get(k), str):
+                clean[k] = clean[k].strip()
+        clean['opts'] = [str(o).strip() for o in clean.get('opts', [])]
+        e.clear()
+        e.update(clean)
+
+
 # ───────────────────────── 詳解（extra_vocab）全題庫同一個字只留一筆 ─────────────────────────
 # 規則：同一個字（text 忽略大小寫與多餘空白）不管在哪幾篇入庫，全題庫只有一筆詳解，放在「最早（週、天）有這個字」的那一篇。
 # 網頁端本來就是這樣找（本篇沒有就找最早有的那篇）；這裡讓資料也維持同樣的唯一性。
@@ -3387,20 +3673,20 @@ def cli_unify():
         return
     bak = backup_main(path, 'daily')
     unify_extra(items)
-    write_main(path, data)
+    write_main(path, data, compact=True)
     print('已整理 %d 個重複的字（備份：%s）：' % (len(notes), os.path.relpath(bak, BASE)))
     for n in notes:
         print('  • ' + n)
 
 
-PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7()}
-ORDER = ('daily', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
+PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz()}
+ORDER = ('daily', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7', 'quiz')
 
 # 合併完成後，詢問是否接著執行「補錄音檔」腳本（找不到該檔就不問）。
 # 現在 8 個題庫共用同一支 auto-speech.py，用題庫代號指定（photo＝Part 1）。
 AUTO_SPEECH_FILE = 'auto-speech.py'
 SPEECH_PART = {'daily': 'daily', 'photo': 'part1', 'part2': 'part2', 'part3': 'part3',
-               'part4': 'part4', 'part5': 'part5', 'part6': 'part6', 'part7': 'part7'}
+               'part4': 'part4', 'part5': 'part5', 'part6': 'part6', 'part7': 'part7'}   # quiz（綜合測驗題）沒有音檔
 # 舊版（每個題庫一支 *-auto-speech.py）：找不到 auto-speech.py 時才會退回使用，全部換完後可以刪掉這張表。
 AUTO_SPEECH = {
     'daily': 'daily-auto-speech.py',
@@ -3518,6 +3804,8 @@ def voice_hint(key, job):
 
 def offer_audio(root, key, messagebox, folder, scope, state):
     """合併完成後：先問要不要自動語音；不要的話再問要不要手動錄製 mp3。"""
+    if key == 'quiz':   # 綜合測驗題沒有音檔
+        return
     merged = find_script(AUTO_SPEECH_FILE)
     name = AUTO_SPEECH_FILE if merged else AUTO_SPEECH.get(key)
     path = merged or (find_script(name) if name else None)
@@ -4250,6 +4538,8 @@ def kind_of(e):
     """依欄位判斷這筆題目屬於哪個題庫；看不出來回傳 None。"""
     if not isinstance(e, dict):
         return None
+    if 'stem' in e and 'opts' in e:
+        return 'quiz'
     if 'week' in e or 'passage' in e:
         return 'daily'
     if 'sentence' in e and 'distractors' in e:
@@ -4363,10 +4653,14 @@ def backup_main(main_path, prefix):
     return dst
 
 
-def write_main(main_path, data):
+def write_main(main_path, data, compact=False):
+    """compact=True：不縮排、不換行（daily.json、quiz_items.json 用，檔案小很多，內容完全相同）。"""
     tmp = main_path + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    with open(tmp, 'w', encoding='utf-8', newline='\n' if compact else None) as f:
+        if compact:
+            json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+        else:
+            json.dump(data, f, ensure_ascii=False, indent=2)
         f.write('\n')
     os.replace(tmp, main_path)
 
@@ -4407,7 +4701,7 @@ def apply_merge(P, main_path, data, items, keep):
     else:
         data['items'] = out
     try:
-        write_main(main_path, data)
+        write_main(main_path, data, compact=P.compact)
     except Exception:
         P.abort_write(state)
         raise
@@ -4530,6 +4824,9 @@ def run_gui(start):
 
     def manual_clicked():
         k = prof_var.get()
+        if k == 'quiz':
+            messagebox.showinfo('手動錄音清單', '綜合測驗題沒有音檔，不需要錄音。', parent=root)
+            return
         open_manual(root, k, audio_folder(), st['merged'].get(k) or None, st)
 
     def set_detail(text):
@@ -4571,7 +4868,7 @@ def run_gui(start):
         try:
             bak = backup_main(st['main'], 'daily')
             unify_extra(items)
-            write_main(st['main'], data)
+            write_main(st['main'], data, compact=True)
         except Exception as ex:
             messagebox.showerror('寫入失敗', '主檔沒有被修改。\n\n%s' % ex, parent=root)
             return
@@ -4597,6 +4894,11 @@ def run_gui(start):
     def open_default_main():
         root.title('TOEIC Coach ─ 題庫合併工具（%s）' % P().title)
         default = os.path.join(BASE, P().main_name)
+        if P().name == 'quiz' and not os.path.isfile(default):   # 第一次使用：自動建立空的 quiz_items.json
+            try:
+                write_main(default, {'_spec': {'purpose': 'TOEIC Daily Coach 綜合測驗：AI 補寫的選擇題。由 json_merge.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。'}, 'items': []}, compact=True)
+            except OSError:
+                pass
         if os.path.isfile(default):
             set_main(default)
         else:
@@ -4832,7 +5134,7 @@ def main():
         if a in PROFILES:
             start = a
         else:
-            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|unify]', file=sys.stderr)
+            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

@@ -1,13 +1,17 @@
 /* dailyai.js — Daily 文章頁「🤖 給 AI 的檔案」
    一鍵下載（或手機上直接分享）要給 AI 的「檔案」，不是複製文字。
    · 程式檔與 daily.json：用 fetch 讀同資料夾的檔案（要用 http 開網頁；用 file:// 開讀不到）
+   · 「這一篇的 JSON」（@article）：從 daily.json 只取目前這篇（含 _spec 規格），檔名 w{週}d{天}.json，比整份 daily.json 小很多
+   · 「AI prompts 維護更新」分頁：顯示這篇目前的狀態（單字等級還缺多少），並複製「補評 CEFR 等級」的提示詞（notes.js 的 dnLevelPrompt，分批）
    · 「我的需求」有填的話，會一起附上一個「我的需求.txt」
    · 多個檔案：逐一下載（瀏覽器第一次可能問「允許下載多個檔案」，請按允許）；手機可用「分享」一次送出
    依賴全域（daily.js／notes.js）：find／cur／idOf／esc／card／btn／dnInp／dnPri／dnSm／dnToast
    載入順序：放在所有腳本最後（daily.html 的 pron.js 後面）。 */
 
-const DAI = { open: false, chk: {}, note: '', blobs: {}, pre: false, busy: false };
+const DAI = { open: false, tab: 'files', chk: {}, note: '', blobs: {}, pre: false, busy: false };
+const DAI_ART = '@article'; // 特殊項目：只含目前這一篇的 JSON（檔名依目前文章，如 w1d1.json）
 const DAI_FILES = [
+  [DAI_ART, '只有「目前這一篇」的資料（含 _spec 規格），檔名會是這篇的編號，例如 w1d1.json。改這篇的詳解、翻譯、題目時給這個就夠，比整份 daily.json 小很多。'],
   ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁）。改頁面流程或資料結構時給。很大。'],
   ['notes.js', '回報、入庫、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
   ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps.py 一致）。'],
@@ -31,16 +35,31 @@ const DAI_SETS = [
   ['改文章頁畫面', ['daily.js', 'notes.js', 'style.css', 'daily.html']],
   ['改語音／發音', ['speak.js', 'pron.js', 'audio.js', 'timing.js']],
   ['改詳解／入庫', ['notes.js', 'newwords.js', 'groups.js', 'json_merge.py']],
+  ['改這篇的資料', [DAI_ART, 'notes.js', 'json_merge.py']],
   ['改綜合測驗', ['quiz.js', 'quizart.js', 'daily.js', 'notes.js']],
   ['改音檔／合併', ['auto-speech.py', 'json_merge.py', 'audio.js']]
 ];
-const DAI_BIG = { 'daily.json': 1 }; // 不預先讀取（太大），按下載時才讀
+const DAI_BIG = { 'daily.json': 1, [DAI_ART]: 1 }; // 不預先讀取（太大），按下載時才讀
 const daiKB = n => n >= 1024 * 1024 ? (n / 1048576).toFixed(1) + ' MB' : n >= 10240 ? Math.round(n / 1024) + ' KB' : (n / 1024).toFixed(1) + ' KB';
 const daiType = n => /\.json$/.test(n) ? 'application/json' : /\.html$/.test(n) ? 'text/html' : 'text/plain';
+const daiArtId = () => { const x = find(cur.w, cur.d); return x ? idOf(x) : ''; };
+const daiName = n => n === DAI_ART ? (daiArtId() ? daiArtId() + '.json' : '這一篇.json') : n;
 const daiSel = () => DAI_FILES.map(r => r[0]).filter(n => DAI.chk[n]);
 
 /* ---------- 讀檔：存成 Blob 放在記憶體，重新整理網頁才重讀 ---------- */
+/* 這一篇的 JSON：讀 daily.json（不快取整份），只留目前這篇；若是 { _spec, items } 就一併保留 _spec */
+async function daiBuildArt() {
+  const x = find(cur.w, cur.d); if (!x) throw 0;
+  const r = await fetch('daily.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
+  const j = await r.json(), hit = itemsOf(j).filter(a => a.week == x.week && a.day == x.day); if (!hit.length) throw 0;
+  const o = Array.isArray(j) ? hit : { _spec: j._spec, items: hit };
+  return new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' });
+}
 function daiLoad(n) {
+  if (n === DAI_ART) { // 每次依目前文章重建（換篇後不會拿到舊的）
+    const id = daiArtId(); if (DAI.artId === id && DAI.blobs[DAI_ART]) return Promise.resolve();
+    DAI.artId = id; return daiBuildArt().then(b => { DAI.blobs[DAI_ART] = b; }).catch(() => { DAI.blobs[DAI_ART] = null; });
+  }
   if (n in DAI.blobs) return Promise.resolve();
   return fetch(n, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.blob(); })
     .then(b => { DAI.blobs[n] = new Blob([b], { type: daiType(n) }); }).catch(() => { DAI.blobs[n] = null; });
@@ -54,11 +73,11 @@ const daiNoteBlob = () => { const s = String(DAI.note || '').trim(); return s ? 
 
 /* ---------- 取得要給的檔案：[{ name, blob }]；讀不到的回報 ---------- */
 async function daiGather(names) {
-  const need = names.filter(n => !(n in DAI.blobs));
+  const need = names.filter(n => n === DAI_ART || !(n in DAI.blobs));
   if (need.length) { dnToast('讀取檔案中…'); await Promise.all(need.map(daiLoad)); }
   const files = [], bad = [], nb = daiNoteBlob();
   if (nb) files.push({ name: '我的需求.txt', blob: nb });
-  names.forEach(n => { if (DAI.blobs[n]) files.push({ name: n, blob: DAI.blobs[n] }); else bad.push(n); });
+  names.forEach(n => { if (DAI.blobs[n]) files.push({ name: daiName(n), blob: DAI.blobs[n] }); else bad.push(daiName(n)); });
   if (bad.length) dnToast('讀不到：' + bad.join('、') + '（要用 http 開網頁，檔案要在同資料夾）');
   return { files, bad, hasNote: !!nb };
 }
@@ -91,15 +110,17 @@ function daiAll(share) { const s = daiSel(); return share ? daiShare(s) : daiDow
 
 /* ---------- 面板 ---------- */
 function daiRow(n, desc) {
-  const b = DAI.blobs[n], sz = b === null ? '<span class="text-rose-500">讀不到</span>' : b ? `<span class="text-slate-400">${daiKB(b.size)}</span>` : DAI_BIG[n] ? '<span class="text-slate-400">很大</span>' : '';
-  return `<div class="flex items-start gap-2 py-2"><input type="checkbox" class="mt-1 h-4 w-4 shrink-0" data-k="${esc(n)}" ${DAI.chk[n] ? 'checked' : ''} onchange="daiChk(this)" aria-label="勾選 ${esc(n)}">
-    <div class="min-w-0 flex-1"><p class="text-sm font-semibold break-words">${esc(n)} ${sz}</p><p class="text-xs text-slate-500 leading-relaxed">${desc}</p></div>
+  const b = DAI.blobs[n], sz = b === null ? '<span class="text-rose-500">讀不到</span>' : b ? `<span class="text-slate-400">${daiKB(b.size)}</span>` : n === DAI_ART ? '<span class="text-slate-400">只有這一篇</span>' : DAI_BIG[n] ? '<span class="text-slate-400">很大</span>' : '';
+  return `<div class="flex items-start gap-2 py-2"><input type="checkbox" class="mt-1 h-4 w-4 shrink-0" data-k="${esc(n)}" ${DAI.chk[n] ? 'checked' : ''} onchange="daiChk(this)" aria-label="勾選 ${esc(daiName(n))}">
+    <div class="min-w-0 flex-1"><p class="text-sm font-semibold break-words">${esc(daiName(n))} ${sz}</p><p class="text-xs text-slate-500 leading-relaxed">${desc}</p></div>
     <button data-k="${esc(n)}" onclick="daiOne(this,false)" class="${dnSm} shrink-0">下載</button></div>`;
 }
 function daiHtml(x) {
   const s = daiSel(), nChk = s.length;
   let h = `<div id="dai-sec" class="${card} p-3 md:p-4 mb-4 border-indigo-200 dark:border-indigo-900"><button onclick="daiToggle()" class="font-bold text-sm cursor-pointer">${DAI.open ? '▾' : '▸'} 🤖 給 AI 的檔案（要改程式時用）</button>`;
   if (DAI.open) {
+    h += `<div class="mt-2 flex flex-wrap gap-2">${[['files', '📁 檔案'], ['maint', '🛠 AI prompts 維護更新']].map(([k, lb]) => `<button onclick="daiTab('${k}')" class="${DAI.tab === k ? btn + ' ' + dnPri + ' !py-1.5 text-xs' : dnSm}">${lb}</button>`).join('')}</div>`;
+    if (DAI.tab === 'maint') return h + daiMaintHtml(x) + '</div>';
     h += `<p class="text-xs text-slate-500 mt-2 leading-relaxed">勾選要給 AI 的檔案，按「下載」得到檔案，再到 AI 對話裡上傳（手機可按「分享」直接送出）。要改哪一類，可先點下面的常用組合。</p>
     <div class="mt-3 flex flex-wrap items-center gap-2">${DAI_SETS.map((r, i) => `<button onclick="daiSet(${i})" class="${dnSm}">${esc(r[0])}</button>`).join('')}</div>
     <div class="mt-3 flex flex-wrap items-center gap-2"><button onclick="daiAll(false)" ${nChk ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">下載已勾選（${nChk} 個檔案）</button>${daiCanShare() ? `<button onclick="daiAll(true)" ${nChk ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs disabled:opacity-40">分享已勾選</button>` : ''}${nChk ? `<button onclick="daiClr()" class="${dnSm}">全不選</button>` : ''}</div>
@@ -108,6 +129,33 @@ function daiHtml(x) {
     <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">檔案是網頁讀同資料夾的檔案，要用 http 開啟才讀得到。瀏覽器若問「允許下載多個檔案」，請按允許。</p>`;
   }
   return h + '</div>';
+}
+/* ---------- 「AI prompts 維護更新」分頁：目前狀態＋要複製給 AI 的提示詞 ---------- */
+function daiMaintHtml(x) {
+  if (typeof dnLevelTodo !== 'function') return '<p class="text-xs text-rose-500 mt-3">notes.js 版本太舊，沒有「補評等級」功能（請換成新的 notes.js）。</p>';
+  const td = dnLevelTodo(x), nb = dnLevelBatches(x), nMain = td.filter(r => r.main).length, nItems = td.reduce((n, r) => n + r.items.length, 0);
+  const total = dnExtraOf(x).filter(e => e && e.type !== 'sentence' && e.text).length, done = !td.length;
+  const row = (a, b, warn) => `<div class="flex items-baseline justify-between gap-3 py-1 text-sm"><span class="text-slate-500">${a}</span><b class="${warn ? 'text-amber-600 dark:text-amber-400' : ''}">${b}</b></div>`;
+  return `<h4 class="font-bold text-sm mt-4 mb-1">目前狀態（${esc(idOf(x))}）</h4>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+      ${row('文章等級（文章本身；單字各有自己的 CEFR）', (typeof lvBadge === 'function' && lvBadge(x)) || '未標')}
+      ${row('詳解裡的單字／片語詞條', total + ' 個')}
+      ${row('詞條本身還沒標 CEFR', nMain + ' 個', nMain)}
+      ${row('延伸字（衍生字、相關字、易混淆、近義、搭配）還沒標 CEFR', nItems + ' 個', nItems)}
+    </div>
+    <h4 class="font-bold text-sm mt-4 mb-1">AI prompts 維護更新</h4>
+    <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+      <p class="text-sm font-semibold">補評單字等級（CEFR）</p>
+      <p class="text-xs text-slate-500 leading-relaxed mt-1">${done ? '這篇所有詞條與延伸字都已經有自己的 CEFR，不需要更新。' : `請 AI 依每個字「本身」的實際難度標 CEFR（不是文章的程度）。共 ${td.length} 個詞條要處理，分成 ${nb} 批（每批約 ${DN_LV_SIZE} 個詞條）；依序按下面的按鈕複製、貼給 AI。`}</p>
+      <div class="mt-2 flex flex-wrap items-center gap-2">${done ? '' : Array.from({ length: nb }, (_, i) => `<button onclick="daiLvCopy(${i})" class="${i === 0 ? btn + ' ' + dnPri + ' !py-1.5 text-xs' : dnSm}">${nb > 1 ? `複製第 ${i + 1}／${nb} 批` : '複製提示詞'}</button>`).join('')}</div>
+      <p class="text-[0.6875rem] text-slate-400 mt-2 leading-relaxed"><b>流程：</b>① 複製一批提示詞貼給 AI → ② AI 回傳 <code>w${x.week}d${x.day}_extra.json</code>（只含 cefr 與 level_set）→ ③ 放進 json_merge.py 所在資料夾，選「每日文章」合併（確認視窗會列出每個字的等級變動）→ ④ 重新整理網頁。<b>分批時請一批合併完，再貼下一批</b>（每批的檔名相同）。合併後這裡的數字會減少，詳解頁每個字旁邊會出現自己的 CEFR 小標籤。</p>
+    </div>`;
+}
+function daiTab(k) { DAI.tab = k; daiRepaint(); }
+function daiLvCopy(i) {
+  const x = find(cur.w, cur.d); if (!x || typeof dnLevelPrompt !== 'function') return;
+  const t = dnLevelPrompt(x, i); if (!t) { dnToast('這篇的單字等級都已經標好了'); return; }
+  auCopy(t); dnToast(`已複製第 ${i + 1}／${dnLevelBatches(x)} 批補評等級提示詞，貼給 AI`);
 }
 function daiRepaint() { const x = find(cur.w, cur.d), el = document.getElementById('dai-sec'); if (x && el) el.outerHTML = daiHtml(x); }
 function daiToggle() { DAI.open = !DAI.open; daiRepaint(); if (DAI.open) daiPrefetch(); }

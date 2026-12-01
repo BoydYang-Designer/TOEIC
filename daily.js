@@ -2189,6 +2189,7 @@ async function boot() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     setItems(itemsOf(await res.json()));
     await auLoad();
+    try { if (typeof qzLoadItems === 'function') await qzLoadItems(); } catch (e) {} // quiz_items.json（AI 補寫的綜合測驗題；沒有也沒關係）
     await trLoad(); // trash-index.json（沒有就當作 Trash 是空的，不會報錯）
   } catch (e) { return bootFail(e); }
   try {

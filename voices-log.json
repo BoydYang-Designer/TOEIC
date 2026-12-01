@@ -37210,12 +37210,26 @@
    "engine": "azure",
    "date": "2026-10-12 17:23"
   },
+  "audio/daily/vocab/confirm_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
+  },
   "audio/daily/vocab/confirm_dx1x1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-26 11:46"
+  },
+  "audio/daily/vocab/confirm_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
   },
   "audio/daily/vocab/confirm_dx2x1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -84074,6 +84088,13 @@
    "engine": "kokoro",
    "date": "2026-11-26 16:19"
   },
+  "audio/daily/vocab/innovation_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
+  },
   "audio/daily/vocab/innovation_dx1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -84192,6 +84213,13 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-26 16:19"
+  },
+  "audio/daily/vocab/innovation_sx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
   },
   "audio/daily/vocab/innovative_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -84772,6 +84800,13 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-26 15:07"
+  },
+  "audio/daily/vocab/inspection_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
   },
   "audio/daily/vocab/inspection_dx1.mp3": {
    "voice": "af_heart",
@@ -127386,6 +127421,20 @@
    "engine": "azure",
    "date": "2026-11-28 22:59"
   },
+  "audio/daily/vocab/revised_cf5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
+  },
+  "audio/daily/vocab/revised_cf6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
+  },
   "audio/daily/vocab/revised_dx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -139580,6 +139629,20 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 17:23"
+  },
+  "audio/daily/vocab/submit_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
+  },
+  "audio/daily/vocab/submit_cf4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
   },
   "audio/daily/vocab/submit_dx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -164571,6 +164634,13 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-30 11:03"
+  },
+  "audio/daily/words/advised.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-01 11:16"
   },
   "audio/daily/words/adviser.mp3": {
    "voice": "en-US-AvaMultilingualNeural",

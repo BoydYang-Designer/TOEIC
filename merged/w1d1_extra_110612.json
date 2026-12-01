@@ -1,0 +1,673 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "submit",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "resubmit",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "submission",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "deadline",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "application",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "send",
+          "cefr": "A1"
+        },
+        {
+          "block": "confusable",
+          "phrase": "hand in",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "summit",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "withdraw",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit a report",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit an application",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit a form",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit a proposal",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit to a decision",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit to authority",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit to the rules",
+          "cefr": "B2+"
+        }
+      ]
+    },
+    {
+      "text": "renovation",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "renovate",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "repair",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "construction",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "repair",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "construction",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "revolution",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "evolution",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "under renovation",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "renovation work",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a major renovation",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "closed for renovations",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "confirm",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "reconfirm",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "unconfirmed",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "confirmation",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "confirmed",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "confirm a reservation",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "confirm receipt of",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "confirm a time",
+          "cefr": "B1"
+        }
+      ]
+    },
+    {
+      "text": "updates",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "report",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "progress",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "news",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "news",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "report",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "give an update",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "weekly update",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "provide updates",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "update the schedule",
+          "cefr": "B1"
+        }
+      ]
+    },
+    {
+      "text": "in advance",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "advanced",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "phrase": "in advance of",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "ahead of time",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "beforehand",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "attendance",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "attend",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "attendee",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "attendant",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "participant",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "guest",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "registration",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "attention",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "absence",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "presence",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "confirm attendance",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "attendance record",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "in attendance",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "take attendance",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "confirmation number",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "tracking number",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "confirm",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "booking number",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "reference number",
+          "cefr": "B1"
+        }
+      ]
+    },
+    {
+      "text": "inspection",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "inspect",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "inspector",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "quality",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "safety",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "standard",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "inspiration",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "investigation",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "instruction",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "word": "examination",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "quality inspection",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "safety inspection",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "pass an inspection",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "inspection report",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "personnel",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "employee",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "employer",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "department",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "personal",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "personality",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "staff",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "human resources",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "personnel department",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "personnel manager",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "personnel file",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "personnel changes",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "revolution",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "revolutionary",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "revolutionize",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "change",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "innovation",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "trend",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "renovation",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "evolution",
+          "cefr": "B2+"
+        },
+        {
+          "block": "confusable",
+          "word": "innovation",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "major change",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "breakthrough",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "industrial revolution",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "digital revolution",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "start a revolution",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "technological revolution",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "evolution",
+      "cefr": "B2+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "evolve",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "change",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "growth",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "progress",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "revolution",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "renovation",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "evaluation",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "development",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "gradual change",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "gradual evolution",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "rapid evolution",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "the evolution of technology",
+          "cefr": "B2+"
+        }
+      ]
+    },
+    {
+      "text": "cloud storage",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "storage",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "backup",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "online storage",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "data storage",
+          "cefr": "B1+"
+        }
+      ]
+    }
+  ]
+}

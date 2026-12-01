@@ -101233,6 +101233,7 @@
               "word": "send",
               "ipa": "/send/",
               "diff": "send 只是寄出或傳送，比較日常；submit 強調正式交出去讓對方審閱或處理。",
+              "zh": "寄送、傳送",
               "kind": [
                 "meaning"
               ],
@@ -101242,15 +101243,42 @@
               }
             },
             {
-              "word": "hand in",
-              "ipa": "/send/",
+              "phrase": "hand in",
               "diff": "hand in 是口語說法，意思接近，但 submit 更適合公文與書面通知。",
+              "zh": "交出、繳交",
               "kind": [
                 "meaning"
               ],
               "example": {
                 "en": "Just hand in the form at the desk when you arrive.",
                 "zh": "到時候把表格交到櫃檯就好。"
+              }
+            },
+            {
+              "word": "summit",
+              "ipa": "/ˈsʌmɪt/",
+              "diff": "summit 是高峰會議或山頂；submit 是提交，兩字只差一個字母、發音也很接近。",
+              "zh": "高峰會議、頂峰",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The CEOs will meet at a summit in Singapore next month.",
+                "zh": "各公司的執行長下個月將在新加坡的高峰會上會面。"
+              }
+            },
+            {
+              "word": "withdraw",
+              "ipa": "/wɪðˈdrɔː/",
+              "diff": "withdraw 是撤回、收回；submit 是交出，兩者動作相反，常用在申請或提案上。",
+              "zh": "撤回、提領",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "You may withdraw your application at any time before the deadline.",
+                "zh": "在截止日期前，你隨時可以撤回你的申請。"
               }
             }
           ],
@@ -101703,6 +101731,7 @@
               "word": "check",
               "ipa": "/tʃek/",
               "diff": "check 是「查看、檢查」是否正確；confirm 是「確認並表示肯定」，通常要給對方明確回覆。",
+              "zh": "檢查；查看",
               "kind": [
                 "meaning"
               ],
@@ -101741,6 +101770,10 @@
               "pos": "v.",
               "zh": "再確認",
               "link": "re-（再次）+ confirm，像 redo、rewrite，再確認一次",
+              "example": {
+                "en": "Please reconfirm the meeting room booking one day before the event.",
+                "zh": "請在活動前一天再次確認會議室的預訂。"
+              },
               "extra_examples": [
                 {
                   "en": "Please reconfirm your flight 24 hours before you leave.",
@@ -101754,6 +101787,10 @@
               "pos": "adj.",
               "zh": "未經確認的",
               "link": "un-（不）+ confirmed，像 unhappy、unable，還沒確認的",
+              "example": {
+                "en": "Several unconfirmed orders are still waiting in our system.",
+                "zh": "有幾筆未經確認的訂單還留在我們的系統裡。"
+              },
               "extra_examples": [
                 {
                   "en": "The unconfirmed reservation may be canceled without notice.",
@@ -102051,6 +102088,7 @@
             {
               "phrase": "ahead of time",
               "diff": "意思幾乎相同，ahead of time 較口語；in advance 較常見於正式通知與書面。",
+              "zh": "事先、提前",
               "example": {
                 "en": "Please send me the slides ahead of time for review.",
                 "zh": "請事先把投影片寄給我審閱。"
@@ -102060,6 +102098,7 @@
               "phrase": "beforehand",
               "ipa": "/bɪˈfɔːrhænd/",
               "diff": "beforehand 也是「事先」，常放句尾；in advance 常和時間連用，如 two days in advance（提前兩天）。",
+              "zh": "事先、預先",
               "example": {
                 "en": "Please read the report beforehand so we can discuss it quickly.",
                 "zh": "請事先讀過報告，這樣我們才能很快討論完。"
@@ -102071,14 +102110,23 @@
               "word": "advanced",
               "ipa": "/ədˈvænst/",
               "diff": "advanced 是形容詞「進階的」，常見錯誤是寫成 in advanced；「事先」要用 in advance，沒有 -d。",
+              "zh": "進階的；先進的",
+              "kind": [
+                "spell",
+                "root"
+              ],
               "example": {
                 "en": "This advanced course is designed for experienced managers.",
                 "zh": "這門進階課程是為有經驗的經理設計的。"
               }
             },
             {
-              "word": "in advance of",
+              "phrase": "in advance of",
               "diff": "in advance of + 名詞 是較正式的「在…之前」；單獨的 in advance 後面不接名詞。",
+              "zh": "在…之前",
+              "kind": [
+                "meaning"
+              ],
               "example": {
                 "en": "Please arrive in advance of the meeting to set up.",
                 "zh": "請在會議開始之前抵達以便布置。"
@@ -102317,6 +102365,7 @@
             {
               "phrase": "booking number",
               "diff": "常用在飯店、機票、餐廳訂位；confirmation number 範圍更廣，付款或報名也能用。",
+              "zh": "訂位編號",
               "example": {
                 "en": "Please give me your booking number for the flight.",
                 "zh": "請給我你這班航班的訂位編號。"
@@ -102325,6 +102374,7 @@
             {
               "phrase": "reference number",
               "diff": "用來查詢客服案件、申請或文件，不一定代表已經確認；語氣較正式。",
+              "zh": "參考編號",
               "example": {
                 "en": "Please quote this reference number when you call our office.",
                 "zh": "打電話到我們辦公室時，請告知這個參考編號。"
@@ -102335,6 +102385,7 @@
             {
               "phrase": "tracking number",
               "diff": "tracking number 是包裹的追蹤號碼，用來查貨物到哪裡；confirmation number 是證明預訂或付款成功。",
+              "zh": "追蹤編號",
               "kind": [
                 "meaning"
               ],
@@ -102347,6 +102398,7 @@
               "word": "confirm",
               "ipa": "/kənˈfɜːrm/",
               "diff": "confirm 是動詞「確認」；confirmation 是名詞「確認、確認書」，要接 number 才是號碼。",
+              "zh": "確認",
               "kind": [
                 "root"
               ],
@@ -102441,6 +102493,7 @@
               "word": "check",
               "ipa": "/tʃek/",
               "diff": "check 比較口語、簡單，隨時都能用；inspection 更正式、更仔細，常有固定的檢查程序。",
+              "zh": "檢查、查看",
               "example": {
                 "en": "Please do a quick check of the stock before you leave.",
                 "zh": "離開前請快速檢查一下庫存。"
@@ -102450,6 +102503,7 @@
               "word": "examination",
               "ipa": "/ɪɡˌzæməˈneɪʃən/",
               "diff": "examination 指更詳細的檢查，也常用於健康檢查與考試；inspection 多用在貨物、設備與場所。",
+              "zh": "詳細檢查、考試",
               "example": {
                 "en": "A full examination of the machine will take two hours.",
                 "zh": "對這台機器做完整檢查要花兩個小時。"
@@ -102461,6 +102515,7 @@
               "word": "inspiration",
               "ipa": "/ˌɪnspəˈreɪʃən/",
               "diff": "inspiration 是靈感、啟發；inspection 是檢查，兩個字開頭和字尾都很像。",
+              "zh": "靈感、啟發",
               "kind": [
                 "spell",
                 "sound"
@@ -102474,12 +102529,27 @@
               "word": "investigation",
               "ipa": "/ɪnˌvestɪˈɡeɪʃən/",
               "diff": "investigation 是針對問題或錯誤找原因的調查；inspection 是例行性的檢查。",
+              "zh": "調查",
               "kind": [
                 "meaning"
               ],
               "example": {
                 "en": "The company began an investigation into the late delivery.",
                 "zh": "公司開始調查這次延遲交貨的原因。"
+              }
+            },
+            {
+              "word": "instruction",
+              "ipa": "/ɪnˈstrʌkʃən/",
+              "diff": "instruction 是指示、使用說明；inspection 是檢查，兩字字形接近、重音位置相同、字尾都念 -ʃən。",
+              "zh": "指示、說明",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Follow the instruction sheet before the factory inspection begins tomorrow.",
+                "zh": "在明天工廠檢查開始前，請照著說明書做。"
               }
             }
           ],
@@ -103808,6 +103878,7 @@
               "word": "creativity",
               "ipa": "/ˌkriːeɪˈtɪvəti/",
               "diff": "creativity 是想出新點子的能力；innovation 是把新點子真的做成新產品或新做法。",
+              "zh": "創造力、創意",
               "example": {
                 "en": "The job requires creativity and strong writing skills.",
                 "zh": "這份工作需要創意與優秀的寫作能力。"
@@ -103816,9 +103887,20 @@
             {
               "phrase": "new idea",
               "diff": "new idea 是白話說法，只說新的想法；innovation 更正式，強調可行且有價值的新做法。",
+              "zh": "新想法、新點子",
               "example": {
                 "en": "Please send me any new idea for reducing our costs.",
                 "zh": "請把任何能降低成本的新想法寄給我。"
+              }
+            },
+            {
+              "word": "breakthrough",
+              "ipa": "/ˈbreɪkθruː/",
+              "diff": "breakthrough 是重大的突破性進展，通常是一次大成果；innovation 範圍較廣，小改良也算。",
+              "zh": "突破、重大進展",
+              "example": {
+                "en": "The new battery was a major breakthrough for our electric products.",
+                "zh": "這款新電池是我們電動產品的一大突破。"
               }
             }
           ],
@@ -103827,6 +103909,7 @@
               "word": "renovation",
               "ipa": "/ˌrɛnəˈveɪʃən/",
               "diff": "renovation 是整修翻新；innovation 是創新，兩個字發音和拼法都很像，只差開頭。",
+              "zh": "整修、翻新",
               "kind": [
                 "spell",
                 "sound"
@@ -103840,6 +103923,7 @@
               "word": "invention",
               "ipa": "/ɪnˈvenʃən/",
               "diff": "invention 是第一次做出的新東西；innovation 是把已有的東西改良成新做法或新產品。",
+              "zh": "發明",
               "kind": [
                 "meaning",
                 "spell"
@@ -103847,6 +103931,19 @@
               "example": {
                 "en": "The invention of the telephone changed business communication forever.",
                 "zh": "電話的發明永遠改變了商業溝通。"
+              }
+            },
+            {
+              "word": "tradition",
+              "ipa": "/trəˈdɪʃən/",
+              "diff": "tradition 是傳統、沿用已久的做法；innovation 是新的做法，兩者意思相反，常放在一起比較。",
+              "zh": "傳統",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Tradition keeps the brand stable, while innovation helps it grow.",
+                "zh": "傳統讓品牌穩定，而創新幫助它成長。"
               }
             }
           ],
@@ -104805,6 +104902,7 @@
               "word": "new",
               "ipa": "/nuː/",
               "diff": "new 是形容詞，直接修飾名詞；newly 是副詞，修飾過去分詞。",
+              "zh": "新的",
               "kind": [
                 "root",
                 "spell"
@@ -104819,6 +104917,7 @@
               "word": "recently",
               "ipa": "/ˈriːsntli/",
               "diff": "recently 可以修飾各種動詞與時態，newly 主要放在過去分詞前。",
+              "zh": "最近",
               "kind": [
                 "meaning"
               ],
@@ -104833,6 +104932,7 @@
               "word": "freshly",
               "ipa": "/ˈfreʃli/",
               "diff": "freshly 強調剛剛才完成、很新鮮，常用於 freshly painted、freshly baked。",
+              "zh": "剛剛；新鮮地",
               "example": {
                 "en": "The freshly painted walls make the office look much brighter.",
                 "zh": "剛粉刷好的牆讓辦公室看起來亮多了。"
@@ -111351,6 +111451,2556 @@
               }
             }
           ]
+        },
+        {
+          "text": "break through",
+          "type": "phrase",
+          "zh": "突破；衝破（障礙）",
+          "en": "to get past a barrier or problem, or to make an important new discovery",
+          "note": "這篇通知沒有直接出現這個片語，但商務簡報與新聞常用它形容突破市場、技術或銷售上的障礙。語氣中性偏正面，帶有「終於成功」的感覺。",
+          "pattern": "S + break through + N（障礙／市場）",
+          "grammar_note": "break through 是兩個字的動詞片語，可直接接受詞；名詞 breakthrough（突破）要連寫，不加空格。",
+          "examples": [
+            {
+              "tag": "市場",
+              "en": "Our new product helped us break through in the Asian market.",
+              "zh": "我們的新產品幫助我們打進亞洲市場。"
+            },
+            {
+              "tag": "研發",
+              "en": "The team finally broke through after months of testing.",
+              "zh": "團隊在經過數月測試後終於取得突破。"
+            },
+            {
+              "tag": "會議",
+              "en": "We need a plan to break through this sales barrier.",
+              "zh": "我們需要一個計畫來突破這個銷售瓶頸。"
+            },
+            {
+              "tag": "天氣",
+              "en": "The sun broke through the clouds before the outdoor event.",
+              "zh": "戶外活動開始前，太陽穿透了雲層。"
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/ˌoʊvərˈkʌm/",
+              "diff": "overcome 是「克服」困難，語氣較正式；break through 強調「衝破」障礙、打開新局面。",
+              "example": {
+                "en": "The company overcame many problems during its first year.",
+                "zh": "公司在第一年克服了許多問題。"
+              },
+              "word": "overcome"
+            },
+            {
+              "phrase": "make a breakthrough",
+              "diff": "make a breakthrough 是用名詞表達「取得突破」，常接 in + 領域，語氣較正式。",
+              "example": {
+                "en": "Researchers made a breakthrough in battery design last month.",
+                "zh": "研究人員上個月在電池設計上取得突破。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "breakthrough",
+              "ipa": "/ˈbreɪkθruː/",
+              "diff": "breakthrough 連寫是名詞「突破、重大進展」；break through 分開寫是動詞片語「突破」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "usage": "連寫的 breakthrough 是名詞，常說 a breakthrough in；分開寫的 break through 是動詞，後面接受詞。",
+              "example": {
+                "en": "The new method was a breakthrough for our research team.",
+                "zh": "這個新方法是我們研究團隊的重大突破。"
+              }
+            },
+            {
+              "phrase": "break down",
+              "diff": "break down 是「故障；崩潰；分解」，和 break through「突破」方向相反，容易搞混。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The printer broke down during the important meeting.",
+                "zh": "印表機在重要會議中故障了。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "setback",
+          "type": "word",
+          "ipa": "/ˈsetbæk/",
+          "pos": "n.",
+          "zh": "挫折；阻礙；延誤",
+          "en": "a problem that stops or slows progress",
+          "note": "指計畫或進度遇到的挫折，語氣中性偏負面，常和 face、suffer、overcome 搭配，商業報告與新聞都很常見。",
+          "grammar_note": "setback 是可數名詞，說一次挫折要加 a（a setback），多次則用 setbacks。",
+          "forms": [
+            {
+              "w": "setbacks",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "挫折（複數）",
+              "ipa": "/ˈsetbæks/",
+              "example": {
+                "en": "The company faced several setbacks during its first year.",
+                "zh": "公司在第一年遇到了好幾次挫折。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "suffer a setback",
+              "zh": "遭遇挫折【正式・商業】",
+              "example": {
+                "en": "The project suffered a setback when funding was cut.",
+                "zh": "資金被削減時，這個專案遭遇了挫折。"
+              }
+            },
+            {
+              "phrase": "a major setback",
+              "zh": "重大挫折【正式・商業】",
+              "example": {
+                "en": "Losing our biggest client was a major setback for sales.",
+                "zh": "失去最大客戶對銷售是個重大打擊。"
+              }
+            },
+            {
+              "phrase": "a temporary setback",
+              "zh": "暫時的挫折【商業】",
+              "example": {
+                "en": "Please treat this delay as a temporary setback only.",
+                "zh": "請把這次延誤只當作暫時的挫折。"
+              }
+            },
+            {
+              "phrase": "overcome a setback",
+              "zh": "克服挫折【正式】",
+              "example": {
+                "en": "The team worked hard to overcome the setback quickly.",
+                "zh": "團隊努力工作，很快克服了挫折。"
+              }
+            },
+            {
+              "phrase": "recover from a setback",
+              "zh": "從挫折中恢復【正式】",
+              "example": {
+                "en": "It took the firm two years to recover from that setback.",
+                "zh": "這間公司花了兩年才從那次挫折中恢復。"
+              }
+            },
+            {
+              "phrase": "set someone back",
+              "zh": "讓某人花掉（多少錢）【口語・非直覺：不是「向後放」，而是「花費」】",
+              "example": {
+                "en": "The new laptop set me back about eight hundred dollars.",
+                "zh": "這台新筆電花了我大約八百美元。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "專案",
+              "en": "The delay was a serious setback for the whole project.",
+              "zh": "這次延誤對整個專案是嚴重的挫折。"
+            },
+            {
+              "tag": "業績",
+              "en": "Despite the setback, our sales team met its yearly goal.",
+              "zh": "儘管遇到挫折，我們的業務團隊仍達成年度目標。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "We apologize for the setback and will update you soon.",
+              "zh": "我們為這次延誤致歉，並會盡快向您更新進度。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "drawback",
+              "ipa": "/ˈdrɔːbæk/",
+              "diff": "drawback 是方案或產品的「缺點」；setback 是進度上遇到的「挫折、延誤」。兩字都以 -back 結尾，發音也相近。",
+              "kind": [
+                "spell",
+                "sound",
+                "meaning"
+              ],
+              "example": {
+                "en": "The main drawback of this plan is its high cost.",
+                "zh": "這個計畫的主要缺點是成本太高。"
+              }
+            },
+            {
+              "word": "setup",
+              "ipa": "/ˈsetʌp/",
+              "diff": "setup 是「設置、安排」，字首 set- 相同、重音位置也一樣，但意思無關。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "usage": "名詞連寫 setup（設置），動詞要分開寫 set up；setback 一定連寫。",
+              "example": {
+                "en": "Please check the setup of the meeting room today.",
+                "zh": "請今天檢查一下會議室的佈置。"
+              }
+            },
+            {
+              "word": "progress",
+              "ipa": "/ˈprɑːɡres/",
+              "diff": "progress 是「進展」，和 setback「挫折」意思相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "We made good progress on the project this week.",
+                "zh": "我們這週在專案上有不錯的進展。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "obstacle",
+              "ipa": "/ˈɑːbstəkəl/",
+              "diff": "obstacle 是「擋在前面的障礙」本身；setback 是障礙造成的「挫折或延誤」結果。",
+              "example": {
+                "en": "The lack of funding is the biggest obstacle for us.",
+                "zh": "缺乏資金是我們最大的障礙。"
+              }
+            },
+            {
+              "word": "delay",
+              "ipa": "/dɪˈleɪ/",
+              "diff": "delay 只指時間上的延遲；setback 還包含計畫受挫、退步的意味。",
+              "example": {
+                "en": "A delay in shipping caused problems for our customers.",
+                "zh": "出貨延遲給我們的客戶造成了困擾。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "failure",
+              "pos": "n.",
+              "zh": "失敗",
+              "ipa": "/ˈfeɪljər/",
+              "example": {
+                "en": "The failure of the system caused a long delay.",
+                "zh": "系統故障造成了長時間的延誤。"
+              }
+            },
+            {
+              "w": "challenge",
+              "pos": "n.",
+              "zh": "挑戰；難題",
+              "ipa": "/ˈtʃælɪndʒ/",
+              "example": {
+                "en": "Finding new customers is our biggest challenge this year.",
+                "zh": "尋找新客戶是我們今年最大的挑戰。"
+              }
+            },
+            {
+              "w": "decline",
+              "pos": "n.",
+              "zh": "下降；衰退",
+              "ipa": "/dɪˈklaɪn/",
+              "example": {
+                "en": "There was a decline in sales last quarter.",
+                "zh": "上一季的銷售額下滑了。"
+              }
+            }
+          ],
+          "derived": [],
+          "pos_uses": [],
+          "senses": []
+        },
+        {
+          "text": "major step forward",
+          "type": "phrase",
+          "zh": "重大進展；向前邁出一大步",
+          "en": "an important move that helps something make progress",
+          "note": "用來肯定一項決定或成果對整體計畫的推進，語氣正面，常見於簡報、新聞稿與會議總結。",
+          "pattern": "N + be + a major step forward + in / for / toward + N",
+          "grammar_note": "step forward 後面常用 in（領域）、for（對象）或 toward（目標）：a major step forward in research、for the team、toward our goal。",
+          "examples": [
+            {
+              "tag": "簡報",
+              "en": "The new contract is a major step forward for our company.",
+              "zh": "這份新合約對我們公司是重大的進展。"
+            },
+            {
+              "tag": "會議",
+              "en": "Choosing a supplier was a major step forward in our planning.",
+              "zh": "選定供應商是我們規劃上的重大進展。"
+            },
+            {
+              "tag": "新聞",
+              "en": "This agreement marks a major step forward in trade talks.",
+              "zh": "這項協議是貿易談判的重大進展。"
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/ˈmaɪlstoʊn/",
+              "diff": "milestone 是「里程碑」，指計畫中的關鍵節點；major step forward 強調這件事讓進度大幅前進。",
+              "example": {
+                "en": "Opening the new office was an important milestone for us.",
+                "zh": "新辦公室開幕對我們是重要的里程碑。"
+              },
+              "word": "milestone"
+            },
+            {
+              "ipa": "/ˈbreɪkθruː/",
+              "diff": "breakthrough 強調突破困難、出現關鍵發現，語氣比 major step forward 更強烈。",
+              "example": {
+                "en": "The test result was a breakthrough for the research team.",
+                "zh": "這個測試結果對研究團隊是重大突破。"
+              },
+              "word": "breakthrough"
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "a step backward",
+              "diff": "a step backward 是「退步、倒退」，和 a step forward 正好相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Delaying the launch again would be a step backward.",
+                "zh": "再度延後上市會是一種倒退。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "clear improvement",
+          "type": "phrase",
+          "zh": "明顯的進步；明確的改善",
+          "en": "a change that is easy to see and makes something better",
+          "note": "用來說明改善是看得出來、有證據的，語氣客觀正面，常用在報告、客服信與績效討論。",
+          "pattern": "There + be + a clear improvement + in + N",
+          "grammar_note": "improvement 後面接 in 表示「哪方面變好」（improvement in sales）；接 on 表示「比舊版更好」（an improvement on last year's design）。",
+          "examples": [
+            {
+              "tag": "報告",
+              "en": "There has been a clear improvement in sales since January.",
+              "zh": "自一月以來，銷售額有明顯的進步。"
+            },
+            {
+              "tag": "會議",
+              "en": "The survey shows a clear improvement in employee satisfaction.",
+              "zh": "調查顯示員工滿意度有明顯的改善。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for the clear improvement in your delivery times.",
+              "zh": "謝謝你們明顯縮短了送貨時間。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "noticeable improvement",
+              "diff": "noticeable improvement 強調「被注意到」的改善，口氣比 clear improvement 稍軟。",
+              "example": {
+                "en": "We saw a noticeable improvement in call center response times.",
+                "zh": "我們看到客服中心的回應時間有明顯改善。"
+              }
+            },
+            {
+              "phrase": "significant improvement",
+              "diff": "significant improvement 強調改善幅度「很大」，更正式，常搭配數據。",
+              "example": {
+                "en": "The new system brought a significant improvement in efficiency.",
+                "zh": "新系統大幅提升了效率。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "development",
+              "ipa": "/dɪˈveləpmənt/",
+              "diff": "development 是「發展、開發」，不一定變好；improvement 一定是變得更好。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The development of the new app took about six months.",
+                "zh": "新應用程式的開發花了大約六個月。"
+              }
+            },
+            {
+              "word": "decline",
+              "ipa": "/dɪˈklaɪn/",
+              "diff": "decline 當名詞是「下降、衰退」，和 improvement「改善」意思相反。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Last quarter showed a decline in new customers.",
+                "zh": "上一季的新客戶數出現下滑。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "method",
+          "type": "word",
+          "ipa": "/ˈmeθəd/",
+          "pos": "n.",
+          "zh": "方法；做法",
+          "en": "a way of doing something",
+          "note": "在這句中 method 與 idea、product 並列，指「新的做事方式」，是 innovation 的一種。商務上常指有步驟、有系統的做法。",
+          "forms": [
+            {
+              "w": "methods",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "方法（複數）",
+              "ipa": "/ˈmeθədz/",
+              "example": {
+                "en": "We tested three methods to reduce shipping costs.",
+                "zh": "我們測試了三種降低運費的方法。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "an effective method",
+              "zh": "有效的方法【正式・商業】",
+              "example": {
+                "en": "Email is an effective method of reaching new customers.",
+                "zh": "電子郵件是接觸新客戶的有效方法。"
+              }
+            },
+            {
+              "phrase": "a traditional method",
+              "zh": "傳統的方法【正式】",
+              "example": {
+                "en": "Many farms still use a traditional method of harvesting.",
+                "zh": "許多農場仍使用傳統的收割方法。"
+              }
+            },
+            {
+              "phrase": "method of payment",
+              "zh": "付款方式【商業】",
+              "example": {
+                "en": "Please tell us your preferred method of payment.",
+                "zh": "請告訴我們您偏好的付款方式。"
+              }
+            },
+            {
+              "phrase": "teaching method",
+              "zh": "教學方法【正式】",
+              "example": {
+                "en": "The trainer uses a new teaching method for staff courses.",
+                "zh": "講師在員工課程中使用新的教學方法。"
+              }
+            },
+            {
+              "phrase": "there is method in the madness",
+              "zh": "看似雜亂其實有章法【口語・非直覺：method 在此是「條理」，不是一般的「方法」】",
+              "example": {
+                "en": "His desk looks messy, but there is method in the madness.",
+                "zh": "他的桌子看起來很亂，但其實自有章法。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "We need a faster method for processing customer orders.",
+              "zh": "我們需要更快的客戶訂單處理方法。"
+            },
+            {
+              "tag": "簡報",
+              "en": "This method saves both time and money for small firms.",
+              "zh": "這個方法為小公司同時節省時間與金錢。"
+            },
+            {
+              "tag": "研發",
+              "en": "The lab compared two methods before choosing the cheaper one.",
+              "zh": "實驗室比較了兩種方法後，選擇了較便宜的那一種。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "manner",
+              "ipa": "/ˈmænər/",
+              "diff": "manner 指做事的「態度、方式」（in a polite manner）；method 指有步驟的「方法」。",
+              "kind": [
+                "meaning"
+              ],
+              "usage": "manner 常用 in a ... manner；method 常用 a method of / for + N。",
+              "example": {
+                "en": "She answered the customer in a polite manner.",
+                "zh": "她以有禮貌的態度回覆了客戶。"
+              }
+            },
+            {
+              "word": "means",
+              "ipa": "/miːnz/",
+              "diff": "means 是「手段、工具」，字形含 m、e，常和 method 混用；method 強調做法，means 強調達成目的的途徑。",
+              "kind": [
+                "meaning"
+              ],
+              "usage": "means 當「手段」時，單複數同形，如 a means of transport。",
+              "example": {
+                "en": "E-mail is a quick means of contacting our clients.",
+                "zh": "電子郵件是聯絡客戶的快速手段。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/əˈproʊtʃ/",
+              "diff": "approach 是處理問題的「整體思路」；method 是比較具體的「做法」。",
+              "example": {
+                "en": "We took a new approach to solving the problem.",
+                "zh": "我們用新的思路來解決這個問題。"
+              },
+              "word": "approach"
+            },
+            {
+              "ipa": "/tekˈniːk/",
+              "diff": "technique 強調需要技巧的「做法」，常用在專業或技術領域。",
+              "example": {
+                "en": "The engineer showed us a new cutting technique.",
+                "zh": "工程師向我們示範了一種新的切割技術。"
+              },
+              "word": "technique"
+            }
+          ],
+          "family": [
+            {
+              "w": "process",
+              "pos": "n.",
+              "zh": "流程；過程",
+              "ipa": "/ˈprɑːses/",
+              "example": {
+                "en": "The hiring process takes about three weeks.",
+                "zh": "招募流程大約要三週。"
+              }
+            },
+            {
+              "w": "procedure",
+              "pos": "n.",
+              "zh": "程序；步驟",
+              "ipa": "/prəˈsiːdʒər/",
+              "example": {
+                "en": "Please follow the safety procedure when using this machine.",
+                "zh": "使用這台機器時請遵守安全程序。"
+              }
+            },
+            {
+              "w": "system",
+              "pos": "n.",
+              "zh": "系統；制度",
+              "ipa": "/ˈsɪstəm/",
+              "example": {
+                "en": "Our new filing system is easy to use.",
+                "zh": "我們新的歸檔系統很容易使用。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "methodical",
+              "pos": "adj.",
+              "zh": "有條理的；按部就班的",
+              "ipa": "/məˈθɑːdɪkəl/",
+              "link": "method + -ical，變成形容詞，像 practical、logical",
+              "example": {
+                "en": "She is a methodical worker who checks every detail twice.",
+                "zh": "她是個有條理的員工，每個細節都檢查兩次。"
+              }
+            },
+            {
+              "w": "methodology",
+              "pos": "n.",
+              "zh": "方法論；研究方法",
+              "ipa": "/ˌmeθəˈdɑːlədʒi/",
+              "link": "method + -ology（…學），像 technology、biology，指「方法的整套學問」",
+              "example": {
+                "en": "Please explain the methodology used in this market survey.",
+                "zh": "請說明這份市場調查所使用的研究方法。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": []
+        },
+        {
+          "text": "drive innovation",
+          "type": "phrase",
+          "zh": "推動創新",
+          "en": "to make new ideas and new ways of working happen more",
+          "note": "這裡的 drive 是「推動、帶動」，不是「開車」。常見於公司願景、簡報與新聞稿，語氣正式、正面。",
+          "pattern": "N（人／因素）+ drive + innovation + in + 領域",
+          "grammar_note": "drive 在此是及物動詞（過去式 drove、過去分詞 driven）；innovation 是不可數名詞，不加 a 也不加 s。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "Open communication helps teams drive innovation across the company.",
+              "zh": "開放的溝通幫助各團隊在公司內推動創新。"
+            },
+            {
+              "tag": "簡報",
+              "en": "Competition can drive innovation in the electronics industry.",
+              "zh": "競爭能推動電子業的創新。"
+            },
+            {
+              "tag": "人事",
+              "en": "We hire creative people to drive innovation in our products.",
+              "zh": "我們聘請有創意的人才來推動產品創新。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "promote innovation",
+              "diff": "promote innovation 是「鼓勵、促進」創新，語氣較溫和；drive 更強調有力的「推動」。",
+              "example": {
+                "en": "The government wants to promote innovation in small businesses.",
+                "zh": "政府希望促進小型企業的創新。"
+              }
+            },
+            {
+              "phrase": "foster innovation",
+              "diff": "foster innovation 是「培養」創新的環境，語氣較正式，常搭配 culture、environment。",
+              "example": {
+                "en": "A friendly culture can foster innovation among staff.",
+                "zh": "友善的文化能培養員工的創新力。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "invention",
+              "ipa": "/ɪnˈvenʃən/",
+              "diff": "invention 是「發明」，指全新的東西；innovation 是「創新」，也可以是改良舊東西。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The invention of the telephone changed how companies communicate.",
+                "zh": "電話的發明改變了公司溝通的方式。"
+              }
+            },
+            {
+              "word": "renovation",
+              "ipa": "/ˌrenəˈveɪʃən/",
+              "diff": "renovation 是「翻新、整修」建築；innovation 是「創新」。兩字字尾 -novation 相同，重音位置也一樣。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The renovation of our office will finish by next week.",
+                "zh": "我們辦公室的整修下週前會完成。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "invest in",
+          "type": "phrase",
+          "zh": "投資；投入（資金、時間）",
+          "en": "to use money or time on something so it will give a good result later",
+          "note": "常用來說明公司把資金或資源投入某個項目，期待未來有回報，語氣正式、正面，常見於簡報與年報。",
+          "pattern": "S + invest + (金額) + in + N",
+          "grammar_note": "invest 後面接投資的對象時一定要加 in：invest in new technology；有金額時順序是 invest + 金額 + in + N。",
+          "examples": [
+            {
+              "tag": "會議",
+              "en": "We plan to invest in better training for our staff.",
+              "zh": "我們打算投資在更好的員工訓練上。"
+            },
+            {
+              "tag": "簡報",
+              "en": "Many firms invest in renewable energy to cut long-term costs.",
+              "zh": "許多公司投資再生能源以降低長期成本。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Thank you for choosing to invest in our new program.",
+              "zh": "謝謝您選擇投資我們的新方案。"
+            },
+            {
+              "tag": "採購",
+              "en": "We should invest in higher-quality equipment instead of repairing old ones.",
+              "zh": "我們應該投資更高品質的設備，而不是修理舊的。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "put money into",
+              "diff": "put money into 較口語，只說「把錢放進去」，不一定強調回報。",
+              "example": {
+                "en": "We decided to put money into a new warehouse system.",
+                "zh": "我們決定投錢到新的倉儲系統。"
+              }
+            },
+            {
+              "phrase": "spend on",
+              "diff": "spend on 只是「花錢在…上」，不一定期待回報；invest in 強調未來的收益。",
+              "example": {
+                "en": "The firm spends heavily on research and development.",
+                "zh": "這間公司在研發上花費很多。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "investigate",
+              "ipa": "/ɪnˈvestɪɡeɪt/",
+              "diff": "investigate 是「調查」，拼法與 invest 開頭相同，容易看錯。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "Our team will investigate the cause of the delay.",
+                "zh": "我們的團隊會調查延誤的原因。"
+              }
+            },
+            {
+              "word": "invent",
+              "ipa": "/ɪnˈvent/",
+              "diff": "invent 是「發明」，拼法與發音都和 invest 只差一個字母。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "They plan to invent a new tool for testing batteries.",
+                "zh": "他們打算發明一種測試電池的新工具。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "real estate",
+          "type": "phrase",
+          "zh": "房地產；不動產",
+          "en": "land and buildings, or the business of buying and selling them",
+          "note": "指土地與房屋，也可指房地產行業。常見於 real estate agent（房仲）、real estate market（房市）等固定說法，語氣中性。",
+          "pattern": "real estate + N（agent / market / company）",
+          "grammar_note": "real estate 是不可數名詞，不加 s，前面也不加 a；修飾別的名詞時直接放前面，如 real estate agent，不說 real estates agent。",
+          "examples": [
+            {
+              "tag": "簡報",
+              "en": "The real estate market has become much slower this year.",
+              "zh": "今年房地產市場變得慢多了。"
+            },
+            {
+              "tag": "職業",
+              "en": "She works as a real estate agent in downtown Taipei.",
+              "zh": "她在台北市中心擔任房地產經紀人。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please send me the real estate listings near the station.",
+              "zh": "請寄給我車站附近的房地產物件清單。"
+            },
+            {
+              "tag": "投資",
+              "en": "Many investors put their money into real estate for steady income.",
+              "zh": "許多投資人把錢投入房地產以獲得穩定收入。"
+            }
+          ],
+          "similar": [
+            {
+              "ipa": "/ˈprɑːpərti/",
+              "diff": "property 可指一棟具體的房產或土地，也可指任何財產；real estate 強調土地與建物整體或行業。",
+              "example": {
+                "en": "The company sold its property in the city center.",
+                "zh": "公司賣掉了市中心的房產。"
+              },
+              "word": "property"
+            },
+            {
+              "ipa": "/ˈhaʊzɪŋ/",
+              "diff": "housing 只指住宅，常用在 housing market、housing prices；real estate 還包含商辦與土地。",
+              "example": {
+                "en": "Housing prices in the area have risen sharply this year.",
+                "zh": "這個地區的房價今年大幅上漲。"
+              },
+              "word": "housing"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "state",
+              "ipa": "/steɪt/",
+              "diff": "state 是「州、狀態」或動詞「陳述」；estate 前面多一個 e，容易看漏。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "Please report the state of the housing market today.",
+                "zh": "請報告今天房市的狀況。"
+              }
+            },
+            {
+              "word": "estimate",
+              "ipa": "/ˈestɪmeɪt/",
+              "diff": "estimate 是「估價、估計」；和 estate 開頭拼法相似，商務上常一起出現在房屋案件中。",
+              "kind": [
+                "spell"
+              ],
+              "example": {
+                "en": "Please send us an estimate for the office renovation.",
+                "zh": "請寄給我們辦公室整修的估價單。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "board",
+          "type": "word",
+          "ipa": "/bɔːrd/",
+          "pos": "n.",
+          "zh": "董事會",
+          "en": "a group of people who lead a company",
+          "note": "這句中的 board 指公司的董事會，有權任免公司總裁，語氣正式。看到 board 配 power、vote、approve，通常就是「董事會」。",
+          "grammar_note": "board 指董事會時是集合名詞，美式英語常當單數（The board has…），英式也可用複數動詞（The board have…）。",
+          "forms": [
+            {
+              "w": "boards",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "董事會；板子（複數）",
+              "ipa": "/bɔːrdz/",
+              "example": {
+                "en": "Many companies have separate boards for each country.",
+                "zh": "許多公司在每個國家都設有各自的董事會。"
+              }
+            },
+            {
+              "w": "boards",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "登（機、船）",
+              "ipa": "/bɔːrdz/",
+              "example": {
+                "en": "The flight crew boards the plane before the passengers.",
+                "zh": "機組人員比乘客先登機。"
+              }
+            },
+            {
+              "w": "boarded",
+              "label": "過去式／過去分詞",
+              "pos": "v.",
+              "zh": "登了（機、船）",
+              "ipa": "/ˈbɔːrdɪd/",
+              "example": {
+                "en": "Everyone boarded the bus at seven o'clock sharp.",
+                "zh": "大家在七點整上了巴士。"
+              }
+            },
+            {
+              "w": "boarding",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "正在登（機、船）",
+              "ipa": "/ˈbɔːrdɪŋ/",
+              "example": {
+                "en": "Boarding will begin at gate twelve in ten minutes.",
+                "zh": "登機將在十分鐘後於十二號登機門開始。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "board of directors",
+              "zh": "董事會【正式・商業】",
+              "example": {
+                "en": "The board of directors meets four times a year.",
+                "zh": "董事會每年開四次會。"
+              }
+            },
+            {
+              "phrase": "board meeting",
+              "zh": "董事會議【商業】",
+              "example": {
+                "en": "I have a board meeting at nine on Monday.",
+                "zh": "我星期一九點有董事會議。"
+              }
+            },
+            {
+              "phrase": "board member",
+              "zh": "董事會成員【商業】",
+              "example": {
+                "en": "She was recently chosen as a board member.",
+                "zh": "她最近被選為董事會成員。"
+              }
+            },
+            {
+              "phrase": "chairman of the board",
+              "zh": "董事長【正式・商業】",
+              "example": {
+                "en": "He has served as chairman of the board since 2020.",
+                "zh": "他自 2020 年起擔任董事長。"
+              }
+            },
+            {
+              "phrase": "on board",
+              "zh": "在（飛機、船）上；加入團隊、表示贊成【口語・非直覺：on board 是「在板上」，引申為「上了同一條船」】",
+              "example": {
+                "en": "Welcome on board! We are glad you joined our team.",
+                "zh": "歡迎加入！我們很高興你加入團隊。"
+              }
+            },
+            {
+              "phrase": "across the board",
+              "zh": "全面性地、一體適用【商業・非直覺：不是「穿過板子」，而是「涵蓋所有項目」】",
+              "example": {
+                "en": "Prices went up across the board this quarter.",
+                "zh": "本季所有商品價格全面上漲。"
+              }
+            },
+            {
+              "phrase": "boarding pass",
+              "zh": "登機證【口語】",
+              "example": {
+                "en": "Please show your boarding pass at the gate.",
+                "zh": "請在登機門出示您的登機證。"
+              }
+            },
+            {
+              "phrase": "room and board",
+              "zh": "食宿【正式・非直覺：board 在此是「伙食」】",
+              "example": {
+                "en": "The job offers a salary plus room and board.",
+                "zh": "這份工作提供薪水外加食宿。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "en": "The board approved the new budget at yesterday's meeting.",
+              "zh": "董事會在昨天的會議上通過了新預算。"
+            },
+            {
+              "en": "The board will choose a new chairperson next month.",
+              "zh": "董事會下個月將選出新的主席。"
+            },
+            {
+              "en": "Please write the schedule on the board before noon.",
+              "zh": "請在中午前把時程寫在板子上。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "bored",
+              "ipa": "/bɔːrd/",
+              "diff": "bored 是形容詞「無聊的」，發音和 board 完全相同，只能靠拼法與句意分辨。",
+              "kind": [
+                "sound",
+                "spell"
+              ],
+              "example": {
+                "en": "Several staff looked bored during the long presentation.",
+                "zh": "好幾位員工在冗長的簡報中顯得很無聊。"
+              }
+            },
+            {
+              "word": "border",
+              "ipa": "/ˈbɔːrdər/",
+              "diff": "border 是「邊界、國界」，拼法只多 er，容易看錯。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The trucks wait at the border for customs checks.",
+                "zh": "卡車在邊界等候海關檢查。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "committee",
+              "ipa": "/kəˈmɪti/",
+              "diff": "committee 是為特定任務成立的「委員會」；board 是領導整間公司的「董事會」，權力層級較高。",
+              "example": {
+                "en": "The budget committee will review the plan on Friday.",
+                "zh": "預算委員會星期五會審查這份計畫。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "director",
+              "pos": "n.",
+              "zh": "董事；主管",
+              "ipa": "/dəˈrektər/",
+              "example": {
+                "en": "The finance director will present the yearly report.",
+                "zh": "財務長將報告年度報告。"
+              }
+            },
+            {
+              "w": "chairperson",
+              "pos": "n.",
+              "zh": "主席",
+              "ipa": "/ˈtʃerpɜːrsən/",
+              "example": {
+                "en": "The chairperson opened the meeting with a short speech.",
+                "zh": "主席以簡短的演說開始會議。"
+              }
+            },
+            {
+              "w": "shareholder",
+              "pos": "n.",
+              "zh": "股東",
+              "ipa": "/ˈʃerhoʊldər/",
+              "example": {
+                "en": "Every shareholder received a copy of the annual report.",
+                "zh": "每位股東都收到了一份年報。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "aboard",
+              "pos": "adv.",
+              "zh": "在（船、飛機）上",
+              "ipa": "/əˈbɔːrd/",
+              "link": "a-（在…上）+ board，在板子上，像 asleep、alive",
+              "example": {
+                "en": "Welcome aboard flight 205 to Singapore this morning.",
+                "zh": "歡迎搭乘今早飛往新加坡的 205 號班機。"
+              }
+            },
+            {
+              "w": "boardroom",
+              "pos": "n.",
+              "zh": "董事會議室",
+              "ipa": "/ˈbɔːrdruːm/",
+              "link": "board + room，董事開會的房間，像 classroom",
+              "example": {
+                "en": "The boardroom is booked for the whole afternoon today.",
+                "zh": "董事會議室今天整個下午都被預約了。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "n.",
+              "ipa": "/bɔːrd/",
+              "zh": "董事會；板子",
+              "in_passage": true,
+              "example": {
+                "en": "The board wants a report on last year's sales.",
+                "zh": "董事會想要一份去年銷售的報告。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/bɔːrd/",
+              "zh": "登（機、船、車）",
+              "example": {
+                "en": "Passengers should board at least thirty minutes before departure.",
+                "zh": "乘客應在起飛前至少三十分鐘登機。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/bɔːrd/",
+              "zh": "董事會",
+              "en": "a group of people who lead a company",
+              "in_passage": true,
+              "example": {
+                "en": "The board will vote on the merger next week.",
+                "zh": "董事會下週將對合併案進行投票。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/bɔːrd/",
+              "zh": "板子、布告板",
+              "en": "a flat piece of wood or plastic used for a purpose",
+              "distinguish": "句中有 write、post、notice 等動作，指的是實體的板子。",
+              "example": {
+                "en": "She pinned the new schedule to the notice board.",
+                "zh": "她把新時程釘在布告欄上。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/bɔːrd/",
+              "zh": "伙食（常見於 room and board）",
+              "en": "meals that are given to you with a place to stay",
+              "distinguish": "只在 room and board、full board 這類固定說法中出現。",
+              "example": {
+                "en": "The program covers room and board for all trainees.",
+                "zh": "這個計畫替所有受訓者支付食宿。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "permission",
+          "type": "word",
+          "ipa": "/pərˈmɪʃən/",
+          "pos": "n.",
+          "zh": "許可；准許",
+          "en": "when someone says you are allowed to do something",
+          "note": "這句用 written permission 表示進入實驗室要有書面許可，語氣正式，常見於公司規定與公告。",
+          "grammar_note": "permission 是不可數名詞，不加 a 也不加 s；「獲准做某事」用 permission to + V，例如 permission to enter。",
+          "forms": [
+            {
+              "w": "permissions",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "許可（複數，指多項許可）",
+              "ipa": "/pərˈmɪʃənz/",
+              "example": {
+                "en": "All the required permissions must be ready before construction begins.",
+                "zh": "所有必要的許可在施工前都必須準備好。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "written permission",
+              "zh": "書面許可【正式】",
+              "example": {
+                "en": "Copying this report requires written permission from the author.",
+                "zh": "複製這份報告需要作者的書面許可。"
+              }
+            },
+            {
+              "phrase": "ask for permission",
+              "zh": "請求許可【口語】",
+              "example": {
+                "en": "You should ask for permission before using the meeting room.",
+                "zh": "使用會議室前應該先請求許可。"
+              }
+            },
+            {
+              "phrase": "get permission",
+              "zh": "取得許可【口語・商業】",
+              "example": {
+                "en": "We obtained permission to hold the event in the park.",
+                "zh": "我們取得了在公園舉辦活動的許可。"
+              }
+            },
+            {
+              "phrase": "grant permission",
+              "zh": "給予許可【正式】",
+              "example": {
+                "en": "The city granted permission to build the new office.",
+                "zh": "市政府核准了新辦公室的興建。"
+              }
+            },
+            {
+              "phrase": "with your permission",
+              "zh": "若您允許的話【正式・客氣】",
+              "example": {
+                "en": "With your permission, I will send the file to Ms. Chen.",
+                "zh": "若您允許，我會把檔案寄給陳小姐。"
+              }
+            },
+            {
+              "phrase": "without permission",
+              "zh": "未經許可【正式】",
+              "example": {
+                "en": "Staff may not share customer data without permission.",
+                "zh": "員工不得未經許可分享客戶資料。"
+              }
+            },
+            {
+              "phrase": "permission to enter",
+              "zh": "進入的許可【正式】",
+              "example": {
+                "en": "Do you have permission to enter the server room?",
+                "zh": "你有進入伺服器機房的許可嗎？"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "en": "Visitors must get permission before taking photos in the factory.",
+              "zh": "訪客在工廠內拍照前必須先取得許可。"
+            },
+            {
+              "en": "Thank you for giving us permission to use your logo.",
+              "zh": "謝謝您允許我們使用您的商標。"
+            },
+            {
+              "en": "I asked my manager for permission to work from home.",
+              "zh": "我向經理請求在家工作的許可。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "permit",
+              "ipa": "/ˈpɜːrmɪt/",
+              "diff": "permit 當名詞是「許可證」，是一張實體證件；permission 是「許可」這件事，不可數。",
+              "kind": [
+                "root",
+                "spell"
+              ],
+              "usage": "permit 當名詞時重音在前、可數（a work permit）；當動詞 /pərˈmɪt/ 是「允許」。",
+              "example": {
+                "en": "You need a work permit to be employed in this country.",
+                "zh": "你需要工作許可證才能在這個國家受僱。"
+              }
+            },
+            {
+              "word": "admission",
+              "ipa": "/ədˈmɪʃən/",
+              "diff": "admission 是「入場許可」或「入場費」，也指承認；字尾 -mission 與 permission 相同，發音也相近。",
+              "kind": [
+                "sound",
+                "spell"
+              ],
+              "example": {
+                "en": "Admission to the trade show is free for members.",
+                "zh": "會員免費入場參觀這場貿易展。"
+              }
+            },
+            {
+              "word": "commission",
+              "ipa": "/kəˈmɪʃən/",
+              "diff": "commission 是「佣金；委員會」，字尾和發音都和 permission 很像，但意思無關。",
+              "kind": [
+                "sound",
+                "spell"
+              ],
+              "example": {
+                "en": "Sales staff earn a commission on every contract they sign.",
+                "zh": "業務人員每簽一份合約就能賺取佣金。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "approval",
+              "ipa": "/əˈpruːvəl/",
+              "diff": "approval 是上級或主管的「核准」，常用在計畫、預算；permission 是「允許你去做某件事」。",
+              "example": {
+                "en": "The plan needs approval from the finance director first.",
+                "zh": "這項計畫必須先得到財務長的核准。"
+              }
+            },
+            {
+              "word": "authorization",
+              "ipa": "/ˌɔːθərəˈzeɪʃən/",
+              "diff": "authorization 是正式的「授權」，常有文件或密碼，語氣比 permission 更正式。",
+              "example": {
+                "en": "You need authorization to access the customer database.",
+                "zh": "你需要授權才能存取客戶資料庫。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "license",
+              "pos": "n.",
+              "zh": "執照；許可證",
+              "ipa": "/ˈlaɪsəns/",
+              "example": {
+                "en": "The restaurant lost its license after the safety check.",
+                "zh": "這家餐廳在安全檢查後被吊銷了執照。"
+              }
+            },
+            {
+              "w": "consent",
+              "pos": "n.",
+              "zh": "同意",
+              "ipa": "/kənˈsent/",
+              "example": {
+                "en": "We cannot share your data without your consent.",
+                "zh": "未經您同意，我們不能分享您的資料。"
+              }
+            },
+            {
+              "w": "access",
+              "pos": "n.",
+              "zh": "使用權；進入權",
+              "ipa": "/ˈækses/",
+              "example": {
+                "en": "Only managers have access to the budget files.",
+                "zh": "只有經理能存取預算檔案。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "permit",
+              "pos": "v.",
+              "zh": "允許",
+              "ipa": "/pərˈmɪt/",
+              "link": "permit 去 t 加 -ssion 變 permission，像 admit → admission、submit → submission",
+              "example": {
+                "en": "Company rules do not permit smoking inside the building.",
+                "zh": "公司規定不允許在大樓內吸菸。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": []
+        },
+        {
+          "text": "commercial",
+          "type": "word",
+          "ipa": "/kəˈmɜːrʃəl/",
+          "pos": "n.",
+          "zh": "（電視、廣播）廣告",
+          "en": "a short advertisement on television, radio, or the internet",
+          "note": "這句裡的 commercial 是名詞，指拍成影片的廣告，the director of the commercial 就是「廣告導演」。不要只記形容詞「商業的」。",
+          "grammar_note": "commercial 當名詞時是可數名詞（a commercial / commercials）；當形容詞時放在名詞前面，如 commercial building。",
+          "forms": [
+            {
+              "w": "commercials",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "廣告（複數）",
+              "ipa": "/kəˈmɜːrʃəlz/",
+              "example": {
+                "en": "We spent half our budget on TV commercials this year.",
+                "zh": "我們今年把一半預算花在電視廣告上。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "TV commercial",
+              "zh": "電視廣告【口語】",
+              "example": {
+                "en": "Our TV commercial will air during the evening news.",
+                "zh": "我們的電視廣告會在晚間新聞時播出。"
+              }
+            },
+            {
+              "phrase": "shoot a commercial",
+              "zh": "拍廣告【口語・非直覺：shoot 在此是「拍攝」，不是「射擊」】",
+              "example": {
+                "en": "They shot a commercial in three days at a studio.",
+                "zh": "他們在攝影棚花了三天拍了一支廣告。"
+              }
+            },
+            {
+              "phrase": "commercial break",
+              "zh": "廣告時間【口語・非直覺：break 是節目中的「中斷」時段】",
+              "example": {
+                "en": "Please stay with us after this short commercial break.",
+                "zh": "請在這段短短的廣告後繼續收看。"
+              }
+            },
+            {
+              "phrase": "commercial success",
+              "zh": "商業上的成功【商業】",
+              "example": {
+                "en": "The new phone was a huge commercial success last year.",
+                "zh": "這款新手機去年在商業上大獲成功。"
+              }
+            },
+            {
+              "phrase": "commercial building",
+              "zh": "商業大樓【商業】",
+              "example": {
+                "en": "The company rents a floor in a commercial building.",
+                "zh": "公司租了商業大樓的一層樓。"
+              }
+            },
+            {
+              "phrase": "commercial use",
+              "zh": "商業用途【正式】",
+              "example": {
+                "en": "This photo may not be used for commercial purposes.",
+                "zh": "這張照片不得用於商業用途。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "en": "Our new commercial will air on television next week.",
+              "zh": "我們的新廣告下週將在電視上播出。"
+            },
+            {
+              "en": "The commercial was so funny that customers talked about it.",
+              "zh": "這支廣告太有趣，客戶都在談論它。"
+            },
+            {
+              "en": "The agency is working on a commercial for our new drink.",
+              "zh": "廣告公司正在為我們的新飲料製作廣告。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "industrial",
+              "ipa": "/ɪnˈdʌstriəl/",
+              "diff": "industrial 是「工業的」，和 commercial「商業的」都是形容詞，但前者指製造，後者指買賣與廣告。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The industrial zone has many large factories and warehouses.",
+                "zh": "工業區有許多大型工廠與倉庫。"
+              }
+            },
+            {
+              "word": "residential",
+              "ipa": "/ˌrezɪˈdenʃəl/",
+              "diff": "residential 是「住宅的」，和 commercial「商業用的」常成對出現，用途相反。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "This area is residential, so large shops are not allowed.",
+                "zh": "這個區域是住宅區，不允許開設大型商店。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "advertisement",
+              "ipa": "/ˌædvərˈtaɪzmənt/",
+              "diff": "advertisement 泛指各種廣告（報紙、網頁、影片都可）；commercial 通常專指電視、廣播的影音廣告。",
+              "example": {
+                "en": "The advertisement appeared in three major newspapers last week.",
+                "zh": "這則廣告上週刊登在三大報紙。"
+              }
+            },
+            {
+              "word": "ad",
+              "ipa": "/æd/",
+              "diff": "ad 是 advertisement 的口語縮寫，書信或簡報中很常見，語氣較輕鬆。",
+              "example": {
+                "en": "Our online ad brought in two hundred new customers.",
+                "zh": "我們的網路廣告帶來了兩百位新客戶。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "advertising",
+              "pos": "n.",
+              "zh": "廣告業；廣告活動",
+              "ipa": "/ˈædvərtaɪzɪŋ/",
+              "example": {
+                "en": "She works in advertising for a large car company.",
+                "zh": "她在一家大型汽車公司從事廣告工作。"
+              }
+            },
+            {
+              "w": "campaign",
+              "pos": "n.",
+              "zh": "宣傳活動",
+              "ipa": "/kæmˈpeɪn/",
+              "example": {
+                "en": "The spring campaign starts with a new video ad.",
+                "zh": "春季宣傳活動以一支新的影片廣告開場。"
+              }
+            },
+            {
+              "w": "brand",
+              "pos": "n.",
+              "zh": "品牌",
+              "ipa": "/brænd/",
+              "example": {
+                "en": "Our brand is well known among young customers.",
+                "zh": "我們的品牌在年輕客戶間很有名。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "commerce",
+              "pos": "n.",
+              "zh": "商業；貿易",
+              "ipa": "/ˈkɑːmɜːrs/",
+              "link": "commerce 是詞幹，commercial 加 -ial 變形容詞「商業的」，像 industry → industrial",
+              "example": {
+                "en": "The chamber of commerce will hold a meeting on Friday.",
+                "zh": "商會將在星期五舉行會議。"
+              }
+            },
+            {
+              "w": "commercially",
+              "pos": "adv.",
+              "zh": "在商業上；以商業方式",
+              "ipa": "/kəˈmɜːrʃəli/",
+              "link": "commercial + -ly，變成副詞，像 final → finally",
+              "example": {
+                "en": "The product is now commercially available in ten countries.",
+                "zh": "這項產品現在已在十個國家上市銷售。"
+              }
+            },
+            {
+              "w": "commercialize",
+              "pos": "v.",
+              "zh": "使商業化；把…商品化",
+              "ipa": "/kəˈmɜːrʃəlaɪz/",
+              "link": "commercial + -ize，「使成為…」，像 organize、realize",
+              "example": {
+                "en": "The firm plans to commercialize its new battery next year.",
+                "zh": "公司計畫明年把新電池商品化。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "n.",
+              "ipa": "/kəˈmɜːrʃəl/",
+              "zh": "（電視、廣播）廣告",
+              "in_passage": true,
+              "example": {
+                "en": "The commercial for our new phone starts tomorrow evening.",
+                "zh": "我們新手機的廣告明天晚上開始播出。"
+              }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/kəˈmɜːrʃəl/",
+              "zh": "商業的",
+              "example": {
+                "en": "This area has many commercial buildings and small shops.",
+                "zh": "這個地區有許多商業大樓和小商店。"
+              }
+            }
+          ],
+          "senses": []
+        },
+        {
+          "text": "directory",
+          "type": "word",
+          "ipa": "/dəˈrektəri/",
+          "pos": "n.",
+          "zh": "名錄；通訊錄；目錄",
+          "en": "a list of names, addresses, or phone numbers",
+          "note": "directory 是把人名、公司、電話整理成一份清單，辦公室最常見的是 staff directory（員工通訊錄）。電腦裡的「資料夾」也叫 directory。",
+          "forms": [
+            {
+              "w": "directories",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "名錄（複數）",
+              "ipa": "/dəˈrektəriz/",
+              "example": {
+                "en": "Online directories help customers find local businesses quickly.",
+                "zh": "線上名錄幫助客戶快速找到當地商家。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "telephone directory",
+              "zh": "電話簿【正式】",
+              "example": {
+                "en": "Her number is not listed in the telephone directory.",
+                "zh": "她的號碼沒有登記在電話簿裡。"
+              }
+            },
+            {
+              "phrase": "staff directory",
+              "zh": "員工通訊錄【商業】",
+              "example": {
+                "en": "Please update your details in the staff directory.",
+                "zh": "請更新員工通訊錄中的個人資料。"
+              }
+            },
+            {
+              "phrase": "business directory",
+              "zh": "商家名錄【商業】",
+              "example": {
+                "en": "Our shop is now listed in the city business directory.",
+                "zh": "我們的店現在已列入城市商家名錄。"
+              }
+            },
+            {
+              "phrase": "online directory",
+              "zh": "線上名錄【商業】",
+              "example": {
+                "en": "You can search the online directory by name or department.",
+                "zh": "你可以用姓名或部門搜尋線上名錄。"
+              }
+            },
+            {
+              "phrase": "directory assistance",
+              "zh": "查號台【口語・非直覺：assistance 是「協助服務」，指打電話請人幫忙查號碼】",
+              "example": {
+                "en": "Call directory assistance if you cannot find the number.",
+                "zh": "如果找不到號碼，請撥查號台。"
+              }
+            },
+            {
+              "phrase": "file directory",
+              "zh": "檔案目錄（電腦資料夾）【口語・非直覺：不是人名清單，而是電腦裡存放檔案的位置】",
+              "example": {
+                "en": "The report is saved in the main file directory.",
+                "zh": "報告存放在主要的檔案目錄裡。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "en": "You can find her phone number in the company directory.",
+              "zh": "你可以在公司通訊錄裡找到她的電話號碼。"
+            },
+            {
+              "en": "Our company is listed in the online business directory.",
+              "zh": "我們公司列在線上商家名錄中。"
+            },
+            {
+              "en": "Please save the file in the shared directory on the server.",
+              "zh": "請把檔案存在伺服器的共用資料夾。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "director",
+              "ipa": "/dəˈrektər/",
+              "diff": "director 是「主管、導演」，指人；directory 是「名錄」，指清單。director 少了字尾 -y。",
+              "kind": [
+                "spell",
+                "sound",
+                "root"
+              ],
+              "usage": "director 是指人的名詞；directory 是指物的名詞，兩者字尾不同、重音相同。",
+              "example": {
+                "en": "The sales director asked for an updated customer directory.",
+                "zh": "業務主管要求一份更新過的客戶名錄。"
+              }
+            },
+            {
+              "word": "dictionary",
+              "ipa": "/ˈdɪkʃəneri/",
+              "diff": "dictionary 是「字典」，也是一種清單，但列的是字詞；directory 列的是人名、地址、電話。兩字都是四音節、-ory 或 -ary 結尾。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "She looked up the word in an online dictionary.",
+                "zh": "她在線上字典查了這個字。"
+              }
+            },
+            {
+              "word": "directions",
+              "ipa": "/dəˈrekʃənz/",
+              "diff": "directions 是「方向；指示」，和 directory 字根相同，但意思是「指引」而不是「名錄」。",
+              "kind": [
+                "root"
+              ],
+              "example": {
+                "en": "Please follow the directions on the label carefully.",
+                "zh": "請仔細遵照標籤上的指示。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "phone book",
+              "diff": "phone book 是紙本電話簿，說法較口語；directory 範圍更廣，也包含線上名錄與公司通訊錄。",
+              "example": {
+                "en": "Some older offices still keep a phone book on the desk.",
+                "zh": "有些較舊的辦公室仍在桌上放一本電話簿。"
+              }
+            },
+            {
+              "word": "list",
+              "ipa": "/lɪst/",
+              "diff": "list 是任何「清單」，不一定包含聯絡資料；directory 是整理好、可供查詢的名錄。",
+              "example": {
+                "en": "Please send me a list of all the attendees.",
+                "zh": "請寄給我所有出席者的名單。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "database",
+              "pos": "n.",
+              "zh": "資料庫",
+              "ipa": "/ˈdeɪtəbeɪs/",
+              "example": {
+                "en": "All customer records are stored in the company database.",
+                "zh": "所有客戶紀錄都存放在公司資料庫裡。"
+              }
+            },
+            {
+              "w": "contact",
+              "pos": "n.",
+              "zh": "聯絡人；聯絡方式",
+              "ipa": "/ˈkɑːntækt/",
+              "example": {
+                "en": "Please add Ms. Chen to your list of contacts.",
+                "zh": "請把陳小姐加到你的聯絡人名單中。"
+              }
+            },
+            {
+              "w": "index",
+              "pos": "n.",
+              "zh": "索引",
+              "ipa": "/ˈɪndeks/",
+              "example": {
+                "en": "Use the index at the back to find each topic.",
+                "zh": "利用書後的索引找出每個主題。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "direct",
+              "pos": "adj.",
+              "zh": "直接的",
+              "ipa": "/dəˈrekt/",
+              "link": "direct 是詞幹，指「引導、指向」；directory 是「指引你找到人的清單」",
+              "example": {
+                "en": "There is a direct flight from Taipei to Singapore.",
+                "zh": "台北到新加坡有直飛班機。"
+              }
+            },
+            {
+              "w": "director",
+              "pos": "n.",
+              "zh": "主管；導演；董事",
+              "ipa": "/dəˈrektər/",
+              "link": "direct + -or，做事的人，像 actor、visitor",
+              "example": {
+                "en": "The director will join the meeting by video conference.",
+                "zh": "主管會以視訊方式加入會議。"
+              }
+            },
+            {
+              "w": "direction",
+              "pos": "n.",
+              "zh": "方向；指示",
+              "ipa": "/dəˈrekʃən/",
+              "link": "direct + -ion，變成名詞，像 action、decision",
+              "example": {
+                "en": "The company is moving in a new direction this year.",
+                "zh": "公司今年正朝新的方向前進。"
+              }
+            },
+            {
+              "w": "directly",
+              "pos": "adv.",
+              "zh": "直接地",
+              "ipa": "/dəˈrektli/",
+              "link": "direct + -ly，變成副詞，像 final → finally",
+              "example": {
+                "en": "Please send your request directly to the finance team.",
+                "zh": "請把你的申請直接送到財務團隊。"
+              }
+            },
+            {
+              "w": "indirect",
+              "pos": "adj.",
+              "zh": "間接的",
+              "ipa": "/ˌɪndəˈrekt/",
+              "link": "in-（不）+ direct，「不直接」，像 incorrect、invisible",
+              "example": {
+                "en": "Rising costs have an indirect effect on our prices.",
+                "zh": "成本上升對我們的價格有間接的影響。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/dəˈrektəri/",
+              "zh": "名錄、通訊錄",
+              "en": "a book or list with names, addresses, and phone numbers",
+              "in_passage": true,
+              "example": {
+                "en": "You can look up any department in the company directory.",
+                "zh": "你可以在公司名錄查到任何部門。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/dəˈrektəri/",
+              "zh": "（電腦）資料夾、目錄",
+              "en": "a place on a computer where files are kept",
+              "distinguish": "句中出現 file、save、folder、server 等電腦用語時，指的是這個意思。",
+              "example": {
+                "en": "Please copy the files into the new project directory.",
+                "zh": "請把檔案複製到新的專案資料夾。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "extension",
+          "type": "word",
+          "ipa": "/ɪkˈstenʃən/",
+          "pos": "n.",
+          "zh": "分機；延期；延長",
+          "en": "a phone number inside a company, or more time to finish something",
+          "note": "在 Look up her extension 這句中指公司內線的「分機號碼」。商務文章裡也常指「展延期限」，要靠上下文判斷。",
+          "grammar_note": "說分機直接用 extension + 數字（extension 305），常縮寫為 ext. 305；「期限的展延」用 an extension of / on the deadline。",
+          "forms": [
+            {
+              "w": "extensions",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "分機；延期（複數）",
+              "ipa": "/ɪkˈstenʃənz/",
+              "example": {
+                "en": "Employees can reach each other by dialing short extensions.",
+                "zh": "員工可以撥短分機互相聯絡。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "extension number",
+              "zh": "分機號碼【口語・商業】",
+              "example": {
+                "en": "Could you tell me her extension number, please?",
+                "zh": "可以請你告訴我她的分機號碼嗎？"
+              }
+            },
+            {
+              "phrase": "dial extension",
+              "zh": "撥分機【口語】",
+              "example": {
+                "en": "Dial extension 210 to reach the accounting office.",
+                "zh": "撥分機 210 可以聯絡會計室。"
+              }
+            },
+            {
+              "phrase": "ask for an extension",
+              "zh": "申請展延【商業】",
+              "example": {
+                "en": "We asked for an extension because the data was late.",
+                "zh": "因為資料晚到，我們申請了展延。"
+              }
+            },
+            {
+              "phrase": "grant an extension",
+              "zh": "准予展延【正式】",
+              "example": {
+                "en": "The client granted us an extension until next Wednesday.",
+                "zh": "客戶准許我們展延到下週三。"
+              }
+            },
+            {
+              "phrase": "deadline extension",
+              "zh": "期限展延【商業】",
+              "example": {
+                "en": "A deadline extension will not be possible this time.",
+                "zh": "這次不可能再展延期限了。"
+              }
+            },
+            {
+              "phrase": "extension cord",
+              "zh": "延長線【口語・非直覺：cord 是電線，不是「繩子」】",
+              "example": {
+                "en": "Please use an extension cord to connect the projector.",
+                "zh": "請用延長線連接投影機。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "en": "Look up her extension in the staff directory.",
+              "zh": "去員工通訊錄查她的分機。"
+            },
+            {
+              "en": "Please dial extension 305 to reach the sales department.",
+              "zh": "請撥分機 305 找業務部門。"
+            },
+            {
+              "en": "We asked for a two-week extension on the report.",
+              "zh": "我們針對報告申請了兩週的展延。"
+            },
+            {
+              "en": "The new extension will add twenty offices to the building.",
+              "zh": "新擴建的部分將為大樓增加二十間辦公室。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "intention",
+              "ipa": "/ɪnˈtenʃən/",
+              "diff": "intention 是「意圖」；extension 是「延長；分機」。字尾 -tension / -tention 拼法與發音都很像。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "It is our intention to finish the project by June.",
+                "zh": "我們的意圖是在六月前完成專案。"
+              }
+            },
+            {
+              "word": "extent",
+              "ipa": "/ɪkˈstent/",
+              "diff": "extent 是「程度；範圍」，和 extension 同字根（extend），但不指時間延長或分機。",
+              "kind": [
+                "root",
+                "spell"
+              ],
+              "example": {
+                "en": "We do not know the extent of the damage yet.",
+                "zh": "我們還不知道損害的程度。"
+              }
+            },
+            {
+              "word": "expansion",
+              "ipa": "/ɪkˈspænʃən/",
+              "diff": "expansion 是規模的「擴張」（公司、市場）；extension 是時間或長度上的「延長」，或建築的擴建。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The expansion into Asia will begin early next year.",
+                "zh": "進軍亞洲的擴張計畫明年初開始。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "postponement",
+              "ipa": "/poʊstˈpoʊnmənt/",
+              "diff": "postponement 是把日期「延後」改到之後；extension 是在原本期限上「多給時間」。",
+              "example": {
+                "en": "The postponement of the meeting was announced this morning.",
+                "zh": "會議延期的消息今天早上公布了。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "deadline",
+              "pos": "n.",
+              "zh": "截止期限",
+              "ipa": "/ˈdedlaɪn/",
+              "example": {
+                "en": "The deadline for the proposal is next Friday.",
+                "zh": "提案的截止期限是下週五。"
+              }
+            },
+            {
+              "w": "switchboard",
+              "pos": "n.",
+              "zh": "電話總機",
+              "ipa": "/ˈswɪtʃbɔːrd/",
+              "example": {
+                "en": "The switchboard will connect you to the right extension.",
+                "zh": "總機會替你轉接到正確的分機。"
+              }
+            },
+            {
+              "w": "operator",
+              "pos": "n.",
+              "zh": "總機人員；操作員",
+              "ipa": "/ˈɑːpəreɪtər/",
+              "example": {
+                "en": "Please ask the operator to transfer your call.",
+                "zh": "請請總機人員轉接你的電話。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "extend",
+              "pos": "v.",
+              "zh": "延長；擴大；提供",
+              "ipa": "/ɪkˈstend/",
+              "link": "extend + -sion（去 d 加 sion），變成名詞，像 decide → decision",
+              "example": {
+                "en": "We would like to extend the deadline by two days.",
+                "zh": "我們想把期限延長兩天。"
+              }
+            },
+            {
+              "w": "extensive",
+              "pos": "adj.",
+              "zh": "廣泛的；大規模的",
+              "ipa": "/ɪkˈstensɪv/",
+              "link": "extens- + -ive，形容詞，像 active、creative，指「延伸得很廣的」",
+              "example": {
+                "en": "The company has extensive experience in the retail business.",
+                "zh": "這家公司在零售業有豐富的經驗。"
+              }
+            },
+            {
+              "w": "extensively",
+              "pos": "adv.",
+              "zh": "廣泛地；大量地",
+              "ipa": "/ɪkˈstensɪvli/",
+              "link": "extensive + -ly，變成副詞",
+              "example": {
+                "en": "She has traveled extensively for her work in Asia.",
+                "zh": "她因為在亞洲的工作而大量出差旅行。"
+              }
+            }
+          ],
+          "pos_uses": [],
+          "senses": [
+            {
+              "pos": "n.",
+              "ipa": "/ɪkˈstenʃən/",
+              "zh": "（電話）分機",
+              "en": "a phone line inside a company with its own number",
+              "in_passage": true,
+              "example": {
+                "en": "My extension is 412, so call me if you need help.",
+                "zh": "我的分機是 412，需要幫忙就打給我。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ɪkˈstenʃən/",
+              "zh": "（期限）展延",
+              "en": "more time to finish something",
+              "distinguish": "句中有 deadline、ask for、grant 等字時，指的是時間的展延。",
+              "example": {
+                "en": "The bank gave us an extension on the loan payment.",
+                "zh": "銀行讓我們延後了貸款的繳款期限。"
+              }
+            },
+            {
+              "pos": "n.",
+              "ipa": "/ɪkˈstenʃən/",
+              "zh": "擴建部分；延長部分",
+              "en": "a new part added to a building or a thing",
+              "distinguish": "句中有 building、office、cord 等實體物件時，指擴建或延長出來的部分。",
+              "example": {
+                "en": "The hotel built a new extension for conference rooms.",
+                "zh": "飯店為會議室新蓋了一處擴建空間。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "staff directory",
+          "type": "phrase",
+          "zh": "員工通訊錄",
+          "en": "a list of the names, jobs, and phone numbers of the people who work in a company",
+          "note": "辦公室裡用來查同事部門、分機與電子郵件的名單，常放在公司內部網站。語氣中性，是日常行政用語。",
+          "pattern": "look up + N + in the staff directory",
+          "grammar_note": "staff 是集合名詞，不加 s，作形容詞用時直接放在 directory 前面；不說 staffs directory。",
+          "examples": [
+            {
+              "tag": "辦公室",
+              "en": "You can find all department heads in the staff directory.",
+              "zh": "你可以在員工通訊錄找到所有部門主管。"
+            },
+            {
+              "tag": "新進",
+              "en": "New employees should check the staff directory to find contacts.",
+              "zh": "新進員工應查閱員工通訊錄來找聯絡人。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "Please update your phone number in the staff directory today.",
+              "zh": "請今天更新你在員工通訊錄中的電話號碼。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "company directory",
+              "diff": "company directory 範圍是整間公司，意思幾乎相同；staff directory 強調「員工」名單。",
+              "example": {
+                "en": "The company directory lists every branch and its manager.",
+                "zh": "公司通訊錄列出了每個分公司與其經理。"
+              }
+            },
+            {
+              "phrase": "phone list",
+              "diff": "phone list 只列電話號碼，說法較簡單口語；staff directory 通常還有職稱、部門與電子郵件。",
+              "example": {
+                "en": "The receptionist keeps a phone list next to her desk.",
+                "zh": "櫃台人員在桌旁放了一份電話清單。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "phrase": "staff handbook",
+              "diff": "staff handbook 是「員工手冊」，內容是公司規定與福利；staff directory 是人名與聯絡方式的名單。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The staff handbook explains our vacation and overtime rules.",
+                "zh": "員工手冊說明了我們的休假與加班規定。"
+              }
+            },
+            {
+              "word": "roster",
+              "ipa": "/ˈrɑːstər/",
+              "diff": "roster 是排班或出勤的「輪值名單」；staff directory 是供查詢聯絡方式的名單。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "Please check the weekend roster before you change your shift.",
+                "zh": "換班前請先查看週末的輪值表。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "forwarded",
+          "type": "word",
+          "lemma": "forward",
+          "ipa": "/ˈfɔːrwərdɪd/",
+          "pos": "v.",
+          "zh": "轉寄；轉交",
+          "en": "sent a message or an e-mail on to another person",
+          "note": "這句 have forwarded 是現在完成式，表示「已經把你的申請轉給財務長了」，語氣客氣、有效率，常見於客服與行政信件。",
+          "grammar_note": "forward 當「轉寄」是及物動詞，用 forward + 物品 + to + 人；現在完成式要用過去分詞 forwarded，不說 have forward。",
+          "forms": [
+            {
+              "w": "forwards",
+              "label": "第三人稱單數",
+              "pos": "v.",
+              "zh": "轉寄",
+              "ipa": "/ˈfɔːrwərdz/",
+              "example": {
+                "en": "Ms. Chen forwards all customer questions to the support team.",
+                "zh": "陳小姐會把所有客戶問題轉給客服團隊。"
+              }
+            },
+            {
+              "w": "forwarding",
+              "label": "現在分詞",
+              "pos": "v.",
+              "zh": "正在轉寄",
+              "ipa": "/ˈfɔːrwərdɪŋ/",
+              "example": {
+                "en": "I am forwarding the invoice to our accounting department now.",
+                "zh": "我現在正把發票轉給我們的會計部門。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "forward an e-mail",
+              "zh": "轉寄電子郵件【口語・商業】",
+              "example": {
+                "en": "Could you forward the e-mail to everyone on the team?",
+                "zh": "你可以把這封電子郵件轉寄給團隊所有人嗎？"
+              }
+            },
+            {
+              "phrase": "forward a request",
+              "zh": "轉交申請【商業】",
+              "example": {
+                "en": "Please forward any requests to the personnel department.",
+                "zh": "請把任何申請轉交給人事部門。"
+              }
+            },
+            {
+              "phrase": "forwarding address",
+              "zh": "轉寄地址、新地址【正式・非直覺：不是「向前的地址」，而是搬家後郵件要轉去的新地址】",
+              "example": {
+                "en": "She left a forwarding address at the post office.",
+                "zh": "她在郵局留下了轉寄地址。"
+              }
+            },
+            {
+              "phrase": "look forward to",
+              "zh": "期待【正式・非直覺：forward 在此是「向前」，to 是介系詞，後面接名詞或 V-ing】",
+              "example": {
+                "en": "We look forward to hearing from you soon.",
+                "zh": "我們期待很快收到您的回覆。"
+              }
+            },
+            {
+              "phrase": "move forward",
+              "zh": "向前進；繼續推進【商業】",
+              "example": {
+                "en": "Let's move forward with the plan after the budget is approved.",
+                "zh": "預算核准後，我們就推動這項計畫。"
+              }
+            },
+            {
+              "phrase": "put forward",
+              "zh": "提出（意見、計畫）【正式・非直覺：不是「往前放」，而是「提出供討論」】",
+              "example": {
+                "en": "She put forward a new idea at the meeting.",
+                "zh": "她在會議上提出了一個新想法。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "tag": "電子郵件",
+              "en": "I forwarded the customer's complaint to the service team.",
+              "zh": "我把客戶的投訴轉給了客服團隊。"
+            },
+            {
+              "tag": "會議",
+              "en": "Please forward the agenda to everyone before the meeting starts.",
+              "zh": "請在會議開始前把議程轉寄給所有人。"
+            },
+            {
+              "tag": "郵件",
+              "en": "The post office will forward your mail to the new address.",
+              "zh": "郵局會把你的郵件轉寄到新地址。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "foreword",
+              "ipa": "/ˈfɔːrwɜːrd/",
+              "diff": "foreword 是書的「序言」，發音與 forward 幾乎相同，只能靠拼法分辨。",
+              "kind": [
+                "sound",
+                "spell"
+              ],
+              "example": {
+                "en": "The company president wrote the foreword for our annual report.",
+                "zh": "公司總裁為我們的年報寫了序言。"
+              }
+            },
+            {
+              "word": "backward",
+              "ipa": "/ˈbækwərd/",
+              "diff": "backward 是「向後」，和 forward「向前」方向相反，常成對出現。",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "Sales moved backward last quarter instead of forward.",
+                "zh": "上一季銷售不進反退。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "pass on",
+              "diff": "pass on 較口語，可轉交訊息或物品；forward 多用於轉寄電子郵件或正式轉交文件。",
+              "example": {
+                "en": "Could you pass on this message to Mr. Lin?",
+                "zh": "你可以把這則訊息轉告林先生嗎？"
+              }
+            },
+            {
+              "word": "redirect",
+              "ipa": "/ˌriːdəˈrekt/",
+              "diff": "redirect 是「改道、改送」，像把郵件或來電送到別處；forward 是把收到的東西再傳給別人。",
+              "example": {
+                "en": "We will redirect all calls to the new office number.",
+                "zh": "我們會把所有來電轉接到新辦公室的號碼。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "attach",
+              "pos": "v.",
+              "zh": "附上（附件）",
+              "ipa": "/əˈtætʃ/",
+              "example": {
+                "en": "Please attach the report to your e-mail before sending it.",
+                "zh": "寄出前請把報告附在電子郵件上。"
+              }
+            },
+            {
+              "w": "reply",
+              "pos": "v.",
+              "zh": "回覆",
+              "ipa": "/rɪˈplaɪ/",
+              "example": {
+                "en": "Please reply to this e-mail no later than Friday.",
+                "zh": "請最晚在星期五前回覆這封郵件。"
+              }
+            },
+            {
+              "w": "recipient",
+              "pos": "n.",
+              "zh": "收件人",
+              "ipa": "/rɪˈsɪpiənt/",
+              "example": {
+                "en": "The recipient of the package must sign for it.",
+                "zh": "包裹的收件人必須簽收。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "forwarder",
+              "pos": "n.",
+              "zh": "貨運承攬業者；轉運者",
+              "ipa": "/ˈfɔːrwərdər/",
+              "link": "forward + -er，做事的人，像 worker、teacher；常見於 freight forwarder",
+              "example": {
+                "en": "Our freight forwarder will handle the shipment to Singapore.",
+                "zh": "我們的貨運承攬業者會處理運往新加坡的貨物。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "v.",
+              "ipa": "/ˈfɔːrwərd/",
+              "zh": "轉寄；轉交",
+              "in_passage": true,
+              "example": {
+                "en": "Please forward this message to the entire sales team.",
+                "zh": "請把這則訊息轉寄給整個業務團隊。"
+              }
+            },
+            {
+              "pos": "adv.",
+              "ipa": "/ˈfɔːrwərd/",
+              "zh": "向前",
+              "example": {
+                "en": "The company is looking forward to a strong year.",
+                "zh": "公司期待著強勁的一年。"
+              }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/ˈfɔːrwərd/",
+              "zh": "向前的；前瞻的",
+              "example": {
+                "en": "We need a forward plan for the next five years.",
+                "zh": "我們需要一份未來五年的前瞻計畫。"
+              }
+            }
+          ],
+          "senses": [
+            {
+              "pos": "v.",
+              "ipa": "/ˈfɔːrwərd/",
+              "zh": "轉寄（電子郵件、訊息）",
+              "en": "to send a message you received to someone else",
+              "in_passage": true,
+              "example": {
+                "en": "I will forward the details as soon as I receive them.",
+                "zh": "我一收到細節就會轉寄給你。"
+              }
+            },
+            {
+              "pos": "v.",
+              "ipa": "/ˈfɔːrwərd/",
+              "zh": "（把郵件）轉寄到新地址",
+              "en": "to send letters or packages to someone's new address",
+              "distinguish": "句中出現 mail、package、new address 時，指的是實體郵件的轉寄。",
+              "example": {
+                "en": "Please forward my mail to the Taipei office after May.",
+                "zh": "五月之後請把我的郵件轉寄到台北辦公室。"
+              }
+            }
+          ]
+        },
+        {
+          "text": "executive",
+          "type": "word",
+          "ipa": "/ɪɡˈzekjətɪv/",
+          "pos": "n.",
+          "zh": "高階主管；經理人員",
+          "en": "a person who has an important position in a company",
+          "note": "executive 指在公司中有決策權的高階主管，語氣正式，常見於人事公告、新聞稿與公司簡介。當形容詞時則表示「高階的、執行的」。",
+          "grammar_note": "executive 當名詞時可數（an executive, executives）；當形容詞時只放在名詞前面，如 executive summary、executive assistant，不加 s。",
+          "forms": [
+            {
+              "w": "executives",
+              "label": "複數",
+              "pos": "n.",
+              "zh": "高階主管（複數）",
+              "ipa": "/ɪɡˈzekjətɪvz/",
+              "example": {
+                "en": "Several executives will attend the quarterly review meeting.",
+                "zh": "數位高階主管將出席季度檢討會議。"
+              }
+            }
+          ],
+          "collocations": [
+            {
+              "phrase": "senior executive",
+              "zh": "資深高階主管【正式・商業】",
+              "example": {
+                "en": "She was promoted to senior executive last spring.",
+                "zh": "她去年春天升任資深高階主管。"
+              }
+            },
+            {
+              "phrase": "chief executive officer",
+              "zh": "執行長（CEO）【正式・商業】",
+              "example": {
+                "en": "The chief executive officer will speak at the annual meeting.",
+                "zh": "執行長將在年會上發言。"
+              }
+            },
+            {
+              "phrase": "executive summary",
+              "zh": "（報告的）摘要、重點整理【商業・非直覺：不是「主管的摘要」，而是放在報告最前面的精簡版】",
+              "example": {
+                "en": "Please send the executive summary to all board members.",
+                "zh": "請把摘要寄給所有董事會成員。"
+              }
+            },
+            {
+              "phrase": "executive assistant",
+              "zh": "高階主管助理【商業】",
+              "example": {
+                "en": "My executive assistant will arrange the travel schedule.",
+                "zh": "我的主管助理會安排差旅行程。"
+              }
+            },
+            {
+              "phrase": "executive decision",
+              "zh": "高層決策；果斷的決定【商業】",
+              "example": {
+                "en": "Closing the old branch was an executive decision.",
+                "zh": "關閉舊分公司是高層的決策。"
+              }
+            },
+            {
+              "phrase": "sales executive",
+              "zh": "業務主管【商業】",
+              "example": {
+                "en": "The sales executive visited three clients in Taichung today.",
+                "zh": "業務主管今天拜訪了三位台中客戶。"
+              }
+            }
+          ],
+          "examples": [
+            {
+              "en": "The company hired a new executive to lead the marketing team.",
+              "zh": "公司聘請了一位新主管來帶領行銷團隊。"
+            },
+            {
+              "en": "Our executives meet every Monday to discuss the weekly goals.",
+              "zh": "我們的高階主管每週一開會討論本週目標。"
+            },
+            {
+              "en": "As an executive, she must make quick and careful decisions.",
+              "zh": "身為高階主管，她必須做出快速又謹慎的決定。"
+            }
+          ],
+          "confusable": [
+            {
+              "word": "exclusive",
+              "ipa": "/ɪkˈskluːsɪv/",
+              "diff": "exclusive 是「獨家的、專屬的」；executive 是「高階主管」。兩字開頭 ex- 與字尾 -ive 相同，節奏也相近。",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "The store has exclusive rights to sell this product.",
+                "zh": "這家店擁有這項產品的獨家銷售權。"
+              }
+            },
+            {
+              "word": "director",
+              "ipa": "/dəˈrektər/",
+              "diff": "director 是「董事、部門主管或導演」；executive 泛指高階管理人員。director 常指某個部門或董事會的職位。",
+              "kind": [
+                "meaning"
+              ],
+              "example": {
+                "en": "The marketing director reports to the chief executive officer.",
+                "zh": "行銷總監向執行長報告。"
+              }
+            }
+          ],
+          "similar": [
+            {
+              "word": "manager",
+              "ipa": "/ˈmænɪdʒər/",
+              "diff": "manager 是管理團隊或部門的「經理」，層級通常低於 executive。",
+              "example": {
+                "en": "The store manager will train all the new staff.",
+                "zh": "店經理會訓練所有新進員工。"
+              }
+            },
+            {
+              "phrase": "senior official",
+              "diff": "senior official 是「資深官員」，常用於政府或大型機構；executive 多用於企業。",
+              "example": {
+                "en": "A senior official will announce the new policy tomorrow.",
+                "zh": "一位資深官員明天將宣布新政策。"
+              }
+            }
+          ],
+          "family": [
+            {
+              "w": "director",
+              "pos": "n.",
+              "zh": "董事；主管",
+              "ipa": "/dəˈrektər/",
+              "example": {
+                "en": "The director approved the plan after a short review.",
+                "zh": "主管在簡短審查後核准了計畫。"
+              }
+            },
+            {
+              "w": "president",
+              "pos": "n.",
+              "zh": "總裁；總經理",
+              "ipa": "/ˈprezɪdənt/",
+              "example": {
+                "en": "The president will visit our Singapore office next week.",
+                "zh": "總裁下週會拜訪我們的新加坡辦公室。"
+              }
+            },
+            {
+              "w": "officer",
+              "pos": "n.",
+              "zh": "（公司）高階職員；官員",
+              "ipa": "/ˈɔːfɪsər/",
+              "example": {
+                "en": "The chief financial officer will present the budget today.",
+                "zh": "財務長今天將報告預算。"
+              }
+            }
+          ],
+          "derived": [
+            {
+              "w": "execute",
+              "pos": "v.",
+              "zh": "執行；實施",
+              "ipa": "/ˈeksɪkjuːt/",
+              "link": "execute 是詞幹「執行」；executive 加 -ive，是「負責執行（決策）的人」",
+              "example": {
+                "en": "The team must execute the plan before the end of May.",
+                "zh": "團隊必須在五月底前執行這項計畫。"
+              }
+            },
+            {
+              "w": "execution",
+              "pos": "n.",
+              "zh": "執行；實施",
+              "ipa": "/ˌeksɪˈkjuːʃən/",
+              "link": "execute + -ion，變成名詞，像 action、decision",
+              "example": {
+                "en": "The execution of the new policy will begin in June.",
+                "zh": "新政策將在六月開始實施。"
+              }
+            }
+          ],
+          "pos_uses": [
+            {
+              "pos": "n.",
+              "ipa": "/ɪɡˈzekjətɪv/",
+              "zh": "高階主管",
+              "example": {
+                "en": "An executive from our head office will visit tomorrow.",
+                "zh": "總公司的一位高階主管明天會來訪。"
+              }
+            },
+            {
+              "pos": "adj.",
+              "ipa": "/ɪɡˈzekjətɪv/",
+              "zh": "行政的；高階主管的",
+              "example": {
+                "en": "The executive committee will review the budget on Friday.",
+                "zh": "執行委員會星期五將審查預算。"
+              }
+            }
+          ],
+          "senses": []
         }
       ],
       "prosody": {
@@ -238239,6 +240889,7 @@
               "word": "updated",
               "ipa": "/ʌpˈdeɪtɪd/",
               "diff": "updated 是「更新為最新的」；revised 是「經過修改、訂正的」，不一定是最新資訊。",
+              "zh": "最新的、更新過的",
               "kind": [
                 "meaning"
               ],
@@ -238251,6 +240902,7 @@
               "word": "corrected",
               "ipa": "/kəˈrektɪd/",
               "diff": "corrected 只指改正錯誤；revised 可能是因為需求改變而調整內容。",
+              "zh": "更正過的",
               "kind": [
                 "meaning"
               ],
@@ -238263,6 +240915,7 @@
               "word": "reviewed",
               "ipa": "/rɪˈvjuːd/",
               "diff": "reviewed 是「檢查過、審閱過」，不一定有修改；revised 是「已經改過」。",
+              "zh": "審閱過的",
               "kind": [
                 "spell",
                 "sound"
@@ -238276,6 +240929,7 @@
               "word": "reversed",
               "ipa": "/rɪˈvɜːrst/",
               "diff": "reversed 是「顛倒、撤銷的」；revised 是「修改過的」，兩者拼法與發音很像。",
+              "zh": "顛倒的、被撤銷的",
               "kind": [
                 "spell",
                 "sound"
@@ -238283,6 +240937,33 @@
               "example": {
                 "en": "The reversed decision means we must cancel the order.",
                 "zh": "這項被撤銷的決定表示我們必須取消訂單。"
+              }
+            },
+            {
+              "word": "original",
+              "ipa": "/əˈrɪdʒənəl/",
+              "diff": "original 是最初、未修改的版本；revised 是改過之後的版本，兩者常成對比較。",
+              "zh": "原本的、最初的",
+              "kind": [
+                "antonym"
+              ],
+              "example": {
+                "en": "The revised schedule replaces the original one we sent last week.",
+                "zh": "修訂後的時程取代了我們上週寄出的原始版本。"
+              }
+            },
+            {
+              "word": "advised",
+              "ipa": "/ədˈvaɪzd/",
+              "diff": "advised 是「被建議的、建議了」（advise 的過去式）；revised 是「修改過的」，字形與發音都很接近。",
+              "zh": "建議了、被建議的",
+              "kind": [
+                "spell",
+                "sound"
+              ],
+              "example": {
+                "en": "We were advised to confirm the revised order before Friday.",
+                "zh": "我們被建議在週五前確認修訂後的訂單。"
               }
             }
           ],
@@ -360255,6 +362936,93 @@
             }
           ],
           "senses": []
+        },
+        {
+          "text": "over time",
+          "type": "phrase",
+          "zh": "隨著時間；逐漸地",
+          "en": "slowly, as a long period of time goes by",
+          "note": "文章用它說明嬰兒汽座系統如何一步一步演變，強調的是「長時間下來慢慢改變」的過程，語氣中性，簡報、報告都很常用。",
+          "pattern": "S + 變化動詞（change / grow / improve）+ over time",
+          "grammar_note": "over time 是兩個字的副詞片語，通常放在句尾或句首（句首要加逗號），前面不加 the，也常搭配 change、grow、improve 這類表示變化的動詞。",
+          "examples": [
+            {
+              "tag": "產品",
+              "en": "Car seat designs have changed a lot over time.",
+              "zh": "汽座的設計隨著時間改變了很多。"
+            },
+            {
+              "tag": "業務",
+              "en": "Our sales grew steadily over time after the new campaign.",
+              "zh": "新活動推出後，我們的銷售額隨時間穩定成長。"
+            },
+            {
+              "tag": "會議",
+              "en": "Customer needs change over time, so we update our plan often.",
+              "zh": "客戶需求會隨時間改變，所以我們常更新計畫。"
+            },
+            {
+              "tag": "電子郵件",
+              "en": "The cost of this service may increase over time.",
+              "zh": "這項服務的費用可能會隨時間上漲。"
+            }
+          ],
+          "similar": [
+            {
+              "phrase": "gradually",
+              "ipa": "/ˈɡrædʒuəli/",
+              "diff": "gradually 是單字副詞，強調「一步一步慢慢地」；over time 強調「經過一段長時間」，兩者常可替換。",
+              "example": {
+                "en": "Our market share gradually increased during the past two years.",
+                "zh": "我們的市占率在過去兩年逐漸提高。"
+              }
+            },
+            {
+              "phrase": "with time",
+              "diff": "with time 語氣較口語，常搭配 will，表示「時間久了就會…」；over time 則可描述已發生的變化。",
+              "example": {
+                "en": "With time, new employees learn how our system works.",
+                "zh": "時間久了，新員工就會了解我們的系統如何運作。"
+              }
+            },
+            {
+              "phrase": "eventually",
+              "ipa": "/ɪˈventʃuəli/",
+              "diff": "eventually 強調「最後終於」的結果；over time 強調慢慢變化的過程。",
+              "example": {
+                "en": "The old design was eventually replaced by a simpler one.",
+                "zh": "舊的設計最後被更簡單的設計取代了。"
+              }
+            }
+          ],
+          "confusable": [
+            {
+              "word": "overtime",
+              "ipa": "/ˈoʊvərtaɪm/",
+              "diff": "overtime 寫成一個字，意思是「加班（時間）」；over time 分開寫才是「隨著時間」。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "usage": "overtime 是一個字，可當名詞或副詞（work overtime）；over time 是兩個字的副詞片語。",
+              "example": {
+                "en": "Staff worked overtime to finish the report before Friday.",
+                "zh": "員工加班在星期五前完成了報告。"
+              }
+            },
+            {
+              "phrase": "on time",
+              "diff": "on time 是「準時、不遲到」；over time 是「隨著時間」，兩者都有 time，但意思完全不同。",
+              "kind": [
+                "spell",
+                "meaning"
+              ],
+              "example": {
+                "en": "Please make sure the shipment arrives on time.",
+                "zh": "請確保貨物準時送達。"
+              }
+            }
+          ]
         }
       ],
       "edited": "2026-10-29",
