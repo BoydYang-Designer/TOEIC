@@ -1,0 +1,648 @@
+{
+  "week": 1,
+  "day": 12,
+  "extra_vocab": [
+    {
+      "text": "simplify",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "simple",
+          "cefr": "A2"
+        },
+        {
+          "block": "derived",
+          "w": "simply",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "simplicity",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "simplification",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "reduce",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "improve",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "simple",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "simply",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "streamline",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "phrase": "make easier",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "simplify the process",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "simplify the design",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "simplify the procedure",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "reliability",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "rely",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "reliable",
+          "cefr": "B1+"
+        },
+        {
+          "block": "derived",
+          "w": "reliably",
+          "cefr": "B2+"
+        },
+        {
+          "block": "derived",
+          "w": "unreliable",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "durability",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "performance",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "liability",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "reliance",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "dependability",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "improve reliability",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "product reliability",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reliability test",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "release",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "lock",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "launch",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "relieve",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "word": "unlock",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "disengage",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "release the brake",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "release a new product",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "press release",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "engage",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "engagement",
+          "cefr": "B2+"
+        },
+        {
+          "block": "derived",
+          "w": "disengage",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "operate",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "attach",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "involve",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "employ",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "activate",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "phrase": "lock into place",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "engage the lock",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "engage in",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "engage customers",
+          "cefr": "B2+"
+        }
+      ]
+    },
+    {
+      "text": "cable",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "cabling",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "connector",
+          "cefr": "B2+"
+        },
+        {
+          "block": "family",
+          "w": "plug",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "cabinet",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "capable",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "wire",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "cord",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "control cable",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "power cable",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "network cable",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "alternative",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "alternatively",
+          "cefr": "B2+"
+        },
+        {
+          "block": "derived",
+          "w": "alternate",
+          "cefr": "B2+"
+        },
+        {
+          "block": "family",
+          "w": "choice",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "replacement",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "alternate",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "word": "substitute",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "word": "option",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "alternative approach",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "alternative plan",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "no alternative",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "eliminate",
+      "cefr": "B2+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "elimination",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "remove",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "reduce",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "cut",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "illuminate",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "remove",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "get rid of",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "eliminate errors",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "eliminate the need for",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "eliminate waste",
+          "cefr": "B2+"
+        }
+      ]
+    },
+    {
+      "text": "pressing",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "pressure",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "click",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "hold",
+          "cefr": "A2+"
+        },
+        {
+          "block": "family",
+          "w": "switch",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "impressing",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "pressuring",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "word": "pushing",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "tapping",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "press and hold",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "press release",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "pressing issue",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "normal orientation",
+      "cefr": "B2+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "normal operation",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "default position",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "complicated",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "complicate",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "complication",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "uncomplicated",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "simple",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "confusing",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "difficult",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "completed",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "complex",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "tricky",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "complicated process",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "too complicated",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "more complicated than expected",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "exploring",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "exploration",
+          "cefr": "B2+"
+        },
+        {
+          "block": "derived",
+          "w": "explorer",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "exploratory",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "research",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "examine",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "explain",
+          "cefr": "A2+"
+        },
+        {
+          "block": "confusable",
+          "word": "exploit",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "investigate",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "look into",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "explore options",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "explore new opportunities",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "explore the possibility of",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "worth exploring",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "worthwhile",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "worth considering",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "worth looking into",
+          "cefr": "B2"
+        }
+      ]
+    }
+  ]
+}

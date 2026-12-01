@@ -1,0 +1,728 @@
+{
+ "week": 1,
+ "day": 10,
+ "extra_vocab": [
+  {
+   "text": "activate",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "act",
+     "cefr": "A2"
+    },
+    {
+     "block": "derived",
+     "w": "active",
+     "cefr": "B1"
+    },
+    {
+     "block": "derived",
+     "w": "activity",
+     "cefr": "A2"
+    },
+    {
+     "block": "derived",
+     "w": "activation",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "deactivate",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "launch",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "enable",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "operate",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "trigger",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "active",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "phrase": "turn on",
+     "cefr": "A2"
+    },
+    {
+     "block": "similar",
+     "word": "enable",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "activate an account",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "activate a feature",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "activate the alarm",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "mechanism",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "mechanic",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "mechanical",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "device",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "system",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "component",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "tool",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "mechanic",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "mechanical",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "system",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "device",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "locking mechanism",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "safety mechanism",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "release mechanism",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "align",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "alignment",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "realign",
+     "cefr": "C2"
+    },
+    {
+     "block": "family",
+     "w": "adjust",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "arrange",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "straighten",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "match",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "assign",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "phrase": "line up",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "match",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "align with",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "align the edges",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "be aligned with",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "gravity",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "family",
+     "w": "weight",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "force",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "pressure",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "grave",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "word": "weight",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "force of gravity",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "center of gravity",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "defy gravity",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "disengage",
+   "cefr": "C2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "engage",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "disengagement",
+     "cefr": "C2"
+    },
+    {
+     "block": "family",
+     "w": "engage",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "connect",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "detach",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "unlock",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "engage",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "disagree",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "release",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "detach",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "word": "unlock",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "disengage the lock",
+     "cefr": "C2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "disengage the clutch",
+     "cefr": "C2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "disengage from",
+     "cefr": "C2"
+    }
+   ]
+  },
+  {
+   "text": "reverse",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "reversal",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "reversible",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "opposite",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "backward",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "undo",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "reserve",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "revise",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "opposite",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "the reverse of",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "in reverse order",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "reverse side",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "reverse a decision",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "intended",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "intention",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "intentional",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "intentionally",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "unintended",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "unintentional",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "plan",
+     "cefr": "A2"
+    },
+    {
+     "block": "family",
+     "w": "aim",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "purpose",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "attend",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "pretend",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "intend to + V",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "as intended",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "be intended for",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "intended purpose",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "rear-wheel swiveling",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "confusable",
+     "phrase": "rear-wheel drive",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "phrase": "rear-wheel steering",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "rotating handlebar",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "confusable",
+     "phrase": "rotated handlebar",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "phrase": "adjustable handlebar",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "phrase": "swiveling handlebar",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "flip",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "family",
+     "w": "turn",
+     "cefr": "A2"
+    },
+    {
+     "block": "family",
+     "w": "rotate",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "reverse",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "flap",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "word": "turn over",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "switch",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "flip a switch",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "flip over",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "flip through",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "deactivate",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "active",
+     "cefr": "B1"
+    },
+    {
+     "block": "derived",
+     "w": "activate",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "activation",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "deactivation",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "inactive",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "disable",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "disengage",
+     "cefr": "C2"
+    },
+    {
+     "block": "family",
+     "w": "cancel",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "reactivate",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "word": "disable",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "phrase": "turn off",
+     "cefr": "A2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "deactivate an account",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "deactivate the alarm",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "deactivate a feature",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "activation",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "active",
+     "cefr": "B1"
+    },
+    {
+     "block": "derived",
+     "w": "activate",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "activity",
+     "cefr": "A2"
+    },
+    {
+     "block": "derived",
+     "w": "deactivate",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "reactivate",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "launch",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "setup",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "registration",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "action",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "launch",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "start",
+     "cefr": "A1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "activation code",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "account activation",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "activation process",
+     "cefr": "C1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,490 @@
+{
+ "week": 2,
+ "day": 8,
+ "extra_vocab": [
+  {
+   "text": "attach",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "attachment",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "detach",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "detachable",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "reattach",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "connect",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "fasten",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "join",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "attack",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "attend",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "attach a file",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "attach A to B",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "attached document",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "remove",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "removal",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "removable",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "delete",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "eliminate",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "detach",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "move",
+     "cefr": "A1"
+    },
+    {
+     "block": "confusable",
+     "word": "replace",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "remove A from B",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "remove a stain",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "remove the cover",
+     "cefr": "B1"
+    }
+   ]
+  },
+  {
+   "text": "backrest",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "family",
+     "w": "headrest",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "cushion",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "frame",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "footrest",
+     "cefr": "C2"
+    },
+    {
+     "block": "confusable",
+     "word": "armrest",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "adjustable backrest",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "padded backrest",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "lower the backrest",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "upright",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "family",
+     "w": "vertical",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "straight",
+     "cefr": "A2"
+    },
+    {
+     "block": "family",
+     "w": "flat",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "upset",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "upward",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "upright position",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "stand upright",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "sit upright",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "keep upright",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "crowded",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "overcrowded",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "overcrowding",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "uncrowded",
+     "cefr": "C2"
+    },
+    {
+     "block": "family",
+     "w": "busy",
+     "cefr": "A2"
+    },
+    {
+     "block": "family",
+     "w": "packed",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "congested",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "cloudy",
+     "cefr": "A2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "crowded with",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "crowded streets",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "crowded schedule",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "get crowded",
+     "cefr": "B1"
+    }
+   ]
+  },
+  {
+   "text": "fold",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "unfold",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "foldable",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "folder",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "bend",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "wrap",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "pack",
+     "cefr": "A2"
+    },
+    {
+     "block": "confusable",
+     "word": "hold",
+     "cefr": "A2"
+    },
+    {
+     "block": "confusable",
+     "word": "fall",
+     "cefr": "A2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "fold up",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "fold in half",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "folding chair",
+     "cefr": "B1"
+    }
+   ]
+  },
+  {
+   "text": "guide",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "guidance",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "guidebook",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "manual",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "instruction",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "guard",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "user guide",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "tour guide",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "guide someone through",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "lower",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "low",
+     "cefr": "A1"
+    },
+    {
+     "block": "family",
+     "w": "reduce",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "decrease",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "low",
+     "cefr": "A1"
+    },
+    {
+     "block": "similar",
+     "word": "reduce",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "drop",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "lower the price",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "lower costs",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "lower the volume",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "lower the risk",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "vertical",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "vertically",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "horizontal",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "upright",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "vertical line",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "vertical position",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "vertical axis",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "off vertical",
+     "cefr": "C1"
+    }
+   ]
+  }
+ ]
+}

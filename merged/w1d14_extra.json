@@ -1,0 +1,418 @@
+{
+ "week": 1,
+ "day": 14,
+ "extra_vocab": [
+  {
+   "text": "accidentally",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "accident",
+     "cefr": "A2"
+    },
+    {
+     "block": "derived",
+     "w": "accidental",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "mistakenly",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "unexpectedly",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "incidentally",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "occasionally",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "unexpectedly",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "phrase": "by accident",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "word": "unintentionally",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "accidentally delete",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "accidentally press",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "accidentally send",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "manual",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "manually",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "automatic",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "handbook",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "annual",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "manufacture",
+     "cefr": "B2"
+    },
+    {
+     "block": "similar",
+     "phrase": "by hand",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "hands-on",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "manual labor",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "manual adjustment",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "user manual",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "apply",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "application",
+     "cefr": "B1"
+    },
+    {
+     "block": "derived",
+     "w": "applicant",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "applicable",
+     "cefr": "C1"
+    },
+    {
+     "block": "derived",
+     "w": "appliance",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "request",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "submit",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "supply",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "reply",
+     "cefr": "A2"
+    },
+    {
+     "block": "similar",
+     "word": "exert",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "word": "use",
+     "cefr": "A1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "apply force",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "apply for",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "apply a discount",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "recommend",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "recommendation",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "propose",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "option",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "commend",
+     "cefr": "C2"
+    },
+    {
+     "block": "similar",
+     "word": "suggest",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "word": "advise",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "highly recommend",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "recommend a solution",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "recommend that",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "quality",
+   "cefr": "B1",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "qualify",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "qualification",
+     "cefr": "B2"
+    },
+    {
+     "block": "derived",
+     "w": "qualitative",
+     "cefr": "C1"
+    },
+    {
+     "block": "family",
+     "w": "grade",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "defect",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "quantity",
+     "cefr": "B2"
+    },
+    {
+     "block": "confusable",
+     "word": "qualify",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "quality control",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "high-quality",
+     "cefr": "B1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "quality assurance",
+     "cefr": "C1"
+    }
+   ]
+  },
+  {
+   "text": "require",
+   "cefr": "B2",
+   "level_set": [
+    {
+     "block": "derived",
+     "w": "requirement",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "demand",
+     "cefr": "B2"
+    },
+    {
+     "block": "family",
+     "w": "mandatory",
+     "cefr": "C1"
+    },
+    {
+     "block": "confusable",
+     "word": "request",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "acquire",
+     "cefr": "C1"
+    },
+    {
+     "block": "similar",
+     "word": "need",
+     "cefr": "A2"
+    },
+    {
+     "block": "similar",
+     "phrase": "call for",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "require approval",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "be required to",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "as required",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "text": "soft-lock",
+   "cefr": "C1",
+   "level_set": [
+    {
+     "block": "family",
+     "w": "lock",
+     "cefr": "B1"
+    },
+    {
+     "block": "family",
+     "w": "latch",
+     "cefr": "C2"
+    },
+    {
+     "block": "family",
+     "w": "brake",
+     "cefr": "B1"
+    },
+    {
+     "block": "confusable",
+     "word": "block",
+     "cefr": "B1"
+    },
+    {
+     "block": "similar",
+     "phrase": "latch",
+     "cefr": "C2"
+    },
+    {
+     "block": "similar",
+     "phrase": "temporary lock",
+     "cefr": "B2"
+    },
+    {
+     "block": "collocations",
+     "phrase": "soft-lock mechanism",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "add a soft-lock",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "release the soft-lock",
+     "cefr": "C1"
+    },
+    {
+     "block": "collocations",
+     "phrase": "soft-lock feature",
+     "cefr": "C1"
+    }
+   ]
+  }
+ ]
+}

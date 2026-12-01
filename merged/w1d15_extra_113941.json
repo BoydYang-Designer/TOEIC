@@ -1,0 +1,478 @@
+{
+  "week": 1,
+  "day": 15,
+  "extra_vocab": [
+    {
+      "text": "electric",
+      "cefr": "A2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "electrical",
+          "cefr": "B1+"
+        },
+        {
+          "block": "derived",
+          "w": "electrically",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "electricity",
+          "cefr": "A2"
+        },
+        {
+          "block": "derived",
+          "w": "electrician",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "power",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "battery",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "electrical",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "electronic",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "electric power",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "electric car",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "electric bill",
+          "cefr": "B1"
+        }
+      ]
+    },
+    {
+      "text": "magnitude",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "scale",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "extent",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "magnet",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "word": "scale",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "size",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "the magnitude of the problem",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "of great magnitude",
+          "cefr": "C2"
+        }
+      ]
+    },
+    {
+      "text": "magnetic force",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "magnetic field",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "magnetic pull",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "phrase": "magnetism",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "back and forth",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "similar",
+          "phrase": "repeatedly",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "in both directions",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "matching poles",
+      "cefr": "B2+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "opposite poles",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "same poles",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "like poles",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "repellent",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "repel",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "coating",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "protect",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "repulsive",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "resistant",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "insect repellent",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "water-repellent",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "Aggressive",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "aggressively",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "aggression",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "competitive",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "ambitious",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "active",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "word": "assertive",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "pushy",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "aggressive marketing",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "aggressive pricing",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "aggressive target",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "tactics",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "tactical",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "technique",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "method",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "tact",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "strategy",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "approach",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "sales tactics",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "change tactics",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "delaying tactics",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "repeal",
+      "cefr": "C2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "regulation",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "law",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "repel",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "appeal",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "cancel",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "word": "abolish",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "repeal a law",
+          "cefr": "C2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "repeal a ban",
+          "cefr": "C2"
+        }
+      ]
+    },
+    {
+      "text": "expel",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "expulsion",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "remove",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "release",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "expand",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "dismiss",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "expel someone from",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "expel air",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "pole",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "polar",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "magnet",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "field",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "poll",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "post",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "rod",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "north pole",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "flag pole",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "utility pole",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "drive away",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "turn away",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "phrase": "drive off",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "phrase": "scare away",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "repel",
+          "cefr": "C1"
+        }
+      ]
+    }
+  ]
+}

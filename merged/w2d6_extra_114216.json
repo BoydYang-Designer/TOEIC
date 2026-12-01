@@ -1,0 +1,313 @@
+{
+  "week": 2,
+  "day": 6,
+  "extra_vocab": [
+    {
+      "text": "overdue",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "due",
+          "cefr": "B1+"
+        },
+        {
+          "block": "derived",
+          "w": "undue",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "due",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "deadline",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "payment",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "late",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "delayed",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "overdue payment",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "overdue invoice",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "long overdue",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "overdue account",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "verify",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "verification",
+          "cefr": "B2+"
+        },
+        {
+          "block": "derived",
+          "w": "verifiable",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "unverified",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "confirm",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "accurate",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "confirm",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "verify information",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "verify your identity",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "verify an address",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "verify a payment",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "cash flow",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "profit",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "cash balance",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "forecast",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "forecaster",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "budget",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "trend",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "estimate",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "broadcast",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "prediction",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "projection",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "sales forecast",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "weather forecast",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "revise the forecast",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "an accurate forecast",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "amount",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "balance",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "payment",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "number",
+          "cefr": "A1"
+        },
+        {
+          "block": "similar",
+          "word": "sum",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "total",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "total amount",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "amount due",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a large amount of",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "amount to",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "payment status",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "payment terms",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "phrase": "payment method",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "status of the payment",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "payment update",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "sales forecast",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "sales target",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "sales figures",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "sales projection",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "phrase": "revenue forecast",
+          "cefr": "B2+"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "week": 1,
+  "day": 11,
+  "extra_vocab": [
+    {
+      "text": "patent",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "license",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "invention",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "copyright",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "trademark",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "apply for a patent",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "patent infringement",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "patent holder",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "patent pending",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "patent team",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "from a patent perspective",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "work around",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "work out",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "phrase": "work on",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "get around",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "avoid",
+          "cefr": "B1"
+        }
+      ]
+    },
+    {
+      "text": "review",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "reviewer",
+          "cefr": "B2+"
+        },
+        {
+          "block": "family",
+          "w": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "inspect",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "audit",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "preview",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "revise",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "go over",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "examine",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "review a contract",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "performance review",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "under review",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "review process",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "evaluate",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "evaluation",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "evaluator",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "analyze",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "measure",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "estimate",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "elevate",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "assess",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "look into",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "evaluate performance",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "evaluate options",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "evaluate the results",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "evaluate a proposal",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "confident",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "confidence",
+          "cefr": "B1+"
+        },
+        {
+          "block": "derived",
+          "w": "overconfident",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "confidential",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "reliable",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "positive",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "trust",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "confidential",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "sure",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "word": "certain",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "feel confident about",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "confident in",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "confident that",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reasonably confident",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "arrange",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "arrangement",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "rearrange",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "plan",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "schedule",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "book",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "prepare",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "rearrange",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "set up",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "word": "organize",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "arrange a meeting",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "arrange for ... to V",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "arrange a visit",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "arrange transportation",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "approach",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "approachable",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "solution",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "process",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "approve",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "method",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "word": "strategy",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a new approach",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "take a ... approach",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "approach to",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a different approach",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "arrange for",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "arrange",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "set up",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "organize",
+          "cefr": "B1"
+        }
+      ]
+    },
+    {
+      "text": "patent risks",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "patent rights",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "phrase": "legal risks",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "trade fair",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "fair trade",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "trade show",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "exhibition",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "competitor",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "compete",
+          "cefr": "B1+"
+        },
+        {
+          "block": "derived",
+          "w": "competition",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "competitive",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "competitively",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "opponent",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "competition",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "competent",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "rival",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "main competitor",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "direct competitor",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "stay ahead of competitors",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "infringement",
+      "cefr": "C2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "infringe",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "lawsuit",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "license",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "violation",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "breach",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "patent infringement",
+          "cefr": "C2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "infringement claim",
+          "cefr": "C2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "risk of infringement",
+          "cefr": "C2"
+        }
+      ]
+    }
+  ]
+}

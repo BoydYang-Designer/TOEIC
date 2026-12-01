@@ -1,0 +1,495 @@
+{
+  "week": 2,
+  "day": 11,
+  "extra_vocab": [
+    {
+      "text": "functional",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "function",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "functionally",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "functionality",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "useful",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "practical",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "reliable",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "word": "working",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "fully functional",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "functional design",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "functional requirements",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "feasible",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "feasibility",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "feasibly",
+          "cefr": "C2"
+        },
+        {
+          "block": "derived",
+          "w": "unfeasible",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "realistic",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "affordable",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "achievable",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "word": "possible",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "word": "workable",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "technically feasible",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "financially feasible",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "feasible plan",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "validate",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "valid",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "validation",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "validity",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "invalid",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "approve",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "valid",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "evaluate",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "verify",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "word": "confirm",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "validate a design",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "validate the results",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "validate data",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "timeline",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "milestone",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "delay",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "deadline",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "schedule",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "time frame",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "project timeline",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "tight timeline",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "set a timeline",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "extend the timeline",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "follow-up",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "update",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "reminder",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "following",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "next",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "word": "further",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "follow-up meeting",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "follow-up email",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "follow-up call",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "follow-up question",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "progress",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "progressive",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "progression",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "progressively",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "advance",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "growth",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "status",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "process",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "word": "improvement",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "development",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "make progress",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "progress report",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "in progress",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "track progress",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "available",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "availability",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "unavailable",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "ready",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "free",
+          "cefr": "A1"
+        },
+        {
+          "block": "confusable",
+          "word": "unable",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "accessible",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "available for",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "available upon request",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "make available",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "currently available",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "reach out",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "reach",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "phrase": "get in touch",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "contact",
+          "cefr": "A2"
+        }
+      ]
+    },
+    {
+      "text": "internally",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "internal",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "externally",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "inside",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "internationally",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "in-house",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "discuss internally",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "review internally",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "handle internally",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "internally developed",
+          "cefr": "C1"
+        }
+      ]
+    }
+  ]
+}

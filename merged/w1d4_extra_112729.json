@@ -1,0 +1,364 @@
+{
+  "week": 1,
+  "day": 4,
+  "extra_vocab": [
+    {
+      "text": "shipment",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "ship",
+          "cefr": "B1+"
+        },
+        {
+          "block": "derived",
+          "w": "shipper",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "shipping",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "ship",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "shipping",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "delivery",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "track a shipment",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a delayed shipment",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "incoming shipment",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "supplier",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "supply",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "resupply",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "oversupply",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "supply",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "supplies",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "vendor",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reliable supplier",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "contact the supplier",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "change suppliers",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "out of stock",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "out of order",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "sold out",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "in stock",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "assembly",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "assemble",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "reassemble",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "disassemble",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "assemble",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "assembled",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "assemble",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "assembly line",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "assembly instructions",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "final assembly",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "inspect",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "inspection",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "inspector",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "reinspect",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "inspection",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "inspector",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "check",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "inspect the goods",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "inspect something for damage",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "inspect carefully",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "against",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "check",
+          "cefr": "A2+"
+        },
+        {
+          "block": "family",
+          "w": "compare",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "protect",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "for",
+          "cefr": "A1"
+        },
+        {
+          "block": "confusable",
+          "word": "with",
+          "cefr": "A1"
+        },
+        {
+          "block": "confusable",
+          "word": "versus",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "check against",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "compare against",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "protect against",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "against company policy",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "race against time",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "remaining",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "remainder",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "remain",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "remainder",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "rest",
+          "cefr": "A2+"
+        },
+        {
+          "block": "confusable",
+          "word": "left",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "the remaining items",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "remaining balance",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "remaining stock",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "race against time",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "run out of time",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "rush",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "beat the clock",
+          "cefr": "B2+"
+        },
+        {
+          "block": "similar",
+          "phrase": "under time pressure",
+          "cefr": "B2"
+        }
+      ]
+    }
+  ]
+}

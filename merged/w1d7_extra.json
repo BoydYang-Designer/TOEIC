@@ -1,0 +1,608 @@
+{
+  "week": 1,
+  "day": 7,
+  "extra_vocab": [
+    {
+      "text": "allocate",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "allocation",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "reallocate",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "allocation",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "budget",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "resource",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "assign",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "assign",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "distribute",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "allocate funds",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "allocate resources",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "allocate time",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "be allocated to",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "obtain",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "obtainable",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "unobtainable",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "obtainable",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "approval",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "permission",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "acquire",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "get",
+          "cefr": "A1"
+        },
+        {
+          "block": "confusable",
+          "word": "acquire",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "obtain approval",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "obtain permission",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "obtain information",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "obtain a license",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "order status",
+      "cefr": "B1",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "order number",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "order tracking",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "shipping status",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "online portal",
+      "cefr": "B2+",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "online store",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "customer portal",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "phrase": "mobile app",
+          "cefr": "A2"
+        }
+      ]
+    },
+    {
+      "text": "call volume",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "word": "volume（音量）",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "number of calls",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "phrase": "workload",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "real-time",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "instant",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "instantly",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "update",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "live",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "on time",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "live",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "real-time data",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "real-time updates",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "real-time tracking",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "in real time",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "track",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "tracker",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "tracking",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "tracking",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "monitor",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "progress",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "trace",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "monitor",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "track a package",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "tracking number",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "track expenses",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "keep track of",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "reduction",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "reduce",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "reduce",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "reduced",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "decrease",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "decrease",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "discount",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a reduction in",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "cost reduction",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "price reduction",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a significant reduction",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "approval",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "approve",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "approved",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "disapprove",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "disapproval",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "agreement",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "signature",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "approve",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "proof",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "permission",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "authorization",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "obtain approval",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "seek approval",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "pending approval",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "written approval",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "give final approval",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "estimate",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "estimation",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "underestimate",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "overestimate",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "quote",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "budget",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "figure",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "evaluate",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "forecast",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "calculate",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "estimate the cost",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "be estimated to",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "rough estimate",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "cost estimate",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "proposal",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "propose",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "proposed",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "budget",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "contract",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "purpose",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "suggestion",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "plan",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "submit a proposal",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "accept a proposal",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reject a proposal",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a proposal for",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "marketing campaign",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "marketing strategy",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "advertising campaign",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "promotional campaign",
+          "cefr": "C1"
+        }
+      ]
+    }
+  ]
+}

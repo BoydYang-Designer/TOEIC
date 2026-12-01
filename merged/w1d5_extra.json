@@ -1,0 +1,388 @@
+{
+  "week": 1,
+  "day": 5,
+  "extra_vocab": [
+    {
+      "text": "replacement",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "replace",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "replaceable",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "replace",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "refund",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "damaged",
+          "cefr": "B1+"
+        },
+        {
+          "block": "family",
+          "w": "warranty",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "replaceable",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "refund",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "substitute",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "alternative",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "send a replacement",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "replacement part",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "free replacement",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "replacement cost",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "replacement service",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "find a replacement",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "promotion",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "promote",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "promotional",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "promote",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "promotional",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "discount",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "run a promotion",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "promotion code",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "sales promotion",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "receive a promotion",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "crack",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "family",
+          "w": "cracked",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "break",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "break",
+          "cefr": "A2"
+        },
+        {
+          "block": "confusable",
+          "word": "scratch",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a crack in",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "a cracked screen",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "crack under pressure",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "label",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "mislabel",
+          "cefr": "C2"
+        },
+        {
+          "block": "derived",
+          "w": "relabel",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "labeled",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "labeling",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "tag",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "sticker",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "shipping label",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "read the label",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "price label",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "authorized",
+      "cefr": "B2+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "author",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "authority",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "authorization",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "unauthorized",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "authorize",
+          "cefr": "B2+"
+        },
+        {
+          "block": "family",
+          "w": "authorization",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "unauthorized",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "official",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "approved",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "authorized dealer",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "authorized personnel",
+          "cefr": "B2+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "authorized to + V",
+          "cefr": "B2+"
+        }
+      ]
+    },
+    {
+      "text": "damaged",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "undamaged",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "damage",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "damaging",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "undamaged",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "defective",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "broken",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "damaged goods",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "arrive damaged",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "report damaged items",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "damage to",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "at no cost",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "at cost",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "phrase": "at low cost",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "phrase": "free of charge",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "for free",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "phrase": "complimentary",
+          "cefr": "C1"
+        }
+      ]
+    }
+  ]
+}

@@ -605,7 +605,7 @@ function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致
           <button onclick="dnOpenMark('${m.id}')" class="text-base font-bold text-left break-words underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(full && m.text.length > 80 ? m.text.slice(0, 80) + '…' : m.text)}</button>${pos}
           <span class="ml-1 align-middle text-[0.625rem] rounded px-1.5 py-0.5 ${DNTC[m.type]}">${DNT[m.type]}</span>${m.own ? '<span class="ml-1 align-middle text-[0.625rem] rounded px-1.5 py-0.5 bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">複習用</span>' : ''}${sp}
         </div>
-        <button onclick="vplay('${m.qid}', this.dataset.w, '', this.dataset.w)" data-w="${esc(m.text)}" data-vq="${m.qid}" data-vw="${esc(m.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0">🔊</button>
+        <button onclick="vplay('${m.qid}', this.dataset.w, '', this.dataset.w)" data-w="${esc(m.text)}" data-vq="${m.qid}" data-vw="${esc(m.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0">🔊</button>${dnLvSlot(e)}
       </div>
       ${body}
     </div>
@@ -810,6 +810,10 @@ const dnCfOk = c => Object.prototype.hasOwnProperty.call(DN_CEFR, String(c || ''
 function dnCefr(o) { // 這個字（或延伸字）自己的 CEFR 小標籤；沒標就不顯示
   const c = o && typeof o === 'object' ? String(o.cefr || '').trim() : '';
   return dnCfOk(c) ? ` <span class="inline-block text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 align-middle ${lvColor(DN_CEFR[c])}" title="這個字本身的預估難度（CEFR），不是文章的程度">${esc(c)}</span>` : '';
+}
+function dnLvSlot(o) { // 卡片標題列右側的單字等級（取代原本的練習分數）；沒有等級就回傳空字串
+  const s = dnCefr(o).trim();
+  return s ? `<span class="dn-lv">${s}</span>` : '';
 }
 const DN_LV_BLOCKS = [['derived', ['w'], '衍生字 derived'], ['family', ['w'], '相關字 family'], ['confusable', ['word', 'phrase'], '易混淆 confusable'], ['similar', ['phrase', 'word'], '近義片語 similar'], ['collocations', ['phrase', 'p'], '常用搭配 collocations']];
 const DN_LV_SIZE = 12; // 補評等級的提示詞，每批幾個詞條

@@ -1,0 +1,489 @@
+{
+  "week": 3,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "malfunction",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "function",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "functional",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "failure",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "defect",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "repair",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "breakdown",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "failure",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "equipment malfunction",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "technical malfunction",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "cause a malfunction",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "report a malfunction",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "faulty",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "fault",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "faultless",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "defective",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "replace",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "inspection",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "defective",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "broken",
+          "cefr": "A2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "faulty equipment",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "faulty wiring",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "faulty part",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "faulty product",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "unavailable",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "available",
+          "cefr": "B1"
+        },
+        {
+          "block": "derived",
+          "w": "availability",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "unavailability",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "available",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "availability",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "access",
+          "cefr": "B1+"
+        },
+        {
+          "block": "confusable",
+          "word": "unable",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "out of stock",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "temporarily unavailable",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "remain unavailable",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "currently unavailable",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "become unavailable",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "reserve",
+      "cefr": "B1+",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "reservation",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "booking",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "availability",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "preserve",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "deserve",
+          "cefr": "B2"
+        },
+        {
+          "block": "similar",
+          "word": "book",
+          "cefr": "A2"
+        },
+        {
+          "block": "similar",
+          "phrase": "set aside",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reserve a table",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reserve a room",
+          "cefr": "B1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reserve the right to",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "reserved seat",
+          "cefr": "B1+"
+        }
+      ]
+    },
+    {
+      "text": "provided that",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "confusable",
+          "phrase": "unless",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "phrase": "as long as",
+          "cefr": "B1+"
+        },
+        {
+          "block": "similar",
+          "phrase": "on the condition that",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "tentative",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "tentatively",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "pending",
+          "cefr": "C1"
+        },
+        {
+          "block": "family",
+          "w": "confirm",
+          "cefr": "B1"
+        },
+        {
+          "block": "confusable",
+          "word": "attentive",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "provisional",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "word": "temporary",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "tentative schedule",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "tentative agreement",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "tentative booking",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "tentative plan",
+          "cefr": "C1"
+        }
+      ]
+    },
+    {
+      "text": "determined",
+      "cefr": "B2",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "determination",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "undetermined",
+          "cefr": "C2"
+        },
+        {
+          "block": "derived",
+          "w": "predetermined",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "decide",
+          "cefr": "A2"
+        },
+        {
+          "block": "family",
+          "w": "conclude",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "identify",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "assess",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "detect",
+          "cefr": "C1"
+        },
+        {
+          "block": "confusable",
+          "word": "deter",
+          "cefr": "C2"
+        },
+        {
+          "block": "similar",
+          "word": "find out",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "establish",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "determine the cause",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "determine whether + 子句",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "be determined by + N",
+          "cefr": "B2"
+        },
+        {
+          "block": "collocations",
+          "phrase": "determine the cost",
+          "cefr": "B2"
+        }
+      ]
+    },
+    {
+      "text": "object",
+      "cefr": "C1",
+      "level_set": [
+        {
+          "block": "derived",
+          "w": "objection",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "objective",
+          "cefr": "B2"
+        },
+        {
+          "block": "derived",
+          "w": "objectively",
+          "cefr": "C1"
+        },
+        {
+          "block": "derived",
+          "w": "objectionable",
+          "cefr": "C2"
+        },
+        {
+          "block": "family",
+          "w": "protest",
+          "cefr": "B2"
+        },
+        {
+          "block": "family",
+          "w": "complain",
+          "cefr": "B1"
+        },
+        {
+          "block": "family",
+          "w": "approve",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "reject",
+          "cefr": "B2"
+        },
+        {
+          "block": "confusable",
+          "word": "subject",
+          "cefr": "B1"
+        },
+        {
+          "block": "similar",
+          "word": "oppose",
+          "cefr": "C1"
+        },
+        {
+          "block": "similar",
+          "phrase": "disagree with",
+          "cefr": "B1+"
+        },
+        {
+          "block": "collocations",
+          "phrase": "object to + N / V-ing",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "if you don't object",
+          "cefr": "C1"
+        },
+        {
+          "block": "collocations",
+          "phrase": "object strongly",
+          "cefr": "C1"
+        }
+      ]
+    }
+  ]
+}
