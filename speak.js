@@ -175,22 +175,45 @@ function skNumMergeIx(ws) { // 回傳 [{t, ix}]：t＝合併後的字，ix＝它
   return out;
 }
 const skNumMerge = ws => skNumMergeIx(ws).map(o => o.t);
-/* 評分寬嚴（S.spkLevel）：strict＝每個字都要一樣（預設）；loose＝相近的字（單複數、時態、差一個字母）算對，漏念 a／an／the／of／to 不扣分 */
-const SK_SKIP = new Set(['a', 'an', 'the', 'of', 'to']);
-const skLoose = () => false; // 固定嚴格評分
-const skStem = w => w.replace(/(ing|ed|es|s|d)$/, '');
-function skLev(a, b) { // 編輯距離（只在 ≤1 時有意義，其餘回傳 2）
-  if (Math.abs(a.length - b.length) > 1) return 2;
-  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
-  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) ? 1 : 2;
-  const [l, sh] = a.length > b.length ? [a, b] : [b, a]; return l.slice(i + 1) === sh.slice(i) ? 1 : 2;
+/* 同音字：音標（IPA）完全相同的不同拼法，評分時視為同一個字（board／bored 都是 /bɔːrd/）
+   音標從 DATA 與 LIB 的 vocab、extra_vocab（含 forms／senses／pos_uses 等）自動收集；
+   同一個字有兩種以上音標（read、record）整個排除；只認單字，片語不處理。 */
+let SK_HM = null, SK_HM_SIG = '';
+function skHomoBuild() {
+  const D = (typeof DATA !== 'undefined' ? DATA : []).concat(typeof LIB !== 'undefined' && LIB ? [LIB] : []);
+  const sig = D.length + ':' + D.reduce((n, x) => n + (x.vocab || []).length + (x.extra_vocab || []).length, 0);
+  if (SK_HM && sig === SK_HM_SIG) return;
+  const ipas = new Map(); // 單字 → Set(音標)
+  const add = (w, ipa) => {
+    ipa = String(ipa || '').replace(/[\/\s]/g, ''); if (!ipa) return;
+    const k = skRaw(String(w || '')); if (k.length !== 1) return; // 只收單字，並用評分同一套正規化
+    (ipas.get(k[0]) || ipas.set(k[0], new Set()).get(k[0])).add(ipa);
+  };
+  const walk = (o, d) => {
+    if (!o || typeof o !== 'object' || d > 5) return;
+    if (Array.isArray(o)) { o.forEach(v => walk(v, d + 1)); return; }
+    if (o.ipa) add(o.w || o.word || o.phrase || o.text, o.ipa);
+    for (const k in o) if (o[k] && typeof o[k] === 'object') walk(o[k], d + 1);
+  };
+  D.forEach(x => {
+    (x.vocab || []).forEach(v => v && add(v.word, v.ipa));
+    (x.extra_vocab || []).forEach(e => {
+      if (!e || typeof e !== 'object') return;
+      walk(e, 0);
+      const base = e.lemma || e.text || e.word; // senses／pos_uses 的音標屬於原形
+      ['senses', 'pos_uses'].forEach(f => (e[f] || []).forEach(o => o && o.ipa && add(o.w || base, o.ipa)));
+    });
+  });
+  const by = new Map(); // 音標 → [單字]（只收「只有一種音標」的字）
+  ipas.forEach((st, w) => { if (st.size !== 1) return; const p = [...st][0]; (by.get(p) || by.set(p, []).get(p)).push(w); });
+  const m = new Map();
+  by.forEach(ws => { if (ws.length < 2) return; ws.sort(); ws.forEach(w => m.set(w, ws[0])); });
+  SK_HM = m; SK_HM_SIG = sig;
 }
-function skEq(h, t, loose) {
+function skEq(h, t) {
   if (h === t) return true;
-  if (!loose || /\d/.test(h + t)) return false; // 數字一定要一樣
-  const sh = skStem(h), st = skStem(t);
-  if (sh === st && sh.length >= 3) return true;
-  return Math.min(h.length, t.length) >= 5 && skLev(h, t) <= 1;
+  const M = SK_HM; if (!M) return false;
+  const a = M.get(h); return a !== undefined && a === M.get(t);
 }
 function skDigRun(arr, own) { // 相鄰的純數字字合併；own（可省略）跟著合併
   const A = [], O = [], D = t => /^\d+$/.test(t);
@@ -202,7 +225,7 @@ function skDigRun(arr, own) { // 相鄰的純數字字合併；own（可省略�
 }
 /* sents：[{t}]；heard：辨識到的整段文字。回傳 {pct, sents:[{pct, words:[{w, ok}]}]} */
 function skCompare(sents, heard) {
-  const loose = skLoose();
+  skHomoBuild();
   const H = skToks(heard), T = [], own = [];
   const disp = sents.map(s => { // 說話者標籤的字 k＝[]：不參與比對，也不扣分
     const out = [];
@@ -234,14 +257,13 @@ function skCompare(sents, heard) {
   const m = H.length, n = T.length, hit = new Array(n).fill(false), pairs = [];
   if (m && n) {
     const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
-    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = skEq(H[i - 1], T[j - 1], loose) ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = skEq(H[i - 1], T[j - 1]) ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
     let i = m, j = n;
     while (i > 0 && j > 0) {
-      if (skEq(H[i - 1], T[j - 1], loose)) { hit[j - 1] = true; pairs.push([i - 1, j - 1]); i--; j--; }
+      if (skEq(H[i - 1], T[j - 1])) { hit[j - 1] = true; pairs.push([i - 1, j - 1]); i--; j--; }
       else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--;
     }
   }
-  if (loose) T.forEach((t, j) => { if (!hit[j] && SK_SKIP.has(t)) hit[j] = true; });
   const okc = disp.map(ws => ws.map(() => 0));
   own.forEach((os, j) => { if (hit[j]) os.forEach(([si, wi]) => okc[si][wi]++); });
   let totAll = 0, okAll = 0;
@@ -256,7 +278,7 @@ function skCompare(sents, heard) {
   const diff = [], tShow = j => { const o = own[j] && own[j][0]; return o ? disp[o[0]][o[1]].w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '') || disp[o[0]][o[1]].w : T[j]; };
   const walk = (hEnd, tEnd, hs, ts) => {
     for (let a = hs; a < hEnd; a++) diff.push({ t: H[a], k: 'bad' });
-    for (let b = ts; b < tEnd; b++) if (!(loose && SK_SKIP.has(T[b]))) diff.push({ t: tShow(b), k: 'miss' });
+    for (let b = ts; b < tEnd; b++) diff.push({ t: tShow(b), k: 'miss' });
   };
   let hp = 0, tp = 0;
   pairs.reverse().forEach(([pi, pj]) => { walk(pi, pj, hp, tp); diff.push({ t: H[pi], k: 'ok' }); hp = pi + 1; tp = pj + 1; });
@@ -468,26 +490,25 @@ function skLiveInit() {
 }
 function skLiveAlign(heard) {
   const L = SK.lv; if (!L) return;
-  const loose = skLoose(), T = L.T, n = T.length, W = 6, H = skDigRun(skToks(heard))[0], st = new Array(n).fill(0), hm = new Array(H.length).fill(0), hsi = new Array(H.length).fill(-1);
-  const triv = t => loose && SK_SKIP.has(t);
+  skHomoBuild(); const T = L.T, n = T.length, W = 6, H = skDigRun(skToks(heard))[0], st = new Array(n).fill(0), hm = new Array(H.length).fill(0), hsi = new Array(H.length).fill(-1);
   let p = 0;
   for (let i = 0; i < H.length && p < n; i++) {
     let q = -1, adv = 1, hs = 1;
     for (let j = p; j < Math.min(n, p + W); j++) {
       let m = 0;
-      if (skEq(H[i], T[j], loose)) m = 1;
+      if (skEq(H[i], T[j])) m = 1;
       else if (j + 1 < n && !/\d/.test(T[j] + T[j + 1]) && H[i] === T[j] + T[j + 1]) m = 2; // 文稿 check in／聽到 checkin
       else if (i + 1 < H.length && !/\d/.test(H[i] + H[i + 1]) && H[i] + H[i + 1] === T[j]) { m = 1; hs = 2; } // 文稿 email／聽到 e mail
       if (!m) continue;
-      let skipped = 0; for (let u = p; u < j; u++) if (!triv(T[u])) skipped++;
+      let skipped = 0; for (let u = p; u < j; u++) skipped++;
       if (skipped >= 2) { // 一次跳過兩個以上的字：要下一個聽到的字也對得上才算（避免辨識亂冒一個常見字就整段跳過去）
-        const nx = H[i + hs]; if (!(nx && (skEq(nx, T[j + m], loose) || (T[j + m + 1] != null && skEq(nx, T[j + m + 1], loose))))) { hs = 1; continue; }
+        const nx = H[i + hs]; if (!(nx && (skEq(nx, T[j + m]) || (T[j + m + 1] != null && skEq(nx, T[j + m + 1]))))) { hs = 1; continue; }
       }
       q = j; adv = m; break;
     }
     if (q < 0) continue;
     { const sj = L.own[q] && L.own[q][0] ? L.own[q][0][0] : -1; hm[i] = 1; hsi[i] = sj; if (hs === 2) { hm[i + 1] = 1; hsi[i + 1] = sj; } } // 你念的這個字有對上文稿，且對到第 sj 句
-    for (let u = p; u < q; u++) st[u] = triv(T[u]) ? 1 : 2;
+    for (let u = p; u < q; u++) st[u] = 2;
     for (let u = q; u < q + adv; u++) st[u] = 1;
     p = q + adv; i += hs - 1;
   }
@@ -1143,12 +1164,6 @@ function skFinish(tk) {
 }
 
 /* ================= 操作 ================= */
-function skLevel(v) { // 切換評分寬嚴；已錄的結果依新標準重新計分（「最佳」紀錄不動）
-  S.spkLevel = v; save();
-  Object.keys(SK.res || {}).forEach(i => { const r = SK.res[i]; if (r && r.sup && r.heard && SK.sents[i]) { const c = skCompare([SK.sents[i]], r.heard); r.pct = c.pct; r.words = c.sents[0].words; r.diff = c.diff; } });
-  const w = SK.wres; if (w && w.sup && w.heard) { w.c = skCompare(SK.sents, w.heard); w.pct = w.c.pct; }
-  skRender();
-}
 /* 沒按「儲存」的錄音：換句、換模式、離開時自動丟掉（釋放 blob 記憶體） */
 function skDrop(m) {
   if (m === 'sent') { Object.values(SK.res || {}).forEach(r => { if (r && r.url) try { URL.revokeObjectURL(r.url); } catch (e) {} }); SK.res = {}; }

@@ -100,6 +100,39 @@ function qzGlobalWords() {
   const m = new Map(); DATA.forEach(x => qzWords(x).forEach(o => { const k = o.w.toLowerCase(); if (!m.has(k)) m.set(k, o); }));
   QZ_GW = { n, a: [...m.values()] }; return QZ_GW.a;
 }
+/* ---------- 選項中文：答完題後，每個英文選項下方顯示中文意思 ----------
+   字典從資料自動收集：vocab、extra_vocab 的 text／forms／derived／family／similar／confusable／collocations 與各例句（en → zh）。
+   先查本篇、再查全部文章；主要字（vocab、text）優先於附屬欄位。查不到就不顯示（詞性題的 n.／v. 等不會有）。 */
+const qzCz = z => String(z || '').replace(/【[\s\S]*$/, '').trim();
+function qzZhCollect(x, m, m2, main) {
+  const put = (w, zh) => { w = String(w || '').trim(); zh = qzCz(zh); if (!w || !zh || /[一-鿿]/.test(w)) return; const k = w.toLowerCase(); if (!m.has(k)) m.set(k, zh); const k2 = qzKey(w); if (!m2.has(k2)) m2.set(k2, zh); };
+  const ex = o => o && o.example && put(o.example.en, o.example.zh);
+  if (main) { (x.vocab || []).forEach(v => v && put(v.word, v.zh)); qzExtras(x).forEach(e => e && e.type !== 'sentence' && put(e.text, e.zh)); return; }
+  qzExtras(x).forEach(e => {
+    if (!e) return;
+    qzArr(e.examples).forEach(o => o && put(o.en, o.zh));
+    qzArr(e.forms).forEach(f => { if (f) { put(f.w, f.zh); ex(f); } });
+    ['derived', 'family'].forEach(k => qzArr(e[k]).forEach(o => { if (o) { put(o.w, o.zh); ex(o); } }));
+    ['similar', 'confusable'].forEach(k => qzArr(e[k]).forEach(o => { if (o) { put(o.word || o.phrase || o.w, o.zh); ex(o); } }));
+    qzArr(e.collocations).forEach(c => { if (c) { put(c.phrase, c.zh); ex(c); } });
+    qzArr(e.senses).forEach(ex);
+  });
+}
+let QZ_ZH = null;
+function qzZhDict(x) {
+  const mk = a => { const m = new Map(), m2 = new Map(); a.forEach(y => qzZhCollect(y, m, m2, true)); a.forEach(y => qzZhCollect(y, m, m2, false)); return [m, m2]; };
+  const all = typeof DATA !== 'undefined' ? DATA : [], sig = all.length + ':' + all.reduce((n, y) => n + qzExtras(y).length, 0);
+  if (!QZ_ZH || QZ_ZH.sig !== sig) QZ_ZH = { sig, g: mk(all), own: new Map() };
+  const id = typeof idOf === 'function' ? idOf(x) : (x.week + '_' + x.day);
+  if (!QZ_ZH.own.has(id)) QZ_ZH.own.set(id, mk([x]));
+  return [QZ_ZH.own.get(id), QZ_ZH.g];
+}
+function qzOptZh(x, t) { // 回傳這個選項的中文；中文選項或查不到回傳空字串
+  t = String(t || '').trim(); if (!t || /[一-鿿]/.test(t)) return '';
+  const k = t.toLowerCase(), k2 = qzKey(t), kp = k.replace(/[.!?]+$/, '');
+  for (const [m, m2] of qzZhDict(x)) { const z = m.get(k) || m.get(kp) || m2.get(k2); if (z) return z; }
+  return '';
+}
 function qzDistract(x, ans, pos, type, k, pref, ban) { // 干擾選項：先用 pref（易混淆、近義…），再同詞性，再同類型，最後別篇的字；ban＝不能當干擾的字（近義字：放進句子也通順，會變成兩個答案）
   const seen = new Set([String(ans).toLowerCase(), qzKey(ans)]), out = [];
   qzArr(ban).forEach(b => { seen.add(String(b).toLowerCase()); seen.add(qzKey(b)); });
@@ -797,6 +830,7 @@ const QZ_AI_TEXT = [
   '■ 音檔：用 notes.js 的 vplay(qid, text, suf, fallback)；檔案 audio/daily/vocab/<slug(text)><suf>.mp3。suf：_en 英文解釋；_e{i} 例句；_c{i} 搭配例句；_fx{i} 詞形例句；_s{i} 多義例句；_cf{i} 易混淆例句；_sx{i} 近義例句；_mx{i} 相關字例句；_dx{i} 衍生字例句；空字串＝單字本身。',
   '■ 接點：daily.js 的 qzEntry(x)（入口卡，位於「語音練習」下方）、render 的 V map 的 quiz、離開頁面時呼叫 qzStopAudio()；notes.js 的 dnUp 把 quiz 視為子頁（返回鍵）。',
   '■ 改檔注意：原檔是 CRLF 換行（notes.js 有 12 行是 LF），請保留原換行，不要整檔轉換；請直接回傳「完整檔案」供我覆蓋。介面為繁體中文、Tailwind、純前端靜態網站。',
+  '■ 選項中文：答完題後，單字測驗每個英文選項下方顯示中文（qzOptZh；字典 qzZhDict 從 DATA 的 vocab／extra_vocab 的 text、forms、derived、family、similar、confusable、collocations 與例句自動收集，查不到就不顯示）。',
   '■ 維護提醒（給接手的 AI）：每次更新綜合測驗後，請一併檢查本頁「資料（給 AI）」的內容是否還正確——這份說明（QZ_AI_TEXT）和「需要提供的檔案」清單（QZ_FILES）——有變動就在同一次修改裡更新，並在回覆中告訴我改了哪些，這樣下一位 AI 拿到的資料才不會過時。'
 ].join('\n');
 const QZ_FILES = [
@@ -1110,9 +1144,10 @@ function qzRun() {
   if (qzIsX(QZ.qs[QZ.i])) return qzRunX(QZ.qs[QZ.i]);
   const q = QZ.qs[QZ.i], x = QZ.x, n = QZ.qs.length, si = qzSecInfo(q.sec), picked = QZ.picked, done = picked != null, bk = QZ_BK[q.bucket] || QZ_BK.never;
   const opt = (o, i) => {
+    const zh = done ? qzOptZh(x, o.t) : '';
     let c = 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800';
     if (done) c = i === q.ans ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-medium' : i === picked ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200' : 'border-slate-200 dark:border-slate-800 opacity-60';
-    return `<div class="flex items-center gap-2"><button ${done ? 'disabled' : `onclick="qzAnswer(${i})"`} class="flex-1 text-left rounded-lg border px-4 py-3 md:py-2.5 text-sm ${c}"><span class="text-slate-400 mr-1">${'ABCD'[i]}.</span>${esc(o.t)}${done && i === q.ans ? ' <span class="text-emerald-600 font-bold">✓</span>' : ''}${done && i === picked && i !== q.ans ? ' <span class="text-rose-600 font-bold">✗</span>' : ''}</button>${o.au && (!q.lis || done) ? qzSpk(i) : ''}</div>`;
+    return `<div class="flex items-center gap-2"><button ${done ? 'disabled' : `onclick="qzAnswer(${i})"`} class="flex-1 text-left rounded-lg border px-4 py-3 md:py-2.5 text-sm ${c}"><span class="text-slate-400 mr-1">${'ABCD'[i]}.</span>${esc(o.t)}${done && i === q.ans ? ' <span class="text-emerald-600 font-bold">✓</span>' : ''}${done && i === picked && i !== q.ans ? ' <span class="text-rose-600 font-bold">✗</span>' : ''}${zh ? `<span class="block text-xs font-normal opacity-80 mt-0.5 ml-5">${esc(zh)}</span>` : ''}</button>${o.au && (!q.lis || done) ? qzSpk(i) : ''}</div>`;
   };
   const ok = done && picked === q.ans;
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)

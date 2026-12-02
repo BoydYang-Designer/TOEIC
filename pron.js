@@ -1,7 +1,7 @@
 /* pron.js — 發音練習（重寫版）：詳解／核心單字／生詞本／句型 裡每一個 🔊 旁邊都多一個 🎙，隨時可以練習、評分、記錄最高分
    依賴（執行時才用到）：daily.js 的 S／save／esc／find／cur／speak／spStop；notes.js 的 dnToast／dnAu；
                         speak.js 的 skLog／skSR／skKeepGet／skKeepFree／SkPcmRec／skPcmOk／skPlayBlob／skStopPlay／skReleaseAudio／skAudioSession／
-                                    skCompare／skStopAll／skWordsH／skDiffH／skPctCls／skMsg／skCtl／skSeg／skLoose／skPermHelp／skLogText／skLogCopy／skLogClear
+                                    skCompare／skStopAll／skWordsH／skDiffH／skPctCls／skMsg／skCtl／skSeg／skPermHelp／skLogText／skLogCopy／skLogClear
    載入順序：放在 daily.js 之後（daily.html 已加）。
    紀錄：S.pron[文字] = { b：最高分, n：練習次數, l：最近一次, t：時間 }（文字轉小寫、空白合併；同一個字不論在哪一篇都共用同一筆）
 
@@ -745,7 +745,6 @@ function prRender() {
 }
 function prZhToggle() { S.prZh = !S.prZh; save(); prRender(); }
 function prEnToggle() { S.prEn = S.prEn ? 0 : 1; save(); prRender(); } // 手動隱藏英文（含音標），只靠聽來練習；存在 S.prEn
-function prLevel(v) { S.spkLevel = v; save(); if (PR.cands) prScore(false); prRender(); }
 function prDbg() { PR.dbg = !PR.dbg; prRender(); }
 
 /* ================= 錄音＋語音辨識 =================
