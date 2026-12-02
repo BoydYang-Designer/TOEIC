@@ -1,0 +1,208 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "departure",
+   "type": "word",
+   "cefr": "B1+",
+   "ipa": "/dɪˈpɑːrtʃɚ/",
+   "pos": "n.",
+   "zh": "出發、離開",
+   "en": "the act of leaving a place",
+   "note": "多益常見於機場、車站與出差情境，指班機或列車的出發；也可指員工離職。",
+   "grammar_note": "「離開某地」可寫 departure from + 地點；「出發去某地」是 departure for + 地點。departure 是名詞，動詞是 depart。",
+   "forms": [
+    {
+     "w": "departures",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "出發班次（複數）",
+     "ipa": "/dɪˈpɑːrtʃɚz/",
+     "example": {
+      "en": "The board shows all departures for this evening.",
+      "zh": "看板顯示今晚所有的出發班次。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "departure time",
+     "cefr": "B1",
+     "zh": "出發時間",
+     "example": {
+      "en": "Please check the departure time on your ticket.",
+      "zh": "請確認你機票上的出發時間。"
+     }
+    },
+    {
+     "phrase": "departure gate",
+     "cefr": "B1",
+     "zh": "登機門",
+     "example": {
+      "en": "The departure gate for Flight 52 has changed.",
+      "zh": "52 號班機的登機門已更改。"
+     }
+    },
+    {
+     "phrase": "departure date",
+     "cefr": "B1",
+     "zh": "出發日期",
+     "example": {
+      "en": "What is your departure date for the business trip?",
+      "zh": "你出差的出發日期是哪一天？"
+     }
+    },
+    {
+     "phrase": "early departure",
+     "cefr": "B1+",
+     "zh": "提早離開",
+     "example": {
+      "en": "Early departure from the meeting requires permission.",
+      "zh": "提早離開會議需要獲得許可。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "機場",
+     "en": "Our departure was delayed by one hour because of rain.",
+     "zh": "因為下雨，我們的出發延後了一小時。"
+    },
+    {
+     "tag": "出差",
+     "en": "Please arrive at the airport two hours before departure.",
+     "zh": "請在出發前兩小時抵達機場。"
+    },
+    {
+     "tag": "人事",
+     "en": "Mr. Chen's departure will leave an open position in sales.",
+     "zh": "陳先生的離職會讓業務部出現一個空缺。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "depart",
+     "cefr": "B1",
+     "ipa": "/dɪˈpɑːrt/",
+     "diff": "depart 是動詞，departure 是名詞，兩者意思相近但詞性不同。",
+     "usage": "depart 是動詞（The train departs at six.），departure 是名詞（The departure is at six.），不能互換。",
+     "example": {
+      "en": "The train will depart from Platform 3 at noon.",
+      "zh": "火車將在中午從三號月台出發。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "arrival",
+     "cefr": "B1",
+     "ipa": "/əˈraɪvl/",
+     "pos": "n.",
+     "zh": "抵達",
+     "example": {
+      "en": "Our arrival time in Tokyo is 9 a.m.",
+      "zh": "我們抵達東京的時間是早上九點。"
+     }
+    },
+    {
+     "w": "flight",
+     "cefr": "A2",
+     "ipa": "/flaɪt/",
+     "pos": "n.",
+     "zh": "班機",
+     "example": {
+      "en": "Your flight to Seattle leaves at seven tonight.",
+      "zh": "你飛往西雅圖的班機今晚七點起飛。"
+     }
+    },
+    {
+     "w": "gate",
+     "cefr": "A2",
+     "ipa": "/ɡeɪt/",
+     "pos": "n.",
+     "zh": "登機門",
+     "example": {
+      "en": "Please wait at gate 12 until boarding begins.",
+      "zh": "請在 12 號登機門等候直到開始登機。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "depart",
+     "cefr": "B1",
+     "ipa": "/dɪˈpɑːrt/",
+     "pos": "v.",
+     "zh": "出發、離開",
+     "link": "departure 去掉 -ure 就是動詞 depart，像 failure → fail"
+    },
+    {
+     "w": "department",
+     "cefr": "A2+",
+     "ipa": "/dɪˈpɑːrtmənt/",
+     "pos": "n.",
+     "zh": "部門",
+     "link": "depart + -ment，把動作變成名詞，像 pay → payment"
+    },
+    {
+     "w": "departmental",
+     "cefr": "B2",
+     "ipa": "/ˌdiːpɑːrtˈmentl/",
+     "pos": "adj.",
+     "zh": "部門的",
+     "link": "department + -al，變成形容詞，像 education → educational"
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/dɪˈpɑːrtʃɚ/",
+     "zh": "出發、起飛",
+     "en": "the time when a plane, train, or bus leaves",
+     "example": {
+      "en": "Flight departure has been moved to gate 8.",
+      "zh": "班機出發已改到 8 號登機門。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/dɪˈpɑːrtʃɚ/",
+     "zh": "離職、離開（公司）",
+     "en": "the act of leaving a job or a company",
+     "distinguish": "前面出現人名、job 或 company 時，指的是離職而不是班機出發。",
+     "example": {
+      "en": "After her departure, we need a new sales manager.",
+      "zh": "她離職後，我們需要一位新的業務經理。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/dɪˈpɑːrtʃɚ/",
+     "zh": "偏離、改變（常規）",
+     "en": "a change from the usual way of doing things",
+     "distinguish": "常寫成 a departure from，指與以往做法不同。",
+     "example": {
+      "en": "This plan is a big departure from our old strategy.",
+      "zh": "這個計畫與我們舊的策略有很大的不同。"
+     }
+    }
+   ],
+   "usages": [
+    {
+     "src": "W1·D2",
+     "ctx": "Due to heavy fog, departure has been postponed by approximately two hours.",
+     "ctx_zh": "由於濃霧，出發時間已被延後大約兩小時。",
+     "zh": "這句的 departure 是名詞，指班機或班次的出發，主詞位置、搭配被動 has been postponed。已涵蓋在現有詳解的 senses 第一筆（出發、起飛）與 examples「機場」的用法，不需新增。"
+    }
+   ],
+   "nw_done": [
+    {
+     "id": "nmx5wtabrxwx8",
+     "result": "covered"
+    }
+   ]
+  }
+ ]
+}

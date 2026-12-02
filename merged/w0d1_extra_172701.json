@@ -1,0 +1,593 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "investigate",
+   "type": "word",
+   "cefr": "B1+",
+   "ipa": "/ɪnˈvestɪɡeɪt/",
+   "pos": "v.",
+   "zh": "調查、查明",
+   "en": "to try to find out the facts or the cause of something",
+   "note": "多益常見於客訴、事故、帳目錯誤與品質問題，指有系統地查明原因或真相。語氣比 check 正式，常用被動或進行式說明「正在調查」。",
+   "grammar_note": "investigate 是及物動詞，直接接受詞，不加 into：investigate the problem（不寫 investigate into the problem）。",
+   "forms": [
+    {
+     "w": "investigates",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "調查（第三人稱單數）",
+     "ipa": "/ɪnˈvestɪɡeɪts/",
+     "example": {
+      "en": "Our legal team investigates every report of safety problems.",
+      "zh": "我們的法務團隊會調查每一件安全問題的通報。"
+     }
+    },
+    {
+     "w": "investigated",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "調查了",
+     "ipa": "/ɪnˈvestɪɡeɪtɪd/",
+     "example": {
+      "en": "An outside firm investigated the billing error last month.",
+      "zh": "一家外部公司上個月調查了帳單錯誤。"
+     }
+    },
+    {
+     "w": "investigating",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在調查",
+     "ipa": "/ɪnˈvestɪɡeɪtɪŋ/",
+     "example": {
+      "en": "The manager is investigating a problem with the new software.",
+      "zh": "經理正在調查新軟體的一個問題。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "investigate the cause",
+     "cefr": "B1+",
+     "zh": "調查原因【商業・正式】",
+     "example": {
+      "en": "Engineers will investigate the cause of the power failure.",
+      "zh": "工程師會調查停電的原因。"
+     }
+    },
+    {
+     "phrase": "investigate a complaint",
+     "cefr": "B2",
+     "zh": "調查客訴【商業・正式】",
+     "example": {
+      "en": "Customer service must investigate a complaint within two days.",
+      "zh": "客服必須在兩天內調查客訴。"
+     }
+    },
+    {
+     "phrase": "investigate thoroughly",
+     "cefr": "B2",
+     "zh": "徹底調查【正式】",
+     "example": {
+      "en": "The auditors promised to investigate thoroughly before writing the report.",
+      "zh": "稽核人員承諾在寫報告前徹底調查。"
+     }
+    },
+    {
+     "phrase": "investigate further",
+     "cefr": "B2",
+     "zh": "進一步調查【商業】",
+     "example": {
+      "en": "We should investigate further before we change the budget.",
+      "zh": "在更改預算之前，我們應該進一步調查。"
+     }
+    },
+    {
+     "phrase": "under investigation",
+     "cefr": "B2",
+     "zh": "調查中【正式】",
+     "example": {
+      "en": "The incident is still under investigation by the safety office.",
+      "zh": "這起事件仍由安全辦公室調查中。"
+     }
+    },
+    {
+     "phrase": "get to the bottom of",
+     "cefr": "B2+",
+     "zh": "查個水落石出【口語・非直覺：字面是「到達底部」，實際是徹底查清真相】",
+     "example": {
+      "en": "We must get to the bottom of these missing shipments.",
+      "zh": "我們必須把這些遺失的貨物查個水落石出。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "We need to investigate why sales dropped last quarter.",
+     "zh": "我們需要查明上一季銷售為什麼下滑。"
+    },
+    {
+     "tag": "客服",
+     "en": "The company will investigate your complaint within three working days.",
+     "zh": "公司會在三個工作天內調查您的投訴。"
+    },
+    {
+     "tag": "採購",
+     "en": "Please investigate other suppliers before we sign the contract.",
+     "zh": "在我們簽約前，請先調查其他供應商。"
+    },
+    {
+     "tag": "事故",
+     "en": "Police are investigating the cause of the warehouse fire.",
+     "zh": "警方正在調查倉庫火災的原因。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "invest",
+     "cefr": "B1",
+     "ipa": "/ɪnˈvest/",
+     "diff": "invest 是投資金錢或時間，investigate 是調查真相，意思完全不同。",
+     "zh": "投資",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "invest 常接 in（invest in a project），investigate 直接接受詞，不加介系詞。",
+     "example": {
+      "en": "We plan to invest more money in staff training.",
+      "zh": "我們打算在員工訓練上投資更多資金。"
+     }
+    },
+    {
+     "word": "inspect",
+     "cefr": "B2",
+     "ipa": "/ɪnˈspekt/",
+     "diff": "inspect 是親自檢查物品或場所的狀況，investigate 是查明原因或事實。",
+     "zh": "檢查、視察",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The manager will inspect the factory before the shipment leaves.",
+      "zh": "出貨前，經理會視察工廠。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "look into",
+     "cefr": "B1+",
+     "diff": "look into 較口語，常用在「我會查一下」；investigate 較正式。",
+     "zh": "調查、查看",
+     "example": {
+      "en": "I will look into the delay and call you back.",
+      "zh": "我會查一下延誤的原因，再回電給你。"
+     }
+    },
+    {
+     "phrase": "examine",
+     "cefr": "B2",
+     "ipa": "/ɪɡˈzæmɪn/",
+     "diff": "examine 強調仔細檢視資料或物品；investigate 強調查出原因或真相。",
+     "zh": "仔細檢查",
+     "example": {
+      "en": "The accountant will examine all invoices from last year.",
+      "zh": "會計師會仔細檢查去年所有的發票。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "research",
+     "cefr": "B1+",
+     "ipa": "/ˈriːsɜːrtʃ/",
+     "pos": "n.",
+     "zh": "研究、調查",
+     "example": {
+      "en": "The research shows that customers prefer online shopping.",
+      "zh": "研究顯示顧客偏好網路購物。"
+     }
+    },
+    {
+     "w": "audit",
+     "cefr": "B2+",
+     "ipa": "/ˈɔːdɪt/",
+     "pos": "n.",
+     "zh": "查帳、稽核",
+     "example": {
+      "en": "The annual audit begins next Monday morning.",
+      "zh": "年度稽核將於下週一早上開始。"
+     }
+    },
+    {
+     "w": "evidence",
+     "cefr": "B1+",
+     "ipa": "/ˈevɪdəns/",
+     "pos": "n.",
+     "zh": "證據",
+     "example": {
+      "en": "We need more evidence before we change the plan.",
+      "zh": "在更改計畫之前，我們需要更多證據。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "investigation",
+     "cefr": "B1+",
+     "ipa": "/ɪnˌvestɪˈɡeɪʃn/",
+     "pos": "n.",
+     "zh": "調查",
+     "link": "investigate + -ion，把動作變成名詞，像 decide → decision",
+     "example": {
+      "en": "The investigation into the data leak took two weeks.",
+      "zh": "針對資料外洩的調查花了兩週。"
+     }
+    },
+    {
+     "w": "investigator",
+     "cefr": "B2",
+     "ipa": "/ɪnˈvestɪɡeɪtɚ/",
+     "pos": "n.",
+     "zh": "調查員",
+     "link": "investigate + -or，做事的人，像 actor、visitor",
+     "example": {
+      "en": "An outside investigator reviewed the company's records.",
+      "zh": "一位外部調查員審閱了公司的紀錄。"
+     }
+    },
+    {
+     "w": "investigative",
+     "cefr": "B2+",
+     "ipa": "/ɪnˈvestɪɡeɪtɪv/",
+     "pos": "adj.",
+     "zh": "調查性的",
+     "link": "investigate + -ive，變成形容詞，像 create → creative",
+     "example": {
+      "en": "She wrote an investigative report about unsafe working conditions.",
+      "zh": "她寫了一篇關於不安全工作環境的調查報導。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/ɪnˈvestɪɡeɪt/",
+     "zh": "調查（問題、原因、事件）",
+     "en": "to look for the cause of a problem or event",
+     "example": {
+      "en": "The team will investigate why the system stopped working.",
+      "zh": "團隊會調查系統為何停止運作。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ɪnˈvestɪɡeɪt/",
+     "zh": "研究、查證（可行性、選項）",
+     "en": "to study something to see if it is a good idea",
+     "distinguish": "後面接 option、possibility、market 等詞時，指評估而不是追究責任。",
+     "example": {
+      "en": "We will investigate the possibility of opening a branch in Taipei.",
+      "zh": "我們會研究在台北開分公司的可能性。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "clinical trial",
+   "type": "phrase",
+   "cefr": "B2",
+   "zh": "臨床試驗",
+   "en": "a test to see if a new medicine is safe and works well",
+   "note": "多益常見於醫藥、研發與新聞報導，指新藥或新療法在人身上的正式測試。常和 conduct、run、results 等字一起出現。",
+   "pattern": "conduct / run a clinical trial of + 藥物／療法",
+   "grammar_note": "clinical trial 是可數名詞；「某種藥的臨床試驗」用 of + 藥名，「以某類人為對象」用 on + 受試者，例如 a clinical trial on adults。",
+   "examples": [
+    {
+     "tag": "製藥",
+     "en": "The company will begin a clinical trial of its new drug.",
+     "zh": "這家公司將開始對其新藥進行臨床試驗。"
+    },
+    {
+     "tag": "新聞",
+     "en": "Results of the clinical trial will be published next spring.",
+     "zh": "臨床試驗的結果將於明年春天公布。"
+    },
+    {
+     "tag": "招募",
+     "en": "We are looking for volunteers to join a clinical trial.",
+     "zh": "我們正在尋找志願者參加臨床試驗。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "clinical study",
+     "cefr": "B2",
+     "diff": "clinical study 範圍較廣，可包含觀察研究；clinical trial 通常指測試新藥或療法。",
+     "zh": "臨床研究",
+     "example": {
+      "en": "The clinical study involved more than two thousand patients.",
+      "zh": "這項臨床研究涵蓋兩千多位病人。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "word": "trail",
+     "cefr": "B2",
+     "ipa": "/treɪl/",
+     "diff": "trail 是小路或痕跡，trial 是試驗或審判，字形與發音都接近。",
+     "zh": "小徑、痕跡",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The hiking trail leads to our company's research center.",
+      "zh": "這條健行小徑通往我們公司的研究中心。"
+     }
+    },
+    {
+     "word": "clinic",
+     "cefr": "B1",
+     "ipa": "/ˈklɪnɪk/",
+     "diff": "clinic 是診所，clinical 是形容詞，意思是臨床的，詞性不同。",
+     "zh": "診所",
+     "kind": [
+      "root"
+     ],
+     "example": {
+      "en": "The company runs a small clinic for its employees.",
+      "zh": "公司為員工開設了一間小診所。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "aging",
+   "type": "word",
+   "cefr": "B2",
+   "lemma": "age",
+   "ipa": "/ˈeɪdʒɪŋ/",
+   "pos": "adj.",
+   "zh": "老化的、高齡化的、老舊的",
+   "en": "becoming older, or getting old",
+   "note": "多益常見於 aging population（高齡化人口）、aging equipment（老舊設備）等說法，用在人口、人事與設備維護的情境。",
+   "grammar_note": "age 加 -ing 時去掉 e，美式寫 aging，英式寫 ageing；放在名詞前當形容詞，表示「正在老化的」。",
+   "forms": [
+    {
+     "w": "ages",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "年齡（複數）",
+     "ipa": "/ˈeɪdʒɪz/",
+     "example": {
+      "en": "Customers of all ages enjoy our new mobile app.",
+      "zh": "各種年齡的顧客都喜歡我們的新手機應用程式。"
+     }
+    },
+    {
+     "w": "ages",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "老化、熟成",
+     "ipa": "/ˈeɪdʒɪz/",
+     "example": {
+      "en": "This wine ages for two years before we sell it.",
+      "zh": "這款酒要熟成兩年才會販售。"
+     }
+    },
+    {
+     "w": "aged",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "老化了、熟成了",
+     "ipa": "/eɪdʒd/",
+     "example": {
+      "en": "The cheese is aged for six months in cool rooms.",
+      "zh": "這種起司在涼爽的房間裡熟成六個月。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "aging population",
+     "cefr": "B2",
+     "zh": "高齡化人口【商業・正式】",
+     "example": {
+      "en": "An aging population will increase demand for health care services.",
+      "zh": "高齡化人口將增加對醫療服務的需求。"
+     }
+    },
+    {
+     "phrase": "aging workforce",
+     "cefr": "B2+",
+     "zh": "高齡化的勞動力【商業・正式】",
+     "example": {
+      "en": "Many factories worry about an aging workforce and fewer young applicants.",
+      "zh": "許多工廠擔心勞動力高齡化，年輕應徵者變少。"
+     }
+    },
+    {
+     "phrase": "aging equipment",
+     "cefr": "B2",
+     "zh": "老舊設備【商業】",
+     "example": {
+      "en": "Replacing aging equipment will cost the plant about two million dollars.",
+      "zh": "汰換老舊設備會讓工廠花費約兩百萬美元。"
+     }
+    },
+    {
+     "phrase": "aging infrastructure",
+     "cefr": "B2+",
+     "zh": "老舊的基礎設施【正式】",
+     "example": {
+      "en": "The city must repair its aging infrastructure, including roads and bridges.",
+      "zh": "這座城市必須修復老舊的基礎設施，包括道路與橋梁。"
+     }
+    },
+    {
+     "phrase": "aging process",
+     "cefr": "B2",
+     "zh": "老化過程【正式】",
+     "example": {
+      "en": "Our new cream claims to slow down the aging process.",
+      "zh": "我們的新面霜宣稱可以減緩老化過程。"
+     }
+    },
+    {
+     "phrase": "anti-aging",
+     "cefr": "B2",
+     "ipa": "/ˌæntiˈeɪdʒɪŋ/",
+     "zh": "抗老的【商業・非直覺：anti- 是「反對」，指抗衡老化，不是「禁止變老」】",
+     "example": {
+      "en": "The company sells anti-aging products to customers in Asia.",
+      "zh": "這家公司向亞洲顧客銷售抗老產品。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "人口",
+     "en": "The aging population is changing what customers want to buy.",
+     "zh": "高齡化的人口正在改變顧客想買的東西。"
+    },
+    {
+     "tag": "設備",
+     "en": "Our aging computers slow down the whole office.",
+     "zh": "我們老舊的電腦拖慢了整間辦公室。"
+    },
+    {
+     "tag": "人事",
+     "en": "An aging staff is a growing concern for the factory manager.",
+     "zh": "員工老化是工廠經理日益擔心的問題。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "aged",
+     "cefr": "B2",
+     "ipa": "/eɪdʒd/",
+     "diff": "aged 加數字表示「…歲的」，aging 強調持續變老的過程或趨勢。",
+     "zh": "…歲的、年老的",
+     "kind": [
+      "spell",
+      "meaning"
+     ],
+     "usage": "aged 後面常接年齡（a man aged 40）；aging 放在名詞前，表示「正在老化」。",
+     "example": {
+      "en": "Employees aged over fifty can join the new training program.",
+      "zh": "五十歲以上的員工可以參加新的訓練課程。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "ageing",
+     "cefr": "B2",
+     "ipa": "/ˈeɪdʒɪŋ/",
+     "diff": "ageing 是英式拼法，意思和美式 aging 完全相同。",
+     "zh": "老化的（英式拼法）",
+     "example": {
+      "en": "Britain faces an ageing population and a shortage of nurses.",
+      "zh": "英國面臨人口高齡化與護理師短缺。"
+     }
+    },
+    {
+     "phrase": "elderly",
+     "cefr": "B2",
+     "ipa": "/ˈeldɚli/",
+     "diff": "elderly 專指年長的人，語氣客氣；aging 強調整體正在老化的趨勢，也可用在設備。",
+     "zh": "年長的",
+     "example": {
+      "en": "The store offers free delivery for elderly customers.",
+      "zh": "這家商店為年長的顧客提供免費送貨。"
+     }
+    },
+    {
+     "phrase": "outdated",
+     "cefr": "B2",
+     "ipa": "/ˌaʊtˈdeɪtɪd/",
+     "diff": "outdated 指過時、不合用；aging 指因使用多年而老舊。",
+     "zh": "過時的",
+     "example": {
+      "en": "Our outdated software cannot handle the new data format.",
+      "zh": "我們過時的軟體無法處理新的資料格式。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "ageism",
+     "cefr": "C1",
+     "ipa": "/ˈeɪdʒɪzəm/",
+     "pos": "n.",
+     "zh": "年齡歧視",
+     "link": "age + -ism，表示一種觀念或歧視，像 racism",
+     "example": {
+      "en": "The law protects workers from ageism in hiring decisions.",
+      "zh": "這項法律保護勞工在聘用決定中免於年齡歧視。"
+     }
+    }
+   ],
+   "pos_uses": [
+    {
+     "pos": "n.",
+     "ipa": "/eɪdʒ/",
+     "zh": "年齡",
+     "example": {
+      "en": "Customers under the age of eighteen need permission.",
+      "zh": "未滿十八歲的顧客需要取得許可。"
+     }
+    },
+    {
+     "w": "aging",
+     "pos": "adj.",
+     "ipa": "/ˈeɪdʒɪŋ/",
+     "zh": "老化的、老舊的",
+     "example": {
+      "en": "The aging bridge needs repairs before the winter season.",
+      "zh": "這座老舊的橋在冬季前需要維修。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/eɪdʒ/",
+     "zh": "老化、變老",
+     "example": {
+      "en": "Machines age quickly if nobody maintains them properly.",
+      "zh": "機器如果沒有妥善保養，會老化得很快。"
+     }
+    }
+   ],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/eɪdʒ/",
+     "zh": "年齡",
+     "en": "the number of years a person has lived",
+     "example": {
+      "en": "Please write your name and age on the form.",
+      "zh": "請在表格上寫下你的姓名與年齡。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/eɪdʒ/",
+     "zh": "時代",
+     "en": "a period of time in history",
+     "distinguish": "前面有 the 且後面接 of + 事物（the age of the internet）時，指時代。",
+     "example": {
+      "en": "We live in the age of online shopping.",
+      "zh": "我們生活在網路購物的時代。"
+     }
+    }
+   ]
+  }
+ ]
+}

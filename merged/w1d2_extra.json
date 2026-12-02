@@ -1,0 +1,503 @@
+{
+  "week": 1,
+  "day": 2,
+  "extra_vocab": [
+    {
+      "text": "transfer",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈtrænsfɜːr/",
+      "pos": "n.",
+      "zh": "轉乘、轉機；轉移",
+      "en": "the act of changing from one flight, train, or place to another",
+      "note": "在這篇文章裡，transfer 是名詞，放在 desk 前面當修飾語，transfer desk 就是機場裡讓旅客改搭、轉換班機的「轉機櫃檯」。這是機場廣播與標示的常見用語。",
+      "grammar_note": "transfer 當動詞時重音在第二音節，過去式與 -ing 要重複 r（transferred、transferring）；常搭配 transfer to + 地點／人。",
+      "forms": [
+        {
+          "w": "transfers",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "轉乘；調動（複數）",
+          "ipa": "/ˈtrænsfɜːrz/",
+          "example": {
+            "en": "Free transfers between terminals are available every ten minutes.",
+            "zh": "各航廈之間的免費轉乘每十分鐘一班。"
+          }
+        },
+        {
+          "w": "transfers",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "轉移、轉乘",
+          "ipa": "/trænsˈfɜːrz/",
+          "example": {
+            "en": "The system transfers all files to the new server overnight.",
+            "zh": "系統會在夜間把所有檔案轉移到新伺服器。"
+          }
+        },
+        {
+          "w": "transferred",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "轉移、調職",
+          "ipa": "/trænsˈfɜːrd/",
+          "example": {
+            "en": "She was transferred to the Singapore office last month.",
+            "zh": "她上個月被調到新加坡辦公室。"
+          }
+        },
+        {
+          "w": "transferring",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在轉移、轉乘",
+          "ipa": "/trænsˈfɜːrɪŋ/",
+          "example": {
+            "en": "I am transferring the money to your account right now.",
+            "zh": "我現在正把錢轉到你的帳戶。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "bank transfer",
+          "cefr": "B1+",
+          "zh": "銀行轉帳【商業】",
+          "example": {
+            "en": "We accept payment by bank transfer or credit card.",
+            "zh": "我們接受銀行轉帳或信用卡付款。"
+          }
+        },
+        {
+          "phrase": "wire transfer",
+          "cefr": "B2",
+          "zh": "電匯【商業・正式】",
+          "example": {
+            "en": "The wire transfer will take about three business days.",
+            "zh": "電匯大約需要三個工作天。"
+          }
+        },
+        {
+          "phrase": "transfer funds",
+          "cefr": "B2",
+          "zh": "轉移資金【正式・商業】",
+          "example": {
+            "en": "Please transfer funds to the new account before noon.",
+            "zh": "請在中午前把資金轉到新帳戶。"
+          }
+        },
+        {
+          "phrase": "transfer a call",
+          "cefr": "B1+",
+          "zh": "轉接電話【口語・商業】",
+          "example": {
+            "en": "Could you transfer this call to the billing department?",
+            "zh": "可以把這通電話轉給帳務部門嗎？"
+          }
+        },
+        {
+          "phrase": "transfer to",
+          "cefr": "B1+",
+          "zh": "調職到、轉到（某地或某人）【商業】",
+          "example": {
+            "en": "He will transfer to our Osaka branch next month.",
+            "zh": "他下個月會調到我們的大阪分公司。"
+          }
+        },
+        {
+          "phrase": "job transfer",
+          "cefr": "B2",
+          "zh": "工作調動【商業】",
+          "example": {
+            "en": "Her job transfer to Tokyo was approved last week.",
+            "zh": "她調往東京的工作調動上週核准了。"
+          }
+        },
+        {
+          "phrase": "transfer of ownership",
+          "cefr": "B2+",
+          "zh": "所有權轉移【正式】",
+          "example": {
+            "en": "The transfer of ownership will be completed next quarter.",
+            "zh": "所有權轉移將在下一季完成。"
+          }
+        },
+        {
+          "phrase": "transfer fee",
+          "cefr": "B2",
+          "zh": "轉帳手續費【商業】",
+          "example": {
+            "en": "The bank charges a small transfer fee each time.",
+            "zh": "銀行每次都會收取少許轉帳手續費。"
+          }
+        },
+        {
+          "phrase": "get transferred",
+          "cefr": "B1+",
+          "zh": "被調職、被轉接【口語・非直覺：get 在此表示被動「被…」，不是「得到」】",
+          "example": {
+            "en": "I got transferred to the marketing team last year.",
+            "zh": "我去年被調到行銷團隊。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "機場",
+          "en": "Passengers must collect their bags before going to the transfer desk.",
+          "zh": "旅客必須先領取行李，再前往轉機櫃檯。"
+        },
+        {
+          "tag": "機場",
+          "en": "Most passengers transfer to another flight at Incheon Airport.",
+          "zh": "大多數旅客在仁川機場轉搭另一班飛機。"
+        },
+        {
+          "tag": "銀行",
+          "en": "Please transfer the payment to our company account by Friday.",
+          "zh": "請在星期五前把款項轉到我們公司的帳戶。"
+        },
+        {
+          "tag": "電話",
+          "en": "I will transfer you to the sales department now.",
+          "zh": "我現在幫您轉接到業務部門。"
+        },
+        {
+          "tag": "人事",
+          "en": "She asked for a transfer to the Singapore office next year.",
+          "zh": "她申請明年調到新加坡辦公室。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "The bank transfer should arrive in your account within two days.",
+          "zh": "銀行轉帳應該會在兩天內進到你的帳戶。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "transport",
+          "ipa": "/ˈtrænspɔːrt/",
+          "cefr": "B1+",
+          "diff": "transport 是「運輸」，重點在把人或貨物從一地送到另一地；transfer 是「轉換、轉移」，重點在換班機、換帳戶或換部門。",
+          "zh": "運輸",
+          "kind": [
+            "meaning",
+            "root"
+          ],
+          "example": {
+            "en": "The company provides free transport to the airport.",
+            "zh": "公司提供免費的機場接送。"
+          }
+        },
+        {
+          "word": "transform",
+          "ipa": "/trænsˈfɔːrm/",
+          "cefr": "B2",
+          "diff": "transform 是「徹底改變形態或性質」，transfer 只是把東西換到另一個地方，本身不變。",
+          "zh": "轉變",
+          "kind": [
+            "spell",
+            "root"
+          ],
+          "example": {
+            "en": "The new software will transform how we manage orders.",
+            "zh": "新軟體將徹底改變我們管理訂單的方式。"
+          }
+        },
+        {
+          "word": "transit",
+          "ipa": "/ˈtrænzɪt/",
+          "cefr": "B2",
+          "diff": "transit 是「過境、中途經過」，例如在機場短暫停留；transfer 是「換搭另一班交通工具」。",
+          "zh": "過境、運送途中",
+          "kind": [
+            "meaning",
+            "root"
+          ],
+          "usage": "in transit 表示「在運送途中」，是固定搭配，transit 不加冠詞。",
+          "example": {
+            "en": "Your package is still in transit and should arrive Monday.",
+            "zh": "您的包裹仍在運送途中，應該星期一會到。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "change",
+          "ipa": "/tʃeɪndʒ/",
+          "cefr": "A2",
+          "diff": "change planes／trains 是口語說法，transfer 較正式，常見於機場標示與公告。",
+          "zh": "換（交通工具）",
+          "example": {
+            "en": "You need to change planes in Seoul to reach Tokyo.",
+            "zh": "你要在首爾換機才能到東京。"
+          }
+        },
+        {
+          "word": "switch",
+          "ipa": "/swɪtʃ/",
+          "cefr": "B1",
+          "diff": "switch 強調由一個換成另一個，語氣較口語，後面常接 to。",
+          "zh": "切換、改換",
+          "example": {
+            "en": "We switched to a later flight because of the fog.",
+            "zh": "因為起霧，我們改搭較晚的班機。"
+          }
+        },
+        {
+          "phrase": "move",
+          "ipa": "/muːv/",
+          "cefr": "A2",
+          "diff": "move 是最普通的「移動、搬動」，transfer 多用在正式的人員、資金、檔案或班機轉換。",
+          "zh": "移動、調動",
+          "example": {
+            "en": "The manager moved the meeting to a different room.",
+            "zh": "經理把會議移到另一間會議室。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "layover",
+          "pos": "n.",
+          "zh": "（轉機時的）中途停留",
+          "ipa": "/ˈleɪoʊvər/",
+          "cefr": "B2",
+          "example": {
+            "en": "We have a three-hour layover in Seoul before the flight.",
+            "zh": "我們在搭下一班前，要在首爾停留三小時。"
+          }
+        },
+        {
+          "w": "relocate",
+          "pos": "v.",
+          "zh": "遷移、調派到新地點",
+          "ipa": "/ˌriːˈloʊkeɪt/",
+          "cefr": "B2",
+          "example": {
+            "en": "The company will relocate its head office to Taipei.",
+            "zh": "公司將把總部遷到台北。"
+          }
+        },
+        {
+          "w": "reassign",
+          "pos": "v.",
+          "zh": "重新指派",
+          "ipa": "/ˌriːəˈsaɪn/",
+          "cefr": "B2+",
+          "example": {
+            "en": "The manager reassigned the project to a new team.",
+            "zh": "經理把這個專案重新指派給新的團隊。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "transferable",
+          "pos": "adj.",
+          "zh": "可轉移的、可轉讓的",
+          "ipa": "/trænsˈfɜːrəbəl/",
+          "cefr": "B2+",
+          "link": "transfer + -able，「可以被轉移的」，像 readable、changeable",
+          "example": {
+            "en": "Communication skills are transferable to almost any job.",
+            "zh": "溝通技巧幾乎可以應用在任何工作上。"
+          }
+        },
+        {
+          "w": "nontransferable",
+          "pos": "adj.",
+          "zh": "不可轉讓的",
+          "ipa": "/ˌnɑːntrænsˈfɜːrəbəl/",
+          "cefr": "C1",
+          "link": "non- + transferable，「不可轉讓的」，像 nonstop、nonrefundable",
+          "example": {
+            "en": "This ticket is nontransferable and valid only for one person.",
+            "zh": "這張票不可轉讓，僅限一人使用。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈtrænsfɜːr/",
+          "zh": "轉乘、轉機；轉帳；調動",
+          "in_passage": true,
+          "example": {
+            "en": "The transfer between terminals takes about fifteen minutes.",
+            "zh": "航廈之間的轉乘大約要十五分鐘。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/trænsˈfɜːr/",
+          "zh": "轉移、轉帳；調職；轉乘",
+          "example": {
+            "en": "Please transfer the files to the shared folder today.",
+            "zh": "請今天把檔案轉到共用資料夾。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈtrænsfɜːr/",
+          "zh": "轉乘、轉機",
+          "en": "a change from one flight or train to another",
+          "in_passage": true,
+          "example": {
+            "en": "The transfer in Seoul takes about two hours.",
+            "zh": "在首爾的轉機大約需要兩小時。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈtrænsfɜːr/",
+          "zh": "轉帳、匯款",
+          "en": "the act of moving money from one account to another",
+          "distinguish": "前後文有 bank、account、payment 時，通常指轉帳。",
+          "example": {
+            "en": "The transfer was completed before the payment deadline.",
+            "zh": "轉帳在付款期限前完成了。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈtrænsfɜːr/",
+          "zh": "調職、調動",
+          "en": "a move to a different job or office in the same company",
+          "distinguish": "前後文有 office、branch、department 時，通常指調動。",
+          "example": {
+            "en": "His transfer to the London branch starts in March.",
+            "zh": "他調往倫敦分公司的職務從三月開始。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈtrænsfɜːr/",
+          "zh": "（所有權、資料的）轉移",
+          "en": "the act of giving something to another person or place",
+          "distinguish": "前面常接 ownership、data、knowledge 這類抽象名詞。",
+          "example": {
+            "en": "The transfer of data will take about one hour.",
+            "zh": "資料的轉移大約需要一小時。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "free of charge",
+      "type": "phrase",
+      "cefr": "B1+",
+      "zh": "免費",
+      "en": "without paying any money",
+      "note": "在這篇文章裡，free of charge 說明航空公司會免費替旅客改訂行程，語氣正式、清楚，常見於公告、合約與服務說明。放在動詞片語（rebook your itinerary）後面，補充「不收費」這個條件。",
+      "pattern": "V + N + free of charge ／ N + is + free of charge",
+      "grammar_note": "介系詞是 of，不能寫成 free for charge 或 free from charge；charge 在這裡是不可數名詞，前面不加冠詞，也不加 s。",
+      "examples": [
+        {
+          "tag": "機場",
+          "en": "Staff will rebook your ticket free of charge.",
+          "zh": "工作人員會免費幫您改訂機票。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "We will send a replacement part to you free of charge.",
+          "zh": "我們會免費寄給您替換零件。"
+        },
+        {
+          "tag": "飯店",
+          "en": "Breakfast and Wi-Fi are provided free of charge for all guests.",
+          "zh": "所有住客都可免費享用早餐與無線網路。"
+        },
+        {
+          "tag": "客服",
+          "en": "Repairs within the first year are done free of charge.",
+          "zh": "第一年內的維修都是免費的。"
+        },
+        {
+          "tag": "會議",
+          "en": "Participants can join the online training free of charge.",
+          "zh": "參加者可以免費參加線上培訓。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "for free",
+          "cefr": "A2",
+          "diff": "for free 較口語，常用在日常對話；free of charge 較正式，常見於公告與合約。",
+          "zh": "免費地",
+          "example": {
+            "en": "The hotel lets guests use the gym for free.",
+            "zh": "飯店讓住客免費使用健身房。"
+          }
+        },
+        {
+          "phrase": "at no cost",
+          "cefr": "B1+",
+          "diff": "at no cost 同樣正式，常接 to + 人，強調「不需要花錢」。",
+          "zh": "不需花費",
+          "example": {
+            "en": "The training is offered at no cost to all employees.",
+            "zh": "這項培訓對所有員工免費提供。"
+          }
+        },
+        {
+          "phrase": "complimentary",
+          "ipa": "/ˌkɑːmplɪˈmentəri/",
+          "cefr": "B2+",
+          "diff": "complimentary 是形容詞，放在名詞前面，指商家招待的免費贈品，多用於飯店與航空。",
+          "zh": "（招待的）免費的",
+          "example": {
+            "en": "Guests receive a complimentary drink when they check in.",
+            "zh": "住客辦理入住時會獲贈一杯免費飲料。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "extra charge",
+          "cefr": "B1+",
+          "diff": "意思正好相反：extra charge 是「額外收費」，free of charge 是「不收費」。",
+          "zh": "額外費用",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "There is an extra charge for checking a second bag.",
+            "zh": "託運第二件行李要加收費用。"
+          }
+        },
+        {
+          "phrase": "in charge of",
+          "cefr": "B1",
+          "diff": "同樣有 charge，但 in charge of 是「負責、主管」，和費用無關。",
+          "zh": "負責、主管",
+          "kind": [
+            "spell"
+          ],
+          "usage": "in charge of 後面接負責的事或人，不是在說費用。",
+          "example": {
+            "en": "Ms. Lin is in charge of the transfer desk today.",
+            "zh": "林小姐今天負責轉機櫃檯。"
+          }
+        },
+        {
+          "word": "duty-free",
+          "ipa": "/ˌduːtiˈfriː/",
+          "cefr": "B2",
+          "diff": "duty-free 是「免稅的」，商品本身仍要付錢；free of charge 是完全不用付錢。",
+          "zh": "免稅的",
+          "kind": [
+            "meaning",
+            "zhsame"
+          ],
+          "example": {
+            "en": "Travelers can buy duty-free goods before they board.",
+            "zh": "旅客登機前可以購買免稅商品。"
+          }
+        }
+      ]
+    }
+  ]
+}
