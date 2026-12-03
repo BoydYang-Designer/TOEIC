@@ -1,0 +1,31 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "presence",
+      "example_add": [
+        {
+          "block": "derived",
+          "w": "presently",
+          "examples": [
+            {
+              "en": "Our Singapore office is presently closed for renovations.",
+              "zh": "我們的新加坡辦公室目前因整修而關閉。"
+            },
+            {
+              "en": "Mr. Lee is presently out of the office and will reply on Monday.",
+              "zh": "李先生目前不在辦公室，星期一會回覆。"
+            }
+          ]
+        }
+      ],
+      "ex_done": [
+        {
+          "id": "xmx7cof3lqyvn",
+          "result": "added"
+        }
+      ]
+    }
+  ]
+}
