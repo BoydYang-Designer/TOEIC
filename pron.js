@@ -278,13 +278,15 @@ function prInject(root) {
     m.insertAdjacentHTML('afterend', b.dataset.vq != null ? prCardBadge(b.dataset.vq, +b.dataset.vi, b.dataset.vw) : prBadge(k)); // 🔊 帶 data-vq（＋data-vi 或 data-vw）：徽章顯示詳解總分
   });
 }
-/* ---------- 詳解頁底部的「📦 資料」：列出「要修改這個詳解時，該給 AI 哪些檔案」，每一項有「複製」鍵 ----------
-   程式檔：從網站讀同資料夾的檔案（fetch），把全文複製到剪貼簿（每份前面加一行「===== 檔名 =====」，貼給 AI 時分得出來）。
-   daily.json 太大，不整份給：改複製「這個字的資料」（所在文章＋這個字的詳解）或「同字的所有資料」（處理同字不同發音／詞性用）。
+/* ---------- 詳解頁底部的「📦 資料」：列出「要修改這個詳解時，該給 AI 哪些檔案」，每一項有「下載」鍵 ----------
+   程式檔：從網站讀同資料夾的檔案（fetch），原檔名下載，直接當附件給 AI。
+   daily.json 太大，不整份給：改下載「這個字的資料」（所在文章＋這個字的詳解）或「同字的所有資料」（處理同字不同發音／詞性用）。
    雙擊開啟（file://）時瀏覽器讀不到檔案，程式檔那幾項會提示改用 GitHub Pages／本機伺服器。 */
 const prFKey = s => (typeof dnKey === 'function' ? dnKey(s) : prNorm(s));
 const prFItem = a => ({ week: a.week, day: a.day, tag: a.tag });
-const prFHead = (name, t) => '===== ' + name + ' =====\n' + t;
+const prFSlug = D => (typeof dnSlug === 'function' ? dnSlug(D.e.text) : 'item');
+const prFOut = (name, text) => ({ name, text });
+const prFJson = (name, o) => prFOut(name, JSON.stringify(o, null, 1));
 function prFWord() { // 這個詳解：所在文章（文稿、核心單字）＋詳解資料（extra_vocab 的那一筆）
   const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
   const x = D.x, s = D.src || D.x, a = Object.assign(prFItem(x), { passage: x.passage });
@@ -292,7 +294,7 @@ function prFWord() { // 這個詳解：所在文章（文稿、核心單字）�
   if (D.kind === 'pp' && x.presentation_phrases) a.presentation_phrases = [x.presentation_phrases[D.i]];
   const items = [a];
   if (D.ex) { if (s === x) a.extra_vocab = [D.ex]; else items.push(Object.assign(prFItem(s), { extra_vocab: [D.ex] })); }
-  return prFHead('daily.json 摘錄：' + D.e.text, JSON.stringify({ _說明: '從 daily.json 摘出的片段（格式同 items）：所在文章的文稿／核心單字，加上這個字的詳解（extra_vocab）。' + (D.ex ? '' : '這個字目前還沒有詳解資料。'), items }, null, 1));
+  return prFJson('ref_' + prFSlug(D) + '_word.json', { _說明: '從 daily.json 摘出的片段（格式同 items）：所在文章的文稿／核心單字，加上這個字的詳解（extra_vocab）。' + (D.ex ? '' : '這個字目前還沒有詳解資料。'), items });
 }
 function prFSame() { // 同一個字在所有文章裡的條目（核心單字、詳解，含詞形變化裡出現的）
   const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
@@ -302,38 +304,46 @@ function prFSame() { // 同一個字在所有文章裡的條目（核心單字�
     const ev = (a.extra_vocab || []).filter(q => prFKey(q.text || q.word) === k || (q.forms || []).some(f => prFKey(f.w) === k));
     if (v.length || ev.length) { const o = prFItem(a); if (v.length) o.vocab = v; if (ev.length) o.extra_vocab = ev; out.push(o); }
   });
-  return prFHead('daily.json 摘錄：全部「' + D.e.text + '」', JSON.stringify({ _說明: '所有文章裡出現「' + D.e.text + '」的條目（核心單字 vocab、詳解 extra_vocab；含詞形變化裡有它的）。共 ' + out.length + ' 篇。', items: out }, null, 1));
+  return prFJson('ref_' + prFSlug(D) + '_all.json', { _說明: '所有文章裡出現「' + D.e.text + '」的條目（核心單字 vocab、詳解 extra_vocab；含詞形變化裡有它的）。共 ' + out.length + ' 篇。', items: out });
 }
-async function prFFetch(name) { const r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw new Error(name + ' 讀不到（HTTP ' + r.status + '）'); return prFHead(name, await r.text()); }
-async function prFSpec() { const r = await fetch('daily.json', { cache: 'no-store' }); if (!r.ok) throw new Error('daily.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('daily.json 裡沒有 _spec'); return prFHead('daily.json 的 _spec（生成規則與欄位格式）', JSON.stringify(j._spec, null, 1)); }
+async function prFFetch(name) { const r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw new Error(name + ' 讀不到（HTTP ' + r.status + '）'); return prFOut(name, await r.text()); }
+async function prFSpec() { const r = await fetch('daily.json', { cache: 'no-store' }); if (!r.ok) throw new Error('daily.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('daily.json 裡沒有 _spec'); return prFJson('ref_daily_spec.json', j._spec); }
+function prFRules() { // 修改詳解的完整提示詞（extra_vocab 的欄位規則＋現有詳解＋順序鎖定）
+  const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
+  const t = typeof dnRevisePrompt === 'function' ? dnRevisePrompt('') : '';
+  if (!t) throw new Error('這個字還沒有詳解，沒有重整提示詞');
+  return prFOut('ref_' + prFSlug(D) + '_revise_prompt.txt', t);
+}
+async function prFAudio() { // 這個詳解每一個 🔊：念的文字、檔案、狀態（和「🔧 音檔修復」同一套判斷）
+  const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
+  const slots = dnAuSlots(), orph = dnAuOrphans(slots), log = await dnAuLoadLog();
+  await Promise.all(slots.map(r => dnAuState(r, log)));
+  const zh = { ok: '正常', changed: '文字已更新，mp3 是舊的', replaced: '已手動覆蓋', norec: '沒有文字紀錄', miss: '沒有 mp3' };
+  return prFJson('ref_' + prFSlug(D) + '_audio.json', { _說明: '「' + D.e.text + '」詳解頁的音檔清單。', slots: slots.map(r => ({ 位置: r.label, 現在文字: r.text, 錄音時文字: r.old, 檔案: r.dir + r.name, 狀態: zh[r.state] })), 孤兒檔: orph.map(o => ({ 檔案: 'audio/daily/vocab/' + o.name, 理由: o.why })) });
+}
 const PR_FILES = [
   { g: '資料（改這個字的內容）', id: 'word', nm: () => '📝 這個字的資料', ds: '所在文章的文稿／核心單字＋這個字的詳解。改單字詳解、音標、例句時必給。', get: async () => prFWord() },
+  { id: 'rules', nm: () => '🔧 詳解修改規則（重整提示詞）', ds: 'extra_vocab 的欄位規則、輸出格式、現有詳解與「陣列順序不可變動（音檔依第幾筆命名）」。請 AI 修改詳解內容時必給。', get: async () => prFRules() },
+  { id: 'audio', nm: () => '🔊 這個字的音檔清單', ds: '每個 🔊 的現在文字、錄音時文字、檔名與狀態。處理音檔念錯、缺檔、孤兒檔時給。', get: prFAudio },
   { id: 'same', nm: () => '🔁 同字的所有資料', ds: '所有文章裡同一個字的條目（含詞形變化）。處理「同字不同發音／詞性／詞義」時給，AI 才看得到全部用法。', get: async () => prFSame() },
-  { id: 'spec', nm: () => '📐 daily.json 的 _spec', ds: '欄位格式與生成規則。要新增欄位、改格式、請 AI 產生新詳解時給。', get: prFSpec },
-  { g: '程式（改詳解畫面／功能）', id: 'notes', nm: () => 'notes.js', ds: '詳解頁的畫面與資料處理（顯示哪些區塊、🔊 播放 vplay、入庫）。', get: () => prFFetch('notes.js') },
+  { id: 'spec', nm: () => '📐 daily.json 的 _spec', ds: '文章與題目（items）的欄位格式與生成規則。改文稿、單字表、題目時給；詳解欄位規則請給上面的「詳解修改規則」。', get: prFSpec },
+  { g: '程式（改詳解畫面／功能）', id: 'notes', nm: () => 'notes.js', ds: '詳解頁的畫面與資料處理（顯示哪些區塊、🔊 播放 vplay、🔧 音檔修復、重整提示詞、入庫）。', get: () => prFFetch('notes.js') },
   { id: 'hetero', nm: () => 'hetero.js', ds: '同字不同音（名詞／動詞念法不同）：偵測、🔊 專屬音檔、標題下的念法一覽。', get: () => prFFetch('hetero.js') },
-  { id: 'pron', nm: () => 'pron.js', ds: '🎙 發音練習視窗、分數與播放次數的顏色、快捷鍵。', get: () => prFFetch('pron.js') },
+  { id: 'pron', nm: () => 'pron.js', ds: '🎙 發音練習視窗、分數與播放次數的顏色、快捷鍵、本「📦 資料」面板。', get: () => prFFetch('pron.js') },
   { id: 'css', nm: () => 'style.css', ds: '詳解頁樣式（按鈕大小、顏色條、行距）。', get: () => prFFetch('style.css') },
-  { id: 'aspeech', nm: () => 'auto-speech.py', ds: '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音）。改音檔相關時給。', get: () => prFFetch('auto-speech.py') },
+  { id: 'aspeech', nm: () => 'auto-speech.py', ds: '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音、voices-log.json 的文字紀錄）。改音檔相關時給。', get: () => prFFetch('auto-speech.py') },
   { id: 'daily', nm: () => 'daily.js', ds: '主程式（存檔 S、頁面切換、讀取 daily.json）。改到頁面流程或資料結構時給。', get: () => prFFetch('daily.js') },
 ];
-async function prFilesCopy(id, btn) {
+async function prFilesDl(id, btn) {
   const F = PR_FILES.find(f => f.id === id); if (!F) return;
   const old = btn.textContent; btn.disabled = true; btn.textContent = '⏳ 讀取中…';
-  let text = '';
   try {
-    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) { // 用 Promise 交給剪貼簿：fetch 等待期間不會失去「使用者點擊」的授權（iOS Safari 需要）
-      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': F.get().then(t => { text = t; return new Blob([t], { type: 'text/plain' }); }) })]);
-    } else {
-      text = await F.get();
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
-      else { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); if (!ok) throw new Error('瀏覽器不允許複製'); }
-    }
-    btn.textContent = '✓ 已複製'; try { dnToast('已複製 ' + F.nm() + '（' + (text.length >= 1024 ? Math.round(text.length / 1024) + ' KB' : text.length + ' 字') + '）'); } catch (e) {}
+    const o = await F.get();
+    dnDownload(o.name, o.text, /\.json$/.test(o.name) ? 'application/json' : 'text/plain');
+    btn.textContent = '✓ 已下載'; try { dnToast('已下載 ' + o.name); } catch (e) {}
   } catch (e) {
     btn.textContent = old;
-    const fileProto = location.protocol === 'file:';
-    try { dnToast(fileProto ? '直接雙擊開啟（file://）讀不到檔案，請用 GitHub Pages 或本機伺服器開啟' : '複製失敗：' + (e && e.message || e)); } catch (x) {}
+    try { dnToast(location.protocol === 'file:' ? '直接雙擊開啟（file://）讀不到檔案，請用 GitHub Pages 或本機伺服器開啟' : '下載失敗：' + (e && e.message || e)); } catch (x) {}
   }
   setTimeout(() => { btn.disabled = false; btn.textContent = old; }, 1500);
 }
@@ -345,9 +355,9 @@ function prFilesPanel() { // 詳解頁底部補上「📦 資料」面板（整�
   let D = null; try { D = dnDetailData(); } catch (e) {}
   if (!D) return;
   const el = document.createElement('div'); el.id = 'pr-files'; el.className = 'mt-6';
-  const rows = PR_FILES.map(f => `${f.g ? `<p class="text-xs font-bold text-slate-400 mt-3 mb-1">${f.g}</p>` : ''}<div class="flex items-center gap-2 py-1.5 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><p class="text-sm font-semibold break-words">${esc(f.nm())}</p><p class="text-xs text-slate-500 leading-snug">${esc(f.ds)}</p></div><button type="button" onclick="prFilesCopy('${f.id}',this)" class="${skCtl} shrink-0 !py-1.5">複製</button></div>`).join('');
+  const rows = PR_FILES.map(f => `${f.g ? `<p class="text-xs font-bold text-slate-400 mt-3 mb-1">${f.g}</p>` : ''}<div class="flex items-center gap-2 py-1.5 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><p class="text-sm font-semibold break-words">${esc(f.nm())}</p><p class="text-xs text-slate-500 leading-snug">${esc(f.ds)}</p></div><button type="button" onclick="prFilesDl('${f.id}',this)" class="${skCtl} shrink-0 !py-1.5">⬇ 下載</button></div>`).join('');
   el.innerHTML = `<details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><summary class="cursor-pointer select-none list-none px-4 py-3 text-sm font-bold">📦 資料 <span class="font-normal text-slate-500">· 要修改「${esc(D.e.text)}」的詳解，要給 AI 哪些檔案</span></summary><div class="px-4 pb-4">
-    <p class="text-xs text-slate-500 leading-relaxed">依要改的東西挑著給，按「複製」貼給 AI（多份一起貼，每份前面有檔名標題）。<b>完整的 daily.json 太大，不用整份給</b>，用上面的「這個字的資料」；字有多種發音／詞性時加上「同字的所有資料」。</p>
+    <p class="text-xs text-slate-500 leading-relaxed">依要改的東西挑著下載，當附件給 AI（可一次附多個）。<b>完整的 daily.json 太大，不用整份給</b>，用上面的「這個字的資料」；字有多種發音／詞性時加上「同字的所有資料」。</p>
     ${rows}
     <p class="text-xs text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">AI 回傳的 JSON 存成 w{週}d{天}_extra.json，用電腦上的 json_merge.py 合併進 daily.json，再執行 Scan總表與音檔.py 並重新上傳（這兩支在電腦資料夾裡，網頁讀不到，需要時自己從資料夾給）。</p></div></details>`;
   main.appendChild(el);

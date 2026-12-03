@@ -394,7 +394,7 @@ function dnAuFiles(text, suf, fallback) { // vplay 與修復面板共用：回�
   return { wf: fallback && DN_WORD_SUF.test(suf) ? `${dnSlug(fallback)}.mp3` : '', nf: suf === '_ctx' ? dnSlug(fallback) + '.mp3' : dnSlug(text) + suf + '.mp3' };
 }
 const dnAuLabel = suf => { const m = /^(_[a-z]+)(\d*)(?:x(\d+))?$/.exec(suf || ''); return m ? (DN_AUSUF[m[1]] || m[1]) + (m[2] ? ' #' + m[2] : '') + (m[3] ? '＋追加第 ' + m[3] + ' 句' : '') : '單字本身'; };
-DN.au = null; DN.auLog = undefined; DN.auPlay = 0;
+DN.au = null; DN.auLog = null; DN.auPlay = 0;
 function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用者實際按到的完全一致
   const root = document.getElementById('detail-text'); if (!root) return [];
   const out = [];
@@ -430,43 +430,77 @@ function dnAuOrphans(slots) { // 這個字名下、檔名像 {單字slug}_xx 的
   return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 async function dnAuMeta(r) { // HEAD 取得檔案大小與修改時間（只有透過 http 開啟時才有）
-  try { const x = await fetch(r.dir + r.name, { method: 'HEAD', cache: 'no-cache' }); if (!x.ok) return {}; const lm = x.headers.get('Last-Modified'), len = +x.headers.get('Content-Length'); return { size: len || 0, mtime: lm ? new Date(lm).getTime() : 0 }; } catch (e) { return {}; }
+  try { const x = await fetch(r.dir + r.name, { method: 'HEAD', cache: 'no-cache' }); if (!x.ok) return x.status === 404 ? { gone: true } : {}; const lm = x.headers.get('Last-Modified'), len = +x.headers.get('Content-Length'); return { size: len || 0, mtime: lm ? new Date(lm).getTime() : 0 }; } catch (e) { return {}; }
 }
-async function dnAuLoadLog() { if (DN.auLog !== undefined) return DN.auLog; try { const x = await fetch('voices-log.json', { cache: 'no-cache' }); DN.auLog = x.ok ? ((await x.json()).files || {}) : null; } catch (e) { DN.auLog = null; } return DN.auLog; }
+async function dnAuLoadLog() { try { const x = await fetch('voices-log.json', { cache: 'no-cache' }); DN.auLog = x.ok ? ((await x.json()).files || {}) : null; } catch (e) { DN.auLog = null; } return DN.auLog; }
+/* 「文字已更新」判斷：auto-speech.py 錄音時把當時念的文字（text）和檔案大小（size）記在 voices-log.json。
+   紀錄的文字 ≠ 現在畫面上的文字 → 舊 mp3 會念錯句；但檔案大小和紀錄不同＝你已經手動覆蓋過，改標「已手動覆蓋」。
+   網頁只能讀、不能改紀錄；手動覆蓋的檔要等下次執行 auto-speech.py daily 才會把紀錄補成新的。
+   正規化規則要和 auto-speech.py 的 text_key 一致。 */
+const dnAuKey = t => String(t == null ? '' : t).toLowerCase().replace(/[^a-z0-9$%À-ɏ一-鿿]+/g, ' ').trim();
+async function dnAuState(r, log) { // r.state：ok／changed（文字已更新）／replaced（已手動覆蓋）／norec（沒有文字紀錄）／miss（沒有 mp3）
+  if (!r.has) { r.state = 'miss'; return; }
+  Object.assign(r, await dnAuMeta(r));
+  if (r.gone) { r.has = false; r.state = 'miss'; r.tag = '已刪除（尚未重錄）'; return; }
+  const rec = log && log[r.dir + r.name];
+  if (rec) { r.rec = rec.date || ''; r.voice = rec.voice || ''; }
+  if (!rec || !rec.text) { r.state = 'norec'; return; }
+  if (dnAuKey(rec.text) === dnAuKey(r.text)) { r.state = 'ok'; return; }
+  r.old = rec.text; r.state = 'changed';
+  if (rec.size) { // 實際抓一次檔案量大小（HEAD 的 Content-Length 在有壓縮的伺服器上不可靠）
+    try { const x = await fetch(r.dir + r.name, { cache: 'no-store' }); if (x.ok) { const n = (await x.blob()).size; r.size = n; if (n !== rec.size) r.state = 'replaced'; } } catch (e) {}
+  }
+}
 async function dnOpenAudioFix() {
   const D = dnDetailData(); if (!D) return;
   dnModal(`<div class="${card} w-full max-w-4xl p-5 text-sm text-slate-500">掃描音檔中…</div>`);
   const slots = dnAuSlots(), orph = dnAuOrphans(slots), log = await dnAuLoadLog();
-  await Promise.all(slots.filter(r => r.has).map(async r => { Object.assign(r, await dnAuMeta(r)); const rec = log && log[r.dir + r.name]; if (rec) { r.rec = rec.date || ''; r.voice = rec.voice || ''; } }));
-  for (const o of orph) { o.dir = 'audio/daily/vocab/'; Object.assign(o, await dnAuMeta(o)); const rec = log && log[o.dir + o.name]; if (rec) o.rec = rec.date || ''; }
-  const fam = s => String(s).replace(/\d+$/, ''), grp = {}; // 同一組（例如 _fx1~_fx5）錄音時間差太多＝可能只補錄了一部分
-  slots.forEach(r => { if (r.has && r.suf) { const t = r.rec ? new Date(r.rec.replace(' ', 'T')).getTime() : r.mtime; if (t) (grp[fam(r.suf)] = grp[fam(r.suf)] || []).push(t); } });
-  const odd = new Set(Object.keys(grp).filter(k => grp[k].length > 1 && Math.max(...grp[k]) - Math.min(...grp[k]) > 30 * 60 * 1000));
-  slots.forEach(r => { r.odd = r.has && odd.has(fam(r.suf)); });
-  DN.au = { slots, orph, hasLog: !!log, e: D.e.text, odd };
+  await Promise.all(slots.map(r => dnAuState(r, log)));
+  await Promise.all(orph.map(async o => { o.dir = 'audio/daily/vocab/'; Object.assign(o, await dnAuMeta(o)); const rec = log && log[o.dir + o.name]; if (rec) { o.rec = rec.date || ''; o.old = rec.text || ''; } }));
+  DN.au = { slots, orph: orph.filter(o => !o.gone), hasLog: !!log, e: D.e.text, only: '', q: '', hit: -1 };
   dnAuRender();
 }
+const DN_AU_ROW = { changed: 'bg-fuchsia-50 dark:bg-fuchsia-950/40 outline outline-2 -outline-offset-2 outline-fuchsia-500', replaced: 'bg-emerald-50 dark:bg-emerald-950/30', miss: 'bg-rose-50 dark:bg-rose-950/30' };
 function dnAuRender() {
   const A = DN.au; if (!A) return;
   const fm = t => t ? dnTime(t) : '—', kb = n => n ? Math.round(n / 1024) + ' KB' : '—';
-  const miss = A.slots.filter(r => !r.has).length, oddN = A.slots.filter(r => r.odd).length;
-  const rows = A.slots.map((r, i) => `<tr class="border-t border-slate-200 dark:border-slate-800 ${r.odd ? 'bg-amber-50 dark:bg-amber-950/30' : ''}" id="dn-au-r${i}">
-    <td class="p-1.5"><input type="checkbox" class="dn-au-ck" data-i="${i}" ${r.has ? '' : 'disabled'}></td>
-    <td class="p-1.5 whitespace-nowrap"><span class="${dnChip}">${esc(r.label)}</span>${r.odd ? ' <span title="同一組的錄音時間差很多，可能只補錄了一部分，請聽聽看" class="text-amber-600">⚠</span>' : ''}</td>
-    <td class="p-1.5 min-w-[12rem]">${esc(r.text)}</td>
+  const n = k => A.slots.filter(r => r.state === k).length;
+  const badge = r => r.state === 'changed' ? '<span class="inline-block text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-fuchsia-600 text-white">文字已更新・mp3 還是舊的</span>'
+    : r.state === 'replaced' ? '<span class="inline-block text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-emerald-600 text-white">✔ 已手動覆蓋（請按 ▶ 確認）</span>'
+    : r.state === 'norec' ? '<span class="text-[0.6875rem] text-slate-400">沒有文字紀錄，無法比對</span>' : '';
+  const rows = A.slots.map((r, i) => A.only && r.state !== A.only ? '' : `<tr class="border-t border-slate-200 dark:border-slate-800 ${DN_AU_ROW[r.state] || ''}" id="dn-au-r${i}">
+    <td class="p-1.5 whitespace-nowrap"><span class="${dnChip}">${esc(r.label)}</span></td>
+    <td class="p-1.5 min-w-[12rem]">${r.state === 'changed' || r.state === 'replaced' ? `<p class="text-xs text-slate-500">舊（紀錄）：<span class="line-through">${esc(r.old)}</span></p><p>新：${esc(r.text)}</p>` : `<p>${esc(r.text)}</p>`}${badge(r)}</td>
     <td class="p-1.5"><button onclick="dnAuPlayOne(${i})" class="${dnSm}" ${r.has ? '' : 'disabled'}>▶</button></td>
     <td class="p-1.5 text-xs break-all"><span class="${r.has ? 'text-slate-500' : 'text-rose-500 font-semibold'}">${esc(r.tag)}</span><br><code>${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}</td>
     <td class="p-1.5 text-xs whitespace-nowrap text-slate-500">${r.has ? `${r.rec ? '錄 ' + esc(r.rec) : '改 ' + fm(r.mtime)}<br>${kb(r.size)}${r.voice ? '<br>' + esc(r.voice.replace('en-US-', '').replace(':DragonHDLatestNeural', ' HD').replace('MultilingualNeural', ' Multi')) : ''}` : '—'}</td></tr>`).join('');
-  const orows = A.orph.map(r => `<li class="flex flex-wrap items-center gap-2"><input type="checkbox" class="dn-au-ok" data-n="${esc(r.name)}"><code class="text-xs">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : r.mtime ? '改 ' + fm(r.mtime) : ''} ${kb(r.size)}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button><span class="basis-full text-[0.6875rem] text-amber-700 dark:text-amber-300">判斷理由：${esc(r.why || '')}</span></li>`).join('');
+  const orows = A.orph.map((r, i) => `<li class="flex flex-wrap items-center gap-2" id="dn-au-o${i}"><code class="text-xs break-all">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : r.mtime ? '改 ' + fm(r.mtime) : ''} ${kb(r.size)}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button>${r.old ? `<span class="basis-full text-xs">錄的文字：${esc(r.old)}</span>` : ''}<span class="basis-full text-[0.6875rem] text-amber-700 dark:text-amber-300">判斷理由：${esc(r.why || '')}</span></li>`).join('');
+  const fb = (k, label) => `<button onclick="dnAuOnly('${k}')" class="${dnSm} ${A.only === k ? '!bg-indigo-600 !text-white' : ''}">${label}</button>`;
   dnModal(`<div class="${card} w-full max-w-4xl p-4 md:p-5"><div class="flex items-center justify-between mb-2"><h2 class="font-bold">🔧 音檔修復 · ${esc(A.e)}</h2><button onclick="dnAuStop();dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
-    <p class="text-xs text-slate-500 mb-2 leading-relaxed">▶ 只播 mp3 本身（不會退回語音合成），聽到的內容和左邊文字不同＝這個檔過期了。${A.hasLog ? '' : '（讀不到 voices-log.json，錄音時間改用檔案修改時間；用 file:// 開啟則兩者都沒有。）'}</p>
-    <div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="dnAuPlayAll()" class="${dnSm}">▶ 依序播放全部</button><button onclick="dnAuStop()" class="${dnSm}">■ 停止</button>
-      <button onclick="dnAuCk(true)" class="${dnSm}">勾選有異常的</button><button onclick="dnAuCopy('path')" class="${dnSm}">複製勾選的路徑</button><button onclick="dnAuCopy('del')" class="${dnSm}">複製刪除指令（勾選）</button><button onclick="dnAuCopyMissing()" class="${dnSm}" title="貼到 auto-speech.py 的「只補單字詳解」欄位，只補這些缺檔">複製缺的檔名${miss ? '（' + miss + '）' : ''}</button>
-      <span class="text-xs text-slate-500">共 ${A.slots.length} 個 🔊；<b class="${miss ? 'text-rose-500' : ''}">沒有 mp3 ${miss}</b>；<b class="${oddN ? 'text-amber-600' : ''}">時間不一致 ${oddN}</b>；孤兒 ${A.orph.length}</span></div>
-    <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5"></th><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="text-xs text-slate-500 mb-2 leading-relaxed">▶ 只播 mp3 本身（不會退回語音合成）。<span class="text-fuchsia-600 font-semibold">紫紅框</span>＝文稿改過、mp3 還是舊的。${A.hasLog ? '' : '（讀不到 voices-log.json，無法比對文字；用 file:// 開啟也讀不到。）'}</p>
+    <div class="flex gap-2 mb-2"><input id="dn-au-q" value="${esc(A.q)}" placeholder="貼上文字或 mp3 檔名，跳到那一列（Enter＝下一筆）" class="${dnInp}" oninput="dnAuFind(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();dnAuFind(this.value,true)}"><button onclick="dnAuFind(document.getElementById('dn-au-q').value,true)" class="${dnSm} shrink-0">下一筆</button></div>
+    <p id="dn-au-msg" class="text-xs text-slate-500 mb-2"></p>
+    <div class="flex flex-wrap items-center gap-2 mb-2">${fb('', '全部（' + A.slots.length + '）')}${fb('changed', '文字已更新（' + n('changed') + '）')}${fb('replaced', '已手動覆蓋（' + n('replaced') + '）')}${fb('miss', '沒有 mp3（' + n('miss') + '）')}${fb('norec', '無文字紀錄（' + n('norec') + '）')}
+      <button onclick="dnAuPlayAll()" class="${dnSm}">▶ 依序播放</button><button onclick="dnAuStop()" class="${dnSm}">■ 停止</button><span class="text-xs text-slate-500">孤兒 ${A.orph.length}</span></div>
+    <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="p-3 text-xs text-slate-400">這一類沒有項目。</td></tr>'}</tbody></table></div>
     <h3 class="text-xs font-bold text-slate-400 mt-4 mb-1">孤兒檔（在 vocab/ 裡、名字屬於這個字，但目前詳解沒有任何 🔊 用到它）</h3>
     ${orows ? `<ul class="space-y-1">${orows}</ul>` : '<p class="text-xs text-slate-400">沒有。</p>'}
-    <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">修法：確認是過期檔後，勾選 → 複製刪除指令 → 貼到專案根目錄的命令提示字元執行 → <code>python auto-speech.py daily</code> 勾選詳解重錄（缺檔會自動補，並重建 index.json）→ 網頁 Ctrl+F5。</p></div>`);
+    <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">修法：刪掉舊 mp3（或直接手動覆蓋）→ 執行 <code>python auto-speech.py daily</code>（缺檔與文字已更新的檔會列出來讓你重錄，手動覆蓋的檔會補記紀錄，並重建 index.json）→ 上傳 mp3、index.json、voices-log.json → 網頁 Ctrl+F5。</p></div>`);
+}
+function dnAuOnly(k) { const A = DN.au; if (!A) return; dnAuStop(); A.only = k; A.hit = -1; dnAuRender(); }
+/* 搜尋：貼上文字或檔名 → 捲到那一列並框起來。整段貼上含 xxx.mp3 的訊息時，直接用檔名找。 */
+function dnAuFind(v, next) {
+  const A = DN.au; if (!A) return;
+  A.q = v; const f = /[\w-]+\.mp3/i.exec(v), q = f ? f[0].toLowerCase() : dnAuKey(v);
+  const hitText = r => f ? r.name.toLowerCase() === q : [r.text, r.old, r.name, r.label].some(t => t && dnAuKey(t).includes(q));
+  const find = () => q ? A.slots.map((r, i) => hitText(r) ? 'dn-au-r' + i : '').concat(A.orph.map((r, i) => hitText(r) ? 'dn-au-o' + i : '')).filter(Boolean) : [];
+  let ids = find();
+  if (A.only && ids.some(id => !document.getElementById(id))) { A.only = ''; dnAuRender(); const e = document.getElementById('dn-au-q'); if (e) { e.focus(); e.setSelectionRange(v.length, v.length); } }
+  A.hit = ids.length ? (next ? (A.hit + 1) % ids.length : 0) : -1;
+  document.querySelectorAll('[data-dnhit]').forEach(el => { el.removeAttribute('data-dnhit'); el.style.boxShadow = ''; });
+  const el = ids.length ? document.getElementById(ids[A.hit]) : null;
+  if (el) { el.dataset.dnhit = '1'; el.style.boxShadow = 'inset 0 0 0 3px #f59e0b'; el.scrollIntoView({ block: 'center' }); }
+  const m = document.getElementById('dn-au-msg'); if (m) m.textContent = !q ? '' : ids.length ? `第 ${A.hit + 1}／${ids.length} 筆` : '找不到（只搜尋目前這個詳解的音檔）';
 }
 function dnAuStop() { DN.auPlay++; try { if (dnAu) { dnAu.pause(); dnAu = null; } } catch (e) {} document.querySelectorAll('[id^="dn-au-r"]').forEach(tr => tr.style.outline = ''); }
 function dnAuPlayFile(path) { return new Promise(res => { dnAuStop(); const a = dnAu = new Audio(path + '?t=' + Date.now()); a.onended = () => res(true); a.onerror = () => { dnToast('讀不到 ' + path); res(false); }; a.play().catch(() => res(false)); }); }
@@ -474,33 +508,17 @@ function dnAuPlayOne(i) { const r = DN.au && DN.au.slots[i]; if (r && r.has) dnA
 async function dnAuPlayAll() {
   const A = DN.au; if (!A) return; dnAuStop(); const my = ++DN.auPlay;
   for (let i = 0; i < A.slots.length; i++) {
-    const r = A.slots[i]; if (!r.has) continue; if (my !== DN.auPlay) return;
+    const r = A.slots[i]; if (!r.has || (A.only && r.state !== A.only)) continue; if (my !== DN.auPlay) return;
     const tr = document.getElementById('dn-au-r' + i); if (tr) { tr.style.outline = '2px solid #6366f1'; tr.scrollIntoView({ block: 'nearest' }); }
     await new Promise(res => { const a = dnAu = new Audio(r.dir + r.name + '?t=' + Date.now()); a.onended = a.onerror = () => res(); a.play().catch(() => res()); });
     if (tr) tr.style.outline = ''; if (my !== DN.auPlay) return; await new Promise(res => setTimeout(res, 500));
   }
 }
-function dnAuCk(odd) { const A = DN.au; if (!A) return; document.querySelectorAll('.dn-au-ck').forEach(c => { const r = A.slots[+c.dataset.i]; c.checked = !!(r && r.odd); }); document.querySelectorAll('.dn-au-ok').forEach(c => c.checked = true); }
 /* 一鍵複製單一音檔的檔名（不含資料夾）；這次開啟網頁期間複製過的，按鈕換成 ✓（關掉視窗再打開也還在，重新整理網頁才清掉） */
 const dnAuCpBtn = n => DN.auCopied && DN.auCopied.has(n) ? '<span class="text-emerald-600 font-bold ml-1" title="已複製過">✓</span>' : `<button onclick="dnAuName(this)" data-n="${esc(n)}" class="${dnSm} !px-1.5 !py-0 ml-1" title="複製檔名">📋</button>`;
 function dnAuName(b) {
   const n = b.dataset.n;
   (navigator.clipboard ? navigator.clipboard.writeText(n) : Promise.reject()).then(() => { (DN.auCopied = DN.auCopied || new Set()).add(n); b.outerHTML = dnAuCpBtn(n); dnToast('已複製 ' + n); }, () => dnToast('無法複製（請用 https 或 localhost 開啟）'));
-}
-function dnAuCopy(mode) {
-  const A = DN.au; if (!A) return;
-  const ps = [...document.querySelectorAll('.dn-au-ck:checked')].map(c => A.slots[+c.dataset.i]).map(r => r.dir + r.name)
-    .concat([...document.querySelectorAll('.dn-au-ok:checked')].map(c => 'audio/daily/vocab/' + c.dataset.n));
-  const uniq = [...new Set(ps)]; if (!uniq.length) { dnToast('請先勾選'); return; }
-  const txt = mode === 'del' ? uniq.map(p => `del "${p.replace(/\//g, '\\')}"`).join('\r\n') : uniq.join('\r\n');
-  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => dnToast(`已複製 ${uniq.length} 筆`), () => { dnDownload('audio-fix.txt', txt, 'text/plain'); dnToast('已下載 audio-fix.txt'); });
-}
-function dnAuCopyMissing() { // 複製「現在詳解頁上缺 mp3」的檔名（逗號分隔）：貼到 auto-speech.py 的「只補單字詳解」→「勾選並開始」，或命令列 w:檔名
-  const A = DN.au; if (!A) return;
-  const ns = [...new Set(A.slots.filter(r => !r.has).map(r => r.name))];
-  if (!ns.length) { dnToast('沒有缺檔 ✔'); return; }
-  const txt = ns.join(', ');
-  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => dnToast(`已複製 ${ns.length} 個缺檔名，貼到 auto-speech.py 的「只補單字詳解」`), () => { dnDownload('missing-mp3.txt', txt, 'text/plain'); dnToast('已下載 missing-mp3.txt'); });
 }
 function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i）開核心單字詳解，其他開入庫單字的詳解
   dnSelClear();

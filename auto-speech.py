@@ -59,6 +59,8 @@ Azure 設定：金鑰與區域只從 Windows 環境變數讀取（絕不寫進�
 
 參數：--cli 強制使用文字模式（沒有 tkinter 時會自動使用）；--dry 只列清單不產生；--manifest 只重建 daily 的 vocab/index.json。
 
+文字紀錄：voices-log.json 也記每個 mp3 念的文字與檔案大小。文稿改過的檔會自動列入補錄清單（↻）；手動覆蓋的檔下次執行時自動更新紀錄。
+  舊檔沒有文字紀錄：確定現有 mp3 都正確時執行一次 python auto-speech.py daily --stamp --dry 建立基準（要在下一次 json_merge.py 之前）。
 版本紀錄：每個產生成功的 mp3 會記到 voices-log.json（放在題庫 json 同一層：聲音、語速、引擎、日期）。
   --redo      除了缺檔，也把「紀錄的聲音／語速和目前設定不同」的檔列入重錄
   --redo-all  再加上「沒有紀錄的舊檔」（這支程式加入紀錄功能之前做的檔）
@@ -185,7 +187,7 @@ def ok_file(p: Path) -> bool:
 
 # ------------------------------- 版本紀錄（voices-log.json） -------------------------------
 # STATE["redo"]：0＝只補缺的檔；1＝再加上「紀錄的聲音／語速／引擎和目前設定不同」的檔；2＝再加上「沒有紀錄的舊檔」
-STATE = dict(root=None, log={}, redo=0, dirty=0)
+STATE = dict(root=None, log={}, redo=0, dirty=0, stamp=False)
 
 
 def log_path(root) -> Path:
@@ -211,15 +213,45 @@ def rel_key(path):
         return Path(path).as_posix()
 
 
-def need(path, sig, rate):
+def text_key(t):
+    """比對「念的文字有沒有改」用：忽略大小寫與標點。要和 notes.js 的 dnAuKey 一致。"""
+    return re.sub(r"[^a-z0-9$%\u00c0-\u024f\u4e00-\u9fff]+", " ", str(t or "").lower()).strip()
+
+
+def job_text(job):
+    return " ".join(t for t, _ in job["parts"]) if job.get("parts") else job.get("text", "")
+
+
+def check_text(path, text):
+    """已存在的 mp3：回傳 True＝文稿改過、mp3 還是舊的。
+    檔案大小和紀錄不同＝使用者手動覆蓋過 → 把紀錄更新成現在的文字（不列入重錄）。
+    --stamp：沒有文字紀錄的舊檔，把現在的文字記下來當基準。"""
+    key, size = rel_key(path), Path(path).stat().st_size
+    rec = STATE["log"].get(key)
+    if not rec or not rec.get("text"):
+        if STATE["stamp"]:
+            STATE["log"][key] = dict(rec or {}, text=text, size=size)
+            STATE["dirty"] += 1
+        return False
+    if rec.get("size") and rec["size"] != size:
+        STATE["log"][key] = dict(text=text, size=size, engine="manual",
+                                 date=datetime.fromtimestamp(Path(path).stat().st_mtime).strftime("%Y-%m-%d %H:%M"))
+        STATE["dirty"] += 1
+        return False
+    return text_key(rec["text"]) != text_key(text)
+
+
+def need(path, sig, rate, text=None):
     """回傳 None＝不用做；"new"＝缺檔；"redo"＝檔案在，但版本和目前設定不同（依 STATE["redo"] 決定要不要列入）。
     sig＝聲音（Part 7 多人聊天為各段聲音用 | 相連）。"""
     if not ok_file(path):
         return "new"
+    if text is not None and check_text(path, text):
+        return "redo"
     if STATE["redo"] <= 0:
         return None
     rec = STATE["log"].get(rel_key(path))
-    if rec is None:
+    if rec is None or "voice" not in rec:   # 只有 --stamp 補的文字紀錄＝仍視為沒有版本紀錄
         return "redo" if STATE["redo"] >= 2 else None
     # 想用的聲音（want）要和現在設定相同；實際用的聲音只要「同一個人、等級不比設定差」就算新（Omni 成功＝比設定好，不重錄；降到中／低＝重錄）
     want = rec.get("want", rec.get("voice"))
@@ -228,10 +260,11 @@ def need(path, sig, rate):
     return None if same else "redo"
 
 
-def record(path, sig, rate, want=None):
+def record(path, sig, rate, want=None, text=""):
     """sig＝實際用的聲音；want＝設定想用的聲音（沒傳＝同 sig）。"""
     STATE["log"][rel_key(path)] = dict(voice=sig, want=want or sig, rate=rate or "", engine=ENGINE,
-                                       date=datetime.now().strftime("%Y-%m-%d %H:%M"))
+                                       date=datetime.now().strftime("%Y-%m-%d %H:%M"),
+                                       text=text, size=Path(path).stat().st_size)
     STATE["dirty"] += 1
 
 
@@ -324,7 +357,7 @@ def select_by_words(groups, text):
         q = re.sub(r"\s+", " ", tok).strip().lower()
         if not q:
             continue
-        if q.endswith(".mp3"):   # 直接貼檔名（網頁「🔧 音檔修復」的「複製缺的檔名」）：選出「含這個缺檔」的那一組；共用庫 words/ 的檔也找得到
+        if q.endswith(".mp3"):   # 直接貼檔名（網頁「🔧 音檔修復」每列的 📋）：選出「含這個缺檔」的那一組；共用庫 words/ 的檔也找得到
             q = q.replace("\\", "/").split("/")[-1]
             chosen.update(i for i, g in enumerate(groups) if any(j["name"].lower() == q for j in g["jobs"]))
             continue
@@ -816,7 +849,7 @@ def plan_daily(root: Path):
                 continue
             path = (root / x["audio"]) if x.get("audio") else audio / "daily" / f"{qid}.mp3"
             voice = PASSAGE_VOICES[zlib.crc32(qid.encode("utf-8")) % len(PASSAGE_VOICES)]
-            r = need(path, voice, PASSAGE_RATE)
+            r = need(path, voice, PASSAGE_RATE, p)
             if r:
                 groups.append(dict(key=qid, kind="文章", total=1, voice=voice, jobs=[
                     dict(name=path.name, text=p, voice=voice, rate=PASSAGE_RATE, path=path, redo=(r == "redo"))]))
@@ -941,13 +974,13 @@ def plan_daily(root: Path):
             for n, t in want:
                 if n.startswith("@"):   # 單字類：共用庫；已存在、或這次已排進別的項目就不重複
                     p = wdir / n[1:]
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE)
+                    r = need(p, VOCAB_VOICE, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
                 else:                   # 例句、所在句、句子：放 vocab/；同一句（所在句／整句／兩個字同一句）只排一次
                     p = vdir / n
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE)
+                    r = need(p, VOCAB_VOICE, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
@@ -968,7 +1001,7 @@ def plan_daily(root: Path):
                     if not s:
                         continue
                     p = vdir / f"{slug(s)}.mp3"
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE)
+                    r = need(p, VOCAB_VOICE, VOCAB_RATE, s)
                     if not r or p in seen:
                         continue
                     seen.add(p)
@@ -985,13 +1018,15 @@ def plan_daily(root: Path):
                     t = speak_text(ph)
                     t = re.sub(r"\s+", " ", t)
                     p = vdir / f"{slug(t)}.mp3"
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE)
+                    r = need(p, VOCAB_VOICE, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
                     jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
                 if jobs:
                     groups.append(dict(key=f"{art_id(x)}:簡報句型", kind="句型", total=len(pps), voice=VOCAB_VOICE, jobs=jobs))
+    if STATE["dirty"]:   # 手動覆蓋的檔、--stamp 的基準：寫回 voices-log.json
+        save_log()
     return groups
 
 
@@ -1177,7 +1212,7 @@ async def synth_edge(job, spec, sem, st, log, edge_tts):
                 if tmp.exists() and tmp.stat().st_size > 1000:
                     tmp.replace(job["path"])
                     st["ok"] += 1
-                    record(job["path"], sig, rate)
+                    record(job["path"], sig, rate, text=job_text(job))
                     if STATE["dirty"] >= 20:
                         save_log()
                     log(f"{'↻' if job.get('redo') else '✓'} {job['name']}  {spec.log_text(job)}")
@@ -1361,7 +1396,7 @@ async def synth_kokoro(job, spec, sem, st, log):
                 tmp.write_bytes(data)
                 tmp.replace(job["path"])
                 st["ok"] += 1
-                record(job["path"], sig, rate)
+                record(job["path"], sig, rate, text=job_text(job))
                 if STATE["dirty"] >= 20:
                     save_log()
                 kvs = "+".join(dict.fromkeys(kokoro_voice(v)[0] for _, v in parts))
@@ -1839,7 +1874,7 @@ async def synth(job, spec, sem, st, log, conf):
             st["ok"] += 1
             USAGE["session"] += job_chars(job)
             USAGE["usd"] += job_cost(job, used)
-            record(job["path"], sig, rate, want)
+            record(job["path"], sig, rate, want, text=job_text(job))
             if STATE["dirty"] >= 20:                     # 每 20 筆存一次，中途當掉也不會全部遺失
                 save_log()
             log(f"{'↻' if job.get('redo') else '✓'} {job['name']}  {spec.log_text(job)}  〔{TIER_TAG[worst]}〕")
@@ -2605,6 +2640,8 @@ def main():
         print(credit_line(find_root() or HERE))
         return
     pos = [a for a in args if not a.startswith("--")]
+    if "--stamp" in flags:
+        STATE["stamp"] = True
     if "--redo-all" in flags:
         STATE["redo"] = 2
     elif "--redo" in flags:
