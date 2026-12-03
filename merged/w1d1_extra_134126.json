@@ -1,0 +1,330 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "plot",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/plɑːt/",
+      "pos": "n.",
+      "zh": "（一小塊）土地；情節；陰謀；繪製（圖表）",
+      "en": "a small piece of land, or the events in a story",
+      "note": "所在句只有單字 \"plot\" 本身，文章中沒有出現這個字。在多益最常見的是房地產的「一塊土地」（a plot of land），其次是資料分析的「繪製圖表」（plot a graph）；書籍與電影的「情節」也會出現。",
+      "grammar_note": "plot 當動詞時，加 -ed 或 -ing 要重複字尾的 t：\n✓ plotted / plotting\n✗ ploted / ploting\n\nplot 指「土地」時是可數名詞，說「一塊地」要用 a plot of：\n✓ a plot of land\n✗ a plot land",
+      "forms": [
+        {
+          "w": "plots",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "土地；情節（複數）",
+          "ipa": "/plɑːts/",
+          "example": {
+            "en": "The developer bought three plots near the new highway.",
+            "zh": "開發商買下了新公路附近的三塊土地。"
+          }
+        },
+        {
+          "w": "plots",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "繪製；策劃",
+          "ipa": "/plɑːts/",
+          "example": {
+            "en": "She plots the monthly sales figures on a chart.",
+            "zh": "她把每月的銷售數字畫在圖表上。"
+          }
+        },
+        {
+          "w": "plotted",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "繪製了；策劃了",
+          "ipa": "/ˈplɑːtɪd/",
+          "example": {
+            "en": "He plotted the delivery routes on a large map.",
+            "zh": "他把配送路線標在一張大地圖上。"
+          }
+        },
+        {
+          "w": "plotting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在繪製；正在策劃",
+          "ipa": "/ˈplɑːtɪŋ/",
+          "example": {
+            "en": "We are plotting the results of the survey now.",
+            "zh": "我們現在正在把問卷結果繪成圖。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a plot of land",
+          "zh": "一塊土地【正式・商業】",
+          "example": {
+            "en": "The company bought a plot of land for a new factory.",
+            "zh": "公司買下一塊土地來蓋新工廠。"
+          }
+        },
+        {
+          "phrase": "plot a graph",
+          "zh": "繪製圖表【商業】",
+          "example": {
+            "en": "Please plot a graph of the monthly sales figures.",
+            "zh": "請把每月的銷售數字畫成圖表。"
+          }
+        },
+        {
+          "phrase": "plot a course",
+          "zh": "規劃方向【商業・非直覺：字面是在地圖上畫出航線，實指規劃公司或專案的發展方向】",
+          "example": {
+            "en": "The new CEO will plot a course for the next five years.",
+            "zh": "新任執行長將為未來五年規劃方向。"
+          }
+        },
+        {
+          "phrase": "plot twist",
+          "zh": "劇情轉折【口語・非直覺：plot 在此是故事情節，不是土地】",
+          "example": {
+            "en": "The movie has an unexpected plot twist near the end.",
+            "zh": "這部電影在接近結尾處有個出人意料的轉折。"
+          }
+        },
+        {
+          "phrase": "main plot",
+          "zh": "主要情節【口語】",
+          "example": {
+            "en": "The main plot of the book is easy to follow.",
+            "zh": "這本書的主要情節很容易看懂。"
+          }
+        },
+        {
+          "phrase": "lose the plot",
+          "zh": "失去條理、變得失控【口語・非直覺：英式口語，字面是「失去情節」，實指頭腦混亂或情緒失控】",
+          "example": {
+            "en": "After three hours of meetings, I started to lose the plot.",
+            "zh": "開了三個小時的會之後，我開始思緒混亂。"
+          }
+        },
+        {
+          "phrase": "the plot thickens",
+          "zh": "事情變得更複雜有趣【口語・慣用語：字面是「情節變濃」，實指事態出現新的複雜發展】",
+          "example": {
+            "en": "The plot thickens: two bidders have now withdrawn their offers.",
+            "zh": "事情變複雜了：現在有兩位投標者撤回了報價。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "房地產",
+          "en": "The plot is close to the station and the highway.",
+          "zh": "這塊土地靠近車站和公路。"
+        },
+        {
+          "tag": "簡報",
+          "en": "The chart plots sales against advertising costs for each region.",
+          "zh": "這張圖把各地區的銷售額和廣告費用對照畫出來。"
+        },
+        {
+          "tag": "資料分析",
+          "en": "Let me plot these numbers so the trend is clear.",
+          "zh": "我把這些數字畫成圖，讓趨勢更清楚。"
+        },
+        {
+          "tag": "出版",
+          "en": "The plot of the novel was too complicated for me.",
+          "zh": "這本小說的情節對我來說太複雜了。"
+        },
+        {
+          "tag": "影視",
+          "en": "The film has a simple plot but excellent acting.",
+          "zh": "這部電影情節簡單，但演技出色。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "slot",
+          "ipa": "/slɑːt/",
+          "cefr": "B2",
+          "diff": "slot 是「時段」或「縫隙」，和 plot 拼法與發音都只差第一個字母。",
+          "zh": "時段、插槽",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "We have a free slot for the meeting at three o'clock.",
+            "zh": "我們三點有個空檔可以開會。"
+          }
+        },
+        {
+          "word": "plan",
+          "ipa": "/plæn/",
+          "cefr": "A2",
+          "diff": "plan 是中性的「計畫」；plot 當「策劃」時是暗中進行，多半帶負面意思。",
+          "zh": "計畫",
+          "kind": [
+            "meaning"
+          ],
+          "usage": "plan 可以接 to V 或當名詞用，語氣中性；plot 的動詞用法常見於 plot a course、plot a graph。",
+          "example": {
+            "en": "The team plans to launch the product in May.",
+            "zh": "團隊計畫在五月推出這項產品。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "lot",
+          "ipa": "/lɑːt/",
+          "cefr": "B1",
+          "diff": "lot 指劃定用途的一塊地，如 parking lot；plot 較泛指一小塊土地。",
+          "zh": "（劃定的）一塊地",
+          "example": {
+            "en": "The company built a new parking lot behind the office.",
+            "zh": "公司在辦公室後面蓋了一個新停車場。"
+          }
+        },
+        {
+          "word": "parcel",
+          "ipa": "/ˈpɑːrsəl/",
+          "cefr": "B2+",
+          "diff": "parcel 指可買賣的一塊地，語氣較正式；也可當「包裹」。",
+          "zh": "（可買賣的）一塊地",
+          "example": {
+            "en": "The bank owns a large parcel of land downtown.",
+            "zh": "這家銀行在市中心擁有一大塊土地。"
+          }
+        },
+        {
+          "word": "storyline",
+          "ipa": "/ˈstɔːriˌlaɪn/",
+          "cefr": "B2+",
+          "diff": "storyline 強調故事的主線；plot 指整個事件的安排。",
+          "zh": "故事主線",
+          "example": {
+            "en": "The storyline of the new ad is easy to remember.",
+            "zh": "這支新廣告的故事主線很容易記住。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "chart",
+          "pos": "n.",
+          "zh": "圖表",
+          "ipa": "/tʃɑːrt/",
+          "cefr": "B1+",
+          "example": {
+            "en": "The chart shows how sales changed over three years.",
+            "zh": "這張圖表顯示銷售額三年來的變化。"
+          }
+        },
+        {
+          "w": "graph",
+          "pos": "n.",
+          "zh": "（曲線）圖",
+          "ipa": "/ɡræf/",
+          "cefr": "B1+",
+          "example": {
+            "en": "The graph on page four shows rising costs.",
+            "zh": "第四頁的圖顯示成本正在上升。"
+          }
+        },
+        {
+          "w": "scheme",
+          "pos": "n.",
+          "zh": "計畫、方案",
+          "ipa": "/skiːm/",
+          "cefr": "B2",
+          "example": {
+            "en": "The bank introduced a new savings scheme for students.",
+            "zh": "這家銀行為學生推出了新的儲蓄方案。"
+          }
+        },
+        {
+          "w": "story",
+          "pos": "n.",
+          "zh": "故事",
+          "ipa": "/ˈstɔːri/",
+          "cefr": "A2",
+          "example": {
+            "en": "The story behind our brand is quite interesting.",
+            "zh": "我們品牌背後的故事相當有趣。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "plotter",
+          "pos": "n.",
+          "zh": "繪圖機；策劃者",
+          "ipa": "/ˈplɑːtər/",
+          "cefr": "C1",
+          "link": "plot + -er，做事的人或機器，像 worker、printer",
+          "example": {
+            "en": "The office bought a new plotter for printing large drawings.",
+            "zh": "辦公室買了一台新的繪圖機來列印大型圖面。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/plɑːt/",
+          "zh": "土地；情節",
+          "example": {
+            "en": "The hotel will be built on a plot beside the lake.",
+            "zh": "這間飯店將蓋在湖邊的一塊土地上。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/plɑːt/",
+          "zh": "繪製、標出；策劃",
+          "example": {
+            "en": "Please plot last year's profits against this year's profits.",
+            "zh": "請把去年和今年的利潤對照畫出來。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/plɑːt/",
+          "zh": "（一小塊）土地",
+          "en": "a small piece of land used for a special purpose",
+          "distinguish": "前後文談到建築、買賣、開發或 land 時，指土地。",
+          "example": {
+            "en": "The city sold the plot to a housing company.",
+            "zh": "市政府把這塊土地賣給了一家住宅公司。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/plɑːt/",
+          "zh": "（故事）情節",
+          "en": "the series of events in a story, film, or play",
+          "distinguish": "談到書、電影、劇本時，指故事情節。",
+          "example": {
+            "en": "The plot of the movie is hard to follow.",
+            "zh": "這部電影的情節很難跟上。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/plɑːt/",
+          "zh": "陰謀",
+          "en": "a secret plan to do something bad",
+          "distinguish": "後面接 to V，或出現 police、expose 等字時，指暗中策劃的壞事。",
+          "example": {
+            "en": "Police uncovered a plot to steal customer data.",
+            "zh": "警方揭發了一項竊取客戶資料的陰謀。"
+          }
+        }
+      ]
+    }
+  ]
+}

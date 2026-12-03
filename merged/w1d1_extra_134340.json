@@ -1,0 +1,256 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "sector",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈsektər/",
+      "pos": "n.",
+      "zh": "產業領域、行業；部門",
+      "en": "one part of a country's economy or business",
+      "note": "在 \"The retail sector hired many extra workers for the holidays.\" 中，sector 指「零售業」這整個產業領域，前面放產業名稱，用來描述整個行業的狀況。語氣中性、略正式，常見於新聞、報告與求職情境。",
+      "grammar_note": "產業名稱放在 sector 前面當形容詞，名稱本身不加 s：\n✓ the retail sector\n✗ the retails sector\n\n「在某個產業工作」用 in，不用 at：\n✓ work in the banking sector\n✗ work at the banking sector（at 用於某一家公司或地點）",
+      "forms": [
+        {
+          "w": "sectors",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "產業領域（複數）",
+          "ipa": "/ˈsektərz/",
+          "example": {
+            "en": "Both sectors expect strong growth in the coming year.",
+            "zh": "這兩個產業都預期明年會有強勁成長。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "private sector",
+          "zh": "民間企業部門【商業・正式】",
+          "example": {
+            "en": "Many graduates prefer working in the private sector.",
+            "zh": "許多畢業生比較想在民間企業工作。"
+          }
+        },
+        {
+          "phrase": "public sector",
+          "zh": "公部門【正式】",
+          "example": {
+            "en": "Public sector workers will receive a three percent raise.",
+            "zh": "公部門員工將獲得百分之三的加薪。"
+          }
+        },
+        {
+          "phrase": "banking sector",
+          "zh": "銀行業【商業】",
+          "example": {
+            "en": "The banking sector was affected by the new rules.",
+            "zh": "銀行業受到新規定的影響。"
+          }
+        },
+        {
+          "phrase": "service sector",
+          "zh": "服務業【商業】",
+          "example": {
+            "en": "The service sector now employs most workers in the country.",
+            "zh": "服務業現在僱用了這個國家大多數的勞工。"
+          }
+        },
+        {
+          "phrase": "manufacturing sector",
+          "zh": "製造業【商業】",
+          "example": {
+            "en": "The manufacturing sector added five thousand jobs last quarter.",
+            "zh": "製造業上一季增加了五千個工作機會。"
+          }
+        },
+        {
+          "phrase": "tech sector",
+          "zh": "科技業【口語・商業】",
+          "example": {
+            "en": "The tech sector continues to attract young talent.",
+            "zh": "科技業持續吸引年輕人才。"
+          }
+        },
+        {
+          "phrase": "key sector",
+          "zh": "重點產業【商業】",
+          "example": {
+            "en": "Healthcare is a key sector in our investment plan.",
+            "zh": "醫療保健是我們投資計畫中的重點產業。"
+          }
+        },
+        {
+          "phrase": "across the sector",
+          "zh": "整個產業【商業】",
+          "example": {
+            "en": "Prices are rising across the sector this year.",
+            "zh": "今年整個產業的價格都在上漲。"
+          }
+        },
+        {
+          "phrase": "sector-wide",
+          "zh": "全產業範圍的【商業・正式・非直覺：-wide 是「涵蓋整個…」，不是「寬的」】",
+          "example": {
+            "en": "A sector-wide shortage of drivers is slowing deliveries.",
+            "zh": "全產業都缺司機，使得配送變慢。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "新聞",
+          "en": "The retail sector hired many extra workers for the holidays.",
+          "zh": "零售業為了假期僱用了許多額外的員工。"
+        },
+        {
+          "tag": "會議",
+          "en": "Our firm mainly serves clients in the financial sector.",
+          "zh": "我們公司主要服務金融業的客戶。"
+        },
+        {
+          "tag": "求職",
+          "en": "She has ten years of experience in the energy sector.",
+          "zh": "她在能源產業有十年的經驗。"
+        },
+        {
+          "tag": "報告",
+          "en": "Growth in the sector slowed during the second quarter.",
+          "zh": "這個產業的成長在第二季趨緩。"
+        },
+        {
+          "tag": "政府",
+          "en": "The government plans to support small firms in this sector.",
+          "zh": "政府打算支持這個產業裡的小型公司。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "section",
+          "ipa": "/ˈsekʃən/",
+          "cefr": "B1",
+          "diff": "section 是整體中的一「部分」或「區塊」，如文件的一節；sector 專指經濟或產業的領域。",
+          "zh": "部分、區塊",
+          "kind": [
+            "spell",
+            "sound",
+            "meaning"
+          ],
+          "example": {
+            "en": "Please read the first section of the contract carefully.",
+            "zh": "請仔細閱讀合約的第一部分。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "industry",
+          "ipa": "/ˈɪndəstri/",
+          "cefr": "B1",
+          "diff": "industry 常指某個具體行業，如汽車業；sector 是範圍更大的分類，可包含多個 industry。",
+          "zh": "產業、行業",
+          "example": {
+            "en": "The car industry is changing quickly because of electric vehicles.",
+            "zh": "汽車產業因為電動車而快速改變。"
+          }
+        },
+        {
+          "word": "segment",
+          "ipa": "/ˈseɡmənt/",
+          "cefr": "B2",
+          "diff": "segment 多指市場中的客群或區塊；sector 指整個行業。",
+          "zh": "（市場）區塊、客群",
+          "example": {
+            "en": "We focus on the premium segment of the market.",
+            "zh": "我們專注於市場中的高端客群。"
+          }
+        },
+        {
+          "word": "field",
+          "ipa": "/fiːld/",
+          "cefr": "A2+",
+          "diff": "field 指專業或學術領域，如醫療領域；範圍更廣，不一定是經濟分類。",
+          "zh": "領域",
+          "example": {
+            "en": "She has worked in the medical field for years.",
+            "zh": "她在醫療領域工作了很多年。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "economy",
+          "pos": "n.",
+          "zh": "經濟",
+          "ipa": "/ɪˈkɑːnəmi/",
+          "cefr": "B1+",
+          "example": {
+            "en": "The economy grew faster than experts had expected.",
+            "zh": "經濟成長的速度比專家預期的還快。"
+          }
+        },
+        {
+          "w": "market",
+          "pos": "n.",
+          "zh": "市場",
+          "ipa": "/ˈmɑːrkɪt/",
+          "cefr": "A2+",
+          "example": {
+            "en": "The company plans to enter the Asian market next year.",
+            "zh": "這間公司計畫明年進入亞洲市場。"
+          }
+        },
+        {
+          "w": "branch",
+          "pos": "n.",
+          "zh": "分公司、分行",
+          "ipa": "/bræntʃ/",
+          "cefr": "B1",
+          "example": {
+            "en": "Our bank opened a new branch in Taichung.",
+            "zh": "我們銀行在台中開了一間新分行。"
+          }
+        },
+        {
+          "w": "division",
+          "pos": "n.",
+          "zh": "（公司的）部門",
+          "ipa": "/dɪˈvɪʒən/",
+          "cefr": "B2",
+          "example": {
+            "en": "She manages the sales division of the company.",
+            "zh": "她管理公司的業務部門。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈsektər/",
+          "zh": "產業領域、行業",
+          "en": "one part of a country's economy or business",
+          "in_passage": true,
+          "example": {
+            "en": "The energy sector is hiring more engineers this year.",
+            "zh": "能源產業今年正在僱用更多工程師。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈsektər/",
+          "zh": "（地區的）區域、地段",
+          "en": "one part of an area or a city",
+          "distinguish": "前面是方位（northern、eastern）或城市、地區時，指區域，不是行業。",
+          "example": {
+            "en": "The warehouse is in the northern sector of the city.",
+            "zh": "倉庫位於這座城市的北區。"
+          }
+        }
+      ]
+    }
+  ]
+}
