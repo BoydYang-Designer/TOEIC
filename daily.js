@@ -1309,6 +1309,50 @@ function dyLibItems(x) {
 }
 const dyItemHtml = (x, o) => o.k === 'core' ? dyVocabCard(x, o.v, o.i) : o.k === 'pp' ? dyPPCard(x, o.p, o.i) : dnMyCard(o.m);
 const dyCnt = g => g.word.length + g.phrase.length + g.sentence.length;
+/* 排序（本篇文章／詳解延伸各自記錄在 S.dySort）：按一下選排序方式，再按一次切換升冪／降冪；沒有等級、沒有入庫時間的永遠排最後 */
+const DY_SORT = [['', '原順序'], ['lv', '等級', 1], ['az', '字母', 1], ['pr', '練習度', 1], ['tm', '入庫時間', -1]]; // 第三欄＝第一次按的方向（1 升冪、-1 降冪）
+const dyText = (x, o) => String(o.k === 'core' ? o.v.word : o.k === 'pp' ? o.p.phrase : o.m.text || '');
+function dySortVal(x, o, by) { // 回傳 null＝沒有資料
+  const t = dyText(x, o);
+  if (by === 'az') return t.trim().toLowerCase();
+  if (by === 'lv') {
+    const e = typeof dnFindExtraAny === 'function' ? dnFindExtraAny(x, t) : null, c = String((e && e.cefr) || (o.k === 'core' && o.v.cefr) || '').trim().toUpperCase();
+    const i = ['A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2'].indexOf(c); return i < 0 ? null : i;
+  }
+  if (by === 'pr') { // 聽力＋口說綜合＝（🎙 詳解總分＋🔊 聽力總進度）÷ 2
+    const r = typeof prDetailPct === 'function' ? prDetailPct(idOf(x), o.i, o.k === 'core' ? '' : t) : null; return r ? (r.pct + r.pl) / 2 : null;
+  }
+  if (by === 'tm') {
+    if (o.k === 'mark') return o.m.created || null;
+    const m = dnMarksOf(idOf(x)).find(q => dnKey(q.text) === dnKey(t)); return (m && m.created) || null;
+  }
+  return null;
+}
+function dyPos(x, o) { // 在文章裡第一次出現的位置；找不到＝null。句型的「...」只拿省略號前後最先找得到的那一段
+  if (typeof dnInPassage !== 'function') return null;
+  for (const part of dyText(x, o).split(/\.{2,}|…/).map(s => s.trim().replace(/[\s,.;:!?]+$/, '')).filter(Boolean)) { const i = dnInPassage(x, part); if (i >= 0) return i; }
+  return null;
+}
+function dyBase(x, key, arr) { // 原順序：本篇文章＝照文章出現先後（找不到的排最後、維持原本先後）；詳解延伸＝入庫先後
+  if (key !== 'art') return arr;
+  return arr.map((o, n) => ({ o, n, v: dyPos(x, o) })).sort((a, b) => (a.v === null) - (b.v === null) || a.v - b.v || a.n - b.n).map(r => r.o);
+}
+function dySorted(x, key, list) {
+  const arr = dyBase(x, key, list), st = (S.dySort || {})[key]; if (!st || !st.by) return arr;
+  return arr.map((o, n) => ({ o, n, v: dySortVal(x, o, st.by) })).sort((a, b) => {
+    if (a.v === null || b.v === null) return (a.v === null) - (b.v === null) || a.n - b.n;
+    const d = typeof a.v === 'string' ? a.v.localeCompare(b.v) : a.v - b.v;
+    return d * st.dir || a.n - b.n;
+  }).map(r => r.o);
+}
+function dySetSort(key, by) {
+  S.dySort = S.dySort || {}; const st = S.dySort[key], d = DY_SORT.find(r => r[0] === by);
+  S.dySort[key] = { by, dir: st && st.by === by ? -st.dir : (d && d[2]) || 1 }; save(); render();
+}
+function dySortBar(key) {
+  const st = (S.dySort || {})[key] || { by: '' };
+  return `<div class="flex flex-wrap items-center gap-2 mb-3"><span class="text-xs text-slate-500">排序</span>${DY_SORT.map(([k, lb]) => `<button onclick="dySetSort('${key}','${k}')" aria-pressed="${st.by === k}" class="${btn} !py-1 !px-3 text-xs ${st.by === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${lb}${k && st.by === k ? (st.dir > 0 ? ' ↑' : ' ↓') : ''}</button>`).join('')}</div>`;
+}
 function dyGroup(x, label, arr, extra) {
   if (!arr.length) return '';
   return `<div class="flex items-center gap-2 flex-wrap mb-2"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${label}（${arr.length}）</p>${extra || ''}</div>
@@ -1324,8 +1368,8 @@ function dyZone(x, key, title, hint, g, tools) {
   const ppBtn = miss ? `<button onclick="dnPPCopy('${idOf(x)}')" class="${btn} !py-1 !px-2.5 text-xs border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">複製 AI 提示詞（${miss} 句還沒有詳解）</button>` : '';
   const f = cur['zf' + key] || 'all', T = [['all', '全部', n], ['word', '單字', g.word.length], ['phrase', '片語', g.phrase.length], ['sentence', '句子', g.sentence.length]];
   const chips = `<div class="flex flex-wrap gap-2 mb-3">${T.map(([k, lb, c]) => `<button onclick="dyZoneFilter('${key}','${k}')" ${c ? '' : 'disabled'} class="${btn} !py-1 !px-3 text-xs ${f === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${c ? '' : ' opacity-40 cursor-not-allowed'}">${lb} <span class="opacity-70">${c}</span></button>`).join('')}</div>`;
-  const show = k => f === 'all' || f === k;
-  return h + chips + (show('word') ? dyGroup(x, '單字', g.word) : '') + (show('phrase') ? dyGroup(x, '片語', g.phrase) : '') + (show('sentence') ? dyGroup(x, '句子', g.sentence, ppBtn) : '') + '<div class="mb-2"></div>';
+  const show = k => f === 'all' || f === k, so = k => dySorted(x, key, g[k]);
+  return h + chips + dySortBar(key) + (show('word') ? dyGroup(x, '單字', so('word')) : '') + (show('phrase') ? dyGroup(x, '片語', so('phrase')) : '') + (show('sentence') ? dyGroup(x, '句子', so('sentence'), ppBtn) : '') + '<div class="mb-2"></div>';
 }
 function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
 function dyToggleZone(k) { cur['z' + k] = cur['z' + k] !== true; render(); }

@@ -31,7 +31,7 @@ const PR = {
   exTk: 0, exEl: null, exCtx: null, exNode: null, exTts: false, exOwn: false, exT: null, gate: null, gateSkip: false, abuf: new Map(), holdUntil: 0 };
 const prNorm = t => String(t == null ? '' : t).trim().toLowerCase().replace(/\s+/g, ' ');
 const prWc = t => (String(t).match(/\S*[A-Za-z0-9]\S*/g) || []).length;
-/* ---------- 音標：從資料裡找這個字的 ipa（核心單字、詳解、屈折變化、相關字、衍生字、多詞性、重點字詞） ---------- */
+/* ---------- 音標：從資料裡找這個字的 ipa（核心單字、詳解、屈折變化、相關字、衍生字、多詞性、多義、重點字詞、易混淆、近義、常用搭配） ---------- */
 let PR_IPA = null, PR_IPA_N = -1;
 const prArts = () => ((typeof DATA !== 'undefined' && Array.isArray(DATA)) ? DATA : []).concat((typeof LIB !== 'undefined' && LIB) ? [LIB] : []); // 全部文章＋TSL 字庫（字庫不在 DATA 裡）
 function prIpaMap() { // 全部文章的 {單字(小寫): [音標…]}；資料筆數變了才重建
@@ -47,14 +47,21 @@ function prIpaMap() { // 全部文章的 {單字(小寫): [音標…]}；資料�
       if (!e || typeof e !== 'object') return;
       add(e.text || e.word, e.ipa);
       ['forms', 'family', 'derived', 'key_words'].forEach(k => (Array.isArray(e[k]) ? e[k] : []).forEach(o => o && typeof o === 'object' && add(o.w, o.ipa)));
-      (Array.isArray(e.pos_uses) ? e.pos_uses : []).forEach(o => o && typeof o === 'object' && add(o.w || e.lemma || e.text || e.word, o.ipa));
+      ['pos_uses', 'senses'].forEach(k => (Array.isArray(e[k]) ? e[k] : []).forEach(o => o && typeof o === 'object' && add(o.w || e.lemma || e.text || e.word, o.ipa)));
+      ['confusable', 'similar', 'collocations'].forEach(k => (Array.isArray(e[k]) ? e[k] : []).forEach(o => o && typeof o === 'object' && add(o.word || o.phrase || o.p, o.ipa)));
     });
   });
   PR_IPA = m; PR_IPA_N = D.length; return m;
 }
-function prIpaOf(text) { // 找不到（片語、句子、還沒補音標的字）回傳空字串
-  if (prWc(text) > 1) return '';
-  try { return (prIpaMap().get(prNorm(text)) || []).slice(0, 3).join('　／　'); } catch (e) { return ''; }
+function prIpaOf(text) { // 單字／片語本身有音標就用它；片語（2～4 字）沒有時逐字列出查得到的音標；句子、全都查不到 → 空字串
+  try {
+    const m = prIpaMap(), own = m.get(prNorm(text)), n = prWc(text);
+    if (own) return own.slice(0, 3).join('　／　');
+    if (n < 2 || n > 4 || /[.?!]$/.test(String(text).trim())) return '';
+    const ws = String(text).trim().split(/\s+/), got = ws.map(w => (m.get(prNorm(w)) || [])[0]);
+    if (!got.some(Boolean)) return '';
+    return ws.map((w, i) => got[i] || `${w}（無音標）`).join('　');
+  } catch (e) { return ''; }
 }
 /* ---------- 中文翻譯：練習視窗在英文下面顯示。資料裡有「英文＋中文」成對的地方都會收進來（核心單字、詳解的例句／搭配／屈折／近義／易混淆／多詞性／多義、句子詳解、別篇的用法 usages.ctx＋ctx_zh），用英文原文（小寫、空白合併）對照；找不到就不顯示。 */
 let PR_ZH = null, PR_ZH_N = -1;
