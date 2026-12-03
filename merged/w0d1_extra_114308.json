@@ -1,0 +1,525 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "avenue",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈævənuː/",
+      "pos": "n.",
+      "zh": "大道；途徑、管道",
+      "en": "a wide street, or a way to reach a goal",
+      "note": "商務情境有兩種常見用法：一是地址中的「…大道」（如 Fifth Avenue），二是比喻的「途徑、管道」，常見於 explore every avenue、a new avenue for growth。",
+      "grammar_note": "街名前面用 on，完整門牌地址前面用 at：\n✓ on Fifth Avenue\n✓ at 200 Fifth Avenue\n✗ at Fifth Avenue 200（門牌號碼要放在街名前面）",
+      "forms": [
+        {
+          "w": "avenues",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "大道；途徑（複數）",
+          "ipa": "/ˈævənuːz/",
+          "example": {
+            "en": "Our three offices are located on busy avenues downtown.",
+            "zh": "我們的三間辦公室都位在市中心繁忙的大道上。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "explore every avenue",
+          "zh": "探索所有途徑【商業・正式】",
+          "example": {
+            "en": "We must explore every avenue before we cancel the project.",
+            "zh": "取消專案之前，我們必須試過所有可能的途徑。"
+          }
+        },
+        {
+          "phrase": "a new avenue for growth",
+          "zh": "成長的新途徑【商業】",
+          "example": {
+            "en": "Online sales opened a new avenue for growth.",
+            "zh": "線上銷售為成長開啟了新的途徑。"
+          }
+        },
+        {
+          "phrase": "open up avenues",
+          "zh": "開啟管道、創造機會【商業】",
+          "example": {
+            "en": "The partnership will open up avenues in the European market.",
+            "zh": "這項合作將在歐洲市場開啟新的管道。"
+          }
+        },
+        {
+          "phrase": "legal avenues",
+          "zh": "法律途徑【正式】",
+          "example": {
+            "en": "The company may pursue legal avenues to recover the money.",
+            "zh": "公司可能會循法律途徑追回這筆錢。"
+          }
+        },
+        {
+          "phrase": "avenue of communication",
+          "zh": "溝通管道【正式・商業】",
+          "example": {
+            "en": "E-mail is our main avenue of communication with clients.",
+            "zh": "電子郵件是我們與客戶溝通的主要管道。"
+          }
+        },
+        {
+          "phrase": "tree-lined avenue",
+          "zh": "林蔭大道【口語】",
+          "example": {
+            "en": "Our office is on a tree-lined avenue near the station.",
+            "zh": "我們的辦公室在車站附近的林蔭大道上。"
+          }
+        },
+        {
+          "phrase": "Madison Avenue",
+          "zh": "麥迪遜大道；美國廣告業的代稱【口語・非直覺：本是紐約街名，因廣告公司聚集而代指廣告界】",
+          "example": {
+            "en": "She started her career at a Madison Avenue agency.",
+            "zh": "她的職涯從一間廣告公司開始。"
+          }
+        },
+        {
+          "phrase": "leave no avenue unexplored",
+          "zh": "不放過任何可能性【正式・慣用語：字面是「不留下沒探索的路」，實指把所有辦法都試過】",
+          "example": {
+            "en": "We will leave no avenue unexplored in solving this problem.",
+            "zh": "為了解決這個問題，我們會試過每一種可能。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "地址",
+          "en": "Please send the package to 250 Maple Avenue, Suite 12.",
+          "zh": "請把包裹寄到楓樹大道 250 號 12 室。"
+        },
+        {
+          "tag": "出差",
+          "en": "The hotel is on a wide avenue near the station.",
+          "zh": "這間飯店位在車站附近的一條寬闊大道上。"
+        },
+        {
+          "tag": "會議",
+          "en": "Let's discuss other avenues before choosing a supplier.",
+          "zh": "選擇供應商之前，我們先討論其他的做法。"
+        },
+        {
+          "tag": "行銷",
+          "en": "A company blog can be another avenue for reaching customers.",
+          "zh": "公司部落格也可以是接觸客戶的另一個管道。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "venue",
+          "ipa": "/ˈvenjuː/",
+          "cefr": "B2",
+          "diff": "venue 是舉辦活動的「場地」，字尾和 avenue 相同，但意思完全不同。",
+          "zh": "活動場地",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The venue for the sales meeting has been changed.",
+            "zh": "業務會議的場地已經更改。"
+          }
+        },
+        {
+          "word": "revenue",
+          "ipa": "/ˈrevənuː/",
+          "cefr": "B2",
+          "diff": "revenue 是公司的「營收」，拼法和字尾都像 avenue，但和路或途徑無關。",
+          "zh": "營收、收入",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Revenue from overseas sales rose ten percent last year.",
+            "zh": "海外銷售的營收去年成長了百分之十。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "street",
+          "ipa": "/striːt/",
+          "cefr": "A1",
+          "diff": "street 是最一般的「街道」；avenue 通常更寬、更正式，常是大馬路。",
+          "zh": "街道",
+          "example": {
+            "en": "Our new store is on a busy street near the station.",
+            "zh": "我們的新店在車站附近的一條熱鬧街道上。"
+          }
+        },
+        {
+          "word": "boulevard",
+          "ipa": "/ˈbʊləvɑːrd/",
+          "cefr": "B2+",
+          "diff": "boulevard 指兩旁有樹、路面很寬的大道，常有中央分隔；avenue 的範圍更廣。",
+          "zh": "林蔭大道",
+          "example": {
+            "en": "The hotel sits on a wide boulevard with palm trees.",
+            "zh": "這間飯店位於一條種著棕櫚樹的寬闊大道上。"
+          }
+        },
+        {
+          "word": "channel",
+          "ipa": "/ˈtʃænəl/",
+          "cefr": "B1+",
+          "diff": "channel 在「管道」的意思上更具體，如 sales channel；avenue 較強調「可嘗試的方向」。",
+          "zh": "管道、渠道",
+          "example": {
+            "en": "Social media is a useful channel for reaching new customers.",
+            "zh": "社群媒體是接觸新客戶的有用管道。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "road",
+          "pos": "n.",
+          "zh": "道路",
+          "ipa": "/roʊd/",
+          "cefr": "A1",
+          "example": {
+            "en": "The road to the factory will be closed on Monday.",
+            "zh": "通往工廠的道路星期一會封閉。"
+          }
+        },
+        {
+          "w": "route",
+          "pos": "n.",
+          "zh": "路線",
+          "ipa": "/ruːt/",
+          "cefr": "B1",
+          "example": {
+            "en": "Please check the delivery route before the truck leaves.",
+            "zh": "卡車出發前請先確認配送路線。"
+          }
+        },
+        {
+          "w": "approach",
+          "pos": "n.",
+          "zh": "方法、做法",
+          "ipa": "/əˈproʊtʃ/",
+          "cefr": "B1+",
+          "example": {
+            "en": "We need a new approach to attract younger customers.",
+            "zh": "我們需要新的做法來吸引年輕客戶。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈævənuː/",
+          "zh": "大道",
+          "en": "a wide street, often with trees or tall buildings",
+          "example": {
+            "en": "The parade will pass along the main avenue downtown.",
+            "zh": "遊行隊伍將經過市中心的主要大道。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈævənuː/",
+          "zh": "途徑、管道",
+          "en": "a way of doing or getting something",
+          "distinguish": "後面常接 for、to 或 of，或前面有 explore、open up，通常指比喻的途徑。",
+          "example": {
+            "en": "Training is one avenue for helping staff grow.",
+            "zh": "訓練是幫助員工成長的一種途徑。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "revenue",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈrevənuː/",
+      "pos": "n.",
+      "zh": "營收、收入；稅收",
+      "en": "the money a company earns from selling goods or services",
+      "note": "多益財務與會議情境的高頻字，指公司賣東西或服務賺進來的「總收入」，還沒扣掉成本，所以和 profit（利潤）不同。也可指政府的稅收。",
+      "grammar_note": "revenue 指營收時多半不可數，不加 a，動詞用單數：\n✓ Revenue is up this quarter.\n✗ A revenue is up this quarter.\n\n營收的「來源」用 from 來表示：\n✓ revenue from online sales\n✗ revenue by online sales",
+      "forms": [
+        {
+          "w": "revenues",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "（各項）營收、收入（複數）",
+          "ipa": "/ˈrevənuːz/",
+          "example": {
+            "en": "Total revenues from all regions exceeded last year's figures.",
+            "zh": "各地區的營收總額超過了去年的數字。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "annual revenue",
+          "zh": "年營收【商業】",
+          "example": {
+            "en": "The firm reported annual revenue of two million dollars.",
+            "zh": "這間公司公布的年營收為兩百萬美元。"
+          }
+        },
+        {
+          "phrase": "generate revenue",
+          "zh": "創造營收【商業】",
+          "example": {
+            "en": "The new app should generate revenue within six months.",
+            "zh": "這款新應用程式應該會在六個月內創造營收。"
+          }
+        },
+        {
+          "phrase": "revenue growth",
+          "zh": "營收成長【商業】",
+          "example": {
+            "en": "Strong revenue growth surprised many analysts this quarter.",
+            "zh": "強勁的營收成長讓許多分析師在本季感到意外。"
+          }
+        },
+        {
+          "phrase": "revenue stream",
+          "zh": "收入來源【商業・非直覺：stream 在此是「來源」，不是「小河」】",
+          "example": {
+            "en": "Subscriptions give the company a steady revenue stream each month.",
+            "zh": "訂閱制讓公司每個月都有穩定的收入來源。"
+          }
+        },
+        {
+          "phrase": "revenue forecast",
+          "zh": "營收預測【商業】",
+          "example": {
+            "en": "The revenue forecast for next year looks very positive.",
+            "zh": "明年的營收預測看起來非常樂觀。"
+          }
+        },
+        {
+          "phrase": "sales revenue",
+          "zh": "銷售營收【商業】",
+          "example": {
+            "en": "Sales revenue dropped sharply during the summer months.",
+            "zh": "夏季那幾個月的銷售營收大幅下滑。"
+          }
+        },
+        {
+          "phrase": "revenue target",
+          "zh": "營收目標【商業】",
+          "example": {
+            "en": "Our team met the quarterly revenue target in March.",
+            "zh": "我們團隊在三月達成了本季的營收目標。"
+          }
+        },
+        {
+          "phrase": "advertising revenue",
+          "zh": "廣告收入【商業】",
+          "example": {
+            "en": "Falling advertising revenue forced the newspaper to cut costs.",
+            "zh": "廣告收入下滑迫使這份報紙削減成本。"
+          }
+        },
+        {
+          "phrase": "tax revenue",
+          "zh": "稅收【正式】",
+          "example": {
+            "en": "The city uses tax revenue to repair roads.",
+            "zh": "這座城市用稅收來修繕道路。"
+          }
+        },
+        {
+          "phrase": "Internal Revenue Service",
+          "zh": "美國國稅局（IRS）【正式・非直覺：Revenue 在此指政府稅收，不是公司營收】",
+          "example": {
+            "en": "She filed her taxes with the Internal Revenue Service.",
+            "zh": "她向美國國稅局申報了稅務。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Revenue increased by eight percent compared with last year.",
+          "zh": "營收比去年成長了百分之八。"
+        },
+        {
+          "tag": "簡報",
+          "en": "Online sales now account for half of our revenue.",
+          "zh": "線上銷售現在占了我們一半的營收。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please send me the revenue report for March by noon.",
+          "zh": "請在中午前把三月的營收報告寄給我。"
+        },
+        {
+          "tag": "財報",
+          "en": "The company's revenue fell, but its profit stayed the same.",
+          "zh": "公司的營收下降了，但利潤維持不變。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "profit",
+          "ipa": "/ˈprɑːfɪt/",
+          "cefr": "B1",
+          "diff": "revenue 是還沒扣成本的總收入，profit 是扣掉成本後剩下的利潤。",
+          "zh": "利潤",
+          "kind": [
+            "meaning",
+            "zhsame"
+          ],
+          "example": {
+            "en": "Revenue was high, but profit was low because costs rose.",
+            "zh": "營收很高，但因為成本上升，利潤很低。"
+          }
+        },
+        {
+          "word": "expense",
+          "ipa": "/ɪkˈspens/",
+          "cefr": "B1+",
+          "diff": "expense 是支出、費用，和進帳的 revenue 正好相反。",
+          "zh": "費用、支出",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Travel is the biggest expense in our department budget.",
+            "zh": "差旅是我們部門預算中最大的支出。"
+          }
+        },
+        {
+          "word": "avenue",
+          "ipa": "/ˈævənuː/",
+          "cefr": "B2",
+          "diff": "avenue 是「大道」或「途徑」，字尾和 revenue 相同，但和錢無關。",
+          "zh": "大道；途徑",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "She works in an office on Pine Avenue near the bank.",
+            "zh": "她在銀行附近松樹大道上的一間辦公室工作。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "income",
+          "ipa": "/ˈɪnkʌm/",
+          "cefr": "B1",
+          "diff": "income 範圍更廣，個人收入也能用；revenue 多指公司的營業收入。",
+          "zh": "收入、所得",
+          "example": {
+            "en": "Monthly income from rent covers most of our costs.",
+            "zh": "每月的租金收入涵蓋了我們大部分的成本。"
+          }
+        },
+        {
+          "word": "earnings",
+          "ipa": "/ˈɜːrnɪŋz/",
+          "cefr": "B2",
+          "diff": "earnings 常指扣除成本後的獲利，財報新聞中很常見；revenue 是總收入。",
+          "zh": "獲利、盈餘",
+          "example": {
+            "en": "The firm will release its quarterly earnings on Thursday morning.",
+            "zh": "這間公司將在星期四早上公布季度獲利。"
+          }
+        },
+        {
+          "word": "sales",
+          "ipa": "/seɪlz/",
+          "cefr": "A2+",
+          "diff": "sales 指銷售額，較口語，多半只算賣商品的部分；revenue 的範圍更廣、語氣較正式。",
+          "zh": "銷售額",
+          "example": {
+            "en": "Sales of our new phone doubled in the first month.",
+            "zh": "我們新手機的銷售額在第一個月就成長了一倍。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "budget",
+          "pos": "n.",
+          "zh": "預算",
+          "ipa": "/ˈbʌdʒɪt/",
+          "cefr": "B1+",
+          "example": {
+            "en": "The marketing budget will be reviewed in January.",
+            "zh": "行銷預算將在一月接受檢討。"
+          }
+        },
+        {
+          "w": "margin",
+          "pos": "n.",
+          "zh": "利潤率、差額",
+          "ipa": "/ˈmɑːrdʒɪn/",
+          "cefr": "B2+",
+          "example": {
+            "en": "The profit margin on this product is only five percent.",
+            "zh": "這項產品的利潤率只有百分之五。"
+          }
+        },
+        {
+          "w": "quarter",
+          "pos": "n.",
+          "zh": "季度（三個月）",
+          "ipa": "/ˈkwɔːrtər/",
+          "cefr": "B1",
+          "example": {
+            "en": "Sales were strong in the first quarter of the year.",
+            "zh": "今年第一季的銷售表現強勁。"
+          }
+        },
+        {
+          "w": "forecast",
+          "pos": "n.",
+          "zh": "預測",
+          "ipa": "/ˈfɔːrkæst/",
+          "cefr": "B2",
+          "example": {
+            "en": "The sales forecast for next month looks very positive.",
+            "zh": "下個月的銷售預測看起來非常樂觀。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈrevənuː/",
+          "zh": "（公司）營收",
+          "en": "the money a company earns before costs are taken out",
+          "example": {
+            "en": "Revenue from our online store grew by twelve percent.",
+            "zh": "我們線上商店的營收成長了百分之十二。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈrevənuː/",
+          "zh": "（政府）稅收",
+          "en": "the money a government gets from taxes",
+          "distinguish": "主詞或前後文是政府、市政或 tax 時，指稅收。",
+          "example": {
+            "en": "The government expects higher revenue from the new tax.",
+            "zh": "政府預期這項新稅會帶來更多稅收。"
+          }
+        }
+      ]
+    }
+  ]
+}

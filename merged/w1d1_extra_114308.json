@@ -1,0 +1,291 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "conference",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/ˈkɑːnfərəns/",
+      "pos": "n.",
+      "zh": "會議；研討會",
+      "en": "a formal meeting where people come to talk about a topic",
+      "note": "在文章 \"…team members in the Singapore office can join by video conference.\" 中，conference 指透過視訊連線舉行的遠端會議；另一句 \"Conference Room B will be unavailable due to renovations\" 的 conference room 則是公司內開會用的「會議室」。conference 比 meeting 稍正式，但在這兩個固定說法裡，只是一般開會的用語。",
+      "grammar_note": "by 後面接溝通或交通方式時，不加冠詞：\n✓ join by video conference\n✗ join by a video conference\n\nattend 是及物動詞，後面直接接名詞，不加 to：\n✓ attend a conference\n✗ attend to a conference（attend to 是「處理、照料」的意思）\n\nconference room 是複合名詞，conference 不加 s：\n✓ a conference room\n✗ a conferences room",
+      "forms": [
+        {
+          "w": "conferences",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "會議；研討會（複數）",
+          "ipa": "/ˈkɑːnfərənsɪz/",
+          "example": {
+            "en": "Our staff attended two conferences in Singapore this year.",
+            "zh": "我們的員工今年參加了兩場在新加坡的研討會。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "conference call",
+          "zh": "電話會議【商業】",
+          "example": {
+            "en": "Let's set up a conference call with the Tokyo office.",
+            "zh": "我們來安排一場與東京辦公室的電話會議。"
+          }
+        },
+        {
+          "phrase": "video conference",
+          "zh": "視訊會議【商業】",
+          "example": {
+            "en": "We hold a video conference with our London team every Monday.",
+            "zh": "我們每個星期一都會和倫敦團隊開視訊會議。"
+          }
+        },
+        {
+          "phrase": "conference room",
+          "zh": "會議室【商業】",
+          "example": {
+            "en": "Please book the conference room for Tuesday afternoon.",
+            "zh": "請預約星期二下午的會議室。"
+          }
+        },
+        {
+          "phrase": "annual conference",
+          "zh": "年會、年度研討會【商業】",
+          "example": {
+            "en": "She will speak at the annual conference in Chicago.",
+            "zh": "她將在芝加哥的年度研討會上演講。"
+          }
+        },
+        {
+          "phrase": "attend a conference",
+          "zh": "參加研討會【商業・正式】",
+          "example": {
+            "en": "Several managers will attend a conference on digital marketing.",
+            "zh": "幾位經理將參加一場數位行銷的研討會。"
+          }
+        },
+        {
+          "phrase": "hold a conference",
+          "zh": "舉辦研討會【商業・正式】",
+          "example": {
+            "en": "The association holds a conference every spring in Seoul.",
+            "zh": "這個協會每年春天都在首爾舉辦研討會。"
+          }
+        },
+        {
+          "phrase": "press conference",
+          "zh": "記者會【商業・正式】",
+          "example": {
+            "en": "The CEO announced the merger at a press conference.",
+            "zh": "執行長在記者會上宣布了這項合併案。"
+          }
+        },
+        {
+          "phrase": "conference registration",
+          "zh": "研討會報名【商業】",
+          "example": {
+            "en": "Early conference registration closes on the fifteenth of May.",
+            "zh": "研討會的提早報名在五月十五日截止。"
+          }
+        },
+        {
+          "phrase": "in conference",
+          "zh": "正在開會（不便接聽）【正式・非直覺：這裡不是「在研討會中」，而是「正在開會、無法被打擾」，常用於轉接電話時】",
+          "example": {
+            "en": "Mr. Park is in conference and cannot take calls now.",
+            "zh": "朴先生正在開會，現在無法接電話。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "The conference will begin with a short welcome speech.",
+          "zh": "研討會將以一段簡短的歡迎致詞開始。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please send me the conference schedule before Friday.",
+          "zh": "請在星期五之前把研討會時程表寄給我。"
+        },
+        {
+          "tag": "出差",
+          "en": "I am traveling to Seoul for a trade conference.",
+          "zh": "我要去首爾參加一場貿易研討會。"
+        },
+        {
+          "tag": "飯店",
+          "en": "The hotel offers a large conference hall and meeting rooms.",
+          "zh": "這間飯店提供大型會議廳和會議室。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "confer",
+          "ipa": "/kənˈfɜːr/",
+          "cefr": "B2",
+          "diff": "confer 是動詞「商議」，conference 是名詞「會議」，兩者字根相同。",
+          "zh": "商議、交換意見",
+          "kind": [
+            "root"
+          ],
+          "usage": "confer 是不及物動詞，常說 confer with 某人；conference 是名詞，要放在 the、a 之後。",
+          "example": {
+            "en": "The directors will confer before they announce the decision.",
+            "zh": "董事們在宣布決定之前會先商議。"
+          }
+        },
+        {
+          "word": "confidence",
+          "ipa": "/ˈkɑːnfɪdəns/",
+          "cefr": "B1+",
+          "diff": "confidence 是「信心」，開頭和字尾都像 conference，但意思完全不同。",
+          "zh": "信心",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "She spoke with confidence at the sales conference.",
+            "zh": "她在業務研討會上充滿自信地發言。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "meeting",
+          "ipa": "/ˈmiːtɪŋ/",
+          "cefr": "A2",
+          "diff": "meeting 最泛用，不限規模；conference 較正式，常指規模較大或需要連線的會議。",
+          "zh": "會議",
+          "example": {
+            "en": "The weekly meeting starts at ten in the main office.",
+            "zh": "每週會議十點在總辦公室開始。"
+          }
+        },
+        {
+          "word": "convention",
+          "ipa": "/kənˈvenʃən/",
+          "cefr": "B2",
+          "diff": "convention 常指同一行業的大型集會，通常有展覽；conference 重點在討論與演講。",
+          "zh": "大型集會、年會",
+          "example": {
+            "en": "The software convention attracts thousands of visitors every year.",
+            "zh": "這場軟體大會每年吸引數千名參觀者。"
+          }
+        },
+        {
+          "word": "seminar",
+          "ipa": "/ˈsemɪnɑːr/",
+          "cefr": "B1+",
+          "diff": "seminar 是規模較小的講習，重點是學習；conference 規模較大、議程更多。",
+          "zh": "講習會、研討班",
+          "example": {
+            "en": "The seminar on time management lasts about two hours.",
+            "zh": "這場時間管理講習會大約進行兩小時。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "agenda",
+          "pos": "n.",
+          "zh": "議程",
+          "ipa": "/əˈdʒendə/",
+          "cefr": "B2",
+          "example": {
+            "en": "Please review the agenda before tomorrow's meeting.",
+            "zh": "請在明天的會議前先看過議程。"
+          }
+        },
+        {
+          "w": "attendee",
+          "pos": "n.",
+          "zh": "與會者",
+          "ipa": "/ˌætenˈdiː/",
+          "cefr": "B2+",
+          "example": {
+            "en": "Each attendee will receive a name tag at the door.",
+            "zh": "每位與會者會在門口領到一張名牌。"
+          }
+        },
+        {
+          "w": "keynote",
+          "pos": "n.",
+          "zh": "主題演講",
+          "ipa": "/ˈkiːnoʊt/",
+          "cefr": "C1",
+          "example": {
+            "en": "The CEO will give the keynote on Wednesday morning.",
+            "zh": "執行長將在星期三早上發表主題演講。"
+          }
+        },
+        {
+          "w": "venue",
+          "pos": "n.",
+          "zh": "活動場地",
+          "ipa": "/ˈvenjuː/",
+          "cefr": "B2",
+          "example": {
+            "en": "We still need to confirm the venue for the event.",
+            "zh": "我們還需要確認活動的場地。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "teleconference",
+          "pos": "n.",
+          "zh": "遠距會議",
+          "ipa": "/ˈtelɪˌkɑːnfərəns/",
+          "cefr": "B2+",
+          "link": "tele- + conference，tele- 是「遠距離」，像 telephone、television",
+          "example": {
+            "en": "The board held a teleconference because two members were abroad.",
+            "zh": "因為有兩位成員在國外，董事會以遠距方式開會。"
+          }
+        },
+        {
+          "w": "conferencing",
+          "pos": "n.",
+          "zh": "（遠距）開會、會議功能",
+          "ipa": "/ˈkɑːnfərənsɪŋ/",
+          "cefr": "B2+",
+          "link": "conference + -ing，把「開會」變成名詞，像 meeting、marketing",
+          "example": {
+            "en": "Video conferencing saves us a lot of travel costs.",
+            "zh": "視訊會議幫我們省下很多差旅費。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈkɑːnfərəns/",
+          "zh": "（遠端）會議",
+          "en": "a meeting held by phone or video",
+          "in_passage": true,
+          "distinguish": "前面有 video、phone，或後面接 call、room 時，多半指一般會議。",
+          "example": {
+            "en": "Our video conference with Seoul starts at ten tomorrow.",
+            "zh": "我們和首爾的視訊會議明天十點開始。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈkɑːnfərəns/",
+          "zh": "研討會、大會",
+          "en": "a large event where many people meet to learn and talk about a subject",
+          "distinguish": "前面有 annual、trade、sales，或要報名、住飯店時，指大型活動。",
+          "example": {
+            "en": "Registration for the sales conference opens on Monday.",
+            "zh": "業務研討會的報名在星期一開始。"
+          }
+        }
+      ]
+    }
+  ]
+}
