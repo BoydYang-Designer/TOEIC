@@ -219,7 +219,7 @@ function qzMake(o) {
   if (o.optAu) opts.forEach(p => { p.au = { kind: 'vplay', text: p.t, suf: '', fb: p.t }; });
   return { key: o.key, art: o.art ? 1 : 0, sec: o.sec, kind: o.kind, w: o.w || '', cap: o.cap || QZ_WORD_CAP, base: o.base || '', stem: o.stem, stemAu: o.stemAu || null, au: o.au || null, opts, ans: opts.findIndex(p => p.c), why: o.why || '', sentAu: o.sentAu || null, lis: o.lis != null ? o.lis : (o.sec === 'listen' ? 1 : 0), mode: 'mc', ansT: '' };
 }
-const qzWhyWord = e => `<p><b>${esc(e.text)}</b>${e.ipa ? ` <span class="text-slate-400">${esc(e.ipa)}</span>` : ''}${e.pos ? ' ' + esc(e.pos) : ''}${e.zh ? ' — ' + esc(e.zh) : ''}</p>${e.en ? `<p class="text-slate-500">${esc(e.en)}</p>` : ''}${e.grammar_note ? `<p class="text-xs text-slate-500 mt-1">💡 ${esc(e.grammar_note)}</p>` : ''}`;
+const qzWhyWord = e => `<p><b>${esc(e.text)}</b>${e.ipa ? ` <span class="text-slate-400">${esc(e.ipa)}</span>` : ''}${e.pos ? ' ' + esc(e.pos) : ''}${e.zh ? ' — ' + esc(e.zh) : ''}</p>${e.en ? `<p class="text-slate-500">${esc(e.en)}</p>` : ''}${e.grammar_note ? `<p class="text-xs text-slate-500 mt-1 whitespace-pre-line">💡 ${esc(e.grammar_note)}</p>` : ''}`;
 const qzStemCloze = (sent, hint) => `<p class="text-lg leading-relaxed">${esc(sent).replace(qzBlankStr, '<span class="inline-block min-w-[4rem] border-b-2 border-indigo-500 text-center text-indigo-500">？</span>')}</p>${hint ? `<p class="text-xs text-slate-400 mt-1">${hint}</p>` : ''}`;
 
 /* ===== 🔤 單字 ===== */

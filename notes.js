@@ -16,7 +16,7 @@ const dnSm = 'text-xs rounded-lg px-2.5 py-1 border border-slate-300 dark:border
 const DN = { mgOpen: {}, sel: null, rp: null, mk: null, rf: null, rkf: null, mf: 'todo', chk: {}, fill: { en: true, col: true, forms: true, fam: true, deriv: true, pos: true, sense: true, conf: true, sim: true, schunk: true, spara: true, spat: true, skw: true, ckind: false, dex: false, ipa: true } };
 const DNT = { word: '單字', phrase: '片語', sentence: '句子' };
 const DNTC = { word: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', phrase: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300', sentence: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' };
-const DRK = { passage: '英文文稿', zh: '中文翻譯', vocab: '核心單字／搭配', quiz: '題目／答案／解析', audio: '音檔／對時', other: '其他' };
+const DRK = { passage: '英文文稿', zh: '中文翻譯', vocab: '單字／片語／句子詳解', quiz: '題目／答案／解析', audio: '音檔／對時', other: '其他' };
 const DRS = { open: '待處理', fixing: '處理中', fixed: '已修正', wontfix: '不處理' };
 const DRSC = { open: '!bg-amber-100 !text-amber-700 dark:!bg-amber-950 dark:!text-amber-300', fixing: '!bg-sky-100 !text-sky-700 dark:!bg-sky-950 dark:!text-sky-300', fixed: '!bg-emerald-100 !text-emerald-700 dark:!bg-emerald-950 dark:!text-emerald-300', wontfix: '' };
 
@@ -89,7 +89,7 @@ function dnRpModal() {
   const edit = p.mode === 'edit', sn = p.snap;
   const opt = (o, c) => Object.keys(o).map(k => `<option value="${k}"${k === c ? ' selected' : ''}>${o[k]}</option>`).join('');
   dnModal(`<div class="${card} w-full max-w-lg p-4 md:p-5"><div class="flex items-center justify-between mb-3"><h2 class="font-bold">${edit ? '編輯回報' : '⚑ 回報問題'} · ${esc(dnArtLabel(p.qid))}</h2><button onclick="dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
-    <div class="grid grid-cols-3 gap-3 mb-3"><div class="col-span-2"><label class="block text-xs text-slate-500 mb-1">問題類型</label><select id="dn-k" class="${dnInp}">${opt(DRK, p.kind)}</select></div>
+    <div class="grid grid-cols-3 gap-3 mb-3"><div class="col-span-2"><label class="block text-xs text-slate-500 mb-1">問題類型</label><select id="dn-k" class="${dnInp}" onchange="const b=document.getElementById('dn-rv');if(b)b.style.display=this.value==='vocab'?'':'none'">${opt(p.rv && !edit ? { vocab: DRK.vocab, audio: DRK.audio, other: DRK.other } : DRK, p.kind)}</select></div>
     <div><label class="block text-xs text-slate-500 mb-1">位置（選填）</label><input id="dn-ref" value="${esc(p.ref)}" placeholder="Q2" class="${dnInp}" maxlength="20"></div></div>
     <label class="block text-xs text-slate-500 mb-1">描述問題（例如：Q2 選項 B 其實也對、第 3 句翻譯不通順…）</label><textarea id="dn-n" rows="4" class="${dnInp} mb-3">${esc(p.note)}</textarea>
     <label class="block text-xs text-slate-500 mb-1">回報人（選填）</label><input id="dn-r" value="${esc(p.reporter)}" class="${dnInp} mb-3" maxlength="30">
@@ -103,7 +103,7 @@ function dnRpModal() {
 function dnSaveReport() {
   const p = DN.rp; if (!p) return;
   const g = i => { const e = document.getElementById(i); return e ? e.value : ''; };
-  const note = g('dn-n').trim(), kind = g('dn-k') || 'other', ref = g('dn-ref').trim(), reporter = g('dn-r').trim();
+  const note = g('dn-n').trim() || (dnFixPicked().length ? '詳解需檢查：' + dnFixPicked().map(f => f[1]).join('、') : ''), kind = g('dn-k') || 'other', ref = g('dn-ref').trim(), reporter = g('dn-r').trim();
   if (!note) { dnToast('請簡單描述問題'); return; }
   const now = Date.now();
   if (p.mode === 'new') {
@@ -943,7 +943,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '- 屈折變化 forms（單字，Inflections）：只列同一個字「拼法變化」的屈折形（例：work → works、worked、working）——名詞的單數／複數、動詞的第三人稱單數／過去式／過去分詞／現在分詞、形容詞的比較級與副詞形式等；不規則變化一定要列。每一筆都要有 label（如「複數」「過去式」）、pos、zh、ipa，以及 example（en + zh）：例句 8–15 字、商務情境、同程度，必須真的用到「這個屈折形本身」（複數就要真的寫 invoices、過去式就要真的寫 invoiced），讓人從句子看出這個形態怎麼用，且不要與 examples、collocations 的例句重複；同一個拼法有多個 label（如 submitted 的過去式與形容詞）時，每一筆各寫一句不同用法的例句。加字尾或字首長出來的新字（worker、workable）不是屈折變化，一律放 derived，不要放 forms。若這個字沒有屈折變化（如介系詞、連接詞、多數副詞），輸出 "forms": []（空陣列，網頁會視為已確認、不再列入未完整）。',
     R_CONF,
     R_SIM,
-    '- 文法說明 grammar_note（單字、片語，選填）：只有當這個字或片語有學習者「真的容易用錯」的文法點時才寫；一旦要寫，就要寫清楚、可直接套用，一到三句繁體中文：先說規則，再用一個英文短例說明（可引用「所在句」，或用 ✗／✓ 對照錯誤與正確寫法，如「✗ look forward to meet → ✓ look forward to meeting」），必要時點出適用條件或為什麼會錯（例如 while + V-ing 要求主詞和主要子句相同）。下列類型產生前請先逐一檢查有沒有文法點，有就一定要寫：連接詞（後面接子句或 V-ing、能不能省略主詞）、介系詞（後面接名詞或 V-ing）、助動詞、後面固定接 to V／V-ing／that 子句的動詞、可數與不可數、被動或使役句型、時態限制（如時間子句用現在式代替未來式）、介系詞選擇。沒有特別的文法點就整個省略這個欄位，不要為了湊數寫「這是個及物動詞」這類空話；也不要和 note、pattern、confusable 的 usage 重複同一件事（例如 confusable 的 usage 已說明 during 和 while 的詞性差異，grammar_note 就要寫另一個文法點）。',
+    '- 文法說明 grammar_note（單字、片語，選填）：只有當這個字或片語有學習者「真的容易用錯」的文法點時才寫；一旦要寫，就要寫清楚、可直接套用，一到三個文法點、繁體中文：先說規則，再用英文短例說明（可引用「所在句」，或用 ✗／✓ 對照錯誤與正確寫法，如「✗ look forward to meet → ✓ look forward to meeting」），必要時點出適用條件或為什麼會錯（例如 while + V-ing 要求主詞和主要子句相同）。【排版（網頁照行顯示，要好讀）】字串裡用 \\n 換行：每個文法點先寫一行規則（一句，以冒號或句號結尾）；接著每個英文例句各佔一行，✓ 開頭＝正確、✗ 開頭＝錯誤，英文例句後面用全形括號簡短說明原因；不同文法點之間空一行（\\n\\n）。不要把 ✓／✗ 例句和說明接在同一行。範例："while 引導的時間子句用現在式，不用 will：\\n✓ while Ms. Chen finishes her call\\n✗ while Ms. Chen will finish her call\\n\\nwhile + V-ing 只有主詞和主要子句相同時才能省略主詞：\\n✓ While waiting, you can read this.\\n✗ Please take a seat while finishing her call.（坐下的是 you，講電話的是 Ms. Chen）"。下列類型產生前請先逐一檢查有沒有文法點，有就一定要寫：連接詞（後面接子句或 V-ing、能不能省略主詞）、介系詞（後面接名詞或 V-ing）、助動詞、後面固定接 to V／V-ing／that 子句的動詞、可數與不可數、被動或使役句型、時態限制（如時間子句用現在式代替未來式）、介系詞選擇。沒有特別的文法點就整個省略這個欄位，不要為了湊數寫「這是個及物動詞」這類空話；也不要和 note、pattern、confusable 的 usage 重複同一件事（例如 confusable 的 usage 已說明 during 和 while 的詞性差異，grammar_note 就要寫另一個文法點）。',
     '- 相關字 family（單字，語意相近或常一起考的字，例：invoice → bill、receipt；不是同詞幹的字，同詞幹的放 derived）最多 4 個；每個都要有 ipa、pos、zh，以及至少 1 句例句 example（en + zh）。',
     '- 衍生字 derived（單字，即「同字族 Word Family」，例：work → worker、workable）：列出與這個字「同一個詞幹」、直接衍生的常見單字，最多 6 個（通常 3–6 個；真正常見的只有 1–2 個就只列那幾個，不要為了湊數硬找，也不要列不相關的字）（例如 invent → invention、inventor、inventive、inventory），只放同詞幹加字首／字尾長出來的字，不要擴及只是字根相同但拼法差很多的字（如 event、convenient）。由最基礎的字開始排。每一筆要有 w、ipa、pos、zh，以及 link（記憶連結）與 example（en + zh：例句 8–15 字、商務情境、同程度，必須真的用到這個衍生字本身）。link 用簡單直覺的繁體中文，說明「詞幹加什麼字尾，變成什麼意思」，並盡量連到我已知的單字（例：「invent + -or，做事的人，像 actor、visitor」）。這個字本身不要放進 derived；如果項目的 text 是變化形（如 updates、submitted），以原形（update、submit）為詞幹，原形本身也不要放進 derived；太罕見的字不要列（難度不必和文章相同，但要標 cefr）；單純的屈折變化（複數、第三人稱單數、過去式、-ing 分詞、比較級）已在 forms，不要放進 derived。worker、workable、submission 這類加字尾長出的字一律放 derived（forms 只放屈折變化）。若這個字真的沒有常見的衍生字，輸出 "derived": []（空陣列，這是唯一允許的空欄位），網頁會視為已確認、不再列入未完整。',
     '- 多詞性 pos_uses（單字）：同一個拼法在多益常見的「不同詞性」用法（例：bill 是 n. 帳單、v. 開帳單；present 是 n.／v.／adj.；record、increase、order、issue 都是）。每個詞性一筆，包含這個字在本篇的詞性本身。每一筆要有 pos、ipa（不同詞性發音或重音不同時要分開寫，如 record n. /ˈrekɚd/、v. /rɪˈkɔːrd/）、zh（該詞性最常用的意思）、example（en + zh，8–15 字、商務情境、必須真的用該詞性）；本篇用到的那一筆加 "in_passage": true，並排在第一個，其餘依多益常見度排序。只列多益真的常見的詞性（通常 2–3 個）。不要與 forms 重複（複數、過去式等屈折變化放 forms，不是不同詞性）。如果這個字在多益只當一種詞性用，輸出 "pos_uses": []（空陣列，與 derived 相同，是允許的空欄位，網頁會視為已確認）。',
@@ -996,7 +996,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '{ "text": "（整句照抄）", "type": "sentence", "zh": "整句中文翻譯", "note": "（選填）這句在文章裡的語氣與用途", "chunks": [ { "en": "Please submit your report", "zh": "請提交你的報告" }, { "en": "by Friday", "zh": "在星期五之前" } ], "structure": "句型結構拆解，例如：Please + V（祈使）＋ by + 時間", "grammar": [ { "point": "by + 時間", "explain": "…" } ], "pattern": "Please + V + by + 時間", "paraphrase": [ { "en": "同義改寫（意思相同、換說法）", "zh": "…" } ], "examples": [ { "en": "同句型、換內容的例句", "zh": "…" } ], "key_words": [ { "w": "submit", "ipa": "/səbˈmɪt/", "pos": "v.", "zh": "提交" }, { "w": "no later than", "zh": "最遲在…之前" } ] }',
     FENCE,
     '單字／片語的例句數量依情境自行判斷（見「內容規則」）；句子的欄位與數量見「內容規則（句子）」。單字與片語詞條，以及 derived／family／confusable／similar／collocations 的每一筆物件，都要有 "cefr"（見「單字等級」規則；各範例省略）。',
-    '【輸出前自我檢查】（【只追加】的項目不適用）寫完先逐項確認，缺的補齊再輸出：① confusable、similar 的每一筆都有 zh 與 example（單字另有 ipa）；② collocations 的每一筆都有 zh 與 example；③ family 的每一筆都有 zh、ipa、example；derived 的每一筆都有 zh、ipa、link；④ pos_uses、senses 的每一筆都有 pos、ipa、zh、example；⑤ forms 的每一筆都有 ipa 與 example。',
+    '【輸出前自我檢查】（【只追加】的項目不適用）寫完先逐項確認，缺的補齊再輸出：① confusable、similar 的每一筆都有 zh 與 example（單字另有 ipa）；② collocations 的每一筆都有 zh 與 example；③ family 的每一筆都有 zh、ipa、example；derived 的每一筆都有 zh、ipa、link；④ pos_uses、senses 的每一筆都有 pos、ipa、zh、example；⑤ forms 的每一筆都有 ipa 與 example；⑥ 分類是否放對：forms 只放屈折變化（複數、過去式、-ing 等），加字尾或字首長出的字（如 submission）放 derived，family 只放不同詞幹的相關字，不要和 derived 重複（重整既有詳解時，不可為此刪除或移動既有項目，只在聊天裡說明，讓我自己處理）；⑦ collocations 的每一筆 zh 都帶【語域】，字面推不出意思的再加【非直覺】說明；⑧ 音標一致：短 e 一律寫 e（如 /send/、/ˈdedlaɪn/），不用 ɛ。',
     ...(hasNw ? ['含「新單字備註」的項目，每一筆都要多加 "nw_done" 陣列（見「新單字備註」規則），格式例："nw_done": [ { "id": "n1abc", "result": "added" } ]。'] : [])
   ].join('\n');
 }
@@ -1316,7 +1316,7 @@ function dnRevisePrompt(note) {
     '- 我發現的問題：' + (String(note || '').trim() || '（沒有特別指出；請依上面所有規則逐欄位檢查，找出錯誤、缺漏、程度不符或與規則不一致的地方並修正）'),
     '- 有問題的地方請修正或重寫；沒有問題的欄位請逐字原樣抄回，不要順便潤飾、改順序或改寫。',
     '- 【順序鎖定（很重要）】音檔是依「陣列的第幾筆」命名的（collocations 的 _c1、_c2…，senses 的 _s1、_s2…，pos_uses、forms、family、derived、confusable、similar、examples 也一樣）。所以現有陣列裡每一筆的「位置」一律不可變動：不可插入、刪除、換位置、合併或拆開；要新增的搭配、意思、用法、例句，一律接在該陣列「最後面」（即使依多益常見度應該排前面也一樣；上面「依常見度排序」的規則在重整時不適用於已有的項目）。只有「那一筆本身有錯」才在原位置修改內容。若必須刪除或改順序才能改對，請不要動，在聊天裡說明原因，讓我自己處理。',
-    '- 輸出「完整的一筆」（會用 text 整筆取代舊的，所以不能只寫改過的欄位）；text 必須與現有詳解的 text 完全相同。現有詳解裡的 nw_done 與 usages（別篇的用法，每一筆）一併原樣保留，不可刪除或改寫。',
+    '- 輸出「完整的一筆」（會用 text 整筆取代舊的，所以不能只寫改過的欄位）；text 必須與現有詳解的 text 完全相同。現有詳解裡的 nw_done、ex_done（待辦完成紀錄）與 usages（別篇的用法，每一筆）一併原樣保留，不可刪除或改寫；其他規則沒提到的欄位也一律原樣抄回。',
     '- 聊天裡用 2–5 行說明你改了哪些欄位、為什麼；檔案裡不要放說明文字。',
     '',
     '【現有詳解（JSON）】',
@@ -1347,8 +1347,49 @@ function dnWordExCopy() {
   const g = dnWordExGroup(C); if (!g) { dnToast('這個字沒有例句／搭配追加的待辦'); return; }
   auCopy(exPrompt(g, null)); dnToast('已複製這個字的例句／搭配追加提示詞，貼給 AI');
 }
+/* ---------- 重整時可勾選的「詳解欄位」：勾了就把對應的標準修正說明寫進提示詞（舊單字用）；f = [鍵, 標籤, 給 AI 的說明, 適用類型 w＝單字 p＝片語 s＝句子] ---------- */
+const DN_FIX = [
+  ['basic', '音標／詞性／中文／英文解說', 'ipa、pos、zh、en：檢查音標（美式、斜線包住）、詞性、中文意思、英文解說是否正確，程度是否符合（片語沒有 ipa、pos）；text 若是變化形（如 billed、updates），要有 lemma（原形）。', 'wp'],
+  ['pat', '句型模板 pattern', 'pattern：片語要有可重複使用的模板（可替換的部分用 V、N、時間 等標示，如 no later than + 時間）。', 'p'],
+  ['note', '說明 note', 'note：要用引號帶出「所在句」的英文原文，再說明這個字或片語在這句裡的作用、為什麼這樣用與語感，1–3 句；不要只寫中文概述。', 'wp'],
+  ['gram', '文法說明 grammar_note', 'grammar_note：重新檢查有沒有學習者真的容易用錯的文法點；有就寫清楚（先說規則，再附英文短例或 ✗／✓ 對照，必要時說明適用條件），並照提示詞的排版規則用 \\n 分行（規則一行、每個 ✓／✗ 例句各一行、不同文法點空一行），不要和 confusable 的 usage 重複同一件事；真的沒有就刪掉這個欄位。', 'wp'],
+  ['cefr', '難度 cefr', 'cefr：檢查本字與 derived、family、confusable、similar、collocations 的每一筆是否都有 cefr，且符合這個字本身的實際難度（不是文章的程度）。', 'wp'],
+  ['forms', '屈折 forms', 'forms：檢查屈折變化是否齊全（不規則變化一定要列）、每一筆都有 ipa 與真的用到該屈折形的例句；加字尾長出的字屬於 derived，不放 forms。', 'w'],
+  ['col', '搭配 collocations', 'collocations：檢查是否都是自然、常用的搭配；每一筆都有 zh（含【語域】，字面推不出來的加【非直覺】說明）與 example；單字搭配要有 ipa。要新增的接在陣列最後面。', 'w'],
+  ['ex', '例句 examples', 'examples：檢查例句是否貼近實際商務情境、8–15 字、不重複，且單字與片語的每句都有情境 tag；要新增的接在陣列最後面。', 'wps'],
+  ['conf', '易混淆 confusable', 'confusable：每一筆都要有 zh、kind、example（單字另有 ipa、cefr）；依 spell／sound／meaning／root／zhsame／antonym 六類重新比對有沒有漏掉的字（含反義字），漏的接在陣列最後面；usage 只在詞性或文法用法不同時才寫。', 'wp'],
+  ['sim', '近義 similar', 'similar：每一筆都要有 zh、diff、example（單字另有 ipa、cefr）；不要和 confusable 重複；真的沒有就省略。', 'wp'],
+  ['fam', '相關字／衍生字', 'family、derived：family 每一筆有 zh、ipa、example；derived 每一筆有 zh、ipa、link（記憶連結）與 example，只放同詞幹長出來的字，屈折變化不放這裡；要新增的接在陣列最後面。', 'w'],
+  ['pos', '多詞性／多義', 'pos_uses、senses：檢查有沒有漏掉多益常見的其他詞性或意思；每一筆都有 pos、ipa、zh、example（senses 另有 en），本篇用到的那一筆標 in_passage；要新增的接在陣列最後面。', 'w'],
+  ['szh', '整句翻譯', 'zh：整句繁體中文翻譯是否通順自然，指代（it、this、they）是否依文章判斷正確。', 's'],
+  ['chunk', '意群斷句', 'chunks：3–8 個意群、每個 2–6 字，所有 en 依序接起來必須剛好等於整句，每一筆都有 zh。', 's'],
+  ['struct', '句型結構／模板', 'structure、pattern：句型結構拆解是否正確；pattern 要是可重複使用的模板（可替換的部分用 V、N、時間 等標示）。', 's'],
+  ['sgram', '文法重點', 'grammar：1–3 個這句真正值得學的文法點，每筆 point 與 explain 都要具體、可直接套用。', 's'],
+  ['para', '同義改寫', 'paraphrase：1–2 句，意思與原句相同、換一種說法，不與 examples 重複。', 's'],
+  ['kw', '重點字詞', 'key_words：2–5 個值得註記的字或片語；單字要有 ipa、pos、zh，片語只要 zh；w 用句中實際拼法。', 's'],
+  ['snote', '語氣與用途 note', 'note：說明這句在文章裡的語氣與用途，1–2 句；沒有特別之處就省略。', 's']
+];
+/* 文法說明分行顯示：每行一件事；✓ 開頭＝正確（綠）、✗ 開頭＝錯誤（紅），其餘是規則說明。
+   新資料由 AI 直接用換行分好；舊資料沒有換行時，自動在 ✓／✗ 前、句號「。」後分行（不改資料，只改顯示）。 */
+function dnGramHtml(t) {
+  const lines = String(t == null ? '' : t).replace(/\r/g, '').replace(/[，,；;]?[ \t]*([✓✗])/g, '\n$1').replace(/。(?=[^\n])/g, '。\n').split('\n');
+  return lines.map(l => l.trim()).map((l, i, a) => {
+    if (!l) return i && a[i - 1] ? '<div class="h-2"></div>' : '';
+    const c = l[0] === '✓' ? 'text-emerald-700 dark:text-emerald-400 pl-3' : l[0] === '✗' ? 'text-rose-600 dark:text-rose-400 pl-3' : '';
+    return `<div class="mt-1 ${c}">${esc(l.replace(/[，,；;]$/, ''))}</div>`;
+  }).join('');
+}
+const dnFixOf = C => DN_FIX.filter(f => f[3].includes(String((C && C.type) || 'word')[0]));
+const dnFixBox = C => `<p class="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">勾選要特別檢查的欄位（不勾＝全面檢查）</p><div class="mt-1 flex flex-wrap gap-x-3 gap-y-1">${dnFixOf(C).map(f => `<label class="inline-flex items-center gap-1 text-xs cursor-pointer"><input type="checkbox" class="dn-fix" value="${f[0]}">${f[1]}</label>`).join('')}</div>`;
+function dnFixPicked() { // 目前勾選的項目（沒有詳解可重整、或沒有勾 → []）
+  const bx = document.getElementById('dn-rv'); if (!bx || bx.style.display === 'none') return []; // 維護區塊不在、或已因換了問題類型而收起 → 勾選不算
+  const ks = [...document.querySelectorAll('input.dn-fix:checked')].map(e => e.value);
+  return ks.length ? dnFixOf(dnReviseCtx()).filter(f => ks.includes(f[0])) : [];
+}
 function dnReviseCopy() {
-  const t = dnRevisePrompt((document.getElementById('dn-n') || {}).value); if (!t) return; // dn-n＝回報視窗的「描述問題」
+  const typed = String((document.getElementById('dn-n') || {}).value || '').trim(), ps = dnFixPicked(); // dn-n＝回報視窗的「描述問題」
+  const note = [typed, ps.length ? '請特別檢查並修正這幾個欄位（其他欄位沒有問題就逐字原樣抄回）：\n' + ps.map(f => '  ・' + f[2]).join('\n') : ''].filter(Boolean).join('\n');
+  const t = dnRevisePrompt(note); if (!t) return;
   auCopy(t); dnToast('已複製重整提示詞（含現有詳解），貼給 AI');
 }
 function dnWordMaintRows(C, b) { // ② 補齊缺漏　③ 例句／搭配追加（只複製這個字的）
@@ -1364,9 +1405,9 @@ function dnWordMaintRows(C, b) { // ② 補齊缺漏　③ 例句／搭配追加
 function dnReviseBox() { // 放在「⚑ 回報問題」視窗裡（從詳解頁按回報、而且這個字已有詳解時才有）；上面「描述問題」的內容會一起寫進提示詞
   const C = dnReviseCtx(); if (!C) return '';
   const b = 'text-xs rounded-lg px-2.5 py-1';
-  return `<details open class="rounded-lg border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 mb-3"><summary class="cursor-pointer select-none text-sm font-semibold text-indigo-700 dark:text-indigo-300">🔧 維護「${esc(C.text)}」的詳解（複製這個字的 AI 提示詞）</summary>
+  return `<details id="dn-rv" open class="rounded-lg border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 mb-3"><summary class="cursor-pointer select-none text-sm font-semibold text-indigo-700 dark:text-indigo-300">🔧 維護「${esc(C.text)}」的詳解（複製這個字的 AI 提示詞）</summary>
     <p class="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">① 重整（修正錯誤）</p>
-    <p class="mt-1 text-xs text-slate-500 leading-relaxed">上面「描述問題」寫的內容會一起放進提示詞；不寫＝請 AI 全面檢查。這個視窗不用關，也可以同時送出回報。</p>
+    <p class="mt-1 text-xs text-slate-500 leading-relaxed">上面「描述問題」寫的內容，加上下面勾選的欄位，會一起放進提示詞；都沒有＝請 AI 全面檢查。這個視窗不用關，也可以同時送出回報。</p>${dnFixBox(C)}
     <div class="flex flex-wrap gap-2 mt-2"><button onclick="dnReviseCopy()" class="${b} ${dnPri} cursor-pointer">複製重整提示詞（含現有詳解）</button><button onclick="dnReviseDl()" class="${dnSm}">⬇ 下載現有詳解 JSON</button><button onclick="dnReviseCopyJson()" class="${dnSm}">複製現有詳解 JSON</button></div>
     <p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">流程：複製提示詞 → 貼給 AI → AI 回傳 w${C.s.week}d${C.s.day}_extra.json → 放進 json_merge.py 所在資料夾合併（同一個字整筆取代舊的）。「下載」是把現在這筆存成同格式的檔案，可當附件給 AI 或備份。</p>
     ${dnWordMaintRows(C, b)}</details>`;
@@ -1443,7 +1484,7 @@ function dnRenderDetail() {
   const chs = dnArr(e.chunks).filter(c => c && typeof c === 'object' && c.en);
   h += sec('意群斷句', chs.length ? `<p class="text-sm font-semibold mb-2 leading-relaxed">${chs.map(c => esc(c.en)).join(' <span class="text-slate-400">/</span> ')}</p>${list(chs, c => `<li><b>${esc(c.en)}</b>${c.zh ? `　${esc(c.zh)}` : ''}</li>`)}` : '');
   h += sec('句型結構', e.structure ? `<p class="text-sm leading-relaxed whitespace-pre-line">${esc(e.structure)}</p>` : '');
-  h += sec('文法說明', e.grammar_note ? `<details class="text-sm"><summary class="cursor-pointer select-none text-indigo-600 dark:text-indigo-400">點開看文法說明</summary><p class="mt-2 leading-relaxed whitespace-pre-line">${esc(e.grammar_note)}</p></details>` : '');
+  h += sec('文法說明', e.grammar_note ? `<details class="text-sm"><summary class="cursor-pointer select-none text-indigo-600 dark:text-indigo-400">點開看文法說明</summary><div class="mt-2 leading-relaxed">${dnGramHtml(e.grammar_note)}</div></details>` : '');
   h += sec('句型', e.pattern ? `<p class="text-sm font-semibold">${esc(e.pattern)}</p>` : '');
   h += sec('文法重點', list(dnArr(e.grammar), o => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><b>${esc(o.point || '')}</b>${o.explain ? `　${esc(o.explain)}` : ''}</li>`));
   const inP = o => o.in_passage ? ` <span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">本篇用法</span>` : '';
