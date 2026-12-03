@@ -1,0 +1,117 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "blind spot",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "盲點；（視線）死角",
+      "en": "something you do not notice or understand, or an area you cannot see",
+      "note": "商務上多指個人或團隊一直忽略的問題或弱點，常見於檢討、訓練和風險討論；也可指開車時看不到的死角。",
+      "pattern": "have a blind spot + about / for / when it comes to + N / V-ing",
+      "grammar_note": "blind spot 是可數名詞，單數時前面要有冠詞或所有格：\n✓ We have a blind spot in our plan.（單數加 a）\n✗ We have blind spot in our plan.（缺少冠詞）\n\nwhen it comes to 的 to 是介系詞，後面接名詞或 V-ing：\n✓ a blind spot when it comes to managing costs\n✗ a blind spot when it comes to manage costs",
+      "examples": [
+        { "tag": "會議", "en": "The review showed a blind spot in our sales plan.", "zh": "這次檢討顯示我們的銷售計畫有一個盲點。" },
+        { "tag": "管理", "en": "Every manager has a blind spot, so honest feedback helps.", "zh": "每位主管都有盲點，所以誠實的回饋很有幫助。" },
+        { "tag": "客戶服務", "en": "Slow email replies are a blind spot for our team.", "zh": "電子郵件回覆太慢是我們團隊忽略的問題。" },
+        { "tag": "訓練", "en": "This course helps staff find their own blind spots.", "zh": "這門課程幫助員工找出自己的盲點。" },
+        { "tag": "交通安全", "en": "Drivers should check the blind spot before changing lanes.", "zh": "駕駛人變換車道前應該查看視線死角。" }
+      ],
+      "similar": [
+        { "phrase": "weak point", "cefr": "B1+", "diff": "指已知或看得出的弱項；blind spot 強調自己沒有察覺。", "zh": "弱點", "example": { "en": "Our weak point is the high cost of delivery.", "zh": "我們的弱點是運送成本很高。" } },
+        { "word": "oversight", "ipa": "/ˈoʊvərˌsaɪt/", "cefr": "B2+", "diff": "指某一次的疏忽；blind spot 是長期容易忽略的地方。", "zh": "疏忽、漏看", "example": { "en": "The missing date on the form was an oversight.", "zh": "表格上漏掉日期是一時疏忽。" } }
+      ],
+      "confusable": [
+        { "phrase": "dead zone", "cefr": "B2+", "diff": "指收不到訊號或沒有活動的區域，不是指思考或視線上的盲點。", "zh": "收訊死角", "kind": ["zhsame"], "example": { "en": "The meeting room is a dead zone for mobile phones.", "zh": "這間會議室是手機收訊死角。" } }
+      ]
+    },
+    {
+      "text": "least expensive",
+      "type": "phrase",
+      "cefr": "A2+",
+      "zh": "最不貴的、最便宜的",
+      "en": "costing less than all the others",
+      "note": "常用於比較報價、方案、機票或供應商；語氣比 cheapest 客氣、中性，不會讓人聯想到品質差。",
+      "pattern": "the least expensive + N + (in / of + 範圍)",
+      "grammar_note": "最高級前面通常加 the 或所有格：\n✓ the least expensive option\n✗ We chose least expensive option.（缺少 the）\n\nleast 已表示最高級，後面用形容詞原形：\n✓ the least expensive plan\n✗ the least cheapest plan（重複最高級）\n\n只比較兩者時，通常用 less expensive：\n✓ Plan A is less expensive than Plan B.\n✗ Plan A is least expensive than Plan B.（than 要搭配比較級）",
+      "examples": [
+        { "tag": "採購", "en": "We chose the least expensive supplier on the list.", "zh": "我們選了名單上報價最低的供應商。" },
+        { "tag": "出差", "en": "Please book the least expensive flight to Tokyo.", "zh": "請訂飛往東京最便宜的班機。" },
+        { "tag": "銷售", "en": "Our least expensive model still comes with a warranty.", "zh": "我們最平價的型號仍然附有保固。" },
+        { "tag": "會議", "en": "The least expensive plan is not always the best.", "zh": "最便宜的方案不一定是最好的。" },
+        { "tag": "運送", "en": "Sea shipping is the least expensive of the three choices.", "zh": "海運是三個選項中最便宜的。" }
+      ],
+      "similar": [
+        { "word": "cheapest", "ipa": "/ˈtʃiːpɪst/", "cefr": "A2", "diff": "較直接、口語，有時暗示品質不好。", "zh": "最便宜的", "example": { "en": "The cheapest chairs broke after only two months.", "zh": "最便宜的椅子才兩個月就壞了。" } },
+        { "phrase": "most affordable", "cefr": "B1+", "diff": "強調買得起、負擔得來，常用於廣告和銷售。", "zh": "最負擔得起的", "example": { "en": "This is our most affordable package for small companies.", "zh": "這是我們給小公司最實惠的方案。" } },
+        { "word": "lowest-priced", "ipa": "/ˌloʊɪst ˈpraɪst/", "cefr": "B2", "diff": "較正式，直接指定價最低，常見於報告和型錄。", "zh": "價格最低的", "example": { "en": "The lowest-priced item in the catalog is a notebook.", "zh": "型錄中價格最低的品項是筆記本。" } }
+      ],
+      "confusable": [
+        { "phrase": "most expensive", "cefr": "A2", "diff": "意思相反，指價格最高。", "zh": "最貴的", "kind": ["antonym"], "example": { "en": "The most expensive room has a view of the river.", "zh": "最貴的房間可以看到河景。" } },
+        { "phrase": "less expensive", "cefr": "A2+", "diff": "是比較級，表示「比較便宜」，常和 than 連用。", "zh": "較便宜的", "kind": ["spell", "meaning"], "example": { "en": "Email is less expensive than sending letters to customers.", "zh": "寄電子郵件給顧客比寄信便宜。" } },
+        { "phrase": "at least", "cefr": "A2", "diff": "表示「至少」，和價格高低的比較無關。", "zh": "至少", "kind": ["spell"], "example": { "en": "The new printer will cost at least two hundred dollars.", "zh": "新印表機至少要花兩百美元。" } }
+      ]
+    },
+    {
+      "text": "genuine",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈdʒenjuɪn/",
+      "pos": "adj.",
+      "zh": "真正的、真品的；真誠的",
+      "en": "real and not false, or honest and sincere",
+      "note": "商務上常用來說明商品或零件是原廠真品，也用來形容對客戶或工作的真誠態度與興趣。",
+      "forms": [],
+      "collocations": [
+        { "phrase": "genuine leather", "cefr": "B2", "zh": "真皮【商業】", "example": { "en": "These office chairs are covered in genuine leather.", "zh": "這些辦公椅是用真皮包覆的。" } },
+        { "phrase": "genuine parts", "cefr": "B2", "zh": "原廠零件【商業】", "example": { "en": "Our service center only uses genuine parts for repairs.", "zh": "我們的維修中心只用原廠零件修理。" } },
+        { "phrase": "genuine product", "cefr": "B2", "zh": "正品【商業】", "example": { "en": "Check the label to make sure it is a genuine product.", "zh": "查看標籤，確認它是正品。" } },
+        { "phrase": "genuine interest", "cefr": "B2", "zh": "真心的興趣【正式】", "example": { "en": "The applicant showed genuine interest in our company.", "zh": "這位應徵者對我們公司展現出真正的興趣。" } },
+        { "phrase": "genuine concern", "cefr": "B2", "zh": "真誠的關心；確實的擔憂【正式】", "example": { "en": "Rising shipping costs are a genuine concern for us.", "zh": "運費上漲確實讓我們擔心。" } },
+        { "phrase": "genuine effort", "cefr": "B2", "zh": "實在的努力【正式】", "example": { "en": "The team made a genuine effort to meet the deadline.", "zh": "團隊真的很努力要趕上期限。" } },
+        { "phrase": "a genuine mistake", "cefr": "B2", "zh": "無心之過【口語・非直覺：不是「真的錯了」，而是強調並非故意】", "example": { "en": "The double charge was a genuine mistake by our staff.", "zh": "重複收費是我們員工的無心之過。" } },
+        { "phrase": "the genuine article", "cefr": "C1", "zh": "貨真價實的人或物【非正式・非直覺：article 在此指「東西或人」，不是「文章」】", "example": { "en": "As a sales leader, Ms. Lin is the genuine article.", "zh": "身為業務主管，林女士是貨真價實的高手。" } }
+      ],
+      "examples": [
+        { "tag": "採購", "en": "Please confirm that all the ink we ordered is genuine.", "zh": "請確認我們訂購的墨水全部都是原廠真品。" },
+        { "tag": "客戶服務", "en": "Customers can tell when your apology is genuine.", "zh": "顧客分得出你的道歉是否真誠。" },
+        { "tag": "銷售", "en": "A genuine watch from our store includes a certificate.", "zh": "本店售出的正品手錶附有證明書。" },
+        { "tag": "會議", "en": "There is a genuine chance to grow in this market.", "zh": "在這個市場確實有成長的機會。" },
+        { "tag": "人事", "en": "Her genuine care for staff makes her a good manager.", "zh": "她真心關懷員工，因此是位好主管。" }
+      ],
+      "confusable": [
+        { "word": "genius", "ipa": "/ˈdʒiːniəs/", "cefr": "B1+", "diff": "指天才或天分，和「真的」無關。", "zh": "天才", "kind": ["spell", "sound"], "usage": "genius 主要當名詞，genuine 是形容詞。", "example": { "en": "Our designer is a genius at solving difficult problems.", "zh": "我們的設計師是解決難題的天才。" } },
+        { "word": "generous", "ipa": "/ˈdʒenərəs/", "cefr": "B1+", "diff": "意思是慷慨的、大方的，不是真實的。", "zh": "慷慨的", "kind": ["spell", "sound"], "example": { "en": "The company offers a generous bonus at year end.", "zh": "公司在年底發放豐厚的獎金。" } },
+        { "word": "fake", "ipa": "/feɪk/", "cefr": "B1", "diff": "意思相反，指假的、仿造的。", "zh": "假的", "kind": ["antonym"], "example": { "en": "The bank warned us about fake payment emails.", "zh": "銀行提醒我們注意假的付款郵件。" } }
+      ],
+      "similar": [
+        { "word": "authentic", "ipa": "/ɔːˈθentɪk/", "cefr": "B2", "diff": "較強調正宗、有可靠來源，常用於料理、文件和藝術品。", "zh": "正宗的、可信的", "example": { "en": "The hotel restaurant serves authentic Italian food to guests.", "zh": "飯店餐廳供應客人正宗的義大利料理。" } },
+        { "word": "sincere", "ipa": "/sɪnˈsɪr/", "cefr": "B2", "diff": "只用於人的態度、感情或話語，不能形容商品是真品。", "zh": "真誠的", "example": { "en": "Please accept our sincere apology for the late delivery.", "zh": "對於延遲送貨，請接受我們誠摯的道歉。" } }
+      ],
+      "family": [
+        { "w": "counterfeit", "cefr": "C1", "ipa": "/ˈkaʊntərfɪt/", "pos": "adj.", "zh": "偽造的、仿冒的", "example": { "en": "The store removed all counterfeit goods from its shelves.", "zh": "商店把所有仿冒品從架上撤下。" } },
+        { "w": "imitation", "cefr": "B2", "ipa": "/ˌɪməˈteɪʃən/", "pos": "n.", "zh": "仿製品", "example": { "en": "This cheap bag is only an imitation of our design.", "zh": "這個便宜的包包只是仿製我們的設計。" } },
+        { "w": "authenticity", "cefr": "C1", "ipa": "/ˌɔːθenˈtɪsəti/", "pos": "n.", "zh": "真實性、真偽", "example": { "en": "An expert will check the authenticity of the painting.", "zh": "專家會鑑定這幅畫的真偽。" } }
+      ],
+      "derived": [
+        { "w": "genuinely", "cefr": "B2", "ipa": "/ˈdʒenjuɪnli/", "pos": "adv.", "zh": "真正地、由衷地", "link": "genuine + -ly，變成副詞「真心地」，像 real → really", "example": { "en": "We are genuinely pleased to work with your company.", "zh": "我們由衷高興能與貴公司合作。" } },
+        { "w": "genuineness", "cefr": "C2", "ipa": "/ˈdʒenjuɪnnəs/", "pos": "n.", "zh": "真實性；真誠", "link": "genuine + -ness，把形容詞變成名詞，像 kind → kindness", "example": { "en": "The bank checked the genuineness of the signature.", "zh": "銀行核對了簽名的真偽。" } }
+      ],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "adj.", "ipa": "/ˈdʒenjuɪn/", "zh": "真品的、非仿造的", "en": "being what it is said to be, not a copy", "distinguish": "多形容商品、材料、零件或文件。", "example": { "en": "We sell only genuine batteries made by the original company.", "zh": "我們只販售原公司生產的正品電池。" } },
+        { "pos": "adj.", "ipa": "/ˈdʒenjuɪn/", "zh": "真誠的、由衷的", "en": "honest and showing true feelings", "distinguish": "多形容人、態度、感謝或興趣。", "example": { "en": "The director expressed genuine thanks to the whole team.", "zh": "主任向整個團隊表達由衷的感謝。" } }
+      ]
+    },
+    {
+      "text": "avenue",
+      "confusable_add": [
+        { "word": "annual", "ipa": "/ˈænjuəl/", "cefr": "B1", "diff": "annual 是形容詞「每年的」；avenue 是名詞「大道、途徑」，兩字開頭音相近。", "zh": "每年的、年度的", "kind": ["sound"], "usage": "annual 常放在名詞前當形容詞，avenue 是可數名詞。", "example": { "en": "The annual sales meeting will be held in May.", "zh": "年度業務會議將在五月舉行。" } }
+      ],
+      "nw_done": [
+        { "id": "nmx7lrg4pood9", "result": "added" }
+      ]
+    }
+  ]
+}
