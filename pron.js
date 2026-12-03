@@ -970,10 +970,13 @@ function prFinish() {
   if (!PR.cands.length && PR.err) { PR.res = null; prRender(); return; } // 出錯就只顯示錯誤，不要再多一行「沒辨識到聲音」
   prScore(true); prRender();
 }
+/* 語音辨識常把「ten o'clock」聽寫成 10:00（整點時間）。比對前還原成 10 o'clock，免得被判錯。
+   只處理整點 h:00；10:30 之類不動（原文若寫 10:30，辨識結果也是 10:30，本來就對得上）。 */
+const prFixHeard = h => String(h == null ? '' : h).replace(/\b(\d{1,2}):00(?!\d)(?!\s*[ap]\.?m\b)/gi, "$1 o'clock");
 function prScore(record) {
   if (!PR.cands || !PR.cands.length) { PR.res = { none: true }; return; }
   let best = null;
-  PR.cands.forEach(h => { const c = skCompare([{ t: PR.text }], h); if (!best || c.pct > best.c.pct) best = { h, c }; });
+  PR.cands.map(prFixHeard).forEach(h => { const c = skCompare([{ t: PR.text }], h); if (!best || c.pct > best.c.pct) best = { h, c }; });
   PR.res = { heard: best.h, pct: best.c.pct, words: best.c.sents[0].words, diff: best.c.diff };
   if (record) { PR.nb = prRecord(PR.key, best.c.pct); prRefreshBadges(); if (PR.nb) { try { dnToast('🏆 新的最高分 ' + best.c.pct + '%'); } catch (e) {} } }
 }
