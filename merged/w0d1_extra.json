@@ -1,0 +1,335 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "strict",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/strɪkt/",
+      "pos": "adj.",
+      "zh": "嚴格的、嚴厲的",
+      "en": "following rules very carefully, with no exceptions",
+      "note": "多益常見於公司規定、期限、品質標準與政策，如 strict rules、strict deadline。語氣中性偏正式，用來形容人時帶有「要求高、不好商量」的感覺。",
+      "grammar_note": "「對…嚴格」要用 strict about（事）或 strict with（人），不用 strict to。",
+      "forms": [
+        {
+          "w": "stricter",
+          "label": "比較級",
+          "pos": "adj.",
+          "zh": "更嚴格的",
+          "ipa": "/ˈstrɪktər/",
+          "example": {
+            "en": "The new law has stricter rules for food labels.",
+            "zh": "這項新法對食品標示有更嚴格的規定。"
+          }
+        },
+        {
+          "w": "strictest",
+          "label": "最高級",
+          "pos": "adj.",
+          "zh": "最嚴格的",
+          "ipa": "/ˈstrɪktɪst/",
+          "example": {
+            "en": "This hospital has the strictest safety rules in the city.",
+            "zh": "這家醫院有全市最嚴格的安全規定。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "strict rules",
+          "zh": "嚴格的規定【商業】",
+          "example": {
+            "en": "Our company has strict rules about sharing client data.",
+            "zh": "我們公司對分享客戶資料有嚴格規定。"
+          }
+        },
+        {
+          "phrase": "strict deadline",
+          "zh": "不能延誤的期限【商業】",
+          "example": {
+            "en": "The client set a strict deadline of Friday noon.",
+            "zh": "客戶設定了星期五中午的嚴格期限。"
+          }
+        },
+        {
+          "phrase": "strict policy",
+          "zh": "嚴格的政策【商業・正式】",
+          "example": {
+            "en": "The airline has a strict policy on carry-on bags.",
+            "zh": "這家航空公司對隨身行李有嚴格的政策。"
+          }
+        },
+        {
+          "phrase": "strict budget",
+          "zh": "吃緊的預算【商業】",
+          "example": {
+            "en": "We must stay within a strict budget this quarter.",
+            "zh": "這一季我們必須控制在嚴格的預算內。"
+          }
+        },
+        {
+          "phrase": "strict about",
+          "zh": "對（某事）很嚴格",
+          "example": {
+            "en": "The manager is strict about arriving on time.",
+            "zh": "經理對準時到班很嚴格。"
+          }
+        },
+        {
+          "phrase": "strict with",
+          "zh": "對（某人）很嚴格",
+          "example": {
+            "en": "She is strict with new staff but very fair.",
+            "zh": "她對新員工很嚴格，但非常公平。"
+          }
+        },
+        {
+          "phrase": "strict diet",
+          "zh": "嚴格的飲食控制",
+          "example": {
+            "en": "My doctor put me on a strict diet.",
+            "zh": "我的醫師要我嚴格控制飲食。"
+          }
+        },
+        {
+          "phrase": "strictly confidential",
+          "zh": "絕對機密【商業・正式・非直覺：strictly 在此是副詞「完全、絕對」，不是「嚴格地」】",
+          "example": {
+            "en": "This report is strictly confidential, so do not share it.",
+            "zh": "這份報告是絕對機密，請勿分享。"
+          }
+        },
+        {
+          "phrase": "in the strictest confidence",
+          "zh": "絕對保密地【正式・非直覺：strictest 在此不是「最嚴格」，而是「完全」的程度】",
+          "example": {
+            "en": "Please keep this information in the strictest confidence.",
+            "zh": "請絕對保密這項資訊。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "工廠",
+          "en": "Employees must follow the strict safety rules in the factory.",
+          "zh": "員工必須遵守工廠內嚴格的安全規定。"
+        },
+        {
+          "tag": "品管",
+          "en": "We have strict quality standards for all our products.",
+          "zh": "我們對所有產品都有嚴格的品質標準。"
+        },
+        {
+          "tag": "管理",
+          "en": "Our manager is strict, but she treats everyone fairly.",
+          "zh": "我們經理很嚴格，但對每個人都很公平。"
+        },
+        {
+          "tag": "合約",
+          "en": "The contract has strict terms for late payment.",
+          "zh": "這份合約對延遲付款有嚴格的條款。"
+        },
+        {
+          "tag": "出差",
+          "en": "Customs officers are very strict about food in luggage.",
+          "zh": "海關人員對行李中的食物管得很嚴。"
+        },
+        {
+          "tag": "客戶服務",
+          "en": "The rules are strict, so we cannot make exceptions.",
+          "zh": "規定很嚴格，所以我們無法破例。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "district",
+          "ipa": "/ˈdɪstrɪkt/",
+          "cefr": "B1+",
+          "diff": "district 是名詞「地區」，字尾和 strict 很像，但重音在第一音節。",
+          "zh": "地區、區域",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Our new store is in the business district.",
+            "zh": "我們的新店位在商業區。"
+          }
+        },
+        {
+          "word": "restrict",
+          "ipa": "/rɪˈstrɪkt/",
+          "cefr": "B2",
+          "diff": "restrict 是動詞「限制」，strict 是形容詞「嚴格的」，字根相同。",
+          "zh": "限制",
+          "kind": [
+            "root"
+          ],
+          "usage": "strict 是形容詞，restrict 是及物動詞，常說 restrict access to…。",
+          "example": {
+            "en": "We restrict access to the lab to staff only.",
+            "zh": "我們限制只有員工能進入實驗室。"
+          }
+        },
+        {
+          "word": "flexible",
+          "ipa": "/ˈfleksəbəl/",
+          "cefr": "B1+",
+          "diff": "flexible 指可以彈性調整，剛好和不容變動的 strict 相反。",
+          "zh": "有彈性的",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "The company offers flexible hours for parents with young children.",
+            "zh": "公司為有幼兒的家長提供彈性上班時間。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "tough",
+          "ipa": "/tʌf/",
+          "cefr": "B1",
+          "diff": "tough 比較口語，常用 tough on，強調態度強硬、不留情面。",
+          "zh": "嚴厲的、強硬的",
+          "example": {
+            "en": "The new manager is tough on late reports.",
+            "zh": "新經理對遲交的報告毫不寬容。"
+          }
+        },
+        {
+          "word": "rigid",
+          "ipa": "/ˈrɪdʒɪd/",
+          "cefr": "C1",
+          "diff": "rigid 帶負面意思，指死板、不願變通；strict 只是要求嚴格。",
+          "zh": "死板的、僵化的",
+          "example": {
+            "en": "The rigid schedule leaves no time for changes.",
+            "zh": "這份死板的時程表沒有留給變動的時間。"
+          }
+        },
+        {
+          "word": "firm",
+          "ipa": "/fɜːrm/",
+          "cefr": "B1+",
+          "diff": "firm 指立場堅定，語氣比 strict 溫和，不一定很嚴厲。",
+          "zh": "堅定的",
+          "example": {
+            "en": "The company has a firm policy against accepting gifts.",
+            "zh": "公司有不接受禮物的堅定政策。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "rule",
+          "pos": "n.",
+          "zh": "規則",
+          "ipa": "/ruːl/",
+          "cefr": "A2",
+          "example": {
+            "en": "Please read the rules before you use the gym.",
+            "zh": "使用健身房前請先閱讀規則。"
+          }
+        },
+        {
+          "w": "regulation",
+          "pos": "n.",
+          "zh": "法規、規定",
+          "ipa": "/ˌreɡjəˈleɪʃən/",
+          "cefr": "B2+",
+          "example": {
+            "en": "The company must follow all new safety regulations.",
+            "zh": "公司必須遵守所有新的安全法規。"
+          }
+        },
+        {
+          "w": "policy",
+          "pos": "n.",
+          "zh": "政策、方針",
+          "ipa": "/ˈpɑːləsi/",
+          "cefr": "B1+",
+          "example": {
+            "en": "Our return policy lasts thirty days from purchase.",
+            "zh": "我們的退貨政策是購買後三十天內有效。"
+          }
+        },
+        {
+          "w": "standard",
+          "pos": "n.",
+          "zh": "標準",
+          "ipa": "/ˈstændərd/",
+          "cefr": "B1+",
+          "example": {
+            "en": "All our products meet high international quality standards.",
+            "zh": "我們所有產品都符合高水準的國際品質標準。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "strictly",
+          "pos": "adv.",
+          "zh": "嚴格地；完全地",
+          "ipa": "/ˈstrɪktli/",
+          "cefr": "B2",
+          "link": "strict + -ly，形容詞變副詞，像 quickly、carefully",
+          "example": {
+            "en": "Smoking is strictly forbidden anywhere in the building.",
+            "zh": "整棟大樓內嚴禁吸菸。"
+          }
+        },
+        {
+          "w": "strictness",
+          "pos": "n.",
+          "zh": "嚴格、嚴厲",
+          "ipa": "/ˈstrɪktnəs/",
+          "cefr": "C1",
+          "link": "strict + -ness，變成名詞，像 kindness、weakness",
+          "example": {
+            "en": "Staff respect the manager despite her strictness about deadlines.",
+            "zh": "儘管經理對期限很嚴格，員工仍然尊敬她。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "adj.",
+          "ipa": "/strɪkt/",
+          "zh": "（規定）嚴格的",
+          "en": "very careful and not allowing any exceptions",
+          "example": {
+            "en": "The company has strict rules about using personal e-mail.",
+            "zh": "公司對使用私人電子郵件有嚴格規定。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/strɪkt/",
+          "zh": "（人）嚴厲的",
+          "en": "demanding that others obey rules and behave well",
+          "distinguish": "主詞是人（manager、teacher）時，指對他人要求很高。",
+          "example": {
+            "en": "Our supervisor is strict, but she explains every rule.",
+            "zh": "我們的主管很嚴格，但會解釋每一條規定。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/strɪkt/",
+          "zh": "絕對的、完全遵守的",
+          "en": "always following a belief or rule completely",
+          "distinguish": "放在 vegetarian 等表示信念或習慣的名詞前，指完全不例外。",
+          "example": {
+            "en": "Please order meals for three strict vegetarians at the event.",
+            "zh": "請為活動中的三位嚴格素食者訂餐。"
+          }
+        }
+      ]
+    }
+  ]
+}
