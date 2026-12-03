@@ -1965,6 +1965,7 @@ function render() {
   (V[cur.view] || renderDay)();
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
+  ldSave();
 }
 
 /* 上一篇／下一篇：依 週→天 排序（跨週、含 D8 專案文章）；從總表進來時，保留「← 回…」連結 */
@@ -2183,6 +2184,30 @@ function openVocabByHash() {
   if (LIB && typeof TSL_WORDS !== 'undefined') { const w = TSL_WORDS.find(t => nz(t) === q); if (w) return open(LIB, -1, { text: w }); }
   return false;
 }
+/* ---- 記住「正在看的詳解」：下次開啟直接回到那一筆詳解 ----
+   只存在這台裝置的 localStorage（鍵名 dailyLastDet 不是 toeic 開頭，不會被 cloud-sync 同步，也不會每點一個詳解就觸發一次雲端寫入）。
+   離開詳解頁（回到文章、總表或其他頁）就清掉；所以只有「關掉時人還在詳解頁」才會被還原。 */
+const LD_KEY = 'dailyLastDet';
+function ldSave() {
+  try {
+    if (cur.view === 'detail' && cur.det && find(cur.w, cur.d)) {
+      const v = JSON.stringify({ w: cur.w, d: cur.d, det: { kind: cur.det.kind, i: cur.det.i, text: cur.det.text } });
+      if (localStorage.getItem(LD_KEY) !== v) localStorage.setItem(LD_KEY, v);
+    } else if (localStorage.getItem(LD_KEY) !== null) localStorage.removeItem(LD_KEY);
+  } catch (e) {}
+}
+function ldLoad() {
+  try { const o = JSON.parse(localStorage.getItem(LD_KEY) || 'null'); return o && o.det && find(o.w, o.d) ? o : null; } catch (e) { return null; }
+}
+function ldRestore(o) { // 先把那一篇開成內文頁（返回鍵才會回到那篇），再疊上詳解頁
+  const x = find(o.w, o.d), t = o.det || {};
+  const ok = t.kind === 'vocab' ? !!(x.vocab && x.vocab[t.i]) : t.kind === 'pp' ? !!(x.presentation_phrases && x.presentation_phrases[t.i]) : t.kind === 'extra' ? !!t.text : false;
+  if (!ok) return false;
+  SEC = 'learn'; cur = { w: o.w, d: o.d, nw: o.w, view: 'day', showTranscript: false };
+  render();
+  if (t.kind === 'vocab') dnOpenVocab(t.i); else if (t.kind === 'pp') dnOpenPP(t.i); else dnOpenExtra(idOf(x), t.text);
+  return true;
+}
 async function boot() {
   try {
     const res = await fetch('daily.json', { cache: 'no-store' });
@@ -2194,11 +2219,13 @@ async function boot() {
   } catch (e) { return bootFail(e); }
   try {
     try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
+    const ld = /^#(tsl|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
     if (/^#(tsl|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     render(); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
     if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
+    else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }
   } catch (e) { console.error(e); main.innerHTML = `<div class="${card} p-8 text-center text-sm text-rose-600">畫面渲染失敗：${esc(e.message)}（請按 F12 看 Console）</div>`; }
 }
 function bootFail(e) {
