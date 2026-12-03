@@ -25,7 +25,7 @@ const PR = {
   text: '', key: '', src: null,
   st: 'idle',   // 錄音：idle／prep（準備中）／rec（錄音中）／proc（辨識中）
   ex: '',       // 範例播放：''／play（播放中）／settle（已停，等音訊系統放掉）
-  final: '', interim: '', alts: [], cands: null, err: '', res: null, nb: false, dbg: false, dead: false, fail: 0,
+  final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, dbg: false, dead: false, fail: 0,
   sr: null, tk: 0, restart: 0, stopping: false, srEnd: null, timer: null, wd: null, wdN: 0, everUp: false, rsT: [], srN: 0, t0: 0, keep: null,
   mr: null, stream: null, chunks: [], mime: '', mrDone: null, blob: null, mt: null, pk: 0, blk: 0, relT: null,
   exTk: 0, exEl: null, exCtx: null, exNode: null, exTts: false, exOwn: false, exT: null, gate: null, gateSkip: false, abuf: new Map(), holdUntil: 0 };
@@ -387,7 +387,7 @@ function prOpen(text, src, seg) {
   prCancel(); prMineDrop();
   if (PR.ex === 'play') prExFinish(true);
   try { spStop(); } catch (e) {} try { skStopAll(); } catch (e) {}
-  Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, st: 'idle', final: '', interim: '', alts: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false });
+  Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, st: 'idle', final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false });
   let ov = document.getElementById('pron-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'pron-ov'; document.body.appendChild(ov); }
   prRender();
@@ -729,7 +729,7 @@ function prRender() {
   let res = '';
   if (r) {
     if (r.none) res = '<p class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</p>';
-    else res = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}</div>
+    else res = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}</div>${prConfH(r)}
       <p class="leading-relaxed">${skWordsH(r.words)}</p>${r.pct >= 100 ? '' : skDiffH({ heard: r.heard, diff: r.diff })}`; // 100 分不顯示「你說的」對照與紅字／括號說明，有錯才出現
   }
   if (PR.blob) res += `<div class="flex flex-wrap items-center gap-2 mt-3"><button onclick="prPlayMine()" title="鍵盤 O" ${SK.mineRel ? 'disabled' : ''} class="${skCtl} ${SK.mineRel ? 'opacity-50' : ''}">${SK.mineRel ? '⏳ 關閉中…' : prPlaying() ? '⏹ 停止回放' : '▶ 聽我的錄音'}</button><span class="text-[0.6875rem] text-slate-400">錄音只暫存在這個視窗，關閉就刪除</span></div>`;
@@ -785,7 +785,7 @@ function prToggle() {
   skAudioSession('play-and-record');
   prRelease();
   prCancel(true);
-  Object.assign(PR, { err: '', dead: false, final: '', interim: '', alts: [], cands: null, res: null, nb: false, restart: 0, rsT: [], stopping: false, wdN: 0, blob: null, st: 'prep', pk: 0, blk: 0 });
+  Object.assign(PR, { err: '', dead: false, final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, res: null, nb: false, restart: 0, rsT: [], stopping: false, wdN: 0, blob: null, st: 'prep', pk: 0, blk: 0 });
   prRender();
   const tk = ++PR.tk, wait = Math.max(Math.max(prSettle(), prKeepOn() ? 0 : (freed ? 600 : 400)) - (Date.now() - (SK.lastEnd || 0)), 0);
   skLog('PR 準備錄音 等待 ' + wait + 'ms');
@@ -815,7 +815,7 @@ function prSrNew(tk, fresh) { // 每次（含重啟）都建新的辨識物件�
     let itm = '';
     for (let k = e.resultIndex; k < e.results.length; k++) {
       const q = e.results[k];
-      if (q.isFinal) { PR.restart = 0; PR.final = (PR.final + ' ' + q[0].transcript).trim(); PR.alts.push(Array.from(q).map(a => a.transcript)); }
+      if (q.isFinal) { PR.restart = 0; PR.final = (PR.final + ' ' + q[0].transcript).trim(); PR.alts.push(Array.from(q).map(a => a.transcript)); PR.confs.push(Array.from(q).map(a => a.confidence)); }
       else itm += ' ' + q[0].transcript;
     }
     PR.interim = itm.trim();
@@ -964,20 +964,29 @@ function prFinish() {
   // 注意：只是「沒說話／沒辨識到」不放掉常駐麥克風（speak.js 實測：放掉再重取＝全靜音）
   PR.fail = heard ? 0 : PR.fail + 1; // 沒辨識到字連續 2 次 → 畫面提醒
   // 候選：只有一段時，辨識引擎給的前幾名候選都試，取最高分（單字常聽成同音字，第二、三名才是對的）
-  let c = PR.alts.length === 1 ? PR.alts[0].slice() : [PR.final];
-  if (PR.interim) c.push((PR.final + ' ' + PR.interim).trim());
-  PR.cands = c.map(s => String(s).trim()).filter(Boolean);
+  let c = PR.alts.length === 1 ? PR.alts[0].slice() : [PR.final], cf = PR.alts.length === 1 ? (PR.confs[0] || []).slice() : [PR.confs.length ? PR.confs.reduce((n, a, i) => { const w = Math.max(1, String((PR.alts[i] || [])[0] || '').trim().split(/\s+/).length); n.s += (typeof a[0] === 'number' ? a[0] : 0) * w; n.w += w; return n; }, { s: 0, w: 0 }) : null].map(o => o && o.w && o.s > 0 ? o.s / o.w : undefined); // cf：每個候選的辨識信心（0～1；瀏覽器沒給或只有一段以上時沒有）
+  if (PR.interim) { c.push((PR.final + ' ' + PR.interim).trim()); cf.push(undefined); }
+  const cp = c.map((s, i) => [String(s).trim(), cf[i]]).filter(p => p[0]);
+  PR.cands = cp.map(p => p[0]); PR.candCf = cp.map(p => p[1]);
   if (!PR.cands.length && PR.err) { PR.res = null; prRender(); return; } // 出錯就只顯示錯誤，不要再多一行「沒辨識到聲音」
   prScore(true); prRender();
 }
 /* 語音辨識常把「ten o'clock」聽寫成 10:00（整點時間）。比對前還原成 10 o'clock，免得被判錯。
    只處理整點 h:00；10:30 之類不動（原文若寫 10:30，辨識結果也是 10:30，本來就對得上）。 */
 const prFixHeard = h => String(h == null ? '' : h).replace(/\b(\d{1,2}):00(?!\d)(?!\s*[ap]\.?m\b)/gi, "$1 o'clock");
+function prConfH(r) { // 辨識信心（瀏覽器語音辨識給的 confidence）：只顯示，不影響分數與最高分紀錄
+  const f = v => typeof v === 'number' && v > 0 ? Math.round(v * 100) : 0, a = f(r.conf), t = f(r.topConf), bits = [];
+  if (a) bits.push('辨識信心 <b class="' + (a < 60 ? 'text-amber-600 dark:text-amber-400' : '') + '">' + a + '%</b>' + (a < 60 ? '（引擎不太確定，可能沒念清楚）' : ''));
+  if (r.alt > 0 && r.top) bits.push('引擎第一選聽成「' + esc(r.top) + '」' + (t ? '（' + t + '%）' : '') + '，分數取第 ' + (r.alt + 1) + ' 個候選');
+  if (!a) bits.push('此瀏覽器沒有提供辨識信心（confidence＝' + (typeof r.conf === 'number' ? r.conf : '無') + '）');
+  return bits.length ? '<p class="mb-2 text-xs text-slate-500">' + bits.join(' · ') + '<span class="block text-slate-400">信心是引擎對「聽成這些字」的把握，不是發音準確度。</span></p>' : '';
+}
 function prScore(record) {
   if (!PR.cands || !PR.cands.length) { PR.res = { none: true }; return; }
   let best = null;
-  PR.cands.map(prFixHeard).forEach(h => { const c = skCompare([{ t: PR.text }], h); if (!best || c.pct > best.c.pct) best = { h, c }; });
-  PR.res = { heard: best.h, pct: best.c.pct, words: best.c.sents[0].words, diff: best.c.diff };
+  PR.cands.map(prFixHeard).forEach((h, i) => { const c = skCompare([{ t: PR.text }], h); if (!best || c.pct > best.c.pct) best = { h, c, i }; });
+  const cf = PR.candCf || [];
+  PR.res = { heard: best.h, pct: best.c.pct, words: best.c.sents[0].words, diff: best.c.diff, conf: cf[best.i], alt: best.i, top: PR.cands[0], topConf: cf[0] }; // conf＝採用那個候選的辨識信心；alt＞0＝分數取的不是引擎第一選
   if (record) { PR.nb = prRecord(PR.key, best.c.pct); prRefreshBadges(); if (PR.nb) { try { dnToast('🏆 新的最高分 ' + best.c.pct + '%'); } catch (e) {} } }
 }
 
