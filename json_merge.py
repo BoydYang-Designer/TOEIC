@@ -18,6 +18,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
        part6  → p6_d1-002-m_x2.json 這類（網頁「新增題目」產生的檔名）
        part7  → p7_d1-002-m_x2.json 這類（網頁「新增題目」產生的檔名）
      找不到的可用「新增檔案…」手動加入。
+  ※ 合併前可先按「模擬合併（預覽變更）」：在複本上試跑，列出會新增／修改／刪除的內容與受影響的 mp3，不寫入任何檔案。
   3. 選取要合併的副檔（可多選：Ctrl / Shift）→「合併」→ 確認 → 寫回主檔（寫入前自動備份到 backup 資料夾）。
 副檔可以是：單筆題目、題目陣列、或含 items 的物件；AI 貼出的 ```json 圍欄也能自動處理。
 選錯題庫時（例如把 part2 的檔案放在 daily 模式），會直接提示「這是哪個題庫的題目」。
@@ -4709,6 +4710,234 @@ def apply_merge(P, main_path, data, items, keep):
     return bak
 
 
+# ───────────────────────── 模擬合併（只算不寫：預覽會改到什麼） ─────────────────────────
+
+def simulate_merge(P, data, items, keep):
+    """跑一次和 apply_merge 相同的合併步驟，但全部在複本上：不備份、不寫主檔、不動音檔。回傳 (合併後的 items, 合併時的提醒)。"""
+    global LAST_MERGE_INFO
+    saved = list(LAST_MERGE_INFO)
+    del LAST_MERGE_INFO[:]
+    try:
+        items = copy.deepcopy(items)
+        new_by_key = {k: copy.deepcopy(v[0]) for k, v in keep.items()}
+        old_by_key = {P.key(x): copy.deepcopy(x) for x in items if isinstance(x, dict)}
+        token = P.merge_prepare(new_by_key)
+        out = [x for x in items if not (isinstance(x, dict) and P.key(x) in new_by_key)]
+        for k in sorted(new_by_key, key=P.key_sort):
+            e = new_by_key[k]
+            P.finalize(e, old_by_key.get(k))
+            out.append(e)
+        notes = list(P.merge_finish(out, token) or [])
+        return out, list(LAST_MERGE_INFO) + notes
+    finally:
+        del LAST_MERGE_INFO[:]
+        LAST_MERGE_INFO.extend(saved)
+
+
+_ID_KEYS = ('text', 'word', 'phrase', 'id')   # 陣列裡用來認「同一筆」的欄位（只用在 extra_vocab、vocab、usages）
+_KEYED_LISTS = ('extra_vocab', 'vocab', 'usages')
+
+
+def _brief(v, lim=300):
+    if isinstance(v, str):
+        t = v
+    elif isinstance(v, dict):
+        head = next((v[k] for k in ('text', 'word', 'phrase', 'w', 'en', 'q', 'zh') if isinstance(v.get(k), str)), None)
+        t = ('%s　%s' % (head, v.get('zh') if isinstance(v.get('zh'), str) and v.get('zh') != head else '')) if head else json.dumps(v, ensure_ascii=False)
+    else:
+        t = json.dumps(v, ensure_ascii=False)
+    return t if len(t) <= lim else t[:lim] + '…'
+
+
+def _list_ids(xs):
+    ids = []
+    for o in xs:
+        k = next((str(o[f]).strip().lower() for f in _ID_KEYS if isinstance(o, dict) and o.get(f)), None)
+        if k is None or k in ids:
+            return None
+        ids.append(k)
+    return ids
+
+
+def diff_values(old, new, path=(), field=''):
+    """逐欄位比對 → [(類型 'add'｜'del'｜'chg'｜'info', 路徑, 舊值, 新值)]。一般陣列依「第幾筆」比（音檔就是依第幾筆命名）。"""
+    if old == new:
+        return []
+    if field in ('timing', 'prosody'):
+        n = lambda v: len(v) if isinstance(v, (list, dict)) else 0
+        return [('info', path, None, '資料有變動（%d 筆 → %d 筆）' % (n(old), n(new)))]
+    out = []
+    if isinstance(old, dict) and isinstance(new, dict):
+        for k in list(old) + [k for k in new if k not in old]:
+            if k not in new:
+                out.append(('del', path + (k,), old[k], None))
+            elif k not in old:
+                out.append(('add', path + (k,), None, new[k]))
+            else:
+                out += diff_values(old[k], new[k], path + (k,), k)
+        return out
+    if isinstance(old, list) and isinstance(new, list):
+        a, b = (_list_ids(old), _list_ids(new)) if field in _KEYED_LISTS else (None, None)
+        if a is not None and b is not None:
+            for i, k in enumerate(a):
+                if k not in b:
+                    out.append(('del', path + (k,), old[i], None))
+                else:
+                    out += diff_values(old[i], new[b.index(k)], path + (k,), '')
+            out += [('add', path + (k,), None, new[i]) for i, k in enumerate(b) if k not in a]
+            if [k for k in a if k in b] != [k for k in b if k in a]:
+                out.append(('info', path, None, '順序有調整'))
+            return out
+        for i in range(max(len(old), len(new))):
+            p = path + ('第%d筆' % (i + 1),)
+            if i >= len(new):
+                out.append(('del', p, old[i], None))
+            elif i >= len(old):
+                out.append(('add', p, None, new[i]))
+            else:
+                out += diff_values(old[i], new[i], p, field)
+        return out
+    return [('chg', path, old, new)]
+
+
+def preview_changes(P, data, items, keep):
+    """→ (sections, 提醒)；sections＝[(標題, 'new'｜'del'｜'chg', 差異清單)]。"""
+    out, notes = simulate_merge(P, data, items, keep)
+    old = {P.key(x): x for x in items if isinstance(x, dict)}
+    new = {P.key(x): x for x in out if isinstance(x, dict)}
+    secs = []
+    for k in sorted(set(old) | set(new), key=P.key_sort):
+        a, b = old.get(k), new.get(k)
+        if a == b:
+            continue
+        lab = '%s　%s' % (P.fmt_key(k), P.describe(b if b is not None else a))
+        if a is None:
+            secs.append((lab, 'new', [('add', (f,), None, v) for f, v in b.items()]))
+        elif b is None:
+            secs.append((lab, 'del', []))
+        else:
+            secs.append((lab, 'chg', diff_values(a, b)))
+    return secs, notes
+
+
+def open_preview(root, title, secs, notes, audio_notes, skipped, on_merge):
+    """模擬合併的結果視窗：紅底刪除線＝舊內容、綠底＝新內容；可搜尋。"""
+    import tkinter as tk
+    from tkinter import ttk
+    win = tk.Toplevel(root)
+    win.title('模擬合併預覽（尚未寫入任何檔案）─ ' + title)
+    win.geometry('1050x720')
+    bar = ttk.Frame(win, padding=(10, 10, 10, 4))
+    bar.pack(fill='x')
+    ttk.Label(bar, text='搜尋：').pack(side='left')
+    q = tk.StringVar()
+    ent = ttk.Entry(bar, textvariable=q, width=36)
+    ent.pack(side='left')
+    msg = tk.StringVar()
+    foot = ttk.Frame(win, padding=10)
+    foot.pack(side='bottom', fill='x')
+    box = ttk.Frame(win, padding=(10, 0))
+    box.pack(fill='both', expand=True)
+    t = tk.Text(box, wrap='word', relief='solid', borderwidth=1, padx=8, pady=6)
+    sb = ttk.Scrollbar(box, orient='vertical', command=t.yview)
+    t.configure(yscrollcommand=sb.set)
+    t.pack(side='left', fill='both', expand=True)
+    sb.pack(side='right', fill='y')
+    t.tag_configure('h', font=(None, 11, 'bold'), spacing1=12, spacing3=4)
+    t.tag_configure('path', foreground='#475569', font=(None, 9, 'bold'))
+    t.tag_configure('old', background='#fee2e2', foreground='#991b1b')
+    t.tag_configure('new', background='#dcfce7', foreground='#166534')
+    t.tag_configure('delw', background='#fca5a5', overstrike=True)
+    t.tag_configure('addw', background='#86efac')
+    t.tag_configure('audio', background='#fae8ff', foreground='#86198f')
+    t.tag_configure('dim', foreground='#64748b')
+    t.tag_configure('hit', background='#fde047', foreground='#000000')
+
+    def words(a, b):
+        sp = lambda x: re.findall(r'[A-Za-z0-9\']+|\s+|.', x, re.S)
+        x, y = sp(a), sp(b)
+        ops = difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes()
+        for side, base, mark, parts, name in ((0, 'old', 'delw', x, '舊'), (1, 'new', 'addw', y, '新')):
+            t.insert('end', '    %s：' % name, 'dim')
+            for op, i1, i2, j1, j2 in ops:
+                seg = ''.join(parts[j1:j2] if side else parts[i1:i2])
+                if seg:
+                    t.insert('end', seg, (base,) if op == 'equal' else (base, mark))
+            t.insert('end', '\n')
+
+    n = {'add': 0, 'del': 0, 'chg': 0, 'info': 0}
+    for _, _, ds in secs:
+        for d in ds:
+            n[d[0]] += 1
+    t.insert('end', '這是模擬結果，主檔和音檔都還沒有任何變動。\n', 'dim')
+    t.insert('end', '受影響 %d 筆；欄位新增 %d、修改 %d、刪除 %d。\n' % (len(secs), n['add'], n['chg'], n['del']))
+    if audio_notes:
+        t.insert('end', '音檔與合併說明\n', 'h')
+        for line in audio_notes:
+            t.insert('end', line + '\n', 'audio' if '✖' in line else ())
+    if notes:
+        t.insert('end', '合併時的提醒\n', 'h')
+        for line in notes:
+            t.insert('end', '• %s\n' % line)
+    if skipped:
+        t.insert('end', '不會合併（略過）\n', 'h')
+        for s_ in skipped:
+            t.insert('end', '• %s：%s\n' % s_, 'old')
+    if not secs:
+        t.insert('end', '\n合併後主檔內容不會有任何變化。\n', 'h')
+    for lab, kind, ds in secs:
+        t.insert('end', '%s　%s\n' % ({'new': '【新增】', 'del': '【移除】', 'chg': '【修改】'}[kind], lab), 'h')
+        for typ, path, a, b in ds:
+            t.insert('end', '  %s\n' % ' › '.join(str(p) for p in path), 'path')
+            if typ == 'chg' and isinstance(a, str) and isinstance(b, str):
+                words(a, b)
+                continue
+            if typ == 'info':
+                t.insert('end', '    %s\n' % b, 'dim')
+                continue
+            if typ in ('del', 'chg'):
+                t.insert('end', '    舊：', 'dim')
+                t.insert('end', _brief(a) + '\n', 'old')
+            if typ in ('add', 'chg'):
+                t.insert('end', '    新：', 'dim')
+                t.insert('end', _brief(b, 600) + '\n', 'new')
+    t.configure(state='disabled')
+
+    pos = {'q': None, 'at': '1.0'}
+
+    def find(_=None):
+        s_ = q.get().strip()
+        t.tag_remove('hit', '1.0', 'end')
+        if not s_:
+            msg.set('')
+            return
+        if s_ != pos['q']:
+            pos.update(q=s_, at='1.0')
+        i = t.search(s_, pos['at'], stopindex='end', nocase=True) or t.search(s_, '1.0', stopindex='end', nocase=True)
+        if not i:
+            msg.set('找不到')
+            return
+        end = '%s+%dc' % (i, len(s_))
+        t.tag_add('hit', i, end)
+        t.tag_raise('hit')
+        t.see(i)
+        pos['at'] = end
+        msg.set('')
+
+    ttk.Button(bar, text='找下一個', command=find).pack(side='left', padx=6)
+    ttk.Label(bar, textvariable=msg).pack(side='left')
+    ent.bind('<Return>', find)
+
+    def go():
+        win.destroy()
+        on_merge()
+
+    ttk.Button(foot, text='關閉（不合併）', command=win.destroy).pack(side='right')
+    ttk.Button(foot, text='前往合併…', command=go).pack(side='right', padx=8)
+    ttk.Label(foot, text='紅底＝舊內容　綠底＝新內容　紫底＝mp3 會對不上', foreground='#64748b').pack(side='left')
+    return win
+
+
 def list_candidates(P, folder, main_path, manual):
     found = []
     try:
@@ -4811,6 +5040,7 @@ def run_gui(start):
     bot.pack(fill='x')
     ttk.Checkbutton(bot, text='合併成功後，把副檔移到 merged 資料夾', variable=move_var).pack(side='left')
     ttk.Button(bot, text='合併選取的檔案', command=lambda: do_merge()).pack(side='right')
+    ttk.Button(bot, text='模擬合併（預覽變更）', command=lambda: do_preview()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='手動錄音清單…', command=lambda: manual_clicked()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='整理重複詳解', command=lambda: do_unify()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='文稿比對修改…', command=lambda: open_review(root, audio_folder(), st)).pack(side='right', padx=(0, 8))
@@ -5005,6 +5235,33 @@ def run_gui(start):
             if p in st['manual']:
                 st['manual'].remove(p)
         refresh()
+
+    def do_preview():
+        p_ = P()
+        if not st['main']:
+            messagebox.showwarning('尚未選擇主檔', '請先按「更換主檔…」選擇 %s。' % p_.main_name, parent=root)
+            return
+        data, items, err = load_main()
+        if err:
+            messagebox.showerror('主檔無法使用', err, parent=root)
+            return
+        paths = [st['rows'][i] for i in tree.selection() if i in st['rows']]
+        if not paths:
+            messagebox.showinfo('沒有選取檔案', '請先在清單中選取要預覽的副檔。', parent=root)
+            return
+        try:
+            plan = plan_merge(p_, paths, items, data)
+            secs, notes = preview_changes(p_, data, items, plan['batch'])
+            audio = p_.confirm_notes({k: copy.deepcopy(v[0]) for k, v in plan['batch'].items()}, plan['existing'], os.path.dirname(os.path.abspath(st['main'])))
+        except Exception:
+            messagebox.showerror('模擬失敗', '沒有寫入任何檔案。\n\n' + traceback.format_exc()[-1500:], parent=root)
+            return
+        skipped = list(plan['skipped'])
+        if plan['same']:
+            skipped.append(('、'.join(p_.fmt_key(k) for k in plan['same']), '內容與主檔相同'))
+        if plan['dups']:
+            notes = notes + ['%s 的問句與既有題目雷同，合併時會逐題問你要不要收。' % p_.fmt_key(k) for k in plan['dups']]
+        open_preview(root, p_.title, secs, notes, audio, skipped, do_merge)
 
     def do_merge():
         p_ = P()
