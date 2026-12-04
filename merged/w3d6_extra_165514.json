@@ -1,0 +1,88 @@
+{
+  "week": 3,
+  "day": 6,
+  "extra_vocab": [
+    {
+      "text": "city council",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "市議會",
+      "en": "the group of elected people who make decisions for a city",
+      "ctx_zh": "市議會的會議將開到今晚很晚。",
+      "note": "所在句 \"The city council is in session until late tonight.\" 中，the city council 是句子的主詞，指市政府中負責制定規則、通過預算的民選機構。in session 表示「正在開會」，整句是中性、偏新聞或公告的語氣。",
+      "pattern": "The city council + V（通過／討論／批准）+ N",
+      "grammar_note": "in session 表示「正在開會」，中間不加冠詞：\n✓ The council is in session until late tonight.\n✗ The council is in the session until late tonight.（in session 是固定說法）\n\ncouncil 是集合名詞，美式英文多用單數動詞：\n✓ The city council has approved the budget.\n✗ The city council have approved the budget.（美式英文較少這樣用，英式可接受）",
+      "examples": [
+        {
+          "tag": "新聞",
+          "en": "The city council approved the new parking rules on Monday.",
+          "zh": "市議會星期一通過了新的停車規定。"
+        },
+        {
+          "tag": "商務",
+          "en": "Our company asked the city council for a building permit.",
+          "zh": "我們公司向市議會申請建築許可。"
+        },
+        {
+          "tag": "會議",
+          "en": "The city council will hold a public meeting next Thursday.",
+          "zh": "市議會下星期四將召開公開會議。"
+        },
+        {
+          "tag": "預算",
+          "en": "The city council voted to increase funding for public transportation.",
+          "zh": "市議會投票決定增加大眾運輸的經費。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "city hall",
+          "cefr": "B1+",
+          "diff": "city hall 指市政府（機關或建築）；city council 指其中的民選議員團體。",
+          "zh": "市政府",
+          "example": {
+            "en": "Please submit the form at city hall before noon.",
+            "zh": "請在中午前到市政府遞交這份表格。"
+          }
+        },
+        {
+          "phrase": "municipal government",
+          "cefr": "C1",
+          "diff": "municipal government 是較正式的說法，泛指整個市級政府，不只議會。",
+          "zh": "市級政府",
+          "example": {
+            "en": "The municipal government plans to repair several old bridges.",
+            "zh": "市政府計畫修繕幾座老舊的橋。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "word": "counsel",
+          "ipa": "/ˈkaʊnsəl/",
+          "cefr": "C1",
+          "diff": "counsel 是「建議；法律顧問」，發音與拼法都和 council 幾乎相同，但意思不同。",
+          "zh": "建議；法律顧問",
+          "kind": ["spell", "sound"],
+          "usage": "council 是「議會」，counsel 是「建議」或「律師」；兩者發音相同，只能靠拼法區分。",
+          "example": {
+            "en": "Our legal counsel reviewed the contract before we signed it.",
+            "zh": "我們簽約前，法律顧問先審查了合約。"
+          }
+        },
+        {
+          "word": "consul",
+          "ipa": "/ˈkɑːnsəl/",
+          "cefr": "C1",
+          "diff": "consul 是「領事」，派駐外國的官員；拼法接近 council，但職務完全不同。",
+          "zh": "領事",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The consul helped us get the visas for our business trip.",
+            "zh": "領事協助我們取得出差用的簽證。"
+          }
+        }
+      ]
+    }
+  ]
+}

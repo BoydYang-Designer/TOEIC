@@ -1,0 +1,672 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "collocation",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/ˌkɑːləˈkeɪʃən/",
+      "pos": "n.",
+      "zh": "搭配詞、詞語搭配",
+      "en": "a pair or group of words that often go together",
+      "note": "指母語人士習慣一起使用的字，例如 make a decision（不是 do a decision）。學英文時背「搭配」比背單字更自然，多益的填空題也常考動詞、形容詞與名詞的固定搭配。",
+      "forms": [
+        {
+          "w": "collocations",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "搭配詞（複數）",
+          "ipa": "/ˌkɑːləˈkeɪʃənz/",
+          "example": {
+            "en": "Learning common collocations will make your e-mails sound more natural.",
+            "zh": "學習常見的搭配詞會讓你的電子郵件聽起來更自然。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "common collocation",
+          "cefr": "B2",
+          "zh": "常見搭配【正式】",
+          "example": {
+            "en": "\"Make a reservation\" is a common collocation in travel English.",
+            "zh": "\"Make a reservation\" 是旅遊英文中的常見搭配。"
+          }
+        },
+        {
+          "phrase": "strong collocation",
+          "cefr": "C1",
+          "zh": "固定度很高的搭配【正式・非直覺：strong 在此是「很固定、很難換字」，不是「力量大」】",
+          "example": {
+            "en": "\"Heavy traffic\" is a strong collocation, so \"strong traffic\" sounds wrong.",
+            "zh": "\"Heavy traffic\" 是固定搭配，所以 \"strong traffic\" 聽起來不對。"
+          }
+        },
+        {
+          "phrase": "verb collocation",
+          "cefr": "C1",
+          "zh": "動詞搭配【正式】",
+          "example": {
+            "en": "Choosing the right verb collocation is important in business writing.",
+            "zh": "在商業寫作中，選對動詞搭配很重要。"
+          }
+        },
+        {
+          "phrase": "collocation dictionary",
+          "cefr": "C1",
+          "zh": "搭配詞字典【正式】",
+          "example": {
+            "en": "A collocation dictionary can help you write clearer reports.",
+            "zh": "搭配詞字典能幫你寫出更清楚的報告。"
+          }
+        },
+        {
+          "phrase": "learn collocations",
+          "cefr": "C1",
+          "zh": "學習詞語搭配【口語】",
+          "example": {
+            "en": "We learn collocations instead of memorizing single words one by one.",
+            "zh": "我們學習詞語搭配，而不是一個個背單字。"
+          }
+        },
+        {
+          "phrase": "adjective-noun collocation",
+          "cefr": "C1",
+          "zh": "形容詞加名詞的搭配【正式】",
+          "example": {
+            "en": "\"Tight deadline\" is an adjective-noun collocation used in many offices.",
+            "zh": "\"Tight deadline\" 是許多辦公室常用的形容詞加名詞搭配。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "培訓",
+          "en": "Our English trainer teaches a new collocation every morning.",
+          "zh": "我們的英文講師每天早上教一個新的搭配詞。"
+        },
+        {
+          "tag": "寫作",
+          "en": "\"Meet a deadline\" is a useful collocation for project reports.",
+          "zh": "\"Meet a deadline\" 是專案報告中很實用的搭配。"
+        },
+        {
+          "tag": "考試",
+          "en": "Many TOEIC questions test your knowledge of common collocations.",
+          "zh": "許多多益題目考的是你對常見搭配的了解。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "location",
+          "ipa": "/loʊˈkeɪʃən/",
+          "cefr": "A2+",
+          "diff": "location 是「地點」，和 collocation 字尾相同、拼法相近，但意思完全不同。",
+          "zh": "地點、位置",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The new store location is close to the train station.",
+            "zh": "新店的地點離火車站很近。"
+          }
+        },
+        {
+          "word": "collaboration",
+          "ipa": "/kəˌlæbəˈreɪʃən/",
+          "cefr": "B2+",
+          "diff": "collaboration 是「合作」，字首 col- 與字尾 -ation 都相同，容易搞混。",
+          "zh": "合作",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The project succeeded because of close collaboration between teams.",
+            "zh": "這個專案成功是因為團隊之間密切合作。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "word combination",
+          "cefr": "B2",
+          "diff": "word combination 是一般說法，不一定是母語人士習慣的固定搭配；collocation 強調「自然、固定」。",
+          "zh": "詞語組合",
+          "example": {
+            "en": "This word combination is correct, but native speakers rarely use it.",
+            "zh": "這個詞語組合是對的，但母語人士很少使用。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "phrase",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "片語、措辭",
+          "ipa": "/freɪz/",
+          "example": {
+            "en": "Please learn this phrase before your client meeting.",
+            "zh": "請在客戶會議前學會這個片語。"
+          }
+        },
+        {
+          "w": "idiom",
+          "cefr": "B2+",
+          "pos": "n.",
+          "zh": "慣用語",
+          "ipa": "/ˈɪdiəm/",
+          "example": {
+            "en": "\"Break the ice\" is an idiom often used at meetings.",
+            "zh": "\"Break the ice\" 是會議中常用的慣用語。"
+          }
+        },
+        {
+          "w": "expression",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "說法、表達",
+          "ipa": "/ɪkˈspreʃən/",
+          "example": {
+            "en": "This expression is too casual for a formal letter.",
+            "zh": "這個說法對正式信件來說太隨便了。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "collocate",
+          "cefr": "C1",
+          "pos": "v.",
+          "zh": "（詞語）搭配、連用",
+          "ipa": "/ˈkɑːləkeɪt/",
+          "link": "collocation 去掉 -ion 變動詞，像 educate → education；「兩個字常常一起出現」",
+          "example": {
+            "en": "The word \"heavy\" collocates with \"traffic\" in everyday English.",
+            "zh": "在日常英文中，\"heavy\" 常與 \"traffic\" 搭配。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "pledge",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/pledʒ/",
+      "pos": "n.",
+      "zh": "承諾、保證；（捐款）認捐",
+      "en": "a serious promise to do something or to give money",
+      "note": "在商務與新聞情境中，pledge 比 promise 更正式、更有分量，常用於公司承諾（減碳、品質）或募款活動中的認捐。名詞與動詞同形，動詞常接 to + V。",
+      "grammar_note": "pledge 當動詞，後面接 to V 或 that 子句，不接 V-ing：\n✓ The company pledged to reduce waste.\n✗ The company pledged reducing waste.（pledge 後面不接 V-ing）\n\npledge 後面接金額時，常用 pledge + 金額 + to + 對象：\n✓ She pledged $500 to the fund.\n✗ She pledged the fund $500.（不用雙受詞句型）",
+      "forms": [
+        {
+          "w": "pledges",
+          "label": "複數／第三人稱單數",
+          "pos": "n.",
+          "zh": "承諾（複數）",
+          "ipa": "/pledʒɪz/",
+          "example": {
+            "en": "Donors made several pledges at the charity dinner last night.",
+            "zh": "捐款者在昨晚的慈善晚宴上做了幾筆認捐。"
+          }
+        },
+        {
+          "w": "pledged",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "承諾了",
+          "ipa": "/pledʒd/",
+          "example": {
+            "en": "The mayor pledged to improve public transportation next year.",
+            "zh": "市長承諾明年改善大眾運輸。"
+          }
+        },
+        {
+          "w": "pledging",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在承諾",
+          "ipa": "/ˈpledʒɪŋ/",
+          "example": {
+            "en": "The firm is pledging more support for local schools.",
+            "zh": "這家公司正承諾給地方學校更多支持。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "make a pledge",
+          "cefr": "B2",
+          "zh": "做出承諾【正式】",
+          "example": {
+            "en": "The CEO made a pledge to protect every employee's job.",
+            "zh": "執行長承諾保障每位員工的工作。"
+          }
+        },
+        {
+          "phrase": "keep a pledge",
+          "cefr": "B2",
+          "zh": "履行承諾【正式】",
+          "example": {
+            "en": "We must keep our pledge to deliver on time.",
+            "zh": "我們必須履行準時交貨的承諾。"
+          }
+        },
+        {
+          "phrase": "break a pledge",
+          "cefr": "B2+",
+          "zh": "違背承諾【正式】",
+          "example": {
+            "en": "Breaking a pledge can damage a company's reputation.",
+            "zh": "違背承諾可能損害公司的聲譽。"
+          }
+        },
+        {
+          "phrase": "campaign pledge",
+          "cefr": "B2+",
+          "zh": "競選承諾【正式】",
+          "example": {
+            "en": "Lower taxes was his main campaign pledge.",
+            "zh": "降低稅金是他最主要的競選承諾。"
+          }
+        },
+        {
+          "phrase": "pledge support",
+          "cefr": "B2",
+          "zh": "承諾提供支持【商業】",
+          "example": {
+            "en": "Several investors pledged support for the new project.",
+            "zh": "幾位投資人承諾支持這個新專案。"
+          }
+        },
+        {
+          "phrase": "pledge allegiance",
+          "cefr": "C1",
+          "zh": "宣誓效忠【正式・非直覺：pledge 在此是「鄭重表態」，常見於國家、組織的場合】",
+          "example": {
+            "en": "New members pledge allegiance to the club's rules at the ceremony.",
+            "zh": "新會員在典禮上宣誓遵守俱樂部的規則。"
+          }
+        },
+        {
+          "phrase": "pledge drive",
+          "cefr": "C1",
+          "zh": "募款活動【口語・非直覺：drive 在此是「有組織的運動」，不是「開車」】",
+          "example": {
+            "en": "The radio station holds a pledge drive every spring.",
+            "zh": "這家電台每年春天都會舉辦募款活動。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "公司政策",
+          "en": "The company made a pledge to cut energy use by twenty percent.",
+          "zh": "公司承諾將能源使用量減少百分之二十。"
+        },
+        {
+          "tag": "募款",
+          "en": "Each guest pledged one hundred dollars to the children's hospital.",
+          "zh": "每位賓客都向兒童醫院認捐一百美元。"
+        },
+        {
+          "tag": "新聞",
+          "en": "The minister pledged that the new road would open by June.",
+          "zh": "部長保證新道路會在六月前通車。"
+        },
+        {
+          "tag": "客戶服務",
+          "en": "Our pledge to customers is fast delivery and friendly service.",
+          "zh": "我們對顧客的承諾是快速配送與親切的服務。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "ledger",
+          "ipa": "/ˈledʒər/",
+          "cefr": "C1",
+          "diff": "ledger 是「帳簿」，字尾 -edge / -edger 拼法和發音都與 pledge 相近。",
+          "zh": "帳簿",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The accountant checked every line in the ledger carefully.",
+            "zh": "會計人員仔細檢查帳簿的每一行。"
+          }
+        },
+        {
+          "word": "plea",
+          "ipa": "/pliː/",
+          "cefr": "C1",
+          "diff": "plea 是「懇求、請求」，語氣比 pledge 更像在求人；pledge 是主動做出承諾。",
+          "zh": "懇求",
+          "kind": ["spell", "meaning"],
+          "example": {
+            "en": "The staff made a plea for more time to finish.",
+            "zh": "員工懇求多給一些時間完成。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "promise",
+          "ipa": "/ˈprɑːmɪs/",
+          "cefr": "A2",
+          "diff": "promise 最日常、最口語；pledge 更正式，常用於公開承諾或組織。",
+          "zh": "承諾",
+          "example": {
+            "en": "I promise to send the contract by noon.",
+            "zh": "我保證在中午前寄出合約。"
+          }
+        },
+        {
+          "word": "commitment",
+          "ipa": "/kəˈmɪtmənt/",
+          "cefr": "B2",
+          "diff": "commitment 強調長期投入與責任感；pledge 強調一次明確說出口的承諾。",
+          "zh": "承諾、投入",
+          "example": {
+            "en": "The firm shows strong commitment to customer satisfaction.",
+            "zh": "這家公司展現了對顧客滿意度的高度承諾。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "promise",
+          "cefr": "A2",
+          "pos": "n.",
+          "zh": "承諾",
+          "ipa": "/ˈprɑːmɪs/",
+          "example": {
+            "en": "He kept his promise and finished the report early.",
+            "zh": "他信守承諾，提早完成了報告。"
+          }
+        },
+        {
+          "w": "guarantee",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "保證（書）",
+          "ipa": "/ˌɡerənˈtiː/",
+          "example": {
+            "en": "This product comes with a two-year guarantee.",
+            "zh": "這項產品附有兩年保固。"
+          }
+        },
+        {
+          "w": "donation",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "捐款",
+          "ipa": "/doʊˈneɪʃən/",
+          "example": {
+            "en": "We received a large donation from a local company.",
+            "zh": "我們收到一家本地公司的大筆捐款。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/pledʒ/",
+          "zh": "承諾、保證",
+          "example": {
+            "en": "The manager gave a pledge to finish the project on time.",
+            "zh": "經理做出承諾，會準時完成專案。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/pledʒ/",
+          "zh": "承諾、保證；認捐",
+          "example": {
+            "en": "Our partners pledged to share all the data with us.",
+            "zh": "我們的夥伴承諾與我們分享所有資料。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/pledʒ/",
+          "zh": "承諾、誓言",
+          "en": "a serious promise to do something",
+          "example": {
+            "en": "The company's pledge to protect the environment is clear.",
+            "zh": "公司保護環境的承諾十分明確。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/pledʒ/",
+          "zh": "認捐的款項",
+          "en": "an amount of money someone promises to give",
+          "distinguish": "後面常有金額，並出現在募款情境中；「承諾」則常接 to V。",
+          "example": {
+            "en": "We have received pledges of over fifty thousand dollars so far.",
+            "zh": "到目前為止我們已收到超過五萬美元的認捐。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "senate",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈsenət/",
+      "pos": "n.",
+      "zh": "參議院；（大學、州）評議會",
+      "en": "the group of people who make laws in some countries, such as the U.S.",
+      "note": "常見於商業新聞與閱讀測驗，指美國國會的參議院（the Senate）。談到法案、貿易政策或稅法時，常說某法案 passed the Senate。作為專有機構名稱時通常大寫並加 the。",
+      "grammar_note": "指特定的參議院時，前面要加 the，且首字母大寫：\n✓ The Senate voted on the bill yesterday.\n✗ Senate voted on the bill yesterday.（缺少 the）\n\nSenate 是集合名詞，美式英文通常當單數，強調全體投票時也可用複數：\n✓ The Senate has passed the budget.\n✓ The Senate are divided on the issue.（英式較常見，強調成員各有立場）",
+      "forms": [
+        {
+          "w": "senates",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "參議院、評議會（複數）",
+          "ipa": "/ˈsenəts/",
+          "example": {
+            "en": "Both state senates approved the plan for the new highway.",
+            "zh": "兩個州的參議院都通過了新公路的計畫。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "Senate vote",
+          "cefr": "B2",
+          "zh": "參議院投票【正式】",
+          "example": {
+            "en": "The Senate vote on the trade bill is scheduled for Friday.",
+            "zh": "參議院對貿易法案的投票排定在星期五。"
+          }
+        },
+        {
+          "phrase": "Senate committee",
+          "cefr": "B2",
+          "zh": "參議院委員會【正式】",
+          "example": {
+            "en": "A Senate committee will review the new tax law.",
+            "zh": "參議院的一個委員會將審查新的稅法。"
+          }
+        },
+        {
+          "phrase": "pass the Senate",
+          "cefr": "B2",
+          "zh": "在參議院通過【正式】",
+          "example": {
+            "en": "The bill passed the Senate by a wide margin.",
+            "zh": "該法案在參議院以大幅差距通過。"
+          }
+        },
+        {
+          "phrase": "Senate seat",
+          "cefr": "B2",
+          "zh": "參議員席次【正式】",
+          "example": {
+            "en": "She is running for a Senate seat this November.",
+            "zh": "她今年十一月要競選一個參議員席次。"
+          }
+        },
+        {
+          "phrase": "Senate floor",
+          "cefr": "C1",
+          "zh": "參議院議場【正式・非直覺：floor 在此指「議場」，不是「地板」】",
+          "example": {
+            "en": "The energy bill will reach the Senate floor next week.",
+            "zh": "能源法案下週將送到參議院議場。"
+          }
+        },
+        {
+          "phrase": "Senate confirmation",
+          "cefr": "C1",
+          "zh": "參議院同意（任命案）【正式】",
+          "example": {
+            "en": "The new director still needs Senate confirmation to take office.",
+            "zh": "新任主任仍需參議院同意才能就任。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "新聞",
+          "en": "The Senate approved the new budget late on Tuesday night.",
+          "zh": "參議院在星期二深夜通過了新預算。"
+        },
+        {
+          "tag": "貿易",
+          "en": "Importers are waiting for the Senate to decide on the tariff bill.",
+          "zh": "進口商正在等待參議院對關稅法案作出決定。"
+        },
+        {
+          "tag": "大學",
+          "en": "The university senate meets once a month to discuss new policies.",
+          "zh": "大學評議會每個月開一次會，討論新政策。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "census",
+          "ipa": "/ˈsensəs/",
+          "cefr": "C1",
+          "diff": "census 是「人口普查」，開頭音節與重音位置和 senate 相近，但意思不同。",
+          "zh": "人口普查",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The census shows that the city's population is growing.",
+            "zh": "人口普查顯示這座城市的人口正在增加。"
+          }
+        },
+        {
+          "word": "senior",
+          "ipa": "/ˈsiːnjər/",
+          "cefr": "B1+",
+          "diff": "senior 是「資深的」，與 senate 同源（拉丁文 senex「老人」），拼法接近但意思不同。",
+          "zh": "資深的",
+          "kind": ["spell", "root"],
+          "example": {
+            "en": "She was promoted to senior manager last month.",
+            "zh": "她上個月升任資深經理。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "legislature",
+          "ipa": "/ˈledʒəsleɪtʃər/",
+          "cefr": "C1",
+          "diff": "legislature 是泛指制定法律的機構（可包含兩院）；Senate 只是其中的一院，且常指美國。",
+          "zh": "立法機關",
+          "example": {
+            "en": "The state legislature will debate the new labor law.",
+            "zh": "州立法機關將辯論新的勞動法。"
+          }
+        },
+        {
+          "phrase": "upper house",
+          "cefr": "C1",
+          "diff": "upper house 是兩院制中的「上議院」，語氣更通用；Senate 是美國等國的具體名稱。",
+          "zh": "上議院",
+          "example": {
+            "en": "The upper house rejected the proposal for new fees.",
+            "zh": "上議院否決了新收費的提案。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "congress",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "（美國）國會",
+          "ipa": "/ˈkɑːŋɡrəs/",
+          "example": {
+            "en": "Congress is expected to pass the new safety law soon.",
+            "zh": "國會預計很快通過新的安全法。"
+          }
+        },
+        {
+          "w": "parliament",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "議會、國會",
+          "ipa": "/ˈpɑːrləmənt/",
+          "example": {
+            "en": "Parliament will discuss the trade agreement next month.",
+            "zh": "議會下個月將討論這項貿易協議。"
+          }
+        },
+        {
+          "w": "legislation",
+          "cefr": "C1",
+          "pos": "n.",
+          "zh": "立法、法規",
+          "ipa": "/ˌledʒəˈsleɪʃən/",
+          "example": {
+            "en": "New legislation will change how we report our income.",
+            "zh": "新的法規將改變我們申報所得的方式。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "senator",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "參議員",
+          "ipa": "/ˈsenətər/",
+          "link": "senate + -or，做事的人，像 actor、visitor；在參議院工作的人",
+          "example": {
+            "en": "The senator spoke at the business conference this morning.",
+            "zh": "那位參議員今天早上在商務研討會上發言。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈsenət/",
+          "zh": "參議院（尤指美國）",
+          "en": "the group of elected people who help make laws in the U.S.",
+          "example": {
+            "en": "The Senate will hold a hearing on the merger next week.",
+            "zh": "參議院下週將就這項合併案舉行聽證會。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈsenət/",
+          "zh": "（大學或組織的）評議會",
+          "en": "a group that makes decisions for a university or other group",
+          "distinguish": "前面常有 university 或 faculty 等詞，不一定與國家法律有關；美國參議院則是 the Senate。",
+          "example": {
+            "en": "The faculty senate approved the new research budget on Monday.",
+            "zh": "教師評議會星期一通過了新的研究預算。"
+          }
+        }
+      ]
+    }
+  ]
+}
