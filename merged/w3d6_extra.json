@@ -1,0 +1,244 @@
+{
+  "week": 3,
+  "day": 6,
+  "extra_vocab": [
+    {
+      "text": "session",
+      "type": "word",
+      "ipa": "/ˈseʃən/",
+      "pos": "n.",
+      "zh": "（一場）課程、會議、活動",
+      "en": "a period of time used for a meeting, class, or activity",
+      "note": "所在句：“The training session will end at noon, followed by lunch.” session 在這裡指一場有固定時段的訓練課程，後面接 followed by lunch 說明下一個行程。常見於議程、講座和研討會。",
+      "ctx_zh": "培訓課程將在中午結束，接著是午餐。",
+      "grammar_note": "in session 表示「開會中、開庭中」，session 前面不加 a 或 the：\n✓ The Senate is in session.\n✗ The Senate is in a session.（in session 是固定片語，不加冠詞）\n\n「召開、舉行」一場 session 用 hold 或 call，不用 make：\n✓ hold a session\n✓ call a session\n✗ make a session",
+      "forms": [
+        {
+          "w": "sessions",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "（多場）課程、會議（複數）",
+          "ipa": "/ˈseʃənz/",
+          "example": {
+            "en": "The workshop has three sessions on Friday afternoon.",
+            "zh": "這場研討會週五下午有三個時段。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "training session",
+          "zh": "訓練課程【商業】",
+          "example": {
+            "en": "The training session will cover the new security rules.",
+            "zh": "這堂訓練課程會說明新的安全規定。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "question-and-answer session",
+          "zh": "問答時間【正式】",
+          "example": {
+            "en": "There will be a question-and-answer session after the talk.",
+            "zh": "演講結束後有問答時間。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "morning session",
+          "zh": "上午場次【商業】",
+          "example": {
+            "en": "The morning session begins with a welcome from the director.",
+            "zh": "上午場次由主任致歡迎詞開始。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "be in session",
+          "zh": "開會中、開庭中【正式・非直覺：session 在此指議會或法院的「會期」，不是「課程」】",
+          "example": {
+            "en": "The board is in session, so please wait outside.",
+            "zh": "董事會正在開會，所以請在外面等候。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "call a session",
+          "zh": "召集會議、召開會期【正式】",
+          "example": {
+            "en": "The chairperson decided to call a session on Friday morning.",
+            "zh": "主席決定在星期五早上召開會議。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "hold a session",
+          "zh": "舉辦一場課程或會議【商業】",
+          "example": {
+            "en": "We will hold a session on customer service next week.",
+            "zh": "我們下週會舉辦一場客戶服務的課程。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "Q&A session",
+          "zh": "問答時間【口語・商業】",
+          "example": {
+            "en": "Please send your questions before the Q&A session begins.",
+            "zh": "請在問答時間開始前送出你的問題。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "brainstorming session",
+          "zh": "腦力激盪會議【商業・口語】",
+          "example": {
+            "en": "The team had a brainstorming session about new packaging ideas.",
+            "zh": "團隊開了一場關於新包裝點子的腦力激盪會議。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Each session at the conference lasts about forty-five minutes.",
+          "zh": "研討會的每一場大約持續四十五分鐘。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please register for the afternoon session by Wednesday.",
+          "zh": "請在星期三前報名下午場次。"
+        },
+        {
+          "tag": "出差",
+          "en": "I attended a short session on safety at the hotel.",
+          "zh": "我在飯店參加了一場關於安全的簡短課程。"
+        },
+        {
+          "tag": "新聞",
+          "en": "The Senate is in session this week to vote on the new budget.",
+          "zh": "參議院本週開會，要對新預算進行表決。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "section",
+          "ipa": "/ˈsekʃən/",
+          "zh": "部分、章節",
+          "diff": "section 是「部分、區域」，例如合約的一個章節；session 是「一場活動的時段」。",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Please read the last section of the contract carefully.",
+            "zh": "請仔細閱讀合約的最後一個章節。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "word": "season",
+          "ipa": "/ˈsiːzən/",
+          "zh": "季節",
+          "diff": "season 是「季節」，和 session 拼法與發音接近，但意思無關。",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Sales usually rise during the busy holiday season each year.",
+            "zh": "銷售通常在假日季上升。"
+          },
+          "cefr": "A2"
+        }
+      ],
+      "similar": [
+        {
+          "word": "meeting",
+          "ipa": "/ˈmiːtɪŋ/",
+          "zh": "會議",
+          "diff": "meeting 是一般的會議；session 強調一段固定時間的課程或活動。",
+          "example": {
+            "en": "We have a team meeting every Monday morning.",
+            "zh": "我們每週一早上都有團隊會議。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "word": "workshop",
+          "ipa": "/ˈwɜːrkʃɑːp/",
+          "zh": "研習會、工作坊",
+          "diff": "workshop 是實作型的研習，通常比 session 更需要參與者動手。",
+          "example": {
+            "en": "The workshop on sales skills starts at ten.",
+            "zh": "銷售技巧研習會十點開始。"
+          },
+          "cefr": "B1+"
+        }
+      ],
+      "family": [
+        {
+          "w": "seminar",
+          "pos": "n.",
+          "zh": "研討會、講座",
+          "ipa": "/ˈsemɪnɑːr/",
+          "example": {
+            "en": "The seminar on data security is open to everyone.",
+            "zh": "資料安全講座開放給所有人參加。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "conference",
+          "pos": "n.",
+          "zh": "大型會議",
+          "ipa": "/ˈkɑːnfərəns/",
+          "example": {
+            "en": "She will speak at the conference in Taipei next month.",
+            "zh": "她下個月會在台北的大會上演講。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "w": "agenda",
+          "pos": "n.",
+          "zh": "議程",
+          "ipa": "/əˈdʒendə/",
+          "example": {
+            "en": "The agenda for today's meeting is on the desk.",
+            "zh": "今天會議的議程放在桌上。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈseʃən/",
+          "zh": "（一場）課程、會議、活動",
+          "en": "a period of time used for a class, a meeting, or an activity",
+          "in_passage": true,
+          "example": {
+            "en": "The first session of the seminar starts at nine.",
+            "zh": "講座的第一場九點開始。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈseʃən/",
+          "zh": "會期、開庭期間",
+          "en": "a period when a court or council is meeting",
+          "distinguish": "常和 in session（開會中）連用，多出現在法院、議會或委員會的新聞和公告。",
+          "example": {
+            "en": "The city council is in session until late tonight.",
+            "zh": "市議會今晚會開會到很晚。"
+          }
+        }
+      ],
+      "cefr": "B1+"
+    }
+  ]
+}
