@@ -952,6 +952,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '- 中文一律繁體；音標用美式 IPA（含斜線，如 /kənˈfɜːrm/）。',
     R_IPA,
     isLib(x) ? '- note 寫這個字在多益商務情境最常見的用法與語感，1–3 句，不要寫成字典式長篇；沒有文章，不要提「這篇文章」。' : '- note 要說明「在這篇文章裡」的用法與語感，1–3 句，不要寫成字典式長篇。一定要把「所在句」的英文原文（整句，或含本字的一段）用引號帶出來，再用中文說明：這個字在這句裡連接／修飾／表示什麼、為什麼這樣用、語感如何；不要只寫中文概述而不放英文原句。',
+    ...(isLib(x) ? [] : ['- 所在句翻譯 ctx_zh（單字、片語，每筆都要寫）：把「所在句」整句翻成通順的繁體中文，只放翻譯本身，不要加說明；這個欄位會顯示在詳解頁「在文章裡」那一句的下面。note 裡不必再重複翻譯。']),
     '- 沒有內容的欄位直接省略，不要寫空字串或 null；選填欄位（grammar_note、confusable 的 usage）沒有必要就不要寫。',
     '',
     '【內容規則（單字、片語）】',
@@ -1479,7 +1480,7 @@ function dnRenderDetail() {
       <div class="mt-2 flex flex-wrap gap-2">${(m || D.base || isLib(x)) ? `<button onclick="dnCopyOne()" class="text-xs rounded-lg px-2.5 py-1 ${dnPri} cursor-pointer">複製 AI 提示詞（這個字）</button>` : ''}${m ? `<button onclick="dnNav('marks')" class="${dnSm}">前往 📌 入庫彙整</button>` : D.base ? `<button onclick="${D.kind === 'pp' ? 'dnAddFromPP' : 'dnAddFromVocab'}(${D.i})" class="${dnSm}">＋ 入庫（請 AI 補詳解）</button>` : ''}</div></div>`;
   }
   if (ex && src && src !== x) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">${isLib(src) ? '這個字的詳解來自「TSL 字庫」（通用說明），這裡沿用同一份。' : `這個字已在 ${dnLabel(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。`}</p>`;
-  const primaryHtml = ctx ? `<div class="flex items-start gap-2"><p class="text-sm leading-relaxed flex-1">${dnHiCtx(ctx, e.text, T === 'sentence' ? null : x)}</p>${T === 'sentence' ? '' : `<button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button>`}</div>${T !== 'sentence' && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-1.5 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}` : '';
+  const primaryHtml = ctx ? `<div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="text-sm leading-relaxed">${dnHiCtx(ctx, e.text, T === 'sentence' ? null : x)}</p>${T !== 'sentence' && e.ctx_zh ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${esc(e.ctx_zh)}</p>` : ''}</div>${T === 'sentence' ? '' : `<button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button>`}</div>${T !== 'sentence' && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-1.5 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}` : '';
   { // 其他文章的用法：usages＝AI 依「新單字備註」寫回的各篇所在句＋解說；別篇已入庫、AI 還沒寫回的，先列所在句並標「待 AI 補解說」
     const uk = t => { const mm = /W(\d+)\D+(\d+)/i.exec(String(t || '')); return mm ? mm[1] + '-' + mm[2] : String(t || '').trim(); };
     const us = T === 'sentence' ? [] : dnArr(e.usages).filter(u => u && typeof u === 'object' && (u.zh || u.ctx));
@@ -1493,7 +1494,7 @@ function dnRenderDetail() {
       .concat(pend.map(q => ({ lab: dnLabel(dnArt(q.qid)), a: dnArt(q.qid), ctx: q.ctx, zh: '', wait: true })))
       .filter(o => { const k = ck(o.ctx); if (k && seenC.has(k)) return false; if (k) seenC.add(k); return true; }) // 與前面重複的句子只留一次
       .sort((p, q) => ord(p.a) - ord(q.a));
-    const rows = (ctx && others.length ? [row(dnLabel(x), x, ctx, '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
+    const rows = (ctx && others.length ? [row(dnLabel(x), x, ctx, T !== 'sentence' ? (e.ctx_zh || '') : '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
     h += sec('在文章裡', others.length
       ? `<ul class="space-y-3">${rows.join('')}</ul>${T !== 'sentence' && ctx && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-2 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}`
       : (primaryHtml || (T !== 'sentence' && isLib(xs) ? '<p class="text-xs text-slate-400">還沒有文章用到這個字；之後有文章入庫，句子會接在這裡。</p>' : '')));

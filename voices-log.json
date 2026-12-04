@@ -145901,6 +145901,33 @@
    "engine": "azure",
    "date": "2026-11-21 22:02"
   },
+  "audio/daily/vocab/strive_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "Great teams strive to achieve more than their targets.",
+   "size": 27456
+  },
+  "audio/daily/vocab/strive_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "We strive to meet every deadline our clients give us.",
+   "size": 30336
+  },
+  "audio/daily/vocab/strive_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "Do not strive for perfection if it delays the launch.",
+   "size": 31104
+  },
   "audio/daily/vocab/strive_cf1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -145921,6 +145948,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:02"
+  },
+  "audio/daily/vocab/strive_cf4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "Do not give up when the first proposal is rejected.",
+   "size": 29568
   },
   "audio/daily/vocab/strive_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -146019,6 +146055,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:02"
+  },
+  "audio/daily/vocab/strive_sx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "We aim to reduce delivery times by twenty percent.",
+   "size": 30912
   },
   "audio/daily/vocab/structural_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -174100,6 +174145,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-19 10:07"
+  },
+  "audio/daily/words/aim-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "aim to",
+   "size": 14400
   },
   "audio/daily/words/aim.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -235112,6 +235166,15 @@
    "engine": "azure",
    "date": "2026-11-10 16:23"
   },
+  "audio/daily/words/strive-for-perfection.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "strive for perfection",
+   "size": 16512
+  },
   "audio/daily/words/strive-for.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -235119,12 +235182,30 @@
    "engine": "azure",
    "date": "2026-11-21 22:02"
   },
+  "audio/daily/words/strive-to-achieve.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "strive to achieve",
+   "size": 16896
+  },
   "audio/daily/words/strive-to-improve.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:02"
+  },
+  "audio/daily/words/strive-to-meet.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-04 15:25",
+   "text": "strive to meet",
+   "size": 15360
   },
   "audio/daily/words/strive.mp3": {
    "voice": "en-US-AvaMultilingualNeural",

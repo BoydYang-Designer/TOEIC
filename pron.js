@@ -86,6 +86,10 @@ function prZhMap() {
     (x.vocab || []).forEach(v => v && add(v.word, v.zh));
     (x.extra_vocab || []).forEach(e => e && typeof e === 'object' && add(e.text || e.word, e.zh));
   });
+  D.forEach(x => (x.extra_vocab || []).forEach(e => { // 單字／片語詳解的 ctx_zh＝「所在句」的中文：英文句子由文章原文找出（與詳解頁、練習視窗同一份 dnFullCtx）
+    if (!e || typeof e !== 'object' || !e.ctx_zh || e.type === 'sentence' || typeof dnFullCtx !== 'function') return;
+    try { const c = dnFullCtx(x, e.text, null, e.type); if (c) add(c, e.ctx_zh); } catch (err) {}
+  }));
   D.forEach(x => (x.extra_vocab || []).forEach(e => walk(e, 0)));   // 第二輪：詳解裡面成對的例句、搭配、別篇的用法…
   D.forEach(x => { // 第三輪：文章原文逐句對照整篇中文——英文句數＝中文句數才用（對不上整篇就不用，寧可不顯示也不顯示錯的）
     if (!x || x.library || typeof x.passage !== 'string' || typeof x.zh !== 'string') return;
