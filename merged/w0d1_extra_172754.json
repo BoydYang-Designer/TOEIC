@@ -1,0 +1,1333 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "turmoil",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/ˈtɜːrmɔɪl/",
+      "pos": "n.",
+      "zh": "混亂、動盪",
+      "en": "a state of great confusion, worry, or sudden change",
+      "note": "商務上常用來描述市場、公司或政局很不穩定，語氣比 confusion 強而且較正式。常見說法是 in turmoil（陷入混亂）。",
+      "grammar_note": "turmoil 通常是不可數名詞：\n✓ The news caused turmoil in the office.\n✗ The news caused a lot of turmoils.（不加複數 s）\n\n表示「處於混亂中」用 in turmoil：\n✓ The company is in turmoil.\n✗ The company is on turmoil.（介系詞用 in）",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "in turmoil",
+          "cefr": "C1",
+          "zh": "陷入混亂【正式・商業】",
+          "example": {
+            "en": "The sales team was in turmoil after the manager quit.",
+            "zh": "經理離職後，業務團隊陷入混亂。"
+          }
+        },
+        {
+          "phrase": "financial turmoil",
+          "cefr": "C1",
+          "zh": "金融動盪【正式・商業】",
+          "example": {
+            "en": "Many small firms closed during the financial turmoil.",
+            "zh": "許多小公司在金融動盪期間倒閉。"
+          }
+        },
+        {
+          "phrase": "market turmoil",
+          "cefr": "C1",
+          "zh": "市場動盪【商業】",
+          "example": {
+            "en": "Investors moved their money to safer places during the market turmoil.",
+            "zh": "市場動盪期間，投資人把錢移到較安全的地方。"
+          }
+        },
+        {
+          "phrase": "political turmoil",
+          "cefr": "C1",
+          "zh": "政局動盪【正式】",
+          "example": {
+            "en": "Political turmoil has delayed our plans to open a branch there.",
+            "zh": "政局動盪延後了我們在當地開分公司的計畫。"
+          }
+        },
+        {
+          "phrase": "cause turmoil",
+          "cefr": "C1",
+          "zh": "引起混亂【正式・商業】",
+          "example": {
+            "en": "The sudden price increase caused turmoil among our regular customers.",
+            "zh": "突然漲價在老顧客之間引起混亂。"
+          }
+        },
+        {
+          "phrase": "be thrown into turmoil",
+          "cefr": "C1",
+          "zh": "突然陷入混亂【正式・非直覺：throw 在此是「使突然陷入」，不是真的丟】",
+          "example": {
+            "en": "The schedule was thrown into turmoil by the factory fire.",
+            "zh": "工廠火災讓時程表大亂。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "公司組織",
+          "en": "The merger created months of turmoil for the staff.",
+          "zh": "併購案讓員工經歷了數個月的動盪。"
+        },
+        {
+          "tag": "市場財經",
+          "en": "Oil prices rose quickly because of the turmoil in the region.",
+          "zh": "該地區的動盪使油價快速上漲。"
+        },
+        {
+          "tag": "出差物流",
+          "en": "The airport strike left our travel plans in complete turmoil.",
+          "zh": "機場罷工讓我們的出差計畫完全亂了套。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "turnover",
+          "ipa": "/ˈtɜːrnˌoʊvər/",
+          "cefr": "B2",
+          "diff": "拼法開頭相近，但 turnover 指營業額或人員流動率。",
+          "zh": "營業額、人員流動率",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "High staff turnover is costing the company a lot of money.",
+            "zh": "高員工流動率讓公司付出很大代價。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "chaos",
+          "ipa": "/ˈkeɪɑːs/",
+          "cefr": "B2",
+          "diff": "chaos 強調完全沒有秩序；turmoil 還帶有不安與動盪感。",
+          "zh": "大亂、毫無秩序",
+          "example": {
+            "en": "The system failure caused chaos at the check-in counter.",
+            "zh": "系統故障讓報到櫃台一片大亂。"
+          }
+        },
+        {
+          "word": "disruption",
+          "ipa": "/dɪsˈrʌpʃən/",
+          "cefr": "B2",
+          "diff": "disruption 指正常運作被打斷，語氣較中性。",
+          "zh": "中斷、干擾",
+          "example": {
+            "en": "We apologize for any disruption caused by the building work.",
+            "zh": "施工造成的任何干擾，敬請見諒。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "crisis",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "危機",
+          "ipa": "/ˈkraɪsɪs/",
+          "example": {
+            "en": "The manager held an urgent meeting to deal with the crisis.",
+            "zh": "經理召開緊急會議處理危機。"
+          }
+        },
+        {
+          "w": "uncertainty",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "不確定性",
+          "ipa": "/ʌnˈsɜːrtənti/",
+          "example": {
+            "en": "Economic uncertainty has made many buyers more careful.",
+            "zh": "經濟的不確定性讓許多買家更謹慎。"
+          }
+        },
+        {
+          "w": "unrest",
+          "cefr": "C1",
+          "pos": "n.",
+          "zh": "（社會）不安、騷動",
+          "ipa": "/ʌnˈrest/",
+          "example": {
+            "en": "Labor unrest may delay shipments from the overseas factory.",
+            "zh": "勞工騷動可能延誤海外工廠的出貨。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "fall short",
+      "type": "phrase",
+      "nw_done": [
+        {
+          "id": "nmx8rlo74yrbw",
+          "result": "added",
+          "word_fix": "fall short"
+        }
+      ],
+      "cefr": "B2",
+      "zh": "未達到、不足",
+      "en": "to fail to reach a goal or an expected level",
+      "note": "多益常用在業績、預算、品質沒有達到目標或期待時。後面常接 of，語氣比直接說 fail 委婉。過去式是 fell short。",
+      "pattern": "fall short of + 目標／期待／數量",
+      "grammar_note": "後面接比較的對象時要用 of：\n✓ Sales fell short of the target.\n✗ Sales fell short the target.（少了 of）\n\nfall 是不規則動詞：fall、fell、fallen：\n✓ Profits fell short last year.\n✗ Profits falled short last year.（過去式是 fell）\n\nfall short 不用被動語態：\n✓ The results fell short of our hopes.\n✗ The results were fallen short of our hopes.（不及物，主詞直接接動詞）",
+      "examples": [
+        {
+          "tag": "業績",
+          "en": "Our sales fell short of the target this quarter.",
+          "zh": "本季業績未達目標。"
+        },
+        {
+          "tag": "品質服務",
+          "en": "The hotel service fell short of what we had expected.",
+          "zh": "飯店服務不如我們原先的期待。"
+        },
+        {
+          "tag": "預算",
+          "en": "We may fall short of funds before the project ends.",
+          "zh": "專案結束前，我們可能會資金不足。"
+        },
+        {
+          "tag": "招募",
+          "en": "The number of applicants fell short of our needs.",
+          "zh": "應徵人數不符合我們的需求。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "fail to meet",
+          "cefr": "B2",
+          "diff": "後面直接接目標或要求，語氣較直接、正式。",
+          "zh": "未能達到",
+          "example": {
+            "en": "The supplier failed to meet the delivery deadline again.",
+            "zh": "供應商再次未能趕上交貨期限。"
+          }
+        },
+        {
+          "phrase": "miss the target",
+          "cefr": "B1+",
+          "diff": "較口語，通常指有明確數字的目標沒有達成。",
+          "zh": "沒達標",
+          "example": {
+            "en": "We missed the target by only a few hundred units.",
+            "zh": "我們只差幾百件就達標了。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "run short",
+          "cefr": "B2",
+          "diff": "run short 指東西快用完；fall short 指結果沒達到標準。",
+          "zh": "快用完、短缺",
+          "kind": [
+            "meaning",
+            "spell"
+          ],
+          "example": {
+            "en": "We are running short of printer paper in the office.",
+            "zh": "辦公室的影印紙快用完了。"
+          }
+        },
+        {
+          "phrase": "fall through",
+          "cefr": "C1",
+          "diff": "fall through 指計畫或交易完全沒成功，不是只差一點。",
+          "zh": "（計畫）落空、告吹",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "The deal fell through because both sides disagreed on price.",
+            "zh": "雙方對價格沒有共識，交易因此告吹。"
+          }
+        },
+        {
+          "word": "exceed",
+          "ipa": "/ɪkˈsiːd/",
+          "cefr": "B2",
+          "diff": "意思相反，exceed 是超過目標或期待。",
+          "zh": "超過",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "This year's profits exceeded our expectations by a wide margin.",
+            "zh": "今年的獲利大幅超出我們的預期。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "advocate",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/ˈædvəkeɪt/",
+      "pos": "v.",
+      "zh": "提倡、主張",
+      "en": "to publicly support an idea or a way of doing something",
+      "note": "動詞用在正式場合提出支持某個政策或做法；名詞指支持者、倡導者。注意動詞和名詞的字尾發音不同。",
+      "grammar_note": "動詞後面接名詞或 V-ing，不接 to V：\n✓ She advocates hiring more staff.\n✗ She advocates to hire more staff.（不接 to V）\n\n名詞表示「…的支持者」用 of 或 for：\n✓ He is a strong advocate of remote work.\n✗ He is a strong advocate to remote work.（介系詞不用 to）",
+      "forms": [
+        {
+          "w": "advocates",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "提倡",
+          "ipa": "/ˈædvəkeɪts/",
+          "example": {
+            "en": "Our director advocates shorter meetings and clearer goals.",
+            "zh": "我們主管主張會議要短、目標要清楚。"
+          }
+        },
+        {
+          "w": "advocated",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "提倡了",
+          "ipa": "/ˈædvəkeɪtɪd/",
+          "example": {
+            "en": "The report advocated a new approach to customer service.",
+            "zh": "那份報告主張採用新的客服方式。"
+          }
+        },
+        {
+          "w": "advocating",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在提倡",
+          "ipa": "/ˈædvəkeɪtɪŋ/",
+          "example": {
+            "en": "Several employees are advocating a more flexible work schedule.",
+            "zh": "幾位員工正在倡導更彈性的工作時間。"
+          }
+        },
+        {
+          "w": "advocates",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "支持者（複數）",
+          "ipa": "/ˈædvəkəts/",
+          "example": {
+            "en": "Advocates of the plan say it will save money.",
+            "zh": "支持該計畫的人表示它能省錢。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "strongly advocate",
+          "cefr": "C1",
+          "zh": "大力主張【正式】",
+          "example": {
+            "en": "We strongly advocate regular safety training for all workers.",
+            "zh": "我們大力主張所有員工定期接受安全訓練。"
+          }
+        },
+        {
+          "phrase": "advocate for",
+          "cefr": "C1",
+          "zh": "為…發聲、爭取【正式・商業】",
+          "example": {
+            "en": "A good manager will advocate for the members of the team.",
+            "zh": "好的經理會為團隊成員爭取權益。"
+          }
+        },
+        {
+          "phrase": "advocate change",
+          "cefr": "C1",
+          "zh": "主張改革【正式】",
+          "example": {
+            "en": "The new president was hired to advocate change within the company.",
+            "zh": "新任總裁受聘推動公司內部改革。"
+          }
+        },
+        {
+          "phrase": "a strong advocate of",
+          "cefr": "C1",
+          "zh": "…的堅定支持者【正式・商業】",
+          "example": {
+            "en": "Ms. Lee is a strong advocate of online training programs.",
+            "zh": "李女士是線上訓練課程的堅定支持者。"
+          }
+        },
+        {
+          "phrase": "consumer advocate",
+          "cefr": "C1",
+          "zh": "消費者權益倡導者【正式】",
+          "example": {
+            "en": "A consumer advocate questioned the company's new service fees.",
+            "zh": "一位消費者權益倡導者質疑該公司的新服務費。"
+          }
+        },
+        {
+          "phrase": "play devil's advocate",
+          "cefr": "C2",
+          "zh": "故意唱反調【口語・非直覺：不是替魔鬼辯護，而是為了測試想法而提出反對意見】",
+          "example": {
+            "en": "Let me play devil's advocate and question the budget first.",
+            "zh": "讓我故意唱個反調，先質疑一下預算。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Several managers advocate moving the office closer to the station.",
+          "zh": "幾位經理主張把辦公室搬到車站附近。"
+        },
+        {
+          "tag": "公司政策",
+          "en": "The union advocates better pay for night shift workers.",
+          "zh": "工會主張提高夜班員工的薪資。"
+        },
+        {
+          "tag": "人物介紹",
+          "en": "Mr. Chen is known as an advocate for workplace safety.",
+          "zh": "陳先生以倡導職場安全聞名。"
+        },
+        {
+          "tag": "環保",
+          "en": "Our company advocates the use of recycled packaging materials.",
+          "zh": "本公司提倡使用回收包裝材料。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "advisor",
+          "ipa": "/ədˈvaɪzər/",
+          "cefr": "B2",
+          "diff": "advisor 是給專業建議的人，advocate 是公開支持某主張的人。",
+          "zh": "顧問",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "Our financial advisor suggested waiting before making the purchase.",
+            "zh": "我們的財務顧問建議先等等再購買。"
+          }
+        },
+        {
+          "word": "oppose",
+          "ipa": "/əˈpoʊz/",
+          "cefr": "B2",
+          "diff": "意思相反，oppose 是反對某個計畫或想法。",
+          "zh": "反對",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Many staff members oppose the plan to cut holidays.",
+            "zh": "許多員工反對縮減假期的計畫。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "support",
+          "ipa": "/səˈpɔːrt/",
+          "cefr": "A2+",
+          "diff": "support 最常用、範圍最廣；advocate 較正式且強調公開提倡。",
+          "zh": "支持",
+          "example": {
+            "en": "The board fully supports the new marketing plan.",
+            "zh": "董事會全力支持新的行銷計畫。"
+          }
+        },
+        {
+          "word": "recommend",
+          "ipa": "/ˌrekəˈmend/",
+          "cefr": "B1",
+          "diff": "recommend 是建議、推薦，立場沒有 advocate 那麼強。",
+          "zh": "建議、推薦",
+          "example": {
+            "en": "The consultant recommends updating the software every year.",
+            "zh": "顧問建議每年更新軟體。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "supporter",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "支持者",
+          "ipa": "/səˈpɔːrtər/",
+          "example": {
+            "en": "He has been a loyal supporter of our company for years.",
+            "zh": "他多年來一直是本公司的忠實支持者。"
+          }
+        },
+        {
+          "w": "campaign",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "宣傳活動、運動",
+          "ipa": "/kæmˈpeɪn/",
+          "example": {
+            "en": "The campaign encourages workers to save energy at the office.",
+            "zh": "這項活動鼓勵員工在辦公室節約能源。"
+          }
+        },
+        {
+          "w": "promote",
+          "cefr": "B1",
+          "pos": "v.",
+          "zh": "推廣、促進",
+          "ipa": "/prəˈmoʊt/",
+          "example": {
+            "en": "We hold monthly events to promote teamwork among departments.",
+            "zh": "我們每月舉辦活動促進部門間的合作。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "advocacy",
+          "cefr": "C1",
+          "pos": "n.",
+          "zh": "提倡、倡議",
+          "ipa": "/ˈædvəkəsi/",
+          "link": "advocate 去掉 -te 加 -cy，把「提倡」變成名詞，像 private → privacy",
+          "example": {
+            "en": "Her advocacy of flexible hours changed the company policy.",
+            "zh": "她對彈性工時的倡議改變了公司政策。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/ˈædvəkeɪt/",
+          "zh": "提倡、主張",
+          "example": {
+            "en": "Experts advocate taking short breaks during long meetings.",
+            "zh": "專家主張長時間會議中要短暫休息。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈædvəkət/",
+          "zh": "支持者、倡導者",
+          "example": {
+            "en": "She is an active advocate of equal pay at work.",
+            "zh": "她是職場同工同酬的積極倡導者。"
+          }
+        }
+      ],
+      "senses": []
+    },
+    {
+      "text": "reinstatement",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/ˌriːɪnˈsteɪtmənt/",
+      "pos": "n.",
+      "zh": "恢復原職、恢復（原狀）",
+      "en": "the act of giving back a job, right, or service",
+      "note": "正式用語，常見於人事、保險與會員服務：讓員工復職，或恢復帳戶、保單、制度。常和 request、apply for 一起用。",
+      "grammar_note": "表示「恢復什麼」用 of，「恢復到什麼職位」用 to：\n✓ the reinstatement of the travel budget\n✓ his reinstatement to his former position\n✗ the reinstatement for the travel budget（恢復的對象用 of）",
+      "forms": [
+        {
+          "w": "reinstatements",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "復職、恢復（多件）",
+          "ipa": "/ˌriːɪnˈsteɪtmənts/",
+          "example": {
+            "en": "The HR department handled three staff reinstatements last month.",
+            "zh": "人資部上個月處理了三件員工復職案。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "request reinstatement",
+          "cefr": "C1",
+          "zh": "申請恢復【正式・商業】",
+          "example": {
+            "en": "You may request reinstatement of your account within thirty days.",
+            "zh": "您可在三十天內申請恢復帳戶。"
+          }
+        },
+        {
+          "phrase": "apply for reinstatement",
+          "cefr": "C1",
+          "zh": "提出復職或復效申請【正式】",
+          "example": {
+            "en": "Former members can apply for reinstatement by filling out this form.",
+            "zh": "前會員可填寫此表申請恢復會籍。"
+          }
+        },
+        {
+          "phrase": "reinstatement fee",
+          "cefr": "C1",
+          "zh": "恢復服務的手續費【商業】",
+          "example": {
+            "en": "A small reinstatement fee will be added to your next bill.",
+            "zh": "下期帳單將加收少額的恢復服務費。"
+          }
+        },
+        {
+          "phrase": "full reinstatement",
+          "cefr": "C1",
+          "zh": "完全恢復（原職與權利）【正式】",
+          "example": {
+            "en": "The worker asked for full reinstatement with back pay.",
+            "zh": "該員工要求完全復職並補發薪資。"
+          }
+        },
+        {
+          "phrase": "order the reinstatement of",
+          "cefr": "C1",
+          "zh": "下令恢復…【正式】",
+          "example": {
+            "en": "The judge ordered the reinstatement of the two dismissed workers.",
+            "zh": "法官下令讓兩名遭解僱的員工復職。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "人事",
+          "en": "The company approved his reinstatement after reviewing the case.",
+          "zh": "公司審查案件後批准他復職。"
+        },
+        {
+          "tag": "公司政策",
+          "en": "Employees welcomed the reinstatement of the annual bonus.",
+          "zh": "員工樂見年終獎金恢復發放。"
+        },
+        {
+          "tag": "客戶服務",
+          "en": "Reinstatement of your service may take up to two days.",
+          "zh": "恢復您的服務最多可能需要兩天。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "statement",
+          "ipa": "/ˈsteɪtmənt/",
+          "cefr": "B1",
+          "diff": "statement 是聲明或對帳單，沒有「恢復」的意思。",
+          "zh": "聲明、對帳單",
+          "kind": [
+            "spell",
+            "root"
+          ],
+          "example": {
+            "en": "Please check your bank statement for any unusual charges.",
+            "zh": "請查看銀行對帳單是否有異常扣款。"
+          }
+        },
+        {
+          "word": "reimbursement",
+          "ipa": "/ˌriːɪmˈbɜːrsmənt/",
+          "cefr": "B2+",
+          "diff": "開頭和字尾相近，但 reimbursement 是退還代墊的錢。",
+          "zh": "費用核銷、退款",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Submit your receipts to receive reimbursement for travel costs.",
+            "zh": "請繳交收據以核銷差旅費。"
+          }
+        },
+        {
+          "word": "dismissal",
+          "ipa": "/dɪsˈmɪsəl/",
+          "cefr": "B2+",
+          "diff": "意思相反，dismissal 是解僱，reinstatement 是復職。",
+          "zh": "解僱",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "The employee received a written reason for her dismissal.",
+            "zh": "該員工收到解僱的書面理由。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "restoration",
+          "ipa": "/ˌrestəˈreɪʃən/",
+          "cefr": "B2+",
+          "diff": "restoration 多用於恢復系統、服務或修復建築，很少指復職。",
+          "zh": "恢復、修復",
+          "example": {
+            "en": "The restoration of power took nearly the whole afternoon.",
+            "zh": "恢復供電花了幾乎整個下午。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "rehire",
+          "cefr": "B2",
+          "pos": "v.",
+          "zh": "重新僱用",
+          "ipa": "/ˌriːˈhaɪər/",
+          "example": {
+            "en": "The factory plans to rehire workers when orders increase.",
+            "zh": "工廠計畫在訂單增加時重新僱用員工。"
+          }
+        },
+        {
+          "w": "renewal",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "續約、更新",
+          "ipa": "/rɪˈnuːəl/",
+          "example": {
+            "en": "The renewal of our office lease is due next month.",
+            "zh": "我們辦公室租約下個月該續約了。"
+          }
+        },
+        {
+          "w": "suspension",
+          "cefr": "B2+",
+          "pos": "n.",
+          "zh": "暫停、停職",
+          "ipa": "/səˈspenʃən/",
+          "example": {
+            "en": "Late payment may lead to the suspension of your account.",
+            "zh": "逾期付款可能導致帳戶停用。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "reinstate",
+          "cefr": "C1",
+          "pos": "v.",
+          "zh": "使復職、恢復",
+          "ipa": "/ˌriːɪnˈsteɪt/",
+          "link": "reinstatement 去掉 -ment 就是動詞；re- 是「再」，像 return、restart",
+          "example": {
+            "en": "Management decided to reinstate the free lunch program.",
+            "zh": "管理階層決定恢復免費午餐制度。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "recall",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/rɪˈkɔːl/",
+      "pos": "v.",
+      "zh": "回想起；召回（產品）",
+      "en": "to remember something, or to ask for a product to be returned",
+      "note": "多益常考兩種情境：正式地說「記得、想起」，以及公司召回有問題的產品。名詞 product recall 很常出現在公告與新聞中。",
+      "grammar_note": "「記得做過某事」用 recall + V-ing：\n✓ I recall sending the file on Monday.\n✗ I recall to send the file on Monday.（不接 to V）\n\n也可以接 that 子句或疑問詞子句：\n✓ I recall that he agreed.\n✓ Do you recall where we put the contract?",
+      "forms": [
+        {
+          "w": "recalls",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "回想、召回",
+          "ipa": "/rɪˈkɔːlz/",
+          "example": {
+            "en": "Our manager recalls every detail of that first meeting.",
+            "zh": "我們經理記得第一次會議的每個細節。"
+          }
+        },
+        {
+          "w": "recalled",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "回想了、召回了",
+          "ipa": "/rɪˈkɔːld/",
+          "example": {
+            "en": "The carmaker recalled thousands of vehicles last spring.",
+            "zh": "那家車廠去年春天召回了數千輛車。"
+          }
+        },
+        {
+          "w": "recalling",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在召回、回想",
+          "ipa": "/rɪˈkɔːlɪŋ/",
+          "example": {
+            "en": "The company is recalling the heaters because of safety concerns.",
+            "zh": "公司基於安全疑慮正在召回暖氣機。"
+          }
+        },
+        {
+          "w": "recalls",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "召回事件（複數）",
+          "ipa": "/ˈriːkɔːlz/",
+          "example": {
+            "en": "Two recalls in one year hurt the brand's image.",
+            "zh": "一年兩次召回傷害了品牌形象。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "product recall",
+          "cefr": "B2",
+          "zh": "產品召回【商業】",
+          "example": {
+            "en": "The product recall cost the company millions of dollars.",
+            "zh": "這次產品召回讓公司損失數百萬元。"
+          }
+        },
+        {
+          "phrase": "issue a recall",
+          "cefr": "B2+",
+          "zh": "發布召回通知【正式・商業】",
+          "example": {
+            "en": "The maker issued a recall after receiving several complaints.",
+            "zh": "製造商接到數件投訴後發布召回通知。"
+          }
+        },
+        {
+          "phrase": "recall a product",
+          "cefr": "B2",
+          "zh": "召回產品【商業】",
+          "example": {
+            "en": "We may need to recall a product with a faulty battery.",
+            "zh": "我們可能必須召回電池有瑕疵的產品。"
+          }
+        },
+        {
+          "phrase": "vaguely recall",
+          "cefr": "C1",
+          "zh": "依稀記得【正式・口語】",
+          "example": {
+            "en": "I vaguely recall meeting him at a trade show.",
+            "zh": "我依稀記得在商展上見過他。"
+          }
+        },
+        {
+          "phrase": "as I recall",
+          "cefr": "B2",
+          "zh": "我記得的話【口語】",
+          "example": {
+            "en": "As I recall, the client wanted delivery before June.",
+            "zh": "我記得的話，客戶要求六月前交貨。"
+          }
+        },
+        {
+          "phrase": "beyond recall",
+          "cefr": "C2",
+          "zh": "無法挽回【正式・非直覺：recall 在此是「收回」，不是「想起」】",
+          "example": {
+            "en": "Once the email is sent, the mistake may be beyond recall.",
+            "zh": "郵件一旦寄出，錯誤可能就無法挽回了。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Can you recall what we decided at the last meeting?",
+          "zh": "你記得我們上次會議決定了什麼嗎？"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "I do not recall receiving your invoice for March.",
+          "zh": "我不記得有收到您三月的請款單。"
+        },
+        {
+          "tag": "產品安全",
+          "en": "The store will recall all toys with loose parts.",
+          "zh": "該店將召回所有零件鬆脫的玩具。"
+        },
+        {
+          "tag": "公告",
+          "en": "Customers affected by the recall will receive a full refund.",
+          "zh": "受召回影響的顧客將獲得全額退款。"
+        },
+        {
+          "tag": "人事",
+          "en": "The airline plans to recall staff who were sent home.",
+          "zh": "航空公司計畫召回先前暫時離崗的員工。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "remind",
+          "ipa": "/rɪˈmaɪnd/",
+          "cefr": "B1",
+          "diff": "remind 是提醒別人，recall 是自己想起來。",
+          "zh": "提醒",
+          "kind": [
+            "zhsame",
+            "meaning"
+          ],
+          "usage": "remind 後面要接人（remind me to call）；recall 後面直接接想起的事。",
+          "example": {
+            "en": "Please remind me to call the supplier this afternoon.",
+            "zh": "請提醒我今天下午打給供應商。"
+          }
+        },
+        {
+          "word": "call back",
+          "cefr": "A2+",
+          "diff": "call back 常指回電話；recall 不用來表示回電。",
+          "zh": "回電",
+          "kind": [
+            "root",
+            "meaning"
+          ],
+          "example": {
+            "en": "I will call back after I check the order status.",
+            "zh": "我查完訂單狀態後會回電。"
+          }
+        },
+        {
+          "word": "forget",
+          "ipa": "/fərˈɡet/",
+          "cefr": "A1",
+          "diff": "意思相反，forget 是忘記。",
+          "zh": "忘記",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Do not forget to bring your ID card tomorrow.",
+            "zh": "明天別忘了帶識別證。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "remember",
+          "ipa": "/rɪˈmembər/",
+          "cefr": "A1",
+          "diff": "remember 最日常；recall 較正式，強調努力想起。",
+          "zh": "記得",
+          "example": {
+            "en": "I remember the client asking for a lower price.",
+            "zh": "我記得客戶要求降價。"
+          }
+        },
+        {
+          "word": "withdraw",
+          "ipa": "/wɪðˈdrɔː/",
+          "cefr": "B2",
+          "diff": "withdraw 是把產品從市場撤下，不一定要求顧客退回。",
+          "zh": "撤回、下架",
+          "example": {
+            "en": "The firm decided to withdraw the new drink from stores.",
+            "zh": "公司決定將新飲料從店面下架。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "memory",
+          "cefr": "A2+",
+          "pos": "n.",
+          "zh": "記憶力、回憶",
+          "ipa": "/ˈmeməri/",
+          "example": {
+            "en": "Our receptionist has an excellent memory for names.",
+            "zh": "我們的接待員很會記人名。"
+          }
+        },
+        {
+          "w": "defect",
+          "cefr": "B2+",
+          "pos": "n.",
+          "zh": "瑕疵",
+          "ipa": "/ˈdiːfekt/",
+          "example": {
+            "en": "Workers found a defect in the latest batch of products.",
+            "zh": "員工在最新一批產品中發現瑕疵。"
+          }
+        },
+        {
+          "w": "refund",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "退款",
+          "ipa": "/ˈriːfʌnd/",
+          "example": {
+            "en": "You can get a refund if you return the item.",
+            "zh": "退回商品即可取得退款。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈkɔːl/",
+          "zh": "回想起；召回",
+          "example": {
+            "en": "She could not recall the name of the hotel.",
+            "zh": "她想不起那間飯店的名字。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈriːkɔːl/",
+          "zh": "（產品）召回",
+          "example": {
+            "en": "The company announced a recall of its coffee machines.",
+            "zh": "公司宣布召回旗下的咖啡機。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈkɔːl/",
+          "zh": "回想起、記得",
+          "en": "to bring a past fact or event back to your mind",
+          "distinguish": "受詞多是事情、名字或 V-ing。",
+          "example": {
+            "en": "I clearly recall discussing this budget with Mr. Wang.",
+            "zh": "我清楚記得和王先生討論過這筆預算。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈkɔːl/",
+          "zh": "召回（產品或人員）",
+          "en": "to officially ask for something or someone to return",
+          "distinguish": "主詞常是公司或政府，受詞是產品或人員。",
+          "example": {
+            "en": "The manufacturer had to recall the unsafe chairs.",
+            "zh": "製造商必須召回不安全的椅子。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "direct report",
+      "type": "phrase",
+      "cefr": "C1",
+      "zh": "直屬部屬",
+      "en": "an employee who works directly under a particular manager",
+      "note": "職場管理用語，指直接向某位主管匯報的「人」，不是一份報告。常用複數 direct reports，用在組織架構、績效考核與一對一面談。",
+      "pattern": "someone's direct report(s) / have + 數字 + direct reports",
+      "grammar_note": "direct report 是可數名詞，指人：\n✓ She has six direct reports.\n✗ She has six direct report.（兩人以上要加 s）\n\n常搭配所有格，說明是誰的部屬：\n✓ Tom is one of my direct reports.\n✗ Tom is a direct report to write.（這裡不是「報告文件」）",
+      "examples": [
+        {
+          "tag": "組織架構",
+          "en": "The sales director has eight direct reports across two offices.",
+          "zh": "業務總監在兩個辦公室共有八位直屬部屬。"
+        },
+        {
+          "tag": "績效考核",
+          "en": "Managers must review each direct report twice a year.",
+          "zh": "主管每年必須考核每位直屬部屬兩次。"
+        },
+        {
+          "tag": "會議",
+          "en": "I meet with my direct reports every Monday morning.",
+          "zh": "我每週一早上和直屬部屬開會。"
+        },
+        {
+          "tag": "徵才",
+          "en": "This position has no direct reports at the moment.",
+          "zh": "這個職位目前沒有直屬部屬。"
+        }
+      ],
+      "similar": [
+        {
+          "word": "subordinate",
+          "ipa": "/səˈbɔːrdɪnət/",
+          "cefr": "C1",
+          "diff": "subordinate 泛指下屬且階級感較重；direct report 較中性，限直接管理的人。",
+          "zh": "下屬",
+          "example": {
+            "en": "A good leader listens carefully to every subordinate.",
+            "zh": "好的領導者會仔細傾聽每位下屬。"
+          }
+        },
+        {
+          "phrase": "team member",
+          "cefr": "A2+",
+          "diff": "team member 是團隊成員，不一定由你直接管理。",
+          "zh": "團隊成員",
+          "example": {
+            "en": "Each team member will receive a copy of the schedule.",
+            "zh": "每位團隊成員都會收到一份時程表。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "report to",
+          "cefr": "B2",
+          "diff": "report to 是動詞片語，指向某人匯報；direct report 是人。",
+          "zh": "向…匯報、隸屬於",
+          "kind": [
+            "root",
+            "spell"
+          ],
+          "example": {
+            "en": "The new designers will report to the marketing manager.",
+            "zh": "新進設計師將向行銷經理匯報。"
+          }
+        },
+        {
+          "word": "supervisor",
+          "ipa": "/ˈsuːpərvaɪzər/",
+          "cefr": "B1+",
+          "diff": "角色相反，supervisor 是上司，direct report 是部屬。",
+          "zh": "上司、主管",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Please ask your supervisor to approve the leave request.",
+            "zh": "請讓你的主管核准假單。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "privilege",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈprɪvəlɪdʒ/",
+      "pos": "n.",
+      "zh": "特權、特別待遇；榮幸",
+      "en": "a special right or chance that only some people have",
+      "note": "多益常指會員、員工或特定職位才有的權利與優惠。致詞時說 It is a privilege to… 是很客氣、正式的「很榮幸」。",
+      "grammar_note": "「很榮幸做某事」的常用句型：\n✓ It is a privilege to work with you.\n✓ I had the privilege of meeting the founder.\n✗ I had the privilege to meeting the founder.（of 後接 V-ing）\n\n指某一項權利時可數，常用複數：\n✓ Members enjoy special privileges.",
+      "forms": [
+        {
+          "w": "privileges",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "多項特權、優惠",
+          "ipa": "/ˈprɪvəlɪdʒɪz/",
+          "example": {
+            "en": "Gold card holders receive extra privileges at our hotels.",
+            "zh": "金卡持有人在本飯店享有額外禮遇。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "enjoy the privilege",
+          "cefr": "B2",
+          "zh": "享有特別權利【正式・商業】",
+          "example": {
+            "en": "Senior staff enjoy the privilege of choosing their holidays first.",
+            "zh": "資深員工享有優先選擇假期的權利。"
+          }
+        },
+        {
+          "phrase": "have the privilege of",
+          "cefr": "B2",
+          "zh": "有幸…【正式】",
+          "example": {
+            "en": "Tonight I have the privilege of introducing our guest speaker.",
+            "zh": "今晚我很榮幸為大家介紹特邀講者。"
+          }
+        },
+        {
+          "phrase": "member privileges",
+          "cefr": "B2",
+          "zh": "會員禮遇【商業】",
+          "example": {
+            "en": "Your member privileges include free parking and late checkout.",
+            "zh": "您的會員禮遇包含免費停車與延後退房。"
+          }
+        },
+        {
+          "phrase": "special privilege",
+          "cefr": "B2",
+          "zh": "特別待遇【正式】",
+          "example": {
+            "en": "No department should receive any special privilege in the budget.",
+            "zh": "任何部門都不應在預算上享有特別待遇。"
+          }
+        },
+        {
+          "phrase": "access privileges",
+          "cefr": "C1",
+          "zh": "存取權限【正式・商業・非直覺：privilege 在此是系統「權限」，不是享受的特權】",
+          "example": {
+            "en": "Only managers have access privileges for the salary database.",
+            "zh": "只有經理有薪資資料庫的存取權限。"
+          }
+        },
+        {
+          "phrase": "abuse a privilege",
+          "cefr": "C1",
+          "zh": "濫用權利【正式】",
+          "example": {
+            "en": "Workers who abuse a privilege like free calls may lose it.",
+            "zh": "濫用免費通話等福利的員工可能會失去該福利。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "致詞",
+          "en": "It has been a privilege to serve this company.",
+          "zh": "能為這家公司服務是我的榮幸。"
+        },
+        {
+          "tag": "員工福利",
+          "en": "Using the company car is a privilege, not a right.",
+          "zh": "使用公司車是特別待遇，不是應得權利。"
+        },
+        {
+          "tag": "會員方案",
+          "en": "Upgrade your card to enjoy more shopping privileges.",
+          "zh": "升級卡片即可享有更多購物禮遇。"
+        },
+        {
+          "tag": "資訊系統",
+          "en": "Your system privileges will end on your last working day.",
+          "zh": "您的系統權限將在最後上班日終止。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "privacy",
+          "ipa": "/ˈpraɪvəsi/",
+          "cefr": "B1+",
+          "diff": "開頭拼法相近，但 privacy 是隱私。",
+          "zh": "隱私",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "We respect your privacy and never sell personal information.",
+            "zh": "我們尊重您的隱私，絕不販售個資。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "benefit",
+          "ipa": "/ˈbenɪfɪt/",
+          "cefr": "B1",
+          "diff": "benefit 指好處或員工福利，不強調只有少數人能有。",
+          "zh": "福利、好處",
+          "example": {
+            "en": "Health insurance is an important benefit for our employees.",
+            "zh": "健康保險是員工的重要福利。"
+          }
+        },
+        {
+          "word": "honor",
+          "ipa": "/ˈɑːnər/",
+          "cefr": "B2",
+          "diff": "表示「榮幸」時 honor 更隆重，不含權限或優惠的意思。",
+          "zh": "榮幸、榮譽",
+          "example": {
+            "en": "It is an honor to accept this award tonight.",
+            "zh": "今晚獲頒此獎是我的榮幸。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "right",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "權利",
+          "ipa": "/raɪt/",
+          "example": {
+            "en": "Every customer has the right to ask for a receipt.",
+            "zh": "每位顧客都有權索取收據。"
+          }
+        },
+        {
+          "w": "advantage",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "優勢",
+          "ipa": "/ədˈvæntɪdʒ/",
+          "example": {
+            "en": "Speaking two languages is a clear advantage in this job.",
+            "zh": "會說兩種語言在這份工作上是明顯優勢。"
+          }
+        },
+        {
+          "w": "perk",
+          "cefr": "C1",
+          "pos": "n.",
+          "zh": "額外福利",
+          "ipa": "/pɜːrk/",
+          "example": {
+            "en": "Free coffee is a popular perk at our office.",
+            "zh": "免費咖啡是我們辦公室受歡迎的小福利。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "privileged",
+          "cefr": "B2+",
+          "pos": "adj.",
+          "zh": "榮幸的；享有特權的",
+          "ipa": "/ˈprɪvəlɪdʒd/",
+          "link": "privilege + -d，變成「擁有這份特權的」，像 experienced、skilled",
+          "example": {
+            "en": "We feel privileged to work with such a respected client.",
+            "zh": "能與如此受敬重的客戶合作，我們深感榮幸。"
+          }
+        },
+        {
+          "w": "underprivileged",
+          "cefr": "C2",
+          "pos": "adj.",
+          "zh": "弱勢的、貧困的",
+          "ipa": "/ˌʌndərˈprɪvəlɪdʒd/",
+          "link": "under-（不足）+ privileged，指能得到的資源較少",
+          "example": {
+            "en": "Our firm donates computers to underprivileged students every year.",
+            "zh": "本公司每年捐贈電腦給弱勢學生。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈprɪvəlɪdʒ/",
+          "zh": "特權、特別待遇",
+          "en": "a special right that only some people or groups have",
+          "distinguish": "常和 members、staff、access 一起出現。",
+          "example": {
+            "en": "Parking near the entrance is a privilege for managers.",
+            "zh": "停在入口附近是經理的特別待遇。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈprɪvəlɪdʒ/",
+          "zh": "榮幸",
+          "en": "a chance that makes you feel proud and lucky",
+          "distinguish": "多用單數 a/the privilege，常見於致詞或感謝信。",
+          "example": {
+            "en": "It was a privilege to attend your anniversary dinner.",
+            "zh": "能出席貴公司的週年晚宴是我的榮幸。"
+          }
+        }
+      ]
+    }
+  ]
+}
