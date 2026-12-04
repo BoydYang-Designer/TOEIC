@@ -1,0 +1,106 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "blind spot",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "盲點；視線死角",
+      "en": "something you cannot see or understand well, even though it matters",
+      "note": "商務情境常指個人或團隊沒注意到的弱點或被忽略的部分（如市場、成本、客戶需求）。開車時也指後視鏡看不到的死角。",
+      "pattern": "have a blind spot about / for / in + N",
+      "grammar_note": "blind spot 是可數名詞，單數前要加冠詞，後面常接 about / for / in：\n✓ This is a blind spot in our plan.\n✗ This is blind spot in our plan.（單數可數名詞前缺冠詞）\n\n不用 of 連接內容：\n✓ have a blind spot about costs\n✗ have a blind spot of costs",
+      "examples": [
+        { "tag": "會議", "en": "Pricing is a blind spot for our team, so we need advice.", "zh": "定價是我們團隊的盲點，所以我們需要建議。" },
+        { "tag": "簡報", "en": "Customer surveys can reveal blind spots in our current service.", "zh": "客戶調查可以揭露我們目前服務中的盲點。" },
+        { "tag": "行銷", "en": "The report showed a blind spot in how we track online sales.", "zh": "報告顯示我們在追蹤網路銷售的方式上有盲點。" },
+        { "tag": "駕駛", "en": "Always check your blind spot before you change lanes.", "zh": "變換車道前，一定要檢查你的視線死角。" }
+      ],
+      "similar": [
+        { "phrase": "weak point", "diff": "指已知的弱項；blind spot 強調自己「沒注意到」。", "zh": "弱點", "cefr": "B1", "example": { "en": "Late delivery is our weak point, so we are hiring more drivers.", "zh": "延遲交貨是我們的弱點，所以我們正在多雇用司機。" } },
+        { "word": "oversight", "ipa": "/ˈoʊvərsaɪt/", "diff": "指一次具體的疏忽；blind spot 是長期看不到的領域。", "zh": "疏忽", "cefr": "B2", "example": { "en": "Missing the deadline was an oversight, not a lack of effort.", "zh": "錯過截止日是疏忽，不是不夠努力。" } }
+      ],
+      "confusable": [
+        { "word": "blindside", "ipa": "/ˈblaɪndsaɪd/", "cefr": "C1", "diff": "blindside 是動詞，指讓人措手不及；blind spot 是名詞，指看不到的地方。", "zh": "使措手不及", "kind": ["spell", "root"], "usage": "blindside 是動詞，blind spot 是名詞，詞性不同。", "example": { "en": "The sudden price cut blindsided our sales team on Monday.", "zh": "突然的降價讓我們的業務團隊在週一措手不及。" } },
+        { "phrase": "bright spot", "diff": "bright spot 是亮點、好消息；blind spot 是被忽略的缺點，兩者常成對比較。", "zh": "亮點", "cefr": "B2", "kind": ["antonym"], "example": { "en": "Online sales were the only bright spot in this quarter's report.", "zh": "網路銷售是本季報告中唯一的亮點。" } }
+      ]
+    },
+    {
+      "text": "least expensive",
+      "type": "phrase",
+      "cefr": "B1",
+      "zh": "最便宜的；價格最低的",
+      "en": "costing less money than all the others",
+      "note": "用在三個以上的選項中比較價格，是採購、報價、訂機票與飯店時的常見說法，語氣比 cheapest 中性、有禮貌。",
+      "pattern": "the least expensive + N / the least expensive of + 範圍",
+      "grammar_note": "least expensive 是最高級，前面通常加 the：\n✓ This is the least expensive option.\n✗ This is least expensive option.（最高級缺 the）\n\n比較兩者用 less expensive，三者以上才用 least expensive：\n✓ Plan A is less expensive than Plan B.\n✗ Plan A is least expensive than Plan B.（than 前面要用比較級）",
+      "examples": [
+        { "tag": "採購", "en": "We chose the least expensive supplier that could deliver by Friday.", "zh": "我們選了能在星期五前交貨、價格最低的供應商。" },
+        { "tag": "出差", "en": "Which flight is the least expensive option for next week?", "zh": "下週哪一班機是最便宜的選擇？" },
+        { "tag": "報價", "en": "This is the least expensive of the three quotes we received.", "zh": "這是我們收到的三份報價中最便宜的。" },
+        { "tag": "電子郵件", "en": "Please send me the least expensive package that includes free delivery.", "zh": "請寄給我包含免運費、價格最低的方案。" }
+      ],
+      "similar": [
+        { "word": "cheapest", "ipa": "/ˈtʃiːpɪst/", "diff": "較口語，有時暗示品質差；least expensive 語氣中性。", "zh": "最便宜的", "cefr": "A2", "example": { "en": "The cheapest printer on the list broke after one month.", "zh": "清單上最便宜的印表機用了一個月就壞了。" } },
+        { "phrase": "most affordable", "diff": "強調「負擔得起」，語氣正面，常用在行銷文案。", "zh": "最負擔得起的", "cefr": "B2", "example": { "en": "Our most affordable plan suits small teams with limited budgets.", "zh": "我們最實惠的方案適合預算有限的小型團隊。" } }
+      ],
+      "confusable": [
+        { "phrase": "most expensive", "diff": "與 least expensive 正好相反，指價格最高的。", "zh": "最貴的", "cefr": "A2", "kind": ["antonym"], "example": { "en": "The most expensive room in the hotel has a city view.", "zh": "這間飯店最貴的房間可以看到市景。" } },
+        { "phrase": "less expensive", "diff": "less 是比較級，只比較兩者；least 是最高級，比較三者以上。", "zh": "較便宜的", "cefr": "A2+", "kind": ["spell", "meaning"], "usage": "less expensive 後面常接 than；least expensive 前面要加 the，不接 than。", "example": { "en": "Plan B is less expensive than Plan A, but slower.", "zh": "B 方案比 A 方案便宜，但比較慢。" } },
+        { "word": "inexpensive", "ipa": "/ˌɪnɪkˈspensɪv/", "cefr": "B1+", "diff": "inexpensive 是原級，表示「不貴」；least expensive 表示「比所有其他都便宜」。", "zh": "不貴的", "kind": ["spell", "meaning"], "usage": "inexpensive 沒有比較的意思，不能和 than 或 the 一起表達最低價。", "example": { "en": "We found an inexpensive way to ship the samples overseas.", "zh": "我們找到一個不貴的方法，把樣品寄到海外。" } }
+      ]
+    },
+    {
+      "text": "genuine",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈdʒenjuɪn/",
+      "pos": "adj.",
+      "zh": "真的；真品的；真誠的",
+      "en": "real, not fake; honest and sincere",
+      "note": "多益常見三種用法：指商品是真品（genuine leather）、指態度真誠（genuine interest）、指某事確實是這樣（a genuine mistake）。語感正面、可信。",
+      "forms": [],
+      "collocations": [
+        { "phrase": "genuine leather", "zh": "真皮【商業】", "cefr": "B1+", "example": { "en": "All of our wallets are made of genuine leather.", "zh": "我們所有的皮夾都是用真皮製成的。" } },
+        { "phrase": "genuine parts", "zh": "原廠零件【商業】", "cefr": "B2", "example": { "en": "The repair shop only uses genuine parts for every car.", "zh": "這間修車廠每輛車都只用原廠零件。" } },
+        { "phrase": "genuine interest", "zh": "真正的興趣【正式】", "cefr": "B2", "example": { "en": "The client showed genuine interest in our new service.", "zh": "客戶對我們的新服務表現出真正的興趣。" } },
+        { "phrase": "genuine concern", "zh": "真心的關切【正式】", "cefr": "B2", "example": { "en": "Several customers raised genuine concern about the delivery delays.", "zh": "幾位客戶對交貨延遲提出了真切的關注。" } },
+        { "phrase": "genuine mistake", "zh": "無心之過【正式】", "cefr": "B2", "example": { "en": "The wrong total was a genuine mistake, and we fixed it.", "zh": "金額算錯是無心之過，我們已經更正。" } },
+        { "phrase": "genuine effort", "zh": "真心的努力【正式】", "cefr": "B2", "example": { "en": "The team made a genuine effort to meet the deadline.", "zh": "團隊真心努力想趕上截止日。" } },
+        { "phrase": "the genuine article", "zh": "貨真價實的東西；真貨【口語・非直覺：article 在此是「物品」，不是「文章」】", "cefr": "C1", "example": { "en": "Don't worry about the watch; it's the genuine article.", "zh": "別擔心那支手錶，它是貨真價實的真品。" } }
+      ],
+      "examples": [
+        { "tag": "採購", "en": "Make sure the bags are made of genuine leather.", "zh": "請確認這些包包是用真皮製成的。" },
+        { "tag": "客服", "en": "We appreciate your genuine interest in our new product line.", "zh": "我們感謝您對我們新產品系列的真誠興趣。" },
+        { "tag": "電子郵件", "en": "Please accept my apology; it was a genuine mistake.", "zh": "請接受我的道歉，那是無心的錯誤。" },
+        { "tag": "面試", "en": "The manager looked for candidates with genuine passion for customer service.", "zh": "經理在找對客戶服務有真正熱忱的應徵者。" }
+      ],
+      "confusable": [
+        { "word": "fake", "ipa": "/feɪk/", "cefr": "B1", "diff": "fake 是假的、仿冒的，與 genuine 意思正好相反。", "zh": "假的", "kind": ["antonym"], "example": { "en": "The customs office found fake labels on the shipment.", "zh": "海關在這批貨物上發現了假標籤。" } },
+        { "word": "generic", "ipa": "/dʒəˈnerɪk/", "cefr": "B2+", "diff": "generic 指沒有品牌的通用款（如學名藥），不是「假的」；genuine 指真品。", "zh": "通用的；無品牌的", "kind": ["spell", "sound"], "example": { "en": "The pharmacy sells generic medicine at a lower price.", "zh": "這間藥局以較低的價格販售學名藥。" } },
+        { "word": "generous", "ipa": "/ˈdʒenərəs/", "cefr": "B1+", "diff": "generous 是慷慨的；genuine 是真誠的、真的，兩字開頭相似但意思不同。", "zh": "慷慨的", "kind": ["spell", "sound"], "example": { "en": "The company made a generous donation to the local school.", "zh": "公司對當地學校做了一筆慷慨的捐款。" } }
+      ],
+      "similar": [
+        { "word": "authentic", "ipa": "/ɔːˈθentɪk/", "diff": "強調來源或風格正宗、可驗證（authentic food）；genuine 的用法更廣，也能指人的真誠。", "zh": "正宗的；真實的", "cefr": "B2", "example": { "en": "The restaurant serves authentic Italian food made by a chef from Rome.", "zh": "這間餐廳供應由羅馬主廚製作的道地義大利料理。" } },
+        { "word": "sincere", "ipa": "/sɪnˈsɪr/", "diff": "只用在人或情感（sincere thanks），不用在物品；genuine 可以形容物品。", "zh": "誠懇的", "cefr": "B2", "example": { "en": "Please accept our sincere thanks for your quick reply.", "zh": "感謝您迅速回覆，請接受我們誠摯的謝意。" } },
+        { "word": "real", "ipa": "/ˈriːəl/", "diff": "較口語、較簡單；genuine 語氣較正式，強調不是假的。", "zh": "真的", "cefr": "A2", "example": { "en": "Is the real reason for the delay a staff shortage?", "zh": "延誤的真正原因是人手不足嗎？" } }
+      ],
+      "family": [
+        { "w": "honest", "pos": "adj.", "zh": "誠實的", "ipa": "/ˈɑːnɪst/", "cefr": "A2+", "example": { "en": "Thank you for your honest feedback on the new design.", "zh": "謝謝你對新設計誠實的回饋。" } },
+        { "w": "original", "pos": "adj.", "zh": "原版的；原創的", "ipa": "/əˈrɪdʒənəl/", "cefr": "B1", "example": { "en": "Please keep the original receipt if you want a refund.", "zh": "如果想退款，請保留原始收據。" } },
+        { "w": "legitimate", "pos": "adj.", "zh": "合法的；正當的", "ipa": "/ləˈdʒɪtəmət/", "cefr": "C1", "example": { "en": "We only work with legitimate suppliers who have valid licenses.", "zh": "我們只與持有有效執照的合法供應商合作。" } }
+      ],
+      "derived": [
+        { "w": "genuinely", "pos": "adv.", "zh": "真心地；確實地", "ipa": "/ˈdʒenjuɪnli/", "cefr": "B2", "link": "genuine + -ly，變成副詞，像 really、honestly", "example": { "en": "We are genuinely sorry for the delay in your order.", "zh": "對於您訂單的延誤，我們真心感到抱歉。" } },
+        { "w": "genuineness", "pos": "n.", "zh": "真實性；真誠", "ipa": "/ˈdʒenjuɪnnəs/", "cefr": "C1", "link": "genuine + -ness，把性質變成名詞，像 kindness、sadness", "example": { "en": "The test checks the genuineness of each signature.", "zh": "這項測試會檢查每個簽名的真實性。" } }
+      ],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "adj.", "ipa": "/ˈdʒenjuɪn/", "zh": "真品的、非假冒的", "en": "made of the real material or made by the real maker", "distinguish": "後面接物品或材料（leather、parts）時，指不是仿冒品。", "example": { "en": "Customers can ask for a certificate proving the diamond is genuine.", "zh": "顧客可以要求證明這顆鑽石是真品的證書。" } },
+        { "pos": "adj.", "ipa": "/ˈdʒenjuɪn/", "zh": "真誠的、發自內心的", "en": "honest and sincere about what you feel", "distinguish": "後面接 interest、concern、smile 等情感或態度時，指不是假裝的。", "example": { "en": "Her genuine concern for clients made them trust the firm.", "zh": "她對客戶的真心關切讓他們信任這間公司。" } },
+        { "pos": "adj.", "ipa": "/ˈdʒenjuɪn/", "zh": "確實的、真正的", "en": "really true or really what it seems to be", "distinguish": "後面接 reason、mistake、offer 等抽象名詞時，強調事情屬實。", "example": { "en": "This is a genuine offer, not a trick to get your data.", "zh": "這是真實的優惠，不是想騙取你資料的手段。" } }
+      ]
+    }
+  ]
+}

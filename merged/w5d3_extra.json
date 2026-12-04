@@ -1,0 +1,65 @@
+{
+  "week": 5,
+  "day": 3,
+  "extra_vocab": [
+    {
+      "text": "floors",
+      "type": "word",
+      "lemma": "floor",
+      "cefr": "A2",
+      "ipa": "/flɔːrz/",
+      "pos": "n.",
+      "zh": "地板；樓層（複數）",
+      "en": "the flat surfaces you walk on inside a building, or the levels of a building",
+      "note": "所在句：“The landlord remodels the office floors every few years.” floors 是複數名詞，當 remodels 的受詞，在這裡指辦公室的地板（也可理解為各樓層）；複數表示不只一處，搭配 every few years 說明房東定期翻修。",
+      "grammar_note": "every few + 複數名詞，few 後面的名詞要用複數：\n✓ every few years\n✗ every few year（few 之後要接複數）\n\n說明在第幾樓用 on，不用 in；first floor 在美式是一樓、英式是二樓：\n✓ Our office is on the third floor.\n✗ Our office is in the third floor.（樓層前的介系詞用 on）",
+      "forms": [
+        { "w": "floored", "label": "過去式／過去分詞", "pos": "v.", "zh": "難倒；使震驚", "ipa": "/flɔːrd/", "example": { "en": "The sudden price change floored the sales team last week.", "zh": "突然的價格變動讓業務團隊上週大吃一驚。" } },
+        { "w": "flooring", "label": "現在分詞", "pos": "v.", "zh": "鋪設地板", "ipa": "/ˈflɔːrɪŋ/", "example": { "en": "The crew is flooring the new conference room today.", "zh": "施工人員今天正在為新會議室鋪地板。" } }
+      ],
+      "collocations": [
+        { "phrase": "ground floor", "zh": "一樓【正式】", "cefr": "A2", "example": { "en": "The reception desk is on the ground floor.", "zh": "接待櫃檯在一樓。" } },
+        { "phrase": "top floor", "zh": "頂樓【正式】", "cefr": "A2", "example": { "en": "The executives' offices are on the top floor.", "zh": "高階主管的辦公室在頂樓。" } },
+        { "phrase": "shop floor", "zh": "生產現場；工廠作業區【商業・非直覺：這裡的 shop 是「工廠」，不是「商店」】", "cefr": "B2", "example": { "en": "Managers should spend more time on the shop floor.", "zh": "主管應該花更多時間在生產現場。" } },
+        { "phrase": "floor plan", "zh": "平面圖【商業】", "cefr": "B1+", "example": { "en": "Please review the floor plan before we sign the lease.", "zh": "簽租約前，請先檢視平面圖。" } },
+        { "phrase": "trading floor", "zh": "交易大廳【商業】", "cefr": "B2+", "example": { "en": "The trading floor was noisy when the market opened.", "zh": "市場開盤時，交易大廳非常吵雜。" } },
+        { "phrase": "take the floor", "zh": "起身發言【正式・非直覺：floor 在此是「發言權」，不是「地板」】", "cefr": "C1", "example": { "en": "Ms. Park will take the floor to present the budget.", "zh": "朴小姐將起身發表預算報告。" } },
+        { "phrase": "get in on the ground floor", "zh": "在初期就加入、搶得先機【口語・非直覺：ground floor 在此指「剛開始的階段」，不是一樓】", "cefr": "C1", "example": { "en": "Investors who got in on the ground floor made a large profit.", "zh": "在初期就投資的人賺了一大筆。" } },
+        { "phrase": "floor it", "zh": "猛踩油門【口語・非直覺：floor 在此是動詞，指把踏板踩到底】", "cefr": "C1", "example": { "en": "He floored it to catch the last train to the airport.", "zh": "他猛踩油門，趕上開往機場的末班車。" } }
+      ],
+      "examples": [
+        { "tag": "裝修", "en": "The contractor will replace the old floors in two weeks.", "zh": "承包商將在兩週內更換舊地板。" },
+        { "tag": "辦公室", "en": "The company rents the third and fourth floors of this building.", "zh": "公司租下這棟大樓的三樓和四樓。" },
+        { "tag": "清潔", "en": "Please keep the floors dry to prevent accidents.", "zh": "請保持地板乾燥以避免意外。" },
+        { "tag": "電梯", "en": "The elevator stops at all floors except the parking level.", "zh": "電梯在除了停車樓層之外的每一層都會停。" }
+      ],
+      "confusable": [
+        { "word": "door", "ipa": "/dɔːr/", "cefr": "A1", "diff": "door 是門；floor 是地板，兩字拼法與韻腳都很像。", "zh": "門", "kind": ["spell", "sound"], "example": { "en": "Please close the door when you leave the meeting room.", "zh": "離開會議室時請關門。" } },
+        { "word": "flour", "ipa": "/ˈflaʊər/", "cefr": "B1", "diff": "flour 是麵粉，拼法接近 floor，但發音完全不同。", "zh": "麵粉", "kind": ["spell"], "example": { "en": "The bakery buys fifty bags of flour every week.", "zh": "這間麵包店每週購買五十袋麵粉。" } },
+        { "word": "ceiling", "ipa": "/ˈsiːlɪŋ/", "cefr": "B1+", "diff": "ceiling 是天花板，與 floor（地板）位置相反。", "zh": "天花板", "kind": ["antonym"], "example": { "en": "The ceiling in the lobby is almost six meters high.", "zh": "大廳的天花板將近六公尺高。" } }
+      ],
+      "similar": [
+        { "word": "level", "ipa": "/ˈlevəl/", "diff": "指樓層時常見於停車場與百貨公司（Level 2）；floor 用在一般辦公大樓。", "zh": "樓層", "cefr": "B1", "example": { "en": "Our company parks on level two of the garage.", "zh": "我們公司把車停在停車場的二樓。" } },
+        { "word": "story", "ipa": "/ˈstɔːri/", "diff": "數建築物有幾層時用（a ten-story building）；floor 是指「某一層」。", "zh": "樓層（層數）", "cefr": "B1+", "example": { "en": "The firm is building a twelve-story office tower downtown.", "zh": "這間公司正在市中心興建一棟十二層的辦公大樓。" } }
+      ],
+      "family": [
+        { "w": "wall", "pos": "n.", "zh": "牆壁", "ipa": "/wɔːl/", "cefr": "A2", "example": { "en": "The company logo hangs on the wall behind the desk.", "zh": "公司標誌掛在桌子後方的牆上。" } },
+        { "w": "carpet", "pos": "n.", "zh": "地毯", "ipa": "/ˈkɑːrpət/", "cefr": "B1", "example": { "en": "The old carpet in the hallway needs to be replaced.", "zh": "走廊上的舊地毯需要更換。" } },
+        { "w": "tile", "pos": "n.", "zh": "磁磚", "ipa": "/taɪl/", "cefr": "B1+", "example": { "en": "The lobby will have white tile instead of wood.", "zh": "大廳將鋪白色磁磚，而不是木地板。" } }
+      ],
+      "derived": [
+        { "w": "flooring", "pos": "n.", "zh": "地板材料；鋪地板的材料", "ipa": "/ˈflɔːrɪŋ/", "cefr": "B2", "link": "floor + -ing，把「地板」變成「鋪地板用的材料」，像 clothing、housing", "example": { "en": "We chose wood flooring for the new reception area.", "zh": "我們為新的接待區選了木質地板材料。" } }
+      ],
+      "pos_uses": [
+        { "pos": "n.", "ipa": "/flɔːr/", "zh": "地板；樓層", "in_passage": true, "example": { "en": "The marketing team works on the second floor.", "zh": "行銷團隊在二樓辦公。" } },
+        { "pos": "v.", "ipa": "/flɔːr/", "zh": "難倒；使震驚；鋪設地板", "example": { "en": "The tough question completely floored the new manager.", "zh": "那個難題完全難倒了新經理。" } }
+      ],
+      "senses": [
+        { "pos": "n.", "ipa": "/flɔːr/", "zh": "地板", "en": "the surface you walk on inside a room", "in_passage": true, "distinguish": "和 wall、ceiling 一起出現，或用在翻修、清潔的情境時，指室內的地面。", "example": { "en": "Workers are painting the walls and sanding the floor.", "zh": "工人正在粉刷牆壁並打磨地板。" } },
+        { "pos": "n.", "ipa": "/flɔːr/", "zh": "樓層", "en": "one level of a building", "distinguish": "前面有序數（third floor）或用 on 說明位置時，指樓層。", "example": { "en": "The sales department moved to the fifth floor last month.", "zh": "業務部上個月搬到了五樓。" } },
+        { "pos": "n.", "ipa": "/flɔːr/", "zh": "（會議中的）發言權", "en": "the right to speak at a meeting", "distinguish": "和 take、have、give 等動詞連用（take the floor）時，指發言的機會。", "example": { "en": "The chairperson gave the floor to the finance director.", "zh": "主席把發言權交給財務長。" } },
+        { "pos": "n.", "ipa": "/flɔːr/", "zh": "工廠或賣場的作業區", "en": "the area where products are made or sold", "distinguish": "和 factory、shop、sales 連用時，指實際工作的現場。", "example": { "en": "The plant manager walks the factory floor every morning.", "zh": "廠長每天早上都會巡視工廠作業區。" } }
+      ]
+    }
+  ]
+}
