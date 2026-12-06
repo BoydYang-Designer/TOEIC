@@ -214,25 +214,23 @@ function spStop() {
 }
 function spHtml(id) {
   const mine = Sp.id === id && Sp.st !== 'idle', playing = Sp.id === id && Sp.st === 'playing', loading = Sp.id === id && Sp.st === 'loading';
-  const base = 'inline-flex items-center justify-center whitespace-nowrap rounded-lg h-9 text-sm font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ';
+  // 主要操作列：倒轉／播放／單句連播（大按鈕）＋語速下拉（一格）。手機四欄填滿，桌面固定寬度
+  const base = 'flex flex-col items-center justify-center gap-1 min-w-0 w-full h-14 md:flex-row md:gap-1.5 rounded-xl text-xs font-bold leading-none whitespace-nowrap transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ';
   const soft = base + 'bg-indigo-50 hover:bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:hover:bg-indigo-900 dark:text-indigo-300';
   const on = base + 'bg-indigo-600 text-white';
-  const ib = (fn, ic, lb, dis, tip) => `<button onclick="${fn}" ${dis ? 'disabled' : ''} title="${tip}" aria-label="${tip}" class="${soft} gap-0.5 px-2.5 w-full md:w-auto md:shrink-0"><span class="text-base leading-none">${ic}</span>${lb ? `<span class="text-[0.6875rem] font-bold leading-none">${lb}</span>` : ''}</button>`;
-  const seg = v => `<button onclick="spSetSpeed(${v})" aria-pressed="${v === Sp.speed}" class="px-2 md:px-2.5 h-8 text-xs font-semibold transition cursor-pointer ${v === Sp.speed ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${v}×</button>`;
+  const line = base + 'border-2 border-indigo-500 bg-white hover:bg-indigo-50 text-indigo-700 dark:bg-slate-900 dark:hover:bg-indigo-950 dark:text-indigo-200';
+  const ic = c => `<span class="text-xl md:text-base leading-none" aria-hidden="true">${c}</span>`;
   const tip = Sp.mode === 'audio' ? '音檔' : '語音合成';
-  return `<div class="flex flex-wrap items-center justify-between md:justify-start gap-x-2 gap-y-2">
-      <div class="grid grid-cols-[2fr_2fr_3fr_2fr] gap-1.5 w-full md:flex md:items-center md:gap-1 md:w-auto">
-        ${ib('spPrev()', '⏮', '', !mine, '重播本句（已播完）／回上一句（未播完）（鍵盤 ↑）')}
-        ${ib('spBack()', '⏪', '4', !mine, '倒轉 4 秒（鍵盤 ←）')}
-        <button onclick="spToggle('${id}')" title="${mine ? tip : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft} gap-1.5 px-2 w-full md:w-auto md:px-3 md:min-w-[5.5rem]${loading ? ' animate-pulse' : ''}"><span class="text-base leading-none">${loading ? '⏳' : playing ? '⏸' : '▶'}</span><span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : '播放')}</span>${mine && Sp.mode === 'tts' ? '<span class=\"text-[0.6875rem] font-bold\" title=\"沒有 mp3，目前是機器發音\">🤖機器</span>' : ''}</button>
-        ${ib('spStop()', '⏹', '', !mine, '停止')}
-      </div>
-      <div class="flex flex-nowrap items-center justify-between gap-1.5 w-full md:contents">
-      <div class="inline-flex shrink-0 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700" role="group" aria-label="語速">${SP_SPEEDS.map(seg).join('')}</div>
-      <button onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成連續播放）' : '目前：點句子後連續播放（點一下改成播完該句就暫停）'}" class="h-8 px-2.5 shrink-0 rounded-lg text-xs font-semibold cursor-pointer border transition ${Sp.one ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 hover:bg-slate-200 border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700'}">${Sp.one ? '單句' : '連播'}</button>
-      ${typeof rdBarH === 'function' ? rdBarH() : ''}
-      </div>
-    </div>`;
+  const font = typeof rdBarH === 'function' ? rdBarH() : '';
+  return `<div class="grid grid-cols-[1fr_1.25fr_1fr_1.2fr] gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
+        <button id="sp-back" onclick="spBack()" ${!mine ? 'disabled' : ''} title="倒轉 4 秒（鍵盤 ←）" aria-label="倒轉 4 秒（鍵盤 ←）" class="${soft}">${ic('⏪')}<span>4 秒</span></button>
+        <button id="sp-play" onclick="spToggle('${id}')" title="${mine ? tip : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing ? '⏸' : '▶')}<span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
+        <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成連續播放）' : '目前：點句子後連續播放（點一下改成播完該句就暫停）'}" class="${line}">${ic(Sp.one ? '🔂' : '🔁')}<span>${Sp.one ? '單句' : '連播'}</span></button>
+        <div class="flex flex-col gap-1 min-w-0 h-14">
+          <select id="sp-speed" onchange="this.blur(); spSetSpeed(this.value)" aria-label="語速" title="語速" class="block min-w-0 w-full min-h-0 flex-1 basis-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-center cursor-pointer" style="text-align-last:center">${SP_SPEEDS.map(v => `<option value="${v}"${v === Sp.speed ? ' selected' : ''}>${v}×</option>`).join('')}</select>
+          ${font ? `<div class="flex flex-1 basis-0 min-h-0 gap-1 [&>*]:flex-1 [&>*]:min-w-0 [&>*]:h-full [&_div]:!flex [&_div]:!gap-1 [&_div]:!m-0 [&_button]:!flex-1 [&_button]:!h-full [&_button]:!min-h-0 [&_button]:!min-w-0 [&_button]:!px-0 [&_button]:!py-0">${font}</div>` : ''}
+        </div>
+      </div>`;
 }
 const SP_TS = '#passage-text .tsent, #pair-text .tsent', SP_ZS = '#zh-text .zsent, #pair-text .zsent'; // 英文句／中文句（單語模式或中英對照）
 function spClearHl() { Sp.hlIdx = -2; document.querySelectorAll(SP_TS.replace(/\.tsent/g, '.tsent.active') + ', ' + SP_ZS.replace(/\.zsent/g, '.zsent.active')).forEach(e => e.classList.remove('active')); }
@@ -407,7 +405,13 @@ function spMini() { // 手機底部浮動播放列：捲到測驗區時仍可暫
     <button onclick="spToggle(Sp.id)" class="${b}${Sp.st === 'loading' ? ' animate-pulse' : ''}">${Sp.st === 'loading' ? '⏳' : Sp.st === 'playing' ? '⏸' : '▶'}</button>
     <button onclick="spStop()" class="${b}">⏹</button></div>`;
 }
-function spUI() { const el = document.getElementById('sp-ctl'); if (el) el.innerHTML = spHtml(el.dataset.id); spMini(); spJumpUpdate(); }
+function spRender(el) { // 語速選單開著時（例如單句播完自動暫停），只換三顆按鈕，避免選單被重繪關掉
+  const html = spHtml(el.dataset.id), a = document.activeElement;
+  if (!a || a.id !== 'sp-speed' || !el.contains(a)) { el.innerHTML = html; return; }
+  const t = document.createElement('div'); t.innerHTML = html;
+  ['sp-back', 'sp-play', 'sp-one'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
+}
+function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) spStop(); });
 window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch(e) {} });
 /* 鍵盤（閱讀頁、正在播放／暫停中才生效）：空白鍵＝暫停／繼續，← 倒轉 4 秒，→ 快轉 4 秒，↑ 這句播完＝重播這句、沒播完＝上一句，↓ 下一句。
@@ -1417,7 +1421,7 @@ function renderDay() {
     <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <button onclick="dnToggleMk()" aria-pressed="${!!cur.mk}" aria-label="${cur.mk ? '標註模式中' : '標註模式'}" title="${x.type}｜${cur.mk ? '標註中：點一下回到播放模式' : '點一下進入標註模式（選字不再播放音檔，並標示核心單字）'}" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-base cursor-pointer transition ${cur.mk ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">✏️</button>
       <div class="inline-flex flex-1 md:flex-none rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700" role="group" aria-label="文稿顯示">${[['en', '英文'], ['zh', '中文'], ['pair', '對照']].map(([m, lb]) => `<button onclick="setTextMode('${m}')" aria-pressed="${txMode === m}" class="flex-1 md:flex-none h-9 md:h-8 px-3 text-xs font-semibold transition cursor-pointer ${txMode === m ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700'}">${lb}</button>`).join('')}</div>
-      <div id="sp-ctl" data-id="${id}" class="w-full md:w-auto md:flex-1 min-w-0">${spHtml(id)}</div>
+      <div id="sp-ctl" data-id="${id}" class="w-full md:w-auto md:flex-1 min-w-0 md:min-w-[18rem]">${spHtml(id)}</div>
     </div>`;
 
   const hintTxt = cur.mk ? '✏️ 標註模式：選取不懂的字、片語或句子，按「＋ 入庫」；點底線可加備註或看詳解。入庫的標示：黃底＝單字（與核心單字同色）、紫色實線＝片語、綠色點線＝句子。再按左上角按鈕回到播放模式。' : '💡 點句子會播放該句音檔（預設播完該句就暫停；按「繼續」或 空白鍵 往下聽，← → 倒轉／快轉 4 秒，↑ ↓ 重播本句／上一句／下一句；播放列的「單句／連播」可切換）。要標註入庫，請先按上方的 ✏️ 按鈕切換到標註模式。';
