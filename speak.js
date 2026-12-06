@@ -128,12 +128,20 @@ function skSepBefore(k) { // 兩句之間原文的分隔（換行保留）
 /* ================= 比對（沿用 quiz.js 的 LCS 作法，加上縮寫／數字正規化） ================= */
 const SK_NUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const SK_ORD = [0, 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty first', 'twenty second', 'twenty third', 'twenty fourth', 'twenty fifth', 'twenty sixth', 'twenty seventh', 'twenty eighth', 'twenty ninth', 'thirtieth', 'thirty first'];
+const SK_EXPAND = { ave: 'avenue', blvd: 'boulevard', rd: 'road', st: 'street', hwy: 'highway', apt: 'apartment', dept: 'department', govt: 'government', gov: 'governor', approx: 'approximately', jr: 'junior', sr: 'senior', prof: 'professor', sgt: 'sergeant', lt: 'lieutenant', capt: 'captain', mt: 'mountain', inc: 'incorporated', corp: 'corporation', ltd: 'limited' }; // 辨識引擎愛縮寫的字；St. 後面接大寫字（St. Louis）已在 skRaw 開頭先轉成 saint，剩下的才是 street
+const SK_UNIT = { 'km/h': ['kilometer per hour', 'kilometers per hour'], kph: ['kilometer per hour', 'kilometers per hour'], mph: ['mile per hour', 'miles per hour'], km: ['kilometer', 'kilometers'], kg: ['kilogram', 'kilograms'], cm: ['centimeter', 'centimeters'], mm: ['millimeter', 'millimeters'], ml: ['milliliter', 'milliliters'], lb: ['pound', 'pounds'], lbs: ['pound', 'pounds'], oz: ['ounce', 'ounces'], ft: ['foot', 'feet'], hr: ['hour', 'hours'], hrs: ['hour', 'hours'], min: ['minute', 'minutes'], mins: ['minute', 'minutes'], sec: ['second', 'seconds'], secs: ['second', 'seconds'] }; // 單位縮寫只在「數字後面」才展開（5 km → 5 kilometers；1 km → 1 kilometer）
 function skRaw(s) { // 正規化後切成字（英文數字詞尚未合併）
-  s = String(s).toLowerCase().replace(/[’‘`]/g, "'")
+  s = String(s).replace(/\bSt\.?(?=\s+[A-Z])/g, 'saint').toLowerCase().replace(/[’‘`]/g, "'")
     .replace(/\b([ap])\.m\.?/g, '$1m').replace(/(\d)\s?(am|pm)\b/g, '$1 $2')
     .replace(/\b((?:[a-z]\.){2,})/g, m => m.replace(/\./g, '')) // U.S. → us
     .replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, (m, n) => SK_ORD[+n] || m) // 5th → fifth
     .replace(/\bmr\b\.?/g, 'mister').replace(/\b(ms|mrs|miss|miz)\b\.?/g, 'ms').replace(/\bdr\b\.?/g, 'doctor')
+    .replace(/(\d(?:[\d,]*\d)?(?:\.\d+)?)\s?(km\/h|kph|mph|km|kg|cm|mm|ml|lbs?|oz|ft|hrs?|mins?|secs?)\b\.?/g, (m, n, u) => n + ' ' + SK_UNIT[u][n === '1' ? 0 : 1]) // 5 km → 5 kilometers
+    .replace(/\b(ave|blvd|rd|st|hwy|apt|dept|govt|gov|approx|jr|sr|prof|sgt|lt|capt|mt|inc|corp|ltd)\b\.?/g, (m, a) => SK_EXPAND[a]) // Ave.／Blvd.／Dr. 這類：文稿與辨識結果同時展開，才對得上
+    .replace(/\bco\./g, 'company').replace(/\bno\.\s*(?=\d)/g, 'number ').replace(/#\s?(?=\d)/g, 'number ') // Co.／No. 5／#5
+    .replace(/\beg\b/g, 'for example').replace(/\bie\b/g, 'that is') // e.g.／i.e.（上面已把句點拿掉）
+    .replace(/\bw\/o\b/g, 'without').replace(/\bw\//g, 'with ').replace(/\+/g, ' plus ').replace(/@/g, ' at ') // w/o、w/、+、@
+    .replace(/°\s?c\b/g, ' degrees celsius').replace(/°\s?f\b/g, ' degrees fahrenheit').replace(/°/g, ' degrees ') // 30°C
     .replace(/\bok\b/g, 'okay').replace(/\betc\b\.?/g, 'et cetera').replace(/\bvs\b\.?/g, 'versus')
     .replace(/(\d)\.(\d)/g, '$1 point $2') // 1.5 → 1 point 5
     .replace(/(\d),(?=\d{3}\b)/g, '$1')
