@@ -327,10 +327,12 @@ function dnBar() {
   el.style.display = '';
   el.className = 'fixed inset-x-2 bottom-[4.5rem] md:inset-x-auto md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:w-[30rem] z-50 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-2.5';
   const tb = t => `<button onmousedown="event.preventDefault()" onclick="dnSetType('${t}')" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer ${S_.type === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${DNT[t]}</button>`;
+  const nwOk = det && S_.type !== 'sentence' && !dup && typeof nwList === 'function'; // 詳解頁選到字／片語：可選「入庫到這一篇」或「加入新單字（不綁週次）」
+  const nwBtnD = nwOk ? `<button onmousedown="event.preventDefault()" onclick="dnAddNw()" class="ml-auto text-sm rounded-lg px-3 py-1.5 cursor-pointer border border-violet-400 text-violet-700 dark:text-violet-300">＋ 新單字</button>` : '';
   el.innerHTML = `<p class="text-xs text-slate-500 truncate mb-1.5">已選：<b class="text-slate-800 dark:text-slate-200">${esc(S_.text)}</b>${chip || relChip}</p>
     <div class="flex flex-wrap items-center gap-1.5">${tb('word')}${tb('phrase')}${tb('sentence')}${det ? '' : `<button onmousedown="event.preventDefault()" onclick="myphAddSel()" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer border border-amber-400 text-amber-700 dark:text-amber-300">⭐ 常用句</button>`}${relBtn}${xq ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(xq)}" data-t="${esc(S_.text)}" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer border border-emerald-400 text-emerald-700 dark:text-emerald-300">📖 看詳解</button>` : vh ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(idOf(vh.a))}" data-i="${vh.i}" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer border border-emerald-400 text-emerald-700 dark:text-emerald-300">📖 看詳解</button>` : ''}${(!xq && !vh && det && bk && dnStudyTarget(S_.text)) ? `<button onmousedown="event.preventDefault()" onclick="dnStudyGo(this.dataset.t)" data-t="${esc(S_.text)}" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer border border-emerald-400 text-emerald-700 dark:text-emerald-300">📖 看詳解${bk.where === 'mark' ? '（待補）' : ''}</button>` : ''}
     ${two ? `<button onmousedown="event.preventDefault()" onclick="dnAddMark('own')" class="ml-auto text-sm rounded-lg px-3 py-1.5 cursor-pointer bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600">＋ 本篇入庫（複習）</button><button onmousedown="event.preventDefault()" onclick="dnAddMark('sup')" class="text-sm rounded-lg px-3 py-1.5 cursor-pointer ${dnPri}">＋ 入庫補充詳解</button>`
-    : `${upg ? `<button onmousedown="event.preventDefault()" onclick="dnAddMark('sup')" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer border border-indigo-400 text-indigo-700 dark:text-indigo-300">改為補充詳解</button>` : ''}<button onmousedown="event.preventDefault()" onclick="dnAddMark()" class="ml-auto text-sm rounded-lg px-3 py-1.5 cursor-pointer ${dup ? 'bg-slate-200 dark:bg-slate-700 text-slate-500' : dnPri}">${dup ? (ownM ? '已入庫（本篇複習）' : '已入庫') : (el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : '＋ 入庫')}</button>`}
+    : `${upg ? `<button onmousedown="event.preventDefault()" onclick="dnAddMark('sup')" class="text-xs rounded-lg px-2.5 py-1.5 cursor-pointer border border-indigo-400 text-indigo-700 dark:text-indigo-300">改為補充詳解</button>` : ''}${nwBtnD}<button onmousedown="event.preventDefault()" onclick="dnAddMark()" class="${nwBtnD ? '' : 'ml-auto '}text-sm rounded-lg px-3 py-1.5 cursor-pointer ${dup ? 'bg-slate-200 dark:bg-slate-700 text-slate-500' : dnPri}">${dup ? (ownM ? '已入庫（本篇複習）' : '已入庫') : (el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwBtnD ? `＋ 入庫到 ${esc(String(dnArtLabel(S_.qid)).split(' ')[0])}` : '＋ 入庫'))}</button>`}
     <button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="text-slate-400 hover:text-slate-600 text-xl leading-none px-1.5 cursor-pointer" aria-label="關閉">×</button></div>`;
 }
 function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Listening 標籤共用）
@@ -528,6 +530,17 @@ function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i�
 function dnSetType(t) { if (DN.sel) { DN.sel.type = t; dnBar(); } }
 function myphAddSel() { const s = DN.sel; if (!s || s.src === 'detail') return; myphAdd(s.qid, s.from, s.to); dnSelClear(); }
 function dnSelClear() { DN.sel = null; try { window.getSelection().removeAllRanges(); } catch (e) {} dnBar(); }
+function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單字」（不綁週次、不掛在任何一篇底下）
+  const s = DN.sel; if (!s || s.src !== 'detail') return;
+  if (typeof nwList !== 'function') { dnToast('新單字模組沒載入'); return; }
+  const t = typeof nwNormText === 'function' ? nwNormText(s.text) : String(s.text || '').trim();
+  if (!t || !/[A-Za-z]/.test(t) || /[\u4e00-\u9fff]/.test(t) || t.length > 80) { dnToast('新單字只收英文單字或短片語'); return; }
+  if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
+  if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
+  const now = Date.now();
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwSave(); dnSelClear(); dnToast('已加入新單字（不綁週次）'); render();
+}
 function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補詳解）、'sup'＝入庫並補充詳解、省略＝照舊
   const s = DN.sel; if (!s) return;
   if (s.src === 'detail') { // 從詳解頁入庫：全域去重，不綁週次；qid 只當「發現於」與提示詞的文章脈絡

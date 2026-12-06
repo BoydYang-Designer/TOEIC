@@ -218,8 +218,34 @@ function skHomoBuild() {
   by.forEach(ws => { if (ws.length < 2) return; ws.sort(); ws.forEach(w => m.set(w, ws[0])); });
   SK_HM = m; SK_HM_SIG = sig;
 }
+/* 所有格 's 與複數 s 唸起來一樣（office's／offices 都是 /ˈɒfɪsɪz/），辨識引擎只會挑其中一種拼法。
+   評分前先收集「文稿或辨識結果裡出現過所有格 's」的字根（office's → office）；比對時，字根 X 和 Xs／Xes 視為同一個字。
+   沒出現過所有格的字不受影響（office 對 offices 仍然算錯）。 */
+let SK_POSS = new Set();
+const SK_NOPOSS = new Set(['it', 'that', 'there', 'what', 'he', 'she', 'who', 'let', 'here', 'how', 'where']); // 這幾個的 's 是 is／us，skRaw 另外處理
+function skPossBuild(script, heard) {
+  const S = new Set();
+  [script, heard].forEach(t => { String(t || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\b([a-z]{2,})'s\b/g, (m, w) => { if (!SK_NOPOSS.has(w)) S.add(w); return m; }); });
+  SK_POSS = S;
+}
+/* 固定的常見同音字（只用在語音評分；測驗的非語音題完全不經過這裡）：
+   唸起來一樣、辨識引擎會隨機挑一種拼法。數字 2／4 也算進去（辨識常把 to／for 寫成數字，two／four 會被轉成 2／4）。 */
+const SK_HOMO0 = (() => { const m = {}; [['their', 'there'], ['to', 'too', '2'], ['for', '4'], ['by', 'buy', 'bye'], ['no', 'know'], ['write', 'right']].forEach(g => g.forEach(w => { m[w] = g[0]; })); return m; })();
+/* 縮寫要先展開成兩個字（it's → it is），但唸起來和 its／your／their／whose 一樣：
+   一邊有 its、另一邊是 it is，就把 it is 併成 its；一邊沒有 its 就不動（所以只念 it 還是只會扣 is 那一個字）。 */
+const SK_PAIR = { 'it is': 'its', 'you are': 'your', 'they are': 'their', 'who is': 'whose' };
+function skPairMerge(arr, own, other) {
+  const rep = new Set([...other].map(x => SK_HOMO0[x] || x)), A = [], O = own ? [] : null;
+  for (let i = 0; i < arr.length; i++) {
+    const p = i + 1 < arr.length ? SK_PAIR[arr[i] + ' ' + arr[i + 1]] : '';
+    if (p && rep.has(SK_HOMO0[p] || p)) { A.push(p); if (O) O.push(own[i].concat(own[i + 1])); i++; } else { A.push(arr[i]); if (O) O.push(own ? own[i] : null); }
+  }
+  return [A, O];
+}
 function skEq(h, t) {
   if (h === t) return true;
+  { const a = SK_HOMO0[h]; if (a !== undefined && a === SK_HOMO0[t]) return true; }
+  if (SK_POSS.size) { const a = h.length < t.length ? h : t, b = a === h ? t : h; if (SK_POSS.has(a) && (b === a + 's' || b === a + 'es')) return true; }
   const M = SK_HM; if (!M) return false;
   const a = M.get(h); return a !== undefined && a === M.get(t);
 }
@@ -233,7 +259,7 @@ function skDigRun(arr, own) { // 相鄰的純數字字合併；own（可省略�
 }
 /* sents：[{t}]；heard：辨識到的整段文字。回傳 {pct, sents:[{pct, words:[{w, ok}]}]} */
 function skCompare(sents, heard) {
-  skHomoBuild();
+  skHomoBuild(); skPossBuild(sents.map(q => q.t).join(' '), heard);
   const H = skToks(heard), T = [], own = [];
   const disp = sents.map(s => { // 說話者標籤的字 k＝[]：不參與比對，也不扣分
     const out = [];
@@ -250,6 +276,8 @@ function skCompare(sents, heard) {
   /* 連續的數字合併成一個字：1234 ＝ 1 2 3 4（one two three four）＝ 12 34（twelve thirty four）＝ 1,234；電話、房號、時間也一樣 */
   { const c = skDigRun(T, own), h = skDigRun(H);
     T.length = 0; c[0].forEach(t => T.push(t)); own.length = 0; c[1].forEach(o => own.push(o)); H.length = 0; h[0].forEach(t => H.push(t)); }
+  { const Hs0 = new Set(H), Ts0 = new Set(T), a = skPairMerge(T, own, Hs0), b = skPairMerge(H, null, Ts0); // its／it's、your／you're、their／they're、whose／who's
+    T.length = 0; a[0].forEach(t => T.push(t)); own.length = 0; a[1].forEach(o => own.push(o)); H.length = 0; b[0].forEach(t => H.push(t)); }
   /* 複合字：念出來／辨識出來可能是 email、e mail、e-mail；check-in、check in、checkin ——相鄰兩字黏起來剛好等於另一邊的某個字就視為同一個字 */
   const Ts = new Set(T), H2 = [];
   for (let i = 0; i < H.length; i++) {
@@ -498,7 +526,7 @@ function skLiveInit() {
 }
 function skLiveAlign(heard) {
   const L = SK.lv; if (!L) return;
-  skHomoBuild(); const T = L.T, n = T.length, W = 6, H = skDigRun(skToks(heard))[0], st = new Array(n).fill(0), hm = new Array(H.length).fill(0), hsi = new Array(H.length).fill(-1);
+  skHomoBuild(); skPossBuild(SK.sents.map(q => q.t).join(' '), heard); const T = L.T, n = T.length, W = 6, H = skDigRun(skToks(heard))[0], st = new Array(n).fill(0), hm = new Array(H.length).fill(0), hsi = new Array(H.length).fill(-1);
   let p = 0;
   for (let i = 0; i < H.length && p < n; i++) {
     let q = -1, adv = 1, hs = 1;
