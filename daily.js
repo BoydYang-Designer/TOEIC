@@ -222,13 +222,13 @@ function spHtml(id) {
   const ic = c => `<span class="text-xl md:text-base leading-none" aria-hidden="true">${c}</span>`;
   const tip = Sp.mode === 'audio' ? '音檔' : '語音合成';
   const font = typeof rdBarH === 'function' ? rdBarH() : '';
-  return `<div class="grid grid-cols-[1fr_1.25fr_1fr_1.2fr] gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
+  return `<div class="grid grid-cols-[1fr_1.2fr_1fr_1.45fr] gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
         <button id="sp-back" onclick="spBack()" ${!mine ? 'disabled' : ''} title="倒轉 4 秒（鍵盤 ←）" aria-label="倒轉 4 秒（鍵盤 ←）" class="${soft}">${ic('⏪')}<span>4 秒</span></button>
         <button id="sp-play" onclick="spToggle('${id}')" title="${mine ? tip : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing ? '⏸' : '▶')}<span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
         <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成連續播放）' : '目前：點句子後連續播放（點一下改成播完該句就暫停）'}" class="${line}">${ic(Sp.one ? '🔂' : '🔁')}<span>${Sp.one ? '單句' : '連播'}</span></button>
         <div class="flex flex-col gap-1 min-w-0 h-14">
           <select id="sp-speed" onchange="this.blur(); spSetSpeed(this.value)" aria-label="語速" title="語速" class="block min-w-0 w-full min-h-0 flex-1 basis-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-center cursor-pointer" style="text-align-last:center">${SP_SPEEDS.map(v => `<option value="${v}"${v === Sp.speed ? ' selected' : ''}>${v}×</option>`).join('')}</select>
-          ${font ? `<div class="flex flex-1 basis-0 min-h-0 gap-1 [&>*]:flex-1 [&>*]:min-w-0 [&>*]:h-full [&_div]:!flex [&_div]:!gap-1 [&_div]:!m-0 [&_button]:!flex-1 [&_button]:!h-full [&_button]:!min-h-0 [&_button]:!min-w-0 [&_button]:!px-0 [&_button]:!py-0">${font}</div>` : ''}
+          ${font ? `<div class="flex flex-1 basis-0 min-h-0 gap-1 [&>*]:flex-1 [&>*]:min-w-0 [&>*]:h-full [&>span]:!w-full [&>span]:!gap-0.5 [&_[data-rdlbl]]:!w-auto [&_[data-rdlbl]]:!px-0 [&_[data-rdlbl]]:shrink-0 [&_[data-rdlbl]]:!text-[0.625rem] [&_button]:!flex-1 [&_button]:!h-full [&_button]:!min-h-0 [&_button]:!min-w-0 [&_button]:!px-0 [&_button]:!py-0">${font}</div>` : ''}
         </div>
       </div>`;
 }
