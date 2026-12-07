@@ -3,7 +3,7 @@
    借用 quiz.js 的：QZ／QZ_PREF／QZ_PASS／qzHead／qzTabs／qzRecs／qzSaveR／qzRecMap／qzRecord／qzBucketOf／qzDistract／qzWhyWord／
                     qzExtras／qzArr／qzKey／qzRx／qzH／qzShuf／qzCap／qzStopAudio／qzTts／qzShowInfo
    借用 daily.js／notes.js 的：DATA／idOf／esc／card／btn／main／render／dnPri／dnLine／dnSm／dnChip／dnToast／vplay
-   借用 speak.js 的：splitSent／skBuild（句子清單，含 timing 起訖秒）／skWc／skCompare（逐字比對評分）／skPlay（原音一句）／skPlayPrep 相關／skWordsH／skDiffH／
+   借用 speak.js 的：splitSent／skBuild（句子清單，含 timing 起訖秒）／skWc／（逐字比對評分在 speechmatch.js：skScoreHeard／skCompare；同音字清單在 homophones.js）／skPlay（原音一句）／skPlayPrep 相關／skWordsH／skDiffH／
                     skPctCls／skMsg／skSR／skKeepOn／skKeepGet／skKeepFree／skReleaseAudio／skAudioSession／SK／SK_PASS（B、C 要有 speak.js 才能用）
    speak.js 有一處小改動：常駐麥克風的定時釋放（setInterval）多一個條件 !(qaNeedMic())，口說測驗進行中不要放掉。
 
@@ -297,7 +297,7 @@ function qaSay(i, sent) { // 🔊 單字（詳解的 mp3，沒有就機器發音
    不走 speak.js 的 SK 錄音流程（那套綁死「語音練習」頁，結束時會重畫那一頁）。這裡只用 SpeechRecognition：
    continuous＋interim；每次有新結果就重設「說完停頓 2.2 秒自動結束」；開始 9 秒沒聲音、或 45 秒上限也會結束。
    iPhone 需要常駐麥克風（skKeepOn）時，開始辨識後呼叫 skKeepGet（和 speak.js 同樣的順序：先 start、再要麥克風）。 */
-const QM = { st: 'idle', r: null, final: '', interim: '', err: '', tk: 0, cb: null, t1: null, t2: null, t3: null };
+const QM = { st: 'idle', r: null, final: '', interim: '', alts: [], lastAlts: [], lastHeard: '', err: '', tk: 0, cb: null, t1: null, t2: null, t3: null }; // alts＝每個定稿片段的候選（maxAlternatives＝5）；lastAlts／lastHeard＝剛結束那一次，給 qaScore 用
 const qmSupported = () => typeof skSR === 'function' && !!skSR();
 function qmTimers() { clearTimeout(QM.t1); clearTimeout(QM.t2); clearTimeout(QM.t3); QM.t1 = QM.t2 = QM.t3 = null; }
 function qmCancel() { QM.tk++; qmTimers(); const r = QM.r; QM.r = null; if (r) { r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) {} } QM.st = 'idle'; QM.cb = null; }
@@ -306,12 +306,12 @@ function qmStart(cb) { // cb(heard, err)；回傳 false＝沒辦法開始
   if (!SRc) { dnToast('這個瀏覽器不支援語音辨識（請用 Chrome、Edge 或 iPhone 的 Safari）'); return false; }
   qmCancel();
   try { if (typeof skAudioSession === 'function') skAudioSession('play-and-record'); if (typeof skReleaseAudio === 'function') skReleaseAudio(); } catch (e) {}
-  const tk = QM.tk; QM.st = 'rec'; QM.final = ''; QM.interim = ''; QM.err = ''; QM.cb = cb;
-  const r = new SRc(); QM.r = r; r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  const tk = QM.tk; QM.st = 'rec'; QM.final = ''; QM.interim = ''; QM.alts = []; QM.err = ''; QM.cb = cb;
+  const r = new SRc(); QM.r = r; r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 5; // 5 個候選：qaScore → skScoreHeard 在「只有一個定稿片段」時各算一次取最高分
   r.onresult = e => {
     if (tk !== QM.tk) return;
     let fin = '', itm = '';
-    for (let k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) fin += ' ' + e.results[k][0].transcript; else itm += ' ' + e.results[k][0].transcript; }
+    for (let k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) { fin += ' ' + e.results[k][0].transcript; QM.alts.push(Array.from(e.results[k]).map(a => a.transcript)); } else itm += ' ' + e.results[k][0].transcript; }
     if (fin.trim()) QM.final = (QM.final + ' ' + fin).trim();
     QM.interim = itm.trim();
     const el = document.getElementById('qa-heard'); if (el) el.textContent = (QM.final + ' ' + QM.interim).trim() || '…';
@@ -334,6 +334,7 @@ function qmFinish(tk) {
   if (tk !== QM.tk || QM.st === 'idle') return;
   const heard = (QM.final + ' ' + QM.interim).trim(), err = QM.err, cb = QM.cb, r = QM.r;
   qmTimers(); QM.r = null; QM.st = 'idle'; QM.cb = null; QM.tk++;
+  QM.lastAlts = QM.alts.slice(); QM.lastHeard = heard; // cb 裡呼叫 qaScore(t, heard) 時用得到（heard 一致才採用）
   if (r) { r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) {} }
   if (typeof cb === 'function') cb(heard, err);
 }
@@ -351,7 +352,8 @@ async function qmReset() { // 🔧 收不到聲音時：把辨識、音訊、常
 /* ---------- B、C 共用：句子清單、評分、原音 ---------- */
 const qaSents = x => skBuild(x).map((s, i) => Object.assign({ idx: i, wc: skWc(s.t) }, s)); // 和語音練習頁同一份句子（編號一致，剪裁微調也一樣）
 const qaSentKey = (aid, s) => `${aid}|ss|${qzH(s.t)}`; // 句子紀錄：B、C 共用
-function qaScore(t, heard) { const c = skCompare([{ t }], heard); return { pct: c.pct, words: c.sents[0].words, diff: c.diff, heard }; }
+/* 評分走 speechmatch.js 的 skScoreHeard（同音字等放寬規則、多候選都在那裡）；heard 與剛結束那一次辨識相同時，才帶入它的候選 */
+function qaScore(t, heard) { const b = skScoreHeard([{ t }], heard, QM.lastHeard === heard ? QM.lastAlts : null), c = b.c; return { pct: c.pct, words: c.sents[0].words, diff: c.diff, heard: b.h || heard }; }
 function qaRecSent(key, pct) { // 句子紀錄：沿用 qzRecord（≥ 通過分數算對），再多存 p＝最近一次分數、b＝最佳分數
   qzRecord({ key }, pct >= qaPassS());
   const r = qzRecs().find(v => v && v.id === key); if (r) { r.p = pct; r.b = Math.max(r.b || 0, pct); qzSaveR(); }

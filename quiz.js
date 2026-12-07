@@ -811,7 +811,7 @@ function qzAudit() { // 掃 DATA 的 extra_vocab（不含單字庫）；回傳�
 }
 const QZ_AI_TEXT = [
   '【TOEIC Daily Coach — 綜合測驗（quiz.js）修改說明】',
-  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 與原文句子播放借用它的函式）、daily.js、notes.js、daily.html、timing.js，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
+  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 與原文句子播放借用它的函式）、speechmatch.js 與 homophones.js（口說題的語音評分和同音字清單）、daily.js、notes.js、daily.html、timing.js，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
   '',
   '■ 單字測驗的項目（QZ_SECS）：🔤 單字、🎧 聽力（只用單字詳解內容出題，每題都有現成 mp3）、🗣️ 句子與搭配（sec＝sent；看中文說英文／聽例句選中文／排列句子／搭配詞配對，見下面「句子與搭配」那一條）。閱讀／文法的出題已移除；文章內容的出題改由「文章測驗」負責（見下一條）。',
   '■ 文章測驗（quizart.js，狀態物件 QA）：綜合測驗分「單字測驗」（quiz.js）與「文章測驗」（quizart.js）兩個分頁（QZ.part：word／art）；文章測驗再分 A／B／C 三種（QA.mode，存在 qzPrefV1）。A 文章克漏字：整篇文章（超過約 170 字依段落／句子分頁）隨機挖空單字／片語／詞形，來源是該篇 vocab＋extra_vocab，不足時補「別篇詳解的字剛好出現在這篇」；下方球標池＝答案＋約 50% 干擾字（取易混淆、詞形、同詞性，近義字不當干擾）；點空格→點球標填入，點已填的空格球標回池，交卷後逐空顯示對錯與詳解。B 口說挖空：整篇顯示，部分句子（一句最多一個空格）挖掉一個字或片語，點句子→🎤把整句念出來，語音辨識後用 speak.js 的 skCompare 逐字比對；空格題算對＝空格字念對且整句 ≥ 80%（SK_PASS）；有 💡 提示。C 跟讀：一次一句、隨機，🔊 用 skPlay 播 mp3 的那一句（最多 3 次）→🎤 跟讀→評分，可重念、可遮住文字。B、C 的句子清單用 speak.js 的 skBuild（和語音練習頁同一份）。選空格／選句子都依 沒考過 70／答錯（句子＝上次沒到 80）25／答對 5。紀錄與單字測驗同存 toeicQuizV1：A 空格鍵＝文章id|字|az|雜湊，B 空格鍵＝文章id|字|sb|雜湊，句子（B、C 共用）＝文章id|ss|句子雜湊（多存 p 最近分數、b 最佳分數）；一回總成績鍵＝A|文章id|時間（mode：az／sb／ss；不影響「✓ 已通過」）。B、C 的麥克風是 quizart.js 自己的小型辨識器（QM），不走 speak.js 的 SK 錄音流程；speak.js 的「常駐麥克風定時釋放」多了一個條件 !(qaNeedMic())，口說測驗進行中不放掉。借用 quiz.js 的 qzRecord／qzDistract／qzWhyWord／qzHead／qzTabs 等，所以 quizart.js 要在 quiz.js 之後載入，B／C 還需要 speak.js。',
@@ -820,7 +820,7 @@ const QZ_AI_TEXT = [
   '■ 單字測驗題型與題目鍵（key 後綴；key 不可改，改了舊紀錄會失效）：qzVocab＝英文解釋→單字(en)、中文→英文(zh)、例句克漏字(ex|)、詞形(fx|、fm|)、搭配詞(col|、vc)、多義(sn|)、衍生字(dv|)、近義字(sm|)、易混淆(cf|)、反義字(an|)、相關字(fa|)、詞性(pu|，pos_uses 每筆一題，選項固定 n./v./adj./adv.)、非直覺搭配(ci|，collocations.zh 含【非直覺】；干擾選項只取別的字的搭配意思)、同義改寫(pp)；qzListen＝聽詞形(lf|)、聽音辨字(ld|)、聽解釋選字(le)、聽搭配(lc|)（聽例句選中文 lz| 也在 qzListen 產生，但 sec＝sent，q.lis＝1 代表題幹只能聽）；qzArtSent＝原文克漏字(pc|)、原文字義(ps|)、聽原文選字(pl|)。grammar_note 目前只在解析顯示 💡，不出題。',
   '■ 句子與搭配、字族分類（qzDrill；不是選擇題）：q.mode＝mc（預設，選擇題）／sv／sw／cm／fc；qzRun 遇到非 mc 會交給 qzRunX。這些題沒有選項（opts＝[]、ans＝-1），正解文字放 q.ansT，作答中的狀態放 QZ.X，判完用 qzXFinish 記錄（口說題按「下一題」才記錄）。結果頁的錯題用 qzXAns 顯示。'+
   '例句來源 qzSentSrc：詳解的 examples、collocations、forms、senses、confusable、similar、family、derived 的 example（音檔後綴 _e／_c／_fx／_s／_cf／_sx／_mx／_dx）；同一句例句一回只出一題（base＝sn|句子雜湊，例句克漏字 ex|、聽詞形 lf|、聽例句選中文 lz|、sv、sw 共用）。'+
-  'sv 看中文說英文（鍵 sv|句子雜湊，sec＝sent，4 個字以上的例句）：顯示中文＋2–3 個提示字（目標詞＋1–2 個內容字，依句中順序，qzHints）；🎤 用 quizart.js 的 QM（qmStart／qmStop）＋ qaScore（skCompare）；算對＝整句 ≥ qaPassS()（80）且目標詞念對（qzSvScore）；可重說，按「下一題」才記錄最後一次；可「跳過」＝不記錄、不計入成績；設定頁可勾「不出口說題」（QZ.nomic，存在 qzPrefV1），瀏覽器不支援語音辨識時自動不出（qzNoMic／qzUse）。quizart.js 的 qaNeedMic 會多問 qzNeedMic，口說題進行中 speak.js 不放掉常駐麥克風。'+
+  'sv 看中文說英文（鍵 sv|句子雜湊，sec＝sent，4 個字以上的例句）：顯示中文＋2–3 個提示字（目標詞＋1–2 個內容字，依句中順序，qzHints）；🎤 用 quizart.js 的 QM（qmStart／qmStop）＋ qaScore（→ speechmatch.js 的 skScoreHeard／skCompare）；算對＝整句 ≥ qaPassS()（80）且目標詞念對（qzSvScore）；可重說，按「下一題」才記錄最後一次；可「跳過」＝不記錄、不計入成績；設定頁可勾「不出口說題」（QZ.nomic，存在 qzPrefV1），瀏覽器不支援語音辨識時自動不出（qzNoMic／qzUse）。quizart.js 的 qaNeedMic 會多問 qzNeedMic，口說題進行中 speak.js 不放掉常駐麥克風。'+
   'sw 中文排列句子（鍵 sw|句子雜湊，4–16 個字的例句；點球標排成句子，句尾標點固定；全部位置都對才算對）。cm 搭配詞配對（鍵 cm|雜湊；一個字的 collocations 依序每 3–5 組一題，少於 3 組不出；中文＝zh 去掉【非直覺】後面的註記，重複的中文不出；先點左邊英文再點右邊中文，全部配對正確才算對）。fc 字族分類（鍵 fc|雜湊，sec＝vocab；詞本身＋derived＋forms，3–6 個字、至少 2 種詞性，歸 n./v./adj./adv.，同拼法有多個詞性如 submitted v./adj.，選任一個都算對）。'+
   '這些題都以 q.w＝詳解字 lemma 歸類文章內／詳解延伸。',
   '■ AI 補寫的題目（方案 B，qzCustom）：程式自動出題做不到的「文法提醒／片語句型／句型類／重點說明」題，由 AI 寫成選擇題，存在獨立檔 quiz_items.json（不放在 daily.json；daily.js 的 boot 呼叫 qzLoadItems 讀入，檔案不存在也沒關係）。每題 {id, a, w, src, kind, stem, opts, ans, why}：a＝文章代號（w1d1）、w＝對應的詳解字（要等於 extra_vocab 的 text，文章內的範圍才抓得到）、src＝來源欄位（grammar_note／pattern／sentence／note，用來統計「這篇還有哪些沒出過題」）、kind＝題型標籤（文法／片語句型／句型／重點）、ans＝正解在 opts 的位置（從 0 算；網頁會自動打亂選項）。題目鍵＝文章id|字|qi|id，所以 id 不能改（改同一題請用同一個 id 覆蓋）。這些題和自動題混在同一個題池，歸在 🔤 單字，範圍依「w 這個字有沒有出現在文章裡」判斷：有＝📄 文章內，沒有＝🔍 詳解延伸。流程：本頁第 ③ 項「請 AI 補寫文法／片語題」複製提示詞（會排除已有題目的字，一批 5–20 個字）→ AI 回傳 w1d1_quiz.json → json_merge.py 選「綜合測驗題」合併進 quiz_items.json（會檢查格式，但無法檢查「答案是否唯一」）。',
@@ -836,7 +836,9 @@ const QZ_AI_TEXT = [
 const QZ_FILES = [
   ['quiz.js', '綜合測驗全部的出題、選題、記錄和畫面邏輯都在這裡，大部分修改只動這個檔。', 1, ['quiz.js']],
   ['quizart.js', '綜合測驗「文章測驗」（A 文章克漏字、B 口說挖空、C 跟讀）的出題、畫面、記錄、麥克風都在這裡；會借用 quiz.js 和 speak.js 的函式。單字測驗的口說題（sv）也借用這裡的麥克風辨識器 QM、qaScore、qaResH、qaPassS。', 1, ['quizart.js']],
-  ['speak.js', '文章測驗 B／C 借用它的句子清單（skBuild）、逐字評分（skCompare）、原音播放（skPlay）；另有一處小改動：常駐麥克風定時釋放要放行口說測驗（qaNeedMic）。', 1, ['speak.js']],
+  ['speak.js', '文章測驗 B／C 借用它的句子清單（skBuild）、原音播放（skPlay）；另有一處小改動：常駐麥克風定時釋放要放行口說測驗（qaNeedMic）。', 1, ['speak.js']],
+  ['speechmatch.js', '語音評分的唯一入口（skScoreHeard／skCompare／skEq：逐字比對、同音字、所有格、縮寫、數字、整點時間、多候選取最高分）。口說題的評分規則都在這裡；文章語音練習、單字念讀、單字練習頁共用同一份。', 1, ['speechmatch.js']],
+  ['homophones.js', '同音不同字清單（念出來一樣就判對）。新增同音字只改這個檔案。', 1, ['homophones.js']],
   ['daily.js', '綜合測驗有三個地方接在這裡：入口卡片（qzEntry）、頁面登記（quiz）、離開頁面時停止播放。', 1, ['daily.js']],
   ['notes.js', '裡面有 quiz.js 用到的 vplay（播 mp3）、dnKey、dnExtraOf 等函式，還有返回鍵對 quiz 頁的處理。', 1, ['notes.js']],
   ['daily.html', '要看 quiz.js 的載入順序。', 1, ['daily.html']],

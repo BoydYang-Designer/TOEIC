@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="style.css">
 <script src="tsl.js"></script>
 <script src="timing.js"></script>
+<script src="homophones.js"></script>
+<script src="speechmatch.js"></script>
 <script src="cloud-sync.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
@@ -121,7 +123,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
 async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-store'})).json()}catch(e){}
   if(!j){document.getElementById('sum').textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return}
-  ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
+  try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;
     const forms=(e.forms||[]).map(f=>f.w).filter(Boolean);
     const x={k,w:e.text,zh:e.zh,en:e.en||'',ipa:e.ipa||'',pos:e.pos||'',ex:(e.examples||[]).map((z,i)=>Object.assign({},typeof z==='string'?{en:z}:z,{suf:'_e'+(i+1)})).filter(z=>z.en),forms,wrong:[...(e.confusable||[]).map(c=>c.word),...(e.similar||[]).map(c=>c.phrase)].filter(Boolean),
@@ -181,34 +183,31 @@ function result(ok){if(done)return;done=true;const x=R.q[R.i],q=x.q;if(mode==='c
 function go(){const L=POOL.filter(x=>match(x)&&(okFor(x))).map(x=>({x,r:Math.random()})),f=ORD[ord][1];L.sort((a,b)=>f(a.x)-f(b.x)||a.r-b.r);
   R={q:L.slice(0,cnt||L.length).map(o=>o.x),i:0,ok:0,bad:[]};R.q.forEach(x=>{x._fix=false});shown=false;done=false;paint()}
 /* 聽讀：只開語音辨識（不同時錄音檔，避免手機搶麥克風）；辨識結束才評分 */
-let SRO=null,STOP=false;const tk=s=>norm(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+let SRO=null,STOP=false;
 function stopL(){STOP=true;if(SRO){const r=SRO;SRO=null;r.onresult=r.onend=r.onerror=null;try{r.abort()}catch(e){}}}
 /* 手動結束：辨識被瀏覽器因安靜而中斷時自動重開，累積你念的內容，直到你按「念完了」才評分 */
 function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,fb=document.getElementById('fb'),mic=document.getElementById('mic');
   if(SRO){STOP=true;try{SRO.stop()}catch(e){}return}if(done)return;
   if(!SR){fb.textContent='這個瀏覽器不支援語音辨識（iPhone 用 Safari、Android 用 Chrome）。';return}
   try{speechSynthesis.cancel()}catch(e){}
-  STOP=false;let acc='',cur='',err='',n=0;
-  const fin=()=>{SRO=null;mic.textContent='🎤 開始念';judge(acc)},bad=m=>{SRO=null;mic.textContent='🎤 開始念';fb.textContent=m};
-  const run=()=>{const r=SRO=new SR();cur='';r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
-    r.onresult=e=>{cur=Array.from(e.results).map(z=>z[0].transcript).join(' ');fb.textContent='聽到：'+(acc+' '+cur).trim()};
+  STOP=false;let acc='',cur='',err='',n=0,alts=[],curAlts=[];
+  const fin=()=>{SRO=null;mic.textContent='🎤 開始念';judge(acc,alts)},bad=m=>{SRO=null;mic.textContent='🎤 開始念';fb.textContent=m};
+  const run=()=>{const r=SRO=new SR();cur='';r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+    r.onresult=e=>{cur=Array.from(e.results).map(z=>z[0].transcript).join(' ');curAlts=Array.from(e.results).filter(z=>z.isFinal).map(z=>Array.from(z).map(a=>a.transcript));fb.textContent='聽到：'+(acc+' '+cur).trim()};
     r.onerror=e=>{err=e.error};
-    r.onend=()=>{if(SRO!==r)return;acc=(acc+' '+cur).trim();cur='';
+    r.onend=()=>{if(SRO!==r)return;acc=(acc+' '+cur).trim();cur='';alts=alts.concat(curAlts);curAlts=[];
       if(err==='not-allowed'||err==='service-not-allowed')return bad('麥克風被擋住了。請在瀏覽器設定允許這個網站使用麥克風。');
       if(STOP||n++>=30)return fin();
       setTimeout(()=>{if(SRO!==r)return;if(STOP)return fin();try{run()}catch(e){bad('語音辨識中斷了，請再按 🎤。')}},250)};
     try{r.start()}catch(e){bad('語音辨識沒有啟動，請稍等一下再按 🎤。')}};
   run();mic.textContent='⏹ 念完了';fb.textContent='聆聽中…念完整句後，按「念完了」才會評分'}
-function judge(heard){const x=R.q[R.i],T=tk(x.q.en),H=tk(heard),fb=document.getElementById('fb');
-  if(!H.length){fb.textContent='沒有聽到聲音。請靠近麥克風再念一次。';return}
-  const m=T.map(()=>0),L=Array.from({length:T.length+1},()=>new Array(H.length+1).fill(0));
-  for(let i=1;i<=T.length;i++)for(let j=1;j<=H.length;j++)L[i][j]=T[i-1]===H[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
-  for(let i=T.length,j=H.length;i>0&&j>0;){if(T[i-1]===H[j-1]){m[i-1]=1;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
-  const sc=Math.round(L[T.length][H.length]/T.length*100),ok=sc>=80;let p=0;
-  const html=x.q.en.split(/\s+/).map(w=>{const n=tk(w).length,good=n&&m.slice(p,p+n).every(Boolean);p+=n;return `<span class="${good?'text-emerald-600':'text-rose-500 font-semibold'}">${esc(w)}</span>`}).join(' ');
+function judge(heard,alts){const x=R.q[R.i],fb=document.getElementById('fb');
+  if(!skToks(heard).length){fb.textContent='沒有聽到聲音。請靠近麥克風再念一次。';return}
+  const b=skScoreHeard([{t:x.q.en}],heard,alts),c=b.c,sc=c.pct,ok=sc>=80; // 評分在 speechmatch.js（同音字、數字、縮寫等放寬規則；同音字清單在 homophones.js）
+  const html=c.sents[0].words.map(d=>`<span class="${d.ok?'text-emerald-600':'text-rose-500 font-semibold'}">${esc(d.w)}</span>`).join(' ');
   done=true;rec(x.k,ok);const q=P[x.k];q.say=q.say||{};q.sayT=Date.now();{const kk=pk(x.q.en);q.say[kk]=Math.max(q.say[kk]||0,sc)}save();x.sp=spOf(x);ok?R.ok++:R.bad.push(x);
   document.getElementById('tgt').classList.remove('blur-sm');document.getElementById('tgt').innerHTML=html;
-  fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(heard)}</p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
+  fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(b.h||heard)}</p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
 const adv=()=>{stopL();stopQ();if(R.dp&&R.dp.last[R.i]&&R.q[R.i])dpMark(R.q[R.i].k);if(R.q[R.i])R.q[R.i]._fix=false;R.i++;shown=false;done=false;paint()};
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='fst')st=e.target.value;else if(i==='fso')sort=e.target.value;else if(i==='ford')ord=e.target.value;else if(i==='fcnt')cnt=+e.target.value;else if(i==='fdir'){fdir=e.target.value==='en'?'en':'zh';try{localStorage.setItem('practiceFdirV1',fdir)}catch(err){}}else if(i==='fdpm'){DMODE=e.target.value;try{localStorage.setItem(DMK,DMODE)}catch(err){}}else if(i==='fdpth'){DPTH=+e.target.value;try{localStorage.setItem(DTK,DPTH)}catch(err){}if(!DP.done.length&&DP.rounds.length<=1){DP.rounds=[];dpSave()}}else if(i==='fart'){art=e.target.value;R=null}else return;paint()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

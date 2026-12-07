@@ -1,7 +1,8 @@
 /* pron.js — 發音練習（重寫版）：詳解／核心單字／生詞本／句型 裡每一個 🔊 旁邊都多一個 🎙，隨時可以練習、評分、記錄最高分
    依賴（執行時才用到）：daily.js 的 S／save／esc／find／cur／speak／spStop；notes.js 的 dnToast／dnAu；
                         speak.js 的 skLog／skSR／skKeepGet／skKeepFree／SkPcmRec／skPcmOk／skPlayBlob／skStopPlay／skReleaseAudio／skAudioSession／
-                                    skCompare／skStopAll／skWordsH／skDiffH／skPctCls／skMsg／skCtl／skSeg／skPermHelp／skLogText／skLogCopy／skLogClear
+                                    skStopAll／skWordsH／skDiffH／skPctCls／skMsg／skCtl／skSeg／skPermHelp／skLogText／skLogCopy／skLogClear
+                         speechmatch.js 的 skScoreCands（評分；同音字清單在 homophones.js）
    載入順序：放在 daily.js 之後（daily.html 已加）。
    紀錄：S.pron[文字] = { b：最高分, n：練習次數, l：最近一次, t：時間 }（文字轉小寫、空白合併；同一個字不論在哪一篇都共用同一筆）
 
@@ -339,6 +340,8 @@ const PR_FILES = [
   { id: 'same', nm: () => '🔁 同字的所有資料', ds: '所有文章裡同一個字的條目（含詞形變化）。處理「同字不同發音／詞性／詞義」時給，AI 才看得到全部用法。', get: async () => prFSame() },
   { id: 'spec', nm: () => '📐 daily.json 的 _spec', ds: '文章與題目（items）的欄位格式與生成規則。改文稿、單字表、題目時給；詳解欄位規則請給上面的「詳解修改規則」。', get: prFSpec },
   { g: '程式（改詳解畫面／功能）', id: 'notes', nm: () => 'notes.js', ds: '詳解頁的畫面與資料處理（顯示哪些區塊、🔊 播放 vplay、🔧 音檔修復、重整提示詞、入庫）。', get: () => prFFetch('notes.js') },
+  { id: 'speechmatch', nm: () => 'speechmatch.js', ds: '語音評分的唯一入口（逐字比對、同音字／所有格／縮寫／數字／整點時間的放寬、多候選取最高分）。改評分規則時給；文章練習、測驗口說、單字念讀、單字練習頁都共用它。', get: () => prFFetch('speechmatch.js') },
+  { id: 'homophones', nm: () => 'homophones.js', ds: '同音不同字清單（念出來一樣就判對）。新增同音字只改這個檔案。', get: () => prFFetch('homophones.js') },
   { id: 'hetero', nm: () => 'hetero.js', ds: '同字不同音（名詞／動詞念法不同）：偵測、🔊 專屬音檔、標題下的念法一覽。', get: () => prFFetch('hetero.js') },
   { id: 'pron', nm: () => 'pron.js', ds: '🎙 發音練習視窗、分數與播放次數的顏色、快捷鍵、本「📦 資料」面板。', get: () => prFFetch('pron.js') },
   { id: 'css', nm: () => 'style.css', ds: '詳解頁樣式（按鈕大小、顏色條、行距）。', get: () => prFFetch('style.css') },
@@ -975,9 +978,7 @@ function prFinish() {
   if (!PR.cands.length && PR.err) { PR.res = null; prRender(); return; } // 出錯就只顯示錯誤，不要再多一行「沒辨識到聲音」
   prScore(true); prRender();
 }
-/* 語音辨識常把「ten o'clock」聽寫成 10:00（整點時間）。比對前還原成 10 o'clock，免得被判錯。
-   只處理整點 h:00；10:30 之類不動（原文若寫 10:30，辨識結果也是 10:30，本來就對得上）。 */
-const prFixHeard = h => String(h == null ? '' : h).replace(/\b(\d{1,2}):00(?!\d)(?!\s*[ap]\.?m\b)/gi, "$1 o'clock");
+/* 整點時間（ten o'clock ↔ 10:00）的還原、同音字等放寬規則：都在 speechmatch.js（skFixHeard／skEq），這裡不另寫。 */
 function prConfH(r) { // 辨識信心（瀏覽器語音辨識給的 confidence）：只顯示，不影響分數與最高分紀錄
   const f = v => typeof v === 'number' && v > 0 ? Math.round(v * 100) : 0, a = f(r.conf), t = f(r.topConf), bits = [];
   if (a) bits.push('辨識信心 <b class="' + (a < 60 ? 'text-amber-600 dark:text-amber-400' : '') + '">' + a + '%</b>' + (a < 60 ? '（引擎不太確定，可能沒念清楚）' : ''));
@@ -987,8 +988,7 @@ function prConfH(r) { // 辨識信心（瀏覽器語音辨識給的 confidence�
 }
 function prScore(record) {
   if (!PR.cands || !PR.cands.length) { PR.res = { none: true }; return; }
-  let best = null;
-  PR.cands.map(prFixHeard).forEach((h, i) => { const c = skCompare([{ t: PR.text }], h); if (!best || c.pct > best.c.pct) best = { h, c, i }; });
+  const best = skScoreCands([{ t: PR.text }], PR.cands); // speechmatch.js：每個候選各算一次取最高分（含整點時間還原、同音字放寬）；best＝{h, c, i}
   const cf = PR.candCf || [];
   PR.res = { heard: best.h, pct: best.c.pct, words: best.c.sents[0].words, diff: best.c.diff, conf: cf[best.i], alt: best.i, top: PR.cands[0], topConf: cf[0] }; // conf＝採用那個候選的辨識信心；alt＞0＝分數取的不是引擎第一選
   if (record) { PR.nb = prRecord(PR.key, best.c.pct); prRefreshBadges(); if (PR.nb) { try { dnToast('🏆 新的最高分 ' + best.c.pct + '%'); } catch (e) {} } }
