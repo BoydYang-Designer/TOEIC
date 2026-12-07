@@ -1,0 +1,293 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "revolve",
+      "type": "word",
+      "ipa": "/rɪˈvɑːlv/",
+      "pos": "v.",
+      "zh": "圍繞…轉動；以…為中心",
+      "en": "to move in a circle around something, or to have something as the main topic",
+      "note": "這篇文章沒有直接用到這個字，但新會議時間正是「圍繞」新加坡同事的時差而調整。商務上常用 revolve around 表示「以…為主軸」，語氣中性偏正式。",
+      "grammar_note": "revolve 是不及物動詞，後面要接介系詞 around 再接名詞或 V-ing，不能直接接受詞，也不用被動語態。",
+      "forms": [
+        {
+          "w": "revolves",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "圍繞；以…為中心",
+          "ipa": "/rɪˈvɑːlvz/",
+          "example": {
+            "en": "The weekly meeting revolves around the new marketing plan.",
+            "zh": "每週會議以新的行銷計畫為主軸。"
+          }
+        },
+        {
+          "w": "revolved",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "圍繞；以…為中心",
+          "ipa": "/rɪˈvɑːlvd/",
+          "example": {
+            "en": "Our discussion revolved around the budget for next year.",
+            "zh": "我們的討論圍繞著明年的預算。"
+          }
+        },
+        {
+          "w": "revolving",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "圍繞；以…為中心",
+          "ipa": "/rɪˈvɑːlvɪŋ/",
+          "example": {
+            "en": "Our plans are revolving around the client's new request this week.",
+            "zh": "我們本週的計畫都圍繞著客戶的新要求。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "revolve around",
+          "zh": "以…為中心、圍繞【正式・商業】",
+          "example": {
+            "en": "Everything in this project revolves around the client's deadline.",
+            "zh": "這個專案的一切都圍繞著客戶的截止日。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "revolve around the sun",
+          "zh": "繞著太陽轉【正式】",
+          "example": {
+            "en": "It takes one year for Earth to revolve around the sun.",
+            "zh": "地球繞太陽轉一圈需要一年。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "the world revolves around",
+          "zh": "以…為世界的中心，指某人自私、只顧自己【口語・非直覺：字面是「世界繞著他轉」，實際在批評人太自我中心】",
+          "example": {
+            "en": "He acts as if the world revolves around his schedule.",
+            "zh": "他表現得好像全世界都該配合他的行程。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "a revolving door",
+          "zh": "旋轉門；人員進進出出的情況【口語・非直覺：不只是旋轉門，也指員工不斷離職又補人】",
+          "example": {
+            "en": "The sales team has become a revolving door lately.",
+            "zh": "業務團隊最近人員不斷進進出出。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "revolving credit",
+          "zh": "循環信用額度【商業】",
+          "example": {
+            "en": "The company uses revolving credit to manage its cash flow.",
+            "zh": "公司用循環信用額度來管理現金流。"
+          },
+          "cefr": "C2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Our weekly meeting revolves around sales results and new goals.",
+          "zh": "我們的每週會議以銷售成績與新目標為主軸。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Most questions in this e-mail revolve around the new meeting time.",
+          "zh": "這封電子郵件裡大部分問題都圍繞著新的會議時間。"
+        },
+        {
+          "tag": "簡報",
+          "en": "The presentation will revolve around three main ideas.",
+          "zh": "這場簡報會圍繞三個主要想法。"
+        },
+        {
+          "tag": "排程",
+          "en": "The new schedule revolves around the Singapore office's working hours.",
+          "zh": "新的時程是以新加坡辦公室的上班時間為中心。"
+        },
+        {
+          "tag": "設備",
+          "en": "The large wheel revolves slowly when the machine starts.",
+          "zh": "機器啟動時，那個大輪子會慢慢轉動。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "rotate",
+          "ipa": "/ˈroʊteɪt/",
+          "diff": "rotate 是繞自己的軸轉，也可指輪流；revolve 是繞著另一個中心轉，或以某主題為中心。",
+          "zh": "旋轉；輪流",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "Staff rotate between desks each month to share the workload.",
+            "zh": "員工每個月輪流換座位以分攤工作量。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "word": "involve",
+          "ipa": "/ɪnˈvɑːlv/",
+          "diff": "involve 是「涉及、包含」；revolve 是「圍繞、轉動」，只差一個字母，字尾也相同。",
+          "zh": "涉及；包含",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "usage": "involve 是及物動詞，後面直接接受詞或 V-ing；revolve 一定要加 around 才接受詞。",
+          "example": {
+            "en": "This job involves traveling to the Singapore office each month.",
+            "zh": "這份工作需要每個月到新加坡辦公室出差。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "word": "evolve",
+          "ipa": "/ɪˈvɑːlv/",
+          "diff": "evolve 是逐漸演變發展；revolve 是繞著轉或以…為中心，兩者拼法與發音都很像。",
+          "zh": "逐漸演變；發展",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Our marketing plan has evolved over the past five years.",
+            "zh": "我們的行銷計畫在過去五年逐步演變。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "center on",
+          "diff": "意思接近 revolve around，指討論或計畫以某個重點為主；語氣更直接，常和 discussion、plan 搭配。",
+          "zh": "以…為重點；集中在…",
+          "example": {
+            "en": "The discussion will center on next quarter's marketing goals.",
+            "zh": "討論將以下一季的行銷目標為重點。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "focus on",
+          "diff": "focus on 強調把注意力放在某事上，不一定表示「以它為主軸」，在口語與書信中都很常見。",
+          "zh": "專注於；聚焦在…",
+          "example": {
+            "en": "The meeting will focus on the new product launch.",
+            "zh": "這場會議將聚焦在新產品上市。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "family": [
+        {
+          "w": "orbit",
+          "pos": "n.",
+          "zh": "軌道",
+          "ipa": "/ˈɔːrbɪt/",
+          "example": {
+            "en": "The satellite's orbit around the Earth takes ninety minutes.",
+            "zh": "這顆衛星繞地球的軌道一圈要九十分鐘。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "w": "spin",
+          "pos": "v.",
+          "zh": "旋轉",
+          "ipa": "/spɪn/",
+          "example": {
+            "en": "The machine spins at high speed during the test.",
+            "zh": "測試時機器會高速旋轉。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "circle",
+          "pos": "v.",
+          "zh": "圈起來；繞圈",
+          "ipa": "/ˈsɜːrkəl/",
+          "example": {
+            "en": "Please circle the new meeting time on your schedule.",
+            "zh": "請在你的行程表上圈出新的會議時間。"
+          },
+          "cefr": "A2"
+        }
+      ],
+      "derived": [
+        {
+          "w": "revolution",
+          "pos": "n.",
+          "zh": "革命；重大變革",
+          "ipa": "/ˌrevəˈluːʃən/",
+          "link": "revolve 的詞幹 + -ion，變成名詞，像 action、decision；轉了一整圈，就是大改變",
+          "example": {
+            "en": "The internet caused a revolution in how we do business.",
+            "zh": "網路徹底改變了我們做生意的方式。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "revolutionary",
+          "pos": "adj.",
+          "zh": "革命性的；創新的",
+          "ipa": "/ˌrevəˈluːʃəneri/",
+          "link": "revolution + -ary，變成形容詞「有…性質的」，像 necessary、temporary",
+          "example": {
+            "en": "The company released a revolutionary product last month.",
+            "zh": "公司上個月推出了一款革命性的產品。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "w": "revolutionize",
+          "pos": "v.",
+          "zh": "徹底改變",
+          "ipa": "/ˌrevəˈluːʃənaɪz/",
+          "link": "revolution + -ize，「使變成…」，像 organize、realize",
+          "example": {
+            "en": "This software will revolutionize how we manage our schedules.",
+            "zh": "這套軟體將徹底改變我們管理行程的方式。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈvɑːlv/",
+          "zh": "以…為中心、主題是",
+          "en": "to have something as the main topic or concern",
+          "distinguish": "主詞是會議、計畫、討論等抽象事物，around 後面接主題時，就是這個比喻義。",
+          "example": {
+            "en": "Our new sales plan revolves around customer feedback.",
+            "zh": "我們的新銷售計畫以客戶意見為核心。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈvɑːlv/",
+          "zh": "圍繞…轉動",
+          "en": "to move in a circle around a point or an object",
+          "distinguish": "主詞是行星、輪子等實體物件，描述真實的轉動時，就是這個本義。",
+          "example": {
+            "en": "The planets revolve around the sun in fixed paths.",
+            "zh": "行星沿著固定的軌道繞著太陽轉。"
+          }
+        }
+      ],
+      "cefr": "C1"
+    }
+  ]
+}
