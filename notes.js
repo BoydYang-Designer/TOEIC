@@ -641,7 +641,7 @@ function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致
       ${body}
     </div>
     <div class="flex gap-2 mt-3">
-      ${e ? `<button onclick="dnOpenMark('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>` : ''}
+      ${e ? (typeof wqBtn === 'function' && dnArt(m.qid) ? wqBtn(dnArt(m.qid), m.text, m.type, `${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800`, `<button onclick="dnOpenMark('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>`) : `<button onclick="dnOpenMark('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>`) : ''}
       ${e ? '' : `<button onclick="dnMarkMenu('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">備註／類型／刪除</button>`}${m.own ? `<button onclick="dnDelMark2('${m.id}')" class="${btn} text-xs text-rose-500 border border-slate-200 dark:border-slate-800">移除</button>` : ''}
     </div>
   </div>`;

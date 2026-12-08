@@ -1284,7 +1284,7 @@ function dyVocabCard(x, v, i) {
       <p class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(v.zh)}</p>
       <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">搭配詞：${esc(v.col)}</p>${dyMulti(x, v)}
     </div>
-    <button onclick="dnOpenVocab(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>
+    ${typeof wqBtn === 'function' ? wqBtn(x, v.word, '', `${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800`, `<button onclick="dnOpenVocab(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>`) : `<button onclick="dnOpenVocab(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>`}
     <button onclick="toggleSave('${k}')" class="${btn} mt-2 text-xs w-full border border-slate-200 dark:border-slate-800 ${S.saved[k] ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950 dark:text-amber-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}">${S.saved[k] ? '★ 已加入生詞本' : '☆ 收藏單字'}</button>
   </div>`;
 }
@@ -1296,7 +1296,7 @@ function dyPPCard(x, p, i) {
     </div>
     <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(p.meaning)}</p>
     <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">${esc(p.usage)}</p>
-    <button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>
+    ${typeof wqBtn === 'function' ? wqBtn(x, p.phrase, 'sentence', `${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800`, `<button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>`) : `<button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>`}
   </div>`;
 }
 function dyLibItems(x) {

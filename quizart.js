@@ -122,8 +122,11 @@ const qaLow = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; 
 function qaDs(x, o) { // 干擾字
   const e = o.lex.e, surf = o.surf, ph = /\s/.test(surf), low = surf.toLowerCase(), T = e.text, sw = a => qzArr(a).map(v => v && (v.word || v.phrase || v.w)).filter(Boolean);
   const isForm = !ph && low !== T.toLowerCase();
-  const pref = (isForm ? [T].concat(sw(e.forms), sw(e.derived)) : sw(e.confusable)).filter(s => s.toLowerCase() !== low && /\s/.test(s) === ph);
-  return qzDistract(x, surf, e.pos || '', ph ? 'phrase' : 'word', 6, pref, isForm ? [] : sw(e.similar)).filter(s => QA_OK.test(s)).slice(0, 3); // 全題庫的字池裡有「annual / annually」這種寫法，不能當球標
+  /* 易混淆字只收 spell／sound（長得像、念起來像）；kind 是 meaning／antonym／沒寫的，放進句子也可能通順 → 不當干擾（和 quiz.js 例句克漏字一致）。confusable 單筆加 cloze:false 可手動排除 */
+  const cfLook = o => o && o.cloze !== false && qzArr(o.kind).some(k => k === 'spell' || k === 'sound'), cfName = o => o && (o.word || o.phrase || o.w);
+  const cfOk = qzArr(e.confusable).filter(cfLook).map(cfName).filter(Boolean), cfNo = qzArr(e.confusable).filter(o => o && !cfLook(o)).map(cfName).filter(Boolean);
+  const pref = (isForm ? [T].concat(sw(e.forms), sw(e.derived)) : cfOk).filter(s => s.toLowerCase() !== low && /\s/.test(s) === ph);
+  return qzDistract(x, surf, e.pos || '', ph ? 'phrase' : 'word', 6, pref, isForm ? [] : sw(e.similar).concat(cfNo)).filter(s => QA_OK.test(s)).slice(0, 3); // 全題庫的字池裡有「annual / annually」這種寫法，不能當球標
 }
 
 /* ---------- 做出每一頁 ---------- */
@@ -282,10 +285,12 @@ function qaNext() {
 }
 function qaFinish() {
   const aid = QA.a, t = Date.now(), n = QA.res.length, ok = QA.res.filter(r => r.ok).length, mode = QA_MC[QA.mode], L = qzRecs();
+  if (!QZ.demo) { // 🧭 題型總覽的試測不寫紀錄
   L.push({ id: 'A|' + aid + '|' + t, a: aid, n, ok, t, mode });
-  const drop = new Set(L.filter(r => r && String(r.id).startsWith('A|' + aid + '|') && (r.mode || 'az') === mode).sort((p, q) => q.t - p.t).slice(30).map(r => r.id)); // 每篇每種只留最近 30 回
-  if (drop.size) { const keep = L.filter(r => !drop.has(r && r.id)); L.length = 0; keep.forEach(r => L.push(r)); }
-  qzSaveR(); QA.st = 'result'; qmCancel(); qzStopAudio(); qaRender(); window.scrollTo({ top: 0 });
+    const drop = new Set(L.filter(r => r && String(r.id).startsWith('A|' + aid + '|') && (r.mode || 'az') === mode).sort((p, q) => q.t - p.t).slice(30).map(r => r.id)); // 每篇每種只留最近 30 回
+    if (drop.size) { const keep = L.filter(r => !drop.has(r && r.id)); L.length = 0; keep.forEach(r => L.push(r)); }
+  qzSaveR(); }
+  QA.st = 'result'; qmCancel(); qzStopAudio(); qaRender(); window.scrollTo({ top: 0 });
 }
 function qaSay(i, sent) { // 🔊 單字（詳解的 mp3，沒有就機器發音）／🗣 這一句（機器發音）
   const P = QA.pages[QA.pi], b = P && P.blanks[i]; if (!b) return; qzStopAudio();
