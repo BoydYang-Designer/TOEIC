@@ -1,0 +1,926 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "mentality",
+      "type": "word",
+      "cefr": "B2+",
+      "ipa": "/menˈtæləti/",
+      "pos": "n.",
+      "zh": "心態；思維方式",
+      "en": "a way of thinking that a person or group usually has",
+      "note": "指一個人或團體固有的思考模式，常搭配形容詞，如 team mentality、short-term mentality。在職場與管理文章裡，多用來批評或描述組織文化，語感比 attitude 更「根深蒂固」。",
+      "grammar_note": "mentality 是可數名詞，單數前要加冠詞或所有格：\n✓ He has a winning mentality.\n✗ He has winning mentality.（單數可數名詞前缺 a）",
+      "forms": [
+        {
+          "w": "mentalities",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "心態（複數）",
+          "ipa": "/menˈtælətiz/",
+          "example": { "en": "The two teams have very different mentalities about risk.", "zh": "這兩個團隊對風險的心態非常不同。" }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "team mentality",
+          "cefr": "B2",
+          "zh": "團隊心態；團隊精神【商業】",
+          "example": { "en": "A strong team mentality helped us finish the project early.", "zh": "強烈的團隊心態幫助我們提早完成專案。" }
+        },
+        {
+          "phrase": "winning mentality",
+          "cefr": "B2+",
+          "zh": "致勝心態【商業・口語】",
+          "example": { "en": "Our sales director has a real winning mentality.", "zh": "我們的業務總監有真正的致勝心態。" }
+        },
+        {
+          "phrase": "short-term mentality",
+          "cefr": "B2+",
+          "zh": "短視近利的心態【商業】",
+          "example": { "en": "A short-term mentality can hurt the company's long-term growth.", "zh": "短視近利的心態會傷害公司的長期成長。" }
+        },
+        {
+          "phrase": "change the mentality",
+          "cefr": "B2+",
+          "zh": "改變心態【正式】",
+          "example": { "en": "It is hard to change the mentality of the whole department.", "zh": "要改變整個部門的心態很困難。" }
+        },
+        {
+          "phrase": "herd mentality",
+          "cefr": "C1",
+          "zh": "從眾心理【口語・非直覺：herd 是「牛羊群」，指人像動物一樣跟著大家做】",
+          "example": { "en": "Herd mentality often drives investors to buy at the wrong time.", "zh": "從眾心理常讓投資人在錯誤的時機買進。" }
+        },
+        {
+          "phrase": "us-versus-them mentality",
+          "cefr": "C1",
+          "zh": "「我們對他們」的對立心態【口語】",
+          "example": { "en": "An us-versus-them mentality makes cooperation between departments difficult.", "zh": "對立心態讓部門之間難以合作。" }
+        }
+      ],
+      "examples": [
+        { "tag": "管理", "en": "The new manager wants to build a customer-first mentality.", "zh": "新經理想建立以客戶為先的思維。" },
+        { "tag": "會議", "en": "We need a different mentality if we want to enter this market.", "zh": "若想進入這個市場，我們需要不同的思維。" },
+        { "tag": "招聘", "en": "We look for people with a positive, problem-solving mentality.", "zh": "我們尋找有正向、解決問題心態的人。" }
+      ],
+      "confusable": [
+        {
+          "word": "attitude",
+          "ipa": "/ˈætɪtuːd/",
+          "cefr": "B1",
+          "diff": "attitude 是對某事的態度，比較個別、容易改變；mentality 是長期形成的整體思維方式。",
+          "zh": "態度",
+          "kind": ["meaning"],
+          "example": { "en": "Her positive attitude made the whole team feel better.", "zh": "她正面的態度讓整個團隊心情變好。" }
+        },
+        {
+          "word": "morality",
+          "ipa": "/məˈræləti/",
+          "cefr": "B2",
+          "diff": "字尾 -ality 與重音位置相近，但 morality 是「道德」。",
+          "zh": "道德",
+          "kind": ["sound", "spell"],
+          "example": { "en": "The article asks whether the ad has a problem of morality.", "zh": "這篇文章質疑這則廣告是否有道德問題。" }
+        }
+      ],
+      "similar": [
+        {
+          "word": "mindset",
+          "ipa": "/ˈmaɪndset/",
+          "cefr": "B2+",
+          "diff": "意思幾乎相同，mindset 更常用在個人成長、管理類文章，口氣較正面。",
+          "zh": "思維模式",
+          "example": { "en": "A growth mindset helps staff learn new skills faster.", "zh": "成長型思維幫助員工更快學會新技能。" }
+        },
+        {
+          "phrase": "way of thinking",
+          "cefr": "B1",
+          "diff": "較口語、簡單，意思相同但沒有 mentality 那麼固定的感覺。",
+          "zh": "思考方式",
+          "example": { "en": "Younger managers often have a new way of thinking.", "zh": "年輕的經理常有新的思考方式。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "outlook",
+          "pos": "n.",
+          "zh": "看法；前景",
+          "ipa": "/ˈaʊtlʊk/",
+          "cefr": "B2",
+          "example": { "en": "She has a positive outlook on the company's future.", "zh": "她對公司的未來抱持正面看法。" }
+        },
+        {
+          "w": "perspective",
+          "pos": "n.",
+          "zh": "觀點；角度",
+          "ipa": "/pərˈspektɪv/",
+          "cefr": "B2",
+          "example": { "en": "From a customer's perspective, the price is too high.", "zh": "從客戶的角度來看，價格太高了。" }
+        },
+        {
+          "w": "culture",
+          "pos": "n.",
+          "zh": "（企業）文化",
+          "ipa": "/ˈkʌltʃər/",
+          "cefr": "B1",
+          "example": { "en": "The company culture encourages open and honest discussion.", "zh": "公司文化鼓勵開放且誠實的討論。" }
+        }
+      ],
+      "derived": [
+        {
+          "w": "mental",
+          "pos": "adj.",
+          "zh": "心理的；精神的",
+          "ipa": "/ˈmentl/",
+          "cefr": "B1+",
+          "link": "ment- 與 mind（心智）相關，mentality 是 mental + -ity，變成名詞「心態」，像 reality、quality",
+          "example": { "en": "Long hours can affect your mental health.", "zh": "長時間工作可能影響你的心理健康。" }
+        },
+        {
+          "w": "mentally",
+          "pos": "adv.",
+          "zh": "在心理上；在腦中",
+          "ipa": "/ˈmentəli/",
+          "cefr": "B2",
+          "link": "mental + -ly，副詞字尾，像 quickly、carefully",
+          "example": { "en": "Please prepare mentally for a busy week ahead.", "zh": "請在心理上為忙碌的一週做好準備。" }
+        }
+      ],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "revolving door",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "旋轉門；（人員）進進出出的人事流動",
+      "en": "a door that turns around, or a situation where people keep coming and going",
+      "note": "字面是大樓入口的旋轉門；商務上常比喻員工不斷離職又補人，像 a revolving door of managers。也可指機構與政府之間人員來回轉職。語感偏批評，說明人事不穩定。",
+      "pattern": "a revolving door of + 複數N",
+      "grammar_note": "比喻用法通常寫成 a revolving door of + 複數名詞，表示一批批進出的人或事：\n✓ The team has a revolving door of managers.\n✗ The team has a revolving door managers.（缺 of）\n\n字面意思「旋轉門」是可數名詞，單數前要加 a / the：\n✓ Please use the revolving door at the main entrance.\n✗ Please use revolving door at the main entrance.（缺冠詞）",
+      "examples": [
+        { "tag": "人事", "en": "The sales team has become a revolving door of new hires.", "zh": "業務團隊變成新進員工不斷進進出出。" },
+        { "tag": "新聞", "en": "Reporters described the department as a revolving door for top leaders.", "zh": "記者形容這個部門是高層主管來來去去的旋轉門。" },
+        { "tag": "辦公大樓", "en": "Visitors must walk through the revolving door to reach the lobby.", "zh": "訪客必須穿過旋轉門才能進入大廳。" }
+      ],
+      "similar": [
+        {
+          "phrase": "high turnover",
+          "cefr": "B2",
+          "diff": "正式的人資用語，只說「離職率高」，沒有 revolving door 那種不斷進出的畫面感。",
+          "zh": "高離職率",
+          "example": { "en": "High turnover is costing the company a lot of money.", "zh": "高離職率讓公司花了很多錢。" }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "swing door",
+          "cefr": "B2",
+          "diff": "swing door 是用手推開、會自己彈回來的門；revolving door 是繞圓心旋轉的門。",
+          "zh": "彈簧門；雙向門",
+          "kind": ["meaning"],
+          "example": { "en": "The kitchen staff push through the swing door many times a day.", "zh": "廚房人員每天推開這扇彈簧門很多次。" }
+        }
+      ]
+    },
+    {
+      "text": "revolving credit",
+      "type": "phrase",
+      "cefr": "B2+",
+      "zh": "循環信用；循環額度",
+      "en": "a loan where you can borrow money again after you pay it back",
+      "note": "金融與銀行用語，信用卡就是典型的循環信用：還款後額度恢復，可以再使用。企業也常和銀行申請 revolving credit facility（循環信用額度）作為營運資金。語氣正式。",
+      "pattern": "revolving credit + facility / line / account",
+      "grammar_note": "revolving credit 本身是不可數名詞，不加 a：\n✓ Revolving credit gives small firms flexible cash.\n✗ A revolving credit gives small firms flexible cash.（credit 不可數）\n\n要說「一筆額度」時，後面加可數名詞 facility 或 line：\n✓ The firm opened a revolving credit facility.\n✗ The firm opened a revolving credit.（缺可數名詞）",
+      "examples": [
+        { "tag": "銀行", "en": "The bank offered us a revolving credit line of one million dollars.", "zh": "銀行提供我們一百萬元的循環信用額度。" },
+        { "tag": "財務", "en": "Credit cards are a common kind of revolving credit.", "zh": "信用卡是常見的一種循環信用。" },
+        { "tag": "會議", "en": "We use revolving credit to cover short-term cash needs.", "zh": "我們用循環信用來應付短期現金需求。" }
+      ],
+      "similar": [
+        {
+          "phrase": "line of credit",
+          "cefr": "B2",
+          "diff": "指銀行給的信用額度，常與 revolving credit 通用；line of credit 不一定都能循環使用。",
+          "zh": "信用額度",
+          "example": { "en": "We applied for a line of credit to buy more stock.", "zh": "我們申請信用額度來購買更多存貨。" }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "installment loan",
+          "cefr": "B2+",
+          "diff": "分期貸款是一次借足，按期還清後就結束；revolving credit 還款後額度可再用。",
+          "zh": "分期貸款",
+          "kind": ["antonym", "meaning"],
+          "example": { "en": "He paid for the new car with an installment loan.", "zh": "他用分期貸款買了新車。" }
+        }
+      ]
+    },
+    {
+      "text": "workload",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ˈwɜːrkloʊd/",
+      "pos": "n.",
+      "zh": "工作量",
+      "en": "the amount of work that a person or group has to do",
+      "note": "多益職場情境常見，談論加班、人力不足或分配任務時使用。常搭配 heavy、manageable 這類形容詞，以及 reduce、share、manage 等動詞。",
+      "grammar_note": "workload 指工作量，形容多用 heavy / large / manageable，不用 many：\n✓ She has a heavy workload this month.\n✗ She has many workload this month.（many 用於複數可數名詞）\n\n講「某個人的」工作量時，常用 workload 而不是 work：\n✓ reduce her workload\n✗ reduce her works（work 作「工作」是不可數，不加 s）",
+      "forms": [
+        {
+          "w": "workloads",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "工作量（複數）",
+          "ipa": "/ˈwɜːrkloʊdz/",
+          "example": { "en": "Managers should compare the workloads of all team members.", "zh": "主管應該比較所有團隊成員的工作量。" }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "heavy workload",
+          "cefr": "B1+",
+          "zh": "繁重的工作量【商業】",
+          "example": { "en": "Her heavy workload leaves little time for lunch.", "zh": "她繁重的工作量讓她幾乎沒有時間吃午餐。" }
+        },
+        {
+          "phrase": "manageable workload",
+          "cefr": "B2",
+          "zh": "可以應付的工作量【正式・商業】",
+          "example": { "en": "A manageable workload helps employees stay happy and productive.", "zh": "可以應付的工作量讓員工保持快樂又有效率。" }
+        },
+        {
+          "phrase": "reduce the workload",
+          "cefr": "B1+",
+          "zh": "減輕工作量【商業】",
+          "example": { "en": "New software will reduce the workload in the accounting office.", "zh": "新軟體會減輕會計部門的工作量。" }
+        },
+        {
+          "phrase": "share the workload",
+          "cefr": "B1+",
+          "zh": "分擔工作量【商業・口語】",
+          "example": { "en": "Everyone on the team agreed to share the workload.", "zh": "團隊每個人都同意分擔工作量。" }
+        },
+        {
+          "phrase": "workload increases",
+          "cefr": "B2",
+          "zh": "工作量增加【商業】",
+          "example": { "en": "When the workload increases, we hire temporary staff.", "zh": "工作量增加時，我們會僱用臨時人員。" }
+        },
+        {
+          "phrase": "buried in work",
+          "cefr": "B2",
+          "zh": "忙得不可開交【口語・非直覺：buried 字面是「被埋住」，實際指工作多到喘不過氣】",
+          "example": { "en": "I'm buried in work until the end of the quarter.", "zh": "到本季結束前我都忙得不可開交。" }
+        }
+      ],
+      "examples": [
+        { "tag": "會議", "en": "We need more staff to handle the growing workload.", "zh": "我們需要更多人手來處理日益增加的工作量。" },
+        { "tag": "電子郵件", "en": "Due to my current workload, I cannot take on the new project.", "zh": "由於目前的工作量，我無法接下新專案。" },
+        { "tag": "人事", "en": "Staff said the workload was unfair between the two departments.", "zh": "員工說兩個部門之間的工作量不公平。" }
+      ],
+      "confusable": [
+        {
+          "word": "workforce",
+          "ipa": "/ˈwɜːrkfɔːrs/",
+          "cefr": "B2",
+          "diff": "workforce 是「全體員工、勞動力」；workload 是「工作量」。",
+          "zh": "勞動力；全體員工",
+          "kind": ["spell"],
+          "example": { "en": "The company has a workforce of about two thousand people.", "zh": "這家公司有大約兩千名員工。" }
+        },
+        {
+          "word": "overload",
+          "ipa": "/ˌoʊvərˈloʊd/",
+          "cefr": "B2",
+          "diff": "字尾同樣是 -load，但 overload 指「負荷過重」，是工作量過多的結果。",
+          "zh": "使超載；負荷過重",
+          "kind": ["root"],
+          "example": { "en": "Don't overload the new employee with too many tasks.", "zh": "不要讓新進員工負擔太多任務。" }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "amount of work",
+          "cefr": "A2+",
+          "diff": "較口語、字面，意思相同，但不如 workload 簡潔專業。",
+          "zh": "工作量",
+          "example": { "en": "The amount of work has doubled since January.", "zh": "自從一月以來，工作量已經增加了一倍。" }
+        },
+        {
+          "word": "caseload",
+          "ipa": "/ˈkeɪsloʊd/",
+          "cefr": "C1",
+          "diff": "專指律師、社工、醫師等負責的「案件數量」，範圍比 workload 窄。",
+          "zh": "負責的案件量",
+          "example": { "en": "Each lawyer has a caseload of about thirty clients.", "zh": "每位律師大約負責三十位客戶的案件。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "task",
+          "pos": "n.",
+          "zh": "任務",
+          "ipa": "/tæsk/",
+          "cefr": "A2+",
+          "example": { "en": "Your first task is to update the customer list.", "zh": "你的第一項任務是更新客戶名單。" }
+        },
+        {
+          "w": "assignment",
+          "pos": "n.",
+          "zh": "指派的工作",
+          "ipa": "/əˈsaɪnmənt/",
+          "cefr": "B1+",
+          "example": { "en": "Her next assignment is in the Tokyo office.", "zh": "她下一個工作派任在東京辦公室。" }
+        },
+        {
+          "w": "deadline",
+          "pos": "n.",
+          "zh": "截止期限",
+          "ipa": "/ˈdedlaɪn/",
+          "cefr": "B1",
+          "example": { "en": "We must meet the deadline despite the heavy load.", "zh": "儘管負荷很重，我們還是必須趕上截止期限。" }
+        },
+        {
+          "w": "duty",
+          "pos": "n.",
+          "zh": "職責",
+          "ipa": "/ˈduːti/",
+          "cefr": "B1",
+          "example": { "en": "Answering the phone is one of her main duties.", "zh": "接電話是她的主要職責之一。" }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "involve",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ɪnˈvɑːlv/",
+      "pos": "v.",
+      "zh": "涉及；包含；使參與",
+      "en": "to include something as a necessary part, or to make someone take part",
+      "note": "在多益常見兩種用法：一是工作或計畫「包含、需要」什麼（The job involves travel），二是「使某人牽涉、參與」（be involved in a project）。被動 be involved in 非常常用，語氣中性偏正式。",
+      "grammar_note": "involve 後面接動詞時用 V-ing，不接 to V：\n✓ The job involves visiting clients.\n✗ The job involves to visit clients.（involve 後接 V-ing）\n\n「參與、牽涉」用被動 be involved in + 名詞／V-ing：\n✓ She is involved in the new project.\n✗ She is involved the new project.（缺 in）\n✗ She involves in the new project.（要用被動 be involved，不是 involve in）",
+      "forms": [
+        {
+          "w": "involves",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "涉及；需要",
+          "ipa": "/ɪnˈvɑːlvz/",
+          "example": { "en": "The new role involves managing a team of ten people.", "zh": "這個新職位需要管理十個人的團隊。" }
+        },
+        {
+          "w": "involved",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "涉及；使參與",
+          "ipa": "/ɪnˈvɑːlvd/",
+          "example": { "en": "The change involved all departments in the company.", "zh": "這項改變牽涉到公司所有部門。" }
+        },
+        {
+          "w": "involved",
+          "label": "形容詞",
+          "pos": "adj.",
+          "zh": "有牽涉的；複雜的",
+          "ipa": "/ɪnˈvɑːlvd/",
+          "example": { "en": "Everyone involved in the project will attend the meeting.", "zh": "所有參與這個專案的人都會出席會議。" }
+        },
+        {
+          "w": "involving",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "涉及",
+          "ipa": "/ɪnˈvɑːlvɪŋ/",
+          "example": { "en": "We are discussing a plan involving several new suppliers.", "zh": "我們正在討論一個涉及幾家新供應商的計畫。" }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "be involved in",
+          "cefr": "B1+",
+          "zh": "參與；牽涉在內【正式】",
+          "example": { "en": "Our team is involved in the new product launch.", "zh": "我們團隊有參與新產品的發表。" }
+        },
+        {
+          "phrase": "get involved",
+          "cefr": "B1+",
+          "zh": "參與；介入【口語】",
+          "example": { "en": "Please get involved early so we can avoid delays.", "zh": "請及早參與，這樣我們才能避免延誤。" }
+        },
+        {
+          "phrase": "involve risk",
+          "cefr": "B2",
+          "zh": "有風險【正式・商業】",
+          "example": { "en": "Any new investment will involve some risk.", "zh": "任何新的投資都會有一些風險。" }
+        },
+        {
+          "phrase": "closely involved",
+          "cefr": "B2",
+          "zh": "密切參與【正式】",
+          "example": { "en": "The CEO was closely involved in the contract talks.", "zh": "執行長密切參與了合約談判。" }
+        },
+        {
+          "phrase": "all those involved",
+          "cefr": "B2",
+          "zh": "所有相關人員【正式】",
+          "example": { "en": "Thank you to all those involved in the event.", "zh": "感謝所有參與這場活動的人。" }
+        },
+        {
+          "phrase": "what's involved",
+          "cefr": "B2",
+          "zh": "需要做的事；牽涉的內容【口語・非直覺：不是「被牽涉的人」，而是指「要做哪些事」】",
+          "example": { "en": "Before you apply, please check what is involved.", "zh": "申請前，請先確認需要做哪些事。" }
+        }
+      ],
+      "examples": [
+        { "tag": "招聘", "en": "The position involves working with customers every day.", "zh": "這個職位每天都要和客戶接觸。" },
+        { "tag": "會議", "en": "Which departments will be involved in the move?", "zh": "哪些部門會牽涉到這次搬遷？" },
+        { "tag": "法務", "en": "The report describes an accident involving a delivery truck.", "zh": "報告描述了一起涉及送貨卡車的事故。" }
+      ],
+      "confusable": [
+        {
+          "word": "evolve",
+          "ipa": "/ɪˈvɑːlv/",
+          "cefr": "B2",
+          "diff": "只差一個字母，發音只差第一個音；evolve 是「逐漸演變」，不是「涉及」。",
+          "zh": "逐漸演變",
+          "kind": ["spell", "sound"],
+          "example": { "en": "Our products evolve as customer needs change.", "zh": "我們的產品隨著客戶需求改變而演變。" }
+        },
+        {
+          "word": "include",
+          "ipa": "/ɪnˈkluːd/",
+          "cefr": "B1",
+          "diff": "include 是「列出所包含的項目」；involve 強調必要的過程或牽涉的人事物。",
+          "zh": "包括",
+          "kind": ["meaning"],
+          "usage": "include 後面接具體項目（The price includes tax）；involve 後面常接活動或過程（The job involves travel）。",
+          "example": { "en": "The price includes breakfast and a ride to the airport.", "zh": "價格包括早餐和前往機場的接送。" }
+        }
+      ],
+      "similar": [
+        {
+          "word": "entail",
+          "ipa": "/ɪnˈteɪl/",
+          "cefr": "C1",
+          "diff": "較正式，強調「必然帶來、必須要有」的結果或工作。",
+          "zh": "必然帶來；需要",
+          "example": { "en": "This job will entail frequent trips to our overseas offices.", "zh": "這份工作會需要頻繁前往海外辦公室。" }
+        },
+        {
+          "word": "require",
+          "ipa": "/rɪˈkwaɪər/",
+          "cefr": "B1",
+          "diff": "強調「必須擁有或做到」，involve 則是描述工作內容裡包含什麼。",
+          "zh": "需要；要求",
+          "example": { "en": "The job requires at least two years of experience.", "zh": "這份工作至少需要兩年經驗。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "participate",
+          "pos": "v.",
+          "zh": "參加",
+          "ipa": "/pɑːrˈtɪsɪpeɪt/",
+          "cefr": "B2",
+          "example": { "en": "All staff are welcome to participate in the survey.", "zh": "歡迎所有員工參加這項問卷調查。" }
+        },
+        {
+          "w": "engage",
+          "pos": "v.",
+          "zh": "使參與；吸引",
+          "ipa": "/ɪnˈɡeɪdʒ/",
+          "cefr": "B2",
+          "example": { "en": "We want to engage our customers on social media.", "zh": "我們想在社群媒體上與客戶互動。" }
+        },
+        {
+          "w": "concern",
+          "pos": "v.",
+          "zh": "與…有關",
+          "ipa": "/kənˈsɜːrn/",
+          "cefr": "B1+",
+          "example": { "en": "This email concerns the changes to the schedule.", "zh": "這封電子郵件與時程的變更有關。" }
+        }
+      ],
+      "derived": [
+        {
+          "w": "involvement",
+          "pos": "n.",
+          "zh": "參與；牽涉",
+          "ipa": "/ɪnˈvɑːlvmənt/",
+          "cefr": "B2",
+          "link": "involve + -ment，動作變名詞，像 payment、movement",
+          "example": { "en": "Thank you for your involvement in this project.", "zh": "感謝你參與這個專案。" }
+        },
+        {
+          "w": "uninvolved",
+          "pos": "adj.",
+          "zh": "沒有參與的；不相干的",
+          "ipa": "/ˌʌnɪnˈvɑːlvd/",
+          "cefr": "C1",
+          "link": "un-（不）+ involved，像 unhappy、unknown",
+          "example": { "en": "Staff uninvolved in the project do not need to attend.", "zh": "沒有參與專案的員工不需要出席。" }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/ɪnˈvɑːlv/",
+          "zh": "涉及；包含（必要的部分）",
+          "en": "to have something as a necessary part",
+          "example": { "en": "Running this store involves ordering stock every week.", "zh": "經營這家店需要每週訂購存貨。" }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/ɪnˈvɑːlv/",
+          "zh": "使參與；使牽涉",
+          "en": "to make someone take part in something",
+          "distinguish": "主詞是人或組織、受詞是人時，意思是「讓某人參與」；主詞是工作或活動時，是「包含」。",
+          "example": { "en": "Please involve the legal team before you sign the contract.", "zh": "簽約前請讓法務團隊參與。" }
+        }
+      ]
+    },
+    {
+      "text": "delivery truck",
+      "type": "phrase",
+      "cefr": "B1",
+      "zh": "送貨卡車；貨運車",
+      "en": "a large vehicle that carries goods to customers",
+      "note": "物流、零售與倉儲情境常見，指把貨物送到客戶或店家的卡車。多益聽力常出現在「卡車停在門口卸貨」之類的圖片描述。",
+      "pattern": "a delivery truck + V（arrive / park / unload）",
+      "grammar_note": "delivery 在這裡當形容詞用，要用單數，不加 s：\n✓ a delivery truck\n✗ a deliveries truck（修飾用的名詞通常用單數）\n\n是可數名詞，單數前要加 a / the：\n✓ A delivery truck is parked outside.\n✗ Delivery truck is parked outside.（缺冠詞）",
+      "examples": [
+        { "tag": "倉庫", "en": "The delivery truck will arrive at the warehouse at noon.", "zh": "送貨卡車會在中午抵達倉庫。" },
+        { "tag": "照片描述", "en": "A delivery truck is parked in front of the store.", "zh": "一輛送貨卡車停在商店前面。" },
+        { "tag": "電子郵件", "en": "Please make sure the delivery truck can enter the loading area.", "zh": "請確認送貨卡車能進入裝卸區。" }
+      ],
+      "similar": [
+        {
+          "phrase": "delivery van",
+          "cefr": "B1",
+          "diff": "van 是較小的廂型車，適合送小件包裹；truck 通常較大。",
+          "zh": "送貨廂型車",
+          "example": { "en": "The courier's delivery van stopped outside our office.", "zh": "快遞人員的送貨廂型車停在我們辦公室外面。" }
+        },
+        {
+          "word": "lorry",
+          "ipa": "/ˈlɔːri/",
+          "cefr": "B2",
+          "diff": "英國英語的「卡車」，美國英語用 truck。",
+          "zh": "卡車（英式）",
+          "example": { "en": "A lorry delivered the new machines to our factory.", "zh": "一輛卡車把新機器送到我們的工廠。" }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "pickup truck",
+          "cefr": "B1+",
+          "diff": "pickup truck 是前面有座位、後面是開放貨斗的小型卡車，不是專門送貨用。",
+          "zh": "皮卡車",
+          "kind": ["meaning"],
+          "example": { "en": "The farmer loaded the boxes onto his pickup truck.", "zh": "農夫把箱子裝上他的皮卡車。" }
+        },
+        {
+          "phrase": "tow truck",
+          "cefr": "B2",
+          "diff": "tow truck 是拖吊車，用來拖走拋錨或違規停放的車，不運送貨物。",
+          "zh": "拖吊車",
+          "kind": ["meaning"],
+          "example": { "en": "A tow truck came to move the broken car.", "zh": "一輛拖吊車來移走那台故障的車。" }
+        }
+      ]
+    },
+    {
+      "text": "overhear",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˌoʊvərˈhɪr/",
+      "pos": "v.",
+      "zh": "無意中聽到",
+      "en": "to hear what people are saying without trying to",
+      "note": "指不是刻意、而是碰巧聽到別人的談話，在辦公室、電梯、咖啡廳等場景很常用。多益聽力常出現 I overheard... 這種說法，用來帶出傳聞或消息，語氣中性。",
+      "grammar_note": "overhear 後面接「人 + 原形動詞／V-ing」，不用 to V：\n✓ I overheard them talking about the merger.\n✓ I overheard them talk about the merger.\n✗ I overheard them to talk about the merger.（感官動詞型，不接 to V）\n\n過去式與過去分詞是不規則變化 overheard，不是 overhearded：\n✓ She overheard the manager's call yesterday.\n✗ She overhearded the manager's call yesterday.",
+      "forms": [
+        {
+          "w": "overhears",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "無意中聽到",
+          "ipa": "/ˌoʊvərˈhɪrz/",
+          "example": { "en": "Whenever she overhears a complaint, she tells the manager.", "zh": "每當她無意間聽到抱怨，就會告訴經理。" }
+        },
+        {
+          "w": "overheard",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "無意中聽到（了）",
+          "ipa": "/ˌoʊvərˈhɜːrd/",
+          "example": { "en": "I overheard two colleagues talking about the new schedule.", "zh": "我無意中聽到兩位同事在談新的時程。" }
+        },
+        {
+          "w": "overhearing",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在無意中聽到",
+          "ipa": "/ˌoʊvərˈhɪrɪŋ/",
+          "example": { "en": "I'm sorry for overhearing your phone call earlier.", "zh": "很抱歉剛才無意中聽到你的電話內容。" }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "overhear a conversation",
+          "cefr": "B2",
+          "zh": "無意中聽到談話【正式】",
+          "example": { "en": "I overheard a conversation about the budget in the elevator.", "zh": "我在電梯裡無意中聽到一段關於預算的談話。" }
+        },
+        {
+          "phrase": "accidentally overhear",
+          "cefr": "B2",
+          "zh": "不小心聽到【口語】",
+          "example": { "en": "I accidentally overheard the news about the new CEO.", "zh": "我不小心聽到有關新執行長的消息。" }
+        },
+        {
+          "phrase": "happen to overhear",
+          "cefr": "B2",
+          "zh": "碰巧聽到【口語】",
+          "example": { "en": "I happened to overhear your talk with the client.", "zh": "我碰巧聽到你和客戶的談話。" }
+        },
+        {
+          "phrase": "overhear someone talking",
+          "cefr": "B2",
+          "zh": "無意中聽到某人在說話【口語】",
+          "example": { "en": "She overheard someone talking about a price change.", "zh": "她無意中聽到有人在談價格變動。" }
+        },
+        {
+          "phrase": "couldn't help overhearing",
+          "cefr": "B2+",
+          "zh": "忍不住聽到（客氣的開場）【口語・非直覺：字面是「無法不聽到」，實際是禮貌地說自己不是故意偷聽】",
+          "example": { "en": "Sorry, I couldn't help overhearing your plan for the trip.", "zh": "抱歉，我不是故意偷聽你的旅行計畫。" }
+        }
+      ],
+      "examples": [
+        { "tag": "辦公室", "en": "I overheard that the company is planning to hire more staff.", "zh": "我無意中聽到公司打算再多聘一些員工。" },
+        { "tag": "會議", "en": "She overheard the clients discussing our competitor's price.", "zh": "她無意中聽到客戶在討論我們競爭對手的價格。" },
+        { "tag": "出差", "en": "At the airport, he overheard an announcement about a delay.", "zh": "在機場，他無意中聽到一則關於延誤的廣播。" }
+      ],
+      "confusable": [
+        {
+          "word": "eavesdrop",
+          "ipa": "/ˈiːvzdrɑːp/",
+          "cefr": "C1",
+          "diff": "eavesdrop 是「故意偷聽」，overhear 是「無意中聽到」。",
+          "zh": "偷聽",
+          "kind": ["meaning"],
+          "usage": "eavesdrop 是不及物動詞，要加 on：eavesdrop on someone；overhear 後面直接接受詞。",
+          "example": { "en": "It is rude to eavesdrop on your coworkers' private calls.", "zh": "偷聽同事的私人通話是不禮貌的。" }
+        },
+        {
+          "word": "overheat",
+          "ipa": "/ˌoʊvərˈhiːt/",
+          "cefr": "B2",
+          "diff": "只差一個字母，發音幾乎相同；overheat 是「過熱」。",
+          "zh": "過熱",
+          "kind": ["spell", "sound"],
+          "example": { "en": "The printer may overheat if it runs all day.", "zh": "印表機如果整天運轉，可能會過熱。" }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "hear by chance",
+          "cefr": "B1",
+          "diff": "比較口語、簡單，意思相同。",
+          "zh": "碰巧聽到",
+          "example": { "en": "I heard by chance that our supplier is raising prices.", "zh": "我碰巧聽說我們的供應商要漲價。" }
+        },
+        {
+          "phrase": "catch part of",
+          "cefr": "B2",
+          "diff": "強調只聽到一部分內容，不一定是別人的私人談話。",
+          "zh": "聽到一部分",
+          "example": { "en": "I only caught part of the manager's speech.", "zh": "我只聽到經理演講的一部分。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "whisper",
+          "pos": "v.",
+          "zh": "低聲說",
+          "ipa": "/ˈwɪspər/",
+          "cefr": "B1",
+          "example": { "en": "Two staff members whispered during the long presentation.", "zh": "兩位員工在冗長的簡報中低聲交談。" }
+        },
+        {
+          "w": "rumor",
+          "pos": "n.",
+          "zh": "謠言；傳聞",
+          "ipa": "/ˈruːmər/",
+          "cefr": "B2",
+          "example": { "en": "There is a rumor that the office will move.", "zh": "有傳聞說辦公室要搬遷。" }
+        },
+        {
+          "w": "gossip",
+          "pos": "n.",
+          "zh": "閒話；八卦",
+          "ipa": "/ˈɡɑːsɪp/",
+          "cefr": "B2",
+          "example": { "en": "Office gossip can hurt team spirit if it spreads.", "zh": "辦公室八卦若散播開來，會傷害團隊士氣。" }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "revamp",
+      "type": "word",
+      "cefr": "B2+",
+      "ipa": "/ˌriːˈvæmp/",
+      "pos": "v.",
+      "zh": "改造；翻新；整頓",
+      "en": "to change something to make it look or work better",
+      "note": "在商務與行銷情境常用，指把網站、產品、菜單、制度或公司形象大幅改造、更新。語感積極、偏口語，常出現在新聞標題與簡報中。名詞用法 a revamp 也常見。",
+      "grammar_note": "revamp 當動詞是及物動詞，後面直接接受詞，不加介系詞：\n✓ The firm plans to revamp its website.\n✗ The firm plans to revamp of its website.（動詞後不加 of）\n\n當名詞時才用 revamp of + N：\n✓ The company announced a revamp of its product line.",
+      "forms": [
+        {
+          "w": "revamps",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "改造",
+          "ipa": "/ˌriːˈvæmps/",
+          "example": { "en": "Every spring, the store revamps its window displays.", "zh": "每年春天，這家店都會翻新櫥窗展示。" }
+        },
+        {
+          "w": "revamped",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "改造了",
+          "ipa": "/ˌriːˈvæmpt/",
+          "example": { "en": "They revamped the training program after receiving feedback.", "zh": "收到意見回饋後，他們改造了訓練課程。" }
+        },
+        {
+          "w": "revamped",
+          "label": "形容詞",
+          "pos": "adj.",
+          "zh": "改版後的；翻新的",
+          "ipa": "/ˌriːˈvæmpt/",
+          "example": { "en": "The revamped app is faster and easier to use.", "zh": "改版後的應用程式更快也更好用。" }
+        },
+        {
+          "w": "revamping",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在改造",
+          "ipa": "/ˌriːˈvæmpɪŋ/",
+          "example": { "en": "We are revamping our customer service department this quarter.", "zh": "我們本季正在改造客服部門。" }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "revamp a website",
+          "cefr": "B2+",
+          "zh": "改版網站【商業】",
+          "example": { "en": "We hired a designer to revamp our company website.", "zh": "我們請了設計師來改版公司網站。" }
+        },
+        {
+          "phrase": "major revamp",
+          "cefr": "B2+",
+          "zh": "大幅改造【商業】",
+          "example": { "en": "The old brand needs a major revamp to attract young buyers.", "zh": "舊品牌需要大幅改造才能吸引年輕買家。" }
+        },
+        {
+          "phrase": "complete revamp",
+          "cefr": "B2+",
+          "zh": "全面翻新【商業】",
+          "example": { "en": "The hotel closed for a complete revamp of its rooms.", "zh": "這家飯店為了全面翻新客房而暫停營業。" }
+        },
+        {
+          "phrase": "revamp the menu",
+          "cefr": "B2+",
+          "zh": "更新菜單【商業・口語】",
+          "example": { "en": "The restaurant will revamp the menu to add healthier dishes.", "zh": "這家餐廳將更新菜單，增加更健康的餐點。" }
+        },
+        {
+          "phrase": "revamp one's image",
+          "cefr": "B2+",
+          "zh": "改造形象【商業・口語】",
+          "example": { "en": "The company wants to revamp its image after the scandal.", "zh": "公司想在醜聞後改造形象。" }
+        },
+        {
+          "phrase": "revamped version",
+          "cefr": "B2+",
+          "zh": "改版後的版本【商業】",
+          "example": { "en": "The revamped version of the software will launch in May.", "zh": "軟體的改版版本將在五月推出。" }
+        }
+      ],
+      "examples": [
+        { "tag": "行銷", "en": "We plan to revamp our packaging before the holiday season.", "zh": "我們計畫在假期旺季前改造包裝。" },
+        { "tag": "會議", "en": "The board agreed to revamp the whole hiring process.", "zh": "董事會同意改造整個招聘流程。" },
+        { "tag": "新聞", "en": "The airline announced a revamp of its loyalty program.", "zh": "這家航空公司宣布改版其會員忠誠計畫。" }
+      ],
+      "confusable": [
+        {
+          "word": "revive",
+          "ipa": "/rɪˈvaɪv/",
+          "cefr": "B2+",
+          "diff": "拼法與發音接近；revive 是「使復甦、重新振作」，revamp 是「改造外觀或內容」。",
+          "zh": "使復甦",
+          "kind": ["spell", "sound"],
+          "example": { "en": "The new campaign helped revive interest in our old brand.", "zh": "新的宣傳活動幫助重新喚起大家對舊品牌的興趣。" }
+        },
+        {
+          "word": "reform",
+          "ipa": "/rɪˈfɔːrm/",
+          "cefr": "B2",
+          "diff": "reform 指改革制度、規定，較正式；revamp 重點在外觀或形式的更新，語氣較輕鬆。",
+          "zh": "改革",
+          "kind": ["meaning"],
+          "example": { "en": "The government plans to reform the national tax system.", "zh": "政府計畫改革國家稅制。" }
+        }
+      ],
+      "similar": [
+        {
+          "word": "overhaul",
+          "ipa": "/ˌoʊvərˈhɔːl/",
+          "cefr": "C1",
+          "diff": "指徹底檢修或大改造，比 revamp 更全面、更深入。",
+          "zh": "徹底檢修；大改造",
+          "example": { "en": "We need to overhaul our whole ordering system.", "zh": "我們需要徹底改造整個訂購系統。" }
+        },
+        {
+          "word": "renovate",
+          "ipa": "/ˈrenəveɪt/",
+          "cefr": "B2",
+          "diff": "專指建築物或空間的整修，不用在制度或形象上。",
+          "zh": "整修（建築）",
+          "example": { "en": "The company will renovate the lobby next month.", "zh": "公司下個月將整修大廳。" }
+        },
+        {
+          "word": "redesign",
+          "ipa": "/ˌriːdɪˈzaɪn/",
+          "cefr": "B2",
+          "diff": "強調重新設計外觀或結構，不一定包含功能或流程的改變。",
+          "zh": "重新設計",
+          "example": { "en": "The team will redesign the logo for the new season.", "zh": "團隊將為新的一季重新設計標誌。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "update",
+          "pos": "v.",
+          "zh": "更新",
+          "ipa": "/ʌpˈdeɪt/",
+          "cefr": "B1",
+          "example": { "en": "Please update the file before the meeting starts.", "zh": "請在會議開始前更新檔案。" }
+        },
+        {
+          "w": "upgrade",
+          "pos": "v.",
+          "zh": "升級",
+          "ipa": "/ʌpˈɡreɪd/",
+          "cefr": "B2",
+          "example": { "en": "We plan to upgrade all computers by the end of June.", "zh": "我們計畫在六月底前升級所有電腦。" }
+        },
+        {
+          "w": "refresh",
+          "pos": "v.",
+          "zh": "刷新；使煥然一新",
+          "ipa": "/rɪˈfreʃ/",
+          "cefr": "B1+",
+          "example": { "en": "The store will refresh its look with new colors.", "zh": "這家店將用新的色彩讓外觀煥然一新。" }
+        },
+        {
+          "w": "relaunch",
+          "pos": "v.",
+          "zh": "重新推出",
+          "ipa": "/ˌriːˈlɔːntʃ/",
+          "cefr": "B2",
+          "example": { "en": "The company will relaunch the product with a new name.", "zh": "公司將以新名稱重新推出這項產品。" }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/ˌriːˈvæmp/",
+          "zh": "改造；翻新",
+          "example": { "en": "The bank will revamp its mobile app next spring.", "zh": "銀行將在明年春天改造它的手機應用程式。" }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈriːvæmp/",
+          "zh": "改造；改版",
+          "example": { "en": "The website revamp took the design team three months.", "zh": "網站改版花了設計團隊三個月。" }
+        }
+      ],
+      "senses": []
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "miserable",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈmɪzərəbl/",
+      "pos": "adj.",
+      "zh": "痛苦的；悲慘的；糟透的",
+      "en": "very unhappy, or very bad and unpleasant",
+      "note": "最常見的意思是人「很不開心、很難受」，也能形容天氣、經驗「糟透了」。在商務情境裡，也可指金額或結果「少得可憐」，如 a miserable salary，帶有強烈負面語感。",
+      "grammar_note": "miserable 是形容詞，修飾動詞要用副詞 miserably：\n✓ The first product launch failed miserably.\n✗ The first product launch failed miserable.（修飾動詞要用副詞）\n\n形容詞放在 be / feel / look 後面當補語，不加 -ly：\n✓ She felt miserable after the meeting.\n✗ She felt miserably after the meeting.（feel 後面接形容詞）",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "feel miserable",
+          "cefr": "B2",
+          "zh": "覺得很難受；心情很糟【口語】",
+          "example": { "en": "I feel miserable after working late every night this week.", "zh": "這週每天都加班到很晚，我覺得很難受。" }
+        },
+        {
+          "phrase": "look miserable",
+          "cefr": "B2",
+          "zh": "看起來很痛苦【口語】",
+          "example": { "en": "Why does everyone in the meeting room look so miserable?", "zh": "為什麼會議室裡每個人看起來都這麼痛苦？" }
+        },
+        {
+          "phrase": "miserable weather",
+          "cefr": "B2",
+          "zh": "糟糕的天氣【口語】",
+          "example": { "en": "The miserable weather forced us to cancel the outdoor event.", "zh": "糟糕的天氣讓我們不得不取消戶外活動。" }
+        },
+        {
+          "phrase": "miserable failure",
+          "cefr": "B2+",
+          "zh": "徹底的失敗【正式・商業】",
+          "example": { "en": "The new advertising campaign was a miserable failure.", "zh": "這次新的廣告活動是徹底的失敗。" }
+        },
+        {
+          "phrase": "a miserable salary",
+          "cefr": "B2+",
+          "zh": "微薄得可憐的薪水【口語・非直覺：miserable 在此不是「不開心」，而是「少得可憐」】",
+          "example": { "en": "He left the firm because of its miserable salary.", "zh": "他因為公司薪水少得可憐而離職。" }
+        },
+        {
+          "phrase": "make someone's life miserable",
+          "cefr": "B2+",
+          "zh": "讓某人日子難過【口語・非直覺：不是讓人「悲慘地生活」，而是持續找麻煩、使人很痛苦】",
+          "example": { "en": "A difficult boss can make your life miserable at work.", "zh": "難相處的老闆會讓你在工作上的日子很難過。" }
+        }
+      ],
+      "examples": [
+        { "tag": "職場", "en": "Many employees felt miserable after hearing about the budget cuts.", "zh": "許多員工聽到預算削減後都覺得很沮喪。" },
+        { "tag": "出差", "en": "We spent a miserable night waiting for our delayed flight.", "zh": "我們度過了一個悲慘的夜晚，一直在等延誤的班機。" },
+        { "tag": "財報", "en": "Sales this quarter were miserable compared with last year.", "zh": "本季銷售和去年相比糟透了。" }
+      ],
+      "confusable": [
+        {
+          "word": "miserly",
+          "ipa": "/ˈmaɪzərli/",
+          "cefr": "B2+",
+          "diff": "拼法接近，但 miserly 是形容人「吝嗇的」，不是「痛苦的」。",
+          "zh": "吝嗇的",
+          "kind": ["spell", "sound"],
+          "example": { "en": "Our miserly boss refused to pay for any new equipment.", "zh": "我們吝嗇的老闆拒絕為任何新設備付錢。" }
+        },
+        {
+          "word": "cheerful",
+          "ipa": "/ˈtʃɪrfl/",
+          "cefr": "B1+",
+          "diff": "意思相反，cheerful 是「開朗愉快的」。",
+          "zh": "開朗的；愉快的",
+          "kind": ["antonym"],
+          "example": { "en": "The cheerful receptionist makes every visitor feel welcome.", "zh": "開朗的櫃台人員讓每位訪客都覺得受歡迎。" }
+        }
+      ],
+      "similar": [
+        {
+          "word": "unhappy",
+          "ipa": "/ʌnˈhæpi/",
+          "cefr": "A2",
+          "diff": "語氣較輕、較一般，只是「不開心」，miserable 更強烈。",
+          "zh": "不開心的",
+          "example": { "en": "Several customers were unhappy with the late delivery.", "zh": "幾位客戶對延遲送貨感到不滿。" }
+        },
+        {
+          "word": "dreadful",
+          "ipa": "/ˈdredfl/",
+          "cefr": "B2",
+          "diff": "指事物「極糟、很可怕」，不太用來形容人的心情。",
+          "zh": "極糟的；可怕的",
+          "example": { "en": "The hotel service was dreadful, so we complained.", "zh": "這家飯店的服務糟透了，所以我們提出了投訴。" }
+        },
+        {
+          "word": "wretched",
+          "ipa": "/ˈretʃɪd/",
+          "cefr": "C1",
+          "diff": "較文學、較強烈，常指可憐、悲慘的處境，商務英文較少用。",
+          "zh": "悲慘的；可憐的",
+          "example": { "en": "The report described the wretched conditions in the old factory.", "zh": "報告描述了舊工廠裡悲慘的環境。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "upset",
+          "pos": "adj.",
+          "zh": "心煩的；不高興的",
+          "ipa": "/ʌpˈset/",
+          "cefr": "B1",
+          "example": { "en": "The customer was upset about the broken screen.", "zh": "客戶因為壞掉的螢幕而不高興。" }
+        },
+        {
+          "w": "depressed",
+          "pos": "adj.",
+          "zh": "沮喪的；憂鬱的",
+          "ipa": "/dɪˈprest/",
+          "cefr": "B2",
+          "example": { "en": "Staff felt depressed after the factory closed.", "zh": "工廠關閉後，員工感到很沮喪。" }
+        },
+        {
+          "w": "frustrated",
+          "pos": "adj.",
+          "zh": "感到挫折的",
+          "ipa": "/ˈfrʌstreɪtɪd/",
+          "cefr": "B2",
+          "example": { "en": "I am frustrated by the slow computer system.", "zh": "緩慢的電腦系統讓我很挫折。" }
+        }
+      ],
+      "derived": [
+        {
+          "w": "misery",
+          "pos": "n.",
+          "zh": "痛苦；悲慘",
+          "ipa": "/ˈmɪzəri/",
+          "cefr": "B2",
+          "link": "miser- 是詞幹（痛苦），misery 是名詞；miserable = misery 的形容詞，像 industry → industrial 的變化概念",
+          "example": { "en": "The long commute was a daily misery for him.", "zh": "漫長的通勤對他來說是每天的折磨。" }
+        },
+        {
+          "w": "miserably",
+          "pos": "adv.",
+          "zh": "悲慘地；糟糕地",
+          "ipa": "/ˈmɪzərəbli/",
+          "cefr": "C1",
+          "link": "miserable + -ly，副詞字尾，像 quickly、carefully",
+          "example": { "en": "The team failed miserably in its first sales test.", "zh": "這個團隊在第一次銷售測試中慘敗。" }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "adj.",
+          "ipa": "/ˈmɪzərəbl/",
+          "zh": "不快樂的；痛苦的",
+          "en": "very unhappy and uncomfortable",
+          "example": { "en": "She was miserable because she had too much work.", "zh": "她因為工作太多而很痛苦。" }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˈmɪzərəbl/",
+          "zh": "糟糕的；令人不愉快的",
+          "en": "very bad or unpleasant",
+          "distinguish": "修飾天氣、環境或經驗等事物，不是形容人的心情。",
+          "example": { "en": "We had a miserable trip because of the rain.", "zh": "因為下雨，我們度過了一趟很糟的旅程。" }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˈmɪzərəbl/",
+          "zh": "微薄的；少得可憐的",
+          "en": "very small in amount",
+          "distinguish": "修飾 salary、profit 等金額或數量時，表示少得讓人失望。",
+          "example": { "en": "The company made a miserable profit last year.", "zh": "這家公司去年的利潤少得可憐。" }
+        }
+      ]
+    },
+    {
+      "text": "perseverance",
+      "type": "word",
+      "cefr": "B2+",
+      "ipa": "/ˌpɜːrsəˈvɪrəns/",
+      "pos": "n.",
+      "zh": "毅力；不屈不撓",
+      "en": "the quality of continuing to try hard even when something is difficult",
+      "note": "指遇到困難也不放棄的持續努力，常出現在人物介紹、頒獎致詞與勵志型文章中，語氣正面、略正式。常與 hard work、patience 並列，如 hard work and perseverance。",
+      "grammar_note": "perseverance 是不可數名詞，不加 a，也沒有複數：\n✓ Success takes perseverance.\n✗ Success takes a perseverance.（不可數名詞前不加 a）\n\n動詞 persevere 後面接 in / with / through，不直接接受詞：\n✓ She persevered in finding a solution.\n✗ She persevered finding a solution.（缺 in）",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "show perseverance",
+          "cefr": "B2+",
+          "zh": "展現毅力【正式】",
+          "example": { "en": "The young engineer showed great perseverance during the project.", "zh": "這位年輕工程師在專案期間展現了極大的毅力。" }
+        },
+        {
+          "phrase": "require perseverance",
+          "cefr": "B2+",
+          "zh": "需要毅力【正式】",
+          "example": { "en": "Starting a business requires hard work and perseverance.", "zh": "創業需要努力工作與毅力。" }
+        },
+        {
+          "phrase": "patience and perseverance",
+          "cefr": "B2+",
+          "zh": "耐心與毅力【正式】",
+          "example": { "en": "Winning a big client takes patience and perseverance.", "zh": "爭取到大客戶需要耐心與毅力。" }
+        },
+        {
+          "phrase": "sheer perseverance",
+          "cefr": "C1",
+          "zh": "全憑毅力【正式・非直覺：sheer 在此是「純粹、完全」，不是「透明」】",
+          "example": { "en": "She reached her sales goal through sheer perseverance.", "zh": "她全憑毅力達成了銷售目標。" }
+        },
+        {
+          "phrase": "perseverance pays off",
+          "cefr": "C1",
+          "zh": "堅持終會有回報【口語・非直覺：pay off 不是「付清」，而是「有好結果」】",
+          "example": { "en": "After two years, her perseverance finally paid off.", "zh": "兩年後，她的堅持終於有了回報。" }
+        },
+        {
+          "phrase": "perseverance in the face of",
+          "cefr": "C1",
+          "zh": "面對…仍不放棄的毅力【正式】",
+          "example": { "en": "We admire his perseverance in the face of many setbacks.", "zh": "我們欽佩他面對許多挫折仍不放棄的毅力。" }
+        }
+      ],
+      "examples": [
+        { "tag": "人物介紹", "en": "Her perseverance helped the small company survive a difficult year.", "zh": "她的毅力幫助這家小公司撐過艱難的一年。" },
+        { "tag": "頒獎", "en": "The award recognizes his hard work and perseverance.", "zh": "這個獎項表揚他的努力與毅力。" },
+        { "tag": "面試", "en": "We value perseverance because this job often involves difficult clients.", "zh": "我們重視毅力，因為這份工作常需要面對難纏的客戶。" }
+      ],
+      "confusable": [
+        {
+          "word": "preserve",
+          "ipa": "/prɪˈzɜːrv/",
+          "cefr": "B2",
+          "diff": "拼法和發音都有相似處，但 preserve 是「保存、維護」，perseverance 的動詞是 persevere。",
+          "zh": "保存；維護",
+          "kind": ["spell", "sound"],
+          "example": { "en": "We must preserve customer data in a safe system.", "zh": "我們必須把客戶資料保存在安全的系統中。" }
+        },
+        {
+          "word": "stubbornness",
+          "ipa": "/ˈstʌbərnnəs/",
+          "cefr": "B2+",
+          "diff": "意思相近，但 stubbornness 是「固執」，常帶負面意味；perseverance 是正面的。",
+          "zh": "固執",
+          "kind": ["meaning"],
+          "example": { "en": "His stubbornness made it hard to agree on a plan.", "zh": "他的固執讓大家很難就計畫達成共識。" }
+        }
+      ],
+      "similar": [
+        {
+          "word": "persistence",
+          "ipa": "/pərˈsɪstəns/",
+          "cefr": "B2+",
+          "diff": "意思很接近，persistence 也可用在負面事物（問題持續存在），perseverance 多為正面。",
+          "zh": "堅持；持續",
+          "example": { "en": "Her persistence led to a new contract with the client.", "zh": "她的堅持促成了與客戶的新合約。" }
+        },
+        {
+          "word": "determination",
+          "ipa": "/dɪˌtɜːrmɪˈneɪʃn/",
+          "cefr": "B2",
+          "diff": "強調「決心」，不一定強調長時間的堅持。",
+          "zh": "決心",
+          "example": { "en": "The team showed great determination to meet the deadline.", "zh": "團隊展現了極大的決心來趕上截止期限。" }
+        }
+      ],
+      "family": [
+        {
+          "w": "patience",
+          "pos": "n.",
+          "zh": "耐心",
+          "ipa": "/ˈpeɪʃns/",
+          "cefr": "B1",
+          "example": { "en": "Thank you for your patience while we fix the problem.", "zh": "感謝您在我們修復問題時的耐心等候。" }
+        },
+        {
+          "w": "endurance",
+          "pos": "n.",
+          "zh": "忍耐力；耐力",
+          "ipa": "/ɪnˈdʊrəns/",
+          "cefr": "C1",
+          "example": { "en": "Long hours on the road test a driver's endurance.", "zh": "長時間開車上路考驗司機的耐力。" }
+        },
+        {
+          "w": "commitment",
+          "pos": "n.",
+          "zh": "投入；承諾",
+          "ipa": "/kəˈmɪtmənt/",
+          "cefr": "B2",
+          "example": { "en": "We admire her commitment to the project.", "zh": "我們欽佩她對這個專案的投入。" }
+        }
+      ],
+      "derived": [
+        {
+          "w": "persevere",
+          "pos": "v.",
+          "zh": "堅持不懈",
+          "ipa": "/ˌpɜːrsəˈvɪr/",
+          "cefr": "C1",
+          "link": "persevere + -ance，動詞變名詞，像 perform → performance、attend → attendance",
+          "example": { "en": "If you persevere, you will reach your sales goal.", "zh": "只要你堅持下去，就能達成銷售目標。" }
+        }
+      ],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "in turn",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "接著；依序；反過來",
+      "en": "as the next step in a series, or as a result of the earlier action",
+      "note": "多益閱讀常見於說明因果連鎖：A 導致 B，B 又導致 C，如 which in turn。也可表示「依序、一個接一個」做某事。語氣中性偏正式，寫在書信與報告中很自然。",
+      "pattern": "A + V, which in turn + V",
+      "grammar_note": "which in turn 後面的動詞要和 which 所指的內容一致，用來接續說明下一個結果：\n✓ Lower prices raised demand, which in turn increased our profit.\n✗ Lower prices raised demand, in turn which increased our profit.（順序是 which in turn）\n\n要表示「輪流做某事」用 take turns + V-ing，不是 in turn：\n✓ We take turns answering the phone.\n✗ We take turn answering the phone.（turns 要用複數）",
+      "examples": [
+        { "tag": "報告", "en": "Better training improves service, which in turn increases sales.", "zh": "更好的訓練改善了服務，進而提高銷售。" },
+        { "tag": "會議", "en": "Each manager presented the results and, in turn, answered questions.", "zh": "每位經理依序報告成果並回答問題。" },
+        { "tag": "電子郵件", "en": "The delay affected our supplier, who in turn contacted the client.", "zh": "延誤影響了我們的供應商，供應商接著聯絡了客戶。" },
+        { "tag": "新聞", "en": "Higher costs lead to higher prices, which in turn reduce demand.", "zh": "成本上升導致價格上漲，進而降低需求。" }
+      ],
+      "similar": [
+        {
+          "phrase": "one after another",
+          "cefr": "B1",
+          "diff": "強調一個接一個依序發生，不一定有因果關係。",
+          "zh": "一個接著一個",
+          "example": { "en": "The guests thanked the host one after another.", "zh": "賓客們一個接著一個向主人道謝。" }
+        },
+        {
+          "phrase": "as a result",
+          "cefr": "B1",
+          "diff": "只強調結果，沒有 in turn 那種連鎖反應的感覺。",
+          "zh": "因此；結果",
+          "example": { "en": "Prices went up, and as a result, sales dropped.", "zh": "價格上漲，因此銷售下滑。" }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "in return",
+          "cefr": "B2",
+          "diff": "in return 是「作為回報、回禮」，指交換；in turn 是「接著、依序」。",
+          "zh": "作為回報",
+          "kind": ["meaning", "spell"],
+          "example": { "en": "We offered a discount in return for a long-term contract.", "zh": "我們提供折扣，換取長期合約。" }
+        },
+        {
+          "phrase": "take turns",
+          "cefr": "B1",
+          "diff": "take turns 是「輪流」做同一件事，後面接 V-ing；in turn 是「依序、接著」。",
+          "zh": "輪流",
+          "kind": ["meaning"],
+          "example": { "en": "The two teams take turns using the meeting room.", "zh": "兩個團隊輪流使用會議室。" }
+        }
+      ]
+    },
+    {
+      "text": "self-selection bias",
+      "type": "phrase",
+      "cefr": "C1",
+      "zh": "自我選擇偏誤",
+      "en": "a mistake in a survey that happens when people choose to take part by themselves",
+      "note": "統計、市場調查與研究報告的專有名詞：參與者是「自己決定要不要加入」，所以樣本不能代表所有人。例如只有不滿意的客戶才願意填問卷，結果就會偏向負面。語氣正式、專業。",
+      "pattern": "self-selection bias in + N（研究／問卷）",
+      "grammar_note": "bias 後面的介系詞要依意思選擇，in 指「某項研究裡的偏誤」，against / toward 指「對誰／偏向誰」：\n✓ There may be bias in the survey results.\n✓ The sample shows a bias toward younger customers.\n✗ There may be bias on the survey results.（介系詞不用 on）\n\n作為專有名詞概念時 bias 是不可數，指「一種偏誤」時才用 a / the：\n✓ Self-selection bias can affect any online survey.\n✓ This is a clear case of self-selection bias.",
+      "examples": [
+        { "tag": "市場調查", "en": "Our survey may have self-selection bias because only fans replied.", "zh": "我們的問卷可能有自我選擇偏誤，因為只有粉絲回覆。" },
+        { "tag": "報告", "en": "Self-selection bias makes the online review scores look better than reality.", "zh": "自我選擇偏誤讓線上評論分數看起來比實際更好。" },
+        { "tag": "會議", "en": "How can we reduce self-selection bias in our customer survey?", "zh": "我們要如何降低客戶問卷中的自我選擇偏誤？" }
+      ],
+      "similar": [
+        {
+          "phrase": "sampling bias",
+          "cefr": "C1",
+          "diff": "範圍較廣，指抽樣方式造成的任何偏誤；self-selection bias 是其中一種，原因是人們自己選擇參加。",
+          "zh": "抽樣偏誤",
+          "example": { "en": "Calling only office phones can cause sampling bias.", "zh": "只打辦公室電話可能造成抽樣偏誤。" }
+        },
+        {
+          "phrase": "response bias",
+          "cefr": "C1",
+          "diff": "指受訪者回答時的偏差（如不說實話），不是誰來參加的問題。",
+          "zh": "回答偏誤",
+          "example": { "en": "Staff may avoid honest answers, which creates response bias.", "zh": "員工可能不給誠實的答案，這會造成回答偏誤。" }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "confirmation bias",
+          "cefr": "C1",
+          "diff": "指個人只找支持自己看法的資訊，是思考上的偏誤；self-selection bias 是樣本選取的問題。",
+          "zh": "確認偏誤",
+          "kind": ["meaning"],
+          "example": { "en": "Confirmation bias made the manager ignore bad sales data.", "zh": "確認偏誤讓經理忽略了不好的銷售數據。" }
+        },
+        {
+          "phrase": "random sampling",
+          "cefr": "B2+",
+          "diff": "意思相反的做法：由研究者隨機挑選受訪者，可降低自我選擇偏誤。",
+          "zh": "隨機抽樣",
+          "kind": ["antonym"],
+          "example": { "en": "Random sampling gives every customer an equal chance of being chosen.", "zh": "隨機抽樣讓每位客戶都有相同的被選中機會。" }
+        }
+      ]
+    }
+  ]
+}
