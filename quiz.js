@@ -29,10 +29,11 @@ const QZ_KEY = 'toeicQuizV1', QZ_PREF = 'qzPrefV1', QZ_PASS = 0.8;
 const QZ_SECS = [['vocab', '🔤', '單字', 2], ['listen', '🎧', '聽力', 1], ['sent', '🗣️', '句子與搭配', 1]]; // 最後一欄＝分配題數的權重（15 題＝單字 8＋聽力 4＋句子與搭配 3，湊整數時依餘數分配）
 const QZ_MIX = [['never', 0.70], ['wrong', 0.25], ['right', 0.05]];
 const QZ_WORD_CAP = 2;
-const QZ = { st: 'setup', part: 'word', scope: 'all', a: null, x: null, pool: null, sec: { vocab: 1, listen: 1, sent: 1 }, n: 15, qs: [], i: 0, picked: null, res: [], t0: 0, X: null, skip: 0, nomic: 0, wo: null, woT: '', woW: false }; // X＝非選擇題（口說／排列／配對／字族）目前的作答狀態；skip＝這一回跳過幾題；nomic＝不出口說題
+const QZ = { st: 'setup', part: 'word', scope: 'all', a: null, x: null, pool: null, sec: { vocab: 1, listen: 1, sent: 1 }, n: 15, qs: [], i: 0, picked: null, res: [], t0: 0, X: null, skip: 0, nomic: 0, nosnd: 0, wo: null, woT: '', woW: false }; // X＝非選擇題（口說／排列／配對／字族）目前的作答狀態；skip＝這一回跳過幾題；nomic＝不出口說題
 const QZ_GEN = { src: { grammar_note: 1, pattern: 1, sentence: 1, note: 0 }, n: 10 }; // 「請 AI 補寫題目」提示詞的設定（存在 qzPrefV1.gen）
 try { const p = JSON.parse(localStorage.getItem(QZ_PREF) || '{}'); if (Array.isArray(p.mix) && p.mix.length === 3 && p.mix.every(v => Number.isFinite(v) && v >= 0 && v <= 100) && p.mix.some(v => v > 0)) p.mix.forEach((v, i) => { QZ_MIX[i][1] = v; }); if (p.gen) { Object.keys(QZ_GEN.src).forEach(k => { if (p.gen.src && k in p.gen.src) QZ_GEN.src[k] = p.gen.src[k] ? 1 : 0; }); if ([5, 10, 15, 20].includes(p.gen.n)) QZ_GEN.n = p.gen.n; } if (p.sec) Object.keys(QZ.sec).forEach(k => { if (k in p.sec) QZ.sec[k] = p.sec[k] ? 1 : 0; }); if ([10, 15, 20].includes(p.n)) QZ.n = p.n; if (p.nomic) QZ.nomic = 1; if (p.part === 'art') QZ.part = 'art'; if (['all', 'art', 'ext'].includes(p.scope)) QZ.scope = p.scope; else if (p.scope === 'word') QZ.scope = 'art'; /* 舊版的「🎯 文章單字」已併入「📄 文章內」 */ } catch (e) {}
-const qzPrefSave = () => { try { localStorage.setItem(QZ_PREF, JSON.stringify({ sec: QZ.sec, n: QZ.n, part: QZ.part, scope: QZ.scope, gen: QZ_GEN, mix: QZ_MIX.map(m => m[1]), nomic: QZ.nomic ? 1 : 0, ...(typeof qaPrefOut === 'function' ? qaPrefOut() : {}) })); } catch (e) {} };
+try { if (JSON.parse(localStorage.getItem(QZ_PREF) || '{}').nosnd) QZ.nosnd = 1; } catch (e) {} // 完全靜音（不出口說與聽力題）
+const qzPrefSave = () => { try { localStorage.setItem(QZ_PREF, JSON.stringify({ sec: QZ.sec, n: QZ.n, part: QZ.part, scope: QZ.scope, gen: QZ_GEN, mix: QZ_MIX.map(m => m[1]), nomic: QZ.nomic ? 1 : 0, nosnd: QZ.nosnd ? 1 : 0, ...(typeof qaPrefOut === 'function' ? qaPrefOut() : {}) })); } catch (e) {} };
 
 /* ---------- 選題占比（設定頁可調；存在 qzPrefV1.mix）---------- */
 const QZ_MIX_DEF = [70, 25, 5];
@@ -1319,7 +1320,7 @@ function wqGroups(x) { // 這一篇的題池依字分組（有快取；詳解資
   try { qzBuild(x).forEach(q => { if (!q.w) return; if (!g.has(q.w)) g.set(q.w, []); g.get(q.w).push(q); }); } catch (e) { console.error('wordquiz', e); }
   WQ.cache.set(aid, { sig, g }); return g;
 }
-const wqUsable = q => !(q.mode === 'sv' && qzNoMic()); // 沒麥克風／勾了不出口說題 → 不算進這個字的題數
+const wqUsable = q => !(q.mode === 'sv' && qzNoMic()) && !(QZ.nosnd && (q.mode === 'sv' || q.lis || q.sec === 'listen')); // 沒麥克風／勾了不出口說題 → 不算進這個字的題數
 
 function wqWords(x) { // 本篇的字／片語（順序：核心單字，再接 extra_vocab）→ [{ key, text, det }]；key＝題庫的 q.w，det＝開詳解用的 cur.det
   const V = x.vocab || [], vk = new Set(V.map(v => qzKey(v.word))), out = [], seen = new Set();
@@ -1347,10 +1348,17 @@ function wqStats(x, wk) { // 這個字每一題的作答狀態與彙總
 function wqPick(x, wk, weak) { // 重新建題（題目物件每回都用新的），再依 新題／錯題／複習 比例挑 WQ.n 題；同字不設上限。weak＝只從沒考過／答錯的題抽
   qzReload(); const rm = qzRecMap();
   const all = wk === '*', ks = all ? new Set(wqWords(x).map(w => w.key)) : null;
-  let pool = qzBuild(x).filter(q => (all ? ks.has(q.w) : q.w === wk) && wqUsable(q)); if (weak) pool = pool.filter(q => qzBucketOf(rm, q) !== 'right'); if (!pool.length) return [];
+  let pool = qzBuild(x).filter(q => (all ? ks.has(q.w) : q.w === wk) && wqUsable(q)); if (weak) pool = pool.filter(q => qzBucketOf(rm, q) !== 'right'); if (WQ.only === 'sv') pool = pool.filter(q => q.mode === 'sv'); if (!pool.length) return [];
   if (all) return qzSelect(pool, { vocab: 1, listen: 1, sent: 1 }, Math.min(WQ.na, pool.length)); // 本篇全部單字：沿用綜合測驗的選題（每字 1–3 題、相鄰不同字）
   const ctx = { wc: {}, base: new Set(), taken: new Set(), capOf: () => Infinity };
-  return qzSecPick(pool, Math.min(WQ.n, pool.length), ctx, rm);
+  const k = Math.min(WQ.n, pool.length); let got = qzSecPick(pool, k, ctx, rm);
+  if (!qzNoMic() && !got.some(q => q.mode === 'sv')) { // 開了麥克風卻沒抽到口說題 → 換一題口說進來
+    const svs = pool.filter(q => q.mode === 'sv'); if (svs.length) {
+      const s = svs[Math.floor(Math.random() * svs.length)], j = got.map(q => q.base !== s.base).lastIndexOf(true);
+      if (j >= 0 && got.length >= k) got[j] = s; else got.push(s);
+    }
+  }
+  return got;
 }
 
 function wqRun(x, wk, t, weak) {
@@ -1474,8 +1482,8 @@ function wqCardHtml(x, e) {
     <p class="text-[0.6875rem] text-slate-400 mt-3">這些紀錄和「綜合測驗 → 📊 測驗紀錄」是同一份；在那邊考過的題這裡也會算。</p></details>`;
   const sum = `<summary class="cursor-pointer select-none flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold">🧪 單字小測驗</span>${s.pass ? '<span class="text-emerald-600 dark:text-emerald-400 text-sm font-semibold">✓ 已掌握</span>' : ''}<span class="text-xs text-slate-500">${s.tried ? `掌握度 ${s.pct}%・已考 ${s.tried}/${s.n} 題` : `共 ${s.n} 題・還沒考過`}</span><span class="text-xs text-indigo-600 dark:text-indigo-400 ml-auto">點開看詳情</span></summary>`;
   return `<details id="wq-card" data-wq="${esc(wk)}|${s.tried}|${s.right}|${s.n}" class="${card} p-4 md:p-5 mb-3" ${WQ.card ? 'open' : ''} ontoggle="WQ.card=this.open">${sum}<div class="mt-3">
-    <div class="flex flex-wrap gap-2"><button onclick="wqStart()" class="${btn} ${dnPri}">${s.tried ? '再測一次' : '開始測驗'}（${k} 題）</button>${s.tried && weak ? `<button onclick="wqStart(1)" class="${btn} ${dnLine}">🎯 只考弱點</button>` : ''}</div>
-    ${tiles}${bar}${detail}</div></details>`;
+    <div class="flex flex-wrap gap-2"><button onclick="wqStart()" class="${btn} ${dnPri}">${s.tried ? '再測一次' : '開始測驗'}（${k} 題）</button>${s.tried && weak ? `<button onclick="wqStart(1)" class="${btn} ${dnLine}">🎯 只考弱點</button>` : ''}${!qzNoMic() && (wqGroups(x).get(wk) || []).some(q => q.mode === 'sv' && wqUsable(q)) ? `<button onclick="wqStartSpeak()" class="${btn} ${dnLine}">🎤 只練口說</button>` : ''}</div>
+    ${wqVoiceHtml()}${tiles}${bar}${detail}</div></details>`;
 }
 function wqRedraw() { // 換篩選／展開更多：只重畫這張卡片
   const old = document.getElementById('wq-card'); if (!old) return;
@@ -1483,6 +1491,15 @@ function wqRedraw() { // 換篩選／展開更多：只重畫這張卡片
   const html = wqCardHtml((D.src && !isLib(D.src)) ? D.src : D.x, D.e); if (!html) return;
   const tmp = document.createElement('div'); tmp.innerHTML = html; old.replaceWith(tmp.firstElementChild);
 }
+function wqVoiceHtml() { // 測驗前選擇：完整／不說話／完全靜音（與綜合測驗的「不出口說題」是同一個開關）
+  const m = QZ.nosnd ? 's' : (QZ.nomic ? 'm' : 'a');
+  const c = (k, t) => `<button onclick="wqSetVoice('${k}')" class="${dnSm} ${m === k ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${t}</button>`;
+  const noRec = typeof qmSupported === 'function' && !qmSupported();
+  return `<div class="mt-3"><p class="text-xs text-slate-500 mb-1">現在方便用語音嗎？${noRec ? '（這個瀏覽器不支援語音辨識，不會出口說題）' : ''}</p><div class="flex flex-wrap gap-2">${c('a', '🎧🎤 完整')}${c('m', '🔇 不說話')}${c('s', '🤫 完全靜音')}</div></div>`;
+}
+function wqSetVoice(m) { QZ.nomic = m === 'a' ? 0 : 1; QZ.nosnd = m === 's' ? 1 : 0; qzPrefSave(); WQ.card = true; WQ.aOpen = true; render(); }
+function wqCycleVoice() { wqSetVoice(QZ.nosnd ? 'a' : QZ.nomic ? 's' : 'm'); } // 完整 → 不說話 → 完全靜音 → 完整
+function wqStartSpeak() { WQ.only = 'sv'; try { wqStart(); } finally { WQ.only = null; } } // 只練口說：這一回 8 題全是口說題
 function wqF(k) { WQ.f = k; WQ.lim = 15; WQ.open = true; WQ.card = true; wqRedraw(); }
 function wqMore() { WQ.lim += 15; WQ.open = true; WQ.card = true; wqRedraw(); }
 
@@ -1490,6 +1507,7 @@ function wqTopHtml(D, nv, hasQuiz) { // 標題下方：上一個／下一個＋�
   const b = [];
   if (nv && nv.list.length > 1) b.push(`<button onclick="wqGo(-1)" class="${dnSm}" title="鍵盤 ←">← 上一個</button><span class="text-xs text-slate-500">${nv.idx + 1} / ${nv.list.length}</span><button onclick="wqGo(1)" class="${dnSm}" title="鍵盤 →">下一個 →</button>`);
   if (hasQuiz) b.push(`<button onclick="wqStart()" class="${dnSm}">🧪 測驗這個字</button>`);
+  if (hasQuiz) b.push(`<button onclick="wqCycleVoice()" class="${dnSm}" title="按一下切換：完整／不說話／完全靜音">${QZ.nosnd ? '🤫 完全靜音' : QZ.nomic ? '🔇 不說話' : '🎧🎤 完整'}</button>`);
   if (nv && nv.list.length > 1) b.push(`<span class="hidden md:inline text-[0.6875rem] text-slate-400">可用鍵盤 ← → 切換（${nv.src === 'list' ? '依外面列表順序' : '依本篇字表順序'}）</span>`);
   return b.length ? `<div id="wq-top" data-k="${esc(wqKey(D.e))}" data-q="${hasQuiz ? 1 : 0}" class="mt-2 flex flex-wrap items-center gap-2">${b.join('')}</div>` : '';
 }
@@ -1525,7 +1543,7 @@ function wqArtHtml(x) {
   const list = rows.slice().sort((a, b) => (b.wrong - a.wrong) || (b.never - a.never) || (a.w.text < b.w.text ? -1 : 1)).map(o => `<li class="py-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0"><div class="flex items-center justify-between gap-2 text-sm"><span class="min-w-0"><button onclick="wqOpenWord('${esc(o.w.key).replace(/'/g, '&#39;')}')" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline text-left">${esc(o.w.text)}</button>${o.pass ? ' <span class="text-emerald-600 dark:text-emerald-400 text-xs">✓ 已掌握</span>' : ''}</span><span class="text-xs text-slate-500 shrink-0"><span class="text-emerald-600 dark:text-emerald-400">對 ${o.right}</span>・<span class="text-rose-600 dark:text-rose-400">錯 ${o.wrong}</span>・未考 ${o.never}</span></div>${wqSeg(o, 'h-1 mt-1')}</li>`).join('');
   const sum = `<summary class="cursor-pointer select-none flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold">📚 本篇單字測驗現況</span><span class="text-xs text-slate-500">${rows.length} 個字・已掌握 ${mastered}・已考 ${S.tried}/${S.n} 題</span><span class="text-xs text-indigo-600 dark:text-indigo-400 ml-auto">點開看詳情</span></summary>`;
   return `<details id="wq-art" data-a="${esc(idOf(x))}" class="${card} p-4 mb-4" ${WQ.aOpen ? 'open' : ''} ontoggle="WQ.aOpen=this.open">${sum}<div class="mt-3">
-    <div class="flex flex-wrap gap-2"><button onclick="wqStartArt()" class="${btn} ${dnPri}">考本篇全部單字（${k} 題）</button>${S.tried && weak ? `<button onclick="wqStartArt(1)" class="${btn} ${dnLine}">🎯 只考弱點</button>` : ''}</div>
+    ${wqVoiceHtml()}<div class="flex flex-wrap gap-2 mt-3"><button onclick="wqStartArt()" class="${btn} ${dnPri}">考本篇全部單字（${k} 題）</button>${S.tried && weak ? `<button onclick="wqStartArt(1)" class="${btn} ${dnLine}">🎯 只考弱點</button>` : ''}</div>
     <div class="grid grid-cols-3 gap-2 mt-3">${wqTile(`${mastered}<span class="text-sm font-normal text-slate-400"> / ${rows.length}</span>`, '已掌握的字', '考過 8 題且 ≥ 80% 答對', mastered === rows.length ? 'text-emerald-600 dark:text-emerald-400' : '')}${wqTile(`${S.tried}<span class="text-sm font-normal text-slate-400"> / ${S.n}</span>`, '已考題數', `還有 ${S.never} 題沒考`)}${wqTile(S.att ? S.acc + '%' : '—', '累計答對率', S.att ? `作答 ${S.att} 次・最近 ${wqDate(S.t)}` : '尚無作答')}</div>
     <div class="mt-3">${wqSeg(S, 'h-2.5')}<div class="flex flex-wrap gap-x-3 text-[0.6875rem] text-slate-500 mt-1"><span>✅ 最近答對 ${S.right}</span><span>❌ 最近答錯 ${S.wrong}</span><span>⬜ 未考 ${S.never}</span></div></div>
     <p class="text-xs font-bold text-slate-400 mt-4 mb-1">每個字（答錯多的排前面，點字開詳解）</p><ul>${list}</ul>
