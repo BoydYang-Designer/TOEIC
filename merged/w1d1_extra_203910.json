@@ -1,0 +1,32 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "withdraw",
+      "example_add": [
+        {
+          "block": "forms",
+          "w": "withdrawn",
+          "label": "形容詞",
+          "examples": [
+            {
+              "en": "After the layoffs, several employees became withdrawn and stopped joining team lunches.",
+              "zh": "裁員之後，有幾位員工變得沉默寡言，也不再參加團隊午餐。"
+            },
+            {
+              "en": "The new manager noticed that Tom looked withdrawn after the difficult client call.",
+              "zh": "新來的經理注意到，在那通棘手的客戶電話之後，湯姆看起來很退縮。"
+            }
+          ]
+        }
+      ],
+      "ex_done": [
+        {
+          "id": "xmxg44ystpls8",
+          "result": "added"
+        }
+      ]
+    }
+  ]
+}
