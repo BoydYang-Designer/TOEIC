@@ -132115,6 +132115,51 @@
    "engine": "azure",
    "date": "2026-10-12 19:26"
   },
+  "audio/daily/vocab/r-sum_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "You can submit a résumé through our online portal.",
+   "size": 29760
+  },
+  "audio/daily/vocab/r-sum_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "Résumé screening takes about one week before we call candidates.",
+   "size": 36672
+  },
+  "audio/daily/vocab/r-sum_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "Tailor your résumé to each job so it matches the requirements.",
+   "size": 36672
+  },
+  "audio/daily/vocab/r-sum_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:49",
+   "text": "Employees will resume work at nine o'clock tomorrow morning.",
+   "size": 33792
+  },
+  "audio/daily/vocab/r-sum_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:49",
+   "text": "Let's resume the meeting once everyone is back from lunch.",
+   "size": 31104
+  },
   "audio/daily/vocab/r-sum_cf1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -132145,11 +132190,92 @@
    "engine": "azure",
    "date": "2026-10-15 10:43"
   },
+  "audio/daily/vocab/r-sum_e5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "Applicants must submit a résumé before the application deadline.",
+   "size": 38784
+  },
+  "audio/daily/vocab/r-sum_e6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "The hiring manager will review each résumé before scheduling interviews.",
+   "size": 44544
+  },
+  "audio/daily/vocab/r-sum_e7.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "Please attach your résumé to the application before submitting it online.",
+   "size": 41856
+  },
   "audio/daily/vocab/r-sum_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-15 10:43"
+  },
+  "audio/daily/vocab/r-sum_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "The HR team received over fifty résumés for this position.",
+   "size": 39552
+  },
+  "audio/daily/vocab/r-sum_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "Work resumes on Monday after the holiday break.",
+   "size": 30528
+  },
+  "audio/daily/vocab/r-sum_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "Production resumed this morning after the power was restored.",
+   "size": 35712
+  },
+  "audio/daily/vocab/r-sum_fx4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "The airline is resuming flights to Tokyo next month.",
+   "size": 31296
+  },
+  "audio/daily/vocab/r-sum_p1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "The recruiter asked me to email my résumé in PDF format.",
+   "size": 36672
+  },
+  "audio/daily/vocab/r-sum_p2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "The talks will resume after a short coffee break.",
+   "size": 27840
   },
   "audio/daily/vocab/r-sum_sx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -241065,6 +241191,24 @@
    "engine": "azure",
    "date": "2026-10-12 18:52"
   },
+  "audio/daily/words/r-sum-s.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "résumés",
+   "size": 13824
+  },
+  "audio/daily/words/r-sum-screening.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "résumé screening",
+   "size": 15936
+  },
   "audio/daily/words/r-sum.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -245061,6 +245205,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-06 16:12"
+  },
+  "audio/daily/words/resume-the-meeting.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:49",
+   "text": "resume the meeting",
+   "size": 15552
+  },
+  "audio/daily/words/resume-work.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:49",
+   "text": "resume work",
+   "size": 14400
   },
   "audio/daily/words/resume.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -252720,6 +252882,15 @@
    "engine": "azure",
    "date": "2026-10-12 19:26"
   },
+  "audio/daily/words/submit-a-r-sum.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "submit a résumé",
+   "size": 17088
+  },
   "audio/daily/words/submit-a-report.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -254332,6 +254503,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 15:52"
+  },
+  "audio/daily/words/tailor-your-r-sum.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-09 16:37",
+   "text": "tailor your résumé",
+   "size": 16128
   },
   "audio/daily/words/tailor.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
