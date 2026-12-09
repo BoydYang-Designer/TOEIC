@@ -1,0 +1,27 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "obstacle",
+      "confusable_add": [
+        {
+          "word": "optical",
+          "ipa": "/ˈɑːptɪkl/",
+          "cefr": "B2+",
+          "diff": "重音位置與結尾（-kl）和 obstacle 很像，但 optical 是形容詞，意思是「視覺的、光學的」，不是障礙。",
+          "zh": "光學的、視覺的",
+          "kind": ["sound", "spell"],
+          "usage": "optical 是形容詞，後面接名詞（optical sensor）；obstacle 是名詞，常接 to 或 for（an obstacle to growth）。",
+          "example": {
+            "en": "The optical sensor can detect any obstacle on the production line.",
+            "zh": "這個光學感測器能偵測生產線上的任何障礙物。"
+          }
+        }
+      ],
+      "nw_done": [
+        { "id": "nmxenkrf976jc", "result": "added" }
+      ]
+    }
+  ]
+}

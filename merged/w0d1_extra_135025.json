@@ -1,0 +1,343 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "offset",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˌɔːfˈset/",
+      "pos": "v.",
+      "zh": "抵銷、彌補",
+      "en": "to balance a cost or loss with something that has the opposite effect",
+      "note": "多益財報、採購、行銷情境很常見，常用來說「某個收入或節省抵銷了另一筆成本或損失」。主詞通常是「好的因素」，受詞是「成本、損失、漲幅」。",
+      "grammar_note": "offset 的三態同形（過去式、過去分詞都是 offset），不要加 -ed：\n✓ Savings offset the repair costs last year.（過去式）\n✗ Savings offseted the repair costs.\n\n「用 A 抵銷 B」有兩種常見句型：\n✓ offset B against A / offset B with A\n✓ B is offset by A（被動）\n✗ offset B by A（by 不接在主動句的受詞後面）",
+      "forms": [
+        {
+          "w": "offsets",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "抵銷（第三人稱單數）",
+          "ipa": "/ˌɔːfˈsets/",
+          "example": {
+            "en": "The new tax credit offsets part of our equipment costs.",
+            "zh": "新的稅額抵減抵銷了我們一部分設備成本。"
+          }
+        },
+        {
+          "w": "offsets",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "抵銷項、抵換額（複數）",
+          "ipa": "/ˈɔːfsets/",
+          "example": {
+            "en": "The company listed several carbon offsets in its annual report.",
+            "zh": "這家公司在年報中列出了幾筆碳抵換。"
+          }
+        },
+        {
+          "w": "offset",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "抵銷（過去式、過去分詞，拼法不變）",
+          "ipa": "/ˌɔːfˈset/",
+          "example": {
+            "en": "Last year's savings offset most of the unexpected repair costs.",
+            "zh": "去年的節省抵銷了大部分意外的維修費用。"
+          }
+        },
+        {
+          "w": "offsetting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在抵銷",
+          "ipa": "/ˌɔːfˈsetɪŋ/",
+          "example": {
+            "en": "Offsetting the loss will take at least two more quarters.",
+            "zh": "要抵銷這筆損失，至少還需要兩季。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "offset the cost",
+          "cefr": "B2",
+          "zh": "抵銷成本【商業】",
+          "example": {
+            "en": "Sharing office space helps offset the cost of rent.",
+            "zh": "共用辦公空間有助於抵銷租金成本。"
+          }
+        },
+        {
+          "phrase": "offset losses",
+          "cefr": "B2",
+          "zh": "抵銷損失【正式・商業】",
+          "example": {
+            "en": "Gains from the new product offset losses in other areas.",
+            "zh": "新產品的獲利抵銷了其他部門的虧損。"
+          }
+        },
+        {
+          "phrase": "partly offset",
+          "cefr": "B2",
+          "zh": "部分抵銷【商業】",
+          "example": {
+            "en": "Lower fuel prices partly offset the higher shipping rates.",
+            "zh": "較低的燃料價格部分抵銷了較高的運費。"
+          }
+        },
+        {
+          "phrase": "more than offset",
+          "cefr": "B2+",
+          "zh": "綽綽有餘地抵銷【商業・非直覺：不只是「抵銷」，而是抵銷之後還有剩餘】",
+          "example": {
+            "en": "Strong online sales more than offset the weak store sales.",
+            "zh": "強勁的網路銷售不但抵銷了實體店的疲弱銷售，還有剩餘。"
+          }
+        },
+        {
+          "phrase": "offset A against B",
+          "cefr": "C1",
+          "zh": "以 A 抵扣 B【正式・商業】",
+          "example": {
+            "en": "You can offset travel costs against your taxable income.",
+            "zh": "你可以用差旅費用抵扣應稅所得。"
+          }
+        },
+        {
+          "phrase": "be offset by",
+          "cefr": "B2",
+          "zh": "被…抵銷【商業】",
+          "example": {
+            "en": "The price increase was offset by lower material costs.",
+            "zh": "漲價被較低的原料成本抵銷了。"
+          }
+        },
+        {
+          "phrase": "offset each other",
+          "cefr": "B2",
+          "zh": "互相抵銷【口語・商業】",
+          "example": {
+            "en": "Gains and losses offset each other this quarter.",
+            "zh": "本季的獲利與虧損互相抵銷。"
+          }
+        },
+        {
+          "phrase": "carbon offset",
+          "cefr": "B2+",
+          "zh": "碳抵換【商業】",
+          "example": {
+            "en": "The airline lets customers buy a carbon offset online.",
+            "zh": "這家航空公司讓顧客在線上購買碳抵換。"
+          }
+        },
+        {
+          "phrase": "offset printing",
+          "cefr": "C1",
+          "zh": "平版印刷【商業・非直覺：offset 在此是印刷方式，與「抵銷」無關，指油墨先轉印到滾筒再印到紙上】",
+          "example": {
+            "en": "We use offset printing for large brochure orders.",
+            "zh": "大量的手冊訂單我們使用平版印刷。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Higher sales in Asia helped offset the loss in Europe.",
+          "zh": "亞洲較高的銷售額有助於抵銷歐洲的虧損。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "We will offset the shipping fee against your next order.",
+          "zh": "我們會把運費從您下一筆訂單中抵扣。"
+        },
+        {
+          "tag": "財務報告",
+          "en": "Lower material costs partly offset the rise in labor costs.",
+          "zh": "較低的原料成本部分抵銷了人事成本的上漲。"
+        },
+        {
+          "tag": "採購",
+          "en": "The discount does not fully offset the extra delivery charge.",
+          "zh": "這個折扣無法完全抵銷額外的運送費用。"
+        },
+        {
+          "tag": "行銷",
+          "en": "Our company buys carbon offsets to reduce its environmental impact.",
+          "zh": "我們公司購買碳抵換來降低對環境的影響。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "upset",
+          "ipa": "/ˌʌpˈset/",
+          "cefr": "B1",
+          "diff": "發音結構相近（-set 結尾、重音在後），但 upset 是「使不開心、心煩的」，和抵銷無關。",
+          "zh": "難過的、使心煩",
+          "kind": ["sound", "spell"],
+          "usage": "upset 常當形容詞（be upset about…），也可當動詞；offset 主要當動詞，受詞是成本或損失。",
+          "example": {
+            "en": "The client was upset about the late delivery of the order.",
+            "zh": "客戶對訂單延遲送達感到不悅。"
+          }
+        },
+        {
+          "word": "outset",
+          "ipa": "/ˈaʊtset/",
+          "cefr": "C1",
+          "diff": "拼法和重音（前面）都像 offset 當名詞時，但 outset 是「開始、起點」。",
+          "zh": "開始、開端",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "We explained the project budget clearly at the outset of the meeting.",
+            "zh": "我們在會議一開始就清楚說明了專案預算。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "make up for",
+          "cefr": "B2",
+          "diff": "較口語，常指「彌補」過失、損失或不足；offset 較正式，常用於金額與財報。",
+          "zh": "彌補",
+          "example": {
+            "en": "Extra sales in May made up for the slow start to the year.",
+            "zh": "五月的額外銷售彌補了年初的疲軟。"
+          }
+        },
+        {
+          "phrase": "compensate for",
+          "cefr": "B2",
+          "diff": "正式，強調「補償」損失或缺點；後面一定要加 for，offset 則直接接受詞。",
+          "zh": "補償、彌補",
+          "example": {
+            "en": "The bonus does not compensate for the longer working hours.",
+            "zh": "這筆獎金無法補償較長的工時。"
+          }
+        },
+        {
+          "phrase": "cancel out",
+          "cefr": "B2",
+          "diff": "強調兩者互相抵銷到幾乎歸零；offset 可以只抵銷一部分。",
+          "zh": "互相抵銷",
+          "example": {
+            "en": "The two price changes cancel out and leave the total the same.",
+            "zh": "這兩次價格調整互相抵銷，總額維持不變。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "compensate",
+          "cefr": "B2",
+          "pos": "v.",
+          "zh": "補償、彌補",
+          "ipa": "/ˈkɑːmpənseɪt/",
+          "example": {
+            "en": "The company will compensate customers for the delayed shipment.",
+            "zh": "公司會就延遲出貨補償客戶。"
+          }
+        },
+        {
+          "w": "balance",
+          "cefr": "B1",
+          "pos": "v.",
+          "zh": "使平衡",
+          "ipa": "/ˈbæləns/",
+          "example": {
+            "en": "We need to balance the budget before the end of June.",
+            "zh": "我們必須在六月底前讓預算達到平衡。"
+          }
+        },
+        {
+          "w": "cover",
+          "cefr": "A2",
+          "pos": "v.",
+          "zh": "支付、涵蓋（費用）",
+          "ipa": "/ˈkʌvər/",
+          "example": {
+            "en": "The fee will cover the cost of the training materials.",
+            "zh": "這筆費用會涵蓋訓練教材的成本。"
+          }
+        },
+        {
+          "w": "counter",
+          "cefr": "B2+",
+          "pos": "v.",
+          "zh": "抵消、對抗",
+          "ipa": "/ˈkaʊntər/",
+          "example": {
+            "en": "The firm cut prices to counter its rival's new offer.",
+            "zh": "這家公司降價以對抗對手的新優惠。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/ˌɔːfˈset/",
+          "zh": "抵銷、彌補",
+          "example": {
+            "en": "Strong exports offset the weak demand at home.",
+            "zh": "強勁的出口抵銷了國內需求的疲弱。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈɔːfset/",
+          "zh": "抵銷之物、補償",
+          "example": {
+            "en": "The extra revenue was a useful offset to our rising costs.",
+            "zh": "這筆額外收入是抵銷我們成本上升的有用補償。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/ˌɔːfˈset/",
+          "zh": "抵銷（金額、成本、損失）",
+          "en": "to reduce the effect of a cost or loss by an equal or bigger amount",
+          "example": {
+            "en": "Savings on rent offset the higher cost of new software.",
+            "zh": "節省的租金抵銷了新軟體較高的成本。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/ˌɔːfˈset/",
+          "zh": "彌補（缺點、不利影響）",
+          "en": "to make a problem or weakness less bad by something good",
+          "distinguish": "受詞是抽象的缺點或影響，不是具體的金額時，用這個意思。",
+          "example": {
+            "en": "Friendly service offsets the small size of our branch.",
+            "zh": "親切的服務彌補了我們分店空間狹小的缺點。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈɔːfset/",
+          "zh": "抵銷額、抵扣項",
+          "en": "an amount that balances or reduces another amount",
+          "example": {
+            "en": "The credit note acts as an offset against the unpaid invoice.",
+            "zh": "這張貸項通知單可作為未付發票的抵扣項。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈɔːfset/",
+          "zh": "碳抵換（常寫 carbon offset）",
+          "en": "a payment or action that balances the harm a business does to the environment",
+          "distinguish": "出現在環保、永續或行銷情境，前面常有 carbon，指「以環保行動抵換排放」。",
+          "example": {
+            "en": "Each ticket includes a small offset for the flight's emissions.",
+            "zh": "每張機票都含有一小筆用來抵換飛行排放的費用。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4973,6 +4973,71 @@ def auto_profile():
 
 # ───────────────────────── 介面 ─────────────────────────
 
+def ask_text(root, title, text, mode='okcancel'):
+    """可選取、可複製的確認視窗（取代 messagebox.askokcancel / askyesnocancel，後者的文字無法選取）。
+    mode='okcancel'：確定→True、取消→False；mode='yesnocancel'：是→True、否→False、取消／關閉視窗→None。"""
+    import tkinter as tk
+    from tkinter import ttk
+    yn = (mode == 'yesnocancel')
+    cancel_val = None if yn else False
+    res = {'v': cancel_val}
+    win = tk.Toplevel(root)
+    win.title(title)
+    win.transient(root)
+    win.geometry('780x560')
+    win.minsize(480, 320)
+    n_lines = text.count('\n') + 1
+    ttk.Label(win, text='可用滑鼠選取文字、Ctrl+C 複製，或按「複製全部」。').pack(anchor='w', padx=10, pady=(8, 2))
+    bar = ttk.Frame(win)
+    bar.pack(side='bottom', fill='x', padx=10, pady=8)
+    body = ttk.Frame(win)
+    body.pack(side='top', fill='both', expand=True, padx=10, pady=4)
+    sb = ttk.Scrollbar(body, orient='vertical')
+    txt = tk.Text(body, wrap='word', yscrollcommand=sb.set, font=('Microsoft JhengHei UI', 10), padx=8, pady=6, undo=False)
+    sb.config(command=txt.yview)
+    sb.pack(side='right', fill='y')
+    txt.pack(side='left', fill='both', expand=True)
+    txt.insert('1.0', text)
+    txt.config(state='disabled')   # 唯讀，但仍可選取與複製
+    txt.bind('<Button-1>', lambda e: txt.focus_set())
+    txt.bind('<Control-a>', lambda e: (txt.tag_add('sel', '1.0', 'end-1c'), 'break')[1])
+    txt.bind('<Control-A>', lambda e: (txt.tag_add('sel', '1.0', 'end-1c'), 'break')[1])
+
+    def copy_all():
+        root.clipboard_clear()
+        root.clipboard_append(text)
+        root.update()
+        btn_copy.config(text='已複製 ✓')
+        win.after(1500, lambda: btn_copy.winfo_exists() and btn_copy.config(text='複製全部'))
+
+    def done(v):
+        res['v'] = v
+        win.destroy()
+
+    btn_copy = ttk.Button(bar, text='複製全部', command=copy_all)
+    btn_copy.pack(side='left')
+    if yn:
+        ttk.Button(bar, text='取消', command=lambda: done(None)).pack(side='right')
+        ttk.Button(bar, text='否', command=lambda: done(False)).pack(side='right', padx=6)
+        ttk.Button(bar, text='是', command=lambda: done(True)).pack(side='right')
+    else:
+        ttk.Button(bar, text='取消', command=lambda: done(False)).pack(side='right')
+        ttk.Button(bar, text='確定', command=lambda: done(True)).pack(side='right', padx=6)
+    win.protocol('WM_DELETE_WINDOW', lambda: done(cancel_val))
+    win.bind('<Escape>', lambda e: done(cancel_val))
+    try:
+        win.update_idletasks()
+        x = root.winfo_rootx() + max(0, (root.winfo_width() - win.winfo_width()) // 2)
+        y = root.winfo_rooty() + max(0, (root.winfo_height() - win.winfo_height()) // 3)
+        win.geometry('+%d+%d' % (x, y))
+    except Exception:
+        pass
+    win.grab_set()
+    txt.focus_set()
+    root.wait_window(win)
+    return res['v']
+
+
 def run_gui(start):
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
@@ -5287,7 +5352,7 @@ def run_gui(start):
                 e = plan['batch'][k][0]
                 msg = '新題 %s 的問句：\n    %s\n\n與已有題目雷同：\n%s\n\n「是」＝仍然合併　「否」＝拒絕這題　「取消」＝中止全部' % (
                     p_.fmt_key(k), p_.describe(e), '\n'.join('  • %s：%s' % (i, t) for i, t in plan['dups'][k][:4]))
-                ans = messagebox.askyesnocancel('問句重複 %s' % p_.fmt_key(k), msg, parent=root)
+                ans = ask_text(root, '問句重複 %s' % p_.fmt_key(k), msg, 'yesnocancel')
                 if ans is None:
                     return
                 if ans is False:
@@ -5327,7 +5392,7 @@ def run_gui(start):
         if plan['replace']:
             lines += ['', '主檔已有 %s，但內容和副檔不同。' % fmt(plan['replace']),
                       '「是」＝用副檔更新　「否」＝保留主檔舊的（只新增其他）　「取消」＝中止']
-            ans = messagebox.askyesnocancel('確認合併', '\n'.join(lines), parent=root)
+            ans = ask_text(root, '確認合併', '\n'.join(lines), 'yesnocancel')
             if ans is None:
                 return
             if ans is False:
@@ -5335,7 +5400,7 @@ def run_gui(start):
                 if not plan['batch']:
                     messagebox.showinfo('沒有變更', '沒有要新增的題目，未做任何修改。', parent=root)
                     return
-        elif not messagebox.askokcancel('確認合併', '\n'.join(lines), parent=root):
+        elif not ask_text(root, '確認合併', '\n'.join(lines), 'okcancel'):
             return
 
         keep = dict(plan['batch'])
