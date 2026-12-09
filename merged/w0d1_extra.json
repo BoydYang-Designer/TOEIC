@@ -1,0 +1,110 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "subject to revision",
+      "type": "phrase",
+      "cefr": "B2+",
+      "zh": "可能會修改、有待修訂",
+      "en": "may be changed later",
+      "note": "常見於合約、時間表、預算、價目表和公告，表示目前的內容還不是最後版本，之後可能會修改。語氣正式、客氣，常用來提醒對方不要把現在的內容當成定案。",
+      "pattern": "N（合約／時間表／價格）+ is／are + subject to revision",
+      "grammar_note": "subject to 的 to 是介系詞，後面接名詞或 V-ing，不能接原形動詞：\n✓ The schedule is subject to revision.\n✓ The plan is subject to being changed.\n✗ The schedule is subject to revise.（to 後面不能接原形動詞）",
+      "examples": [
+        {
+          "tag": "合約",
+          "en": "The terms of this contract are subject to revision at any time.",
+          "zh": "本合約的條款隨時可能修訂。"
+        },
+        {
+          "tag": "時間表",
+          "en": "Please note that the schedule is subject to revision.",
+          "zh": "請注意，時間表可能會有修改。"
+        },
+        {
+          "tag": "預算",
+          "en": "The budget figures are subject to revision after the audit.",
+          "zh": "預算數字在查帳之後可能會修訂。"
+        },
+        {
+          "tag": "公告",
+          "en": "All prices on this list are subject to revision without notice.",
+          "zh": "這份清單上的所有價格可能不另行通知而修改。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "This draft is still subject to revision, so please send comments.",
+          "zh": "這份草稿仍可能修改，所以請提供意見。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "subject to change",
+          "diff": "subject to change 是更常見、更口語的說法，範圍較廣；subject to revision 強調「內容會被修改或修訂」，多用於文件或條款。",
+          "zh": "可能會更動",
+          "example": {
+            "en": "The meeting time is subject to change, so check your email.",
+            "zh": "會議時間可能更動，所以請查看電子郵件。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "subject to amendment",
+          "diff": "subject to amendment 更正式，多用於法律文件、規章或合約，指條文可以被正式修正。",
+          "zh": "可被修正、修訂",
+          "example": {
+            "en": "These rules are subject to amendment by the board of directors.",
+            "zh": "這些規定可由董事會修正。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "subject to approval",
+          "diff": "subject to approval 是「須經核准才能成立」；subject to revision 是「內容可能會被修改」，兩者意思不同。",
+          "zh": "須經核准",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "The new rules are subject to approval by the board.",
+            "zh": "新規定須經董事會核准。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "word": "version",
+          "ipa": "/ˈvɜːrʒən/",
+          "diff": "version 是「版本」，拼法和發音都和 revision 有點像；revision 是「修訂這件事」或修訂後的內容。",
+          "zh": "版本",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The latest version of the contract is ready to sign.",
+            "zh": "合約的最新版本已經可以簽署了。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "word": "review",
+          "ipa": "/rɪˈvjuː/",
+          "diff": "review 是「檢查、審閱」，不一定會修改；revision 是「修改、修訂」。",
+          "zh": "審閱、檢查",
+          "kind": [
+            "meaning",
+            "sound"
+          ],
+          "example": {
+            "en": "We will review the contract before signing it.",
+            "zh": "簽約前我們會先審閱合約。"
+          },
+          "cefr": "B1"
+        }
+      ]
+    }
+  ]
+}

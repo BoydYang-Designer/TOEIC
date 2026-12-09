@@ -1,0 +1,228 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "revision",
+      "type": "word",
+      "ipa": "/rɪˈvɪʒən/",
+      "pos": "n.",
+      "zh": "修訂、修改；修訂版",
+      "en": "a change made to improve or correct something",
+      "note": "文章標題 Revised Meeting Schedule 的 Revised 來自動詞 revise；revision 是同一字族的名詞，指「修改」這個動作，或「修訂過的版本」。",
+      "grammar_note": "revision 是可數名詞，後面接 to 或 of，要看你想說「改了哪一處」，還是「把整份東西修訂一遍」：\n\na revision to + 被修改的文件：指對它做的一處或一項修改，常搭配 a、one、any、複數 revisions：\n✓ We made a revision to the contract.（對合約做了一處修改）\n✓ Please send all revisions to the contract by Friday.（所有對合約的修改）\n\nthe revision of + 被修改的對象：指把整份東西修訂一遍的過程，或修訂後的版本：\n✓ The revision of the contract took about two days.（修訂合約這件事花了兩天）\n✓ This is the latest revision of the price list.（價目表的最新修訂版）\n\n簡單判斷：想說「某處改了什麼」用 revision to；想說「整份文件被修訂」或「它的修訂版」用 revision of。",
+      "forms": [
+        {
+          "w": "revisions",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "修訂（複數）",
+          "ipa": "/rɪˈvɪʒənz/",
+          "example": {
+            "en": "Please send all revisions to the legal team by Friday.",
+            "zh": "請在週五前把所有修改寄給法務團隊。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "make a revision",
+          "zh": "做修改",
+          "example": {
+            "en": "We need to make a revision before the contract is signed.",
+            "zh": "合約簽署前，我們需要做一次修改。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "latest revision",
+          "zh": "最新修訂版",
+          "example": {
+            "en": "Please use the latest revision of the price list.",
+            "zh": "請使用價目表的最新修訂版。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "subject to revision",
+          "zh": "可能會修訂",
+          "example": {
+            "en": "The schedule is subject to revision without notice.",
+            "zh": "時程可能不另行通知而修訂。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "revision history",
+          "zh": "修訂紀錄",
+          "example": {
+            "en": "Check the revision history to see who changed the file.",
+            "zh": "查看修訂紀錄，就能知道是誰改了檔案。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "電子郵件",
+          "en": "The final revision of the report is attached for your review.",
+          "zh": "報告的最終修訂版已附上，請您審閱。"
+        },
+        {
+          "tag": "合約",
+          "en": "The client asked for one more revision to the agreement.",
+          "zh": "客戶要求再對協議做一次修改。"
+        },
+        {
+          "tag": "會議",
+          "en": "The revision to the meeting time was sent to all staff.",
+          "zh": "會議時間的變更已寄給全體員工。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "review",
+          "ipa": "/rɪˈvjuː/",
+          "diff": "review 是檢視、審查，不一定要改；revision 是真的修改。",
+          "zh": "審閱、檢視",
+          "kind": [
+            "spell",
+            "meaning"
+          ],
+          "example": {
+            "en": "Please review the draft before we make any revision.",
+            "zh": "在做任何修改之前，請先審閱草稿。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "word": "version",
+          "ipa": "/ˈvɜːrʒən/",
+          "diff": "version 泛指任何版本；revision 是修改的動作或改過之後的新版。",
+          "zh": "版本",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "This version of the manual is older than the latest revision.",
+            "zh": "這個版本的手冊比最新修訂版舊。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "word": "decision",
+          "ipa": "/dɪˈsɪʒən/",
+          "diff": "兩個字都以 -ision /ɪʒən/ 結尾，念起來很像，但 decision 是決定。",
+          "zh": "決定",
+          "kind": [
+            "sound"
+          ],
+          "example": {
+            "en": "The final decision was delayed until after the revision.",
+            "zh": "最後的決定被延到修訂完成之後。"
+          },
+          "cefr": "A2"
+        }
+      ],
+      "similar": [
+        {
+          "word": "amendment",
+          "ipa": "/əˈmendmənt/",
+          "diff": "amendment 更正式，多用於合約或法規；revision 範圍較廣。",
+          "zh": "修正、修正條款",
+          "example": {
+            "en": "The amendment to the contract must be signed by both parties.",
+            "zh": "合約的修正條款必須由雙方簽署。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "word": "update",
+          "ipa": "/ˈʌpdeɪt/",
+          "diff": "update 強調更新成最新的資訊；revision 強調修改內容。",
+          "zh": "更新、最新進度",
+          "example": {
+            "en": "Send me an update on the schedule revision by noon.",
+            "zh": "請在中午前把時程修訂的最新進度回報給我。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "family": [
+        {
+          "w": "change",
+          "pos": "n.",
+          "zh": "變更",
+          "ipa": "/tʃeɪndʒ/",
+          "example": {
+            "en": "We made a small change to the delivery date.",
+            "zh": "我們對交貨日期做了一個小變更。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "correction",
+          "pos": "n.",
+          "zh": "更正",
+          "ipa": "/kəˈrekʃən/",
+          "example": {
+            "en": "The correction fixed the wrong price in the first report.",
+            "zh": "這次更正修掉了第一份報告裡的錯誤價格。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "derived": [
+        {
+          "w": "revise",
+          "ipa": "/rɪˈvaɪz/",
+          "pos": "v.",
+          "zh": "修訂、修改",
+          "link": "詞幹，動詞「修改」；revise + -ion 變成名詞 revision，像 decide → decision",
+          "example": {
+            "en": "Please revise the budget before the meeting starts.",
+            "zh": "請在會議開始前修改預算。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "revised",
+          "ipa": "/rɪˈvaɪzd/",
+          "pos": "adj.",
+          "zh": "修訂過的",
+          "link": "revise + -d，變成形容詞「改過的」，像標題 Revised Meeting Schedule",
+          "example": {
+            "en": "The revised schedule will start on Monday at ten.",
+            "zh": "修訂後的時程將在週一十點開始。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/rɪˈvɪʒən/",
+          "zh": "修改、修訂（動作）",
+          "en": "the act of changing something to make it better",
+          "example": {
+            "en": "The revision of the contract took about two days.",
+            "zh": "合約的修訂花了大約兩天。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/rɪˈvɪʒən/",
+          "zh": "修訂版",
+          "en": "a new form of a document after changes",
+          "distinguish": "前面有 latest、final 等字，或以 a／the 指一份文件時，通常是「修訂版」。",
+          "example": {
+            "en": "The latest revision of the manual is on our website.",
+            "zh": "手冊的最新修訂版已放在我們的網站上。"
+          }
+        }
+      ],
+      "cefr": "B2"
+    }
+  ]
+}

@@ -1672,6 +1672,36 @@ function dnBankCopy(qid, text, b) { // 待補詳解：只為這個字複製 AI �
 }
 function dnBankOpen(el) { dnOpenExtra(el.dataset.q, el.dataset.t); }
 const dnBankBtn = () => `<button onclick="dnNav('bank')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'bank' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">📚 入庫總覽（${dnBankItems(true).length}）</button>`;
+/* ======================= 側欄「單字搜尋」（桌機學習側欄；輸入時只更新結果，不重繪側欄，所以不會失去焦點）=======================
+   資料來源＝入庫總覽（dnBankItems）的單字／片語；點結果：有詳解→詳解頁，只有核心單字卡→核心單字卡，還沒詳解→入庫總覽（待補詳解）。 */
+const WS = { q: '' };
+function wsHits() {
+  const q = dnKey(WS.q); if (!q) return [];
+  const sc = it => { const t = dnKey(it.text); return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 3; };
+  return dnBankItems(true).filter(it => dnBankKind(it) !== 'sent' && dnBankHay(it).includes(q))
+    .sort((a, b) => sc(a) - sc(b) || dnKey(a.text).localeCompare(dnKey(b.text)));
+}
+function wsList() {
+  if (!dnKey(WS.q)) return '';
+  const all = wsHits(), shown = all.slice(0, 8);
+  if (!all.length) return '<p class="text-xs text-slate-400 mt-2 px-1">沒有符合的字。</p>';
+  const rows = shown.map((it, i) => {
+    const e = it.e || it.base || {}, T = esc(it.text), tag = !it.merged ? `<span class="${dnChip}">${it.core ? '核心' : '待補'}</span>` : '';
+    return `<div class="flex items-start gap-1.5 py-1.5"><button onclick="vplay('${it.qid}', this.dataset.t, '', this.dataset.t)" data-t="${T}" data-vq="${it.qid}" data-vw="${T}" class="text-slate-400 hover:text-indigo-600 shrink-0 mt-0.5" aria-label="發音">🔊</button><button onclick="wsOpen(${i})" class="min-w-0 flex-1 text-left cursor-pointer"><span class="flex flex-wrap items-baseline gap-x-1.5"><b class="text-sm break-words">${T}</b>${e.ipa ? `<span class="text-xs text-slate-500">${esc(e.ipa)}</span>` : ''}${tag}</span>${e.zh ? `<span class="block text-xs text-slate-500 break-words">${esc(e.zh)}</span>` : ''}</button></div>`;
+  }).join('');
+  const more = all.length > shown.length ? `<button onclick="wsMore()" class="text-xs underline text-indigo-600 dark:text-indigo-400 cursor-pointer mt-1 px-1">還有 ${all.length - shown.length} 筆，到入庫總覽看全部</button>` : '';
+  return `<div class="mt-2 divide-y divide-slate-100 dark:divide-slate-800">${rows}</div>${more}`;
+}
+function wsOpen(i) {
+  const it = wsHits()[i]; if (!it) return;
+  if (it.merged) dnOpenExtra(it.qid, it.text);
+  else if (it.core) tslOpen(it.w, it.d, it.i);
+  else wsMore();
+}
+function wsMore() { DN.bk.q = WS.q; DN.bk.tab = 'word'; dnNav('bank'); }
+function wsIn(v) { WS.q = v; const el = document.getElementById('ws-res'); if (el) el.innerHTML = wsList(); }
+function wsClear() { WS.q = ''; const i = document.getElementById('ws-q'); if (i) { i.value = ''; i.focus(); } wsIn(''); }
+const wsBox = () => `<div class="mt-3"><div class="flex gap-1.5"><input id="ws-q" type="search" value="${esc(WS.q)}" placeholder="🔍 搜尋單字（英文或中文）" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="wsIn(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();wsOpen(0)}else if(event.key==='Escape'){wsClear()}" class="${dnInp} flex-1 min-w-0"></div><div id="ws-res">${wsList()}</div></div>`;
 function dnRenderBank() {
   const B = DN.bk, all = dnBankItems(true), cnt = t => all.filter(it => dnBankTab(it, t)).length;
   const tabs = [['word', '單字'], ['multi', '多義單字'], ['phrase', '片語'], ['sent', '句子'], ['todo', '待補詳解']];
