@@ -58,6 +58,10 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
   3g. 綜合測驗題（方案 B）：選上方「綜合測驗題（quiz_items.json）」。副檔 w1d1_quiz.json（網頁綜合測驗「📋 資料（給 AI）」的提示詞，AI 回傳）：
      {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算),"why"}],"skipped":[…給人看，不合併]}
      合併進獨立的主檔 quiz_items.json（第一次會自動建立）；不會動 daily.json。以 id 為鍵：同 id 覆蓋（作答紀錄也以 id 為鍵，所以不要隨便改 id）。
+  3i. 單字分類：選上方「單字分類（vocab_tags.json）」。副檔 vt20260101-1530_tags.json（網頁「🏷 單字分類」的提示詞，AI 回傳；檔名結尾 _tags.json）：
+     {"words":{"negotiate":{"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}}}
+     合併進獨立的主檔 vocab_tags.json（第一次會自動建立）；不會動 daily.json，也不影響音檔。以 word（小寫）為鍵：同一個字覆蓋。
+     主題／情境／語域的代碼表以主檔 _spec 為準；代碼不在表內、缺 topic 或 reg 會擋下；word 不在詳解或 TSL 清單、AL 沒有 cross、UC 沒標 review 會提醒。
      檢查：id 格式與不重複、a 是 daily.json 裡有的文章、選項 3~4 個且不重複、ans 在範圍內、題幹與解析不為空；w 不在該篇詳解裡或 id 與不同的字撞名只給提醒。
      只能檢查格式，檢查不了「答案是否唯一」，合併前請自己抽看幾題。
   5. 文稿比對（每日文章）：錄完音後又改了文稿（例如刪掉 "The man :" 才錄），按底部「文稿比對修改…」（或錄音視窗的「文稿比對（依音檔）」）：
@@ -963,10 +967,10 @@ class Daily(Profile):
 
     def is_candidate(self, fname):
         stem = os.path.splitext(fname)[0]
-        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith('_quiz.json')
+        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith(('_quiz.json', '_tags.json'))
 
     def is_auto(self, fname):
-        return bool(self.name_re.match(fname)) and not fname.lower().endswith('_quiz.json')
+        return bool(self.name_re.match(fname)) and not fname.lower().endswith(('_quiz.json', '_tags.json'))
 
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
@@ -3339,6 +3343,443 @@ class Quiz(IdProfile):
         e.update(clean)
 
 
+# ───── vtags（單字分類；主檔 vocab_tags.json，與 daily.json 分開，多個網站共用）─────
+# 副檔：網頁「🏷 單字分類」產生的提示詞，AI 回傳的 JSON 存成 vt20260101-1530_tags.json（結尾是 _tags.json）：
+#   {"words": {"negotiate": {"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}, …}}
+# 主檔格式：{"_spec": {topics, ctx, reg, rules, …}, "items": [{"word":"negotiate","topic":"BO", …}]}；以 word（小寫）為鍵，同字覆蓋。
+# 代碼表與規則以主檔的 _spec 為準；主檔沒有 _spec 時用下面這份預設（與 vocab_tags.json 出廠的 _spec 相同）。
+
+VT_DEFAULT_SPEC = json.loads(r'''{
+  "version": 1,
+  "purpose": "單字分類資料庫（多個網站共用，例如 TOEIC Daily、Small Talk）。主題、情境、語域的代碼表與判斷規則都在這裡；網頁「🏷 單字分類」用它產生給 AI 的提示詞，json_merge.py「單字分類」用它驗證 AI 的回傳。要新增情境或調整規則，改這裡即可，不必動程式。",
+  "item_fields": {
+    "word": "單字或片語（小寫，與詳解的 text 一致）",
+    "topic": "主題代碼，單選必填（見 topics）",
+    "ctx": "使用情境代碼陣列，0–3 個（見 ctx）",
+    "cross": "跨領域，topic 代碼陣列，0–3 個，不可等於 topic",
+    "reg": "語域代碼，必填（見 reg）",
+    "cefr": "A1／A2／A2+／B1／B1+／B2／B2+／C1／C2，或 null（待確認；不可猜）",
+    "why": "一句繁中判斷依據",
+    "review": "true＝待確認（模糊、多義或資訊不足），網頁會列在「待確認」"
+  },
+  "topics": {
+    "BW": {
+      "zh": "商業與職場",
+      "en": "Business & Workplace",
+      "rule": "人與辦公室：雇用、離職、升遷、薪資福利、培訓、求職面試、職稱、辦公室日常與設備、會議與職場溝通（郵件、公告、備忘錄）"
+    },
+    "FL": {
+      "zh": "財務與法律",
+      "en": "Finance & Legal",
+      "rule": "錢與法：預算、帳務、發票、帳單、銀行、貸款、投資、稅、保險給付；合約條款、授權、違約、法規、訴訟、稽核、房產租賃的合約面"
+    },
+    "BO": {
+      "zh": "商業營運",
+      "en": "Business Operations",
+      "rule": "產品與生產銷售：採購、供應鏈、庫存、製造與品管、物流運送、行銷廣告、銷售、客服、退換貨、零售與電商、展覽活動"
+    },
+    "TT": {
+      "zh": "交通與旅遊",
+      "en": "Travel & Transportation",
+      "rule": "交通工具、機場與航班、訂房住宿、行程、觀光、租車、交通異動、出差旅行（餐廳與飲食不在這裡，歸 DC）"
+    },
+    "DC": {
+      "zh": "生活與消費",
+      "en": "Daily Life & Consumer",
+      "rule": "日常生活：飲食與餐廳、購物、家居用品、服飾、日常活動、生活服務、一般消費者的角度"
+    },
+    "CE": {
+      "zh": "建築與環境",
+      "en": "Construction & Environment",
+      "rule": "建築、施工、維修、設施與空間、能源、污染與環保、氣候與天氣（房地產買賣租賃的合約面歸 FL）"
+    },
+    "TC": {
+      "zh": "科技與資訊",
+      "en": "Technology & Communication",
+      "rule": "電腦軟硬體、網路、通訊設備、資料與系統、電子產品、數位工具"
+    },
+    "HM": {
+      "zh": "健康與醫療",
+      "en": "Health & Medical",
+      "rule": "疾病、症狀、醫療、藥物、保健、健檢、醫療照護（保險金額與理賠的財務面歸 FL）"
+    },
+    "EC": {
+      "zh": "教育與文化",
+      "en": "Education & Culture",
+      "rule": "學校、課程、學習與研究、考試、圖書館、文化、歷史、宗教、藝術與文物"
+    },
+    "SP": {
+      "zh": "社會與公共服務",
+      "en": "Society & Public Services",
+      "rule": "政府機關的服務、公用事業、警消、郵政、社區、慈善與公益、公共設施、社會議題"
+    },
+    "GP": {
+      "zh": "地理與地名",
+      "en": "Geography & Places",
+      "rule": "國家、城市、地區名稱、地形、方位、地理概念"
+    },
+    "PI": {
+      "zh": "政治與國際關係",
+      "en": "Politics & International Relations",
+      "rule": "政府與政策、選舉、外交、國際組織、國際貿易政策"
+    },
+    "MD": {
+      "zh": "軍事與國防",
+      "en": "Military & Defense",
+      "rule": "軍隊、武器、戰爭、國防、軍事行動"
+    },
+    "AF": {
+      "zh": "農業與畜牧",
+      "en": "Agriculture & Farming",
+      "rule": "農作物、耕作、畜牧、漁業、農產品的生產"
+    },
+    "AE": {
+      "zh": "動植物與生態",
+      "en": "Animals, Plants & Ecology",
+      "rule": "動物、植物、生態系、自然保育、野生生物（農場的畜養與農作歸 AF）"
+    },
+    "ER": {
+      "zh": "情緒與人際關係",
+      "en": "Emotions & Relationships",
+      "rule": "情緒與感受、家人朋友同事等關係、社交互動、人與人之間的往來"
+    },
+    "PB": {
+      "zh": "個人特質與行為",
+      "en": "Personality & Behavior",
+      "rule": "性格、態度、習慣、品行、能力與行為方式的描述（偏「人是什麼樣」；偏「感受」歸 ER）"
+    },
+    "TQ": {
+      "zh": "時間、數量與測量",
+      "en": "Time, Quantity & Measurement",
+      "rule": "日期與時間、頻率、數量詞、單位、尺寸與重量等度量（金額與財務面歸 FL）"
+    },
+    "SC": {
+      "zh": "運動與競賽",
+      "en": "Sports & Competition",
+      "rule": "運動項目、比賽、健身、競爭與勝負"
+    },
+    "EP": {
+      "zh": "娛樂與表演藝術",
+      "en": "Entertainment & Performing Arts",
+      "rule": "電影、音樂、戲劇、演出、媒體節目、遊戲、休閒娛樂活動"
+    },
+    "AL": {
+      "zh": "抽象概念與邏輯表達",
+      "en": "Abstract Concepts & Logical Expressions",
+      "rule": "不屬於特定領域的抽象詞、邏輯連接與評價詞（如 factor、approach、despite、significant）。先想具體領域，真的都不適合才用；用了必須填 cross"
+    },
+    "UC": {
+      "zh": "待分類",
+      "en": "Unclassified",
+      "rule": "最後備用。盡量不用；用了必須 review 設為 true，並在 why 說明為什麼歸不了類"
+    }
+  },
+  "ctx": {
+    "conv": {
+      "zh": "日常會話",
+      "en": "Daily Conversation",
+      "rule": "朋友、家人、陌生人之間的日常對話與閒聊（Small Talk 網站以此為主）"
+    },
+    "biz": {
+      "zh": "商業英文",
+      "en": "Business English",
+      "rule": "商業活動與公司往來的用語"
+    },
+    "work": {
+      "zh": "職場溝通",
+      "en": "Workplace Communication",
+      "rule": "同事、主管、客戶之間的口頭與書面溝通"
+    },
+    "acad": {
+      "zh": "學術英文",
+      "en": "Academic English",
+      "rule": "論文、研究、課堂與學術討論"
+    },
+    "formal": {
+      "zh": "正式寫作",
+      "en": "Formal Writing",
+      "rule": "正式文章、公告、報告、規定的書面語"
+    },
+    "informal": {
+      "zh": "非正式英文",
+      "en": "Informal English",
+      "rule": "口語、簡訊、社群、輕鬆場合"
+    },
+    "email": {
+      "zh": "郵件與商業文件",
+      "en": "Emails & Documents",
+      "rule": "電子郵件、備忘錄、表單、合約、發票等文件"
+    },
+    "exam": {
+      "zh": "英文考試",
+      "en": "Exams & Tests",
+      "rule": "多益等英文考試常考、常出現在題目中的字"
+    }
+  },
+  "reg": {
+    "formal": {
+      "zh": "正式",
+      "en": "Formal"
+    },
+    "neutral": {
+      "zh": "中性",
+      "en": "Neutral"
+    },
+    "informal": {
+      "zh": "口語",
+      "en": "Informal"
+    },
+    "academic": {
+      "zh": "學術",
+      "en": "Academic"
+    },
+    "technical": {
+      "zh": "專業術語",
+      "en": "Technical"
+    },
+    "literary": {
+      "zh": "文學",
+      "en": "Literary"
+    }
+  },
+  "rules": [
+    "先理解詞義再分類。以清單附的詞性與中文釋義為準，不要只看拼字或表面意思。",
+    "topic（主題）每個詞條只選 1 個，選「最典型的使用情境」。跨領域的字，主題選最典型的一個，其他領域寫進 cross。",
+    "商業三類的分界：人與辦公室 → BW；錢與法律 → FL；產品、生產、銷售 → BO。",
+    "AL 只給無法歸入具體領域的抽象詞；選 AL 時 cross 至少填 1 個。",
+    "盡量不要用 UC；一定要用時，review 必須是 true，並在 why 說明原因。",
+    "ctx（使用情境）填 0–3 個；cross（跨領域）填 0–3 個，值用 topic 的代碼，且不可以和 topic 相同。",
+    "reg（語域）依實際語感選 1 個；沒有特別色彩就選 neutral。",
+    "cefr：只能抄清單裡已附的等級；清單沒附就填 null，不可以自己猜。",
+    "任何欄位不確定，就把 review 設為 true，並在 why 寫出疑慮；不要硬猜。",
+    "why：用一句繁體中文（30 字內）說明為什麼這樣分，尤其是模糊或多義的字。",
+    "清單內每一個詞條都要回傳，key 要和清單中的單字完全一樣；不要新增清單以外的詞。",
+    "片語（phr.）依整個片語的意思分類，不要拆開分類。"
+  ],
+  "example": {
+    "negotiate": {
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "work",
+        "email"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "多指價格與條件的協商，最典型在商業往來",
+      "review": false
+    },
+    "considerable": {
+      "topic": "AL",
+      "ctx": [
+        "biz",
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "TQ"
+      ],
+      "reg": "formal",
+      "cefr": null,
+      "why": "修飾程度與數量的抽象形容詞，無特定領域",
+      "review": false
+    }
+  }
+}''')
+
+_VT_KNOWN = {'sig': None, 'words': set()}
+
+
+def vtags_known_words():
+    """daily.json 的詳解字與核心單字，加上 tsl.js 的 TSL_WORDS（都 _nz 後）。
+    用來提醒「不在任何字庫裡」的字（可能拼錯，或 AI 自己加的）。找不到檔案就回傳空集合（不提醒）；依檔案修改時間快取。"""
+    paths = [os.path.join(BASE, 'daily.json'), os.path.join(BASE, 'tsl.js')]
+    try:
+        sig = tuple((os.path.getmtime(p), os.path.getsize(p)) if os.path.isfile(p) else None for p in paths)
+    except OSError:
+        return set()
+    if _VT_KNOWN['sig'] == sig:
+        return _VT_KNOWN['words']
+    words = set()
+    try:
+        if os.path.isfile(paths[0]):
+            data, err = read_json(paths[0])
+            items, _ = split_main(data) if not err else (None, err)
+            for x in items or []:
+                if not isinstance(x, dict):
+                    continue
+                for ev in x.get('extra_vocab') or []:
+                    if isinstance(ev, dict) and ev.get('text'):
+                        words.add(_nz(ev['text']))
+                for v in x.get('vocab') or []:
+                    if isinstance(v, dict) and v.get('word'):
+                        words.add(_nz(v['word']))
+        if os.path.isfile(paths[1]):
+            with open(paths[1], 'r', encoding='utf-8-sig') as f:
+                m = re.search(r'TSL_WORDS\s*=\s*\("(.*?)"\)', f.read(), re.S)
+            if m:
+                words.update(_nz(w) for w in m.group(1).split(',') if w.strip())
+    except Exception:
+        words = set()
+    _VT_KNOWN['sig'], _VT_KNOWN['words'] = sig, words
+    return words
+
+
+def _vt_list(v):
+    """陣列欄位正規化：字串轉成單一元素、去空白、去重（保留順序）。不是陣列也不是字串就原樣回傳（交給 validate 報錯）。"""
+    if v is None:
+        return []
+    if isinstance(v, str):
+        v = [v] if v.strip() else []
+    if not isinstance(v, list):
+        return v
+    out = []
+    for x in v:
+        s = x.strip() if isinstance(x, str) else x
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def _vt_clean(e):
+    """把一筆分類整理成標準樣子（不改原物件）：word 小寫、topic 大寫代碼、ctx／reg 小寫代碼、欄位順序固定。"""
+    s = lambda k: e.get(k).strip() if isinstance(e.get(k), str) else e.get(k)
+    c = {'word': _nz(e.get('word'))}
+    t = s('topic')
+    c['topic'] = t.upper() if isinstance(t, str) else t
+    ctx = _vt_list(e.get('ctx'))
+    c['ctx'] = [x.lower() if isinstance(x, str) else x for x in ctx] if isinstance(ctx, list) else ctx
+    cr = _vt_list(e.get('cross'))
+    c['cross'] = [x.upper() if isinstance(x, str) else x for x in cr] if isinstance(cr, list) else cr
+    r = s('reg')
+    c['reg'] = r.lower() if isinstance(r, str) else r
+    cf = s('cefr')
+    c['cefr'] = cf.upper() if isinstance(cf, str) and cf else (None if cf in ('', None) else cf)
+    c['why'] = s('why') if isinstance(e.get('why'), str) else ''
+    c['review'] = e.get('review') if isinstance(e.get('review'), bool) else False
+    if isinstance(c['cross'], list) and isinstance(c['topic'], str):
+        c['cross'] = [x for x in c['cross'] if x != c['topic']]
+    return c
+
+
+class VTags(Profile):
+    name = 'vtags'
+    title = '單字分類'
+    main_name = 'vocab_tags.json'
+    backup_prefix = 'vtags'
+    compact = False
+    FIELDS = ('word', 'topic', 'ctx', 'cross', 'reg', 'cefr', 'why', 'review')
+    CEFR_OK = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
+    empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 vt20260101-1530_tags.json 這類檔名（結尾是 _tags.json），'
+                  '放在這個資料夾，或按「新增檔案…」手動選取。')
+    done_note = '到網頁「🏷 單字分類」按「重新載入」，已分類的字就會從「未分類」消失；標為待確認的字會列在「待確認」。'
+
+    def is_candidate(self, fname):
+        return fname.lower().endswith('_tags.json')
+
+    def is_auto(self, fname):
+        return self.is_candidate(fname)
+
+    def get_entries(self, data):
+        """接受：{"words": {字: {…}}}、{"words": [{word, …}]}、{"items": [...]}、[{word, …}]、單一 {word, …}。"""
+        if isinstance(data, dict):
+            w = data.get('words')
+            if isinstance(w, dict):
+                return [dict(v, word=k) if isinstance(v, dict) else v for k, v in w.items()], None
+            if isinstance(w, list):
+                return w, None
+            if isinstance(data.get('items'), list):
+                return data['items'], None
+            if 'word' in data:
+                return [data], None
+        elif isinstance(data, list):
+            return data, None
+        return None, '不是單字分類資料（需為 {"words": {…}}、含 word 的物件陣列，或單一含 word 的物件）'
+
+    def key(self, e):
+        return _nz(e.get('word')) if isinstance(e, dict) and e.get('word') else None
+
+    def label_of(self, e):
+        return str(e.get('word') or '（無 word）') if isinstance(e, dict) else '（內容不是物件）'
+
+    def describe(self, e):
+        return '%s／%s' % (e.get('word', ''), e.get('topic', '')) if isinstance(e, dict) else ''
+
+    def make_ctx(self, items, data):
+        sp = data.get('_spec') if isinstance(data, dict) and isinstance(data.get('_spec'), dict) else {}
+        pick = lambda k: sp.get(k) if isinstance(sp.get(k), dict) and sp.get(k) else VT_DEFAULT_SPEC[k]
+        return {'topics': pick('topics'), 'ctx': pick('ctx'), 'reg': pick('reg'), 'known': vtags_known_words()}
+
+    def validate(self, e, ctx):
+        er, wa = [], []
+        if not isinstance(e, dict):
+            return ['內容不是物件'], wa
+        c = _vt_clean(e)
+        topics, cx, rg = ctx.get('topics') or {}, ctx.get('ctx') or {}, ctx.get('reg') or {}
+        w = c['word']
+        if not w:
+            er.append('缺少 word（單字）')
+        elif len(w) > 60:
+            er.append('word 太長（%d 字），不像單字或片語' % len(w))
+        elif ctx.get('known') and w not in ctx['known']:
+            wa.append('「%s」不在 daily.json 的詳解字或 TSL 清單裡（確認是否拼錯，或是 AI 自己加的字）' % w)
+        if not isinstance(e.get('topic'), str) or not e['topic'].strip():
+            er.append('缺少 topic（主題代碼）')
+        elif c['topic'] not in topics:
+            er.append('topic「%s」不是有效代碼（可用：%s）' % (e['topic'], '、'.join(topics)))
+        if not isinstance(c['ctx'], list) or not all(isinstance(x, str) for x in c['ctx']):
+            er.append('ctx 必須是代碼陣列（可以是空陣列）')
+        else:
+            bad = [x for x in c['ctx'] if x not in cx]
+            if bad:
+                er.append('ctx 有無效代碼：%s（可用：%s）' % ('、'.join(bad), '、'.join(cx)))
+            if len(c['ctx']) > 3:
+                wa.append('ctx 有 %d 個（建議 0–3 個）' % len(c['ctx']))
+        if not isinstance(c['cross'], list) or not all(isinstance(x, str) for x in c['cross']):
+            er.append('cross 必須是 topic 代碼陣列（可以是空陣列）')
+        else:
+            bad = [x for x in c['cross'] if x not in topics]
+            if bad:
+                er.append('cross 有無效代碼：%s' % '、'.join(bad))
+            if len(c['cross']) > 3:
+                wa.append('cross 有 %d 個（建議 0–3 個）' % len(c['cross']))
+            if isinstance(e.get('cross'), list) and isinstance(c['topic'], str) and c['topic'] in [str(x).strip().upper() for x in e['cross']]:
+                wa.append('cross 包含和 topic 相同的 %s（合併時會自動移除）' % c['topic'])
+        if not isinstance(e.get('reg'), str) or not e['reg'].strip():
+            er.append('缺少 reg（語域代碼）')
+        elif c['reg'] not in rg:
+            er.append('reg「%s」不是有效代碼（可用：%s）' % (e['reg'], '、'.join(rg)))
+        if c['cefr'] is not None and c['cefr'] not in self.CEFR_OK:
+            er.append('cefr「%s」不是有效等級（A1／A2／A2+／B1／B1+／B2／B2+／C1／C2，或 null）' % (e.get('cefr'),))
+        if 'review' in e and not isinstance(e.get('review'), bool):
+            er.append('review 必須是 true 或 false')
+        if not c['why']:
+            wa.append('沒有 why（判斷依據）')
+        if c['topic'] == 'UC' and not c['review']:
+            wa.append('用了 UC（待分類）但 review 不是 true')
+        if c['topic'] == 'AL' and isinstance(c['cross'], list) and not c['cross']:
+            wa.append('用了 AL（抽象概念）但沒有 cross（跨領域）')
+        extra = [k for k in e if k not in self.FIELDS]
+        if extra:
+            wa.append('含多的欄位（會被保留但網頁不使用）：%s' % '、'.join(extra))
+        return er, wa
+
+    def same_content(self, a, b):
+        return _vt_clean(a) == _vt_clean(b)
+
+    def finalize(self, e, old):
+        clean = _vt_clean(e)
+        clean.update({k: v for k, v in e.items() if k not in self.FIELDS})
+        e.clear()
+        e.update(clean)
+
+    def sort_items(self, items):
+        items.sort(key=lambda x: _nz(x.get('word')) if isinstance(x, dict) else '')
+
+
 # ───────────────────────── 詳解（extra_vocab）全題庫同一個字只留一筆 ─────────────────────────
 # 規則：同一個字（text 忽略大小寫與多餘空白）不管在哪幾篇入庫，全題庫只有一筆詳解，放在「最早（週、天）有這個字」的那一篇。
 # 網頁端本來就是這樣找（本篇沒有就找最早有的那篇）；這裡讓資料也維持同樣的唯一性。
@@ -3680,8 +4121,8 @@ def cli_unify():
         print('  • ' + n)
 
 
-PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz()}
-ORDER = ('daily', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7', 'quiz')
+PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'vtags': VTags()}
+ORDER = ('daily', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7', 'quiz', 'vtags')
 
 # 合併完成後，詢問是否接著執行「補錄音檔」腳本（找不到該檔就不問）。
 # 現在 8 個題庫共用同一支 auto-speech.py，用題庫代號指定（photo＝Part 1）。
@@ -3805,7 +4246,7 @@ def voice_hint(key, job):
 
 def offer_audio(root, key, messagebox, folder, scope, state):
     """合併完成後：先問要不要自動語音；不要的話再問要不要手動錄製 mp3。"""
-    if key == 'quiz':   # 綜合測驗題沒有音檔
+    if key in ('quiz', 'vtags'):   # 綜合測驗題、單字分類沒有音檔
         return
     merged = find_script(AUTO_SPEECH_FILE)
     name = AUTO_SPEECH_FILE if merged else AUTO_SPEECH.get(key)
@@ -4539,6 +4980,8 @@ def kind_of(e):
     """依欄位判斷這筆題目屬於哪個題庫；看不出來回傳 None。"""
     if not isinstance(e, dict):
         return None
+    if 'word' in e and 'topic' in e and 'reg' in e:
+        return 'vtags'
     if 'stem' in e and 'opts' in e:
         return 'quiz'
     if 'week' in e or 'passage' in e:
@@ -5119,8 +5562,8 @@ def run_gui(start):
 
     def manual_clicked():
         k = prof_var.get()
-        if k == 'quiz':
-            messagebox.showinfo('手動錄音清單', '綜合測驗題沒有音檔，不需要錄音。', parent=root)
+        if k in ('quiz', 'vtags'):
+            messagebox.showinfo('手動錄音清單', '%s沒有音檔，不需要錄音。' % TITLE_OF[k], parent=root)
             return
         open_manual(root, k, audio_folder(), st['merged'].get(k) or None, st)
 
@@ -5192,6 +5635,11 @@ def run_gui(start):
         if P().name == 'quiz' and not os.path.isfile(default):   # 第一次使用：自動建立空的 quiz_items.json
             try:
                 write_main(default, {'_spec': {'purpose': 'TOEIC Daily Coach 綜合測驗：AI 補寫的選擇題。由 json_merge.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。'}, 'items': []}, compact=True)
+            except OSError:
+                pass
+        if P().name == 'vtags' and not os.path.isfile(default):   # 第一次使用：自動建立空的 vocab_tags.json（附預設規格）
+            try:
+                write_main(default, {'_spec': VT_DEFAULT_SPEC, 'items': []}, compact=False)
             except OSError:
                 pass
         if os.path.isfile(default):
@@ -5456,7 +5904,7 @@ def main():
         if a in PROFILES:
             start = a
         else:
-            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|unify]', file=sys.stderr)
+            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|vtags|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

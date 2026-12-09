@@ -1,0 +1,78 @@
+{
+  "week": 3,
+  "day": 3,
+  "extra_vocab": [
+    {
+      "text": "résumé",
+      "type": "phrase",
+      "zh": "履歷",
+      "ctx_zh": "請攜帶一份您的履歷和一張附照片的身分證件。",
+      "en": "a short document that lists your education and work experience",
+      "note": "在這篇電子郵件裡，面試時要帶一份履歷（a copy of your résumé）的影本，讓三位面試主管參考。résumé 是求職時最常見的文件，美式英文常用，英式英文多說 CV。",
+      "pattern": "bring／send／submit + a copy of + your résumé",
+      "grammar_note": "résumé 是可數名詞，複數是 résumés；書寫時常省略重音符號，寫成 resume，但要和動詞 resume（/rɪˈzuːm/，重新開始）區分。",
+      "examples": [
+        {
+          "tag": "徵才",
+          "en": "Please send your résumé to the HR department by Friday.",
+          "zh": "請在星期五前把你的履歷寄給人資部門。"
+        },
+        {
+          "tag": "面試",
+          "en": "The manager read my résumé carefully before the interview.",
+          "zh": "經理在面試前仔細讀了我的履歷。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "I have attached my résumé and a short cover letter.",
+          "zh": "我已附上我的履歷和一封簡短的求職信。"
+        },
+        {
+          "tag": "人事",
+          "en": "Update your résumé regularly so it shows your latest skills.",
+          "zh": "請定期更新履歷，讓它呈現你最新的技能。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "CV",
+          "ipa": "/ˌsiːˈviː/",
+          "diff": "CV 是 curriculum vitae（拉丁文，原意「生命的歷程」）的縮寫，英式英文常用，內容通常更長、更完整；résumé 是美式英文，多為一到兩頁。",
+          "zh": "履歷表",
+          "example": {
+            "en": "Candidates in London are asked to send a CV instead.",
+            "zh": "倫敦的應徵者被要求改寄履歷表。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "cover letter",
+          "diff": "cover letter 是附在履歷前的求職信，說明你為什麼適合這個職位；résumé 是列出經歷的清單。",
+          "zh": "求職信",
+          "example": {
+            "en": "Please include a cover letter along with your résumé.",
+            "zh": "請在履歷之外附上一封求職信。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "resume",
+          "ipa": "/rɪˈzuːm/",
+          "diff": "沒有重音符號的 resume 也可以是動詞，意思是「重新開始」，發音不同。",
+          "zh": "重新開始",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "The meeting will resume at two o'clock after lunch.",
+            "zh": "午餐後會議會在兩點重新開始。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "cefr": "B2"
+    }
+  ]
+}
