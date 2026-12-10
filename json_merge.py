@@ -967,10 +967,10 @@ class Daily(Profile):
 
     def is_candidate(self, fname):
         stem = os.path.splitext(fname)[0]
-        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith(('_quiz.json', '_tags.json'))
+        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith(('_quiz.json', '_tags.json', '_deep.json'))
 
     def is_auto(self, fname):
-        return bool(self.name_re.match(fname)) and not fname.lower().endswith(('_quiz.json', '_tags.json'))
+        return bool(self.name_re.match(fname)) and not fname.lower().endswith(('_quiz.json', '_tags.json', '_deep.json'))
 
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
@@ -3780,6 +3780,63 @@ class VTags(Profile):
         items.sort(key=lambda x: _nz(x.get('word')) if isinstance(x, dict) else '')
 
 
+# ───── deep（深入詳解；主檔 word_deep.json，與 daily.json 分開）─────
+# 副檔：網頁詳解頁「深入詳解」複製提示詞，AI 回傳的 JSON，檔名結尾是 _deep.json。以 id 為鍵：同 id 覆蓋。
+class WordDeep(Profile):
+    name = 'deep'
+    title = '深入詳解'
+    main_name = 'word_deep.json'
+    backup_prefix = 'deep'
+    compact = False
+    empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成結尾是 _deep.json 的檔名，放在這個資料夾，或按「新增檔案…」手動選取。'
+    done_note = '重新打開網頁上那個字的詳解頁，「深入詳解」區就會顯示答案。'
+
+    def is_candidate(self, fname):
+        return fname.lower().endswith('_deep.json')
+
+    def is_auto(self, fname):
+        return self.is_candidate(fname)
+
+    def get_entries(self, data):
+        if isinstance(data, dict) and isinstance(data.get('items'), list):
+            return data['items'], None
+        return None, '不是深入詳解資料（需為 {"items": [...]}）'
+
+    def key(self, e):
+        return str(e.get('id')) if isinstance(e, dict) and e.get('id') else None
+
+    def label_of(self, e):
+        return str(e.get('word') or '（無 word）') if isinstance(e, dict) else '（內容不是物件）'
+
+    def describe(self, e):
+        return '%s／%s' % (e.get('word', ''), e.get('q', '')) if isinstance(e, dict) else ''
+
+    def make_ctx(self, items, data):
+        return {}
+
+    def validate(self, e, ctx):
+        if not isinstance(e, dict):
+            return ['內容不是物件'], []
+        er = ['缺少 %s' % k for k in ('id', 'word', 'q') if not str(e.get(k) or '').strip()]
+        if e.get('type') not in ('grammar', 'usage', 'compare', 'story'):
+            er.append('type 必須是 grammar／usage／compare／story')
+        if not (e.get('text') or e.get('en')):
+            er.append('沒有回答內容（text 或 en）')
+        for k in ('words', 'examples'):
+            if k in e and not isinstance(e[k], list):
+                er.append('%s 必須是陣列' % k)
+        return er, []
+
+    def same_content(self, a, b):
+        return a == b
+
+    def finalize(self, e, old):
+        pass
+
+    def sort_items(self, items):
+        items.sort(key=lambda x: str(x.get('word', '')).lower() if isinstance(x, dict) else '')
+
+
 # ───────────────────────── 詳解（extra_vocab）全題庫同一個字只留一筆 ─────────────────────────
 # 規則：同一個字（text 忽略大小寫與多餘空白）不管在哪幾篇入庫，全題庫只有一筆詳解，放在「最早（週、天）有這個字」的那一篇。
 # 網頁端本來就是這樣找（本篇沒有就找最早有的那篇）；這裡讓資料也維持同樣的唯一性。
@@ -4121,8 +4178,8 @@ def cli_unify():
         print('  • ' + n)
 
 
-PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'vtags': VTags()}
-ORDER = ('daily', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7', 'quiz', 'vtags')
+PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'vtags': VTags(), 'deep': WordDeep()}
+ORDER = ('daily', 'quiz', 'vtags', 'deep', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
 
 # 合併完成後，詢問是否接著執行「補錄音檔」腳本（找不到該檔就不問）。
 # 現在 8 個題庫共用同一支 auto-speech.py，用題庫代號指定（photo＝Part 1）。
@@ -4246,7 +4303,7 @@ def voice_hint(key, job):
 
 def offer_audio(root, key, messagebox, folder, scope, state):
     """合併完成後：先問要不要自動語音；不要的話再問要不要手動錄製 mp3。"""
-    if key in ('quiz', 'vtags'):   # 綜合測驗題、單字分類沒有音檔
+    if key in ('quiz', 'vtags', 'deep'):   # 綜合測驗題、單字分類沒有音檔
         return
     merged = find_script(AUTO_SPEECH_FILE)
     name = AUTO_SPEECH_FILE if merged else AUTO_SPEECH.get(key)
@@ -4980,6 +5037,8 @@ def kind_of(e):
     """依欄位判斷這筆題目屬於哪個題庫；看不出來回傳 None。"""
     if not isinstance(e, dict):
         return None
+    if 'word' in e and 'q' in e and 'type' in e:
+        return 'deep'
     if 'word' in e and 'topic' in e and 'reg' in e:
         return 'vtags'
     if 'stem' in e and 'opts' in e:
@@ -5502,8 +5561,12 @@ def run_gui(start):
     sel = ttk.Frame(root, padding=(12, 12, 12, 0))
     sel.pack(fill='x')
     ttk.Label(sel, text='題庫：', font=(None, 10, 'bold')).pack(side='left')
+    sel2 = ttk.Frame(root, padding=(12, 4, 12, 0))   # 第二排：Part 1–7
+    sel2.pack(fill='x')
+    ttk.Label(sel2, text='Part：', font=(None, 10, 'bold')).pack(side='left')
     for k in ORDER:
-        ttk.Radiobutton(sel, text='%s（%s）' % (PROFILES[k].title, PROFILES[k].main_name), value=k,
+        row = sel2 if k == 'photo' or k.startswith('part') else sel
+        ttk.Radiobutton(row, text='%s（%s）' % (PROFILES[k].title, PROFILES[k].main_name), value=k,
                         variable=prof_var, command=lambda: switch()).pack(side='left', padx=(8, 0))
 
     # 主檔列
@@ -5562,7 +5625,7 @@ def run_gui(start):
 
     def manual_clicked():
         k = prof_var.get()
-        if k in ('quiz', 'vtags'):
+        if k in ('quiz', 'vtags', 'deep'):
             messagebox.showinfo('手動錄音清單', '%s沒有音檔，不需要錄音。' % TITLE_OF[k], parent=root)
             return
         open_manual(root, k, audio_folder(), st['merged'].get(k) or None, st)
@@ -5640,6 +5703,11 @@ def run_gui(start):
         if P().name == 'vtags' and not os.path.isfile(default):   # 第一次使用：自動建立空的 vocab_tags.json（附預設規格）
             try:
                 write_main(default, {'_spec': VT_DEFAULT_SPEC, 'items': []}, compact=False)
+            except OSError:
+                pass
+        if P().name == 'deep' and not os.path.isfile(default):   # 第一次使用：自動建立空的 word_deep.json
+            try:
+                write_main(default, {'items': []}, compact=False)
             except OSError:
                 pass
         if os.path.isfile(default):
@@ -5904,7 +5972,7 @@ def main():
         if a in PROFILES:
             start = a
         else:
-            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|vtags|unify]', file=sys.stderr)
+            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|vtags|deep|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "id": "dpmxh5xolbdilu",
+      "word": "edition",
+      "type": "compare",
+      "words": [
+        "edition",
+        "version",
+        "audition",
+        "adit",
+        "revise"
+      ],
+      "quote": "version",
+      "q": "這些字相對應使用差異與用法在哪裡,可以完全交互使用嗎?",
+      "text": "不能全部互換。只有 edition 和 version 在部分情況可以互換。\n\nedition（名詞）：出版品或產品某次推出的版本，如第二版、限量版。\nversion（名詞）：某樣東西的其中一種版本，範圍較廣，常用於軟體、文件、草稿。\nrevise（動詞）：修改、修訂。revised edition 就是修訂版。\naudition（名詞／動詞）：試鏡、試音，和版本無關，只是拼法、發音相近。\nadit（名詞）：礦坑的水平入口，很少見。你可能是想打 edit（動詞：編輯）。\n\n判斷方法：先看要名詞還是動詞。要說「修改」用 revise；要說「版本」時，書報雜誌多半用 edition，軟體和檔案多半用 version。手冊、指南兩者都常見。",
+      "examples": [
+        {
+          "en": "The second edition of the guide has two new chapters.",
+          "zh": "這本指南的第二版新增了兩個章節。"
+        },
+        {
+          "en": "Please install the latest version of the software today.",
+          "zh": "請在今天安裝最新版的軟體。"
+        },
+        {
+          "en": "We need to revise the budget before Friday's meeting.",
+          "zh": "我們需要在週五會議前修改預算。"
+        },
+        {
+          "en": "Please send me the latest audition of the report.",
+          "zh": "錯誤：audition 是試鏡，這裡要用 version。",
+          "ok": false
+        }
+      ]
+    }
+  ]
+}

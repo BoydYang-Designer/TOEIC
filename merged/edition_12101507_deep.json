@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "id": "dpmxh7t8qbgtnf",
+      "word": "edition",
+      "type": "compare",
+      "words": [
+        "edition",
+        "version",
+        "audition",
+        "adit",
+        "revise",
+        "Edit"
+      ],
+      "quote": "",
+      "q": "例句一律新行開始. 另外可以用latest edition嗎?也請在第一步說明",
+      "replaces": [
+        "dpmxh7orwck6pg"
+      ],
+      "text": "【結論】edition 是「某一次發行的版次」，version 是「某個版本」，revision 是「修訂」。latest edition 可以用，但只限出版品。其他字只是長得或聽起來像，意思都不同。\n\n一、edition、version、revision 的差異\n- edition：某一次發行的版次，用在書、報紙、手冊、產品，如第二版、限量版、早報版。\nThe second edition of the guide has two new chapters.（這本指南的第二版新增了兩章。）\n\n- version：同一樣東西的某個版本，軟體、檔案、草稿、合約都能用，不一定要正式發行。\nPlease install the latest version of the software today.（請今天安裝最新版軟體。）\n\n- revision：修訂（動作或結果），是名詞，不是「版本」本身。\nPlease make one revision to the schedule before Friday.（請在週五前對時程做一處修訂。）\n\n- revised edition：修訂後再發行的新版。\nThe revised edition of the manual will come out in May.（手冊的修訂版五月出版。）\n\nlatest edition 可以用嗎？可以。latest edition 是「最新一版」，用在手冊、指南、型錄、雜誌、教科書這類出版品。\nThe latest edition of the user guide is available online.（使用手冊的最新版已在線上提供。）\n\n軟體、檔案、草稿多半說 latest version，不說 latest edition。軟體的 edition 通常指等級，如 Professional Edition（專業版）。\n\n判斷方法：\n- 出版品「第幾版、最新一版」用 edition；軟體、檔案、草稿用 version；「改一改」用 revision。\n- 修訂後再發行的新版是 revised edition，不能說 revision edition，因為 revision 是名詞。\n\n二、edit 和 revise\n- edit：/ˈedɪt/，整理文字，如改錯字、文法、用字，也指剪輯影片。\nWe will edit the typos in the newsletter.（我們會修正電子報的錯字。）\n\n- revise：/rɪˈvaɪz/，修改內容、數字、計畫，如時程、預算、估價。\nWe will revise the budget after the meeting.（開完會後我們會修改預算。）\n\n- review：先審閱，不一定要改。和 revise 前四個字母相同，是常見陷阱。\n\n常見順序：review（先看）→ revise（改內容）→ edit（整理文字），多半如此。\n\n三、長得或聽起來像的字\n- addition：/əˈdɪʃən/，增加、新增的東西。和 edition 只差第一個母音，聽力容易混淆。\nThe manual has an addition on safety.（手冊新增了一段安全內容。）\n\n- audition：/ɔːˈdɪʃən/，試鏡，和版本無關，只是結尾和 edition 一樣。\n- audit：/ˈɔːdɪt/，查帳、稽核。和 audition 意思完全不同，重音位置也不同。\n- adit：/ˈædɪt/，礦坑入口，極少見。多半是 edit 打錯。\n- issue：期刊的「某一期」。同一本書的某一版才用 edition。\n\n四、update 和 upgrade\n- update：更新到最新，不一定提升等級。\nPlease update the client list.（請更新客戶名單。）\n\n- upgrade：升級到更高等級，常要加價。\nYou can upgrade to a premium plan.（你可以升級到進階方案。）\n\n兩者都是動作，不是 version 的同義字。",
+      "examples": [
+        {
+          "en": "The second edition of the guide has two new chapters.",
+          "zh": "這本指南的第二版新增了兩章。"
+        },
+        {
+          "en": "Please download the latest edition of the user guide.",
+          "zh": "請下載使用手冊的最新版。"
+        },
+        {
+          "en": "Please install the latest version of the software today.",
+          "zh": "請今天安裝最新版的軟體。"
+        },
+        {
+          "en": "Please make one revision to the schedule before Friday.",
+          "zh": "請在週五前對時程做一處修訂。"
+        },
+        {
+          "en": "We will edit the typos and revise the budget tomorrow.",
+          "zh": "我們明天會修正錯字並修改預算。"
+        },
+        {
+          "en": "You can update the app for free or upgrade to premium.",
+          "zh": "你可以免費更新應用程式，或升級到進階版。"
+        },
+        {
+          "en": "Please send me the latest audition of the report.",
+          "zh": "錯誤：audition 是試鏡，這裡要用 version。",
+          "ok": false
+        },
+        {
+          "en": "We plan to release a revision edition of the magazine.",
+          "zh": "錯誤：revision 是名詞，修訂版要說 revised edition。",
+          "ok": false
+        }
+      ]
+    }
+  ]
+}
