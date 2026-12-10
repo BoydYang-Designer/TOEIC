@@ -17,7 +17,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
        part5  → p5_d1-002-m_x3.json 這類（網頁「新增題目」產生的檔名）
        part6  → p6_d1-002-m_x2.json 這類（網頁「新增題目」產生的檔名）
        part7  → p7_d1-002-m_x2.json 這類（網頁「新增題目」產生的檔名）
-     找不到的可用「新增檔案…」手動加入。
+     找不到的話，把副檔放到程式所在資料夾，再按「重新掃描」。
   ※ 合併前可先按「模擬合併（預覽變更）」：在複本上試跑，列出會新增／修改／刪除的內容與受影響的 mp3，不寫入任何檔案。
   3. 選取要合併的副檔（可多選：Ctrl / Shift）→「合併」→ 確認 → 寫回主檔（寫入前自動備份到 backup 資料夾）。
 副檔可以是：單筆題目、題目陣列、或含 items 的物件；AI 貼出的 ```json 圍欄也能自動處理。
@@ -64,9 +64,6 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      主題／情境／語域的代碼表以主檔 _spec 為準；代碼不在表內、缺 topic 或 reg 會擋下；word 不在詳解或 TSL 清單、AL 沒有 cross、UC 沒標 review 會提醒。
      檢查：id 格式與不重複、a 是 daily.json 裡有的文章、選項 3~4 個且不重複、ans 在範圍內、題幹與解析不為空；w 不在該篇詳解裡或 id 與不同的字撞名只給提醒。
      只能檢查格式，檢查不了「答案是否唯一」，合併前請自己抽看幾題。
-  5. 文稿比對（每日文章）：錄完音後又改了文稿（例如刪掉 "The man :" 才錄），按底部「文稿比對修改…」（或錄音視窗的「文稿比對（依音檔）」）：
-     用 whisper 聽 mp3，把「音檔真的有唸的字」當標準，與 daily.json 的 passage 逐字比對；每一處差異預設都不勾，
-     人工勾選要採用的 →「套用並重新對時」（自動備份；只改該篇的 passage 與 timing）→ 可接著執行 Scan總表與音檔.py。辨識結果會快取在 backup/asr_cache/。
 """
 import copy
 import difflib
@@ -847,7 +844,7 @@ class Daily(Profile):
     main_name = 'daily.json'
     backup_prefix = 'daily'
     name_re = re.compile(r'^w(\d+)d(\d+)(?:-(\d+))?', re.I)   # w1d3、w1d8-2（D8 專案：d8-N ＝ day 7+N）
-    empty_hint = '資料夾內沒有找到其他 .json 檔。\n請按「新增檔案…」手動選取，例如 w1d3.json。'
+    empty_hint = '資料夾內沒有找到其他 .json 檔。\n請把副檔放在程式所在資料夾，再按「重新掃描」，例如 w1d3.json。'
     done_note = '記得把對應的 mp3 放進 audio 資料夾（例如 audio/daily/w1d3.mp3），並完成 timing 對時。（若合併的是 _extra 或 _fix 補丁，重新整理網頁即可看到；文稿補丁需要重錄 mp3 並重新對時。）'
     XTYPES = ('word', 'phrase', 'sentence')
     compact = True   # daily.json 很大：寫回時不縮排（約 18.8MB → 8MB，內容完全相同）
@@ -1773,7 +1770,7 @@ class Photo(IdProfile):
     PHOTO_TYPES = ('single', 'multi', 'none')
     TRAPS = ('sound-alike', 'not-in-photo', 'wrong-action', 'wrong-place-or-number', 'over-inference')
     OLD_FIELDS = ('focus', 'set', 'no', 'ans', 'statements', 'zh', 'why', 'traps', 'audio')
-    empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 d1-002-m.json 這類檔名放進來，或按「新增檔案…」手動選取。'
+    empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 d1-002-m.json 這類檔名放進來後按「重新掃描」。'
     done_note = '記得把對應的圖片放進 images 資料夾，並重新整理網頁。'
 
     def is_candidate(self, fname):
@@ -1853,7 +1850,7 @@ class Part2(IdProfile):
                 'q5': ('respond', 'offer-help', 'question-back', 'emotion'),
                 'q6': ('accept', 'decline', 'ask-detail')}
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p2_d1-001-h_x5.json）放進來，'
-                  '或按「新增檔案…」手動選取。')
+                  '再按「重新掃描」。')
     done_note = '合併後重新整理網頁，題數就會更新。若有整題 mp3，請放進 audio 資料夾；沒有音檔時網頁會用機器發音。'
 
     def is_candidate(self, fname):
@@ -1976,7 +1973,7 @@ class Part3(IdProfile):
     TRAPS = ('mention-not-ask', 'wrong-speaker', 'number-mix', 'sound-alike', 'over-infer', 'opposite', 'partial')
     PATTERNS = ('direct', 'paraphrase', 'summary')
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p3_d1-002-m_x2.json）放進來，'
-                  '或按「新增檔案…」手動選取。')
+                  '再按「重新掃描」。')
     done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p3/（{id}-s01.mp3…，一句對話一檔），'
                  '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
 
@@ -2188,7 +2185,7 @@ class Part4(Part3):
     MTYPES = ('voicemail', 'announcement', 'news', 'ad', 'radio', 'tour', 'meeting', 'speech')
     LEN = {'e': (6, 8), 'm': (8, 10), 'h': (10, 14)}
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p4_d1-002-m_x2.json）放進來，'
-                  '或按「新增檔案…」手動選取。')
+                  '再按「重新掃描」。')
     done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p4/（{id}.mp3，整段獨白錄一個檔），'
                  '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
 
@@ -2265,7 +2262,7 @@ class Part5(IdProfile):
     TRAPS = ('pos', 'tense', 'voice', 'agree', 'form', 'case', 'structure', 'logic', 'confusable', 'collocation', 'meaning')
     LEN = {'e': (8, 14), 'm': (12, 20), 'h': (15, 28)}
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p5_d1-002-m_x3.json）放進來，'
-                  '或按「新增檔案…」手動選取。')
+                  '再按「重新掃描」。')
     done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p5/（{id}.mp3，一題一檔，朗讀答案填入的完整句），'
                  '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
 
@@ -2441,7 +2438,7 @@ class Part6(IdProfile):
     WORDS = {'e': (80, 110), 'm': (100, 140), 'h': (130, 180)}
     MARK = re.compile(r'\[\[(\d)\]\]')
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p6_d1-002-m_x2.json）放進來，'
-                  '或按「新增檔案…」手動選取。')
+                  '再按「重新掃描」。')
     done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p6/（{id}.mp3，一篇一檔，朗讀答案填入的整篇），'
                  '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
 
@@ -2735,7 +2732,7 @@ class Part7(IdProfile):
     MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
               'november', 'december')
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p7_d1-002-m_x2.json）放進來，'
-                  '或按「新增檔案…」手動選取。')
+                  '再按「重新掃描」。')
     done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p7/（{id}-d{k}.mp3，一份文件一檔，k＝文件序號從 1 起；'
                  'form／invoice／schedule／table 與 read:false 的文件不需要），再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
 
@@ -3234,7 +3231,7 @@ class Quiz(IdProfile):
     A_OK = re.compile(r'^w(\d+)d(\d+)$')
     FIELDS = ('id', 'a', 'w', 'src', 'kind', 'stem', 'opts', 'ans', 'why')
     empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 w1d1_quiz.json 這類檔名（結尾是 _quiz.json），'
-                  '放在這個資料夾，或按「新增檔案…」手動選取。')
+                  '放在這個資料夾後按「重新掃描」。')
     done_note = '重新整理網頁，新題目就會進題池。之後要改同一題，請用同一個 id 覆蓋（作答紀錄以 id 為鍵）。'
 
     def is_candidate(self, fname):
@@ -3674,7 +3671,7 @@ class VTags(Profile):
     FIELDS = ('word', 'topic', 'ctx', 'cross', 'reg', 'cefr', 'why', 'review')
     CEFR_OK = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
     empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 vt20260101-1530_tags.json 這類檔名（結尾是 _tags.json），'
-                  '放在這個資料夾，或按「新增檔案…」手動選取。')
+                  '放在這個資料夾後按「重新掃描」。')
     done_note = '到網頁「🏷 單字分類」按「重新載入」，已分類的字就會從「未分類」消失；標為待確認的字會列在「待確認」。'
 
     def is_candidate(self, fname):
@@ -3788,7 +3785,7 @@ class WordDeep(Profile):
     main_name = 'word_deep.json'
     backup_prefix = 'deep'
     compact = False
-    empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成結尾是 _deep.json 的檔名，放在這個資料夾，或按「新增檔案…」手動選取。'
+    empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成結尾是 _deep.json 的檔名，放在這個資料夾後按「重新掃描」。'
     done_note = '重新打開網頁上那個字的詳解頁，「深入詳解」區就會顯示答案。'
 
     def is_candidate(self, fname):
@@ -4151,31 +4148,6 @@ def trash_rebuild_index(root):
     entries.sort(key=lambda e: str(e.get('deleted') or ''), reverse=True)
     _write_json_file(os.path.join(root, 'trash-index.json'), {'v': 2, 'updated': datetime.now().isoformat(timespec='seconds'), 'items': entries})
     return entries
-
-
-def cli_unify():
-    """python json_merge.py unify：整理現有的 daily.json，把重複的詳解統一成一筆（會先備份）。"""
-    path = os.path.join(BASE, 'daily.json')
-    if not os.path.isfile(path):
-        print('找不到 %s' % path)
-        return
-    data, err = read_json(path)
-    items, err2 = split_main(data) if not err else (None, err)
-    if err or err2:
-        print('主檔無法使用：%s' % (err or err2))
-        return
-    # 先在複本上試跑，確認有重複才備份、寫入
-    probe = copy.deepcopy(items)
-    notes = unify_extra(probe)
-    if not notes:
-        print('沒有重複的詳解，不需要整理。')
-        return
-    bak = backup_main(path, 'daily')
-    unify_extra(items)
-    write_main(path, data, compact=True)
-    print('已整理 %d 個重複的字（備份：%s）：' % (len(notes), os.path.relpath(bak, BASE)))
-    for n in notes:
-        print('  • ' + n)
 
 
 PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'vtags': VTags(), 'deep': WordDeep()}
@@ -4614,8 +4586,6 @@ def open_manual(root, key, folder, scope, state):
     ttk.Button(act, text='執行 Scan總表與音檔.py', command=run_scan).pack(side='right', padx=6)
     timing_btn = ttk.Button(act, text='執行對時（daily_timestamps.py）', command=run_timing)
     timing_btn.pack(side='right')
-    ttk.Button(act, text='文稿比對（依音檔）', command=lambda: open_review(
-        root, S['folder'], state, (str(cur_group()['key']).split(':', 1)[0] if (S['key'] == 'daily' and cur_group()) else None))).pack(side='right', padx=6)
 
     tree.bind('<Button-1>', on_click)
     tree.bind('<<TreeviewSelect>>', lambda e: show_detail(cur_group()))
@@ -4634,376 +4604,17 @@ def open_manual(root, key, folder, scope, state):
     poll()
 
 
-# ───────────────────────── 文稿比對：以音檔（whisper 聽出來的內容）為準，逐筆確認後修改 daily.json 的文稿 ─────────────────────────
-# 流程：選一篇已有 mp3 的文章 → 分析（聽音檔，結果會快取）→ 列出「文稿與音檔不一致」的每一處 →
-#       自己勾選要採用的 → 「套用並重新對時」（寫入前自動備份；只改該篇的 passage 與 timing，其他欄位不動）。
 _TIMING = {}
 
 
 def timing_module():
-    """載入 daily_timestamps.py（只借它的 diff_passage／apply_hunks／align／dump_json，不會執行它的主程式）。"""
+    """載入 daily_timestamps.py（只借它的 切句與對時函式，不會執行它的主程式）。"""
     if 'm' not in _TIMING:
         p = find_script(TIMING_NAME)
         if not p:
             raise FileNotFoundError('找不到 %s（請放在 json_merge.py 同一個資料夾）' % TIMING_NAME)
         _TIMING['m'] = _load_script('toeic_timing_review', p)
     return _TIMING['m']
-
-
-def open_review(root, folder, state, preselect=None):
-    import tkinter as tk
-    from tkinter import ttk, messagebox
-
-    old = state.get('review_win')
-    if old:
-        try:
-            if old['win'].winfo_exists():
-                old['win'].deiconify()
-                old['win'].lift()
-                if preselect:
-                    old['pick'](preselect)
-                return
-        except tk.TclError:
-            pass
-    try:
-        dt = timing_module()
-    except Exception as ex:
-        messagebox.showerror('找不到對時程式', str(ex), parent=root)
-        return
-    jp = os.path.join(folder, 'daily.json')
-    if not os.path.isfile(jp):
-        messagebox.showerror('找不到 daily.json', '請先把 daily.json 放在：\n%s' % folder, parent=root)
-        return
-
-    win = tk.Toplevel(root)
-    win.title('文稿比對修改（以音檔為準）')
-    win.geometry('1180x820')
-    win.minsize(860, 600)
-    S = {'ents': [], 'cur': None, 'words': None, 'hunks': [], 'checked': set(), 'passage': '', 'busy': False}
-    q = queue.Queue()
-    KZ = {'label': '說話者標籤', 'delete': '多出的字', 'insert': '音檔多的字', 'replace': '用字不同'}
-    CZ = {'sure': '確定', 'maybe': '請確認'}
-    show_label = tk.BooleanVar(value=True)
-    only_sure = tk.BooleanVar(value=False)
-    head = tk.StringVar()
-
-    def read_daily():
-        with open(jp, encoding='utf-8-sig') as f:
-            data = json.load(f)
-        items, err = Daily().get_entries(data)
-        if items is None:
-            raise ValueError(err)
-        return data, items
-
-    def mp3_of(e):
-        p = e.get('audio') or 'audio/daily/%s.mp3' % did(e['week'], e['day'])
-        p = os.path.join(folder, p.replace('/', os.sep))
-        return p if mp3_ok(p) else None
-
-    def load_ents():
-        data, items = read_daily()
-        S['ents'] = []
-        for e in items:
-            if isinstance(e, dict) and isinstance(e.get('week'), int) and isinstance(e.get('day'), int) and e.get('passage') and not e.get('library'):
-                m = mp3_of(e)
-                if m:
-                    S['ents'].append({'id': did(e['week'], e['day']), 'week': e['week'], 'day': e['day'], 'mp3': m,
-                                      'label': 'W%d %s　%s' % (e['week'], dlab(e['day']), e.get('tag', ''))})
-        S['ents'].sort(key=lambda x: (x['week'], x['day']))
-        combo['values'] = [x['label'] for x in S['ents']]
-
-    # ── 版面 ──
-    ttk.Label(win, textvariable=head, foreground='#555').pack(anchor='w', padx=10, pady=(8, 0))
-    ttk.Label(win, foreground='#555', wraplength=1100, justify='left',
-              text='原理：用 whisper 聽 mp3，把「音檔裡真的有唸的字」當標準，和 daily.json 的英文文稿比對。\n'
-                   '下面每一列是一處不一致；預設都不勾，你確認後勾選要採用的，再按「套用並重新對時」。').pack(anchor='w', padx=10)
-    bar = ttk.Frame(win)
-    bar.pack(fill='x', padx=10, pady=6)
-    ttk.Label(bar, text='文章：').pack(side='left')
-    combo = ttk.Combobox(bar, state='readonly', width=48)
-    combo.pack(side='left')
-    btn_an = ttk.Button(bar, text='分析')
-    btn_an.pack(side='left', padx=6)
-    btn_re = ttk.Button(bar, text='重新聽音檔')
-    btn_re.pack(side='left')
-    status = ttk.Label(bar, foreground='#555')
-    status.pack(side='left', padx=10)
-
-    fb = ttk.Frame(win)
-    fb.pack(fill='x', padx=10)
-    ttk.Checkbutton(fb, text='顯示說話者標籤（如 The man:）', variable=show_label, command=lambda: repaint()).pack(side='left')
-    ttk.Checkbutton(fb, text='只看「確定」的', variable=only_sure, command=lambda: repaint()).pack(side='left', padx=10)
-    ttk.Button(fb, text='勾選所有「確定」的', command=lambda: mark(lambda h: h['conf'] == 'sure')).pack(side='right')
-    ttk.Button(fb, text='全不勾', command=lambda: mark(lambda h: False)).pack(side='right', padx=6)
-    ttk.Button(fb, text='全勾（目前列出的）', command=lambda: mark(lambda h: True)).pack(side='right')
-
-    tf = ttk.Frame(win)
-    tf.pack(fill='x', padx=10, pady=4)
-    cols = ('chk', 'kind', 'old', 'new', 'time', 'conf', 'note')
-    tree = ttk.Treeview(tf, columns=cols, show='headings', selectmode='browse', height=9)
-    for c, t, w in zip(cols, ('勾', '類型', '目前文稿', '音檔實際唸的', '音檔時間', '信心', '說明'), (36, 90, 210, 210, 110, 60, 420)):
-        tree.heading(c, text=t)
-        tree.column(c, width=w, anchor='center' if c in ('chk', 'conf', 'time') else 'w', stretch=(c == 'note'))
-    tsb = ttk.Scrollbar(tf, orient='vertical', command=tree.yview)
-    tree.configure(yscrollcommand=tsb.set)
-    tree.pack(side='left', fill='x', expand=True)
-    tsb.pack(side='right', fill='y')
-
-    pw = ttk.PanedWindow(win, orient='horizontal')
-    pw.pack(fill='both', expand=True, padx=10, pady=4)
-    lf = ttk.LabelFrame(pw, text='目前文稿（紅＝多出的字／標籤，綠＝音檔多的字插入處，黃＝用字不同）')
-    rf = ttk.LabelFrame(pw, text='套用已勾選的修改後')
-    pw.add(lf, weight=1)
-    pw.add(rf, weight=1)
-    left = tk.Text(lf, wrap='word', height=12, font=(None, 11))
-    right = tk.Text(rf, wrap='word', height=12, font=(None, 11))
-    for t_ in (left, right):
-        t_.pack(fill='both', expand=True, padx=4, pady=4)
-    left.tag_configure('delete', background='#ffd0d0')
-    left.tag_configure('label', background='#ffc2c2')
-    left.tag_configure('insert', background='#c8f0c8')
-    left.tag_configure('replace', background='#fff0a0')
-    left.tag_configure('cur', underline=True, font=(None, 11, 'bold'))
-
-    act = ttk.Frame(win)
-    act.pack(fill='x', padx=10, pady=(0, 4))
-    summary = ttk.Label(act, font=(None, 10, 'bold'))
-    summary.pack(side='left')
-    ttk.Button(act, text='關閉', command=win.destroy).pack(side='right')
-    btn_scan = ttk.Button(act, text='執行 Scan總表與音檔.py')
-    btn_scan.pack(side='right', padx=6)
-    btn_apply = ttk.Button(act, text='套用並重新對時')
-    btn_apply.pack(side='right')
-    logbox = tk.Text(win, height=5, wrap='none', background='#101418', foreground='#d6e2ee')
-    logbox.pack(fill='x', padx=10, pady=(0, 10))
-
-    def log(m):
-        logbox.insert('end', str(m) + '\n')
-        logbox.see('end')
-
-    # ── 顯示 ──
-    def visible():
-        return [h for h in S['hunks'] if (show_label.get() or h['kind'] != 'label') and (not only_sure.get() or h['conf'] == 'sure')]
-
-    def repaint(sel=None):
-        if sel is None and tree.selection():
-            sel = tree.selection()[0]
-        tree.delete(*tree.get_children())
-        for h in visible():
-            tree.insert('', 'end', iid=str(h['id']), values=(
-                '☑' if h['id'] in S['checked'] else '☐', KZ[h['kind']], h['old'].replace('\n', ' ⏎ ') or '（無）',
-                h['new'] or '（不唸）', '%.2f–%.2fs' % (h['t0'], h['t1']), CZ[h['conf']], h['note']))
-        if sel is not None and tree.exists(sel):
-            tree.selection_set(sel)
-        redraw()
-
-    def redraw(focus=None):
-        left.configure(state='normal')
-        left.delete('1.0', 'end')
-        left.insert('1.0', S['passage'])
-        for h in S['hunks']:
-            a, b = h['a'], h['b']
-            if h['kind'] == 'insert':
-                a, b = max(0, a - 1), a   # 插入處：標前一個字元
-                if not S['passage'][a:b].strip():
-                    a = b
-            if b > a:
-                left.tag_add(h['kind'], '1.0+%dc' % a, '1.0+%dc' % b)
-        if focus is not None:
-            h = next((x for x in S['hunks'] if x['id'] == focus), None)
-            if h:
-                a, b = h['a'], max(h['b'], h['a'] + 1)
-                left.tag_add('cur', '1.0+%dc' % a, '1.0+%dc' % b)
-                left.see('1.0+%dc' % a)
-        left.configure(state='disabled')
-        chosen = [h for h in S['hunks'] if h['id'] in S['checked']]
-        new = dt.apply_hunks(S['passage'], chosen) if chosen else S['passage']
-        right.configure(state='normal')
-        right.delete('1.0', 'end')
-        right.insert('1.0', new)
-        right.configure(state='disabled')
-        n = len(S['hunks'])
-        summary.config(text='共 %d 處差異，已勾 %d 處' % (n, len(chosen)) if S['cur'] else '請選擇文章並按「分析」')
-        btn_apply.configure(state='normal' if chosen and not S['busy'] else 'disabled')
-
-    def mark(pred):
-        vis = {h['id'] for h in visible()}
-        for h in S['hunks']:
-            if h['id'] in vis:
-                (S['checked'].add if pred(h) else S['checked'].discard)(h['id'])
-        repaint()
-
-    def on_click(e):
-        iid = tree.identify_row(e.y)
-        if not iid:
-            return
-        if tree.identify_region(e.x, e.y) == 'cell' and tree.identify_column(e.x) == '#1':
-            i = int(iid)
-            (S['checked'].discard if i in S['checked'] else S['checked'].add)(i)
-            tree.selection_set(iid)
-            repaint(iid)
-            return 'break'
-
-    def on_select(_=None):
-        s = tree.selection()
-        redraw(int(s[0]) if s else None)
-
-    tree.bind('<Button-1>', on_click)
-    tree.bind('<<TreeviewSelect>>', on_select)
-
-    # ── 分析（背景執行：第一次要載入模型、聽音檔，會比較久） ──
-    def set_busy(b, msg=''):
-        S['busy'] = b
-        for w in (btn_an, btn_re, combo):
-            w.configure(state='disabled' if b else ('readonly' if w is combo else 'normal'))
-        status.config(text=msg)
-        redraw()
-
-    def pick(ent_id):
-        for i, x in enumerate(S['ents']):
-            if x['id'] == ent_id:
-                combo.current(i)
-                return
-
-    def analyze(force=False):
-        i = combo.current()
-        if i < 0 or S['busy']:
-            return
-        ent = S['ents'][i]
-        S['cur'] = ent
-        data, items = read_daily()
-        e = next((x for x in items if isinstance(x, dict) and x.get('week') == ent['week'] and x.get('day') == ent['day']), None)
-        if e is None:
-            messagebox.showerror('找不到文章', 'daily.json 裡沒有 %s' % ent['label'], parent=win)
-            return
-        S['passage'] = str(e.get('passage') or '')
-        cache_dir = os.path.join(folder, 'backup', 'asr_cache')
-        if force:
-            try:
-                os.remove(os.path.join(cache_dir, os.path.splitext(os.path.basename(ent['mp3']))[0] + '.json'))
-            except OSError:
-                pass
-        head.set('主檔：%s　　音檔：%s　　模型：%s' % (jp, os.path.relpath(ent['mp3'], folder), dt.MODEL))
-        set_busy(True, '分析中…（第一次要載入語音模型並聽完音檔，請稍候）')
-
-        def work():
-            try:
-                words = dt.transcribe_cached(lambda: dt.load_model(dt.MODEL), ent['mp3'], cache_dir, log=lambda m: q.put(('log', m)))
-                hunks, skipped = dt.diff_passage(S['passage'], words)
-                q.put(('done', (ent['id'], words, hunks, skipped)))
-            except Exception as ex:
-                q.put(('err', '%s\n%s' % (ex, traceback.format_exc())))
-
-        threading.Thread(target=work, daemon=True).start()
-
-    def finish(res):
-        eid, words, hunks, skipped = res
-        S['words'], S['hunks'] = words, hunks
-        S['checked'] = set()
-        set_busy(False, '完成：%d 個字、%d 處差異' % (len(words), len(hunks)))
-        log('%s：音檔 %d 個字，找到 %d 處差異（另有 %d 處只是數字寫法不同，已略過）。' % (eid, len(words), len(hunks), skipped))
-        if not hunks:
-            log('✔ 文稿與音檔一致，不用修改。')
-        repaint()
-
-    # ── 套用 ──
-    def apply():
-        hs = [h for h in S['hunks'] if h['id'] in S['checked']]
-        if not hs or not S['cur']:
-            return
-        ent = S['cur']
-        data, items = read_daily()
-        e = next((x for x in items if isinstance(x, dict) and x.get('week') == ent['week'] and x.get('day') == ent['day']), None)
-        if e is None or str(e.get('passage') or '') != S['passage']:
-            messagebox.showwarning('文稿已被改過', 'daily.json 裡這篇的文稿和分析時不一樣（可能合併了新檔或手動改過）。\n請重新按「分析」再選。', parent=win)
-            return
-        new = dt.apply_hunks(S['passage'], hs)
-        timing, report, total = dt.align(new, S['words'], dt.CFG)
-        n_old, n_new = len(dt.split_sentences(S['passage'])), len(dt.split_sentences(new))
-        if not timing:
-            messagebox.showerror('無法對時', '改完後沒有任何句子對得上音檔，為了不弄壞原有的 timing，已取消。', parent=win)
-            return
-        lines = ['要修改 %s 的文稿：%d 處。' % (ent['label'], len(hs)),
-                 '重新對時：%d / %d 句有時間%s。' % (len(timing), total, '' if len(timing) == total else '（沒對到的會顯示「部分」）')]
-        if n_old != n_new:
-            lines.append('\n⚠ 句數從 %d 變成 %d：\n  • 語音練習「各句最佳分數／剪裁微調／已儲存錄音」是依句號記的，這篇可能會對不上。' % (n_old, n_new))
-        if e.get('zh'):
-            lines.append('\n⚠ 中文翻譯（zh）不會自動修改，請自行確認有沒有需要同步刪改的地方（例如被刪掉的說話者）。')
-        lines.append('\n寫入前會自動備份 daily.json。確定嗎？')
-        if not messagebox.askyesno('確認套用', '\n'.join(lines), parent=win):
-            return
-        bak = backup_main(jp, 'daily')
-        e['passage'] = new
-        e['timing'] = timing
-        tmp = jp + '.tmp'
-        with open(tmp, 'w', encoding='utf-8') as f:
-            f.write(dt.dump_json(data) + '\n')
-        os.replace(tmp, jp)
-        log('✔ 已寫入 %s（備份：%s）' % (os.path.basename(jp), os.path.relpath(bak, folder)))
-        log('\n'.join(report))
-        S['passage'] = new
-        hunks, skipped = dt.diff_passage(new, S['words'])
-        S['hunks'], S['checked'] = hunks, set()
-        status.config(text='已套用；剩下 %d 處差異' % len(hunks))
-        repaint()
-        log('建議接著按「執行 Scan總表與音檔.py」更新 index.json，網頁再按 Ctrl+F5。')
-
-    def run_scan_here():
-        path = find_script(SCAN_NAME)
-        if not path:
-            messagebox.showerror('找不到程式', '找不到 %s' % SCAN_NAME, parent=win)
-            return
-        log('執行 %s …' % SCAN_NAME)
-
-        def work():
-            try:
-                r = subprocess.run([sys.executable, path], cwd=os.path.dirname(path), capture_output=True, text=True,
-                                   errors='replace', input='\n')
-                out = ((r.stdout or '') + (r.stderr or '')).strip() or '%s 已執行。' % SCAN_NAME
-            except Exception as ex:
-                out = '執行失敗：%s' % ex
-            q.put(('log', out))
-
-        threading.Thread(target=work, daemon=True).start()
-
-    btn_an.configure(command=lambda: analyze(False))
-    btn_re.configure(command=lambda: analyze(True))
-    btn_apply.configure(command=apply)
-    btn_scan.configure(command=run_scan_here)
-
-    def poll():
-        try:
-            while True:
-                k, v = q.get_nowait()
-                if k == 'log':
-                    log(v)
-                elif k == 'done':
-                    finish(v)
-                elif k == 'err':
-                    set_busy(False, '分析失敗')
-                    log('✗ ' + v)
-                    messagebox.showerror('分析失敗', v.split('\n')[0], parent=win)
-        except queue.Empty:
-            pass
-        if win.winfo_exists():
-            win.after(150, poll)
-
-    state['review_win'] = {'win': win, 'pick': lambda i: pick(i)}
-    head.set('主檔：%s' % jp)
-    try:
-        load_ents()
-    except Exception as ex:
-        messagebox.showerror('讀取失敗', str(ex), parent=win)
-        win.destroy()
-        return
-    if not S['ents']:
-        log('daily.json 裡沒有「已有 mp3」的文章（mp3 放在 audio/daily/w1d1.mp3，或題目的 audio 欄位）。')
-    elif preselect:
-        pick(preselect)
-    if S['ents'] and combo.current() < 0:
-        combo.current(0)
-    redraw()
-    poll()
 
 
 MAIN_NAMES = {p.main_name.lower() for p in PROFILES.values()}
@@ -5417,7 +5028,7 @@ def open_preview(root, title, secs, notes, audio_notes, skipped, on_merge):
     return win
 
 
-def list_candidates(P, folder, main_path, manual):
+def list_candidates(P, folder, main_path):
     found = []
     try:
         names = sorted(os.listdir(folder))
@@ -5428,9 +5039,6 @@ def list_candidates(P, folder, main_path, manual):
         if n.lower().endswith('.json') and os.path.isfile(p) and not n.startswith('.') \
                 and n.lower() not in MAIN_NAMES and os.path.abspath(p) != main_path and P.is_candidate(n):
             found.append(os.path.abspath(p))
-    for p in manual:
-        if p not in found and os.path.abspath(p) != main_path and os.path.isfile(p):
-            found.append(p)
     return found
 
 
@@ -5525,7 +5133,7 @@ def run_gui(start):
     root.geometry('1120x720')
     root.minsize(760, 600)
 
-    st = {'prof': PROFILES[start], 'main': None, 'manual': [], 'rows': {}, 'infos': {}, 'merged': {}}
+    st = {'prof': PROFILES[start], 'main': None, 'rows': {}, 'infos': {}, 'merged': {}}
     move_var = tk.BooleanVar(value=True)
     main_var = tk.StringVar()
     prof_var = tk.StringVar(value=start)
@@ -5551,15 +5159,12 @@ def run_gui(start):
     top.pack(fill='x')
     ttk.Label(top, text='主檔：', font=(None, 10, 'bold')).pack(side='left')
     ttk.Label(top, textvariable=main_var).pack(side='left', fill='x', expand=True)
-    ttk.Button(top, text='更換主檔…', command=lambda: choose_main()).pack(side='right')
 
     # 副檔列
     mid = ttk.Frame(root, padding=(12, 8, 12, 4))
     mid.pack(fill='x')
     ttk.Label(mid, text='副檔（可多選：Ctrl / Shift）', font=(None, 10, 'bold')).pack(side='left')
-    ttk.Button(mid, text='從清單移除', command=lambda: remove_selected()).pack(side='right')
-    ttk.Button(mid, text='重新掃描', command=lambda: refresh()).pack(side='right', padx=6)
-    ttk.Button(mid, text='新增檔案…', command=lambda: add_files()).pack(side='right')
+    ttk.Button(mid, text='重新掃描', command=lambda: refresh()).pack(side='right')
 
     # 清單
     box = ttk.Frame(root, padding=(12, 0))
@@ -5590,8 +5195,6 @@ def run_gui(start):
     ttk.Button(bot, text='合併選取的檔案', command=lambda: do_merge()).pack(side='right')
     ttk.Button(bot, text='模擬合併（預覽變更）', command=lambda: do_preview()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='手動錄音清單…', command=lambda: manual_clicked()).pack(side='right', padx=(0, 8))
-    ttk.Button(bot, text='整理重複詳解', command=lambda: do_unify()).pack(side='right', padx=(0, 8))
-    ttk.Button(bot, text='文稿比對修改…', command=lambda: open_review(root, audio_folder(), st)).pack(side='right', padx=(0, 8))
 
     def audio_folder():
         """auto-speech 腳本讀的是「放 json 的資料夾」；主檔若在別處，就用主檔所在資料夾。"""
@@ -5625,47 +5228,12 @@ def run_gui(start):
             return None, None, err
         return data, items, None
 
-    def do_unify():
-        """把主檔裡同一個字重複的詳解（extra_vocab）統一成一筆，放在最早有這個字的那一篇（會先備份）。"""
-        if prof_var.get() != 'daily':
-            messagebox.showinfo('整理重複詳解', '這個功能只用在「每日文章（daily.json）」，請先在上方切換題庫。', parent=root)
-            return
-        if not st['main']:
-            messagebox.showwarning('尚未選擇主檔', '請先按「更換主檔…」選擇 daily.json。', parent=root)
-            return
-        data, items, err = load_main()
-        if err:
-            messagebox.showerror('主檔無法使用', err, parent=root)
-            return
-        notes = unify_extra(copy.deepcopy(items))   # 先在複本上試跑
-        if not notes:
-            messagebox.showinfo('整理重複詳解', '沒有重複的詳解，不需要整理。', parent=root)
-            return
-        if not messagebox.askokcancel('整理重複詳解', '將把下列重複的字統一成一筆（會先備份主檔）：\n\n' + '\n'.join('• ' + n for n in notes), parent=root):
-            return
-        try:
-            bak = backup_main(st['main'], 'daily')
-            unify_extra(items)
-            write_main(st['main'], data, compact=True)
-        except Exception as ex:
-            messagebox.showerror('寫入失敗', '主檔沒有被修改。\n\n%s' % ex, parent=root)
-            return
-        messagebox.showinfo('整理完成', '已整理 %d 個重複的字。\n備份：%s\n\n重新整理網頁即可。' % (len(notes), os.path.relpath(bak, BASE)), parent=root)
-
     def set_main(p):
         st['main'] = p
         main_var.set(p if p else '（尚未選擇）')
 
-    def choose_main():
-        p = filedialog.askopenfilename(parent=root, title='選擇主檔 %s' % P().main_name, initialdir=BASE,
-                                       filetypes=[('JSON', '*.json'), ('所有檔案', '*.*')])
-        if p:
-            set_main(os.path.abspath(p))
-            refresh()
-
     def switch():
         st['prof'] = PROFILES[prof_var.get()]
-        st['manual'] = []
         open_default_main()
         refresh()
 
@@ -5707,7 +5275,7 @@ def run_gui(start):
         tree.delete(*tree.get_children())
         st['rows'], st['infos'] = {}, {}
         auto = []
-        for i, p in enumerate(list_candidates(p_, BASE, st['main'], st['manual'])):
+        for i, p in enumerate(list_candidates(p_, BASE, st['main'])):
             info = analyze(p_, p, ctx_base, items)
             st['infos'][p] = info
             iid = str(i)
@@ -5776,28 +5344,10 @@ def run_gui(start):
 
     tree.bind('<<TreeviewSelect>>', on_select)
 
-    def add_files():
-        ps = filedialog.askopenfilenames(parent=root, title='選擇要合併的副檔（可多選）', initialdir=BASE,
-                                         filetypes=[('JSON', '*.json'), ('所有檔案', '*.*')])
-        if not ps:
-            return
-        ps = [os.path.abspath(p) for p in ps]
-        for p in ps:
-            if p not in st['manual']:
-                st['manual'].append(p)
-        refresh(select=set(ps))
-
-    def remove_selected():
-        for iid in tree.selection():
-            p = st['rows'].get(iid)
-            if p in st['manual']:
-                st['manual'].remove(p)
-        refresh()
-
     def do_preview():
         p_ = P()
         if not st['main']:
-            messagebox.showwarning('尚未選擇主檔', '請先按「更換主檔…」選擇 %s。' % p_.main_name, parent=root)
+            messagebox.showwarning('尚未選擇主檔', '請把 %s 放在程式所在資料夾，再點一次上方的題庫。' % p_.main_name, parent=root)
             return
         data, items, err = load_main()
         if err:
@@ -5824,7 +5374,7 @@ def run_gui(start):
     def do_merge():
         p_ = P()
         if not st['main']:
-            messagebox.showwarning('尚未選擇主檔', '請先按「更換主檔…」選擇 %s。' % p_.main_name, parent=root)
+            messagebox.showwarning('尚未選擇主檔', '請把 %s 放在程式所在資料夾，再點一次上方的題庫。' % p_.main_name, parent=root)
             return
         data, items, err = load_main()
         if err:
@@ -5910,8 +5460,6 @@ def run_gui(start):
                     try:
                         move_to_merged(p)
                         moved.append(os.path.basename(p))
-                        if p in st['manual']:
-                            st['manual'].remove(p)
                     except Exception:
                         pass
         msg = '完成！已合併 %d 筆（新增 %d、更新 %d）。\n備份：%s' % (
@@ -5936,13 +5484,6 @@ def run_gui(start):
 
 def main():
     start = auto_profile()
-    if len(sys.argv) > 1 and sys.argv[1].lower() in ('unify', '--unify'):
-        cli_unify()
-        try:
-            input('按 Enter 結束…')
-        except EOFError:
-            pass
-        return
     if len(sys.argv) > 1:
         a = sys.argv[1].lower().replace('.json', '').replace('_merge', '').replace('_jsonmerge', '')
         if a in PROFILES:
