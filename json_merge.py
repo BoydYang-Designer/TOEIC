@@ -22,10 +22,10 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
   3. 選取要合併的副檔（可多選：Ctrl / Shift）→「合併」→ 確認 → 寫回主檔（寫入前自動備份到 backup 資料夾）。
 副檔可以是：單筆題目、題目陣列、或含 items 的物件；AI 貼出的 ```json 圍欄也能自動處理。
 選錯題庫時（例如把 part2 的檔案放在 daily 模式），會直接提示「這是哪個題庫的題目」。
-  4. 合併完會先問要不要執行自動語音（auto-speech.py）；選「否」可改成「手動錄製 mp3」：
-     視窗列出這次合併的題目還缺哪些 mp3，每個檔案可一鍵複製「文本」「檔名」「資料夾路徑」（也能直接開啟資料夾）。
+  4. 合併完只顯示「合併完成」，不會再詢問錄音。要自動語音：自己執行 auto-speech.py（或 auto-speech-kokoro.bat）。
+     要手動錄製 mp3：按合併視窗下方「手動錄音清單…」，視窗列出缺少的 mp3，每個檔案可一鍵複製「文本」「檔名」「資料夾路徑」（也能直接開啟資料夾）。
      自己錄好放進去 → 按「重新檢查」→ 整組齊了就打勾 → daily 文章會問要不要跑 daily_timestamps.py 對時，
-     其餘題庫會問要不要跑 Scan總表與音檔.py。視窗不用關，可以再跑一次；合併視窗下方「手動錄音清單…」可隨時再打開。
+     其餘題庫會問要不要跑 Scan總表與音檔.py。視窗不用關，可以再跑一次。
      （需要 auto-speech.py、daily_timestamps.py、Scan總表與音檔.py 放在同一個資料夾或其 audio 子資料夾。）
   3b. 文稿補丁 w1d3_passage.json（網頁維護頁「✏️ 文稿」按「複製文稿修改」產生）：{week, day, passage, presentation_phrases?}
      只換該篇的 passage；timing 清成 []；寫入 edited（日期）與 review_pending: true；有附句型（非空陣列）才整組取代句型。
@@ -4301,29 +4301,6 @@ def voice_hint(key, job):
     return txt
 
 
-def offer_audio(root, key, messagebox, folder, scope, state):
-    """合併完成後：先問要不要自動語音；不要的話再問要不要手動錄製 mp3。"""
-    if key in ('quiz', 'vtags', 'deep'):   # 綜合測驗題、單字分類沒有音檔
-        return
-    merged = find_script(AUTO_SPEECH_FILE)
-    name = AUTO_SPEECH_FILE if merged else AUTO_SPEECH.get(key)
-    path = merged or (find_script(name) if name else None)
-    if path:
-        if messagebox.askyesno('下一步：補錄音檔',
-                               '要接著執行 %s 嗎？\n（自動語音：會列出缺少的 mp3，讓你勾選後產生；做完它會再問要不要跑 Scan總表與音檔.py）\n\n'
-                               '選「否」可以改成手動錄製 mp3。' % name, parent=root):
-            try:
-                subprocess.Popen([sys.executable, path] + ([SPEECH_PART[key]] if merged else []), cwd=BASE)
-            except Exception as ex:
-                messagebox.showerror('無法啟動', '%s\n\n%s' % (name, ex), parent=root)
-            return
-    if not messagebox.askyesno('手動錄製 mp3',
-                               '要手動錄製 mp3 嗎？\n會列出這次合併的題目還缺哪些 mp3，每個檔案都可以一鍵複製「文本」、「檔名」與「要放的資料夾路徑」。\n'
-                               '錄好放進去後，回到清單打勾，就能接著執行對時／更新 index.json。', parent=root):
-        return
-    open_manual(root, key, folder, scope or None, state)
-
-
 def open_manual(root, key, folder, scope, state):
     """手動錄製視窗（非強制回應：開著也能繼續用合併工具）。scope＝只看這些題目；None＝全部缺檔。"""
     import tkinter as tk
@@ -5951,7 +5928,6 @@ def run_gui(start):
         messagebox.showinfo('合併完成', msg, parent=root)
         names = scope_names(prof_var.get(), keep.keys())
         st['merged'].setdefault(prof_var.get(), set()).update(names)
-        offer_audio(root, prof_var.get(), messagebox, audio_folder(), names, st)
 
     open_default_main()
     refresh()
