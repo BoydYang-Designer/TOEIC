@@ -1506,8 +1506,6 @@ function wqMore() { WQ.lim += 15; WQ.open = true; WQ.card = true; wqRedraw(); }
 function wqTopHtml(D, nv, hasQuiz) { // 標題下方：上一個／下一個＋測驗這個字
   const b = [];
   if (nv && nv.list.length > 1) b.push(`<button onclick="wqGo(-1)" class="${dnSm}" title="鍵盤 ←">← 上一個</button><span class="text-xs text-slate-500">${nv.idx + 1} / ${nv.list.length}</span><button onclick="wqGo(1)" class="${dnSm}" title="鍵盤 →">下一個 →</button>`);
-  if (hasQuiz) b.push(`<button onclick="wqStart()" class="${dnSm}">🧪 測驗這個字</button>`);
-  if (hasQuiz) b.push(`<button onclick="wqCycleVoice()" class="${dnSm}" title="按一下切換：完整／不說話／完全靜音">${QZ.nosnd ? '🤫 完全靜音' : QZ.nomic ? '🔇 不說話' : '🎧🎤 完整'}</button>`);
   if (nv && nv.list.length > 1) b.push(`<span class="hidden md:inline text-[0.6875rem] text-slate-400">可用鍵盤 ← → 切換（${nv.src === 'list' ? '依外面列表順序' : '依本篇字表順序'}）</span>`);
   return b.length ? `<div id="wq-top" data-k="${esc(wqKey(D.e))}" data-q="${hasQuiz ? 1 : 0}" class="mt-2 flex flex-wrap items-center gap-2">${b.join('')}</div>` : '';
 }
