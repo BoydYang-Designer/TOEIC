@@ -1,6 +1,38 @@
 {
   "items": [
     {
+      "id": "dpmxhaxl2gim52",
+      "word": "competitor",
+      "type": "compare",
+      "words": [
+        "competitor",
+        "opponent",
+        "rival"
+      ],
+      "quote": "opponent",
+      "q": "這些單字用法有差異嗎,還有沒有類似單字遺漏的",
+      "text": "一、三個字的核心差異\n\n- competitor：中性、最常用於商業。指和你爭同一批客戶、訂單或市場的公司或個人，不一定有敵意，也不一定直接面對面。多益的公司、產品、市場情境幾乎都用這個字。\n- opponent：站在你「對面」的人，在比賽、辯論、選舉、訴訟、談判中直接對抗。重點是「一對一的對立關係」，不是爭客戶。商業上較少用，除非是談判或法律情境。\n- rival：長期互相較勁、實力相當的對手，常帶有個人恩怨或歷史感（如老牌對手）。語氣比 competitor 強，也可以用在公司、學校、運動隊伍。\n\n二、判斷方法\n\n1. 看情境：搶市場、搶客戶 → competitor；比賽、辯論、選舉、談判 → opponent；長年較勁、互不相讓 → rival。\n2. 看關係：只是同業 → competitor；正面對抗 → opponent；彼此都把對方當主要目標 → rival。\n3. 多半如此，不是絕對規則：媒體有時會把 rival 當 competitor 用（如 rival company），意思相近，但 rival 的「宿敵」感較重。\n\n三、還有哪些類似單字（原清單遺漏的）\n\n- contender：有機會贏的參賽者或候選人，帶有「有實力奪冠」的正面意味。例：a strong contender for the contract（簽約的有力人選）。\n- challenger：挑戰現有領先者的人或公司（如挑戰市場龍頭），強調「由下往上挑戰」。\n- adversary：較正式、敵對意味強的對手，常用於法律、政治、軍事，多益商務較少見。\n- contestant：參加比賽或選拔的人，只是「參賽者」，沒有對立或敵意。\n- competition：可當「競爭」，也常用 the competition 指「競爭對手們」（口語、商業），前面要加 the。例：We need to beat the competition.\n- counterpart：容易被誤會成對手，其實是「對等職位的人」，如另一家公司的窗口，並不是敵人，不要和 opponent 混用。\n\n四、小結\n\n商業市場用 competitor，正面對抗用 opponent，長年宿敵用 rival；想表達有實力的挑戰者用 contender 或 challenger。",
+      "examples": [
+        {
+          "en": "Our main competitor lowered its prices again this month.",
+          "zh": "我們的主要競爭對手這個月又降價了。"
+        },
+        {
+          "en": "The two opponents debated the new tax policy on television.",
+          "zh": "兩位對手在電視上辯論新的稅制政策。"
+        },
+        {
+          "en": "The two firms have been bitter rivals for over twenty years.",
+          "zh": "這兩家公司二十多年來一直是死對頭。"
+        },
+        {
+          "en": "Our biggest opponent in the phone market cut its prices.",
+          "zh": "（不自然：市場上爭客戶的公司通常用 competitor，opponent 偏向正面對抗）",
+          "ok": false
+        }
+      ]
+    },
+    {
       "id": "dpmxh5xolbdilu",
       "word": "edition",
       "type": "compare",
