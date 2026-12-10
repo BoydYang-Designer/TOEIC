@@ -1373,6 +1373,7 @@ function dnRevisePrompt(note) {
     '- 輸出「完整的一筆」（會用 text 整筆取代舊的，所以不能只寫改過的欄位）；text 必須與現有詳解的 text 完全相同。現有詳解裡的 nw_done、ex_done（待辦完成紀錄）與 usages（別篇的用法，每一筆）一併原樣保留，不可刪除或改寫；其他規則沒提到的欄位也一律原樣抄回。',
     '- 聊天裡用 2–5 行說明你改了哪些欄位、為什麼；檔案裡不要放說明文字。',
     '',
+    ...(typeof qzReviseLines === 'function' ? qzReviseLines(C) : []), // 這個字的測驗題與題目回報（quiz.js）；沒有就不加
     '【現有詳解（JSON）】',
     FENCE + 'json',
     JSON.stringify(C.ex, null, 2),
@@ -1456,13 +1457,26 @@ function dnWordMaintRows(C, b) { // ② 補齊缺漏　③ 例句／搭配追加
       ? `<p class="mt-1 text-xs text-slate-500 leading-relaxed">待處理 ${nEx} 筆，提示詞只包含這個字。</p><div class="mt-2"><button onclick="dnWordExCopy()" class="${b} ${dnPri} cursor-pointer">複製追加提示詞（${nEx} 筆）</button></div>`
       : `<p class="mt-1 text-xs text-slate-500 leading-relaxed">目前沒有待辦。在詳解頁各用法後面按「＋ 例句」、常用搭配按「＋ 搭配」加入後，這裡就能複製。</p>`);
 }
+/* 詳解頁最下面：這個字的回報清單（測驗題的回報 kind＝quiz，加上位置填這個字的「單字／片語／句子詳解」回報）；可直接改狀態、編輯，不用跑去回報彙整 */
+function dnWordReports(x, e) {
+  const qid = idOf(x), K = typeof qzKey === 'function' ? qzKey : dnKey, ks = new Set([K(e.text || ''), K(e.lemma || e.text || ''), dnKey(e.text || '')]);
+  const rs = dnReports().filter(r => r.qid === qid && ((r.kind === 'quiz' && r.snap && r.snap.w && ks.has(K(r.snap.w))) || (r.kind === 'vocab' && r.ref && (ks.has(K(r.ref)) || ks.has(dnKey(r.ref)))))).sort((a, b) => b.created - a.created);
+  if (!rs.length) return '';
+  const act = rs.filter(r => r.status === 'open' || r.status === 'fixing').length;
+  const sb = (r, k) => `<button onclick="dnSetRs('${r.id}','${k}')" class="text-xs rounded-lg px-2 py-1 cursor-pointer ${r.status === k ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${DRS[k]}</button>`;
+  const card1 = r => { const sn = r.snap; return `<div class="rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 mb-2 text-sm"><div class="flex flex-wrap items-center gap-1.5"><span class="${dnChip}">${esc(DRK[r.kind] || r.kind)}</span>${sn && sn.kind ? `<span class="${dnChip}">${esc(sn.kind)}</span>` : ''}${sn && sn.src ? `<span class="${dnChip}">${sn.src === 'ai' ? 'AI 補寫題' : '程式自動題'}</span>` : ''}<span class="${dnChip} ${DRSC[r.status] || ''}">${esc(DRS[r.status] || r.status)}</span><span class="text-xs text-slate-400 ml-auto">${dnTime(r.created)}</span></div>
+    <p class="mt-1.5 whitespace-pre-wrap break-words">${esc(r.note)}</p>${r.adminNote ? `<p class="text-xs mt-1 rounded bg-slate-100 dark:bg-slate-800 px-2 py-1 whitespace-pre-wrap break-words"><b>管理員：</b>${esc(r.adminNote)}</p>` : ''}
+    ${sn && Array.isArray(sn.opts) ? `<details class="text-xs text-slate-500 mt-1"><summary class="cursor-pointer">當時的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${'ABCD'[i]}. ${esc(o)}${sn.ans === i ? ' ✓ 正解' : ''}${sn.sel === i ? ' ←回報人選' : ''}</li>`).join('')}</ul></details>` : ''}
+    <div class="flex flex-wrap gap-1.5 mt-2">${['open', 'fixing', 'fixed', 'wontfix'].map(k => sb(r, k)).join('')}<button onclick="dnEditReport('${r.id}')" class="${dnSm} ml-auto">✎ 編輯</button></div></div>`; };
+  return `<details class="mt-4 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 p-3" ${act ? 'open' : ''}><summary class="cursor-pointer select-none text-sm font-semibold text-amber-800 dark:text-amber-300">⚑ 這個字的回報（${rs.length}${act ? `，待處理 ${act}` : '，都已處理'}）</summary><div class="mt-2">${rs.map(card1).join('')}<p class="text-[0.6875rem] text-slate-400">狀態改成「已修正」後，就不會再附進給 AI 的資料。完整清單在「⚑ 回報彙整」。</p></div></details>`;
+}
 function dnReviseBox() { // 放在「⚑ 回報問題」視窗裡（從詳解頁按回報、而且這個字已有詳解時才有）；上面「描述問題」的內容會一起寫進提示詞
   const C = dnReviseCtx(); if (!C) return '';
   const b = 'text-xs rounded-lg px-2.5 py-1';
   return `<details id="dn-rv" open class="rounded-lg border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 mb-3"><summary class="cursor-pointer select-none text-sm font-semibold text-indigo-700 dark:text-indigo-300">🔧 維護「${esc(C.text)}」的詳解（複製這個字的 AI 提示詞）</summary>
     <p class="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">① 重整（修正錯誤）</p>
     <p class="mt-1 text-xs text-slate-500 leading-relaxed">上面「描述問題」寫的內容，加上下面勾選的欄位，會一起放進提示詞；都沒有＝請 AI 全面檢查。這個視窗不用關，也可以同時送出回報。</p>${dnFixBox(C)}
-    <div class="flex flex-wrap gap-2 mt-2"><button onclick="dnReviseCopy()" class="${b} ${dnPri} cursor-pointer">複製重整提示詞（含現有詳解）</button><button onclick="dnReviseDl()" class="${dnSm}">⬇ 下載現有詳解 JSON</button><button onclick="dnReviseCopyJson()" class="${dnSm}">複製現有詳解 JSON</button></div>
+    <div class="flex flex-wrap gap-2 mt-2"><button onclick="dnReviseCopy()" class="${b} ${dnPri} cursor-pointer">複製重整提示詞（含現有詳解）</button><button onclick="dnReviseDl()" class="${dnSm}">⬇ 下載現有詳解 JSON</button><button onclick="dnReviseCopyJson()" class="${dnSm}">複製現有詳解 JSON</button>${typeof qzWordQuizDl === 'function' ? `<button onclick="qzWordQuizDl()" class="${dnSm}">⬇ 這個字的測驗題</button>` : ''}</div>
     <p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">流程：複製提示詞 → 貼給 AI → AI 回傳 w${C.s.week}d${C.s.day}_extra.json → 放進 json_merge.py 所在資料夾合併（同一個字整筆取代舊的）。「下載」是把現在這筆存成同格式的檔案，可當附件給 AI 或備份。</p>
     ${dnWordMaintRows(C, b)}</details>`;
 }
@@ -1558,7 +1572,7 @@ function dnRenderDetail() {
   h += typeof gpBar === 'function' ? gpBar(e) : '';
   h += sec('近義片語', list(dnArr(e.similar), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${(o.phrase || o.word) ? dnSpk(xs, e, '_sm' + (i + 1), o.phrase || o.word, o.zh) : ''}<div><b>${esc(o.phrase || o.word || '')}</b>${dnCefr(o)}${o.ipa ? ` <span class="text-slate-500">${esc(o.ipa)}</span>` : ''}${o.zh ? `　<b>${esc(o.zh)}</b>` : ''}${o.diff ? `　${esc(o.diff)}` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, '_sx' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'similar', i, o)}</li>`));
   h += sec('相關字（語意相近）', list(dnArr(e.family), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${o.w ? dnSpk(xs, e, '_m' + (i + 1), o.w, o.zh) : ''}<div><b>${esc(o.w || '')}</b>${dnCefr(o)} <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''} ${o.pos ? `<i>${esc(o.pos)}</i>` : ''}</span>${o.zh ? `　${esc(o.zh)}` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, '_mx' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'family', i, o)}</li>`));
-  h += `<div class="flex flex-wrap gap-2 mt-4"><button onclick="up()" class="${btn} ${dnLine}">← 返回</button>${dnRpBtn(idOf(x), '', 'vocab')}${ex ? `<button onclick="dnOpenAudioFix()" class="${dnSm}">🔧 音檔修復</button>` : ''}</div>`;
+  h += `<div class="flex flex-wrap gap-2 mt-4"><button onclick="up()" class="${btn} ${dnLine}">← 返回</button>${dnRpBtn(idOf(x), '', 'vocab')}${ex ? `<button onclick="dnOpenAudioFix()" class="${dnSm}">🔧 音檔修復</button>` : ''}</div>${dnWordReports(x, e)}`;
   main.innerHTML = `<div id="detail-text">${h}</div><p class="mt-3 text-[0.6875rem] text-slate-400">💡 選取例句或說明裡的英文字、片語或句子，下方會跳出「＋ 入庫」；入庫的字不分週次，全域共用。</p>`;
 }
 
@@ -1704,14 +1718,35 @@ function wsHits() {
 }
 function wsList() {
   if (!dnKey(WS.q)) return '';
-  const all = wsHits(), shown = all.slice(0, 8);
-  if (!all.length) return '<p class="text-xs text-slate-400 mt-2 px-1">沒有符合的字。</p>';
+  const all = wsHits(), shown = all.slice(0, 8), add = wsAddBtn(all);
+  if (!all.length) return `<p class="text-xs text-slate-400 mt-2 px-1">沒有符合的字。</p>${add}`;
   const rows = shown.map((it, i) => {
     const e = it.e || it.base || {}, T = esc(it.text), tag = !it.merged ? `<span class="${dnChip}">${it.core ? '核心' : '待補'}</span>` : '';
     return `<div class="flex items-start gap-1.5 py-1.5"><button onclick="vplay('${it.qid}', this.dataset.t, '', this.dataset.t)" data-t="${T}" data-vq="${it.qid}" data-vw="${T}" class="text-slate-400 hover:text-indigo-600 shrink-0 mt-0.5" aria-label="發音">🔊</button><button onclick="wsOpen(${i})" class="min-w-0 flex-1 text-left cursor-pointer"><span class="flex flex-wrap items-baseline gap-x-1.5"><b class="text-sm break-words">${T}</b>${e.ipa ? `<span class="text-xs text-slate-500">${esc(e.ipa)}</span>` : ''}${tag}</span>${e.zh ? `<span class="block text-xs text-slate-500 break-words">${esc(e.zh)}</span>` : ''}</button></div>`;
   }).join('');
   const more = all.length > shown.length ? `<button onclick="wsMore()" class="text-xs underline text-indigo-600 dark:text-indigo-400 cursor-pointer mt-1 px-1">還有 ${all.length - shown.length} 筆，到入庫總覽看全部</button>` : '';
-  return `<div class="mt-2 divide-y divide-slate-100 dark:divide-slate-800">${rows}</div>${more}`;
+  return `<div class="mt-2 divide-y divide-slate-100 dark:divide-slate-800">${rows}</div>${more}${add}`;
+}
+/* 搜尋不到這個字（沒有完全相同的一筆）→「＋ 加入新單字」：跟詳解頁的 dnAddNw 同一套規則，加入「🆕 新單字」（不綁週次） */
+function wsNewText() {
+  const raw = String(WS.q || '').trim();
+  const t = typeof nwNormText === 'function' ? nwNormText(raw) : raw.replace(/\s+/g, ' ');
+  return t && /[A-Za-z]/.test(t) && !/[\u4e00-\u9fff]/.test(t) && t.length <= 80 ? t : '';
+}
+function wsAddBtn(all) {
+  const t = wsNewText(); if (!t || typeof nwList !== 'function') return '';
+  if (all.some(it => dnKey(it.text) === dnKey(t))) return ''; // 庫裡已經有這個字
+  if (nwList().some(n => dnKey(n.text) === dnKey(t))) return `<p class="text-xs text-slate-400 mt-2 px-1">「${esc(t)}」已經在 🆕 新單字清單裡。</p>`;
+  return `<button onclick="wsAddNw()" class="${btn} ${dnLine} w-full mt-2 !py-1.5 text-xs">＋ 加入新單字「${esc(t)}」</button>`;
+}
+function wsAddNw() {
+  const t = wsNewText(); if (!t) { dnToast('新單字只收英文單字或短片語'); return; }
+  if (typeof nwList !== 'function') { dnToast('新單字模組沒載入'); return; }
+  if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
+  if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
+  const now = Date.now();
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwSave(); WS.q = ''; dnToast(`已加入新單字「${t}」（不綁週次）`); render();
 }
 function wsOpen(i) {
   const it = wsHits()[i]; if (!it) return;
@@ -1722,7 +1757,7 @@ function wsOpen(i) {
 function wsMore() { DN.bk.q = WS.q; DN.bk.tab = 'word'; dnNav('bank'); }
 function wsIn(v) { WS.q = v; const el = document.getElementById('ws-res'); if (el) el.innerHTML = wsList(); }
 function wsClear() { WS.q = ''; const i = document.getElementById('ws-q'); if (i) { i.value = ''; i.focus(); } wsIn(''); }
-const wsBox = () => `<div class="mt-3"><div class="flex gap-1.5"><input id="ws-q" type="search" value="${esc(WS.q)}" placeholder="🔍 搜尋單字（英文或中文）" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="wsIn(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();wsOpen(0)}else if(event.key==='Escape'){wsClear()}" class="${dnInp} flex-1 min-w-0"></div><div id="ws-res">${wsList()}</div></div>`;
+const wsBox = () => `<div class="mt-3"><div class="flex gap-1.5"><input id="ws-q" type="search" value="${esc(WS.q)}" placeholder="🔍 搜尋單字（英文或中文）" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="wsIn(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();wsHits().length?wsOpen(0):wsAddNw()}else if(event.key==='Escape'){wsClear()}" class="${dnInp} flex-1 min-w-0"></div><div id="ws-res">${wsList()}</div></div>`;
 function dnRenderBank() {
   const B = DN.bk, all = dnBankItems(true), cnt = t => all.filter(it => dnBankTab(it, t)).length;
   const tabs = [['word', '單字'], ['multi', '多義單字'], ['phrase', '片語'], ['sent', '句子'], ['todo', '待補詳解']];

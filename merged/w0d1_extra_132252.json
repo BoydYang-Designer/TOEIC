@@ -1,0 +1,889 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "amendment",
+      "type": "word",
+      "cefr": "B2+",
+      "ipa": "/əˈmendmənt/",
+      "pos": "n.",
+      "zh": "修正、修訂；修正案",
+      "en": "a change made to a law, contract, or plan",
+      "note": "多用在合約、法規、公司規定與提案上，指正式的修改內容或修正條文，語氣偏正式。商務郵件常見「attached amendment」（附上的修正書），要簽署的修正內容也叫 amendment。",
+      "grammar_note": "amendment 是可數名詞，常用 amendment to + 文件或規定：\n✓ an amendment to the contract\n✗ an amendment of the contract（商務上較常用 to）\n\n單數可數名詞前面要加 a／an 或 the，數量多於一就用複數：\n✓ We made an amendment to the plan.\n✗ We made amendment to the plan.（單數可數名詞前不能省略冠詞）\n✓ We need two amendments to the plan.\n✗ We need two amendment to the plan.（兩個以上要用複數 amendments）",
+      "forms": [
+        {
+          "w": "amendments",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "修正（複數）",
+          "ipa": "/əˈmendmənts/",
+          "example": {
+            "en": "Please send all amendments to the legal team by noon.",
+            "zh": "請在中午前把所有修正內容寄給法務部門。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "make an amendment",
+          "zh": "提出修正、做修改【正式】",
+          "cefr": "B2",
+          "example": {
+            "en": "Ms. Park will make an amendment before the contract is signed.",
+            "zh": "朴小姐會在合約簽署前做出修正。"
+          }
+        },
+        {
+          "phrase": "propose an amendment",
+          "zh": "提出修正案【正式】",
+          "cefr": "B2+",
+          "example": {
+            "en": "Mr. Davis plans to propose an amendment at the next board meeting.",
+            "zh": "戴維斯先生打算在下次董事會上提出修正案。"
+          }
+        },
+        {
+          "phrase": "amendment to the contract",
+          "zh": "合約修正書、合約修改條款【商業・正式】",
+          "cefr": "B2+",
+          "example": {
+            "en": "Any amendment to the contract must be in writing.",
+            "zh": "合約的任何修改都必須以書面進行。"
+          }
+        },
+        {
+          "phrase": "pass an amendment",
+          "zh": "通過修正案【正式】",
+          "cefr": "B2+",
+          "example": {
+            "en": "The committee voted to pass the amendment by a large margin.",
+            "zh": "委員會以懸殊票數表決通過了修正案。"
+          }
+        },
+        {
+          "phrase": "subject to amendment",
+          "zh": "可能會修改的、保留修改權利【正式・商業】",
+          "cefr": "B2+",
+          "example": {
+            "en": "These terms are subject to amendment without prior notice.",
+            "zh": "這些條款可能不經事先通知而修改。"
+          }
+        },
+        {
+          "phrase": "constitutional amendment",
+          "zh": "憲法修正案【正式】",
+          "cefr": "C1",
+          "example": {
+            "en": "A constitutional amendment needs approval from two thirds of the members.",
+            "zh": "憲法修正案需要三分之二成員的同意。"
+          }
+        },
+        {
+          "phrase": "the First Amendment",
+          "zh": "（美國憲法）第一修正案【正式・非直覺：這裡的 Amendment 指憲法裡的一條修正條文，不是「修改的動作」，而且要大寫】",
+          "cefr": "C1",
+          "example": {
+            "en": "Our lawyer explained how the First Amendment applies to advertising.",
+            "zh": "我們的律師說明了美國憲法第一修正案如何適用於廣告。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "合約",
+          "en": "The buyer asked for an amendment to the delivery terms.",
+          "zh": "買方要求修改交貨條款。"
+        },
+        {
+          "tag": "會議",
+          "en": "The board approved the amendment at yesterday's meeting.",
+          "zh": "董事會在昨天的會議中通過了這項修正案。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please see the attached amendment and sign it by Friday.",
+          "zh": "請見附上的修正書，並在週五前簽名。"
+        },
+        {
+          "tag": "法規",
+          "en": "A new amendment will change how we report travel costs.",
+          "zh": "一項新的修正案將改變我們申報差旅費的方式。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "addendum",
+          "ipa": "/əˈdendəm/",
+          "cefr": "C1",
+          "diff": "addendum 是加在文件後面的補充條款，不改動原文；amendment 是改動原有的內容。",
+          "zh": "附錄、補充條款",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "The addendum lists extra services but changes none of the old terms.",
+            "zh": "這份補充條款列出額外服務，但沒有更動任何舊條款。"
+          }
+        },
+        {
+          "word": "amends",
+          "ipa": "/əˈmendz/",
+          "cefr": "C1",
+          "diff": "amends 只用在 make amends（賠罪、彌補），和修改文件無關。",
+          "zh": "補償、賠罪",
+          "kind": [
+            "spell",
+            "root"
+          ],
+          "usage": "amends 一律用複數形，固定搭配 make amends for + 事情。",
+          "example": {
+            "en": "He sent flowers to make amends for the late delivery.",
+            "zh": "他送花來為延遲交貨賠罪。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "revision",
+          "ipa": "/rɪˈvɪʒn/",
+          "cefr": "B2",
+          "diff": "revision 指把文件或計畫整體改版，範圍較大；amendment 多是針對某幾條的正式修正。",
+          "zh": "修訂、修改",
+          "example": {
+            "en": "The manual needs a full revision before the next product launch.",
+            "zh": "這份手冊在下次新產品上市前需要全面修訂。"
+          }
+        },
+        {
+          "word": "modification",
+          "ipa": "/ˌmɑːdɪfɪˈkeɪʃn/",
+          "cefr": "B2+",
+          "diff": "modification 常指對產品或設計的調整；amendment 多用在文件、合約與法規。",
+          "zh": "修改、調整",
+          "example": {
+            "en": "The engineers made a small modification to the machine.",
+            "zh": "工程師對機器做了一項小調整。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "clause",
+          "pos": "n.",
+          "zh": "條款",
+          "ipa": "/klɔːz/",
+          "example": {
+            "en": "The final clause explains how either side can end the deal.",
+            "zh": "最後一條說明雙方可以如何終止這筆交易。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "provision",
+          "pos": "n.",
+          "zh": "規定、條款",
+          "ipa": "/prəˈvɪʒn/",
+          "example": {
+            "en": "This provision covers repairs during the first two years.",
+            "zh": "這項規定涵蓋前兩年的維修。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "w": "draft",
+          "pos": "n.",
+          "zh": "草稿",
+          "ipa": "/dræft/",
+          "example": {
+            "en": "Please review the draft before we send it to the client.",
+            "zh": "請在我們寄給客戶前先審閱這份草稿。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "contract",
+          "pos": "n.",
+          "zh": "合約",
+          "ipa": "/ˈkɑːntrækt/",
+          "example": {
+            "en": "Both parties signed the contract on Monday morning.",
+            "zh": "雙方在週一早上簽了合約。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "derived": [
+        {
+          "w": "amend",
+          "pos": "v.",
+          "zh": "修正、修訂",
+          "ipa": "/əˈmend/",
+          "cefr": "B2+",
+          "link": "amend（修正）+ -ment 變成名詞 amendment，和 pay → payment、agree → agreement 同型",
+          "example": {
+            "en": "We need to amend the contract before the end of this month.",
+            "zh": "我們需要在本月底前修訂這份合約。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/əˈmendmənt/",
+          "zh": "修正、修改",
+          "en": "a small change made to improve or correct something",
+          "distinguish": "指改動這件事或改動的結果，常和 make、need 連用。",
+          "example": {
+            "en": "The report needs only one small amendment before printing.",
+            "zh": "這份報告在印刷前只需要一處小修正。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/əˈmendmənt/",
+          "zh": "修正案、修正條文",
+          "en": "a formal change added to a law, contract, or plan",
+          "distinguish": "句中常出現 contract、bill、constitutional 等字，動詞常用 pass、approve。",
+          "example": {
+            "en": "The council voted for the amendment to the parking rules.",
+            "zh": "市議會投票通過了停車規定的修正案。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "walk-in",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈwɔːkɪn/",
+      "pos": "adj.",
+      "zh": "免預約的；沒有預約的客人",
+      "en": "for people who come without booking first",
+      "note": "診所、美髮店、餐廳、維修店常見，指不用事先預約、直接上門的客人或服務，招牌上常寫 Walk-ins welcome。當名詞時指沒預約就上門的客人，需要預約的客人則用 appointment 或 reservation。",
+      "grammar_note": "walk-in 當形容詞或名詞要加連字號；當動詞片語 walk in（走進來）要分開寫：\n✓ We accept walk-in customers.\n✓ Customers can walk in without booking.\n✗ Customers can walk-in without booking.（動詞片語不加連字號）\n\n當名詞時是可數名詞，指人要用複數 walk-ins：\n✓ The clinic sees about twenty walk-ins a day.\n✗ The clinic sees about twenty walk-in a day.（名詞複數要加 -s）",
+      "forms": [
+        {
+          "w": "walk-ins",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "沒預約的客人（複數）",
+          "ipa": "/ˈwɔːkɪnz/",
+          "example": {
+            "en": "The clinic sees about twenty walk-ins every afternoon.",
+            "zh": "這間診所每天下午接待約二十位沒預約的客人。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "walk-in clinic",
+          "zh": "免預約診所【商業・口語・非直覺：不是「可以走進去的診所」，而是不用預約就能看診】",
+          "cefr": "B2",
+          "example": {
+            "en": "The walk-in clinic across the street is open on weekends.",
+            "zh": "對面街的免預約診所週末有開。"
+          }
+        },
+        {
+          "phrase": "walk-in customer",
+          "zh": "沒預約的上門客人【商業】",
+          "cefr": "B2",
+          "example": {
+            "en": "Each walk-in customer fills out a short form at the desk.",
+            "zh": "每位沒預約的客人都在櫃檯填一張簡短表格。"
+          }
+        },
+        {
+          "phrase": "accept walk-ins",
+          "zh": "接受臨時上門的客人【商業】",
+          "cefr": "B2",
+          "example": {
+            "en": "The salon does not accept walk-ins on Saturdays.",
+            "zh": "這家美髮沙龍週六不接受臨時上門的客人。"
+          }
+        },
+        {
+          "phrase": "walk-ins welcome",
+          "zh": "歡迎免預約【口語・商業・告示用語】",
+          "cefr": "B2",
+          "example": {
+            "en": "A sign at the door said walk-ins welcome until five.",
+            "zh": "門口的告示寫著五點前歡迎免預約。"
+          }
+        },
+        {
+          "phrase": "walk-in closet",
+          "zh": "（可走進去的）衣帽間【口語】",
+          "cefr": "B2",
+          "example": {
+            "en": "The master bedroom comes with a large walk-in closet.",
+            "zh": "主臥室附有一間大型衣帽間。"
+          }
+        },
+        {
+          "phrase": "walk-in freezer",
+          "zh": "大型冷凍庫（人可走進去）【商業】",
+          "cefr": "B2+",
+          "example": {
+            "en": "The restaurant stores frozen fish in a walk-in freezer.",
+            "zh": "這家餐廳把冷凍魚存放在大型冷凍庫裡。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "診所",
+          "en": "The clinic accepts walk-in patients from nine to noon.",
+          "zh": "診所在九點到中午接受免預約的病患。"
+        },
+        {
+          "tag": "餐廳",
+          "en": "We have no tables left, but walk-in guests can wait at the bar.",
+          "zh": "我們沒有空桌了，但沒預約的客人可以在吧台等候。"
+        },
+        {
+          "tag": "維修店",
+          "en": "Walk-in customers will be served after those with appointments.",
+          "zh": "沒預約的客人會在有預約的客人之後服務。"
+        },
+        {
+          "tag": "飯店",
+          "en": "The hotel often has rooms for walk-in guests on weekdays.",
+          "zh": "這間飯店平日常有房間留給臨時上門的客人。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "appointment",
+          "ipa": "/əˈpɔɪntmənt/",
+          "cefr": "B1",
+          "diff": "appointment 是事先約好的時間，和 walk-in（不用預約）剛好相反。",
+          "zh": "預約、約定",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Dental exams need an appointment, so walk-ins are not accepted.",
+            "zh": "牙科檢查需要預約，所以不接受臨時上門。"
+          }
+        },
+        {
+          "word": "walk-through",
+          "ipa": "/ˈwɔːkθruː/",
+          "cefr": "B2+",
+          "diff": "walk-through 是逐步演練或講解，和免預約無關。",
+          "zh": "逐步演練、導覽講解",
+          "kind": [
+            "spell",
+            "meaning"
+          ],
+          "example": {
+            "en": "Mr. Kim gave us a walk-through of the new software.",
+            "zh": "金先生為我們逐步示範了這套新軟體。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "drop-in",
+          "ipa": "/ˈdrɑːpɪn/",
+          "cefr": "B2+",
+          "diff": "drop-in 常指隨時順道來的活動或服務，較口語；walk-in 多用於診所、商店等需要預約的場所。",
+          "zh": "隨時可來的、順道造訪的",
+          "example": {
+            "en": "The library holds a drop-in help session every Tuesday.",
+            "zh": "圖書館每週二舉辦隨時可參加的諮詢時段。"
+          }
+        },
+        {
+          "phrase": "without an appointment",
+          "diff": "without an appointment 是完整說法，walk-in 是更簡短的形容詞。",
+          "zh": "沒有預約",
+          "cefr": "B1",
+          "example": {
+            "en": "You can see the doctor without an appointment before noon.",
+            "zh": "中午前不用預約就可以看醫生。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "reservation",
+          "pos": "n.",
+          "zh": "訂位、預約",
+          "ipa": "/ˌrezərˈveɪʃn/",
+          "example": {
+            "en": "I would like to make a reservation for six people.",
+            "zh": "我想預訂六個人的位子。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "booking",
+          "pos": "n.",
+          "zh": "預訂",
+          "ipa": "/ˈbʊkɪŋ/",
+          "example": {
+            "en": "The online booking system will be down tonight.",
+            "zh": "線上預訂系統今晚會停機。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "customer",
+          "pos": "n.",
+          "zh": "顧客",
+          "ipa": "/ˈkʌstəmər/",
+          "example": {
+            "en": "Every customer should receive a receipt after payment.",
+            "zh": "每位顧客付款後都應該拿到收據。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "schedule",
+          "pos": "n.",
+          "zh": "行程表、時間表",
+          "ipa": "/ˈskedʒuːl/",
+          "example": {
+            "en": "The dentist's schedule is full for the rest of the week.",
+            "zh": "牙醫這週剩下的時段都排滿了。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "adj.",
+          "ipa": "/ˈwɔːkɪn/",
+          "zh": "免預約的",
+          "example": {
+            "en": "Our shop welcomes walk-in orders as well as online ones.",
+            "zh": "我們的店歡迎現場下單，也接受線上訂購。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈwɔːkɪn/",
+          "zh": "沒預約的客人",
+          "example": {
+            "en": "The salon can take two walk-ins before noon today.",
+            "zh": "這家沙龍今天中午前可以接兩位沒預約的客人。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adj.",
+          "ipa": "/ˈwɔːkɪn/",
+          "zh": "免預約的",
+          "en": "for people who come without making an appointment first",
+          "distinguish": "後面常接 clinic、customer、guest 等和服務有關的字。",
+          "example": {
+            "en": "The bank offers walk-in service for simple questions.",
+            "zh": "銀行為簡單的問題提供免預約的服務。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˈwɔːkɪn/",
+          "zh": "大到可以走進去的",
+          "en": "big enough for a person to walk inside",
+          "distinguish": "後面常接 closet、freezer、cooler 等空間或設備。",
+          "example": {
+            "en": "The warehouse has a walk-in cooler for fresh food.",
+            "zh": "倉庫有一間大型冷藏室存放生鮮食品。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "draw",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/drɔː/",
+      "pos": "v.",
+      "zh": "吸引；得出（結論）；領出（錢）；畫",
+      "en": "to make a picture, pull something, or attract people or attention",
+      "note": "商務情境最常見的是 draw attention（吸引注意）、draw a conclusion（得出結論）、draw up（起草）和領款；表示「畫」時也很常用。是不規則動詞，變化為 draw – drew – drawn。",
+      "grammar_note": "draw 是不規則動詞，過去式是 drew，過去分詞是 drawn：\n✓ She drew a chart on the board yesterday.\n✗ She drawed a chart on the board yesterday.（過去式不是 drawed）\n✓ The report has drawn a lot of attention.\n✗ The report has drew a lot of attention.（完成式要用過去分詞 drawn）\n\ndraw attention 後面接 to，不接 at 或 on：\n✓ draw attention to the problem\n✗ draw attention at the problem",
+      "forms": [
+        {
+          "w": "draws",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "吸引（第三人稱單數）",
+          "ipa": "/drɔːz/",
+          "example": {
+            "en": "The new product line draws many young customers every month.",
+            "zh": "新的產品線每個月都吸引許多年輕顧客。"
+          }
+        },
+        {
+          "w": "drew",
+          "label": "過去式",
+          "pos": "v.",
+          "zh": "畫了、吸引了（過去式）",
+          "ipa": "/druː/",
+          "example": {
+            "en": "The manager drew a simple chart to explain the sales plan.",
+            "zh": "經理畫了一張簡單的圖表來說明銷售計畫。"
+          }
+        },
+        {
+          "w": "drawn",
+          "label": "過去分詞",
+          "pos": "v.",
+          "zh": "畫、擬定（過去分詞）",
+          "ipa": "/drɔːn/",
+          "example": {
+            "en": "The contract was drawn up by our legal team last week.",
+            "zh": "合約是由我們的法務團隊上週擬定的。"
+          }
+        },
+        {
+          "w": "drawing",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在畫、正在吸引（現在分詞）",
+          "ipa": "/ˈdrɔːɪŋ/",
+          "example": {
+            "en": "She is drawing a map of the new office layout.",
+            "zh": "她正在畫新辦公室配置的地圖。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "draw attention to",
+          "zh": "引起對…的注意【商業】",
+          "cefr": "B2",
+          "example": {
+            "en": "The report draws attention to rising shipping costs.",
+            "zh": "這份報告提醒大家注意運費上漲。"
+          }
+        },
+        {
+          "phrase": "draw a conclusion",
+          "zh": "得出結論【正式】",
+          "cefr": "B2",
+          "example": {
+            "en": "It is too early to draw a conclusion from this data.",
+            "zh": "現在要從這些資料得出結論還太早。"
+          }
+        },
+        {
+          "phrase": "draw a crowd",
+          "zh": "吸引人潮【商業】",
+          "cefr": "B2",
+          "example": {
+            "en": "A famous speaker will draw a crowd to the trade fair.",
+            "zh": "一位知名講者將為這場貿易展吸引人潮。"
+          }
+        },
+        {
+          "phrase": "draw a salary",
+          "zh": "領薪水【商業】",
+          "cefr": "B2",
+          "example": {
+            "en": "Managers at this level draw a salary plus yearly bonuses.",
+            "zh": "這個職等的經理領薪水，另外還有年終獎金。"
+          }
+        },
+        {
+          "phrase": "draw up",
+          "zh": "起草、擬定（合約、計畫）【正式・商業・非直覺：up 不是「向上」，而是把東西「完成成形」】",
+          "cefr": "B2",
+          "example": {
+            "en": "The lawyer will draw up a new agreement by Friday.",
+            "zh": "律師會在週五前擬好一份新協議。"
+          }
+        },
+        {
+          "phrase": "draw on",
+          "zh": "運用、借助（經驗、資源）【正式・非直覺：字面像「畫在上面」，實際是「動用現有的資源」】",
+          "cefr": "B2+",
+          "example": {
+            "en": "We can draw on last year's results to plan the budget.",
+            "zh": "我們可以借助去年的成績來規劃預算。"
+          }
+        },
+        {
+          "phrase": "draw the line",
+          "zh": "劃清界線、到此為止【口語・慣用語：字面是「畫一條線」，實際是決定「這是底線，不能再退讓」】",
+          "cefr": "B2+",
+          "example": {
+            "en": "We want to help clients, but we must draw the line somewhere.",
+            "zh": "我們想幫助客戶，但總得在某處設下底線。"
+          }
+        },
+        {
+          "phrase": "draw a blank",
+          "zh": "想不起來、毫無頭緒【口語・慣用語：字面是「抽到空白」，實際是腦中一片空白】",
+          "cefr": "C1",
+          "example": {
+            "en": "I tried to recall her name but drew a blank.",
+            "zh": "我努力回想她的名字，卻一片空白。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "行銷",
+          "en": "Our new ad should draw more young customers to the store.",
+          "zh": "我們的新廣告應該能吸引更多年輕顧客上門。"
+        },
+        {
+          "tag": "設計",
+          "en": "Could you draw a quick sketch of the new booth layout?",
+          "zh": "你可以快速畫一張新攤位配置的草圖嗎？"
+        },
+        {
+          "tag": "銀行",
+          "en": "Customers may draw up to five hundred dollars from the machine each day.",
+          "zh": "顧客每天最多可以從機器領出五百元。"
+        },
+        {
+          "tag": "活動",
+          "en": "Three winners will be drawn from all the survey forms.",
+          "zh": "將從所有問卷中抽出三位得獎者。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "withdraw",
+          "ipa": "/wɪðˈdrɔː/",
+          "cefr": "B2",
+          "diff": "withdraw 含有「往回」的意思，指提領、撤回或退出；draw 單用時只是拉、畫、吸引或領款。",
+          "zh": "提領、撤回、退出",
+          "kind": [
+            "root",
+            "meaning"
+          ],
+          "example": {
+            "en": "The firm decided to withdraw its offer after the audit.",
+            "zh": "這家公司在查帳後決定撤回報價。"
+          }
+        },
+        {
+          "word": "drag",
+          "ipa": "/dræɡ/",
+          "cefr": "B2",
+          "diff": "drag 是用力拖拉，也是電腦的「拖曳」；draw 是輕輕拉、畫或吸引。",
+          "zh": "拖、拉、拖曳",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "Please drag the file into the shared folder.",
+            "zh": "請把檔案拖曳到共用資料夾。"
+          }
+        },
+        {
+          "word": "draft",
+          "ipa": "/dræft/",
+          "cefr": "B1",
+          "diff": "draft 是草稿，也當動詞「起草」；draw 是畫、拉、吸引。",
+          "zh": "草稿、起草",
+          "kind": [
+            "spell",
+            "meaning"
+          ],
+          "example": {
+            "en": "Please send me the first draft of the report.",
+            "zh": "請把報告的初稿寄給我。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "attract",
+          "ipa": "/əˈtrækt/",
+          "cefr": "B1+",
+          "diff": "attract 較正式，強調事物本身有吸引力；draw 較口語，強調把人或注意力引過來。",
+          "zh": "吸引",
+          "example": {
+            "en": "Low prices attract many new customers to our website.",
+            "zh": "低價吸引許多新顧客來到我們的網站。"
+          }
+        },
+        {
+          "word": "sketch",
+          "ipa": "/sketʃ/",
+          "cefr": "B2",
+          "diff": "sketch 指快速畫出草圖；draw 可以是任何畫圖，包含正式的圖面。",
+          "zh": "畫草圖",
+          "example": {
+            "en": "The designer will sketch the logo before the meeting.",
+            "zh": "設計師會在會議前畫出標誌的草圖。"
+          }
+        },
+        {
+          "word": "conclude",
+          "ipa": "/kənˈkluːd/",
+          "cefr": "B2",
+          "diff": "conclude 是直接動詞，後面常接 that 子句；draw a conclusion 是名詞片語。",
+          "zh": "下結論",
+          "example": {
+            "en": "We conclude that the new schedule saves two hours a day.",
+            "zh": "我們的結論是新時程每天可省下兩小時。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "pull",
+          "pos": "v.",
+          "zh": "拉",
+          "ipa": "/pʊl/",
+          "example": {
+            "en": "Please pull the door firmly to close it.",
+            "zh": "請用力拉門把它關上。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "deposit",
+          "pos": "v.",
+          "zh": "存入",
+          "ipa": "/dɪˈpɑːzɪt/",
+          "example": {
+            "en": "You can deposit the check at any branch.",
+            "zh": "你可以在任何分行存入這張支票。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "chart",
+          "pos": "n.",
+          "zh": "圖表",
+          "ipa": "/tʃɑːrt/",
+          "example": {
+            "en": "The chart shows sales for each region last year.",
+            "zh": "這張圖表顯示各區域去年的銷售額。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "diagram",
+          "pos": "n.",
+          "zh": "示意圖",
+          "ipa": "/ˈdaɪəɡræm/",
+          "example": {
+            "en": "The manual includes a diagram of the machine's parts.",
+            "zh": "手冊附有機器零件的示意圖。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "derived": [
+        {
+          "w": "drawer",
+          "pos": "n.",
+          "zh": "抽屜",
+          "ipa": "/drɔːr/",
+          "cefr": "B1",
+          "link": "draw（拉）+ -er，能被「拉出來」的東西，像 teacher 是做動作的人，drawer 是被拉的收納箱",
+          "example": {
+            "en": "The key is in the top drawer of my desk.",
+            "zh": "鑰匙在我書桌最上面的抽屜裡。"
+          }
+        },
+        {
+          "w": "drawing",
+          "pos": "n.",
+          "zh": "圖、圖面",
+          "ipa": "/ˈdrɔːɪŋ/",
+          "cefr": "B1",
+          "link": "draw + -ing，把「畫」變成名詞，指畫出來的成果，像 building、painting",
+          "example": {
+            "en": "Please check the drawing before it goes to the factory.",
+            "zh": "圖面送到工廠前請先檢查。"
+          }
+        },
+        {
+          "w": "drawback",
+          "pos": "n.",
+          "zh": "缺點、不利之處",
+          "ipa": "/ˈdrɔːbæk/",
+          "cefr": "B2+",
+          "link": "draw + back，把好處「往後拉」的東西，也就是缺點，像 setback",
+          "example": {
+            "en": "One drawback of this plan is the high cost.",
+            "zh": "這個計畫的一個缺點是成本很高。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/drɔː/",
+          "zh": "吸引；領出；畫",
+          "example": {
+            "en": "The festival draws visitors from all over the region each year.",
+            "zh": "這個節慶每年吸引來自整個地區的遊客。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/drɔː/",
+          "zh": "吸引人的事物；抽獎；平手",
+          "example": {
+            "en": "The free gift is a big draw for new customers.",
+            "zh": "免費贈品對新顧客很有吸引力。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/drɔː/",
+          "zh": "吸引（注意、人潮）",
+          "en": "to make people look at or come to something",
+          "distinguish": "受詞常是 attention、customers、crowd。",
+          "example": {
+            "en": "The free gift should draw more visitors to our booth.",
+            "zh": "免費贈品應該能吸引更多訪客來我們的攤位。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/drɔː/",
+          "zh": "得出（結論、教訓）",
+          "en": "to reach an idea after thinking about facts",
+          "distinguish": "受詞常是 conclusion、lesson、comparison。",
+          "example": {
+            "en": "We can draw an important lesson from last quarter's mistakes.",
+            "zh": "我們可以從上一季的錯誤中得到重要的教訓。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/drɔː/",
+          "zh": "領出、支領（錢）",
+          "en": "to take money from a bank or a fund",
+          "distinguish": "句中常有 cash、salary、from the account。",
+          "example": {
+            "en": "You can draw cash from this account at any branch.",
+            "zh": "你可以在任何分行從這個帳戶領現金。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/drɔː/",
+          "zh": "畫（圖、線）",
+          "en": "to make a picture or line with a pen or pencil",
+          "distinguish": "受詞常是 picture、line、plan、map。",
+          "example": {
+            "en": "Please draw a line under the total on the form.",
+            "zh": "請在表格上的總額下面畫一條線。"
+          }
+        }
+      ]
+    }
+  ]
+}

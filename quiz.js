@@ -23,7 +23,8 @@
    AI 補寫的題目（方案 B）：quiz_items.json（獨立檔，不放在 daily.json 裡；網頁開啟時由 daily.js 的 boot 呼叫 qzLoadItems 讀入，沒有這個檔也不影響）。
      每題 { id, a(文章 w1d1), w(詳解字), src(grammar_note／pattern／sentence／note), kind(文法／片語句型／句型／重點), stem, opts, ans(位置，從 0 算), why }；
      qzCustom 把它們轉成題目、和程式自動題混在同一個題池（歸在 🔤 單字）；題目鍵＝文章id|字|qi|id，所以 id 不能改。
-     出題提示詞在「📋 資料（給 AI）」頁的第 ③ 項（qzGenPrompt）；合併用 json_merge.py 的「綜合測驗題」（w1d1_quiz.json → quiz_items.json）。 */
+     出題提示詞在「📋 資料（給 AI）」頁的第 ③ 項（qzGenPrompt）；合併用 json_merge.py 的「綜合測驗題」（w1d1_quiz.json → quiz_items.json）。
+   回報：選擇題答完後（解析區、結果頁錯題卡）的「⚑ 題目有問題？」→ notes.js 的回報視窗（kind＝quiz，存進 S.reports，和「⚑ 回報彙整」同一份）；詳解頁的重整提示詞會附上這個字的題目與回報（qzReviseLines）。 */
 
 const QZ_KEY = 'toeicQuizV1', QZ_PREF = 'qzPrefV1', QZ_PASS = 0.8;
 const QZ_SECS = [['vocab', '🔤', '單字', 2], ['listen', '🎧', '聽力', 1], ['sent', '🗣️', '句子與搭配', 1]]; // 最後一欄＝分配題數的權重（15 題＝單字 8＋聽力 4＋句子與搭配 3，湊整數時依餘數分配）
@@ -271,9 +272,9 @@ function qzVocab(x) {
     const conf = SW(e.confusable), sim = SW(e.similar), fam = SW(e.family);
     const sameTy = a => a.filter(s => /\s/.test(s) === ph);
     /* 英文解釋選單字（可播解釋、可播每個候選字） */
-    if (e.en) add({ key: id('en'), w: wk, kind: '英文解釋 → 單字', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-lg leading-relaxed">${esc(qzMask(e.en, T))}</p>`, stemAu: { kind: 'vplay', text: T, suf: '_en', fb: e.en }, ans: T, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, T, pos, e.type, 3, sameTy(conf.concat(sim, fam))), optAu: true, why: why0 });
+    if (e.en) add({ key: id('en'), w: wk, kind: '英文解釋 → 單字', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-lg leading-relaxed">${esc(qzMask(e.en, T))}</p>`, stemAu: { kind: 'vplay', text: T, suf: '_en', fb: e.en }, ans: T, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, T, pos, e.type, 3, sameTy(conf), sim.concat(fam)), optAu: true, why: why0 }); // 近義字、相關字（family）放進英文解釋也說得通 → 當 ban，不當干擾選項（例：revision 的 en＝a change made to improve or correct something，change／correction 都符合）
     /* 中文選英文 */
-    if (e.zh) add({ key: id('zh'), w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-xl font-bold">${esc(e.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: T, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, T, pos, e.type, 3, sameTy(conf)), optAu: true, why: why0 });
+    if (e.zh) add({ key: id('zh'), w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字／片語的意思是：</p><p class="text-xl font-bold">${esc(e.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: T, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, T, pos, e.type, 3, sameTy(conf), sim.concat(fam)), optAu: true, why: why0 });
     /* 例句：原形 → 克漏字；出現的是屈折形 → 詞形題 */
     qzArr(e.examples).slice(0, 8).forEach((ex, ei) => {
       if (!ex || !ex.en) return;
@@ -316,7 +317,8 @@ function qzVocab(x) {
     qzArr(e.confusable).forEach((c, ci) => {
       const cw = c && (c.word || c.phrase), ce = c && c.example && c.example.en; if (!cw || !ce) return;
       const m = qzFind(ce, cw); if (!m) return; const up = m.from === 0;
-      const ds = [T].concat(conf.filter(o => o !== cw), qzDistract(x, cw, pos, /\s/.test(cw) ? 'phrase' : 'word', 3, [], sim.concat(fam)));
+      const near = qzArr(e.confusable).filter(o => o && qzArr(o.kind).includes('meaning')).map(o => o.word || o.phrase).filter(Boolean); // kind＝meaning（義近，如 review／version）放進句子也通順 → 不當干擾選項
+      const ds = [T].concat(conf.filter(o => o !== cw && !near.includes(o)), qzDistract(x, cw, pos, /\s/.test(cw) ? 'phrase' : 'word', 3, [], sim.concat(fam, near)));
       add({ key: id('cf|' + qzKey(cw)), w: wk, kind: '易混淆', sentAu: { kind: 'vplay', text: T, suf: '_cf' + (ci + 1), fb: ce }, stem: qzStemCloze(qzBlankAt(ce, m.from, m.to), ''), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(ce)}</p><p class="text-slate-500">${esc(c.example.zh || '')}</p><p class="mt-1"><b>${esc(cw)}</b> vs <b>${esc(T)}</b>：${esc(c.diff || '')}</p>${c.usage ? `<p class="text-slate-500">${esc(c.usage)}</p>` : ''}` });
     });
     /* 反義字：易混淆裡標 antonym 的字（意思相反，常成對出現） */
@@ -933,6 +935,9 @@ const QZ_AI_TEXT = [
   '■ 接點：daily.js 的 qzEntry(x)（入口卡，位於「語音練習」下方）、render 的 V map 的 quiz、離開頁面時呼叫 qzStopAudio()；notes.js 的 dnUp 把 quiz 視為子頁（返回鍵）。',
   '■ 改檔注意：原檔是 CRLF 換行（notes.js 有 12 行是 LF），請保留原換行，不要整檔轉換；請直接回傳「完整檔案」供我覆蓋。介面為繁體中文、Tailwind、純前端靜態網站。',
   '■ 選項中文：答完題後，單字測驗每個英文選項下方顯示中文（qzOptZh；字典 qzZhDict 從 DATA 的 vocab／extra_vocab 的 text、forms、derived、family、similar、confusable、collocations 與例句自動收集，查不到就不顯示）。',
+  '■ ⚑ 回報這題（quiz.js 的 qzRepHtml／qzRepGo／qzReviseLines）：選擇題（mc）答完後，解析區和結果頁的錯題卡有「⚑ 題目有問題？」四個快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤），按下去開 notes.js 的 dnOpenReport 視窗（kind＝quiz），不另存一份：回報存在 S.reports，和「⚑ 回報彙整」同一份（有狀態、可匯出匯入）。snap＝{ q, opts, ans, sel, why, w（q.w，詳解字的 key）, key（題目鍵）, src（ai＝AI 補寫題、auto＝程式自動題）, kind }；ref＝AI 補寫題填 quiz_items.json 的 id，自動題填題目鍵。sv／sw／cm／fc 沒有回報鈕。詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫 qzReviseLines(C)，附上這個字現有的 AI 補寫題和還沒處理的題目回報；AI 若發現題目要修，另外輸出 w?d?_quiz.json（id 不變，json_merge.py「綜合測驗題」合併，同 id 覆蓋）。src＝auto 的回報要改程式或詳解資料，不是改 quiz_items.json。',
+  '■ 給 AI 的資料：「📋 資料（給 AI）」頁的檔案清單有「題目回報」（qzFileData 的 reports：待處理的 kind＝quiz 回報）與 quiz_items.json；詳解頁回報視窗的「⬇ 這個字的測驗題」（qzWordQuizDl）下載這個字的 AI 補寫題＋待處理回報。',
+  '■ 干擾選項規則：「英文解釋→單字」「中文→英文」（qzVocab 的 en／zh）的干擾選項優先取易混淆（confusable），不取 similar、family（它們放進英文解釋也說得通，會變成兩個答案；qzDistract 的 ban 參數）。易混淆的句子填空（cf|）也一樣：kind 含 meaning（義近）的易混淆字不當干擾選項，只留 sound／spell／root／antonym 等句意會明顯不通的字。',
   '■ 維護提醒（給接手的 AI）：每次更新綜合測驗後，請一併檢查本頁「資料（給 AI）」的內容是否還正確——這份說明（QZ_AI_TEXT）和「需要提供的檔案」清單（QZ_FILES）——有變動就在同一次修改裡更新，並在回覆中告訴我改了哪些，這樣下一位 AI 拿到的資料才不會過時。'
 ].join('\n');
 const QZ_FILES = [
@@ -942,13 +947,14 @@ const QZ_FILES = [
   ['speechmatch.js', '語音評分的唯一入口（skScoreHeard／skCompare／skEq：逐字比對、同音字、所有格、縮寫、數字、整點時間、多候選取最高分）。口說題的評分規則都在這裡；文章語音練習、單字念讀、單字練習頁共用同一份。', 1, ['speechmatch.js']],
   ['homophones.js', '同音不同字清單（念出來一樣就判對）。新增同音字只改這個檔案。', 1, ['homophones.js']],
   ['daily.js', '綜合測驗有三個地方接在這裡：入口卡片（qzEntry）、頁面登記（quiz）、離開頁面時停止播放。', 1, ['daily.js']],
-  ['notes.js', '裡面有 quiz.js 用到的 vplay（播 mp3）、dnKey、dnExtraOf 等函式，還有返回鍵對 quiz 頁的處理。', 1, ['notes.js']],
+  ['notes.js', '裡面有 quiz.js 用到的 vplay（播 mp3）、dnKey、dnExtraOf 等函式，還有返回鍵對 quiz 頁的處理；題目回報用它的 dnOpenReport／S.reports（回報彙整），重整提示詞 dnRevisePrompt 會附上測驗題（qzReviseLines）。', 1, ['notes.js']],
   ['daily.html', '要看 quiz.js 的載入順序。', 1, ['daily.html']],
   ['timing.js', '「文章內」的原文題用它的 splitSentences 切句子（和 timing 的切法一致，才能播到 mp3 的同一句）。', 1, ['timing.js']],
   ['daily.json 的一小段', '只貼一篇有 extra_vocab 的文章（例如 W1D1）即可，整個檔案太大不需要。內容是目前這一篇（extra_vocab 只取前 5 筆）。', 1, 'json'],
   ['單字詳解 AI 提示檔', '說明每個詳解欄位的意思，AI 才知道能出哪些題型。內容是目前這一篇第 1 個核心單字的提示詞（含完整欄位規則）。', 1, 'prompt'],
-  ['quiz_items.json', 'AI 補寫的文法／片語選擇題（方案 B）。只有要改這類題目的出題或格式時需要；檔案可能很大，可以只貼一小段。', 0, ['quiz_items.json']],
-  ['json_merge.py', '合併工具。要改 quiz_items.json 的合併規則或檢查時才需要。', 0, ['json_merge.py']],
+  ['題目回報', '回報彙整裡 kind＝quiz、還沒處理（待處理／處理中）的題目回報，附當時的題幹、選項、正解、你選的答案（匯出自這個瀏覽器的 S.reports）。要請 AI 修題目、或查「為什麼這題有歧義」時一起給。沒有回報時不能下載。', 1, 'reports'],
+  ['quiz_items.json', 'AI 補寫的文法／片語選擇題（方案 B）。回報指向 AI 補寫題（src＝ai）、或要改它的出題與格式時需要；檔案可能很大，可以只貼一小段（回報裡那幾題的 id 附近）。', 1, ['quiz_items.json']],
+  ['json_merge.py', '合併工具（「綜合測驗題」會依 id 覆蓋 quiz_items.json 的舊題）。要改合併規則或檢查時才需要。', 0, ['json_merge.py']],
   ['pron.js', '詳解頁的「發音練習」；只有改 B／C 的麥克風流程、想參考它時才需要。', 0, ['pron.js']],
   ['audio.js', '只有要改音檔命名時才需要。', 0, ['audio.js']]
 ];
@@ -1052,6 +1058,7 @@ function qzSave(name, blob) { // 下載成檔案
 const qzTextBlob = t => new Blob([t], { type: 'text/plain;charset=utf-8' });
 async function qzFileData(f) { // → { name, blob }；程式檔原封不動下載（保留原本的換行與內容）
   const id = QZ.x ? idOf(QZ.x) : '';
+  if (f === 'reports') { const rs = (typeof dnReports === 'function' ? dnReports() : []).filter(r => r.kind === 'quiz' && (r.status === 'open' || r.status === 'fixing')); return rs.length ? { name: `題目回報_${id || 'all'}.json`, blob: new Blob([JSON.stringify({ app: 'toeic-daily-reports', v: 1, kind: 'quiz', reports: rs }, null, 2)], { type: 'application/json' }) } : null; }
   if (f === 'json') { const t = qzJsonSample(); return t ? { name: `daily.json片段_${id}.txt`, blob: qzTextBlob(t) } : null; }
   if (f === 'prompt') { const x = QZ.x, v = x && (x.vocab || [])[0], t = v ? dnTempPrompt(id, [v]) : ''; return t ? { name: `單字詳解AI提示_${id}.txt`, blob: qzTextBlob(t) } : null; }
   const r = await fetch(f[0], { cache: 'no-store' }); if (!r.ok) throw new Error(f[0]);
@@ -1260,7 +1267,7 @@ function qzRun() {
     ${q.au ? `<button onclick="qzPlay()" class="${btn} ${dnPri} mb-3">▶ ${done ? '再播一次' : '播放'}</button> <span class="text-xs text-slate-400">可以重複播放（鍵盤 P）</span>` : ''}
     <div class="flex items-start gap-2"><div class="flex-1 min-w-0">${q.stem}</div>${q.stemAu ? qzSpk("'s'") : ''}</div>
     <div class="space-y-2 mt-4">${q.opts.map(opt).join('')}</div>
-    ${done ? `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了，正解是 ' + 'ABCD'[q.ans]}</p><div class="space-y-1 leading-relaxed">${q.why}</div>${q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine} !py-1.5 mt-3 text-xs">🔊 播放整句</button>` : ''}</div><button onclick="qzNext()" class="${btn} ${dnPri} w-full mt-4">${QZ.i + 1 >= n ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>` : ''}</div>`;
+    ${done ? `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了，正解是 ' + 'ABCD'[q.ans]}</p><div class="space-y-1 leading-relaxed">${q.why}</div>${qzRepHtml(q)}${q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine} !py-1.5 mt-3 text-xs">🔊 播放整句</button>` : ''}</div><button onclick="qzNext()" class="${btn} ${dnPri} w-full mt-4">${QZ.i + 1 >= n ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>` : ''}</div>`;
   if (!done && q.au && q.lis) setTimeout(() => { if (QZ.st === 'run' && QZ.qs[QZ.i] === q && QZ.picked == null) qzPlay(); }, 250);
 }
 function qzAnswer(i) {
@@ -1286,7 +1293,56 @@ function qzResult() {
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + `<div class="${card} p-5 mb-4 text-center"><div class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</div><div class="text-sm text-slate-500 mt-1">${ok} / ${n} 題${pass ? '・✓ 通過（≥ ' + Math.round(QZ_PASS * 100) + '%）' : '・再加油'}・用時 ${Math.max(1, Math.round((Date.now() - QZ.t0) / 60000))} 分鐘${QZ.skip ? `・跳過 ${QZ.skip} 題（不計分）` : ''}</div>
     <div class="mt-3 text-left max-w-xs mx-auto">${bySec}</div>${byB ? `<p class="text-xs text-slate-500 mt-2">${byB}</p>` : ''}
     ${QZ.wo ? `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="wqAgain()" class="${btn} ${dnPri}">再考一回</button><button onclick="wqBack()" class="${btn} ${dnLine}">${QZ.wo === '*' ? '回到文章' : QZ.woL ? '回到單字列表' : '回到詳解'}</button></div><p class="text-[0.6875rem] text-slate-400 mt-2">每題成績已同步到綜合測驗的單字測驗紀錄。</p></div>` : `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="qzAgain()" class="${btn} ${dnPri}">再考一回</button><button onclick="QZ.st='setup';QZ.pool=null;render()" class="${btn} ${dnLine}">調整項目</button><button onclick="up()" class="${btn} ${dnLine}">回到文章</button></div></div>`}`
-    + (bad.length ? `<h3 class="font-bold text-sm mb-2">答錯的題目（${bad.length}）</h3><div class="space-y-3">${bad.map(o => `<div class="${card} p-4 text-sm"><div class="flex flex-wrap gap-1.5 mb-2"><span class="${dnChip}">${qzSecInfo(o.q.sec)[1]} ${esc(o.q.kind)}</span></div>${o.q.stem}${qzIsX(o.q) ? qzXAns(o) : `<p class="mt-2 text-rose-600 dark:text-rose-400">你選：${esc(o.q.opts[o.i].t)}</p><p class="text-emerald-700 dark:text-emerald-300">正解：${esc(o.q.opts[o.q.ans].t)} ${o.q.opts[o.q.ans].au ? qzSpk(o.q.ans, 'text-base align-middle', o.ri) : ''}</p>`}${o.q.au ? `<p class="mt-1">${qzSpk("'a'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放音檔</span></p>` : ''}${o.q.sentAu ? `<p class="mt-1">${qzSpk("'f'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放整句</span></p>` : ''}<div class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">${o.q.why}</div></div>`).join('')}</div>` : '<p class="text-center text-emerald-600 font-semibold">全對！🎉</p>');
+    + (bad.length ? `<h3 class="font-bold text-sm mb-2">答錯的題目（${bad.length}）</h3><div class="space-y-3">${bad.map(o => `<div class="${card} p-4 text-sm"><div class="flex flex-wrap gap-1.5 mb-2"><span class="${dnChip}">${qzSecInfo(o.q.sec)[1]} ${esc(o.q.kind)}</span></div>${o.q.stem}${qzIsX(o.q) ? qzXAns(o) : `<p class="mt-2 text-rose-600 dark:text-rose-400">你選：${esc(o.q.opts[o.i].t)}</p><p class="text-emerald-700 dark:text-emerald-300">正解：${esc(o.q.opts[o.q.ans].t)} ${o.q.opts[o.q.ans].au ? qzSpk(o.q.ans, 'text-base align-middle', o.ri) : ''}</p>`}${o.q.au ? `<p class="mt-1">${qzSpk("'a'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放音檔</span></p>` : ''}${o.q.sentAu ? `<p class="mt-1">${qzSpk("'f'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放整句</span></p>` : ''}<div class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">${o.q.why}</div>${qzRepHtml(o.q, o.ri)}</div>`).join('')}</div>` : '<p class="text-center text-emerald-600 font-semibold">全對！🎉</p>');
+}
+/* ===== ⚑ 回報這題（接上 notes.js 的「⚑ 回報彙整」：S.reports，kind＝quiz，不另存一份）=====
+   答完題的解析區、結果頁的錯題卡，各有一列快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤）→ 開 dnOpenReport 視窗，描述先帶入一句開頭，可改可補。
+   snap＝{ q, opts, ans, sel, why, w, key, src, kind }：q／opts／ans／sel／why 和文章題的回報同格式（回報彙整頁、CSV 直接能顯示）；
+     w＝q.w（詳解字的 key，詳解頁的「重整提示詞」靠它找到這個字的題目回報）、key＝題目鍵、src＝ai（AI 補寫題）或 auto（程式自動題）。
+   ref＝AI 補寫題填 quiz_items.json 的 id（AI 用同一個 id 覆蓋舊題）；自動題填題目鍵。只有選擇題（mc）有回報鈕。 */
+const QZ_REP = [['multi', '多個選項都對'], ['ans', '答案有誤'], ['stem', '題幹不通順'], ['why', '解析有誤']];
+const qzRepAid = () => QZ.a || (QZ.x ? idOf(QZ.x) : '');
+const qzRepRef = q => { const m = /\|qi\|(.+)$/.exec(String(q.key)); return m ? m[1] : String(q.key); };
+const qzRepOpen = q => typeof dnReports === 'function' ? dnReports().find(r => r.kind === 'quiz' && r.qid === qzRepAid() && r.ref === qzRepRef(q) && (r.status === 'open' || r.status === 'fixing')) : null;
+const qzRepSnap = (q, picked) => ({ q: qzPlain(q.stem), opts: q.opts.map(o => String(o.t)), ans: q.ans, sel: picked == null ? null : picked, why: [qzPlain(q.why)], w: q.w || '', key: String(q.key), src: /\|qi\|/.test(String(q.key)) ? 'ai' : 'auto', kind: q.kind || '' });
+function qzRepGo(ri, code) { // ri＝結果頁第幾筆作答（null＝目前這一題）
+  const R = ri == null ? null : QZ.res[ri], q = R ? R.q : QZ.qs[QZ.i], picked = R ? R.i : QZ.picked;
+  if (!q || qzIsX(q) || typeof dnOpenReport !== 'function') return;
+  const o = q.opts, A = 'ABCD'[q.ans] + '. ' + o[q.ans].t, P = picked != null && picked !== q.ans && o[picked] ? 'ABCD'[picked] + '. ' + o[picked].t : '';
+  const hint = { multi: P ? `多個選項都對：我選的 ${P} 也說得通（和正解 ${A} 都成立）。` : `多個選項都對：除了正解 ${A}，還有別的選項也說得通（請補充是哪一個）：`, ans: `答案有誤：正解不該是 ${A}，應該是（請補充）：`, stem: '題幹不通順或有錯字：', why: '解析有誤：' }[code] || '';
+  dnOpenReport(qzRepAid(), qzRepRef(q), 'quiz');
+  if (DN.rp) { DN.rp.snap = qzRepSnap(q, picked); if (!DN.rp.note) DN.rp.note = hint; dnRpModal(); }
+}
+function qzRepHtml(q, ri) {
+  if (!q || qzIsX(q) || typeof dnOpenReport !== 'function') return '';
+  const open = qzRepOpen(q), c = 'text-[0.6875rem] rounded-lg px-2 py-1 border border-slate-300 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
+  if (open) return `<p class="mt-3 text-xs text-slate-500">⚑ 這題已回報（${esc((typeof DRS !== 'undefined' && DRS[open.status]) || open.status)}）<button type="button" onclick="event.stopPropagation();dnEditReport('${open.id}')" class="${c} ml-1">看／編輯</button></p>`;
+  return `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-xs text-slate-500">⚑ 題目有問題？</span>${QZ_REP.map(([k, t]) => `<button type="button" onclick="event.stopPropagation();qzRepGo(${ri == null ? 'null' : ri},'${k}')" class="${c}">${t}</button>`).join('')}</div>`;
+}
+function qzWordQuizDl() { // 詳解頁回報視窗的「⬇ 這個字的測驗題」：這個字的 AI 補寫題＋待處理回報，存成 JSON 附件
+  const C = typeof dnReviseCtx === 'function' ? dnReviseCtx() : null; if (!C) return;
+  const keys = new Set([qzKey(C.text), qzKey((C.ex && C.ex.lemma) || C.text)]), aid = idOf(C.s);
+  const items = QZ_ITEMS.filter(it => it && keys.has(qzKey(it.w || ''))), reports = dnReports().filter(r => r.kind === 'quiz' && (r.status === 'open' || r.status === 'fixing') && r.snap && keys.has(qzKey(r.snap.w || '')));
+  if (!items.length && !reports.length) { dnToast('這個字沒有測驗題或題目回報'); return; }
+  qzSave(`${aid}_${qzSlug(C.text)}_quiz_current.json`, new Blob([JSON.stringify({ a: aid, quiz_items: items, reports }, null, 2)], { type: 'application/json' })); dnToast('已下載「' + C.text + '」的測驗題與回報');
+}
+/* 詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫這個：附上這個字現有的 AI 補寫題＋還沒處理的題目回報；沒有就回 []。
+   AI 發現題目要修時，另外輸出 w?d?_quiz.json（格式和「請 AI 補寫文法／片語題」一樣，id 不變），用 json_merge.py 的「綜合測驗題」合併。 */
+function qzReviseLines(C) {
+  try {
+    const keys = new Set([qzKey(C.text), qzKey((C.ex && C.ex.lemma) || C.text)]), aid = idOf(C.s);
+    const items = QZ_ITEMS.filter(it => it && keys.has(qzKey(it.w || '')));
+    const reps = (typeof dnReports === 'function' ? dnReports() : []).filter(r => r.kind === 'quiz' && (r.status === 'open' || r.status === 'fixing') && r.snap && keys.has(qzKey(r.snap.w || '')));
+    if (!items.length && !reps.length) return [];
+    const O = ['【這個字的測驗題（綜合測驗）：改詳解時要一起檢查】',
+      '- 下面是題庫裡和這個字有關的 AI 補寫題（來自 quiz_items.json），以及還沒處理的題目回報。詳解是題目的根據：你改了 grammar_note／pattern／note 等內容後，若某題的答案、干擾選項或解析跟著不對，或回報指出題目有問題，請「另外」輸出 ' + aid + '_quiz.json（和 ' + aid + '_extra.json 是兩個檔案）：{"a":"' + aid + '","quiz_items":[…]}，只放要修的題，id 照原樣（同一個 id 會覆蓋舊題）；沒有題目要修就不要輸出這個檔案。',
+      '- 題目規則：4 個選項、只有 1 個正確；干擾選項必須在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字、family 或 similar 裡的字（會變成兩個答案）；why 用繁體中文 1–2 句，說明規則與其他選項為什麼錯；opts 的順序不重要，ans 是正解在 opts 裡的位置（從 0 算）。',
+      '- 回報裡 src＝auto 的是「程式自動出的題」（不在 quiz_items.json，AI 不能直接改題目）：請在聊天裡說明問題出在詳解的哪個欄位（例如 en／zh 的寫法讓兩個選項都符合），能靠改詳解解決的就在 ' + aid + '_extra.json 修正，其餘說明即可。'];
+    if (items.length) O.push('', '【現有 AI 補寫題（' + items.length + ' 題）】', '```json', JSON.stringify(items.map(it => ({ id: it.id, a: it.a, w: it.w, src: it.src, kind: it.kind, stem: it.stem, opts: it.opts, ans: it.ans, why: it.why })), null, 2), '```');
+    if (reps.length) { O.push('', '【還沒處理的題目回報（' + reps.length + ' 筆）】'); reps.forEach(r => { const s = r.snap; O.push('- ' + (s.src === 'ai' ? 'AI 補寫題 id＝' : '程式自動題 key＝') + r.ref + '｜' + (s.kind || '') + '｜回報：' + String(r.note || '').replace(/\s+/g, ' '), '  題幹：' + s.q, '  選項：' + (s.opts || []).map((t, i) => 'ABCD'[i] + '. ' + t + (s.ans === i ? '（正解）' : '') + (s.sel === i && s.sel !== s.ans ? '（回報人選）' : '')).join('　')); }); }
+    O.push('');
+    return O;
+  } catch (e) { return []; }
 }
 document.addEventListener('keydown', e => {
   if (typeof cur === 'undefined' || cur.view !== 'quiz' || QZ.st !== 'run' || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
