@@ -100338,6 +100338,15 @@
    "engine": "kokoro",
    "date": "2026-12-01 17:20"
   },
+  "audio/daily/vocab/lot_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-10 10:09",
+   "text": "Not a whole lot of things are going on this week.",
+   "size": 25152
+  },
   "audio/daily/vocab/lot_cf1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -182055,6 +182064,24 @@
    "engine": "kokoro",
    "date": "2026-12-03 08:53"
   },
+  "audio/daily/vocab/withdraw_fx4x1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-10 10:09",
+   "text": "After the layoffs, several employees became withdrawn and stopped joining team lunches.",
+   "size": 49344
+  },
+  "audio/daily/vocab/withdraw_fx4x2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-10 10:09",
+   "text": "The new manager noticed that Tom looked withdrawn after the difficult client call.",
+   "size": 43968
+  },
   "audio/daily/vocab/withdraw_fx5.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -231785,6 +231812,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 13:26"
+  },
+  "audio/daily/words/not-a-whole-lot-of.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-10 10:09",
+   "text": "not a whole lot of",
+   "size": 15168
   },
   "audio/daily/words/not-advisable.mp3": {
    "voice": "en-US-AvaMultilingualNeural",

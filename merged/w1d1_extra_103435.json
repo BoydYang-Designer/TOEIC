@@ -1,0 +1,32 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "withdraw",
+      "example_add": [
+        {
+          "block": "forms",
+          "w": "withdrawn",
+          "label": "形容詞",
+          "examples": [
+            {
+              "en": "The new employee seemed withdrawn and rarely spoke at team lunches.",
+              "zh": "那位新員工看起來很內向沉默，在團隊午餐時很少說話。"
+            },
+            {
+              "en": "Ms. Lee became withdrawn after her project was cancelled last week.",
+              "zh": "李小姐在專案上週被取消後變得鬱鬱寡歡、不愛說話。"
+            }
+          ]
+        }
+      ],
+      "ex_done": [
+        {
+          "id": "xmxg44ystpls8",
+          "result": "added"
+        }
+      ]
+    }
+  ]
+}

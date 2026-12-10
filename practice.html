@@ -15,7 +15,11 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-2xl mx-auto p-3 md:p-8 pb-16">
-  <a href="index.html" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">← 回首頁</a>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+    <a id="bkdaily" href="daily.html#back" class="hidden text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">← 返回 Daily（原來的位置）</a>
+    <a href="index.html" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">← 回首頁</a>
+  </div>
+  <script>try{if(sessionStorage.getItem('dailyReturn'))document.getElementById('bkdaily').classList.remove('hidden')}catch(e){}</script>
   <h1 class="text-2xl font-bold mt-1">🧠 單字練習</h1>
   <p id="sum" class="text-sm text-slate-500 dark:text-slate-400 mt-1">載入中…</p>
   <div id="sbox" class="my-3">
@@ -94,12 +98,43 @@ const SRC=[['all','全部'],['tsl','TSL'],['bank','入庫（非 TSL）'],['nw','
 const ORD={combo:['建議：沒考過的先，其中語音練得最多的最先',x=>((P[x.k]||{}).n?10:0)-x.sp.pct/100-x.sp.done/1000],due:['到期複習優先',x=>(P[x.k]||{due:0}).due],sp_hi:['語音總分高的先考',x=>-x.sp.pct],fresh:['沒考過的先（考過的放後面）',x=>(P[x.k]||{n:0}).n],
   low:['累計正確率低的先',x=>{const p=P[x.k];return p&&p.n?p.c/p.n:2}],old:['最久沒考的先',x=>(P[x.k]||{last:0}).last],rand:['隨機',x=>0]};
 const STF={all:['全部',x=>1],nosp:['語音還沒練',x=>!x.sp.done],sp:['語音練過',x=>x.sp.done>0],nt:['還沒考過',x=>!(P[x.k]||{}).n],low:['測驗低分（<60%）',x=>{const p=P[x.k];return p&&p.n&&p.c/p.n<.6}]};
-const SORT={az:['字母',(a,b)=>a.k.localeCompare(b.k)],sp_hi:['語音總分 高→低',(a,b)=>b.sp.pct-a.sp.pct],sp_lo:['語音總分 低→高',(a,b)=>a.sp.pct-b.sp.pct],acc:['測驗正確率 低→高',(a,b)=>acc(a)-acc(b)],n:['測驗次數 少→多',(a,b)=>((P[a.k]||{}).n||0)-((P[b.k]||{}).n||0)]};
+const SORT={az:['字母',(a,b)=>a.k.localeCompare(b.k)],topic:['主題（分組）',(a,b)=>a.k.localeCompare(b.k)],sp_hi:['語音總分 高→低',(a,b)=>b.sp.pct-a.sp.pct],sp_lo:['語音總分 低→高',(a,b)=>a.sp.pct-b.sp.pct],acc:['測驗正確率 低→高',(a,b)=>acc(a)-acc(b)],n:['測驗次數 少→多',(a,b)=>((P[a.k]||{}).n||0)-((P[b.k]||{}).n||0)]};
 const acc=x=>{const p=P[x.k];return p&&p.n?p.c/p.n:2};
 const okFor=x=>mode==='flash'||(mode==='say'?x.ex.length>0:x.cl.length>0);
 let fdir='zh';try{fdir=localStorage.getItem('practiceFdirV1')==='en'?'en':'zh'}catch(e){}
-let ALLIT=[],POOL=[],tab='today',src='all',art='all',mode='flash',ord='combo',cnt=10,st='all',sort='az',R=null,shown=false,done=false;
-const match=x=>(art==='all'||x.froms.has(art))&&(src==='all'||(src==='tsl'&&x.tsl)||(src==='bank'&&!x.tsl)||(src==='nw'&&x.nw));
+let ALLIT=[],POOL=[],tab='today',src='all',art='all',mode='flash',ord='combo',cnt=10,st='all',sort='az',tg='all',cx='all',R=null,shown=false,done=false;
+const match=x=>(art==='all'||x.froms.has(art))&&(src==='all'||(src==='tsl'&&x.tsl)||(src==='bank'&&!x.tsl)||(src==='nw'&&x.nw))&&tgOk(x);
+/* ===== 單字分類（vocab_tags.json：多個網站共用，由 json_merge.py「單字分類」維護；這裡只讀不寫）=====
+   總表排序選「主題」會依主題分組（可展開／收合）；主題、情境篩選同時套用在「總表」與「測驗」。讀不到檔案就當作沒有分類，其他功能不受影響。 */
+const TG={map:new Map(),spec:null,err:'',sig:''};
+async function loadTags(){let txt='';try{const r=await fetch('vocab_tags.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);txt=await r.text();TG.err=''}catch(e){TG.err=String(e&&e.message||e);return false}
+  let j=null;try{j=JSON.parse(txt)}catch(e){TG.err='JSON 格式錯誤';return false}
+  const sig=txt.length+':'+((j&&j.items)||[]).length;if(sig===TG.sig)return false;
+  const m=new Map();((j&&Array.isArray(j.items))?j.items:[]).forEach(t=>{if(t&&t.word)m.set(dnNorm(t.word),t)});
+  TG.map=m;TG.spec=(j&&j._spec)||null;TG.sig=sig;return true}
+const tagOf=x=>TG.map.get(dnNorm(x.w))||null;
+const TGN=c=>(TG.spec&&TG.spec.topics&&TG.spec.topics[c]&&TG.spec.topics[c].zh)||c;
+const CXN=c=>(TG.spec&&TG.spec.ctx&&TG.spec.ctx[c]&&TG.spec.ctx[c].zh)||c;
+function tgOk(x){if(tg==='all'&&cx==='all')return true;const t=tagOf(x);
+  if(tg==='none'){if(t)return false}else if(tg!=='all'){if(!t||t.topic!==tg)return false}
+  if(cx!=='all'&&!(t&&(t.ctx||[]).includes(cx)))return false;return true}
+const tagChip=x=>{const t=tagOf(x);return t?'<span class="text-[0.7rem] text-emerald-700 dark:text-emerald-400" title="'+esc((t.why||'')+(t.cross&&t.cross.length?'｜跨領域：'+t.cross.map(TGN).join('、'):''))+'">'+esc(TGN(t.topic))+(t.review?' ⚠':'')+'</span>':''};
+const tgSum=()=>TG.map.size?'（已分類 '+POOL.filter(x=>tagOf(x)).length+'）':'';
+function tgSels(){if(!TG.map.size)return '';const n={},cn={};let none=0;
+  POOL.forEach(x=>{const t=tagOf(x);if(!t){none++;return}n[t.topic]=(n[t.topic]||0)+1;(t.ctx||[]).forEach(c=>{cn[c]=(cn[c]||0)+1})});
+  const tk=Object.keys((TG.spec&&TG.spec.topics)||n).filter(k=>n[k]),ck=Object.keys((TG.spec&&TG.spec.ctx)||cn).filter(k=>cn[k]);
+  return sel('ftg',[['all','全部主題'],...tk.map(k=>[k,TGN(k)+' '+n[k]]),['none','未分類 '+none]],tg)+sel('fcx',[['all','全部情境'],...ck.map(k=>[k,CXN(k)+' '+cn[k]])],cx)}
+/* 依主題分組：字數多的主題在前，「未分類」放最後；展開狀態記在這台裝置 */
+const TPK='practiceTpOpenV1';let TPO=new Set(),TPNOW=[];try{TPO=new Set(JSON.parse(localStorage.getItem(TPK)||'[]'))}catch(e){}
+const tpSave=()=>{try{localStorage.setItem(TPK,JSON.stringify([...TPO]))}catch(e){}};
+function tpHtml(rows,row){
+  if(!rows.length)return '<p class="text-slate-500 text-sm">沒有符合的字。</p>';
+  const g=new Map();rows.forEach(x=>{const t=tagOf(x),c=t?t.topic:'';if(!g.has(c))g.set(c,[]);g.get(c).push(x)});
+  const keys=[...g.keys()].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||g.get(b).length-g.get(a).length||a.localeCompare(b));TPNOW=keys.map(c=>c||'_');
+  const note=TG.map.size?'':`<p class="mb-2 ${bd} border-amber-400 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">${TG.err?'讀不到 vocab_tags.json（'+esc(TG.err)+'）。請放在 daily.json 同一個資料夾，並用網址開啟。':'vocab_tags.json 還沒有任何分類資料；用 json_merge.py 的「單字分類」合併後，這裡就會依主題分組。'}</p>`;
+  const body=keys.map(c=>{const l=g.get(c),id=c||'_',open=TPO.has(id),sp=l.filter(x=>x.sp.done).length,en=c&&TG.spec&&TG.spec.topics&&TG.spec.topics[c]?TG.spec.topics[c].en:'';
+    return `<section class="mb-1.5"><button data-tp="${id}" aria-expanded="${open}" class="w-full flex items-center gap-2 ${bd} bg-slate-100 dark:bg-slate-800 px-3 py-2 text-left hover:border-indigo-400"><span class="text-slate-500 w-4">${open?'▾':'▸'}</span><b class="text-base">${esc(c?TGN(c):'未分類')}</b>${en?`<span class="text-xs text-slate-400 truncate">${esc(en)}</span>`:''}<span class="ml-auto text-xs text-slate-500 shrink-0">${l.length} 字・語音已練 ${sp}</span></button>${open?`<div class="space-y-1.5 mt-1.5">${l.map(row).join('')}</div>`:''}</section>`}).join('');
+  return note+`<div class="flex items-center justify-end gap-1.5 mb-2"><button data-tpall="1" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部展開</button><button data-tpall="0" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部收合</button></div>`+body}
 const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const rec=(k,ok,g)=>{const p=P[k]||(P[k]={b:0,due:0,n:0,c:0});p.n++;if(ok)p.c++;p.last=Date.now();if(R&&R.dp&&R.dp.sec[R.i]){if(!ok){p.b=0;p.due=Date.now()+DAY}save();return}
   if(g!==undefined){p.b=g===2?Math.min(5,p.b+1):g===1?p.b:0;p.due=Date.now()+(g===0?1:GAP[p.b]||1)*DAY}else{p.b=ok?Math.min(5,p.b+1):0;p.due=Date.now()+(ok?GAP[p.b]:1)*DAY}save()};
@@ -107,23 +142,23 @@ function cloze(x){const fm=[x.w,...x.forms].sort((a,b)=>b.length-a.length),out=[
   x.ex.forEach(e=>{for(const f of fm){const m=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').exec(e.en||'');if(m){out.push({en:e.en,zh:e.zh,ans:m[0],i:m.index,suf:e.suf});break}}});return out}
 /* 記住畫面狀態：點進詳解後按上一頁，回到剛剛的分頁、篩選、排序、捲動位置（測驗進行中也會接著做）。存在 sessionStorage，只在這個分頁有效 */
 const UK='practiceUiV1';let UI=null,uiOn=false;
-function uiSave(){if(!uiOn)return;try{sessionStorage.setItem(UK,JSON.stringify({tab,src,art,mode,ord,cnt,st,sort,q:(document.getElementById('wsq')||{}).value||'',y:Math.round(window.scrollY),R:R?{q:R.q.map(x=>x.k),i:R.i,ok:R.ok,bad:R.bad.map(x=>x.k),dp:R.dp||null}:null}))}catch(e){}}
+function uiSave(){if(!uiOn)return;try{sessionStorage.setItem(UK,JSON.stringify({tab,src,art,mode,ord,cnt,st,sort,tg,cx,q:(document.getElementById('wsq')||{}).value||'',y:Math.round(window.scrollY),R:R?{q:R.q.map(x=>x.k),i:R.i,ok:R.ok,bad:R.bad.map(x=>x.k),dp:R.dp||null}:null}))}catch(e){}}
 function uiLoad(){try{UI=JSON.parse(sessionStorage.getItem(UK)||'null')}catch(e){UI=null}if(!UI)return;
   if(['today','table','quiz'].includes(UI.tab))tab=UI.tab;if(SRC.some(v=>v[0]===UI.src))src=UI.src;if(UI.art)art=UI.art;if(MODES.some(v=>v[0]===UI.mode))mode=UI.mode;
-  if(ORD[UI.ord])ord=UI.ord;if(UI.cnt!=null)cnt=+UI.cnt;if(STF[UI.st])st=UI.st;if(SORT[UI.sort])sort=UI.sort;
+  if(ORD[UI.ord])ord=UI.ord;if(UI.cnt!=null)cnt=+UI.cnt;if(STF[UI.st])st=UI.st;if(SORT[UI.sort])sort=UI.sort;if(UI.tg)tg=UI.tg;if(UI.cx)cx=UI.cx;
   if(UI.R&&Array.isArray(UI.R.q)){const m=new Map(POOL.map(x=>[x.k,x])),q=UI.R.q.map(k=>m.get(k)).filter(Boolean);
     if(q.length===UI.R.q.length){R={q,i:Math.min(+UI.R.i||0,q.length),ok:+UI.R.ok||0,bad:(UI.R.bad||[]).map(k=>m.get(k)).filter(Boolean),dp:(UI.R.dp&&Array.isArray(UI.R.dp.plan)&&UI.R.dp.plan.length===q.length)?UI.R.dp:undefined};shown=false;done=false}}}
 let uiT=0;window.addEventListener('scroll',()=>{clearTimeout(uiT);uiT=setTimeout(uiSave,150)},{passive:true});
 window.addEventListener('pagehide',uiSave);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(a){uiSave();if(/^daily\.html#vocab=/.test(a.getAttribute('href')||''))try{sessionStorage.setItem('vocabFromV1','practice.html')}catch(err){}}},true);
 function updDbg(){const n=Object.keys(S.pron||{}).length,hit=POOL.filter(x=>x.sp.done).length;
   document.getElementById('dbg').textContent=n?`語音紀錄：讀到 ${n} 筆（toeicCoachV2 的 pron），其中 ${hit} 個題庫單字有練習紀錄。文章原句是依入庫標註或文稿推算，少數字的項目數可能與單字卡差一項。`:'語音紀錄：沒有讀到。請確認是在同一個瀏覽器、同一個網址開啟，而且已用單字卡的 🎤 練習過。'}
-function refresh(){loadS();dpLoad();try{P=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}const y=window.scrollY;POOL.forEach(x=>{x.items=itemKeys(x.e,x.it);x.sp=spOf(x)});updDbg();if(!((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)){paint();scrollTo(0,y)}}
+function refresh(){loadS();dpLoad();try{P=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}const y=window.scrollY;POOL.forEach(x=>{x.items=itemKeys(x.e,x.it);x.sp=spOf(x)});updDbg();if(!((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)){paint();scrollTo(0,y)}loadTags().then(ch=>{if(ch&&!((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)){const y2=window.scrollY;paint();scrollTo(0,y2)}})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&POOL.length)refresh()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
 async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-store'})).json()}catch(e){}
   if(!j){document.getElementById('sum').textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return}
-  try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
+  await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;
     const forms=(e.forms||[]).map(f=>f.w).filter(Boolean);
     const x={k,w:e.text,zh:e.zh,en:e.en||'',ipa:e.ipa||'',pos:e.pos||'',ex:(e.examples||[]).map((z,i)=>Object.assign({},typeof z==='string'?{en:z}:z,{suf:'_e'+(i+1)})).filter(z=>z.en),forms,wrong:[...(e.confusable||[]).map(c=>c.word),...(e.similar||[]).map(c=>c.phrase)].filter(Boolean),
@@ -135,17 +170,17 @@ const sel=(id,o,on)=>`<select id="${id}" class="rounded-lg border border-slate-3
 const bd='rounded-lg border border-slate-300 dark:border-slate-700';
 function paint(){
   const L=POOL.filter(match),cnts={all:POOL.length,tsl:POOL.filter(x=>x.tsl).length,bank:POOL.filter(x=>!x.tsl).length,nw:POOL.filter(x=>x.nw).length};
-  document.getElementById('sum').textContent=`題庫 ${POOL.length} 字（只含已有詳解的字）・目前範圍 ${L.length} 字・語音還沒練 ${L.filter(STF.nosp[1]).length}・還沒考過 ${L.filter(STF.nt[1]).length}`;
+  document.getElementById('sum').textContent=`題庫 ${POOL.length} 字（只含已有詳解的字）${tgSum()}・目前範圍 ${L.length} 字・語音還沒練 ${L.filter(STF.nosp[1]).length}・還沒考過 ${L.filter(STF.nt[1]).length}`;
   document.getElementById('ftab').innerHTML=seg([['today','🎯 今日推薦'],['table','📋 總表'],['quiz','📝 測驗']],tab,'t').replace(/px-3 py-1.5/g,'flex-1 py-2');
-  document.getElementById('fsrc').innerHTML=SRC.map(([v,t])=>`<button data-s="${v}" class="${bd} px-3 py-1.5 ${src===v?'bg-indigo-600 border-indigo-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${t} ${cnts[v]}</button>`).join('')+sel('fart',[['all','全部文章'],...[...new Set(POOL.flatMap(x=>[...x.froms]))].sort((a,b)=>{const f=s=>s.match(/\d+/g).map(Number);return f(a)[0]-f(b)[0]||f(a)[1]-f(b)[1]}).map(v=>[v,v+' 這一篇'])],art);
+  document.getElementById('fsrc').innerHTML=SRC.map(([v,t])=>`<button data-s="${v}" class="${bd} px-3 py-1.5 ${src===v?'bg-indigo-600 border-indigo-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${t} ${cnts[v]}</button>`).join('')+sel('fart',[['all','全部文章'],...[...new Set(POOL.flatMap(x=>[...x.froms]))].sort((a,b)=>{const f=s=>s.match(/\d+/g).map(Number);return f(a)[0]-f(b)[0]||f(a)[1]-f(b)[1]}).map(v=>[v,v+' 這一篇'])],art)+tgSels();
   document.getElementById('fsrc').style.display=tab==='today'?'none':'';document.getElementById('view').innerHTML=tab==='table'?table(L):tab==='today'?todayView():quiz(L);
   {const sb=document.getElementById('sbox');if(sb)sb.style.display=((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)?'none':''}
   if((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)card();uiSave()}
 function table(L){
   const rows=L.filter(STF[st][1]).sort(SORT[sort][1]),row=x=>{const p=P[x.k]||{},s=x.sp;
-    return `<a href="daily.html#vocab=${encodeURIComponent(x.k)}" class="flex flex-wrap items-center gap-x-3 gap-y-0.5 ${bd} bg-white dark:bg-slate-900 px-3 py-2 text-sm hover:border-indigo-400"><b>${esc(x.w)}</b><span class="text-slate-400 truncate">${esc(x.zh)}</span><span class="text-[0.7rem] text-slate-400">${x.tsl?'TSL':'入庫'}${x.nw?'·新':''}</span>
+    return `<a href="daily.html#vocab=${encodeURIComponent(x.k)}" class="flex flex-wrap items-center gap-x-3 gap-y-0.5 ${bd} bg-white dark:bg-slate-900 px-3 py-2 text-sm hover:border-indigo-400"><b>${esc(x.w)}</b><span class="text-slate-400 truncate">${esc(x.zh)}</span><span class="text-[0.7rem] text-slate-400">${x.tsl?'TSL':'入庫'}${x.nw?'·新':''}</span>${tagChip(x)}
     <span class="ml-auto ${s.done?'text-emerald-600 dark:text-emerald-400':'text-amber-600 dark:text-amber-400'}">語音 ${s.done?`${s.pct}%・已練 ${s.done}/${s.total} 項`:'未練（0/'+s.total+' 項）'}</span><span class="${p.n?(p.c/p.n<.6?'text-rose-500':'text-slate-500'):'text-slate-400'}">測驗 ${p.n?`${p.n} 次・${Math.round(p.c/p.n*100)}%`:'未考'}</span></a>`};
-  return `<div class="flex flex-wrap gap-2 mb-3 text-sm items-center">${sel('fst',Object.entries(STF).map(([k,v])=>[k,v[0]]),st)}${sel('fso',Object.entries(SORT).map(([k,v])=>[k,'排序：'+v[0]]),sort)}<span class="text-slate-400">${rows.length} 字・點一列到單字卡練語音${sort==='az'?'・依字母分組，可展開／收合':''}</span></div>${sort==='az'?azHtml(rows,row):`<div class="space-y-1.5">${rows.map(row).join('')||'<p class="text-slate-500 text-sm">沒有符合的字。</p>'}</div>`}`}
+  return `<div class="flex flex-wrap gap-2 mb-3 text-sm items-center">${sel('fst',Object.entries(STF).map(([k,v])=>[k,v[0]]),st)}${sel('fso',Object.entries(SORT).map(([k,v])=>[k,'排序：'+v[0]]),sort)}<span class="text-slate-400">${rows.length} 字・點一列到單字卡練語音${sort==='az'?'・依字母分組，可展開／收合':sort==='topic'?'・依主題分組，可展開／收合':''}</span></div>${sort==='az'?azHtml(rows,row):sort==='topic'?tpHtml(rows,row):`<div class="space-y-1.5">${rows.map(row).join('')||'<p class="text-slate-500 text-sm">沒有符合的字。</p>'}</div>`}`}
 /* A–Z 分組：排序為「字母」時，總表依字首字母分組，可個別展開／收合、字母列跳轉、全部展開／收合；展開狀態記在這台裝置 */
 const AZK='practiceAzOpenV1',AZL=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ','#'];let AZO=new Set();try{AZO=new Set(JSON.parse(localStorage.getItem(AZK)||'[]'))}catch(e){}
 const azSave=()=>{try{localStorage.setItem(AZK,JSON.stringify([...AZO]))}catch(e){}};
@@ -209,12 +244,13 @@ function judge(heard,alts){const x=R.q[R.i],fb=document.getElementById('fb');
   document.getElementById('tgt').classList.remove('blur-sm');document.getElementById('tgt').innerHTML=html;
   fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(b.h||heard)}</p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
 const adv=()=>{stopL();stopQ();if(R.dp&&R.dp.last[R.i]&&R.q[R.i])dpMark(R.q[R.i].k);if(R.q[R.i])R.q[R.i]._fix=false;R.i++;shown=false;done=false;paint()};
-document.addEventListener('change',e=>{const i=e.target.id;if(i==='fst')st=e.target.value;else if(i==='fso')sort=e.target.value;else if(i==='ford')ord=e.target.value;else if(i==='fcnt')cnt=+e.target.value;else if(i==='fdir'){fdir=e.target.value==='en'?'en':'zh';try{localStorage.setItem('practiceFdirV1',fdir)}catch(err){}}else if(i==='fdpm'){DMODE=e.target.value;try{localStorage.setItem(DMK,DMODE)}catch(err){}}else if(i==='fdpth'){DPTH=+e.target.value;try{localStorage.setItem(DTK,DPTH)}catch(err){}if(!DP.done.length&&DP.rounds.length<=1){DP.rounds=[];dpSave()}}else if(i==='fart'){art=e.target.value;R=null}else return;paint()});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='fst')st=e.target.value;else if(i==='fso')sort=e.target.value;else if(i==='ford')ord=e.target.value;else if(i==='fcnt')cnt=+e.target.value;else if(i==='fdir'){fdir=e.target.value==='en'?'en':'zh';try{localStorage.setItem('practiceFdirV1',fdir)}catch(err){}}else if(i==='fdpm'){DMODE=e.target.value;try{localStorage.setItem(DMK,DMODE)}catch(err){}}else if(i==='fdpth'){DPTH=+e.target.value;try{localStorage.setItem(DTK,DPTH)}catch(err){}if(!DP.done.length&&DP.rounds.length<=1){DP.rounds=[];dpSave()}}else if(i==='fart'){art=e.target.value;R=null}else if(i==='ftg'){tg=e.target.value;R=null}else if(i==='fcx'){cx=e.target.value;R=null}else return;paint()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.t){leaveDp();tab=d.t;R=null;paint()}else if(d.s){src=d.s;R=null;paint()}else if(d.m){mode=d.m;paint()}else if(d.go)go();else if(d.new){R=null;paint()}else if(d.dpgo)dpStart();else if(d.dpmore)dpMore();else if(d.dpback){leaveDp();R=null;paint()}
   else if(d.az!==undefined){AZO.has(d.az)?AZO.delete(d.az):AZO.add(d.az);azSave();azRepaint()}
   else if(d.azj!==undefined){AZO.add(d.azj);azSave();azRepaint(d.azj)}
-  else if(d.azall!==undefined){AZO=d.azall==='1'?new Set(AZL):new Set();azSave();azRepaint()}
+  else if(d.azall!==undefined){AZO=d.azall==='1'?new Set(AZL):new Set();azSave();azRepaint()}else if(d.tp!==undefined){TPO.has(d.tp)?TPO.delete(d.tp):TPO.add(d.tp);tpSave();azRepaint()}
+  else if(d.tpall!==undefined){TPO=d.tpall==='1'?new Set(TPNOW):new Set();tpSave();azRepaint()}
   else if(d.sf){const x=R.q[R.i],e0=x.ex[0];if(e0){x.q={en:e0.en,zh:e0.zh,suf:e0.suf};playQ(x)}}
   else if(d.sq)playQ(R.q[R.i])
   else if(d.sw)playW(d.sw)

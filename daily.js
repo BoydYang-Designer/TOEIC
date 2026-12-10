@@ -1210,7 +1210,7 @@ function renderSide() {
   <div class="cs-slot flex justify-end -mt-2 mb-3 empty:hidden" data-bp="md"></div>
   <div class="grid grid-cols-3 gap-1 mb-4"><button onclick="showLaunch()" class="${btn} ${v === 'launch' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}" title="回到選單">☰</button>${tab('learn', '📖 學習')}${tab('maint', '🛠 維護')}</div>` + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
   if (SEC === 'learn') {
-    h += `<button onclick="openMatrix()" class="${btn} w-full mb-3 ${line} ${v === 'home' || v === 'topics' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">▦ 總表（進度／題材）</button>` + dayNav(nw, false) + `<button onclick="openBook()" class="${btn} w-full mt-4 ${line} ${v === 'book' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">★ 生詞本／錯題本（${n}）</button>` + dnBankBtn() + nwBtn() + (typeof wsBox === 'function' ? wsBox() : '');
+    h += `<button onclick="openMatrix()" class="${btn} w-full mb-3 ${line} ${v === 'home' || v === 'topics' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">▦ 總表（進度／題材）</button>` + dayNav(nw, false) + `<button onclick="openBook()" class="${btn} w-full mt-4 ${line} ${v === 'book' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">★ 生詞本／錯題本（${n}）</button>` + dnBankBtn() + nwBtn() + prBtn() + (typeof wsBox === 'function' ? wsBox() : '');
   } else if (SEC === 'maint') {
     const act = (c) => c ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : '';
     h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${act(v === 'maint')}">📋 維護總覽</button>`
@@ -2233,6 +2233,33 @@ function openVocabByHash() {
   if (LIB && typeof TSL_WORDS !== 'undefined') { const w = TSL_WORDS.find(t => nz(t) === q); if (w) return open(LIB, -1, { text: w }); }
   return false;
 }
+/* ---- 🧠 單字練習（practice.html）：從側欄出去、再回到 daily 原來的位置 ----
+   去：goPractice() 把「現在的畫面」（SEC、cur＝哪一篇／哪一頁／詳解／返回堆疊，加上捲動位置）存進 sessionStorage 'dailyReturn'（只在這個分頁有效），再跳到 practice.html。
+   回：practice.html 頂端的「← 返回 Daily」連到 daily.html#back；瀏覽器的「上一頁」（back_forward）也會還原。boot() 開頭用 prPick() 決定要不要還原。
+   從別的頁面重新進來 daily（沒有 hash、一般導覽）就把舊記錄清掉，避免之後莫名跳回很久以前的位置。 */
+function prBtn() { return `<button onclick="goPractice()" class="${btn} w-full mt-2 border border-slate-300 dark:border-slate-700">🧠 單字練習 →</button>`; }
+function goPractice() {
+  try { spStop(); skStopAll(); } catch (e) {}
+  try { sessionStorage.setItem('dailyReturn', JSON.stringify({ SEC, cur, y: Math.round(window.scrollY), t: Date.now() })); } catch (e) {}
+  location.href = 'practice.html';
+}
+function prPick() { // 啟動時呼叫一次：要還原就回傳那筆記錄，不要就回傳 null
+  let nav = ''; try { nav = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
+  const back = location.hash === '#back';
+  if (back) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} // 網址上的 #back 用完就拿掉（重新整理就不會再還原一次）
+  if (!back && !location.hash && nav === 'navigate') { try { sessionStorage.removeItem('dailyReturn'); } catch (e) {} return null; }
+  if (!back && nav !== 'back_forward') return null;
+  try { const o = JSON.parse(sessionStorage.getItem('dailyReturn') || 'null'); return o && o.cur ? o : null; } catch (e) { return null; }
+}
+function prRestore(o) { // 還原成去單字練習之前的畫面；那一篇已經不在（被刪除…）就回 false，維持預設畫面
+  const c = o.cur || {}, v = c.view === 'quiz' ? 'day' : c.view; // 綜合測驗進行中的狀態無法還原 → 回到那一篇的內文
+  if (['day', 'mitem', 'speak', 'detail'].includes(v) && !find(c.w, c.d)) return false;
+  SEC = o.SEC === undefined ? 'learn' : o.SEC;
+  cur = Object.assign({}, c, { view: v });
+  render();
+  const y = o.y || 0; window.scrollTo({ top: y }); setTimeout(() => window.scrollTo({ top: y }), 200); // 內容晚一點才撐開高度時再補一次
+  return true;
+}
 /* ---- 記住「正在看的詳解」：下次開啟直接回到那一筆詳解 ----
    只存在這台裝置的 localStorage（鍵名 dailyLastDet 不是 toeic 開頭，不會被 cloud-sync 同步，也不會每點一個詳解就觸發一次雲端寫入）。
    離開詳解頁（回到文章、總表或其他頁）就清掉；所以只有「關掉時人還在詳解頁」才會被還原。 */
@@ -2269,11 +2296,13 @@ async function boot() {
   try {
     try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
     const ld = /^#(tsl|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
+    const pr = prPick(); // 從單字練習回來？（要在第一次 render 之前決定）
     if (/^#(tsl|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     render(); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
     if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
+    else if (pr) { try { prRestore(pr); } catch (e) { console.error(e); } }
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }
   } catch (e) { console.error(e); main.innerHTML = `<div class="${card} p-8 text-center text-sm text-rose-600">畫面渲染失敗：${esc(e.message)}（請按 F12 看 Console）</div>`; }
 }

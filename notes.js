@@ -67,10 +67,16 @@ const dnBackBtn = () => `<button onclick="up()" class="${btn} ${dnLine} !py-1.5 
 /* ======================= 回報 ======================= */
 const dnReports = () => S.reports || (S.reports = []);
 const dnRpOf = qid => dnReports().filter(r => r.qid === qid).sort((a, b) => b.created - a.created);
+/* 回報暫存：還沒送出的回報內容（描述、位置、類型、回報人、勾選的欄位）；存在 S.rpDraft，按「暫存」存、下次開同一個回報視窗自動帶回、送出後清掉 */
+const dnRpDrafts = () => S.rpDraft || (S.rpDraft = {});
+function dnRpDk(qid, ref, kind) { // 詳解頁的回報以「這個字」為單位；其他（文章、題目）以 文章＋類型＋位置 為單位
+  if (cur.view === 'detail' && kind === 'vocab') { try { const D = dnDetailData(); if (D && D.e && D.e.text) return 'v|' + qid + '|' + dnKey(D.e.text); } catch (e) {} }
+  return qid + '|' + (kind || 'other') + '|' + (ref || '');
+}
 const dnOpenRpN = qid => dnReports().filter(r => (r.status === 'open' || r.status === 'fixing') && (!qid || r.qid === qid)).length;
 function dnRpBtn(qid, ref, kind) {
-  const n = ref ? 0 : dnRpOf(qid).length;
-  return `<button onclick="dnOpenReport('${qid}','${ref || ''}','${kind || 'other'}')" class="${dnSm}">⚑ 回報${n ? ` (${n})` : ''}</button>`;
+  const n = ref ? 0 : dnRpOf(qid).length, dr = dnRpDrafts()[dnRpDk(qid, ref, kind)];
+  return `<button onclick="dnOpenReport('${qid}','${ref || ''}','${kind || 'other'}')" class="${dnSm}"${dr ? ' title="有暫存的回報內容"' : ''}>⚑ 回報${n ? ` (${n})` : ''}${dr ? ' ✎' : ''}</button>`;
 }
 function dnSnapOf(qid, ref) {
   const x = dnArt(qid), m = /^Q(\d+)$/.exec(ref || ''); if (!x || !m) return null;
@@ -81,6 +87,9 @@ function dnSnapOf(qid, ref) {
 function dnOpenReport(qid, ref, kind) {
   const D = cur.view === 'detail' && kind === 'vocab' ? dnDetailData() : null, t = D && D.e && D.e.text ? String(D.e.text) : ''; // 從詳解頁來：位置先帶入這個字；已有詳解就多出「重整詳解」區塊
   DN.rp = { mode: 'new', qid, ref: ref || (t && t.length <= 20 ? t : ''), kind: kind || 'other', note: '', reporter: S.reporter || '', snap: dnSnapOf(qid, ref), rv: !!(D && D.ex) };
+  DN.rp.dk = dnRpDk(qid, ref, kind);
+  const dr = dnRpDrafts()[DN.rp.dk]; // 有暫存 → 帶回上次寫到一半的內容
+  if (dr) { Object.assign(DN.rp, { note: dr.note || '', ref: dr.ref != null ? dr.ref : DN.rp.ref, kind: dr.kind || DN.rp.kind, reporter: dr.reporter != null ? dr.reporter : DN.rp.reporter, picks: dr.picks || [] }); dnToast('已帶回上次暫存的內容'); }
   dnRpModal();
 }
 function dnEditReport(id) { const r = dnReports().find(q => q.id === id); if (!r) return; DN.rp = Object.assign({ mode: 'edit' }, JSON.parse(JSON.stringify(r))); dnRpModal(); }
@@ -97,8 +106,20 @@ function dnRpModal() {
     <label class="block text-xs text-slate-500 mb-1">管理員備註（例如：已改 daily.json）</label><textarea id="dn-a" rows="2" class="${dnInp} mb-3">${esc(p.adminNote || '')}</textarea>` : ''}
     ${sn ? `<details class="text-xs text-slate-500 mb-3"><summary class="cursor-pointer">回報當下的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${L[i]}. ${esc(o)}${sn.ans === i ? ' <b class="text-emerald-600">✓ 正解</b>' : ''}${sn.sel === i ? ' <span class="text-rose-500">（使用者選）</span>' : ''}</li>`).join('')}</ul></details>` : ''}
     ${p.rv && !edit ? dnReviseBox() : ''}
-    <div class="flex gap-2 justify-end"><button onclick="dnClose()" class="${btn} ${dnLine}">取消</button><button onclick="dnSaveReport()" class="${btn} ${dnPri}">${edit ? '儲存變更' : '送出回報'}</button></div></div>`);
+    <div class="flex gap-2 justify-end"><button onclick="dnClose()" class="${btn} ${dnLine}">取消</button>${edit ? '' : `<button onclick="dnDraftReport()" class="${btn} ${dnLine}" title="先存起來，不送出；下次按 ⚑ 回報會自動帶回">暫存目前回報內容</button>`}<button onclick="dnSaveReport()" class="${btn} ${dnPri}">${edit ? '儲存變更' : '送出回報'}</button></div></div>`);
+  if (p.picks && p.picks.length) p.picks.forEach(k => { const c = document.querySelector('input.dn-fix[value="' + k + '"]'); if (c) c.checked = true; }); // 帶回暫存時勾選的欄位
   setTimeout(() => { const e = document.getElementById('dn-n'); if (e) e.focus(); }, 50);
+}
+function dnDraftReport() { // 暫存目前回報內容（不送出、不進回報彙整）
+  const p = DN.rp; if (!p || p.mode !== 'new') return;
+  const g = i => { const e = document.getElementById(i); return e ? e.value : ''; };
+  const d = { note: g('dn-n').trim(), ref: g('dn-ref').trim(), kind: g('dn-k') || 'other', reporter: g('dn-r').trim(), picks: [...document.querySelectorAll('input.dn-fix:checked')].map(e => e.value), updated: Date.now() };
+  const k = p.dk || dnRpDk(p.qid, p.ref, p.kind);
+  if (!d.note && !d.picks.length) { // 什麼都沒寫：視為清除這份暫存
+    if (dnRpDrafts()[k]) { delete dnRpDrafts()[k]; save(); dnToast('已清除暫存'); dnClose(); render(); } else dnToast('沒有內容可暫存');
+    return;
+  }
+  dnRpDrafts()[k] = d; save(); dnToast('已暫存，下次按 ⚑ 回報會自動帶回'); dnClose(); render();
 }
 function dnSaveReport() {
   const p = DN.rp; if (!p) return;
@@ -108,7 +129,7 @@ function dnSaveReport() {
   const now = Date.now();
   if (p.mode === 'new') {
     dnReports().push({ id: dnId('r'), qid: p.qid, ref, kind, note, reporter, status: 'open', adminNote: '', created: now, updated: now, snap: p.snap || null });
-    S.reporter = reporter; dnToast('已回報，謝謝！');
+    S.reporter = reporter; if (p.dk && dnRpDrafts()[p.dk]) delete dnRpDrafts()[p.dk]; dnToast('已回報，謝謝！');
   } else {
     const r = dnReports().find(q => q.id === p.id); if (!r) return dnClose();
     Object.assign(r, { ref, kind, note, reporter, status: g('dn-s') || r.status, adminNote: g('dn-a').trim(), updated: now }); dnToast('已更新');

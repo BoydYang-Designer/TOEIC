@@ -1,0 +1,100 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "disagree and commmit",
+      "type": "phrase",
+      "cefr": "B2+",
+      "zh": "保留異議但全力執行（先表達不同意見，決定後就全力支持）",
+      "en": "to say you do not agree, but then fully support the final decision",
+      "note": "商務與管理情境常見的說法：在討論階段可以坦白反對，但決定一旦做出，大家就要全力配合執行，不再扯後腿。常出現在會議、專案管理與團隊文化的說明裡，語氣專業、偏正面。",
+      "pattern": "I disagree with + N, but I will commit to + N／V-ing",
+      "grammar_note": "disagree 是不及物動詞，with 接人或想法，on／about 接議題：\n✓ I disagree with the plan.\n✓ We disagree on the budget.\n✗ I disagree the plan.（disagree 後面要加介系詞）\n\ncommit to 的 to 是介系詞，後面接名詞或 V-ing：\n✓ We commit to finishing the project on time.\n✗ We commit to finish the project on time.（to 後面不接原形動詞）",
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "I disagree with the schedule, but I will commit once we decide.",
+          "zh": "我不同意這個時程，但一旦決定了我就會全力配合。"
+        },
+        {
+          "tag": "專案管理",
+          "en": "Our team follows a disagree and commit rule on tight deadlines.",
+          "zh": "遇到緊迫的期限時，我們團隊遵守「保留異議、全力執行」的原則。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "I still have concerns, but I will disagree and commit on this.",
+          "zh": "我仍有疑慮，但在這件事上我會保留意見並全力支持。"
+        },
+        {
+          "tag": "團隊文化",
+          "en": "Good managers ask staff to speak up first, then disagree and commit.",
+          "zh": "好的主管會先請員工說出意見，之後再要求大家保留異議並全力執行。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "get on board",
+          "diff": "get on board 是「加入、支持」，不一定帶有先前反對的意思；disagree and commit 強調先反對、後支持。",
+          "zh": "加入支持、同意配合",
+          "cefr": "B2",
+          "example": {
+            "en": "Once the plan is approved, everyone needs to get on board.",
+            "zh": "計畫一經核准，每個人都必須配合支持。"
+          }
+        },
+        {
+          "phrase": "go along with",
+          "diff": "go along with 只表示接受或照做，語氣較被動；disagree and commit 要求全力投入。",
+          "zh": "接受、順從",
+          "cefr": "B1+",
+          "example": {
+            "en": "I did not like the idea, but I will go along with it.",
+            "zh": "我不喜歡這個想法，但我會照做。"
+          }
+        },
+        {
+          "phrase": "stand behind",
+          "diff": "stand behind 指公開支持某個決定或人，不一定先有反對意見。",
+          "zh": "支持、為…背書",
+          "cefr": "B1+",
+          "example": {
+            "en": "The manager promised to stand behind the team's final decision.",
+            "zh": "經理承諾會支持團隊的最終決定。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "word": "compromise",
+          "ipa": "/ˈkɑːmprəmaɪz/",
+          "diff": "compromise 是雙方各退一步；disagree and commit 是自己的意見不變，但仍全力執行決定。",
+          "kind": [
+            "meaning"
+          ],
+          "zh": "妥協、讓步",
+          "cefr": "B2",
+          "example": {
+            "en": "Both teams agreed to compromise on the launch date.",
+            "zh": "兩個團隊同意在上市日期上各退一步。"
+          }
+        },
+        {
+          "phrase": "agree to disagree",
+          "diff": "agree to disagree 是承認彼此看法不同就停止爭論，不要求其中一方配合；disagree and commit 則要全力執行。",
+          "zh": "同意彼此意見不同",
+          "kind": [
+            "meaning",
+            "antonym"
+          ],
+          "cefr": "B2",
+          "example": {
+            "en": "We could not agree, so we agreed to disagree and moved on.",
+            "zh": "我們無法達成共識，只好各自保留意見，繼續往前。"
+          }
+        }
+      ]
+    }
+  ]
+}
