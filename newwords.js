@@ -321,6 +321,29 @@ function nwMic(id, lang, btnEl) { // 再按一次＝停止
 }
 function nwPickAlt(w) { const el = document.getElementById('nw-w'); if (!el) return; el.value = w; const a = document.getElementById('nw-alt'); if (a) a.innerHTML = ''; nwDraftSync(); nwHint(); }
 
+/* ---------- 依「網頁移除清單」removed_words.json 清掉這個瀏覽器裡打錯的字 ----------
+   清單由 remove_extra.py（刪除錯誤詳解）產生：{ v:1, items:[{ text, at }] }，放在 daily.json 旁邊。
+   只移除「文字完全相同（忽略大小寫與多餘空白）」且建立時間 ≤ at 的新單字與入庫項目（相近的字不動）；
+   之後你再重新加入同一個字（建立時間晚於 at）不會被誤刪。每次進頁面、切回分頁都比對一次（檔案很小；雲端同步把舊資料帶回來時也會再清掉）。 */
+let NW_SW_T = 0;
+async function nwSweep() {
+  if (Date.now() - NW_SW_T < 3000) return; NW_SW_T = Date.now();
+  let j = null; try { const r = await fetch('removed_words.json', { cache: 'no-store' }); if (!r.ok) return; j = await r.json(); } catch (e) { return; }
+  const L = j && Array.isArray(j.items) ? j.items : []; if (!L.length) return;
+  const nz = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '), rm = new Map(L.filter(o => o && o.text).map(o => [nz(o.text), +o.at || 0]));
+  const hit = (text, born) => { const at = rm.get(nz(text)); return at !== undefined && (+born || 0) <= at; };
+  const all = nwList(), keep = all.filter(n => !hit(n.text, n.created)), a = all.length - keep.length;
+  if (a) { NW = keep; nwSave(); }
+  let b = 0;
+  if (typeof S === 'object' && S && Array.isArray(S.marks)) { const k2 = S.marks.filter(m => !(m && hit(m.text, m.created || m.t))); b = S.marks.length - k2.length; if (b) { S.marks = k2; if (typeof save === 'function') save(); } }
+  if (a || b) {
+    if (typeof dnToast === 'function') dnToast('已依移除清單清掉 ' + a + ' 個新單字、' + b + ' 筆入庫項目');
+    if (typeof render === 'function' && typeof DATA !== 'undefined' && DATA.length) render();
+  }
+}
+window.addEventListener('load', () => { setTimeout(nwSweep, 1500); setTimeout(nwSweep, 7000); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) nwSweep(); });
+
 /* ---------- 新增／編輯／移除 ---------- */
 DN.nwDraft = DN.nwDraft || { w: '', n: '' }; DN.nwTab = DN.nwTab || 'all';
 function nwDraftSync() { const w = document.getElementById('nw-w'), n = document.getElementById('nw-n'); if (w) DN.nwDraft.w = w.value; if (n) DN.nwDraft.n = n.value; }

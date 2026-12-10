@@ -9,6 +9,8 @@ remove_extra.py — 從 daily.json 的 extra_vocab 移除指定單字／片語�
          「完全相同」＝你輸入的那個字（預設只移除這些）
          「相近」    ＝單複數或原形相同的字（例如輸入 apples 時的 apple），要不要一起刪由你選編號
     3. 確認後才會移除，並先自動備份 daily.json
+    4. 最後會問要不要一併處理：① vocab_tags.json 裡這個字的分類 ② 網頁「新單字」「入庫彙整」裡的同一個字（預設＝是）
+       daily.json 裡找不到、但還躺在網頁新單字裡的錯字，也可以用同一個流程清掉（輸入字 → 問要不要加入網頁移除清單）
 
     例：apple 已入庫，後來又遇到 apples，只想刪 apples
         → 輸入 apples → 直接按 Enter（只移除「完全相同」的 apples，apple 不會動）
@@ -17,9 +19,12 @@ remove_extra.py — 從 daily.json 的 extra_vocab 移除指定單字／片語�
     python remove_extra.py apples            預覽（只列出，不改檔）
     python remove_extra.py apples --apply    只移除「完全相同」的項目（會先備份）
     加 --delete-audio 一併刪除這個詞專屬的 mp3；--json 路徑、--root 路徑 可指定位置
+    加 --web 一併處理 vocab_tags.json 的分類與網頁移除清單（要搭配 --apply 才會真的寫入；daily.json 裡找不到這個字時也能用）
 
 注意：
-    · 這支程式只處理 daily.json（和音檔）。網頁裡的「入庫彙整」「新單字」是存在瀏覽器裡的，要到網頁刪。
+    · 網頁裡的「新單字」「入庫彙整」是存在瀏覽器裡的，Python 碰不到。所以本程式會寫一份「網頁移除清單」removed_words.json（放在 daily.json 旁邊）：
+      上傳後，網頁載入時會依清單自動移除這個瀏覽器裡「文字完全相同」的新單字與入庫項目（相近的字不動；移除之後才重新加入的同一個字不會被誤刪）。
+      需要搭配更新後的 newwords.js。要換瀏覽器／手機也生效，只要那台開啟網頁一次即可。
     · 輸入的字只出現在別的字的「屈折變化／衍生字」裡時，那是別的字詳解的一部分，這裡只提示、不會動。
 """
 import argparse, glob, json, os, re, shutil, sys, time
@@ -137,6 +142,78 @@ def other_json_mentions(root, jp, texts):
     return res
 
 
+WEB_FILE = 'removed_words.json'
+TAGS_FILE = 'vocab_tags.json'
+
+
+def web_record(root, texts):
+    """寫入「網頁移除清單」removed_words.json。網頁載入時依這份清單，移除這個瀏覽器裡「文字完全相同」的新單字與入庫項目。
+    每筆帶時間 at（毫秒）：只移除建立時間早於 at 的項目，所以之後你重新加入同一個字不會被誤刪。最多保留最近 300 筆。"""
+    p = os.path.join(root, WEB_FILE)
+    cur = []
+    if os.path.isfile(p):
+        try:
+            j = json.loads(open(p, encoding='utf-8-sig').read())
+            cur = [o for o in ((j.get('items') if isinstance(j, dict) else j) or []) if isinstance(o, dict) and o.get('text')]
+        except Exception:
+            cur = []
+    now = int(time.time() * 1000)
+    words = sorted({norm(t) for t in texts if norm(t)})
+    cur = [o for o in cur if norm(o.get('text')) not in set(words)] + [{'text': w, 'at': now} for w in words]
+    tmp = p + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump({'v': 1, 'items': cur[-300:]}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    os.replace(tmp, p)
+    return len(words), p
+
+
+def tag_hits(root, texts):
+    """vocab_tags.json 裡「文字完全相同」的分類項目。回傳 (路徑, 資料, 命中的項目)；沒有這個檔或讀不了就回傳空。"""
+    p = os.path.join(root, TAGS_FILE)
+    if not os.path.isfile(p):
+        return p, None, []
+    try:
+        data = json.loads(open(p, encoding='utf-8-sig').read())
+    except Exception:
+        return p, None, []
+    items = data.get('items') if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return p, None, []
+    want = {norm(t) for t in texts}
+    return p, data, [x for x in items if isinstance(x, dict) and norm(x.get('word')) in want]
+
+
+def tag_remove(p, data, hits):
+    bak = '%s.bak-%s' % (p, time.strftime('%Y%m%d-%H%M%S'))
+    shutil.copy2(p, bak)
+    ids = {id(x) for x in hits}
+    data['items'] = [x for x in data['items'] if id(x) not in ids]
+    tmp = p + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+    os.replace(tmp, p)
+    return os.path.basename(bak)
+
+
+def web_step(root, texts, only_web=False, auto=False):
+    """收尾：① 移除 vocab_tags.json 裡這些字的分類 ② 寫入網頁移除清單。auto=True（命令列 --web --apply）不再詢問。"""
+    p, data, hits = tag_hits(root, texts)
+    if hits:
+        print('\n-- vocab_tags.json 裡有這些字的分類 --')
+        for x in hits:
+            print('  %s  %s' % (x.get('word'), x.get('topic')))
+        if auto or ask('一併從 vocab_tags.json 移除這些分類嗎？（Enter＝是，n＝否）：').lower() != 'n':
+            print('[完成] 已移除 %d 筆分類；備份：%s' % (len(hits), tag_remove(p, data, hits)))
+    q = ('daily.json 裡沒有，但它可能還在網頁的「新單字」或「入庫彙整」裡。要加入網頁移除清單嗎？（Enter＝是，n＝略過）：' if only_web
+         else '要一併從網頁的「新單字」「入庫彙整」移除嗎？（Enter＝是，n＝否）：')
+    if auto or ask(q).lower() != 'n':
+        n, wp = web_record(root, texts)
+        print('[完成] 已寫入網頁移除清單（%d 個字）：%s' % (n, os.path.basename(wp)))
+        print('       請把 %s 一起上傳；網頁重新整理後會自動移除「文字完全相同」的新單字與入庫項目。' % WEB_FILE)
+
+
 def load(jp):
     if not os.path.isfile(jp):
         raise SystemExit('找不到 %s\n請把這個程式放在 daily.json 同一個資料夾再執行。' % jp)
@@ -225,6 +302,7 @@ def interactive():
             print('找不到「%s」的詳解。' % target)
             for cont, e, blk in mention:
                 print('（提示）它只出現在「%s」(%s) 詳解的%s裡，那不是獨立的一筆，這裡無法單獨移除。' % (etext(e), where(cont), '屈折變化' if blk == 'forms' else '衍生字'))
+            web_step(here, [target], only_web=True)
             print()
             continue
         print('找到下面這些詳解：')
@@ -255,7 +333,8 @@ def interactive():
             for p in aud:
                 os.remove(p)
             print('[完成] 已刪除 %d 個音檔' % len(aud))
-        print('（全部做完後：執行 Scan總表與音檔.py -> 上傳 -> 網頁強制重新整理；再到網頁「入庫彙整」「新單字」刪掉對應那筆。）\n')
+        web_step(here, [etext(e) for _, e in picked])
+        print('（全部做完後：執行 Scan總表與音檔.py -> 上傳（含 removed_words.json）-> 網頁強制重新整理。）\n')
 
 
 def cli():
@@ -265,6 +344,7 @@ def cli():
     ap.add_argument('--root', default=None)
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--delete-audio', action='store_true')
+    ap.add_argument('--web', action='store_true', help='一併處理 vocab_tags.json 的分類與網頁移除清單（需搭配 --apply 才會寫入）')
     a = ap.parse_args()
     root = a.root or os.path.dirname(os.path.abspath(a.json))
     target = norm(a.phrase)
@@ -273,12 +353,19 @@ def cli():
     print('目標：「%s」' % target)
     if not exact and not similar:
         print('找不到這個詞的詳解。')
+        if a.web:
+            if a.apply:
+                web_step(root, [target], auto=True)
+            else:
+                print('（預覽）加上 --apply 會把它加入網頁移除清單 %s，並移除 vocab_tags.json 裡的分類。）' % WEB_FILE)
         return
     show(exact, similar, mention, target)
     print('（命令列只移除「完全相同」的；要連相近的一起刪，請用雙擊／互動模式選編號。）')
     aud = report_extras(root, a.json, exact) if exact else []
     if not a.apply:
         print('\n這是預覽，沒有改任何檔案。確認無誤後加上 --apply 才會真的移除。')
+        if a.web:
+            print('（加了 --web：--apply 時還會一併移除 vocab_tags.json 裡的分類，並寫入網頁移除清單 %s。）' % WEB_FILE)
         return
     if not exact:
         print('\n沒有「完全相同」的項目，沒有改檔。')
@@ -289,6 +376,8 @@ def cli():
         for p in aud:
             os.remove(p)
         print('[完成] 已刪除 %d 個音檔' % len(aud))
+    if a.web:
+        web_step(root, [etext(e) for _, e in exact], auto=True)
 
 
 if __name__ == '__main__':
