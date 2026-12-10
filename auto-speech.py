@@ -25,7 +25,7 @@ auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾�
          詳解項目的檔名（不含文章 id，詳解搬到別篇或文章被刪都不會變孤兒；舊的 {文章id}-… 檔名請先用 migrate_vocab_names.py 轉換）：
           ‧ 跟著單字：{單字slug}{後綴}.mp3；‧ 跟著句子內容：入庫的整句與「所在句」＝{句子slug}.mp3（無後綴，同一句只錄一次）
           詳解項目的檔名後綴：（無）整句或所在句、_e 例句、_cp／_c 搭配與其例句、_f 屈折變化的字、_fx 屈折變化的例句、_m／_mx 相關字與例句、_cf 易混淆例句（易混淆的字本身走共用庫 words/）、
-          _sm／_sx 近義片語與例句、_en／_en2 英文解說、_pr 句子的同義改寫、_kw 句中值得注意的字、_d 衍生字、_pw／_p 多詞性的單字與例句、_hp／_hs 同字不同音（名詞／動詞念法不同）的專屬發音、_sw／_s 多義的單字與例句、_se 多義每個意思的英文解說
+          _sm／_sx 近義片語與例句、_en／_en2 英文解說、_pr 句子的同義改寫、_kw 句中值得注意的字、_d 衍生字、_pw／_p 多詞性的單字與例句、_hp／_hs 同字不同音（名詞／動詞念法不同）的專屬發音、_sw／_s 多義的單字與例句、_pe 多詞性每個詞性的英文解說、_se 多義每個意思的英文解說
          網頁「＋」追加的例句：用法底下的 extra_examples 檔名是「原例句後綴＋x＋第幾句」，例如 surcharge_p1x2.mp3（多詞性第 1 筆的第 2 句追加句）、
          _c{k}x{j} 搭配、_fx{k}x{j} 屈折變化、_mx{k}x{j} 相關字、_sx{k}x{j} 近義、_s{k}x{j} 多義；examples／paraphrase 直接接在陣列後面，沿用 _e{k}／_pr{k}
          ※ 單字類（單字本身、原形、屈折變化、同字族、相關字、搭配片語、多詞性／多義的單字）改放共用庫
@@ -164,7 +164,7 @@ MAKE_SIMILAR = True           # 近義片語（similar）：片語／單字本�
 MAKE_EN = True                # 英文解說（en）整句 _en.mp3（逐篇存放）
 MAKE_PARA = True              # 句子的同義改寫（paraphrase[].en）_pr{k}.mp3（逐篇存放）
 MAKE_KEYWORDS = True          # 句子詳解的「句中值得注意的字」（key_words[].w），走共用庫
-MAKE_POS = True               # 多詞性（pos_uses）：每個詞性的單字發音 _pw{k}.mp3 ＋ 例句 _p{k}.mp3
+MAKE_POS = True               # 多詞性（pos_uses）：每個詞性的單字發音 _pw{k}.mp3 ＋ 例句 _p{k}.mp3 ＋ 英文解說 _pe{k}.mp3
 MAKE_PHRASES = True           # 簡報常用句型（presentation_phrases[].phrase）整句 {句型slug}.mp3（放 vocab/，與網頁 speakPhrase 一致；省略號不念）
 MAKE_SENSE = True             # 多義（senses）：每個意思的單字發音 _sw{k}.mp3 ＋ 例句 _s{k}.mp3 ＋ 英文解說 _se{k}.mp3
 MAKE_HET = True               # 同字不同音（record 名詞／動詞念法不同）：pos_uses／senses 裡同一個字有 2 種以上不同音標時，每個項目另錄專屬音檔 _hp{k}／_hs{k}.mp3（念「帶詞性的小片語」：the record／to record／very alternate）；規則與網頁 hetero.js 一致
@@ -956,8 +956,8 @@ def plan_daily(root: Path):
                     en = (o.get("example") or {}).get("en") if isinstance(o.get("example"), dict) else None
                     if isinstance(en, str) and en.strip():
                         want.append((f"{base}_{esuf}{k}.mp3", en.strip()))
-                    if key == "senses" and isinstance(o.get("en"), str) and o["en"].strip():   # 多義每個意思的英文解說：檔名 _se{k}，與 notes.js 詳解頁標題區／多義區的 🔊 一致
-                        want.append((f"{base}_se{k}.mp3", o["en"].strip()))
+                    if isinstance(o.get("en"), str) and o["en"].strip():   # 每個詞性／意思的英文解說：檔名 _pe{k}／_se{k}，與 notes.js 詳解頁意思卡、詞性區、多義區的 🔊 一致
+                        want.append((f"{base}_{'pe' if key == 'pos_uses' else 'se'}{k}.mp3", o["en"].strip()))
             if MAKE_HET and e["type"] == "word":   # 同字不同音：每個詞性／意思各錄一個「帶詞性的小片語」，檔名 {字}_hp{k}（pos_uses 第 k 筆）／{字}_hs{k}（senses 第 k 筆），與網頁 hetero.js 的 🔊 一致
                 for (hk, hi), say in het_items(e).items():
                     want.append((f"{base}_{'hp' if hk == 'pos_uses' else 'hs'}{hi + 1}.mp3", say))

@@ -410,7 +410,7 @@ function vplay(qid, text, suf, fallback) {
    並找出這個字名下「現在詳解已經用不到」的舊 mp3（孤兒），方便手動試聽、刪除後重錄。
    檔名規則直接共用 vplay 的 dnAuFiles（改一處就好，不會和實際播放不同步）。 */
 const DN_AUSUF = { '': '單字本身', _lm: '原形', _ctx: '所在句', _en: '英文解說', _e: '例句', _c: '搭配例句', _cp: '搭配片語', _f: '屈折變化的字', _fx: '屈折變化例句',
-  _m: '相關字', _mx: '相關字例句', _d: '衍生字', _p: '詞性例句', _pw: '詞性單字', _dx: '同字族例句', _s: '多義例句', _se: '多義英文解說', _sw: '多義單字', _cf: '易混淆例句', _cw: '易混淆單字',
+  _m: '相關字', _mx: '相關字例句', _d: '衍生字', _p: '詞性例句', _pw: '詞性單字', _pe: '詞性英文解說', _dx: '同字族例句', _s: '多義例句', _se: '多義英文解說', _sw: '多義單字', _cf: '易混淆例句', _cw: '易混淆單字',
   _sm: '近義片語', _sx: '近義片語例句', _kw: '值得注意的字', _pr: '同義改寫' };
 function dnAuFiles(text, suf, fallback) { // vplay 與修復面板共用：回傳 { wf: words/ 的檔名（單字類才有）, nf: vocab/ 的檔名 }
   suf = suf || '';
@@ -432,8 +432,8 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
 }
 /* 孤兒檔判斷（與 auto-speech.py 的檔名規則一致）：檔名＝{單字slug}_{後綴}{第幾筆}[x{第幾句}].mp3
    後綴對應的詳解欄位見 DN_AU_FLD；「共用庫」那幾類現在放 words/，舊的 vocab/ 檔不會再被播放。 */
-const DN_AU_RE = /^(.*?)_(lm|en|cp|cf|cw|c|fx|f|mx|m|dx|d|pw|pr|p|sw|se|sm|sx|s|kw|hp|hs|e)(\d*)(?:x(\d+))?\.mp3$/;
-const DN_AU_FLD = { p: 'pos_uses', pw: 'pos_uses', hp: 'pos_uses', s: 'senses', sw: 'senses', se: 'senses', hs: 'senses', c: 'collocations', cp: 'collocations', cf: 'confusable', cw: 'confusable', f: 'forms', fx: 'forms', m: 'family', mx: 'family', d: 'derived', dx: 'derived', sm: 'similar', sx: 'similar', kw: 'key_words', pr: 'paraphrase', e: 'examples' };
+const DN_AU_RE = /^(.*?)_(lm|en|cp|cf|cw|c|fx|f|mx|m|dx|d|pw|pe|pr|p|sw|se|sm|sx|s|kw|hp|hs|e)(\d*)(?:x(\d+))?\.mp3$/;
+const DN_AU_FLD = { p: 'pos_uses', pw: 'pos_uses', pe: 'pos_uses', hp: 'pos_uses', s: 'senses', sw: 'senses', se: 'senses', hs: 'senses', c: 'collocations', cp: 'collocations', cf: 'confusable', cw: 'confusable', f: 'forms', fx: 'forms', m: 'family', mx: 'family', d: 'derived', dx: 'derived', sm: 'similar', sx: 'similar', kw: 'key_words', pr: 'paraphrase', e: 'examples' };
 const DN_AU_SHARED = new Set(['lm', 'pw', 'sw', 'cp', 'cw', 'f', 'm', 'd', 'sm', 'kw']); // 現在走共用庫 words/
 function dnAuWhy(m, e) { // 為什麼判成孤兒（給人核對用）
   const sfx = m[2], k = +m[3] || 0, j = +m[4] || 0, lab = dnAuLabel('_' + sfx + (m[3] || '') + (m[4] ? 'x' + m[4] : ''));
@@ -691,7 +691,7 @@ function dnOpenMark(id) { const m = dnMarks().find(q => q.id === id); if (!m) re
 /* ======================= 入庫彙整頁（含 AI 提示詞） ======================= */
 const dnChecked = m => DN.chk[m.id] !== undefined ? DN.chk[m.id] : (!dnMerged(m) || DN.mf === 'gap');
 /* ---------- 已寫回的詳解還缺什麼（可在提示詞區選擇補上）---------- */
-const dnFillKeys = { en: '英文解說', col: '搭配例句', forms: '屈折變化＋發音＋例句', fam: '相關字音標＋例句', deriv: '衍生字＋記憶連結', pos: '多詞性用法', sense: '多義', conf: '易混淆例句', sim: '近義片語例句', schunk: '句子：意群斷句', spara: '句子：同義改寫', spat: '句子：句型模板', skw: '句子：重點字詞', ckind: '易混淆分類', dex: '同字族例句', ipa: '單字音標（多義／易混淆／近義／搭配）' };
+const dnFillKeys = { en: '英文解說', col: '搭配例句', forms: '屈折變化＋發音＋例句', fam: '相關字音標＋例句', deriv: '衍生字＋記憶連結', pos: '多詞性用法＋英文解說', sense: '多義', conf: '易混淆例句', sim: '近義片語例句', schunk: '句子：意群斷句', spara: '句子：同義改寫', spat: '句子：句型模板', skw: '句子：重點字詞', ckind: '易混淆分類', dex: '同字族例句', ipa: '單字音標（多義／易混淆／近義／搭配）' };
 /* 易混淆分類 kind（confusable 每一筆的選填欄位，陣列、可複選）：spell 形似／sound 音似／meaning 義近／root 同字根／zhsame 中文同義／antonym 反義（意思相反，如 deposit／withdraw）。純粹可互換的同義說法放 similar，不放這裡 */
 const DN_KIND = { spell: '形似', sound: '音似', meaning: '義近', root: '同字根', zhsame: '中文同義', antonym: '反義' };
 const dnKindOk = c => !!c && typeof c === 'object' && dnArr(c.kind).length > 0 && dnArr(c.kind).every(k => DN_KIND[k]);
@@ -716,7 +716,7 @@ function dnGapsOf(m, force) { // force＝true：詳解頁單一字的維護用�
     const ms = dnArr(e.family); if (ms.length && !ms.every(f => f && typeof f === 'object' && f.ipa && f.example && f.example.en)) g.push('fam');
     const ds = e.derived; if (!Array.isArray(ds) || !ds.every(f => f && typeof f === 'object' && f.w && f.ipa && f.zh && f.link)) g.push('deriv'); // derived 是空陣列＝AI 已確認沒有常見衍生字，視為完整
     if (DN.fill.dex && dnArr(e.derived).length && !dnArr(e.derived).every(f => f && typeof f === 'object' && f.example && f.example.en)) g.push('dex'); // 同字族例句：預設不勾選（舊資料很多），在「補齊內容」勾選後才列入未完整
-    const pu = e.pos_uses; if (!Array.isArray(pu) || !pu.every(f => f && typeof f === 'object' && f.pos && f.ipa && f.zh && f.example && f.example.en)) g.push('pos'); // pos_uses／senses 空陣列＝AI 已確認只有單一詞性／單一意思，視為完整；舊詳解沒這兩欄＝缺
+    const pu = e.pos_uses; if (!Array.isArray(pu) || !pu.every(f => f && typeof f === 'object' && f.pos && f.ipa && f.zh && f.en && f.example && f.example.en)) g.push('pos'); // pos_uses／senses 空陣列＝AI 已確認只有單一詞性／單一意思，視為完整；舊詳解沒這兩欄＝缺
     const sn = e.senses; if (!Array.isArray(sn) || !sn.every(f => f && typeof f === 'object' && f.pos && f.zh && f.example && f.example.en)) g.push('sense');
   }
   if (m.type === 'word' || m.type === 'phrase') { // 易混淆：每一筆都要有例句；沒有易混淆項目（空陣列／沒欄位）不算缺
@@ -834,7 +834,7 @@ const DNF = {
   fam: '補齊 family（每一個都要有 ipa、pos、zh，以及至少 1 句 example）',
   deriv: '新增或補齊 derived（衍生字：同詞幹、由這個字加字首／字尾長出來的常見單字；每一筆都要有 w、ipa、pos、zh、link、example（en + zh））；其他欄位一律原樣保留',
   dex: '補齊 derived（同字族）每一筆的 example（en + zh，例句 8–15 字、商務情境、同程度，必須真的用到該衍生字本身）；每一筆原有的 w、ipa、pos、zh、link 一律逐字原樣保留，已有 example 的筆數也原樣保留；其他欄位一律原樣保留',
-  pos: '新增或補齊 pos_uses（多詞性：同一拼法的各種詞性用法，每一筆都要有 pos、ipa、zh、example；只有單一詞性就輸出空陣列 []）；其他欄位一律原樣保留',
+  pos: '新增或補齊 pos_uses（多詞性：同一拼法的各種詞性用法，每一筆都要有 pos、ipa、zh、en（簡單英文解釋該詞性的意思）、example；既有項目缺 en 的就在原位置補上；只有單一詞性就輸出空陣列 []）；其他欄位一律原樣保留',
   sense: '新增或補齊 senses（多義：同一詞性內的不同意思，每一筆都要有 pos、ipa（該詞性的美式音標）、zh、en、example；只有單一意思就輸出空陣列 []）；其他欄位一律原樣保留',
   conf: '補齊 confusable（易混淆）：每一筆都保留原有的 word（片語用 phrase）、diff 與 kind（沒有 kind 的請一併補上，值見下方 kind 說明），word 是單字（沒有空格）的要有 ipa（美式音標，片語不用），每一筆都要有 zh（該字／片語本身的簡短繁體中文意思，例如 in advance of →「在…之前」；沒有 zh 的請補上），並各加一句 example { en, zh }：例句必須真的用到該易混淆字、8–15 字、商務情境、同程度，且要讓人看得出它和本字的差異；缺的筆數也要補；其他欄位一律原樣保留',
   schunk: '補齊 chunks（意群斷句）：照原句順序切成 3–8 個意群，每筆 en（原文片段）＋ zh；所有 en 依序接起來必須剛好等於整句；其他欄位一律原樣保留',
@@ -999,7 +999,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '- 文法說明 grammar_note（單字、片語，選填）：只有當這個字或片語有學習者「真的容易用錯」的文法點時才寫；一旦要寫，就要寫清楚、可直接套用，一到三個文法點、繁體中文：先說規則，再用英文短例說明（可引用「所在句」，或用 ✗／✓ 對照錯誤與正確寫法，如「✗ look forward to meet → ✓ look forward to meeting」），必要時點出適用條件或為什麼會錯（例如 while + V-ing 要求主詞和主要子句相同）。【排版（網頁照行顯示，要好讀）】字串裡用 \\n 換行：每個文法點先寫一行規則（一句，以冒號或句號結尾）；接著每個英文例句各佔一行，✓ 開頭＝正確、✗ 開頭＝錯誤，英文例句後面用全形括號簡短說明原因；不同文法點之間空一行（\\n\\n）。不要把 ✓／✗ 例句和說明接在同一行。範例："while 引導的時間子句用現在式，不用 will：\\n✓ while Ms. Chen finishes her call\\n✗ while Ms. Chen will finish her call\\n\\nwhile + V-ing 只有主詞和主要子句相同時才能省略主詞：\\n✓ While waiting, you can read this.\\n✗ Please take a seat while finishing her call.（坐下的是 you，講電話的是 Ms. Chen）"。下列類型產生前請先逐一檢查有沒有文法點，有就一定要寫：連接詞（後面接子句或 V-ing、能不能省略主詞）、介系詞（後面接名詞或 V-ing）、助動詞、後面固定接 to V／V-ing／that 子句的動詞、可數與不可數、被動或使役句型、時態限制（如時間子句用現在式代替未來式）、介系詞選擇。沒有特別的文法點就整個省略這個欄位，不要為了湊數寫「這是個及物動詞」這類空話；也不要和 note、pattern、confusable 的 usage 重複同一件事（例如 confusable 的 usage 已說明 during 和 while 的詞性差異，grammar_note 就要寫另一個文法點）。',
     '- 相關字 family（單字，語意相近或常一起考的字，例：invoice → bill、receipt；不是同詞幹的字，同詞幹的放 derived）最多 4 個；每個都要有 ipa、pos、zh，以及至少 1 句例句 example（en + zh）。',
     '- 衍生字 derived（單字，即「同字族 Word Family」，例：work → worker、workable）：列出與這個字「同一個詞幹」、直接衍生的常見單字，最多 6 個（通常 3–6 個；真正常見的只有 1–2 個就只列那幾個，不要為了湊數硬找，也不要列不相關的字）（例如 invent → invention、inventor、inventive、inventory），只放同詞幹加字首／字尾長出來的字，不要擴及只是字根相同但拼法差很多的字（如 event、convenient）。由最基礎的字開始排。每一筆要有 w、ipa、pos、zh，以及 link（記憶連結）與 example（en + zh：例句 8–15 字、商務情境、同程度，必須真的用到這個衍生字本身）。link 用簡單直覺的繁體中文，說明「詞幹加什麼字尾，變成什麼意思」，並盡量連到我已知的單字（例：「invent + -or，做事的人，像 actor、visitor」）。這個字本身不要放進 derived；如果項目的 text 是變化形（如 updates、submitted），以原形（update、submit）為詞幹，原形本身也不要放進 derived；太罕見的字不要列（難度不必和文章相同，但要標 cefr）；單純的屈折變化（複數、第三人稱單數、過去式、-ing 分詞、比較級）已在 forms，不要放進 derived。worker、workable、submission 這類加字尾長出的字一律放 derived（forms 只放屈折變化）。若這個字真的沒有常見的衍生字，輸出 "derived": []（空陣列，這是唯一允許的空欄位），網頁會視為已確認、不再列入未完整。',
-    '- 多詞性 pos_uses（單字）：同一個拼法在多益常見的「不同詞性」用法（例：bill 是 n. 帳單、v. 開帳單；present 是 n.／v.／adj.；record、increase、order、issue 都是）。每個詞性一筆，包含這個字在本篇的詞性本身。每一筆要有 pos、ipa（不同詞性發音或重音不同時要分開寫，如 record n. /ˈrekɚd/、v. /rɪˈkɔːrd/）、zh（該詞性最常用的意思）、example（en + zh，8–15 字、商務情境、必須真的用該詞性）；本篇用到的那一筆加 "in_passage": true，並排在第一個，其餘依多益常見度排序。只列多益真的常見的詞性（通常 2–3 個）。不要與 forms 重複（複數、過去式等屈折變化放 forms，不是不同詞性）。如果這個字在多益只當一種詞性用，輸出 "pos_uses": []（空陣列，與 derived 相同，是允許的空欄位，網頁會視為已確認）。',
+    '- 多詞性 pos_uses（單字）：同一個拼法在多益常見的「不同詞性」用法（例：bill 是 n. 帳單、v. 開帳單；present 是 n.／v.／adj.；record、increase、order、issue 都是）。每個詞性一筆，包含這個字在本篇的詞性本身。每一筆要有 pos、ipa（不同詞性發音或重音不同時要分開寫，如 record n. /ˈrekɚd/、v. /rɪˈkɔːrd/）、zh（該詞性最常用的意思）、en（用同程度的簡單英文一句話解釋這個詞性的意思，每一筆都必填，名詞、動詞等都要有；不要用比該字更難的字）、example（en + zh，8–15 字、商務情境、必須真的用該詞性）；本篇用到的那一筆加 "in_passage": true，並排在第一個，其餘依多益常見度排序。只列多益真的常見的詞性（通常 2–3 個）。不要與 forms 重複（複數、過去式等屈折變化放 forms，不是不同詞性）。如果這個字在多益只當一種詞性用，輸出 "pos_uses": []（空陣列，與 derived 相同，是允許的空欄位，網頁會視為已確認）。',
     '- 多義 senses（單字）：同一個詞性裡「不同的意思」（例：bill 當 n. 時有「帳單」「法案」「紙鈔」；issue 當 n. 時有「議題」「發行期數」）。不同詞性的差異放 pos_uses，這裡只放「同詞性、不同意思」，兩邊不要重複列同一件事。最多 4 個，只列多益常見的；本篇用到的那個意思加 "in_passage": true 並排第一，其餘依多益常見度排序。每一筆要有 pos、ipa（該詞性的美式音標）、zh、en（同程度的簡單英文一句話）、example（en + zh，8–15 字、商務情境、必須真的用該意思），可加 distinguish 一句話說明和其他意思如何從情境分辨。如果這個字在多益只有一個常見意思，輸出 "senses": []（空陣列，網頁會視為已確認）。',
     '- 原形 lemma（單字）：如果項目的 text 是變化形（如 billed、updates、submitted、working），要多寫 "lemma": "原形"（bill、update、submit、work）；這時 pos_uses、senses、forms、derived 都以「原形」為準來寫（例：text 是 billed，就要寫 bill 當 n. 與 v. 的各種詞性、bill 的各個意思）；本篇文章實際用到的詞性或意思標 "in_passage": true（billed 在文章裡是動詞 → bill 的 v. 那一筆）。pos_uses 每一筆可選加 "w"（該筆的拼法，預設就是原形）：只有變化形本身另有常見的獨立詞性時才寫（例：interested 當形容詞 → "w": "interested"）。forms 列原形的屈折形，不含 text 本身與原形。text 本身就是原形時不要寫 lemma。',
     '',
@@ -1038,7 +1038,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '各 type 的欄位（範例只示範格式，內容請依實際項目寫）：',
     '▸ word（單字）',
     FENCE + 'json',
-    '{ "text": "invoice", "type": "word", "cefr": "B1", "ipa": "/ˈɪnvɔɪs/", "pos": "n.", "zh": "發票、請款單", "en": "a document that lists what was sold and how much to pay", "note": "…在這篇的用法…", "grammar_note": "（選填）容易用錯的文法點", "forms": [ { "w": "invoices", "label": "複數", "pos": "n.", "zh": "發票（複數）", "ipa": "/ˈɪnvɔɪsɪz/", "example": { "en": "…", "zh": "…" } }, { "w": "invoiced", "label": "過去式／過去分詞", "pos": "v.", "zh": "開立發票", "ipa": "/ˈɪnvɔɪst/", "example": { "en": "…", "zh": "…" } } ], "collocations": [ { "phrase": "send an invoice", "zh": "寄發票", "example": { "en": "…", "zh": "…" } }, { "phrase": "pay an invoice", "zh": "付發票款項", "example": { "en": "…", "zh": "…" } } ], "examples": [ { "tag": "情境", "en": "…", "zh": "…" } ], "confusable": [ { "word": "receipt", "ipa": "/rɪˈsiːt/", "diff": "…差異…", "zh": "收據", "kind": ["spell", "sound"], "usage": "（選填）用法／文法上的差異", "example": { "en": "…", "zh": "…" } } ], "similar": [ { "word": "bill", "ipa": "/bɪl/", "diff": "…差異…", "zh": "帳單", "example": { "en": "…", "zh": "…" } } ], "family": [ { "w": "bill", "pos": "n.", "zh": "帳單", "ipa": "/bɪl/", "example": { "en": "…", "zh": "…" } } ], "derived": [ { "w": "invoicing", "pos": "n.", "zh": "開立發票作業", "ipa": "/ˈɪnvɔɪsɪŋ/", "link": "invoice + -ing，把「開發票」這件事變成名詞", "example": { "en": "…", "zh": "…" } } ], "pos_uses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "v.", "ipa": "/ˈɪnvɔɪs/", "zh": "開發票給（某人）", "example": { "en": "…", "zh": "…" } } ], "senses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "（一筆）請款", "en": "…", "distinguish": "…", "example": { "en": "…", "zh": "…" } } ] }',
+    '{ "text": "invoice", "type": "word", "cefr": "B1", "ipa": "/ˈɪnvɔɪs/", "pos": "n.", "zh": "發票、請款單", "en": "a document that lists what was sold and how much to pay", "note": "…在這篇的用法…", "grammar_note": "（選填）容易用錯的文法點", "forms": [ { "w": "invoices", "label": "複數", "pos": "n.", "zh": "發票（複數）", "ipa": "/ˈɪnvɔɪsɪz/", "example": { "en": "…", "zh": "…" } }, { "w": "invoiced", "label": "過去式／過去分詞", "pos": "v.", "zh": "開立發票", "ipa": "/ˈɪnvɔɪst/", "example": { "en": "…", "zh": "…" } } ], "collocations": [ { "phrase": "send an invoice", "zh": "寄發票", "example": { "en": "…", "zh": "…" } }, { "phrase": "pay an invoice", "zh": "付發票款項", "example": { "en": "…", "zh": "…" } } ], "examples": [ { "tag": "情境", "en": "…", "zh": "…" } ], "confusable": [ { "word": "receipt", "ipa": "/rɪˈsiːt/", "diff": "…差異…", "zh": "收據", "kind": ["spell", "sound"], "usage": "（選填）用法／文法上的差異", "example": { "en": "…", "zh": "…" } } ], "similar": [ { "word": "bill", "ipa": "/bɪl/", "diff": "…差異…", "zh": "帳單", "example": { "en": "…", "zh": "…" } } ], "family": [ { "w": "bill", "pos": "n.", "zh": "帳單", "ipa": "/bɪl/", "example": { "en": "…", "zh": "…" } } ], "derived": [ { "w": "invoicing", "pos": "n.", "zh": "開立發票作業", "ipa": "/ˈɪnvɔɪsɪŋ/", "link": "invoice + -ing，把「開發票」這件事變成名詞", "example": { "en": "…", "zh": "…" } } ], "pos_uses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "v.", "ipa": "/ˈɪnvɔɪs/", "zh": "開發票給（某人）", "en": "…", "example": { "en": "…", "zh": "…" } } ], "senses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "（一筆）請款", "en": "…", "distinguish": "…", "example": { "en": "…", "zh": "…" } } ] }',
     FENCE,
     '▸ phrase（片語／搭配）',
     FENCE + 'json',
@@ -1049,7 +1049,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '{ "text": "（整句照抄）", "type": "sentence", "zh": "整句中文翻譯", "note": "（選填）這句在文章裡的語氣與用途", "chunks": [ { "en": "Please submit your report", "zh": "請提交你的報告" }, { "en": "by Friday", "zh": "在星期五之前" } ], "structure": "句型結構拆解，例如：Please + V（祈使）＋ by + 時間", "grammar": [ { "point": "by + 時間", "explain": "…" } ], "pattern": "Please + V + by + 時間", "paraphrase": [ { "en": "同義改寫（意思相同、換說法）", "zh": "…" } ], "examples": [ { "en": "同句型、換內容的例句", "zh": "…" } ], "key_words": [ { "w": "submit", "ipa": "/səbˈmɪt/", "pos": "v.", "zh": "提交" }, { "w": "no later than", "zh": "最遲在…之前" } ] }',
     FENCE,
     '單字／片語的例句數量依情境自行判斷（見「內容規則」）；句子的欄位與數量見「內容規則（句子）」。單字與片語詞條，以及 derived／family／confusable／similar／collocations 的每一筆物件，都要有 "cefr"（見「單字等級」規則；各範例省略）。',
-    '【輸出前自我檢查】（【只追加】的項目不適用）寫完先逐項確認，缺的補齊再輸出：① confusable、similar 的每一筆都有 zh 與 example（單字另有 ipa）；② collocations 的每一筆都有 zh 與 example；③ family 的每一筆都有 zh、ipa、example；derived 的每一筆都有 zh、ipa、link；④ pos_uses、senses 的每一筆都有 pos、ipa、zh、example；⑤ forms 的每一筆都有 ipa 與 example；⑥ 分類是否放對：forms 只放屈折變化（複數、過去式、-ing 等），加字尾或字首長出的字（如 submission）放 derived，family 只放不同詞幹的相關字，不要和 derived 重複（重整既有詳解時，不可為此刪除或移動既有項目，只在聊天裡說明，讓我自己處理）；⑦ collocations 的每一筆 zh 都帶【語域】，字面推不出意思的再加【非直覺】說明；⑧ 音標一致：短 e 一律寫 e（如 /send/、/ˈdedlaɪn/），不用 ɛ。',
+    '【輸出前自我檢查】（【只追加】的項目不適用）寫完先逐項確認，缺的補齊再輸出：① confusable、similar 的每一筆都有 zh 與 example（單字另有 ipa）；② collocations 的每一筆都有 zh 與 example；③ family 的每一筆都有 zh、ipa、example；derived 的每一筆都有 zh、ipa、link；④ pos_uses、senses 的每一筆都有 pos、ipa、zh、en（英文解釋）、example；⑤ forms 的每一筆都有 ipa 與 example；⑥ 分類是否放對：forms 只放屈折變化（複數、過去式、-ing 等），加字尾或字首長出的字（如 submission）放 derived，family 只放不同詞幹的相關字，不要和 derived 重複（重整既有詳解時，不可為此刪除或移動既有項目，只在聊天裡說明，讓我自己處理）；⑦ collocations 的每一筆 zh 都帶【語域】，字面推不出意思的再加【非直覺】說明；⑧ 音標一致：短 e 一律寫 e（如 /send/、/ˈdedlaɪn/），不用 ɛ。',
     ...(hasNw ? ['含「新單字備註」的項目，每一筆都要多加 "nw_done" 陣列（見「新單字備註」規則），格式例："nw_done": [ { "id": "n1abc", "result": "added" } ]。'] : [])
   ].join('\n');
 }
@@ -1415,7 +1415,7 @@ const DN_FIX = [
   ['conf', '易混淆 confusable', 'confusable：每一筆都要有 zh、kind、example（單字另有 ipa、cefr）；依 spell／sound／meaning／root／zhsame／antonym 六類重新比對有沒有漏掉的字（含反義字），漏的接在陣列最後面；usage 只在詞性或文法用法不同時才寫。', 'wp'],
   ['sim', '近義 similar', 'similar：每一筆都要有 zh、diff、example（單字另有 ipa、cefr）；不要和 confusable 重複；真的沒有就省略。', 'wp'],
   ['fam', '相關字／衍生字', 'family、derived：family 每一筆有 zh、ipa、example；derived 每一筆有 zh、ipa、link（記憶連結）與 example，只放同詞幹長出來的字，屈折變化不放這裡；要新增的接在陣列最後面。', 'w'],
-  ['pos', '多詞性／多義', 'pos_uses、senses：檢查有沒有漏掉多益常見的其他詞性或意思；每一筆都有 pos、ipa、zh、example（senses 另有 en），本篇用到的那一筆標 in_passage；要新增的接在陣列最後面。', 'w'],
+  ['pos', '多詞性／多義', 'pos_uses、senses：檢查有沒有漏掉多益常見的其他詞性或意思；每一筆都有 pos、ipa、zh、en（英文解釋）、example，本篇用到的那一筆標 in_passage；要新增的接在陣列最後面。', 'w'],
   ['szh', '整句翻譯', 'zh：整句繁體中文翻譯是否通順自然，指代（it、this、they）是否依文章判斷正確。', 's'],
   ['chunk', '意群斷句', 'chunks：3–8 個意群、每個 2–6 字，所有 en 依序接起來必須剛好等於整句，每一筆都有 zh。', 's'],
   ['struct', '句型結構／模板', 'structure、pattern：句型結構拆解是否正確；pattern 要是可重複使用的模板（可替換的部分用 V、N、時間 等標示）。', 's'],
@@ -1511,18 +1511,36 @@ function dnRenderDetail() {
   const list = (arr, fn) => arr.length ? `<ul class="space-y-1.5 text-sm">${arr.map(fn).join('')}</ul>` : '';
   if (typeof exCtx === 'function') exCtx(ex); // 「＋ 例句」只在有真正詳解（extra_vocab）時顯示
   const ex2 = dnArr(e.examples).map(o => typeof o === 'string' ? { en: o } : o);
-  // 其他意思（senses）：標題區主解釋（＝本篇用法）下面，列出同一個字的其他意思＋英文解說＋🔊（音檔 _se{k}）；資料不動，只改顯示
-  const snHead = (() => {
+  // 標題下方的「意思卡」（單字）：依詞性分組（名詞／動詞…），每個意思一列「🔊🎙 中文＋英文解說」；資料不動，只改顯示。
+  // 來源：主解釋（本篇用法）→ senses 的其他意思（音檔 _se{k}）→ pos_uses 裡「還沒出現過的詞性」（用該詞性的例句，音檔 _p{k}）
+  const posCard = (() => {
+    if (T !== 'word') return '';
+    const NAMES = { n: '名詞', v: '動詞', vt: '及物動詞', vi: '不及物動詞', adj: '形容詞', adv: '副詞', prep: '介系詞', conj: '連接詞', pron: '代名詞', det: '限定詞', int: '感嘆詞', interj: '感嘆詞', aux: '助動詞', modal: '情態動詞' };
+    const pk = p => String(p || '').toLowerCase().split(/[\/,、;；&]/)[0].replace(/[^a-z]/g, ''); // "n."／"N"／"n./v." 都歸到第一個詞性
+    const ik = s => String(s || '').replace(/[\/\[\]\s]/g, ''), groups = new Map();
+    const add = (pos, ipa, row) => { const k = pk(pos); if (!groups.has(k)) groups.set(k, { k, pos: pos || '', ipa: ipa || '', rows: [] }); groups.get(k).rows.push(row); };
+    const row = (spk, body) => `<div class="flex items-start gap-1.5 mt-2.5">${spk}<div class="flex-1 min-w-0${spk ? ' pt-1.5' : ''}">${body}</div></div>`;
+    const zhP = t => t ? `<p class="text-base font-semibold leading-snug">${esc(t)}</p>` : '';
+    const enRow = (zh, en, suf) => row(en ? dnSpk(xs, e, suf, en) : '', `${zhP(zh)}${en ? `<p class="text-sm text-slate-500 italic mt-0.5 leading-relaxed">${esc(en)}</p>` : ''}`);
     const all = dnArr(e.senses).map((o, i) => ({ o, i })).filter(r => r.o && typeof r.o === 'object' && r.o.zh);
-    if (T !== 'word' || all.length < 2) return '';
-    const mi = all.findIndex(r => r.o.in_passage), skip = mi >= 0 ? all[mi].i : all[0].i; // 主解釋＝本篇用到的那個意思；字庫沒有 in_passage 就視為第一筆
-    const rest = all.filter(r => r.i !== skip);
-    return rest.length ? `<div class="mt-2 space-y-1.5">${rest.map(r => `<div class="border-l-2 border-indigo-300 dark:border-indigo-700 pl-2"><p class="text-base font-semibold">${esc(r.o.zh)}${r.o.pos ? ` <span class="${dnChip}">${esc(r.o.pos)}</span>` : ''}</p>${r.o.en ? `<p class="text-sm text-slate-500 italic leading-relaxed">${esc(r.o.en)} ${dnSpk(xs, e, '_se' + (r.i + 1), r.o.en)}</p>` : ''}</div>`).join('')}</div>` : '';
+    const mi = all.findIndex(r => r.o.in_passage), main0 = all.length ? all[mi >= 0 ? mi : 0] : null; // 主解釋＝本篇用到的那個意思；字庫沒有 in_passage 就視為第一筆
+    if (e.zh || e.en) add(e.pos || (main0 && main0.o.pos), e.ipa, enRow(e.zh, e.en, '_en') + (e.en2 ? enRow('', e.en2, '_en2') : ''));
+    all.filter(r => r !== main0).forEach(r => add(r.o.pos, r.o.ipa, enRow(r.o.zh, r.o.en, '_se' + (r.i + 1))));
+    const seen = new Set(groups.keys());
+    dnArr(e.pos_uses).forEach((o, i) => {
+      if (!o || typeof o !== 'object' || !o.zh || !pk(o.pos) || seen.has(pk(o.pos))) return;
+      const ex1 = o.example && o.example.en ? o.example : null;
+      add(o.pos, o.ipa, enRow(o.zh, o.en, '_pe' + (i + 1)) + (ex1 ? row(dnSpk(xs, e, '_p' + (i + 1), ex1.en), `<div class="text-sm leading-relaxed">${dnExHtml(ex1)}</div>`) : ''));
+    });
+    if (!groups.size) return '';
+    const body = [...groups.values()].map(g => `<div class="py-3 first:pt-0 last:pb-0"><div class="flex flex-wrap items-center gap-2">${g.pos ? `<span class="text-xs font-bold rounded-md px-2 py-0.5 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(g.pos)}${NAMES[g.k] ? ` ${NAMES[g.k]}` : ''}</span>` : ''}${g.ipa && ik(g.ipa) !== ik(e.ipa) ? `<span class="text-sm text-slate-500">${esc(g.ipa)}</span>` : ''}</div>${g.rows.join('')}</div>`).join('');
+    return `<div class="${card} p-4 md:p-5 mb-3 divide-y divide-dashed divide-slate-200 dark:divide-slate-700">${body}</div>`;
   })();
   let h = `<header class="mb-4 flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="${dnChip} ${DNTC[T]}">${DNT[T]}</span><span class="text-xs text-slate-500">${isLib(x) ? 'TSL 字庫（通用詳解）' : `W${x.week} · D${x.day} ${esc(x.tag || '')}`}</span>${T === 'sentence' ? lvBadge(x) : (dnCefr(e).trim() || '<span class="text-[0.6875rem] text-slate-400" title="這個字還沒有自己的 CEFR 等級（到維護區請 AI 補評）">單字等級未標</span>')}</div>
     <h2 class="${T === 'sentence' ? 'text-lg leading-relaxed' : 'text-2xl'} font-bold mt-2 break-words">${esc(e.text)} <button onclick="vplay('${idOf(xs)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(e.text)}" data-vq="${idOf(x)}" data-vw="${esc(e.text)}" class="text-slate-400 hover:text-indigo-600 text-xl align-middle" aria-label="發音">🔊</button>${ex && typeof spBtn === 'function' ? spBtn(e) : ''}</h2>
-    ${e.ipa || e.pos ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa || '')} ${e.pos ? `<i>${esc(e.pos)}</i>` : ''}</p>` : ''}
-    ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en ? `<p class="text-sm text-slate-500 italic mt-1 leading-relaxed">${esc(e.en)} ${dnSpk(xs, e, '_en', e.en)}</p>` : ''}${e.en2 ? `<p class="text-sm text-slate-500 italic mt-1 leading-relaxed">${esc(e.en2)} ${dnSpk(xs, e, '_en2', e.en2)}</p>` : ''}${snHead}</div><div class="flex flex-col items-end gap-1.5 shrink-0">${dnBackBtn()}${dnTrailBackBtn()}</div></header>`;
+    ${posCard ? (e.ipa ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa)}</p>` : '') : `${e.ipa || e.pos ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa || '')} ${e.pos ? `<i>${esc(e.pos)}</i>` : ''}</p>` : ''}
+${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en ? `<p class="text-sm text-slate-500 italic mt-1 leading-relaxed">${esc(e.en)} ${dnSpk(xs, e, '_en', e.en)}</p>` : ''}${e.en2 ? `<p class="text-sm text-slate-500 italic mt-1 leading-relaxed">${esc(e.en2)} ${dnSpk(xs, e, '_en2', e.en2)}</p>` : ''}`}</div><div class="flex flex-col items-end gap-1.5 shrink-0">${dnBackBtn()}${dnTrailBackBtn()}</div></header>`;
+  h += posCard;
   if (ex && typeof spBanner === 'function') h += spBanner(e);
   if (!ex) {
     h += `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">這個項目還沒有補充詳解（${D.kind === 'pp' ? '目前只顯示句型卡的中文意思與用法' : D.base ? '目前只顯示核心單字卡的內容' : '待補'}）。${m ? '已在入庫，請到「📌 入庫彙整」複製 AI 提示詞，合併回 daily.json 後就會出現。' : isLib(x) ? '這個字還沒有出現在任何文章裡。按「複製 AI 提示詞」會順便把它加入入庫彙整；貼給 AI → 檔案存成 w0d1_extra.json → json_merge.py 合併 → 重新執行 Scan 腳本，這裡就會有通用詳解。' : '按下面的按鈕入庫，再到「📌 入庫彙整」產生 AI 提示詞。'}
@@ -1558,7 +1576,7 @@ function dnRenderDetail() {
   const inP = o => o.in_passage ? ` <span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">本篇用法</span>` : '';
   const lem = e.lemma && String(e.lemma).trim().toLowerCase() !== String(e.text).trim().toLowerCase() ? String(e.lemma).trim() : '';
   h += sec('原形', lem ? `<p class="text-sm flex items-center gap-2">${dnSpk(xs, e, '_lm', lem)}<b>${esc(lem)}</b><span class="text-slate-500">　${esc(e.text)} 是 ${esc(lem)} 的變化形；下面的詞性、多義、同字族都以 ${esc(lem)} 為準</span></p>` : '');
-  h += sec('詞性（Parts of Speech）', list(dnArr(e.pos_uses), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${dnSpk(xs, e, '_pw' + (i + 1), o.w || e.lemma || e.text, o.zh)}<div><div class="flex flex-wrap items-center gap-x-1.5"><b>${esc(o.w || e.lemma || e.text)}</b><span class="${dnChip}">${esc(o.pos || '')}</span> <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''}</span>　<b>${esc(o.zh || '')}</b>${inP(o)}</div></div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1">${dnSpk(xs, e, '_p' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'pos_uses', i, o)}</li>`));
+  h += sec('詞性（Parts of Speech）', list(dnArr(e.pos_uses), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${dnSpk(xs, e, '_pw' + (i + 1), o.w || e.lemma || e.text, o.zh)}<div><div class="flex flex-wrap items-center gap-x-1.5"><b>${esc(o.w || e.lemma || e.text)}</b><span class="${dnChip}">${esc(o.pos || '')}</span> <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''}</span>　<b>${esc(o.zh || '')}</b>${inP(o)}</div>${o.en ? `<p class="text-xs text-slate-500 italic mt-0.5">${esc(o.en)} ${dnSpk(xs, e, '_pe' + (i + 1), o.en)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1">${dnSpk(xs, e, '_p' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'pos_uses', i, o)}</li>`));
   h += sec('多義（Multiple Meanings）', list(dnArr(e.senses), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${dnSpk(xs, e, '_sw' + (i + 1), e.lemma || e.text, o.zh)}<div><div class="flex flex-wrap items-center gap-x-1.5"><b>${esc(e.lemma || e.text)}</b>${o.ipa ? ` <span class="text-slate-500">${esc(o.ipa)}</span>` : ''}<span class="${dnChip}">${esc(o.pos || '')}</span>　<b>${esc(o.zh || '')}</b>${inP(o)}</div>${o.en ? `<p class="text-xs text-slate-500 italic mt-0.5">${esc(o.en)} ${dnSpk(xs, e, '_se' + (i + 1), o.en)}</p>` : ''}${o.distinguish ? `<p class="text-xs text-slate-500 mt-0.5">${esc(o.distinguish)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1">${dnSpk(xs, e, '_s' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'senses', i, o)}</li>`));
   h += sec('屈折變化（Inflections）', list(dnArr(e.forms), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${o.w ? dnSpk(xs, e, '_f' + (i + 1), o.w, o.zh) : ''}<div><b>${esc(o.w || '')}</b>${o.label ? ` <span class="${dnChip}">${esc(o.label)}</span>` : ''} <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''} ${o.pos ? `<i>${esc(o.pos)}</i>` : ''}</span>${o.zh ? `　${esc(o.zh)}` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, '_fx' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'forms', i, o)}</li>`));
   h += sec('同字族（Word Family）', list(dnArr(e.derived), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${o.w ? dnSpk(xs, e, '_d' + (i + 1), o.w, o.zh) : ''}<div><b>${esc(o.w || '')}</b>${dnCefr(o)} <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''} ${o.pos ? `<i>${esc(o.pos)}</i>` : ''}</span>${o.zh ? `　${esc(o.zh)}` : ''}${o.link ? `<p class="text-xs text-slate-500 mt-0.5">${esc(o.link)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, '_dx' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'derived', i, o)}</li>`));
