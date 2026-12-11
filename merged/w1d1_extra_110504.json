@@ -1,0 +1,293 @@
+{
+ "week": 1,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "retail",
+   "type": "word",
+   "ipa": "/ˈriːteɪl/",
+   "pos": "adj.",
+   "zh": "零售的",
+   "en": "related to selling goods to customers in stores or online",
+   "note": "在 \"Mobile payments caused a revolution in the retail industry.\" 中，retail 放在 industry 前面修飾它，指「零售業」這個產業。語氣中性，是商業新聞與報告常見的產業說法。",
+   "grammar_note": "retail 當形容詞修飾名詞時，不加 s：\n✓ the retail industry\n✗ the retails industry\n\n表示「零售商」要用 retailer，不能只寫 retail：\n✓ a large retailer\n✗ a large retail",
+   "forms": [
+    {
+     "w": "retails",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "零售價為",
+     "ipa": "/ˈriːteɪlz/",
+     "example": {
+      "en": "This model retails for about two hundred dollars in most stores.",
+      "zh": "這個型號在大多數店裡零售價約兩百美元。"
+     }
+    },
+    {
+     "w": "retailed",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "零售價為（過去）",
+     "ipa": "/ˈriːteɪld/",
+     "example": {
+      "en": "The jacket retailed for eighty dollars last year.",
+      "zh": "這件外套去年的零售價是八十美元。"
+     }
+    },
+    {
+     "w": "retailing",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "零售",
+     "ipa": "/ˈriːteɪlɪŋ/",
+     "example": {
+      "en": "Our company is retailing its products through online stores.",
+      "zh": "我們公司正透過網路商店零售產品。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "retail price",
+     "ipa": "/ˈriːteɪl praɪs/",
+     "zh": "零售價【商業】",
+     "example": {
+      "en": "The retail price is higher than the wholesale price.",
+      "zh": "零售價比批發價高。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "retail store",
+     "ipa": "/ˈriːteɪl stɔːr/",
+     "zh": "零售店【商業】",
+     "example": {
+      "en": "The retail store opens at ten o'clock every morning.",
+      "zh": "這家零售店每天早上十點開門。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "retail sales",
+     "ipa": "/ˈriːteɪl seɪlz/",
+     "zh": "零售額【商業】",
+     "example": {
+      "en": "Retail sales rose by five percent in the last quarter.",
+      "zh": "上一季零售額成長了百分之五。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "retail therapy",
+     "ipa": "/ˈriːteɪl ˈθerəpi/",
+     "zh": "購物療法、買東西紓壓【口語・非直覺：therapy 是「療法」，但實際指用逛街購物讓心情變好，不是真的治療】",
+     "example": {
+      "en": "Many people enjoy retail therapy after a stressful week at work.",
+      "zh": "很多人在工作壓力大的一週後，喜歡靠購物紓壓。"
+     },
+     "cefr": "C1"
+    },
+    {
+     "phrase": "retail industry",
+     "ipa": "/ˈriːteɪl ˈɪndəstri/",
+     "zh": "零售業【商業】",
+     "example": {
+      "en": "She has worked in the retail industry for ten years.",
+      "zh": "她已經在零售業工作了十年。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "wholesale price",
+     "ipa": "/ˈhoʊlseɪl praɪs/",
+     "zh": "批發價【商業】",
+     "example": {
+      "en": "We negotiated a lower wholesale price for orders over one thousand units.",
+      "zh": "我們為超過一千件的訂單談到較低的批發價。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "retail outlet",
+     "ipa": "/ˈriːteɪl ˈaʊtlet/",
+     "zh": "零售門市、零售據點【商業】",
+     "example": {
+      "en": "The company plans to open ten new retail outlets this year.",
+      "zh": "公司計畫今年新開十家零售門市。"
+     },
+     "cefr": "B2+"
+    },
+    {
+     "phrase": "retail channel",
+     "ipa": "/ˈriːteɪl ˈtʃænəl/",
+     "zh": "零售通路【商業】",
+     "example": {
+      "en": "Online sales are now our fastest growing retail channel.",
+      "zh": "線上銷售是我們目前成長最快的零售通路。"
+     },
+     "cefr": "B2"
+    }
+   ],
+   "examples": [
+    {
+     "tag": "求職",
+     "en": "She has ten years of experience in retail management.",
+     "zh": "她有十年零售管理的經驗。"
+    },
+    {
+     "tag": "市場",
+     "en": "Retail shops are adding mobile payment to attract more customers.",
+     "zh": "零售店正加入行動支付以吸引更多顧客。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "retain",
+     "ipa": "/rɪˈteɪn/",
+     "diff": "retain 是「保留、留住」，拼法與發音都和 retail 很像。",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "We want to retain our best employees this year.",
+      "zh": "我們今年想留住最優秀的員工。"
+     },
+     "cefr": "C1",
+     "zh": "保留、留住"
+    },
+    {
+     "word": "wholesale",
+     "ipa": "/ˈhoʊlseɪl/",
+     "diff": "wholesale 是批發，和 retail 零售正好相反。",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "The store buys goods at wholesale prices from the factory.",
+      "zh": "這家店以批發價向工廠進貨。"
+     },
+     "cefr": "C1",
+     "zh": "批發的、批發"
+    }
+   ],
+   "family": [
+    {
+     "w": "customer",
+     "pos": "n.",
+     "zh": "顧客",
+     "ipa": "/ˈkʌstəmər/",
+     "example": {
+      "en": "Every customer received a coupon at the register.",
+      "zh": "每位顧客在結帳時都拿到一張優惠券。"
+     },
+     "cefr": "A2"
+    },
+    {
+     "w": "store",
+     "pos": "n.",
+     "zh": "商店",
+     "ipa": "/stɔːr/",
+     "example": {
+      "en": "The store will close early on Friday evening.",
+      "zh": "這家店星期五晚上會提早打烊。"
+     },
+     "cefr": "A1"
+    }
+   ],
+   "derived": [
+    {
+     "w": "retailer",
+     "pos": "n.",
+     "zh": "零售商",
+     "ipa": "/ˈriːteɪlər/",
+     "link": "retail + -er，做事的人，像 worker",
+     "example": {
+      "en": "The retailer offered a discount on all winter coats.",
+      "zh": "這家零售商提供所有冬季外套折扣。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "w": "retailing",
+     "pos": "n.",
+     "zh": "零售業",
+     "ipa": "/ˈriːteɪlɪŋ/",
+     "link": "retail + -ing，把這件事變成名詞，像 marketing",
+     "example": {
+      "en": "Online retailing has grown quickly in the past five years.",
+      "zh": "網路零售在過去五年快速成長。"
+     },
+     "cefr": "C1"
+    }
+   ],
+   "pos_uses": [
+    {
+     "pos": "adj.",
+     "ipa": "/ˈriːteɪl/",
+     "zh": "零售的",
+     "en": "related to selling goods to customers in stores or online",
+     "in_passage": true,
+     "example": {
+      "en": "The retail sector hired many extra workers for the holidays.",
+      "zh": "零售業為了假期僱用了許多額外的員工。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/ˈriːteɪl/",
+     "zh": "零售",
+     "en": "the selling of goods to customers, not to other businesses",
+     "example": {
+      "en": "The company sells its products at retail rather than wholesale.",
+      "zh": "這家公司以零售而非批發的方式銷售產品。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈriːteɪl/",
+     "zh": "零售價為",
+     "en": "to be sold to customers at a certain price",
+     "example": {
+      "en": "The new tablet will retail for four hundred dollars.",
+      "zh": "這款新平板的零售價會是四百美元。"
+     },
+     "extra_examples": [
+      {
+       "en": "These wireless headphones retail for about eighty dollars online.",
+       "zh": "這款無線耳機在網路上的零售價約為八十美元。"
+      }
+     ]
+    }
+   ],
+   "senses": [],
+   "ex_done": [
+    {
+     "id": "xmx1q2qz7jrw8",
+     "result": "added"
+    },
+    {
+     "id": "xmx1q3adfm6xv",
+     "result": "added"
+    },
+    {
+     "id": "xmx4h1z9zscm0",
+     "result": "added"
+    },
+    {
+     "id": "xmx4h2nq777ng",
+     "result": "added"
+    },
+    {
+     "id": "xmx4h35mfbcwp",
+     "result": "added"
+    },
+    {
+     "id": "xmx7aeh9yjl2v",
+     "result": "added"
+    }
+   ],
+   "cefr": "B2"
+  }
+ ]
+}

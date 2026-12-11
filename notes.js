@@ -1513,27 +1513,41 @@ function dnRenderDetail() {
   const ex2 = dnArr(e.examples).map(o => typeof o === 'string' ? { en: o } : o);
   // 標題下方的「意思卡」（單字）：依詞性分組（名詞／動詞…），每個意思一列「🔊🎙 中文＋英文解說」；資料不動，只改顯示。
   // 來源：主解釋（本篇用法）→ senses 的其他意思（音檔 _se{k}）→ pos_uses 裡「還沒出現過的詞性」（用該詞性的例句，音檔 _p{k}）
+  const posShown = new Set(); // 意思卡已經顯示的 pos_uses 筆數（下方「詞性」區塊只留沒顯示到的）
   const posCard = (() => {
     if (T !== 'word') return '';
     const NAMES = { n: '名詞', v: '動詞', vt: '及物動詞', vi: '不及物動詞', adj: '形容詞', adv: '副詞', prep: '介系詞', conj: '連接詞', pron: '代名詞', det: '限定詞', int: '感嘆詞', interj: '感嘆詞', aux: '助動詞', modal: '情態動詞' };
     const pk = p => String(p || '').toLowerCase().split(/[\/,、;；&]/)[0].replace(/[^a-z]/g, ''); // "n."／"N"／"n./v." 都歸到第一個詞性
     const ik = s => String(s || '').replace(/[\/\[\]\s]/g, ''), groups = new Map();
-    const add = (pos, ipa, row) => { const k = pk(pos); if (!groups.has(k)) groups.set(k, { k, pos: pos || '', ipa: ipa || '', rows: [] }); groups.get(k).rows.push(row); };
+    const zn = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+    const add = (pos, ipa, row, zh, ws, w) => { const k = pk(pos); if (!groups.has(k)) groups.set(k, { k, pos: pos || '', ipa: ipa || '', ws: ws || '', w: w || '', rows: [], zhs: new Set() }); const g = groups.get(k); g.rows.push(row); if (zh) g.zhs.add(zn(zh)); };
     const row = (spk, body) => `<div class="flex items-start gap-1.5 mt-2.5">${spk}<div class="flex-1 min-w-0${spk ? ' pt-1.5' : ''}">${body}</div></div>`;
     const zhP = t => t ? `<p class="text-base font-semibold leading-snug">${esc(t)}</p>` : '';
     const enRow = (zh, en, suf) => row(en ? dnSpk(xs, e, suf, en) : '', `${zhP(zh)}${en ? `<p class="text-sm text-slate-500 italic mt-0.5 leading-relaxed">${esc(en)}</p>` : ''}`);
     const all = dnArr(e.senses).map((o, i) => ({ o, i })).filter(r => r.o && typeof r.o === 'object' && r.o.zh);
     const mi = all.findIndex(r => r.o.in_passage), main0 = all.length ? all[mi >= 0 ? mi : 0] : null; // 主解釋＝本篇用到的那個意思；字庫沒有 in_passage 就視為第一筆
-    if (e.zh || e.en) add(e.pos || (main0 && main0.o.pos), e.ipa, enRow(e.zh, e.en, '_en') + (e.en2 ? enRow('', e.en2, '_en2') : ''));
-    all.filter(r => r !== main0).forEach(r => add(r.o.pos, r.o.ipa, enRow(r.o.zh, r.o.en, '_se' + (r.i + 1))));
-    const seen = new Set(groups.keys());
-    dnArr(e.pos_uses).forEach((o, i) => {
-      if (!o || typeof o !== 'object' || !o.zh || !pk(o.pos) || seen.has(pk(o.pos))) return;
-      const ex1 = o.example && o.example.en ? o.example : null;
-      add(o.pos, o.ipa, enRow(o.zh, o.en, '_pe' + (i + 1)) + (ex1 ? row(dnSpk(xs, e, '_p' + (i + 1), ex1.en), `<div class="text-sm leading-relaxed">${dnExHtml(ex1)}</div>`) : ''));
+    // pos_uses：各詞性的例句與「＋ 例句」都放在這張卡裡（下面不再另開重複的「詞性」區塊）
+    const pu = dnArr(e.pos_uses).map((o, i) => ({ o, i })).filter(r => r.o && typeof r.o === 'object' && r.o.zh && pk(r.o.pos));
+    const puTail = r => EXC ? dnArr(r.o.extra_examples).filter(x => x && x.en).map((x, j) => row(dnSpk(xs, e, '_p' + (r.i + 1) + 'x' + (j + 1), x.en), `<div class="text-sm leading-relaxed">${dnExHtml(x)}</div>`)).join('') + exPendHtml(EXC.text, 'pos_uses', exKeyOf('pos_uses', r.o), '') + exPlusHtml('pos_uses', r.i, '') : '';
+    const puRows = (r, full) => { // full＝中文＋英文解說＋例句；否則只放例句（中文與解說上面已經有了）
+      posShown.add(r.i);
+      const ex1 = r.o.example && r.o.example.en ? r.o.example : null;
+      return (full ? enRow(r.o.zh, r.o.en, '_pe' + (r.i + 1)) : '') + (ex1 ? row(dnSpk(xs, e, '_p' + (r.i + 1), ex1.en), `<div class="text-sm leading-relaxed">${dnExHtml(ex1)}</div>`) : '') + puTail(r);
+    };
+    if (e.zh || e.en) {
+      const mp = e.pos || (main0 && main0.o.pos), mk = pk(mp), cand = mk ? pu.filter(r => pk(r.o.pos) === mk) : [];
+      const hit = cand.find(r => r.o.in_passage) || cand.find(r => zn(r.o.zh) === zn(e.zh)) || cand[0]; // 主解釋的例句＝同詞性的 pos_uses（優先本篇用法）
+      add(mp, e.ipa, enRow(e.zh, e.en, '_en') + (e.en2 ? enRow('', e.en2, '_en2') : '') + (hit ? puRows(hit, false) : ''), e.zh, '', e.text);
+    }
+    all.filter(r => r !== main0).forEach(r => add(r.o.pos, r.o.ipa, enRow(r.o.zh, r.o.en, '_se' + (r.i + 1)), r.o.zh, '_sw' + (r.i + 1), e.lemma || e.text));
+    pu.filter(r => !posShown.has(r.i)).forEach(r => {
+      const g = groups.get(pk(r.o.pos));
+      if (!g) add(r.o.pos, r.o.ipa, puRows(r, true), r.o.zh, '_pw' + (r.i + 1), r.o.w || e.lemma || e.text);
+      else g.rows.push(puRows(r, !g.zhs.has(zn(r.o.zh)))); // 同詞性、不同中文意思才另列一行
     });
     if (!groups.size) return '';
-    const body = [...groups.values()].map(g => `<div class="py-3 first:pt-0 last:pb-0"><div class="flex flex-wrap items-center gap-2">${g.pos ? `<span class="text-xs font-bold rounded-md px-2 py-0.5 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(g.pos)}${NAMES[g.k] ? ` ${NAMES[g.k]}` : ''}</span>` : ''}${g.ipa && ik(g.ipa) !== ik(e.ipa) ? `<span class="text-sm text-slate-500">${esc(g.ipa)}</span>` : ''}</div>${g.rows.join('')}</div>`).join('');
+    const showPr = new Set([...groups.values()].map(g => ik(g.ipa)).filter(Boolean)).size > 1; // 各詞性發音全都一樣就不顯示；只要有一個不同，每個詞性都顯示單字＋音標＋發音
+    const body = [...groups.values()].map(g => `<div class="py-3 first:pt-0 last:pb-0"><div class="flex flex-wrap items-center gap-2">${showPr ? `${g.w ? dnSpk(xs, e, g.ws, g.w, '') : ''}${g.w ? `<b class="text-sm">${esc(g.w)}</b>` : ''}${g.ipa ? `<span class="text-sm text-slate-500">${esc(g.ipa)}</span>` : ''}` : ''}${g.pos ? `<span class="text-xs font-bold rounded-md px-2 py-0.5 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(g.pos)}${NAMES[g.k] ? ` ${NAMES[g.k]}` : ''}</span>` : ''}</div>${g.rows.join('')}</div>`).join('');
     return `<div class="${card} p-4 md:p-5 mb-3 divide-y divide-dashed divide-slate-200 dark:divide-slate-700">${body}</div>`;
   })();
   let h = `<header class="mb-4 flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="${dnChip} ${DNTC[T]}">${DNT[T]}</span><span class="text-xs text-slate-500">${isLib(x) ? 'TSL 字庫（通用詳解）' : `W${x.week} · D${x.day} ${esc(x.tag || '')}`}</span>${T === 'sentence' ? lvBadge(x) : (dnCefr(e).trim() || '<span class="text-[0.6875rem] text-slate-400" title="這個字還沒有自己的 CEFR 等級（到維護區請 AI 補評）">單字等級未標</span>')}</div>
@@ -1576,7 +1590,8 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en 
   const inP = o => o.in_passage ? ` <span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">本篇用法</span>` : '';
   const lem = e.lemma && String(e.lemma).trim().toLowerCase() !== String(e.text).trim().toLowerCase() ? String(e.lemma).trim() : '';
   h += sec('原形', lem ? `<p class="text-sm flex items-center gap-2">${dnSpk(xs, e, '_lm', lem)}<b>${esc(lem)}</b><span class="text-slate-500">　${esc(e.text)} 是 ${esc(lem)} 的變化形；下面的詞性、多義、同字族都以 ${esc(lem)} 為準</span></p>` : '');
-  h += sec('詞性（Parts of Speech）', list(dnArr(e.pos_uses), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${dnSpk(xs, e, '_pw' + (i + 1), o.w || e.lemma || e.text, o.zh)}<div><div class="flex flex-wrap items-center gap-x-1.5"><b>${esc(o.w || e.lemma || e.text)}</b><span class="${dnChip}">${esc(o.pos || '')}</span> <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''}</span>　<b>${esc(o.zh || '')}</b>${inP(o)}</div>${o.en ? `<p class="text-xs text-slate-500 italic mt-0.5">${esc(o.en)} ${dnSpk(xs, e, '_pe' + (i + 1), o.en)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1">${dnSpk(xs, e, '_p' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'pos_uses', i, o)}</li>`));
+  const posRest = dnArr(e.pos_uses).map((o, i) => ({ o, i })).filter(r => !posShown.has(r.i)); // 意思卡已顯示的詞性不再重複；缺 zh／pos 的才留在這裡
+  h += sec('詞性（Parts of Speech）', list(posRest, ({ o, i }) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${dnSpk(xs, e, '_pw' + (i + 1), o.w || e.lemma || e.text, o.zh)}<div><div class="flex flex-wrap items-center gap-x-1.5"><b>${esc(o.w || e.lemma || e.text)}</b><span class="${dnChip}">${esc(o.pos || '')}</span> <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''}</span>　<b>${esc(o.zh || '')}</b>${inP(o)}</div>${o.en ? `<p class="text-xs text-slate-500 italic mt-0.5">${esc(o.en)} ${dnSpk(xs, e, '_pe' + (i + 1), o.en)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1">${dnSpk(xs, e, '_p' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'pos_uses', i, o)}</li>`));
   h += sec('多義（Multiple Meanings）', list(dnArr(e.senses), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${dnSpk(xs, e, '_sw' + (i + 1), e.lemma || e.text, o.zh)}<div><div class="flex flex-wrap items-center gap-x-1.5"><b>${esc(e.lemma || e.text)}</b>${o.ipa ? ` <span class="text-slate-500">${esc(o.ipa)}</span>` : ''}<span class="${dnChip}">${esc(o.pos || '')}</span>　<b>${esc(o.zh || '')}</b>${inP(o)}</div>${o.en ? `<p class="text-xs text-slate-500 italic mt-0.5">${esc(o.en)} ${dnSpk(xs, e, '_se' + (i + 1), o.en)}</p>` : ''}${o.distinguish ? `<p class="text-xs text-slate-500 mt-0.5">${esc(o.distinguish)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1">${dnSpk(xs, e, '_s' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'senses', i, o)}</li>`));
   h += sec('屈折變化（Inflections）', list(dnArr(e.forms), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${o.w ? dnSpk(xs, e, '_f' + (i + 1), o.w, o.zh) : ''}<div><b>${esc(o.w || '')}</b>${o.label ? ` <span class="${dnChip}">${esc(o.label)}</span>` : ''} <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''} ${o.pos ? `<i>${esc(o.pos)}</i>` : ''}</span>${o.zh ? `　${esc(o.zh)}` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, '_fx' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'forms', i, o)}</li>`));
   h += sec('同字族（Word Family）', list(dnArr(e.derived), (o, i) => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><div class="flex items-start gap-2">${o.w ? dnSpk(xs, e, '_d' + (i + 1), o.w, o.zh) : ''}<div><b>${esc(o.w || '')}</b>${dnCefr(o)} <span class="text-slate-500">${o.ipa ? esc(o.ipa) : ''} ${o.pos ? `<i>${esc(o.pos)}</i>` : ''}</span>${o.zh ? `　${esc(o.zh)}` : ''}${o.link ? `<p class="text-xs text-slate-500 mt-0.5">${esc(o.link)}</p>` : ''}</div></div>${o.example && o.example.en ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, '_dx' + (i + 1), o.example.en)}<div>${dnExHtml(o.example)}</div></div>` : ''}${exTail(xs, e, 'derived', i, o)}</li>`));
