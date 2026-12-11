@@ -1,0 +1,336 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "gallery",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ˈɡæləri/",
+      "pos": "n.",
+      "zh": "美術館、畫廊",
+      "en": "a place where people go to see art",
+      "note": "商務情境常見於展覽、客戶接待與活動場地，例如在 art gallery 舉辦開幕酒會；網站上的圖片集 (photo gallery) 也用這個字。",
+      "forms": [
+        {
+          "w": "galleries",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "美術館、畫廊（複數）",
+          "ipa": "/ˈɡæləriz/",
+          "example": { "en": "The city has three galleries near the main station.", "zh": "這座城市在主車站附近有三間畫廊。" }
+        }
+      ],
+      "collocations": [
+        { "phrase": "art gallery", "cefr": "B1", "zh": "美術館、畫廊【商業】", "example": { "en": "Our client hosted a small party at an art gallery.", "zh": "我們的客戶在一間畫廊舉辦了小型派對。" } },
+        { "phrase": "photo gallery", "cefr": "B1", "zh": "圖片集、相簿【商業】", "example": { "en": "Please add more product pictures to the photo gallery online.", "zh": "請在線上圖片集多加一些產品照片。" } },
+        { "phrase": "gallery opening", "cefr": "B2", "zh": "畫廊開幕活動【商業】", "example": { "en": "Mr. Lee invited us to the gallery opening on Friday.", "zh": "李先生邀請我們參加週五的畫廊開幕活動。" } },
+        { "phrase": "gallery space", "cefr": "B2", "zh": "展覽空間【商業】", "example": { "en": "The company rents gallery space for its new product shows.", "zh": "這家公司租用展覽空間舉辦新產品展示。" } },
+        { "phrase": "gallery owner", "cefr": "B1+", "zh": "畫廊老闆【商業】", "example": { "en": "The gallery owner offered us a discount on group tours.", "zh": "畫廊老闆給我們團體導覽的折扣。" } },
+        { "phrase": "public gallery", "cefr": "B2", "zh": "旁聽席【正式】", "example": { "en": "Reporters sat in the public gallery during the council meeting.", "zh": "市議會開會時，記者坐在旁聽席。" } },
+        { "phrase": "play to the gallery", "cefr": "C1", "zh": "譁眾取寵、迎合大眾【口語・非直覺：gallery 在此指劇院最便宜的高處樓座觀眾，字面是「對著樓座演戲」，實際是為了討好大眾而刻意做秀】", "example": { "en": "The manager was only playing to the gallery with that speech.", "zh": "經理那場演講只是在譁眾取寵。" } }
+      ],
+      "examples": [
+        { "tag": "活動", "en": "We will hold the product launch in the gallery downtown.", "zh": "我們將在市中心的畫廊舉辦新品發表會。" },
+        { "tag": "參觀", "en": "The gallery is open from ten to six every day.", "zh": "這間畫廊每天從十點開到六點。" },
+        { "tag": "網站", "en": "Click the gallery to see photos of our new office.", "zh": "點選圖片集就能看到我們新辦公室的照片。" },
+        { "tag": "劇院", "en": "Tickets for the upper gallery are cheaper than other seats.", "zh": "高處樓座的票比其他座位便宜。" }
+      ],
+      "confusable": [
+        { "word": "galley", "ipa": "/ˈɡæli/", "cefr": "C1", "diff": "galley 是船上或飛機上的廚房，gallery 多了一個 r，意思完全不同。", "zh": "（船上或飛機的）廚房", "kind": ["spell", "sound"], "example": { "en": "The cook prepared meals in the ship's galley every morning.", "zh": "廚師每天早上在船上的廚房準備餐點。" } },
+        { "word": "gallon", "ipa": "/ˈɡælən/", "cefr": "B1", "diff": "gallon 是容量單位「加侖」，前半拼法與 gallery 相同，容易看錯。", "zh": "加侖", "kind": ["spell"], "example": { "en": "The truck uses one gallon of fuel every ten miles.", "zh": "這輛卡車每跑十英里用掉一加侖的燃料。" } },
+        { "word": "museum", "ipa": "/mjuˈziːəm/", "cefr": "B1", "diff": "museum 以收藏與保存歷史或科學文物為主；gallery 多半展出藝術品，有些還能購買。", "zh": "博物館", "kind": ["meaning"], "example": { "en": "The museum keeps old tools from the early factory days.", "zh": "博物館保存著早期工廠時代的舊工具。" } }
+      ],
+      "similar": [
+        { "word": "showroom", "ipa": "/ˈʃoʊruːm/", "cefr": "B2", "diff": "showroom 展示可購買的商品（如汽車、家具），gallery 展示的主要是藝術品。", "zh": "展示間", "example": { "en": "Customers can test the new sofas in our showroom.", "zh": "顧客可以在我們的展示間試坐新沙發。" } },
+        { "phrase": "exhibition hall", "cefr": "B2", "diff": "exhibition hall 是辦商展的大型展場，gallery 通常規模較小、偏藝術。", "zh": "展覽廳", "example": { "en": "The trade show will take place in the exhibition hall.", "zh": "商展將在展覽廳舉行。" } }
+      ],
+      "family": [
+        { "w": "museum", "cefr": "B1", "pos": "n.", "zh": "博物館", "ipa": "/mjuˈziːəm/", "example": { "en": "The museum is closed on Mondays for cleaning.", "zh": "博物館星期一休館清潔。" } },
+        { "w": "exhibition", "cefr": "B1+", "pos": "n.", "zh": "展覽", "ipa": "/ˌeksɪˈbɪʃən/", "example": { "en": "The art exhibition attracted many visitors last week.", "zh": "這場藝術展上週吸引了許多訪客。" } },
+        { "w": "collection", "cefr": "B1", "pos": "n.", "zh": "收藏、系列", "ipa": "/kəˈlekʃən/", "example": { "en": "The gallery has a large collection of local paintings.", "zh": "這間畫廊收藏了大量本地畫作。" } },
+        { "w": "studio", "cefr": "B1", "pos": "n.", "zh": "工作室", "ipa": "/ˈstuːdioʊ/", "example": { "en": "The artist invited buyers to visit her studio.", "zh": "這位藝術家邀請買家參觀她的工作室。" } }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈɡæləri/", "zh": "美術館、畫廊", "en": "a room or building that shows art", "example": { "en": "The new gallery shows work by young local artists.", "zh": "這間新畫廊展出本地年輕藝術家的作品。" } },
+        { "pos": "n.", "ipa": "/ˈɡæləri/", "zh": "圖片集、相簿", "en": "a set of pictures shown together on a website", "distinguish": "句中出現 online、website、click 等字，就是這個意思。", "example": { "en": "Check the photo gallery for pictures of the event.", "zh": "請到圖片集看活動的照片。" } },
+        { "pos": "n.", "ipa": "/ˈɡæləri/", "zh": "（劇院的）高處樓座", "en": "the highest seats in a theater", "distinguish": "和 theater、seats、upper 等字一起出現時指樓座。", "example": { "en": "We bought cheap seats in the gallery for tonight's show.", "zh": "我們買了今晚演出高處樓座的便宜座位。" } }
+      ]
+    },
+    {
+      "text": "recovery",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/rɪˈkʌvəri/",
+      "pos": "n.",
+      "zh": "復原、恢復；找回",
+      "en": "the act of getting better or getting something back",
+      "note": "商業新聞與報告很常見：economic recovery（景氣復甦）、sales recovery、data recovery（資料救援）；也可用於傷病或災後恢復正常。",
+      "grammar_note": "表示「從…恢復」用 recovery from，表示「找回某物」用 recovery of：\n✓ recovery from the injury\n✗ recovery of the injury（of 接的是被找回的東西，不是病痛）\n\nrecovery of 後面接被找回的東西：\n✓ the recovery of lost data",
+      "forms": [
+        { "w": "recoveries", "label": "複數", "pos": "n.", "zh": "復原、復甦（複數）", "ipa": "/rɪˈkʌvəriz/", "example": { "en": "Strong recoveries in some regions helped our yearly results.", "zh": "部分地區的強勁復甦幫助了我們的年度業績。" } }
+      ],
+      "collocations": [
+        { "phrase": "economic recovery", "cefr": "B2", "zh": "景氣復甦【正式・商業】", "example": { "en": "Experts expect an economic recovery by the end of next year.", "zh": "專家預期景氣會在明年底前復甦。" } },
+        { "phrase": "full recovery", "cefr": "B2", "zh": "完全恢復【正式】", "example": { "en": "The factory made a full recovery after the flood.", "zh": "這間工廠在水災後完全恢復了運作。" } },
+        { "phrase": "make a recovery", "cefr": "B2", "zh": "恢復、好轉【正式】", "example": { "en": "Sales began to make a recovery in the third quarter.", "zh": "銷售額在第三季開始回升。" } },
+        { "phrase": "data recovery", "cefr": "B2", "zh": "資料救援【商業】", "example": { "en": "Our IT team offers data recovery after a system failure.", "zh": "系統故障後，我們的資訊團隊提供資料救援。" } },
+        { "phrase": "recovery plan", "cefr": "B2", "zh": "復原計畫【商業】", "example": { "en": "Please send me the recovery plan before the meeting starts.", "zh": "請在會議開始前把復原計畫寄給我。" } },
+        { "phrase": "recovery period", "cefr": "B2", "zh": "恢復期【商業】", "example": { "en": "The recovery period after the system update takes two hours.", "zh": "系統更新後的恢復期需要兩個小時。" } },
+        { "phrase": "on the road to recovery", "cefr": "B2", "zh": "正在復原中【口語】", "example": { "en": "After last year's losses, the firm is on the road to recovery.", "zh": "歷經去年的虧損，公司正在慢慢復原。" } },
+        { "phrase": "beyond recovery", "cefr": "C1", "zh": "無法挽回【正式・非直覺：recovery 在此是「挽回的可能」，beyond 是「超出」，字面是「超出復原的範圍」，實際是壞到救不回來】", "example": { "en": "The damaged equipment was beyond recovery, so we bought new machines.", "zh": "受損的設備已無法修復，所以我們買了新機器。" } }
+      ],
+      "examples": [
+        { "tag": "財經", "en": "The bank expects a slow recovery in the housing market.", "zh": "銀行預期房市會緩慢復甦。" },
+        { "tag": "資訊", "en": "The recovery of our lost files took three days.", "zh": "找回我們遺失的檔案花了三天。" },
+        { "tag": "人事", "en": "Ms. Park will return to work after a quick recovery.", "zh": "朴小姐快速康復後就會回來上班。" },
+        { "tag": "災後", "en": "Recovery after the storm will take several weeks.", "zh": "風暴過後的復原將需要數週。" }
+      ],
+      "confusable": [
+        { "word": "discovery", "ipa": "/dɪˈskʌvəri/", "cefr": "B1+", "diff": "discovery 是「發現」，recovery 是「恢復或找回」；字尾 -covery 相同，容易混淆。", "zh": "發現", "kind": ["spell", "sound"], "example": { "en": "The discovery of the error saved us a lot of money.", "zh": "發現這個錯誤替我們省下一大筆錢。" } },
+        { "word": "delivery", "ipa": "/dɪˈlɪvəri/", "cefr": "B1", "diff": "delivery 是「送貨、交付」，字尾 -very 與重音型態和 recovery 相近。", "zh": "送貨、交付", "kind": ["sound"], "example": { "en": "Delivery of the new desks will be on Monday.", "zh": "新辦公桌將在星期一送達。" } },
+        { "word": "downturn", "ipa": "/ˈdaʊntɜːrn/", "cefr": "C1", "diff": "downturn 是景氣下滑，正好與 recovery 相反，兩者常成對出現。", "zh": "（景氣）下滑", "kind": ["antonym"], "example": { "en": "The downturn forced many small firms to close last year.", "zh": "景氣下滑讓許多小公司去年被迫關門。" } }
+      ],
+      "similar": [
+        { "word": "rebound", "ipa": "/ˈriːbaʊnd/", "cefr": "C1", "diff": "rebound 強調跌深後的迅速反彈，常用於股價與銷售。", "zh": "反彈", "example": { "en": "Stock prices staged a quick rebound after the bad news.", "zh": "壞消息之後，股價迅速反彈。" } },
+        { "word": "turnaround", "ipa": "/ˈtɜːrnəraʊnd/", "cefr": "C1", "diff": "turnaround 指轉虧為盈的明顯逆轉，比 recovery 更強調大幅改變。", "zh": "轉機、轉虧為盈", "example": { "en": "The new CEO led a remarkable turnaround at the company.", "zh": "新任執行長帶領公司出現驚人的轉機。" } },
+        { "phrase": "bounce back", "cefr": "B2", "diff": "bounce back 是動詞片語，語氣較口語；recovery 是名詞。", "zh": "恢復、重振", "example": { "en": "We hope sales will bounce back after the holiday season.", "zh": "我們希望銷售額在假期過後能重新回升。" } }
+      ],
+      "family": [
+        { "w": "revival", "cefr": "C1", "pos": "n.", "zh": "復興、重振", "ipa": "/rɪˈvaɪvəl/", "example": { "en": "A revival of local tourism helped small hotels.", "zh": "本地觀光業的復興幫助了小型旅館。" } },
+        { "w": "retrieval", "cefr": "C1", "pos": "n.", "zh": "檢索、取回", "ipa": "/rɪˈtriːvəl/", "example": { "en": "Fast file retrieval is important for our legal team.", "zh": "快速檢索檔案對我們的法務團隊很重要。" } },
+        { "w": "improvement", "cefr": "B1", "pos": "n.", "zh": "改善", "ipa": "/ɪmˈpruːvmənt/", "example": { "en": "We saw a clear improvement in customer service scores.", "zh": "我們看到客服評分有明顯的改善。" } }
+      ],
+      "derived": [
+        { "w": "recover", "cefr": "B1+", "pos": "v.", "zh": "恢復；找回", "ipa": "/rɪˈkʌvər/", "link": "recover + -y，動詞變名詞，像 deliver → delivery、discover → discovery", "example": { "en": "We recovered most of the deleted files from the backup.", "zh": "我們從備份中找回了大部分被刪除的檔案。" } },
+        { "w": "recoverable", "cefr": "C1", "pos": "adj.", "zh": "可恢復的、可找回的", "ipa": "/rɪˈkʌvərəbəl/", "link": "recover + -able，「可被找回的」，像 payable、readable", "example": { "en": "Most of the lost data is still recoverable from backups.", "zh": "大部分遺失的資料仍可從備份中救回。" } }
+      ],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/rɪˈkʌvəri/", "zh": "復甦、回升", "en": "a return to a strong or normal condition", "example": { "en": "Retail sales showed a strong recovery this spring.", "zh": "零售銷售額今年春天出現強勁回升。" } },
+        { "pos": "n.", "ipa": "/rɪˈkʌvəri/", "zh": "康復", "en": "the process of getting well after being sick or hurt", "distinguish": "句中出現 injury、surgery、doctor 等字時，指身體康復。", "example": { "en": "His recovery from the injury took about two months.", "zh": "他從傷勢中康復大約花了兩個月。" } },
+        { "pos": "n.", "ipa": "/rɪˈkʌvəri/", "zh": "找回、追回", "en": "the act of getting back something that was lost", "distinguish": "後面常接 of + data、files、funds 等被找回的東西。", "example": { "en": "The recovery of the stolen funds took several months.", "zh": "追回被盜資金花了好幾個月。" } }
+      ]
+    },
+    {
+      "text": "exhibit signs of",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "顯現出…的跡象",
+      "en": "to show clear signs that something is true or is starting",
+      "note": "語氣較正式，常見於報告、新聞與業務說明，例如 exhibit signs of wear（出現磨損）、exhibit signs of recovery（出現復甦跡象）；口語常改說 show signs of。",
+      "pattern": "N + exhibit signs of + N / V-ing",
+      "grammar_note": "exhibit signs of 後面接名詞或 V-ing，介系詞 of 不能省略也不能換掉：\n✓ exhibit signs of wear\n✓ exhibit signs of improving\n✗ exhibit signs to wear（of 不可換成 to）\n✗ exhibit signs wear（少了 of）\n\n一般用複數 signs；只有單一跡象時才用 a sign of：\n✓ The market exhibits signs of growth.\n✓ This is a sign of growth.",
+      "examples": [
+        { "tag": "設備", "en": "The old printer began to exhibit signs of wear.", "zh": "那台舊印表機開始出現磨損的跡象。" },
+        { "tag": "財經", "en": "The housing market is exhibiting signs of recovery.", "zh": "房市正出現復甦的跡象。" },
+        { "tag": "人事", "en": "Several employees exhibited signs of stress during the busy season.", "zh": "旺季期間有幾位員工出現壓力過大的跡象。" },
+        { "tag": "品質", "en": "The batch exhibited signs of damage when it arrived.", "zh": "這批貨送到時有受損的跡象。" },
+        { "tag": "銷售", "en": "Our sales figures exhibit signs of steady growth this quarter.", "zh": "我們本季的銷售數字顯示出穩定成長的跡象。" }
+      ],
+      "similar": [
+        { "phrase": "show signs of", "cefr": "B1", "diff": "show signs of 較口語、最常用；exhibit 更正式，多用於書面報告。", "zh": "顯示出…的跡象", "example": { "en": "The new store is showing signs of success already.", "zh": "這家新店已經顯示出成功的跡象。" } },
+        { "phrase": "display signs of", "cefr": "B2", "diff": "display 也很正式，但更強調「明顯地、公開地」表現出來。", "zh": "明顯表現出…的跡象", "example": { "en": "The team displayed signs of fatigue near the deadline.", "zh": "截止日前，團隊出現了疲態。" } }
+      ],
+      "confusable": [
+        { "word": "inhibit", "ipa": "/ɪnˈhɪbɪt/", "cefr": "C1", "diff": "inhibit 是「抑制、阻礙」，與 exhibit 只差開頭，意思不同。", "zh": "抑制、阻礙", "kind": ["spell", "sound"], "example": { "en": "High costs may inhibit growth in small companies.", "zh": "高成本可能會抑制小公司的成長。" } },
+        { "word": "exhibition", "ipa": "/ˌeksɪˈbɪʃən/", "cefr": "B1+", "diff": "exhibition 是名詞「展覽」；exhibit 是動詞（顯示、展出）或名詞（展品）。", "zh": "展覽", "kind": ["root"], "example": { "en": "The exhibition will show new designs from local artists.", "zh": "這場展覽將展出本地藝術家的新設計。" } },
+        { "word": "exhaust", "ipa": "/ɪɡˈzɔːst/", "cefr": "B2", "diff": "exhaust 是「用盡、使筋疲力盡」；兩者開頭 exh- 相同，容易看錯。", "zh": "用盡；使筋疲力盡", "kind": ["spell", "sound"], "example": { "en": "Do not exhaust the budget before the project ends.", "zh": "專案結束前不要把預算用光。" } }
+      ]
+    },
+    {
+      "text": "exhaust",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ɪɡˈzɔːst/",
+      "pos": "v.",
+      "zh": "用盡；使筋疲力盡",
+      "en": "to use all of something, or to make someone very tired",
+      "note": "商務情境常見 exhaust all options（用盡一切辦法）、exhaust the budget；形容人累壞了用 be exhausted。名詞則指車輛或機器排出的廢氣。",
+      "grammar_note": "exhaust 是及物動詞，後面直接接受詞，不加介系詞：\n✓ exhaust our budget\n✗ exhaust of our budget\n\nexhausted 形容人的感受，exhausting 形容讓人覺得累的事物：\n✓ I am exhausted after the long meeting.\n✓ The trip was exhausting.\n✗ The trip was exhausted.\n✗ I am exhausting after the meeting.",
+      "forms": [
+        { "w": "exhausts", "label": "第三人稱單數", "pos": "v.", "zh": "用盡、使疲憊", "ipa": "/ɪɡˈzɔːsts/", "example": { "en": "This project exhausts our team every single quarter.", "zh": "這個專案每一季都把我們團隊累壞。" } },
+        { "w": "exhausted", "label": "過去式／過去分詞", "pos": "v.", "zh": "用盡、使疲憊", "ipa": "/ɪɡˈzɔːstɪd/", "example": { "en": "We exhausted our budget before the project was finished.", "zh": "專案完成前我們就把預算用光了。" } },
+        { "w": "exhausted", "label": "形容詞", "pos": "adj.", "zh": "筋疲力盡的", "ipa": "/ɪɡˈzɔːstɪd/", "example": { "en": "The exhausted staff went home early after the event.", "zh": "活動結束後，疲憊的員工提早回家了。" } },
+        { "w": "exhausting", "label": "現在分詞", "pos": "v.", "zh": "用盡、使疲憊", "ipa": "/ɪɡˈzɔːstɪŋ/", "example": { "en": "Rising costs are exhausting our small budget quickly.", "zh": "成本上升正快速耗盡我們有限的預算。" } },
+        { "w": "exhausting", "label": "形容詞", "pos": "adj.", "zh": "令人精疲力竭的", "ipa": "/ɪɡˈzɔːstɪŋ/", "example": { "en": "It was an exhausting week of meetings and travel.", "zh": "那是開會與出差不斷、令人精疲力竭的一週。" } }
+      ],
+      "collocations": [
+        { "phrase": "exhaust all options", "cefr": "B2", "zh": "用盡所有辦法【正式】", "example": { "en": "We have exhausted all options and must cancel the order.", "zh": "我們已用盡所有辦法，只能取消訂單。" } },
+        { "phrase": "exhaust the budget", "cefr": "B2", "zh": "花光預算【商業】", "example": { "en": "Extra repairs could exhaust the department budget before year end.", "zh": "額外的維修可能在年底前花光部門預算。" } },
+        { "phrase": "exhaust supplies", "cefr": "B2", "zh": "耗盡存貨或物資【商業】", "example": { "en": "The store exhausted its supplies on the first day.", "zh": "這家店第一天就把存貨賣光了。" } },
+        { "phrase": "exhaust fumes", "cefr": "B2", "zh": "廢氣【正式】", "example": { "en": "Exhaust fumes from trucks filled the loading area.", "zh": "卡車排出的廢氣瀰漫整個裝貨區。" } },
+        { "phrase": "exhaust pipe", "cefr": "B2", "zh": "排氣管【商業】", "example": { "en": "The mechanic found a crack in the exhaust pipe.", "zh": "技師發現排氣管有裂縫。" } },
+        { "phrase": "completely exhausted", "cefr": "B1+", "zh": "累壞了【口語】", "example": { "en": "After the trade show, we felt completely exhausted.", "zh": "商展結束後，我們都累壞了。" } },
+        { "phrase": "exhaust one's patience", "cefr": "B2", "zh": "耐心耗盡【正式】", "example": { "en": "Constant delays began to exhaust the client's patience.", "zh": "不斷的延遲開始耗盡客戶的耐心。" } },
+        { "phrase": "exhaust a topic", "cefr": "C1", "zh": "把話題談盡【正式・非直覺：exhaust 在此不是「累」，而是「徹底談完、沒有更多可說」】", "example": { "en": "The panel soon exhausted the topic of pricing.", "zh": "討論小組很快就把價格這個話題談盡了。" } }
+      ],
+      "examples": [
+        { "tag": "預算", "en": "Rising costs soon exhausted our marketing budget.", "zh": "成本上升很快就耗盡了我們的行銷預算。" },
+        { "tag": "人事", "en": "The long trip exhausted everyone on the sales team.", "zh": "這趟長途旅行讓業務團隊每個人都累壞了。" },
+        { "tag": "採購", "en": "Customers quickly exhausted our stock of winter coats.", "zh": "顧客很快就把我們的冬季外套庫存搶光了。" },
+        { "tag": "環保", "en": "The exhaust from old buses is harming the air downtown.", "zh": "老舊公車排出的廢氣正在危害市區的空氣。" }
+      ],
+      "confusable": [
+        { "word": "exhibit", "ipa": "/ɪɡˈzɪbɪt/", "cefr": "B2", "diff": "exhibit 是「展出、展現」；exhaust 是「用盡」，兩者開頭與音節相近。", "zh": "展出、展現", "kind": ["spell", "sound"], "example": { "en": "We will exhibit our new products at the trade show.", "zh": "我們將在商展上展出新產品。" } },
+        { "word": "exert", "ipa": "/ɪɡˈzɜːrt/", "cefr": "C1", "diff": "exert 是「施加、用（力）」，常搭 effort、pressure；exhaust 是「耗光」。", "zh": "施加、運用（力量）", "kind": ["spell", "sound"], "example": { "en": "Please exert more effort to finish the report today.", "zh": "請多花點力氣，今天把報告完成。" } },
+        { "word": "replenish", "ipa": "/rɪˈplenɪʃ/", "cefr": "C1", "diff": "replenish 是「補充」，與 exhaust（耗盡）意思相反。", "zh": "補充", "kind": ["antonym"], "example": { "en": "The warehouse will replenish its stock every Monday.", "zh": "倉庫每週一都會補充存貨。" } }
+      ],
+      "similar": [
+        { "phrase": "use up", "cefr": "B1", "diff": "use up 較口語、字面好懂；exhaust 更正式，也更強調「一點不剩」。", "zh": "用完", "example": { "en": "The team used up the whole budget in March.", "zh": "團隊在三月就用完了整筆預算。" } },
+        { "phrase": "run out of", "cefr": "B1", "diff": "run out of + N 的主詞是「用完東西的人」；exhaust 的主詞通常是造成耗盡的事物。", "zh": "用完、耗盡", "example": { "en": "We have run out of printer paper again.", "zh": "我們的影印紙又用完了。" } },
+        { "word": "deplete", "ipa": "/dɪˈpliːt/", "cefr": "C1", "diff": "deplete 常指資源逐漸減少，語氣正式、偏書面。", "zh": "耗盡、大量減少", "example": { "en": "Heavy demand could deplete our supply of parts.", "zh": "大量需求可能會耗盡我們的零件供應。" } }
+      ],
+      "family": [
+        { "w": "fatigue", "cefr": "B2+", "pos": "n.", "zh": "疲勞", "ipa": "/fəˈtiːɡ/", "example": { "en": "Fatigue can cause mistakes during night shifts.", "zh": "疲勞可能在夜班時造成失誤。" } },
+        { "w": "drain", "cefr": "B2", "pos": "v.", "zh": "耗盡、使流失", "ipa": "/dreɪn/", "example": { "en": "High rents drain a small shop's profits.", "zh": "高額租金會消耗小店的利潤。" } },
+        { "w": "tire", "cefr": "B1", "pos": "v.", "zh": "使疲倦", "ipa": "/taɪər/", "example": { "en": "Long meetings can tire even the best managers.", "zh": "冗長的會議連最優秀的經理也會累。" } },
+        { "w": "emission", "cefr": "B2+", "pos": "n.", "zh": "排放（物）", "ipa": "/ɪˈmɪʃən/", "example": { "en": "Emissions from our factory fell by ten percent.", "zh": "我們工廠的排放量下降了百分之十。" } }
+      ],
+      "derived": [
+        { "w": "exhaustion", "cefr": "B2+", "pos": "n.", "zh": "筋疲力盡、耗盡", "ipa": "/ɪɡˈzɔːstʃən/", "link": "exhaust + -ion，把「耗盡」變成名詞，像 discussion、decision", "example": { "en": "Work exhaustion is common during the busy tax season.", "zh": "報稅旺季時，工作造成的疲憊很常見。" } },
+        { "w": "exhaustive", "cefr": "C1", "pos": "adj.", "zh": "詳盡的、徹底的", "ipa": "/ɪɡˈzɔːstɪv/", "link": "exhaust + -ive，「把事情談到沒有遺漏的」，像 active、creative", "example": { "en": "The consultant wrote an exhaustive report on our costs.", "zh": "顧問針對我們的成本寫了一份詳盡的報告。" } },
+        { "w": "exhaustively", "cefr": "C1", "pos": "adv.", "zh": "徹底地、詳盡地", "ipa": "/ɪɡˈzɔːstɪvli/", "link": "exhaustive + -ly，形容詞加 -ly 變副詞，像 quickly", "example": { "en": "The team exhaustively tested the software before launch.", "zh": "團隊在上線前徹底測試了這套軟體。" } },
+        { "w": "inexhaustible", "cefr": "C1", "pos": "adj.", "zh": "取之不盡的", "ipa": "/ˌɪnɪɡˈzɔːstəbəl/", "link": "in-（不）+ exhaust + -ible，「不會被用完的」，像 impossible", "example": { "en": "The island has an inexhaustible supply of fresh water.", "zh": "這座島上有取之不盡的淡水。" } }
+      ],
+      "pos_uses": [
+        { "pos": "v.", "ipa": "/ɪɡˈzɔːst/", "zh": "用盡；使筋疲力盡", "en": "to use all of something, or to make someone very tired", "example": { "en": "Daily travel exhausted the sales team by Friday.", "zh": "每天出差讓業務團隊到週五已經累壞。" } },
+        { "pos": "n.", "ipa": "/ɪɡˈzɔːst/", "zh": "廢氣；排氣裝置", "en": "the gas that comes out of a car or machine", "example": { "en": "Exhaust from the trucks made the loading area unpleasant.", "zh": "卡車的廢氣讓裝貨區令人很不舒服。" } }
+      ],
+      "senses": [
+        { "pos": "v.", "ipa": "/ɪɡˈzɔːst/", "zh": "用盡、耗光", "en": "to use all of something so nothing is left", "example": { "en": "Rising costs soon exhausted our marketing budget.", "zh": "成本上升很快就耗光了我們的行銷預算。" } },
+        { "pos": "v.", "ipa": "/ɪɡˈzɔːst/", "zh": "使筋疲力盡", "en": "to make someone feel extremely tired", "distinguish": "受詞是人，或主詞是 work、travel 等讓人累的事。", "example": { "en": "The long flight exhausted the whole sales team.", "zh": "長途飛行讓整個業務團隊累壞了。" } },
+        { "pos": "v.", "ipa": "/ɪɡˈzɔːst/", "zh": "窮盡（辦法或話題）", "en": "to try or discuss everything that is possible", "distinguish": "受詞是 options、possibilities、topic 這類抽象名詞。", "example": { "en": "We have exhausted every option for lowering costs.", "zh": "我們已經用盡降低成本的所有辦法。" } }
+      ]
+    },
+    {
+      "text": "display",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/dɪˈspleɪ/",
+      "pos": "v.",
+      "zh": "展示、陳列；顯示",
+      "en": "to put something where people can see it",
+      "note": "商務最常見的用法是展示商品、螢幕顯示資料、公開表現出某種態度。名詞指展示（品）或顯示器，on display 表示展出中。",
+      "grammar_note": "on display 的 display 前面不加冠詞，表示「展出中」：\n✓ The samples are on display.\n✗ The samples are on a display.（變成「在某台顯示器上」）\n\n動詞 display 的被動要用 be displayed：\n✓ The prices are displayed on the wall.\n✗ The prices are display on the wall.",
+      "forms": [
+        { "w": "displays", "label": "第三人稱單數", "pos": "v.", "zh": "展示、顯示", "ipa": "/dɪˈspleɪz/", "example": { "en": "The screen displays sales data for each region.", "zh": "螢幕顯示各地區的銷售資料。" } },
+        { "w": "displays", "label": "複數", "pos": "n.", "zh": "展示、陳列（複數）", "ipa": "/dɪˈspleɪz/", "example": { "en": "Colorful displays attract customers near the store entrance.", "zh": "商店入口附近的繽紛陳列吸引顧客。" } },
+        { "w": "displayed", "label": "過去式／過去分詞", "pos": "v.", "zh": "展示、顯示", "ipa": "/dɪˈspleɪd/", "example": { "en": "The shop displayed its new shoes in the window.", "zh": "這家店把新鞋擺在櫥窗裡展示。" } },
+        { "w": "displaying", "label": "現在分詞", "pos": "v.", "zh": "展示、顯示", "ipa": "/dɪˈspleɪɪŋ/", "example": { "en": "The monitor is displaying an error message again.", "zh": "螢幕又顯示出錯誤訊息了。" } }
+      ],
+      "collocations": [
+        { "phrase": "on display", "cefr": "B1+", "zh": "展出中【商業】", "example": { "en": "The new laptop models are on display near the entrance.", "zh": "新款筆電在入口附近展出。" } },
+        { "phrase": "put on display", "cefr": "B1+", "zh": "展出、陳列【商業】", "example": { "en": "The company put its newest product on display.", "zh": "公司把最新產品擺出來展示。" } },
+        { "phrase": "window display", "cefr": "B1+", "zh": "櫥窗陳列【商業】", "example": { "en": "A bright window display can bring in more customers.", "zh": "明亮的櫥窗陳列能帶來更多顧客。" } },
+        { "phrase": "display case", "cefr": "B1+", "zh": "展示櫃【商業】", "example": { "en": "Jewelry is kept inside a locked display case.", "zh": "珠寶存放在上鎖的展示櫃裡。" } },
+        { "phrase": "digital display", "cefr": "B2", "zh": "數位顯示螢幕【商業】", "example": { "en": "A large digital display shows today's flight times.", "zh": "一台大型數位螢幕顯示今天的航班時刻。" } },
+        { "phrase": "display a message", "cefr": "B1+", "zh": "顯示訊息【口語】", "example": { "en": "The screen will display a message when the file is saved.", "zh": "檔案儲存後，螢幕會顯示一則訊息。" } },
+        { "phrase": "display confidence", "cefr": "B2", "zh": "表現出信心【正式】", "example": { "en": "She displayed great confidence during the client presentation.", "zh": "她在客戶簡報中表現得非常有自信。" } },
+        { "phrase": "make a display of", "cefr": "C1", "zh": "刻意展現、炫耀【非正式・非直覺：display 在此帶有「做給別人看」的意味，常暗示誇張或刻意表現】", "example": { "en": "He made a display of his new phone at lunch.", "zh": "他在午餐時刻意炫耀他的新手機。" } }
+      ],
+      "examples": [
+        { "tag": "展銷", "en": "We will display our new products at the trade show.", "zh": "我們將在商展上展示新產品。" },
+        { "tag": "零售", "en": "The store displays winter jackets near the front door.", "zh": "這家店把冬季外套陳列在大門附近。" },
+        { "tag": "電腦", "en": "The program displays the report in a simple chart.", "zh": "這個程式以簡單的圖表顯示報告。" },
+        { "tag": "領導", "en": "The new manager displayed strong leadership in a crisis.", "zh": "新經理在危機中展現出強大的領導力。" },
+        { "tag": "展覽", "en": "Our display at the fair was very popular.", "zh": "我們在展覽會上的展示非常受歡迎。" }
+      ],
+      "confusable": [
+        { "word": "displace", "ipa": "/dɪsˈpleɪs/", "cefr": "C1", "diff": "displace 是「取代、使離開原位」；display 是「展示」，字形只差最後幾個字母。", "zh": "取代、使離開原位", "kind": ["spell"], "example": { "en": "New machines may displace some workers in the factory.", "zh": "新機器可能會取代工廠裡的一些工人。" } },
+        { "word": "dismay", "ipa": "/dɪsˈmeɪ/", "cefr": "C1", "diff": "dismay 是「驚慌、沮喪」；與 display 的重音和尾音 /eɪ/ 相近。", "zh": "驚慌、沮喪", "kind": ["sound"], "example": { "en": "The staff felt dismay when they heard the news.", "zh": "員工聽到這個消息時感到沮喪。" } },
+        { "word": "conceal", "ipa": "/kənˈsiːl/", "cefr": "B2+", "diff": "conceal 是「隱藏、掩飾」，與 display（公開展示）意思相反。", "zh": "隱藏、掩飾", "kind": ["antonym"], "example": { "en": "The report concealed several serious problems from the board.", "zh": "這份報告對董事會隱瞞了幾個嚴重的問題。" } }
+      ],
+      "similar": [
+        { "word": "show", "ipa": "/ʃoʊ/", "cefr": "A2", "diff": "show 更口語、更常用；display 強調「擺出來讓大家看」。", "zh": "展示、顯示", "example": { "en": "We will show our new designs on Friday.", "zh": "我們星期五會展示新設計。" } },
+        { "word": "exhibit", "ipa": "/ɪɡˈzɪbɪt/", "cefr": "B2", "diff": "exhibit 較正式，常指在展覽或展覽會上公開展出。", "zh": "展出", "example": { "en": "The firm will exhibit its machines at the fair.", "zh": "這家公司將在展覽會上展出它的機器。" } },
+        { "word": "showcase", "ipa": "/ˈʃoʊkeɪs/", "cefr": "C1", "diff": "showcase 強調把最好的一面展現出來，帶有宣傳意味。", "zh": "展現、展示精華", "example": { "en": "The event will showcase our best new products.", "zh": "這場活動將展現我們最好的新產品。" } }
+      ],
+      "family": [
+        { "w": "monitor", "cefr": "B1", "pos": "n.", "zh": "螢幕；監視器", "ipa": "/ˈmɑːnətər/", "example": { "en": "The monitor on my desk is too small.", "zh": "我桌上的螢幕太小了。" } },
+        { "w": "screen", "cefr": "A2", "pos": "n.", "zh": "螢幕", "ipa": "/skriːn/", "example": { "en": "The screen shows the schedule for today's flights.", "zh": "螢幕上顯示今天的航班時刻表。" } },
+        { "w": "rack", "cefr": "B2", "pos": "n.", "zh": "架子、展示架", "ipa": "/ræk/", "example": { "en": "Place the brochures on the rack by the door.", "zh": "把手冊放在門邊的架子上。" } }
+      ],
+      "derived": [],
+      "pos_uses": [
+        { "pos": "v.", "ipa": "/dɪˈspleɪ/", "zh": "展示、陳列；顯示", "en": "to put something where people can see it", "example": { "en": "The shop displays its best products near the entrance.", "zh": "這家店把最好的產品陳列在入口附近。" } },
+        { "pos": "n.", "ipa": "/dɪˈspleɪ/", "zh": "展示、陳列（品）", "en": "a group of things put out for people to see", "example": { "en": "The product display drew a large crowd at the fair.", "zh": "產品展示在展覽會上吸引了大批人潮。" } }
+      ],
+      "senses": [
+        { "pos": "v.", "ipa": "/dɪˈspleɪ/", "zh": "展示、陳列", "en": "to put things where people can look at them", "example": { "en": "The museum displays tools from the early days of trade.", "zh": "博物館展示早期貿易時代的工具。" } },
+        { "pos": "v.", "ipa": "/dɪˈspleɪ/", "zh": "（螢幕）顯示", "en": "to show information on a screen", "distinguish": "主詞是 screen、monitor、program 等設備或軟體。", "example": { "en": "The app displays your balance on the first page.", "zh": "這個應用程式在第一頁顯示你的餘額。" } },
+        { "pos": "v.", "ipa": "/dɪˈspleɪ/", "zh": "表現出（情緒或特質）", "en": "to show a feeling or a quality", "distinguish": "受詞是 skill、confidence、interest 等抽象名詞。", "example": { "en": "The intern displayed real skill in handling the complaint.", "zh": "實習生在處理客訴時展現出真正的能力。" } },
+        { "pos": "n.", "ipa": "/dɪˈspleɪ/", "zh": "顯示器、螢幕", "en": "a screen that shows pictures or information", "distinguish": "出現在 camera、phone、clear 等字附近時，指螢幕。", "example": { "en": "The display on this camera is easy to read.", "zh": "這台相機的螢幕很容易閱讀。" } }
+      ]
+    },
+    {
+      "text": "fair",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/fer/",
+      "pos": "adj.",
+      "zh": "公平的；還算不錯的",
+      "en": "right and equal for everyone",
+      "note": "商務最常見三種：fair price（合理價格）、fair treatment（公平對待），以及名詞 fair 指商展、展覽會（trade fair、job fair）。",
+      "grammar_note": "fair 是形容詞，修飾形容詞要用副詞 fairly：\n✓ fairly good\n✗ fair good\n\na fair amount of 接不可數名詞，a fair number of 接複數名詞：\n✓ a fair amount of time\n✓ a fair number of customers\n✗ a fair number of time\n\nIt is fair to + V 表示「做…是合理的」：\n✓ It is fair to say prices will rise.\n✓ It isn't fair to the staff.（fair to + 人：對某人公平）",
+      "forms": [
+        { "w": "fairer", "label": "比較級", "pos": "adj.", "zh": "更公平的", "ipa": "/ˈferər/", "example": { "en": "Is there a fairer way to share the costs?", "zh": "有沒有更公平的方式來分攤費用？" } },
+        { "w": "fairest", "label": "最高級", "pos": "adj.", "zh": "最公平的", "ipa": "/ˈferɪst/", "example": { "en": "This is the fairest offer we have received so far.", "zh": "這是我們到目前為止收到最公平的報價。" } },
+        { "w": "fairs", "label": "複數", "pos": "n.", "zh": "展覽會（複數）", "ipa": "/ferz/", "example": { "en": "Local fairs give small firms a chance to find buyers.", "zh": "地方展覽會讓小公司有機會找到買家。" } }
+      ],
+      "collocations": [
+        { "phrase": "trade fair", "cefr": "B1+", "zh": "商展【商業】", "example": { "en": "Many buyers visit the trade fair every autumn.", "zh": "許多買家每年秋天都會參觀這場商展。" } },
+        { "phrase": "job fair", "cefr": "B1", "zh": "就業博覽會【商業】", "example": { "en": "We met two good candidates at the job fair.", "zh": "我們在就業博覽會上遇到兩位不錯的應徵者。" } },
+        { "phrase": "book fair", "cefr": "B1", "zh": "書展【商業】", "example": { "en": "The publisher has a booth at the book fair.", "zh": "這家出版社在書展上有一個攤位。" } },
+        { "phrase": "fair price", "cefr": "B1", "zh": "合理價格【商業】", "example": { "en": "We offer our customers a fair price for used machines.", "zh": "我們為客戶的二手機器提供合理的價格。" } },
+        { "phrase": "fair share", "cefr": "B2", "zh": "應得的份額、應負擔的部分【口語】", "example": { "en": "Each department should pay its fair share of the costs.", "zh": "每個部門都應該負擔自己該付的那一份費用。" } },
+        { "phrase": "fair trade", "cefr": "B2", "zh": "公平貿易【商業】", "example": { "en": "The café only buys fair trade coffee beans.", "zh": "這家咖啡館只採購公平貿易的咖啡豆。" } },
+        { "phrase": "fair play", "cefr": "B2", "zh": "公平競爭【正式】", "example": { "en": "The rules are meant to ensure fair play among bidders.", "zh": "這些規定是為了確保投標者公平競爭。" } },
+        { "phrase": "fair enough", "cefr": "B2", "zh": "好吧、有道理【口語・非直覺：字面是「夠公平」，實際是表示同意對方的說法或接受對方的要求，不一定在談公平】", "example": { "en": "Fair enough, we can move the meeting to Thursday.", "zh": "好吧，我們可以把會議改到星期四。" } },
+        { "phrase": "fair and square", "cefr": "C1", "zh": "光明正大地【口語・非直覺：square 在此是「正直、不作弊」，不是「方形」，字面像「公平又方正」，實際是堂堂正正、沒有耍手段】", "example": { "en": "Our team won the contract fair and square.", "zh": "我們的團隊光明正大地贏得了這份合約。" } },
+        { "phrase": "fair-weather friend", "cefr": "C1", "zh": "酒肉朋友【口語・非直覺：只在「天氣好」（順境）時才出現的朋友，不是字面上的天氣，而是指不能共患難的人】", "example": { "en": "Some clients are fair-weather friends who leave when prices rise.", "zh": "有些客戶只是酒肉朋友，價格一漲就離開。" } }
+      ],
+      "examples": [
+        { "tag": "價格", "en": "Customers want a fair price and good service.", "zh": "顧客想要合理的價格與良好的服務。" },
+        { "tag": "人事", "en": "It is not fair to blame the new employee.", "zh": "責怪新進員工是不公平的。" },
+        { "tag": "展覽", "en": "Our booth at the fair was busy all day.", "zh": "我們在展覽會上的攤位一整天都很忙。" },
+        { "tag": "評價", "en": "The quality of the food was only fair.", "zh": "這些食物的品質只能算普通。" },
+        { "tag": "訂單", "en": "We have a fair number of orders this week.", "zh": "我們這週有相當多的訂單。" }
+      ],
+      "confusable": [
+        { "word": "fare", "ipa": "/fer/", "cefr": "B1", "diff": "fare 是交通費用，fair 是公平或展覽會；兩者發音完全相同。", "zh": "車資、票價", "kind": ["sound"], "usage": "fare 只當名詞（車資）或不及物動詞（過活），fair 才是形容詞（公平的）或名詞（展覽會）。", "example": { "en": "The bus fare to the airport is ten dollars.", "zh": "到機場的公車車資是十美元。" } },
+        { "word": "fear", "ipa": "/fɪr/", "cefr": "B1", "diff": "fear 是「恐懼」，母音是 /ɪr/，而 fair 是 /er/，容易聽混。", "zh": "恐懼、害怕", "kind": ["sound"], "example": { "en": "Fear of failure kept him from taking the risk.", "zh": "對失敗的恐懼讓他不敢冒這個險。" } },
+        { "word": "biased", "ipa": "/ˈbaɪəst/", "cefr": "B2+", "diff": "biased 是「有偏見的、偏頗的」，與 fair（公平的）意思相反。", "zh": "有偏見的、偏頗的", "kind": ["antonym"], "example": { "en": "The survey results seemed biased toward large companies.", "zh": "這份調查結果似乎偏向大公司。" } }
+      ],
+      "similar": [
+        { "word": "just", "ipa": "/dʒʌst/", "cefr": "B2", "diff": "just 比 fair 更正式，常指法律或道德上的公正。", "zh": "公正的", "example": { "en": "The court made a just decision in the dispute.", "zh": "法院對這場糾紛做出了公正的裁決。" } },
+        { "word": "equitable", "ipa": "/ˈekwɪtəbəl/", "cefr": "C1", "diff": "equitable 強調資源分配公平合理，屬書面語。", "zh": "公平合理的", "example": { "en": "We need an equitable way to divide the bonus.", "zh": "我們需要一個公平合理的方式來分配獎金。" } },
+        { "word": "reasonable", "ipa": "/ˈriːzənəbəl/", "cefr": "B1+", "diff": "reasonable 側重價格或要求「合理」；fair 側重「不偏袒」。", "zh": "合理的", "example": { "en": "The hotel charges a reasonable rate for meeting rooms.", "zh": "這間旅館的會議室收費合理。" } }
+      ],
+      "family": [
+        { "w": "expo", "cefr": "B2", "pos": "n.", "zh": "博覽會", "ipa": "/ˈekspoʊ/", "example": { "en": "Our firm will have a booth at the expo.", "zh": "我們公司將在博覽會上設一個攤位。" } },
+        { "w": "exhibition", "cefr": "B1+", "pos": "n.", "zh": "展覽", "ipa": "/ˌeksɪˈbɪʃən/", "example": { "en": "The exhibition includes many new energy products.", "zh": "這場展覽包含許多新的能源產品。" } },
+        { "w": "market", "cefr": "A2", "pos": "n.", "zh": "市集", "ipa": "/ˈmɑːrkɪt/", "example": { "en": "The weekend market sells fresh fruit and bread.", "zh": "週末市集販售新鮮水果與麵包。" } },
+        { "w": "impartial", "cefr": "C1", "pos": "adj.", "zh": "公正的、不偏袒的", "ipa": "/ɪmˈpɑːrʃəl/", "example": { "en": "An impartial judge will review the complaint.", "zh": "一位公正的法官將審理這項申訴。" } }
+      ],
+      "derived": [
+        { "w": "fairly", "cefr": "B1", "pos": "adv.", "zh": "相當；公平地", "ipa": "/ˈferli/", "link": "fair + -ly，形容詞加 -ly 變副詞，像 quickly、slowly", "example": { "en": "The new software is fairly easy to learn.", "zh": "這套新軟體相當容易學。" } },
+        { "w": "fairness", "cefr": "B2", "pos": "n.", "zh": "公平", "ipa": "/ˈfernəs/", "link": "fair + -ness，變成名詞表示「公平的程度」，像 kindness、business", "example": { "en": "Fairness is important when we choose new suppliers.", "zh": "挑選新供應商時，公平性很重要。" } },
+        { "w": "unfair", "cefr": "B1", "pos": "adj.", "zh": "不公平的", "ipa": "/ʌnˈfer/", "link": "un-（不）+ fair，像 unhappy、unclear", "example": { "en": "It is unfair to give one team all the credit.", "zh": "把所有功勞都給一個團隊是不公平的。" } },
+        { "w": "unfairly", "cefr": "B2", "pos": "adv.", "zh": "不公平地", "ipa": "/ʌnˈferli/", "link": "unfair + -ly，形容詞加 -ly 變副詞", "example": { "en": "Some staff felt they were treated unfairly at work.", "zh": "有些員工覺得自己在工作上受到不公平的對待。" } }
+      ],
+      "pos_uses": [
+        { "pos": "adj.", "ipa": "/fer/", "zh": "公平的", "en": "treating people in a right and equal way", "example": { "en": "The manager gave every employee a fair chance.", "zh": "經理給了每位員工公平的機會。" } },
+        { "pos": "n.", "ipa": "/fer/", "zh": "商展、展覽會", "en": "a large event where companies show their products", "example": { "en": "The fair brings buyers and sellers together every spring.", "zh": "這場展覽會每年春天都讓買家與賣家聚在一起。" } }
+      ],
+      "senses": [
+        { "pos": "adj.", "ipa": "/fer/", "zh": "公平的、公正的", "en": "right and equal for everyone", "example": { "en": "Everyone should get a fair salary for their work.", "zh": "每個人都應該為自己的工作領到公平的薪水。" } },
+        { "pos": "adj.", "ipa": "/fer/", "zh": "還算不錯、普通", "en": "not very good and not very bad", "distinguish": "常與 only、quite 一起出現，語氣偏保留。", "example": { "en": "The hotel was fair, but the service was slow.", "zh": "這間旅館還可以，但服務很慢。" } },
+        { "pos": "adj.", "ipa": "/fer/", "zh": "相當大的（量或數）", "en": "fairly large in number or amount", "distinguish": "只出現在 a fair amount of、a fair number of 這類固定說法。", "example": { "en": "The project needs a fair amount of preparation time.", "zh": "這個專案需要相當多的準備時間。" } },
+        { "pos": "adj.", "ipa": "/fer/", "zh": "（天氣）晴朗的", "en": "sunny and clear", "distinguish": "和 weather、skies 一起出現時指天氣好。", "example": { "en": "Fair weather is expected for the outdoor event.", "zh": "預期戶外活動當天天氣晴朗。" } }
+      ]
+    }
+  ]
+}
