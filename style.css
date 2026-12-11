@@ -6,14 +6,14 @@ button:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}
 .dark .tsent:hover{background:rgba(129,140,248,.15)}
 .dark .tsent.active{background:rgba(129,140,248,.3);box-shadow:0 0 0 3px rgba(129,140,248,.3)}
 /* 核心單字標示：不加 padding／粗體，字寬不變，開關標示時行數不會變；顏色淺 */
-mark.hl{background:rgba(251,191,36,.24);color:inherit;padding:0;border-radius:2px}
-.dark mark.hl{background:rgba(251,191,36,.20)}
+mark.hl{background:rgba(251,191,36,.13);color:inherit;padding:0;border-radius:2px}
+.dark mark.hl{background:rgba(251,191,36,.12)}
 /* 入庫標註：三種各用不同的「畫法」，重疊時才分得清楚（互不搶位置）
    單字＝黃色底（和核心單字 mark.hl 同一個顏色）／片語＝紫色實線底線（貼著文字）／句子＝綠色點狀底線（離文字較遠）
    底線的位置（text-underline-offset）不同，所以「片語在句子裡」會看到上面一條實線、下面一排點；單字的黃底則可以疊在任何一種上面 */
 .mk{cursor:pointer}
-.mk-word{background:rgba(251,191,36,.24);border-radius:2px}
-.dark .mk-word{background:rgba(251,191,36,.20)}
+.mk-word{background:rgba(251,191,36,.13);border-radius:2px}
+.dark .mk-word{background:rgba(251,191,36,.12)}
 mark.hl .mk-word,.mk-word mark.hl{background:transparent} /* 又是核心單字又入庫：只留一層黃底，不要疊深 */
 .mk-phrase{text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:2px;text-decoration-color:#8b5cf6;text-underline-offset:2px}
 .mk-sentence{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-decoration-color:#10b981;text-underline-offset:6px}
@@ -32,16 +32,59 @@ button:not(:disabled):active{transform:scale(.94)}
 /* 播放中：只變色、不放大、不閃爍（靛藍底＋白色圖示） */
 .spk-on{background:rgba(79,70,229,.22)!important;color:#4f46e5!important;border-radius:.75rem}
 .dark .spk-on{background:rgba(129,140,248,.30)!important;color:#c7d2fe!important}
-/* 詳解頁：🔊／🎙 換成線條圖示，並加大成手指好按的觸控區（44px） */
-body[data-view="detail"] #main button[onclick^="vplay("],body[data-view="detail"] #main button.pr-mic{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;min-width:2.75rem;padding:0;font-size:0!important;line-height:0;border-radius:.75rem;vertical-align:middle;margin-left:.25rem;color:#4f46e5;background:rgba(79,70,229,.10);transition:background .15s,color .15s}
-body[data-view="detail"] #main button.pr-mic{color:#e11d48;background:rgba(225,29,72,.10)}
-body[data-view="detail"] #main button[onclick^="vplay("]::before,body[data-view="detail"] #main button.pr-mic::before{content:"";width:1.5rem;height:1.5rem;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-body[data-view="detail"] #main button[onclick^="vplay("]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='black'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E")}
-body[data-view="detail"] #main button.pr-mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3' fill='black'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6'/%3E%3C/svg%3E")}
-body[data-view="detail"] #main button[onclick^="vplay("].spk-on{background:#4f46e5!important;color:#fff!important}
-.dark body[data-view="detail"] #main button[onclick^="vplay("]{color:#a5b4fc;background:rgba(129,140,248,.18)}
-.dark body[data-view="detail"] #main button.pr-mic{color:#fda4af;background:rgba(251,113,133,.18)}
-.dark body[data-view="detail"] #main button[onclick^="vplay("].spk-on{background:#6366f1!important;color:#fff!important}
+/* ===== 詳解頁／卡片上的 🔊 🎙 按鈕（v2）=====
+   設計：圓形淡色按鈕——🔊 靛藍（和頁面主色一致）、🎙 玫瑰紅；底色是同色系的淡底＋細描邊，不再用高彩度的粉紅。
+   進度（🔊＝播放次數、🎙＝最高分）：由下往上「注水」的薄荷綠；沒有進度就維持純淡色底。--p 仍由 pron.js 設定。
+   播放中：整顆變實心靛藍＋白色圖示＋外圈光暈。深色模式用同一套變數換色。 */
+body[data-view="detail"] #main button[onclick^="vplay("],
+body:not([data-view="detail"]) #main button[data-vq]{--pb-c:#4f46e5;--pb-bg:#eef2ff;--pb-bd:#c7d2fe;--pb-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='black'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E")}
+body[data-view="detail"] #main button.pr-mic,
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic{--pb-c:#e11d48;--pb-bg:#fff1f2;--pb-bd:#fecdd3;--pb-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3' fill='black'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6'/%3E%3C/svg%3E")}
+body[data-view="detail"] #main button[onclick^="vplay("],
+body:not([data-view="detail"]) #main button[data-vq],
+body[data-view="detail"] #main button.pr-mic,
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic,
+body[data-view="detail"] #main button[onclick^="speakPhrase("]{--pb-fill:#a7f3d0;--pb-fbd:rgba(5,150,105,.5)}
+.dark body[data-view="detail"] #main button[onclick^="vplay("],
+.dark body:not([data-view="detail"]) #main button[data-vq]{--pb-c:#a5b4fc;--pb-bg:rgba(129,140,248,.14);--pb-bd:rgba(129,140,248,.34)}
+.dark body[data-view="detail"] #main button.pr-mic,
+.dark body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic{--pb-c:#fda4af;--pb-bg:rgba(251,113,133,.12);--pb-bd:rgba(251,113,133,.32)}
+.dark body[data-view="detail"] #main button[onclick^="vplay("],
+.dark body:not([data-view="detail"]) #main button[data-vq],
+.dark body[data-view="detail"] #main button.pr-mic,
+.dark body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic,
+.dark body[data-view="detail"] #main button[onclick^="speakPhrase("]{--pb-fill:rgba(16,185,129,.42);--pb-fbd:rgba(52,211,153,.55)}
+body[data-view="detail"] #main button[onclick^="vplay("],
+body:not([data-view="detail"]) #main button[data-vq],
+body[data-view="detail"] #main button.pr-mic,
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.5rem;height:2.5rem;min-width:2.5rem;padding:0;border:0;margin-left:.25rem;font-size:0!important;line-height:0;vertical-align:middle;border-radius:9999px;color:var(--pb-c);background:var(--pb-bg);box-shadow:inset 0 0 0 1px var(--pb-bd);cursor:pointer;transition:background .2s,color .15s,box-shadow .15s}
+body[data-view="detail"] #main button[onclick^="vplay("]::before,
+body:not([data-view="detail"]) #main button[data-vq]::before,
+body[data-view="detail"] #main button.pr-mic::before,
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic::before{content:"";width:1.3rem;height:1.3rem;background:currentColor;-webkit-mask:var(--pb-ic) center/contain no-repeat;mask:var(--pb-ic) center/contain no-repeat}
+body:not([data-view="detail"]) #main button[data-vq],
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic{width:2.25rem;height:2.25rem;min-width:2.25rem}
+body:not([data-view="detail"]) #main button[data-vq]::before,
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic::before{width:1.15rem;height:1.15rem}
+/* 有進度：薄荷綠由下往上填，剩下的部分維持淡色底 */
+body[data-view="detail"] #main button[onclick^="vplay("][data-pl],
+body:not([data-view="detail"]) #main button[data-vq][data-pl],
+body[data-view="detail"] #main button[onclick^="speakPhrase("][data-pl],
+body[data-view="detail"] #main button.pr-mic[data-sc],
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic[data-sc]{background:linear-gradient(to top,var(--pb-fill) 0 var(--p),var(--pb-bg) var(--p) 100%);box-shadow:inset 0 0 0 1px var(--pb-fbd)}
+/* 滑鼠移上去：描邊加深＋淡淡的陰影（觸控裝置不受影響） */
+@media (hover:hover){
+body[data-view="detail"] #main button[onclick^="vplay("]:hover,
+body:not([data-view="detail"]) #main button[data-vq]:hover,
+body[data-view="detail"] #main button.pr-mic:hover,
+body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic:hover{box-shadow:inset 0 0 0 1.5px var(--pb-c),0 2px 8px rgba(15,23,42,.12)}
+}
+/* 播放中：實心靛藍＋白色圖示＋光暈，蓋過進度色 */
+body[data-view="detail"] #main button[onclick^="vplay("].spk-on,
+body:not([data-view="detail"]) #main button[data-vq].spk-on{background:#4f46e5!important;color:#fff!important;box-shadow:0 0 0 4px rgba(79,70,229,.20)!important}
+.dark body[data-view="detail"] #main button[onclick^="vplay("].spk-on,
+.dark body:not([data-view="detail"]) #main button[data-vq].spk-on{background:#6366f1!important;color:#fff!important;box-shadow:0 0 0 4px rgba(129,140,248,.28)!important}
+
 body[data-view="detail"] #main .pr-badge{font-size:.75rem}
 /* 手機輸入框至少 16px，iOS 才不會在點入時自動放大頁面 */
 @media (max-width:767px){input,textarea,select{font-size:max(16px,1rem)!important}}
@@ -84,8 +127,6 @@ body[data-view="detail"] #main li .flex.items-start>button[onclick^="vplay("],bo
 body[data-view="detail"] #main li .flex.items-start>.pr-badge{flex:none}
 body[data-view="detail"] #main li .flex.items-start>div{flex:1 1 0;min-width:0}
 /* 詳解頁：按鈕稍微縮小、清單文字稍微加大，兩者比例相配（按鈕 2.5rem ≈ 兩行文字高） */
-body[data-view="detail"] #main button[onclick^="vplay("],body[data-view="detail"] #main button.pr-mic{width:2.5rem;height:2.5rem;min-width:2.5rem;border-radius:.625rem}
-body[data-view="detail"] #main button[onclick^="vplay("]::before,body[data-view="detail"] #main button.pr-mic::before{width:1.3rem;height:1.3rem}
 body[data-view="detail"] #main ul.text-sm{font-size:1.0625rem;line-height:1.45}
 body[data-view="detail"] #main ul.text-sm .text-xs{font-size:.875rem;line-height:1.4}
 body[data-view="detail"] #main li .flex.items-start{gap:.3rem}
@@ -95,10 +136,6 @@ body[data-view="detail"] #main li .flex.items-start>:is(button.pr-mic,.pr-badge)
 /* 詳解頁：🎙／🔊 圖示保留，底色由下往上填「綠色」、其餘是紅色，像電量條。
    🎙：綠色高度＝最高分（100＝滿）；🔊：綠色高度＝播放次數（5 次＝滿）。--p 由 pron.js 設定；沒練習／沒播過＝維持原本淡色底。小徽章隱藏 */
 body[data-view="detail"] #main .pr-badge{display:none}
-body[data-view="detail"] #main button.pr-mic[data-sc],body[data-view="detail"] #main button[onclick^="vplay("][data-pl],body[data-view="detail"] #main button[onclick^="speakPhrase("][data-pl]{background:linear-gradient(to top,#6ee7b7 0 var(--p),#fda4af var(--p) 100%);color:#1e293b;box-shadow:inset 0 0 0 1px rgba(15,23,42,.15)}
-.dark body[data-view="detail"] #main button.pr-mic[data-sc],.dark body[data-view="detail"] #main button[onclick^="vplay("][data-pl],.dark body[data-view="detail"] #main button[onclick^="speakPhrase("][data-pl]{background:linear-gradient(to top,#047857 0 var(--p),#9f1239 var(--p) 100%);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-/* 播放中仍用靛藍底，蓋過比例色 */
-body[data-view="detail"] #main button[onclick^="vplay("][data-pl].spk-on{background:#4f46e5!important;color:#fff!important}
 /* 詳解頁：句與句之間拉開距離；「單字＋例句」成組的清單（多義、詞性、屈折變化…）組內靠近、組與組之間用虛線隔開 */
 body[data-view="detail"] #main ul.space-y-1\.5>li+li{margin-top:.8rem}
 body[data-view="detail"] #main ul:has(>li>.flex.items-start~.flex.items-start)>li+li{margin-top:1.1rem;padding-top:1.1rem;border-top:1px dashed rgba(148,163,184,.55)}
@@ -132,24 +169,98 @@ body[data-view="detail"] #main button[data-nomp3]::after{content:"⚠";position:
 
 /* ===== 卡片上的 🔊／🎙（核心單字卡、入庫卡、生詞本、入庫總覽）：和詳解頁同樣的線條圖示＋綠／紅填色 =====
    🔊 綠色高度＝詳解聽力總進度（每項 5 次滿格的平均）；🎙 綠色高度＝詳解語音練習總分。比例由 pron.js 寫入 --p。 */
-body:not([data-view="detail"]) #main button[data-vq],
-body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.25rem;height:2.25rem;min-width:2.25rem;padding:0;font-size:0!important;line-height:0;border-radius:.625rem;vertical-align:middle;margin-left:.25rem;transition:background .15s,color .15s}
-body:not([data-view="detail"]) #main button[data-vq]{color:#4f46e5;background:rgba(79,70,229,.10);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='black'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E")}
-body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic{color:#e11d48;background:rgba(225,29,72,.10);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3' fill='black'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6'/%3E%3C/svg%3E")}
-body:not([data-view="detail"]) #main button[data-vq]::before,
-body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic::before{content:"";width:1.15rem;height:1.15rem;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-/* 有比例才填色（0＝維持淡色底） */
-body:not([data-view="detail"]) #main button[data-vq][data-pl],
-body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic[data-sc]{background:linear-gradient(to top,#6ee7b7 0 var(--p),#fda4af var(--p) 100%);color:#1e293b;box-shadow:inset 0 0 0 1px rgba(15,23,42,.15)}
-.dark body:not([data-view="detail"]) #main button[data-vq][data-pl],
-.dark body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic[data-sc]{background:linear-gradient(to top,#047857 0 var(--p),#9f1239 var(--p) 100%);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.dark body:not([data-view="detail"]) #main button[data-vq]:not([data-pl]){color:#a5b4fc;background:rgba(129,140,248,.18)}
-.dark body:not([data-view="detail"]) #main button[data-vq]+button.pr-mic:not([data-sc]){color:#fda4af;background:rgba(251,113,133,.18)}
-/* 播放中 */
-body:not([data-view="detail"]) #main button[data-vq].spk-on{background:#4f46e5!important;color:#fff!important}
 /* 單字卡標題列：🔊🎙 和分數徽章靠右併在一起，不被 justify-between 拆開 */
 body:not([data-view="detail"]) #main .justify-between>button[data-vq]{margin-left:auto}
 
 /* 卡片標題列：不再顯示練習分數徽章，改在同一個位置顯示單字等級（CEFR，由 notes.js 的 dnLvSlot 產生；沒有等級就不產生） */
 body:not([data-view="detail"]) #main .justify-between>.pr-badge{display:none!important}
 .dn-lv{flex:none;align-self:center;margin-left:.375rem}
+
+/* ===== 深入詳解區（#dp-box，由 deep.js 產生）=====
+   和一般白色詳解卡區隔：紫色系（頁面主色靛藍的鄰近色）淡底卡片＋左側粗色條＋書本圖示標頭。
+   裡面每一題是一張小卡：上方「類型標籤＋問題」，下方答案；四種類型各有一個代表色（--dp／--dp-bg）。 */
+#dp-box{border:1px solid #ddd6fe;border-left:5px solid #7c3aed;border-radius:.875rem;padding:.9rem 1rem;background:linear-gradient(180deg,#f5f3ff 0,#fff 9rem);box-shadow:0 1px 3px rgba(76,29,149,.10)}
+.dark #dp-box{border-color:rgba(167,139,250,.28);border-left-color:#8b5cf6;background:linear-gradient(180deg,rgba(124,58,237,.16) 0,#0f172a 9rem);box-shadow:none}
+@media (min-width:768px){#dp-box{padding:1.1rem 1.25rem}}
+/* 標頭（收合時只看得到這一條）*/
+#dp-box .dp-sum{display:flex;align-items:center;gap:.7rem;cursor:pointer;list-style:none;user-select:none}
+#dp-box .dp-sum::-webkit-details-marker{display:none}
+#dp-box .dp-ico{flex:none;width:2.5rem;height:2.5rem;border-radius:.75rem;background:#7c3aed;color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(124,58,237,.35)}
+#dp-box .dp-ico::before{content:"";width:1.35rem;height:1.35rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E") center/contain no-repeat}
+.dark #dp-box .dp-ico{background:#8b5cf6;box-shadow:none}
+#dp-box .dp-sum-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+#dp-box .dp-sum-t{font-size:1.125rem;font-weight:800;color:#5b21b6}
+.dark #dp-box .dp-sum-t{color:#ddd6fe}
+#dp-box .dp-sum-s{font-size:.75rem;color:#64748b}
+.dark #dp-box .dp-sum-s{color:#94a3b8}
+#dp-box .dp-count,#dp-box .dp-wait{flex:none;font-size:.75rem;font-weight:700;border-radius:9999px;padding:.1rem .6rem}
+#dp-box .dp-count{background:#ede9fe;color:#6d28d9}
+.dark #dp-box .dp-count{background:rgba(139,92,246,.28);color:#ddd6fe}
+#dp-box .dp-wait{background:#fef3c7;color:#b45309}
+.dark #dp-box .dp-wait{background:rgba(245,158,11,.22);color:#fcd34d}
+#dp-box .dp-chev{flex:none;width:1.5rem;height:1.5rem;color:#7c3aed;transition:transform .2s;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.dark #dp-box .dp-chev{color:#c4b5fd}
+#dp-box details[open]>summary .dp-chev{transform:rotate(180deg)}
+#dp-box .dp-inner{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed rgba(124,58,237,.35)}
+/* 類型頁籤：膠囊、可橫向捲動、選中＝紫色 */
+#dp-box [role="tablist"]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#dp-box [role="tablist"]::-webkit-scrollbar{display:none}
+#dp-box [role="tab"]{flex:none;white-space:nowrap;border-radius:9999px}
+#dp-box [role="tab"][aria-selected="true"]{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.dark #dp-box [role="tab"][aria-selected="true"]{background:#8b5cf6;border-color:#8b5cf6}
+/* 每一題 */
+#dp-box ul{list-style:none;margin:0;padding:0}
+#dp-box .dp-item{--dp:#2563eb;--dp-bg:#dbeafe;margin-top:.9rem;padding:.9rem 1rem;border-radius:.75rem;background:#fff;border:1px solid #e9e5ff;box-shadow:0 1px 2px rgba(15,23,42,.05);font-size:1rem;line-height:1.75;color:#1e293b}
+#dp-box .dp-item.dp-t-usage{--dp:#047857;--dp-bg:#d1fae5}
+#dp-box .dp-item.dp-t-compare{--dp:#0e7490;--dp-bg:#cffafe}
+#dp-box .dp-item.dp-t-story{--dp:#be185d;--dp-bg:#fce7f3}
+.dark #dp-box .dp-item{--dp:#93c5fd;--dp-bg:rgba(59,130,246,.22);background:rgba(2,6,23,.45);border-color:rgba(167,139,250,.2);box-shadow:none;color:#e2e8f0}
+.dark #dp-box .dp-item.dp-t-usage{--dp:#6ee7b7;--dp-bg:rgba(16,185,129,.22)}
+.dark #dp-box .dp-item.dp-t-compare{--dp:#67e8f9;--dp-bg:rgba(6,182,212,.22)}
+.dark #dp-box .dp-item.dp-t-story{--dp:#f9a8d4;--dp-bg:rgba(236,72,153,.22)}
+#dp-box .dp-head{display:flex;align-items:flex-start;gap:.5rem}
+#dp-box .dp-chip{flex:none;margin-top:.2rem;font-size:.75rem;font-weight:700;line-height:1.4;padding:.1rem .6rem;border-radius:9999px;color:var(--dp);background:var(--dp-bg)}
+#dp-box .dp-q{flex:1;min-width:0;margin:0;font-size:1.0625rem;font-weight:700;line-height:1.55;color:#0f172a}
+.dark #dp-box .dp-q{color:#f8fafc}
+#dp-box .dp-act{flex:none;font-size:.75rem;line-height:1.4;padding:.25rem .6rem;border-radius:.5rem;border:1px solid rgba(100,116,139,.35);color:#64748b;background:transparent;cursor:pointer}
+#dp-box .dp-act:hover{color:#7c3aed;border-color:#7c3aed}
+#dp-box .dp-quote{margin:.6rem 0 0;padding:.35rem .75rem;border-left:3px solid var(--dp);border-radius:0 .5rem .5rem 0;background:rgba(148,163,184,.14);font-size:.875rem;line-height:1.6;color:#475569}
+.dark #dp-box .dp-quote{color:#cbd5e1}
+#dp-box .dp-meta{margin-top:.4rem;font-size:.75rem;line-height:1.5;color:#64748b}
+#dp-box .dp-shared{color:#4f46e5}
+.dark #dp-box .dp-shared{color:#a5b4fc}
+#dp-box .dp-words{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
+#dp-box .dp-word{display:inline-flex;align-items:center;gap:.25rem;padding:.1rem .75rem .1rem .2rem;border-radius:9999px;color:var(--dp);background:var(--dp-bg);line-height:1.6}
+/* 答案內文 */
+#dp-box .dp-text,#dp-box .dp-story,#dp-box .dp-exs,#dp-box .dp-zh,#dp-box .dp-pending{margin-top:.8rem}
+#dp-box .dp-h{margin:1.2rem 0 .4rem;padding:.3rem .7rem;border-left:3px solid var(--dp);border-radius:0 .5rem .5rem 0;background:var(--dp-bg);background:color-mix(in srgb,var(--dp-bg) 55%,transparent);color:var(--dp);font-size:.95rem;font-weight:800;line-height:1.5}
+#dp-box .dp-text>.dp-h:first-child{margin-top:0}
+#dp-box .dp-p{margin:.35rem 0}
+#dp-box .dp-li{margin:.55rem 0 0;padding-left:1.25rem;text-indent:-1.25rem}
+#dp-box .dp-li b{color:var(--dp)}
+#dp-box .dp-gap{height:.3rem}
+#dp-box .dp-story{padding:.8rem 1rem;border-radius:.75rem;background:rgba(148,163,184,.12);font-size:1.0625rem;line-height:1.95}
+#dp-box .dp-zh>summary{cursor:pointer;font-size:.875rem;color:#64748b}
+#dp-box .dp-zh>p{margin-top:.4rem;font-size:.9375rem;line-height:1.8}
+#dp-box .dp-exs-t{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#7c3aed}
+.dark #dp-box .dp-exs-t{color:#c4b5fd}
+#dp-box .dp-ex{display:flex;align-items:flex-start;gap:.5rem;margin-top:.45rem;padding:.55rem .7rem;border-radius:.625rem;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.14)}
+.dark #dp-box .dp-ex{background:rgba(139,92,246,.10);border-color:rgba(167,139,250,.22)}
+#dp-box .dp-ex>div{flex:1;min-width:0}
+#dp-box .dp-en{font-size:1rem;line-height:1.55}
+#dp-box .dp-zh-s{margin-top:.1rem;font-size:.8125rem;line-height:1.5;color:#64748b}
+.dark #dp-box .dp-zh-s{color:#94a3b8}
+#dp-box .dp-bad{background:rgba(244,63,94,.07);border-color:rgba(244,63,94,.25)}
+#dp-box .dp-x{flex:none;width:1.875rem;height:1.875rem;display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;background:rgba(244,63,94,.16);color:#e11d48;font-weight:700}
+#dp-box .dp-pending{font-size:.8125rem;color:#b45309}
+.dark #dp-box .dp-pending{color:#fbbf24}
+#dp-box .dp-pending button{text-decoration:underline;cursor:pointer}
+#dp-box .dp-foot{margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed rgba(124,58,237,.35)}
+/* 區塊內的 🔊／🎙：縮成跟內文行高相配的小圓鈕（詳解頁其他地方是 2.5rem） */
+body[data-view="detail"] #main #dp-box button[onclick^="vplay("],body[data-view="detail"] #main #dp-box button.pr-mic{width:1.875rem;height:1.875rem;min-width:1.875rem;margin:0 .35rem 0 0;vertical-align:-.5em}
+body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[data-view="detail"] #main #dp-box button.pr-mic::before{width:1rem;height:1rem}
+
+/* 深入詳解內文的關鍵單字：用該題類型的顏色（不是黃色）——淡色底＋粗體，比黃底輕、也不和閱讀區的黃色標示混在一起 */
+#dp-box mark.dp-kw{background:var(--dp-bg);background:color-mix(in srgb,var(--dp-bg) 60%,transparent);color:var(--dp);font-weight:700;padding:0 .2em;border-radius:.3em}
+#dp-box .dp-h mark.dp-kw,#dp-box .dp-word mark.dp-kw{background:none;padding:0}
+#dp-box .dp-quote::before{content:"圈選的句子";display:block;margin-bottom:.1rem;font-size:.6875rem;font-weight:700;letter-spacing:.06em;color:var(--dp)}

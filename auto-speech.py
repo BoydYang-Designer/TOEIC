@@ -151,6 +151,7 @@ CFG = {
 }
 
 # Daily 專用
+MAKE_DEEP = True              # 深入詳解（word_deep.json）：單字（共用庫）＋ 詳解裡沒有的例句／短文（vocab/{句子slug}.mp3）
 MAKE_PASSAGE = True           # 文章整篇 audio/daily/{id}.mp3
 MAKE_VOCAB = True             # 詳解項目本身（單字／片語／句子）
 MAKE_CTX = True               # 含該字的那一句
@@ -244,6 +245,8 @@ def check_text(path, text):
 def need(path, sig, rate, text=None):
     """回傳 None＝不用做；"new"＝缺檔；"redo"＝檔案在，但版本和目前設定不同（依 STATE["redo"] 決定要不要列入）。
     sig＝聲音（Part 7 多人聊天為各段聲音用 | 相連）。"""
+    if STATE.get("wanted") is not None:   # --clean-deep：記下目前所有用得到的檔
+        STATE["wanted"].add(Path(path))
     if not ok_file(path):
         return "new"
     if text is not None and check_text(path, text):
@@ -835,6 +838,122 @@ def collect_entries(root, items):
     return out
 
 
+def deep_jobs(root: Path, items, vdir, wdir, seen):
+    """深入詳解（word_deep.json）缺的音檔：單字 → words/{單字slug}.mp3；例句與短文 → vocab/{句子slug}.mp3（與網頁 deep.js 一致）。
+    詳解裡本來就有的句子不重錄（網頁會直接播原本的檔）；標 ok:false 的錯誤示範不錄。"""
+    f = root / "word_deep.json"
+    if not f.is_file():
+        return []
+    try:
+        rows = [r for r in json.loads(f.read_text(encoding="utf-8-sig")).get("items") or [] if isinstance(r, dict)]
+    except (ValueError, AttributeError) as ex:
+        print(f"⚠ word_deep.json 讀取失敗，略過深入詳解：{ex}")
+        return []
+    key = lambda t: re.sub(r"^[\"']+|[.!?。\"']+$", "", norm(t).replace("’", "'"))
+
+    def sentences(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "en" and isinstance(v, str):
+                    yield key(v)
+                else:
+                    yield from sentences(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from sentences(v)
+
+    have = {}   # 單字 → 它的詳解裡已有的句子
+    for x in items:
+        for e in x.get("extra_vocab") or []:
+            if isinstance(e, dict) and e.get("text"):
+                have.setdefault(norm(e["text"]), set()).update(sentences(e))
+    gone = {i for r in rows for i in r.get("replaces") or []}
+    made = load_deep_record(root)   # 為深入詳解錄的句子（清理舊檔時只看這些）
+    before = json.dumps(made, sort_keys=True)
+    groups = []
+    for r in rows:
+        if r.get("id") in gone:
+            continue
+        words = [str(w).strip() for w in (r.get("words") or [r.get("word")]) if str(w or "").strip()]
+        terms = list(words)
+        for line in str(r.get("text") or "").split("\n"):   # 「- exhibit：…」冒號前的英文
+            m = re.match(r"(?:-|\d+\.)\s+([^：]{1,30})：", line.strip())
+            if m and re.fullmatch(r"[A-Za-z][A-Za-z' -]*", m.group(1).strip()):
+                terms.append(m.group(1).strip())
+        sents = [str(x.get("en") or "").strip() for x in r.get("examples") or [] if isinstance(x, dict) and x.get("ok") is not False]
+        sents.append(str(r.get("en") or "").strip())
+        found = [have[norm(w)] for w in words if norm(w) in have]
+        want = [(wdir / f"{slug(t)}.mp3", speak_text(t)) for t in terms]
+        want += [(vdir / f"{slug(t)}.mp3", t) for t in sents if t and not (found and all(key(t) in s for s in found))]
+        for p, t in want:
+            if p.parent == vdir:
+                made[p.name] = dict(text=t, words=words)
+        jobs = []
+        for p, t in want:
+            state = need(p, VOCAB_VOICE, VOCAB_RATE, t)
+            if not state or p in seen:
+                continue
+            seen.add(p)
+            jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(state == "redo")))
+        if jobs:
+            word = str(r.get("word") or words[0])
+            groups.append(dict(key=f"深入詳解:{word}:{r.get('id')}", kind="深入", total=len(want), voice=VOCAB_VOICE, jobs=jobs, word=word, lemma=""))
+    if json.dumps(made, sort_keys=True) != before:
+        save_deep_record(root, made)
+    return groups
+
+
+DEEP_REC = "deep-audio.json"
+
+
+def load_deep_record(root: Path):
+    try:
+        return dict(json.loads((root / DEEP_REC).read_text(encoding="utf-8-sig")).get("files") or {})
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def save_deep_record(root: Path, files):
+    (root / DEEP_REC).write_text(json.dumps(dict(files=files), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def clean_deep(root: Path, confirm, log=print):
+    """把「為深入詳解錄的、現在沒有任何地方用到」的句子 mp3 移到 audio-backup/deep/（不直接刪除）。
+    confirm(清單文字) 回傳 True 才移動。words/ 是共用單字庫，不清。"""
+    try:
+        json.loads((root / "word_deep.json").read_text(encoding="utf-8-sig"))["items"]
+    except (OSError, ValueError, KeyError, TypeError) as ex:
+        log(f"讀不到 word_deep.json，為了安全不清理：{ex}")
+        return
+    if not (MAKE_DEEP and MAKE_CTX and MAKE_VOCAB and MAKE_PHRASES):
+        log("MAKE_DEEP／MAKE_CTX／MAKE_VOCAB／MAKE_PHRASES 有關閉，無法確認哪些檔還在用，不清理。")
+        return
+    STATE["wanted"] = set()
+    try:
+        plan_daily(root)
+        used = {p.name for p in STATE["wanted"] if p.parent.name == "vocab"}
+    finally:
+        STATE["wanted"] = None
+    made, vdir = load_deep_record(root), root / VOCAB_SUB
+    old = sorted(n for n in made if n not in used and (vdir / n).is_file())
+    if not old:
+        log("深入詳解沒有可清理的舊音檔。")
+        return
+    listing = "\n".join(f"{n}　{made[n].get('text', '')[:60]}" for n in old)
+    log(listing)
+    if not confirm(f"找到 {len(old)} 個舊音檔：\n\n{listing[:1500]}\n\n移到 audio-backup/deep/ 嗎？"):
+        log("沒有移動任何檔案。")
+        return
+    dest = root / "audio-backup" / "deep"
+    dest.mkdir(parents=True, exist_ok=True)
+    for n in old:
+        (vdir / n).replace(dest / n)
+        made.pop(n, None)
+    save_deep_record(root, made)
+    write_manifest(root, log)
+    log(f"已移動 {len(old)} 個檔到 {dest}")
+
+
 def plan_daily(root: Path):
     """回傳 groups：list of dict(key, kind, total, voice, jobs[])，只包含有缺檔的項目。"""
     begin(root)
@@ -1025,6 +1144,8 @@ def plan_daily(root: Path):
                     jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
                 if jobs:
                     groups.append(dict(key=f"{art_id(x)}:簡報句型", kind="句型", total=len(pps), voice=VOCAB_VOICE, jobs=jobs))
+        if MAKE_DEEP:   # 深入詳解的單字與例句
+            groups += deep_jobs(root, items, vdir, wdir, seen)
     if STATE["dirty"]:   # 手動覆蓋的檔、--stamp 的基準：寫回 voices-log.json
         save_log()
     return groups
@@ -2395,6 +2516,7 @@ def run_gui(root: Path, spec: Spec):
     ttk.Button(act, text="執行 Scan總表與音檔.py", command=lambda: run_scan(root, log)).pack(side="right")
     if spec.daily:
         ttk.Button(act, text="重建 vocab/index.json", command=lambda: write_manifest(root, log)).pack(side="right", padx=4)
+        ttk.Button(act, text="清理深入詳解舊音檔", command=lambda: clean_deep(root, lambda m: messagebox.askyesno("清理舊音檔", m), log)).pack(side="right", padx=4)
 
     REDO_CHOICES = ["只補缺的檔", "補缺 ＋ 聲音／語速和目前設定不同的檔", "補缺 ＋ 不同的檔 ＋ 沒有紀錄的舊檔"]
     redo_var = tk.StringVar(value=REDO_CHOICES[STATE["redo"]])
@@ -2653,7 +2775,7 @@ def main():
             print("用法：python auto-speech.py [part1|part2|part3|part4|part5|part6|part7|daily] [--cli] [--dry] [--manifest] [--azure|--edge|--kokoro]")
             return
         spec = SPECS[key]
-    elif "--manifest" in flags:
+    elif "--manifest" in flags or "--clean-deep" in flags:
         spec = SPECS["daily"]
 
     root = find_root(spec)
@@ -2664,6 +2786,9 @@ def main():
         return
     if "--manifest" in flags:
         write_manifest(root)
+        return
+    if "--clean-deep" in flags:
+        clean_deep(root, lambda m: input(m + " (y/N) ").strip().lower() == "y")
         return
 
     want_cli = "--cli" in flags or "--dry" in flags

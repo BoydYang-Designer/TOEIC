@@ -1,0 +1,28 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "exhibit",
+      "example_add": [
+        {
+          "block": "senses",
+          "pos": "n.",
+          "zh": "附件、證物",
+          "examples": [
+            { "en": "The lawyer presented new exhibits during the trial.", "zh": "律師在審判期間提出了新的證物。" },
+            { "en": "All exhibits must be submitted before the hearing.", "zh": "所有證物都必須在聽證會前提交。" },
+            { "en": "Please make sure all exhibits are included in the final report.", "zh": "請確認所有附件都已納入最終報告中。" },
+            { "en": "The company provided financial records as exhibits in the legal case.", "zh": "該公司在這起訴訟案中提供財務紀錄作為證物。" }
+          ]
+        }
+      ],
+      "ex_done": [
+        { "id": "xmxijg18dt1yi", "result": "added" },
+        { "id": "xmxijgkd9ocsz", "result": "added" },
+        { "id": "xmxijh9vr8ukb", "result": "added" },
+        { "id": "xmxijhkfs85pe", "result": "added" }
+      ]
+    }
+  ]
+}

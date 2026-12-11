@@ -47,31 +47,87 @@
     row.appendChild(btnEl);
   }
 
-  const spk = en => `<button data-en="${esc(en)}" onclick="dpSay(this.dataset.en)" aria-label="播放" class="cursor-pointer">🔊</button>`;
-  window.dpSay = en => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(en); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); };
+  /* 🔊：詳解頁上已經有同一個字／同一句的 🔊 → 照抄它的播放設定（同一個 mp3）；沒有 → 單字查共用發音庫 words/，再沒有就機器發音。
+     一律走 vplay，pron.js 的 🎙 與錄音保護才會一起生效。aria-label 刻意不用「發音」，避免被音檔修復清單當成詳解的音檔格。 */
+  const norm = t => String(t || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().replace(/^["']+|[.!?。"']+$/g, '');
+  const source = text => { const k = norm(text); return [...document.querySelectorAll('#detail-text button[onclick^="vplay("]')].find(el => !el.closest('#dp-box') && norm(el.dataset.w) === k); };
+  const spk = (text, isWord) => {
+    const s = source(text);
+    const oc = s ? s.getAttribute('onclick') : `vplay('', this.dataset.t, '${isWord ? '_kw0' : '_ctx'}', this.dataset.w)`;
+    return `<button onclick="${esc(oc)}" data-t="${esc(s ? s.dataset.t : 'deep')}" data-w="${esc(s ? s.dataset.w : text)}" aria-label="播放" class="indent-0 shrink-0 text-xs text-slate-400 hover:text-indigo-600 cursor-pointer">🔊</button>`;
+  };
+
+  /* 🔧 音檔修復用：這個字的深入詳解會念到的每一項（規則與畫面上的 🔊、auto-speech.py 的 deep_jobs 一致）。
+     回傳 { slots: 和 dnAuSlots 同格式, used: 全部深入詳解用到的句子檔名 } */
+  const speakables = r => {
+    const a = r.a || {}, out = [];
+    (r.words && r.words.length ? r.words : [r.word]).filter(Boolean).forEach(w => out.push({ text: w, isWord: true, label: '單字' }));
+    String(a.text || '').split('\n').forEach(l => { const m = /^(?:-|\d+\.)\s+([^：]{1,30})：/.exec(l.trim()); if (m && /^[A-Za-z][A-Za-z' -]*$/.test(m[1].trim())) out.push({ text: m[1].trim(), isWord: true, label: '條列單字' }); });
+    (Array.isArray(a.examples) ? a.examples : []).forEach((x, i) => { if (x && x.en && x.ok !== false) out.push({ text: x.en, label: '例句 #' + (i + 1) }); });
+    if (a.en) out.push({ text: a.en, label: '短文' });
+    return out;
+  };
+  window.dpAudioSlots = () => {
+    const D = data(); if (!D) return { slots: [], used: new Set() };
+    const slots = [], seen = new Set();
+    mine(D.e.text).filter(r => r.a).forEach(r => speakables(r).forEach(o => {
+      const s = source(o.text);
+      let wf = '', nf = '';
+      if (s) {
+        const m = /this\.dataset\.(\w),\s*'([^']*)'/.exec(s.getAttribute('onclick') || '') || [];
+        ({ wf, nf } = dnAuFiles(m[1] === 'w' ? s.dataset.w : s.dataset.t, m[2], s.dataset.w));
+      } else if (o.isWord) wf = dnSlug(o.text) + '.mp3';
+      else nf = dnSlug(o.text) + '.mp3';
+      const inW = !!(wf && VW.files && VW.files.has(wf)), inV = !!(nf && VA.files && VA.files.has(nf));
+      const useW = inW || (!inV && !!wf), name = useW ? wf : nf, dir = useW ? 'audio/daily/words/' : 'audio/daily/vocab/';
+      if (seen.has(dir + name)) return;
+      seen.add(dir + name);
+      slots.push({ label: o.label, text: s ? s.dataset.w : o.text, dir, name, has: inW || inV, tag: !(inW || inV) ? '無 mp3' : s ? '沿用詳解音檔' : inW ? '共用單字庫' : '深入詳解例句' });
+    }));
+    const all = FILE.concat(load()), gone = new Set(all.flatMap(v => v.replaces && v.a ? v.replaces : []));
+    const used = new Set(all.filter(r => r.a && !gone.has(r.id)).flatMap(speakables).filter(o => !o.isWord).map(o => dnSlug(o.text) + '.mp3'));
+    return { slots, used };
+  };
+
+  /* 關鍵單字標示：標出這一題綁定的字（主字＋一起比較的字）以及它的變化形，例如 exhibit → exhibits／exhibition。
+     只改「標籤外的文字」，不會動到 🔊 的 data-w 等屬性。 */
+  const kwRe = ws => {
+    const ps = [...new Set(ws.map(w => String(w || '').trim()).filter(w => /^[A-Za-z][A-Za-z' -]*$/.test(w)))].sort((a, b) => b.length - a.length)
+      .map(w => { const e = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return w.length >= 6 && !/[ -]/.test(w) ? e + '[a-z]*' : e + '(?:s|es|ed|ing|d)?'; });
+    return ps.length ? new RegExp('\\b(' + ps.join('|') + ')\\b', 'gi') : null;
+  };
+  const mark = (html, re) => !re ? html : html.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(re, '<mark class="dp-kw">$1</mark>')).join('');
 
   // 把 text 依行首符號排版：一、／【標題】→ 小標題；- 或 1. → 條列（冒號前加粗）；空行 → 間距
-  const fmt = s => esc(s).split('\n').map(l => {
+  const fmt = (s, re) => esc(s).split('\n').map(l => {
     l = l.trim();
-    if (!l) return '<div class="h-2"></div>';
+    if (!l) return '<div class="dp-gap"></div>';
     if (/^[一二三四五六七八九十]+、/.test(l) || /^【[^】]*】$/.test(l))
-      return `<h4 class="font-bold mt-4 text-indigo-600 dark:text-indigo-400">${l}</h4>`;
+      return `<h4 class="dp-h">${l}</h4>`;
     if (/^(-|\d+\.)\s/.test(l))
-      return `<p class="mt-1.5 pl-4 -indent-4">${l.replace(/^-\s/, '• ').replace(/^((?:•|\d+\.)\s*)([^：]{1,30})：/, '$1<b>$2</b>：')}</p>`;
-    return `<p class="mt-1">${l.replace(/^(【[^】]*】)/, '<b>$1</b>')}</p>`;
-  }).join('');
+      return `<p class="dp-li">${l.replace(/^-\s/, '• ').replace(/^((?:•|\d+\.)\s*)([^：]{1,30})：/, (m, mark, term) => {
+        const w = term.replace(/&#0?39;|&#x27;|&apos;/g, "'").trim(); // 冒號前是英文單字／片語才加 🔊
+        return mark + (/^[A-Za-z][A-Za-z' -]*$/.test(w) ? spk(w, true) + ' ' : '') + `<b>${term}</b>：`;
+      })}</p>`;
+    return `<p class="dp-p">${l.replace(/^(【[^】]*】)/, '<b>$1</b>')}</p>`;
+  }).map(h => mark(h, re)).join('');
 
   function item(r, word) {
+    const re = kwRe([word, r.word, ...(r.words || [])]);
+    // 圈選的句子只在「不是單純圈了某個綁定單字」、也沒有重複出現在問題裡時才顯示（否則和標題、字詞膠囊重複）
+    const qn = norm(r.quote), showQuote = !!qn && ![word, r.word, ...(r.words || [])].some(w => norm(w) === qn) && !norm(r.q).includes(qn);
     const a = r.a, head = r.type === 'story' ? r.q : (r.type === 'compare' ? r.words.join(' / ') + '：' : '') + r.q;
-    let body = `<p class="text-xs text-amber-600 dark:text-amber-400 mt-1">${r.draft ? '草稿' : '待回答'}　<button onclick="dpEdit('${esc(r.id)}')" class="underline cursor-pointer">${r.draft ? '繼續寫' : '編輯'}</button></p>`;
+    let body = `<p class="dp-pending">${r.draft ? '草稿' : '待回答'}　<button onclick="dpEdit('${esc(r.id)}')" class="underline cursor-pointer">${r.draft ? '繼續寫' : '編輯'}</button></p>`;
     if (a) {
-      const hi = s => esc(s).replace(new RegExp('\\b(' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 's?)\\b', 'gi'), '<b class="text-indigo-600 dark:text-indigo-400">$1</b>');
-      body = (a.text ? `<div class="mt-2 leading-relaxed">${fmt(a.text)}</div>` : '')
-        + (a.en ? `<p class="mt-2 leading-relaxed whitespace-pre-line">${spk(a.en)} ${hi(a.en)}</p>` : '')
-        + (a.zh ? `<details class="mt-1"><summary class="cursor-pointer text-slate-500">中文</summary><p class="mt-1 whitespace-pre-line">${esc(a.zh)}</p></details>` : '')
-        + (Array.isArray(a.examples) ? a.examples.map(x => `<div class="mt-2 flex gap-2">${x.ok === false ? '<span>✗</span>' : spk(x.en || '')}<div><p>${esc(x.en || '')}</p><p class="text-slate-500">${esc(x.zh || '')}</p></div></div>`).join('') : '');
+      const hi = s => mark(esc(s), re);
+      body = (a.text ? `<div class="dp-text">${fmt(a.text, re)}</div>` : '')
+        + (a.en ? `<div class="dp-story"><p class="whitespace-pre-line">${spk(a.en)} ${hi(a.en)}</p></div>` : '')
+        + (a.zh ? `<details class="dp-zh"><summary>中文翻譯</summary><p class="whitespace-pre-line">${esc(a.zh)}</p></details>` : '')
+        + (Array.isArray(a.examples) && a.examples.length ? `<div class="dp-exs"><p class="dp-exs-t">例句</p>${a.examples.map(x => `<div class="dp-ex${x.ok === false ? ' dp-bad' : ''}">${x.ok === false ? '<span class="dp-x" title="錯誤示範" aria-label="錯誤示範">✗</span>' : spk(x.en || '')}<div><p class="dp-en">${hi(x.en || '')}</p><p class="dp-zh-s">${esc(x.zh || '')}</p></div></div>`).join('')}</div>` : '');
     }
-    return `<li class="border-t border-slate-200 dark:border-slate-800 pt-3 mt-3 text-sm"><div class="flex gap-2 items-start"><p class="flex-1 font-semibold">${TYPE[r.type]}｜${esc(head)}</p>${r.file ? b(`dpRw('${esc(r.id)}')`, '✎ 重寫') : `<button onclick="dpDel('${esc(r.id)}')" class="text-slate-400 cursor-pointer" aria-label="刪除">×</button>`}</div>${r.quote ? `<p class="text-xs text-slate-500 mt-1">${esc(r.quote)}</p>` : ''}${kk(r.word) !== kk(word) ? `<p class="text-xs text-indigo-600 dark:text-indigo-400 mt-1">與「${esc(r.word)}」頁共用同一份深入詳解</p>` : ''}${r.type !== 'compare' && (r.words || []).length > 1 ? `<p class="text-xs text-slate-500 mt-1">綁定單字：${esc(r.words.join(' / '))}</p>` : ''}${body}</li>`;
+    const words = [...new Set((r.words && r.words.length ? r.words : [r.word]).filter(Boolean))];
+    body = `<div class="dp-words">${words.map(w => `<span class="dp-word">${spk(w, true)}<b>${esc(w)}</b></span>`).join('')}</div>` + body;
+    return `<li class="dp-item dp-t-${r.type}"><div class="dp-head"><span class="dp-chip">${TYPE[r.type]}</span><h4 class="dp-q">${esc(head)}</h4>${r.file ? `<button onclick="dpRw('${esc(r.id)}')" class="dp-act">✎ 重寫</button>` : `<button onclick="dpDel('${esc(r.id)}')" class="dp-act" aria-label="刪除">×</button>`}</div>${showQuote ? `<blockquote class="dp-quote">${esc(r.quote)}</blockquote>` : ''}${kk(r.word) !== kk(word) ? `<p class="dp-meta dp-shared">與「${esc(r.word)}」頁共用同一份深入詳解</p>` : ''}${r.type !== 'compare' && (r.words || []).length > 1 ? `<p class="dp-meta">綁定單字：${esc(r.words.join(' / '))}</p>` : ''}${body}</li>`;
   }
 
   let filter = 'all';
@@ -102,11 +158,11 @@
     }).join('');
     const rewrite = '';
     const add = filter === 'all' ? b("dpAsk('usage')", '＋ 提問') + b("dpAsk('story')", '＋ 印象短文') : b(`dpAsk('${filter}')`, '＋ ' + TYPE[filter]);
-    return `<details ${opened ? 'open' : ''} ontoggle="dpToggle(this.open)"><summary class="font-bold cursor-pointer select-none">深入詳解${L.length ? `（${L.length}）` : ''}${wait ? `<span class="ml-2 text-xs font-normal text-amber-600 dark:text-amber-400">待回答 ${wait}</span>` : ''}</summary><div class="flex flex-wrap gap-2 mt-3" role="tablist">${tabs}</div>
+    return `<details ${opened ? 'open' : ''} ontoggle="dpToggle(this.open)"><summary class="dp-sum"><span class="dp-ico" aria-hidden="true"></span><span class="dp-sum-main"><span class="dp-sum-t">深入詳解</span><span class="dp-sum-s">這個字的文法、用法、比較與短文</span></span>${L.length ? `<span class="dp-count">${L.length}</span>` : ''}${wait ? `<span class="dp-wait">待回答 ${wait}</span>` : ''}<span class="dp-chev" aria-hidden="true"></span></summary><div class="dp-inner"><div class="flex flex-wrap gap-2 mt-3" role="tablist">${tabs}</div>
       <ul>${listHtml(shown, word)}</ul>${shown.length ? '' : '<p class="text-xs text-slate-500 mt-3">這一類還沒有內容。</p>'}
-      <div class="flex flex-wrap gap-2 mt-3">${add}${rewrite}</div>
+      <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}</div>
       <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 疑問區」。</p>
-      <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}</div></details>`;
+      <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}</div></div></div></details>`;
   }
 
   function mount() {
@@ -117,7 +173,7 @@
     let q = quiz; // 找出小測驗整個區塊
     while (q && q.parentElement && q.parentElement !== root && q.parentElement !== root.parentElement) q = q.parentElement;
     const fresh = !box;
-    if (fresh) { box = document.createElement('section'); box.id = 'dp-box'; box.className = card + ' p-3 md:p-4 mb-3 mt-3'; box.innerHTML = html(D.e.text); }
+    if (fresh) { box = document.createElement('section'); box.id = 'dp-box'; box.className = 'mb-3 mt-3'; box.innerHTML = html(D.e.text); }
     if (q) { if (q.previousElementSibling !== box) q.before(box); }
     else if (fresh) root.lastElementChild.before(box);
     if (fresh) pull();

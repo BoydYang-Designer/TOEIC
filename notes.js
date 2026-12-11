@@ -474,40 +474,60 @@ async function dnAuState(r, log) { // r.state：ok／changed（文字已更新�
     try { const x = await fetch(r.dir + r.name, { cache: 'no-store' }); if (x.ok) { const n = (await x.blob()).size; r.size = n; if (n !== rec.size) r.state = 'replaced'; } } catch (e) {}
   }
 }
+/* 深入詳解的舊檔：auto-speech.py 把「為深入詳解錄的句子」記在 deep-audio.json；這個字名下、有 mp3、但深入詳解已不再念的列出來。
+   網頁無法確認文章或其他詳解有沒有共用，真正清理由 auto-speech.py 的「清理深入詳解舊音檔」判斷。 */
+async function dnAuDeepOrphans(dp, word, log) {
+  let files = {};
+  try { const x = await fetch('deep-audio.json', { cache: 'no-cache' }); if (x.ok) files = (await x.json()).files || {}; } catch (e) {}
+  const k = dnNorm(word), shown = new Set(dp.slots.map(r => r.name)), dir = 'audio/daily/vocab/';
+  return Object.keys(files).filter(n => VA.files && VA.files.has(n) && !dp.used.has(n) && !shown.has(n) && (files[n].words || []).some(w => dnNorm(w) === k))
+    .map(name => ({ name, dir, old: files[name].text || '', rec: ((log && log[dir + name]) || {}).date || '' }));
+}
 async function dnOpenAudioFix() {
   const D = dnDetailData(); if (!D) return;
   dnModal(`<div class="${card} w-full max-w-4xl p-5 text-sm text-slate-500">掃描音檔中…</div>`);
   const slots = dnAuSlots(), orph = dnAuOrphans(slots), log = await dnAuLoadLog();
   await Promise.all(slots.map(r => dnAuState(r, log)));
+  const dp = typeof dpAudioSlots === 'function' ? dpAudioSlots() : { slots: [], used: new Set() };
+  await Promise.all(dp.slots.map(r => dnAuState(r, log)));
+  const dorph = await dnAuDeepOrphans(dp, D.e.text, log);
   await Promise.all(orph.map(async o => { o.dir = 'audio/daily/vocab/'; Object.assign(o, await dnAuMeta(o)); const rec = log && log[o.dir + o.name]; if (rec) { o.rec = rec.date || ''; o.old = rec.text || ''; } }));
-  DN.au = { slots, orph: orph.filter(o => !o.gone), hasLog: !!log, e: D.e.text, only: '', q: '', hit: -1 };
+  DN.au = { slots, deep: dp.slots, dorph, orph: orph.filter(o => !o.gone), hasLog: !!log, e: D.e.text, only: '', q: '', hit: -1 };
   dnAuRender();
 }
 const DN_AU_ROW = { changed: 'bg-fuchsia-50 dark:bg-fuchsia-950/40 outline outline-2 -outline-offset-2 outline-fuchsia-500', replaced: 'bg-emerald-50 dark:bg-emerald-950/30', miss: 'bg-rose-50 dark:bg-rose-950/30' };
 function dnAuRender() {
   const A = DN.au; if (!A) return;
   const fm = t => t ? dnTime(t) : '—', kb = n => n ? Math.round(n / 1024) + ' KB' : '—';
-  const n = k => A.slots.filter(r => r.state === k).length;
+  const n = k => A.slots.concat(A.deep).filter(r => r.state === k).length;
   const badge = r => r.state === 'changed' ? '<span class="inline-block text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-fuchsia-600 text-white">文字已更新・mp3 還是舊的</span>'
     : r.state === 'replaced' ? '<span class="inline-block text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-emerald-600 text-white">✔ 已手動覆蓋（請按 ▶ 確認）</span>'
     : r.state === 'norec' ? '<span class="text-[0.6875rem] text-slate-400">沒有文字紀錄，無法比對</span>' : '';
-  const rows = A.slots.map((r, i) => A.only && r.state !== A.only ? '' : `<tr class="border-t border-slate-200 dark:border-slate-800 ${DN_AU_ROW[r.state] || ''}" id="dn-au-r${i}">
+  const tr = (id, play) => (r, i) => A.only && r.state !== A.only ? '' : `<tr class="border-t border-slate-200 dark:border-slate-800 ${DN_AU_ROW[r.state] || ''}" id="${id}${i}">
     <td class="p-1.5 whitespace-nowrap"><span class="${dnChip}">${esc(r.label)}</span></td>
     <td class="p-1.5 min-w-[12rem]">${r.state === 'changed' || r.state === 'replaced' ? `<p class="text-xs text-slate-500">舊（紀錄）：<span class="line-through">${esc(r.old)}</span></p><p>新：${esc(r.text)}</p>` : `<p>${esc(r.text)}</p>`}${badge(r)}</td>
-    <td class="p-1.5"><button onclick="dnAuPlayOne(${i})" class="${dnSm}" ${r.has ? '' : 'disabled'}>▶</button></td>
+    <td class="p-1.5"><button onclick="${play(r, i)}" class="${dnSm}" ${r.has ? '' : 'disabled'}>▶</button></td>
     <td class="p-1.5 text-xs break-all"><span class="${r.has ? 'text-slate-500' : 'text-rose-500 font-semibold'}">${esc(r.tag)}</span><br><code>${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}</td>
-    <td class="p-1.5 text-xs whitespace-nowrap text-slate-500">${r.has ? `${r.rec ? '錄 ' + esc(r.rec) : '改 ' + fm(r.mtime)}<br>${kb(r.size)}${r.voice ? '<br>' + esc(r.voice.replace('en-US-', '').replace(':DragonHDLatestNeural', ' HD').replace('MultilingualNeural', ' Multi')) : ''}` : '—'}</td></tr>`).join('');
+    <td class="p-1.5 text-xs whitespace-nowrap text-slate-500">${r.has ? `${r.rec ? '錄 ' + esc(r.rec) : '改 ' + fm(r.mtime)}<br>${kb(r.size)}${r.voice ? '<br>' + esc(r.voice.replace('en-US-', '').replace(':DragonHDLatestNeural', ' HD').replace('MultilingualNeural', ' Multi')) : ''}` : '—'}</td></tr>`;
+  const rows = A.slots.map(tr('dn-au-r', (r, i) => `dnAuPlayOne(${i})`)).join('');
+  const drows = A.deep.map(tr('dn-au-d', r => `dnAuPlayFile('${esc(r.dir + r.name)}')`)).join('');
+  const dorows = A.dorph.map((r, i) => `<li class="flex flex-wrap items-center gap-2" id="dn-au-x${i}"><code class="text-xs break-all">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : ''}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button><span class="basis-full text-xs">錄的文字：${esc(r.old)}</span></li>`).join('');
+  const thead = '<thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead>';
   const orows = A.orph.map((r, i) => `<li class="flex flex-wrap items-center gap-2" id="dn-au-o${i}"><code class="text-xs break-all">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : r.mtime ? '改 ' + fm(r.mtime) : ''} ${kb(r.size)}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button>${r.old ? `<span class="basis-full text-xs">錄的文字：${esc(r.old)}</span>` : ''}<span class="basis-full text-[0.6875rem] text-amber-700 dark:text-amber-300">判斷理由：${esc(r.why || '')}</span></li>`).join('');
   const fb = (k, label) => `<button onclick="dnAuOnly('${k}')" class="${dnSm} ${A.only === k ? '!bg-indigo-600 !text-white' : ''}">${label}</button>`;
   dnModal(`<div class="${card} w-full max-w-4xl p-4 md:p-5"><div class="flex items-center justify-between mb-2"><h2 class="font-bold">🔧 音檔修復 · ${esc(A.e)}</h2><button onclick="dnAuStop();dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
     <p class="text-xs text-slate-500 mb-2 leading-relaxed">▶ 只播 mp3 本身（不會退回語音合成）。<span class="text-fuchsia-600 font-semibold">紫紅框</span>＝文稿改過、mp3 還是舊的。${A.hasLog ? '' : '（讀不到 voices-log.json，無法比對文字；用 file:// 開啟也讀不到。）'}</p>
     <div class="flex gap-2 mb-2"><input id="dn-au-q" value="${esc(A.q)}" placeholder="貼上文字或 mp3 檔名，跳到那一列（Enter＝下一筆）" class="${dnInp}" oninput="dnAuFind(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();dnAuFind(this.value,true)}"><button onclick="dnAuFind(document.getElementById('dn-au-q').value,true)" class="${dnSm} shrink-0">下一筆</button></div>
     <p id="dn-au-msg" class="text-xs text-slate-500 mb-2"></p>
-    <div class="flex flex-wrap items-center gap-2 mb-2">${fb('', '全部（' + A.slots.length + '）')}${fb('changed', '文字已更新（' + n('changed') + '）')}${fb('replaced', '已手動覆蓋（' + n('replaced') + '）')}${fb('miss', '沒有 mp3（' + n('miss') + '）')}${fb('norec', '無文字紀錄（' + n('norec') + '）')}
+    <div class="flex flex-wrap items-center gap-2 mb-2">${fb('', '全部（' + (A.slots.length + A.deep.length) + '）')}${fb('changed', '文字已更新（' + n('changed') + '）')}${fb('replaced', '已手動覆蓋（' + n('replaced') + '）')}${fb('miss', '沒有 mp3（' + n('miss') + '）')}${fb('norec', '無文字紀錄（' + n('norec') + '）')}
       <button onclick="dnAuPlayAll()" class="${dnSm}">▶ 依序播放</button><button onclick="dnAuStop()" class="${dnSm}">■ 停止</button><span class="text-xs text-slate-500">孤兒 ${A.orph.length}</span></div>
     <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="p-3 text-xs text-slate-400">這一類沒有項目。</td></tr>'}</tbody></table></div>
     <h3 class="text-xs font-bold text-slate-400 mt-4 mb-1">孤兒檔（在 vocab/ 裡、名字屬於這個字，但目前詳解沒有任何 🔊 用到它）</h3>
     ${orows ? `<ul class="space-y-1">${orows}</ul>` : '<p class="text-xs text-slate-400">沒有。</p>'}
+    <h3 class="text-sm font-bold mt-5 mb-1">深入詳解（${A.deep.length}）</h3>
+    ${A.deep.length ? `<div class="overflow-x-auto"><table class="w-full text-sm">${thead}<tbody>${drows || '<tr><td colspan="5" class="p-3 text-xs text-slate-400">這一類沒有項目。</td></tr>'}</tbody></table></div>` : '<p class="text-xs text-slate-400">這個字還沒有深入詳解。</p>'}
+    <h3 class="text-xs font-bold text-slate-400 mt-3 mb-1">深入詳解舊檔（錄過，但深入詳解已不再念）</h3>
+    ${dorows ? `<ul class="space-y-1">${dorows}</ul><p class="text-xs text-slate-500 mt-1">清理：執行 auto-speech.py → Daily →「清理深入詳解舊音檔」。仍被文章或詳解使用的檔不會移動。</p>` : '<p class="text-xs text-slate-400">沒有。</p>'}
     <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">修法：刪掉舊 mp3（或直接手動覆蓋）→ 執行 <code>python auto-speech.py daily</code>（缺檔與文字已更新的檔會列出來讓你重錄，手動覆蓋的檔會補記紀錄，並重建 index.json）→ 上傳 mp3、index.json、voices-log.json → 網頁 Ctrl+F5。</p></div>`);
 }
 function dnAuOnly(k) { const A = DN.au; if (!A) return; dnAuStop(); A.only = k; A.hit = -1; dnAuRender(); }
@@ -516,7 +536,8 @@ function dnAuFind(v, next) {
   const A = DN.au; if (!A) return;
   A.q = v; const f = /[\w-]+\.mp3/i.exec(v), q = f ? f[0].toLowerCase() : dnAuKey(v);
   const hitText = r => f ? r.name.toLowerCase() === q : [r.text, r.old, r.name, r.label].some(t => t && dnAuKey(t).includes(q));
-  const find = () => q ? A.slots.map((r, i) => hitText(r) ? 'dn-au-r' + i : '').concat(A.orph.map((r, i) => hitText(r) ? 'dn-au-o' + i : '')).filter(Boolean) : [];
+  const ids2 = (L, p) => (L || []).map((r, i) => hitText(r) ? p + i : '');
+  const find = () => q ? A.slots.map((r, i) => hitText(r) ? 'dn-au-r' + i : '').concat(A.orph.map((r, i) => hitText(r) ? 'dn-au-o' + i : ''), ids2(A.deep, 'dn-au-d'), ids2(A.dorph, 'dn-au-x')).filter(Boolean) : [];
   let ids = find();
   if (A.only && ids.some(id => !document.getElementById(id))) { A.only = ''; dnAuRender(); const e = document.getElementById('dn-au-q'); if (e) { e.focus(); e.setSelectionRange(v.length, v.length); } }
   A.hit = ids.length ? (next ? (A.hit + 1) % ids.length : 0) : -1;
@@ -1511,8 +1532,8 @@ function dnRenderDetail() {
   const list = (arr, fn) => arr.length ? `<ul class="space-y-1.5 text-sm">${arr.map(fn).join('')}</ul>` : '';
   if (typeof exCtx === 'function') exCtx(ex); // 「＋ 例句」只在有真正詳解（extra_vocab）時顯示
   const ex2 = dnArr(e.examples).map(o => typeof o === 'string' ? { en: o } : o);
-  // 標題下方的「意思卡」（單字）：依詞性分組（名詞／動詞…），每個意思一列「🔊🎙 中文＋英文解說」；資料不動，只改顯示。
-  // 來源：主解釋（本篇用法）→ senses 的其他意思（音檔 _se{k}）→ pos_uses 裡「還沒出現過的詞性」（用該詞性的例句，音檔 _p{k}）
+  // 標題下方的「意思卡」（單字）：只放詞性（名詞／動詞…），每個詞性一組「🔊🎙 中文＋英文解說＋例句」；資料不動，只改顯示。
+  // 來源：主解釋（本篇用法，例句取同詞性的 pos_uses）→ pos_uses 裡其他詞性。多義（senses）不在這張卡，只在下方「多義」區塊。
   const posShown = new Set(); // 意思卡已經顯示的 pos_uses 筆數（下方「詞性」區塊只留沒顯示到的）
   const posCard = (() => {
     if (T !== 'word') return '';
@@ -1537,9 +1558,8 @@ function dnRenderDetail() {
     if (e.zh || e.en) {
       const mp = e.pos || (main0 && main0.o.pos), mk = pk(mp), cand = mk ? pu.filter(r => pk(r.o.pos) === mk) : [];
       const hit = cand.find(r => r.o.in_passage) || cand.find(r => zn(r.o.zh) === zn(e.zh)) || cand[0]; // 主解釋的例句＝同詞性的 pos_uses（優先本篇用法）
-      add(mp, e.ipa, enRow(e.zh, e.en, '_en') + (e.en2 ? enRow('', e.en2, '_en2') : '') + (hit ? puRows(hit, false) : ''), e.zh, '', e.text);
+      add(mp, e.ipa, enRow(e.zh, e.en, '_en') + (e.en2 ? enRow('', e.en2, '_en2') : '') + (hit ? puRows(hit, false) : ''), e.zh, hit ? '_pw' + (hit.i + 1) : '', hit ? (hit.o.w || e.lemma || e.text) : e.text);
     }
-    all.filter(r => r !== main0).forEach(r => add(r.o.pos, r.o.ipa, enRow(r.o.zh, r.o.en, '_se' + (r.i + 1)), r.o.zh, '_sw' + (r.i + 1), e.lemma || e.text));
     pu.filter(r => !posShown.has(r.i)).forEach(r => {
       const g = groups.get(pk(r.o.pos));
       if (!g) add(r.o.pos, r.o.ipa, puRows(r, true), r.o.zh, '_pw' + (r.i + 1), r.o.w || e.lemma || e.text);

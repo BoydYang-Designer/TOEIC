@@ -1361,7 +1361,7 @@ document.addEventListener('keydown', e => {
    掌握度＝這個字「考過的題」裡最近一次答對的比例；至少考過 8 題且 ≥ 80%（QZ_PASS）顯示「✓ 已掌握」。
    只在「詳解頁、字或片語、這篇文章能出 ≥ 3 題」時顯示；句型、單字庫的字不出。卡片預設收合，手動打開。
    本篇文章頁（qzEntry 那張「🧪 綜合測驗」卡片下方）也有一張「📚 本篇單字測驗現況」：全部單字的掌握度、逐字列表（點字開詳解）、考本篇全部單字（QZ.wo＝'*'）。
-   詳解頁：標題下方有「← 上一個／下一個 →」，鍵盤 ← → 也能切換（切換不增加返回堆疊）。
+   詳解頁：電腦版右上角「← 返回」旁邊（手機版在標題下方）有「← 上一個／下一個 →」，鍵盤 ← → 也能切換（切換不增加返回堆疊）。
      順序＝「外面列表目前的順序」：文章頁（或入庫總覽等）畫好列表時，wqCapture 從畫面上抓出每個項目（onclick 的 dnOpenVocab／dnOpenExtra、或 dnGoExtra／dnOpenPhraseEl 的 data 屬性）的先後順序存進 WQ.order，
      所以不管外面選「原順序／等級／字母／練習度／入庫時間」哪一種，詳解裡都照同一個順序走；外面換排序、列表重畫就重新抓。找不到外面的列表（直接開網址進詳解…）才退回「本篇核心單字 → extra_vocab」的順序。
      抓不準時：console 執行 wqOrderDump() 看抓到的順序。 */
@@ -1559,27 +1559,36 @@ function wqStartSpeak() { WQ.only = 'sv'; try { wqStart(); } finally { WQ.only =
 function wqF(k) { WQ.f = k; WQ.lim = 15; WQ.open = true; WQ.card = true; wqRedraw(); }
 function wqMore() { WQ.lim += 15; WQ.open = true; WQ.card = true; wqRedraw(); }
 
-function wqTopHtml(D, nv, hasQuiz) { // 標題下方：上一個／下一個＋測驗這個字
+const wqNavHtml = nv => `<button onclick="wqGo(-1)" class="${dnSm}" title="鍵盤 ←">← 上一個</button><span class="text-xs text-slate-500" title="可用鍵盤 ← → 切換（${nv.src === 'list' ? '依外面列表順序' : '依本篇字表順序'}）">${nv.idx + 1} / ${nv.list.length}</span><button onclick="wqGo(1)" class="${dnSm}" title="鍵盤 →">下一個 →</button>`;
+function wqTopHtml(D, nv, hasQuiz) { // 手機版：標題下方的「上一個／下一個」（電腦版改放右上角「← 返回」旁邊，見 wqHeaderNav）
   const b = [];
-  if (nv && nv.list.length > 1) b.push(`<button onclick="wqGo(-1)" class="${dnSm}" title="鍵盤 ←">← 上一個</button><span class="text-xs text-slate-500">${nv.idx + 1} / ${nv.list.length}</span><button onclick="wqGo(1)" class="${dnSm}" title="鍵盤 →">下一個 →</button>`);
-  if (nv && nv.list.length > 1) b.push(`<span class="hidden md:inline text-[0.6875rem] text-slate-400">可用鍵盤 ← → 切換（${nv.src === 'list' ? '依外面列表順序' : '依本篇字表順序'}）</span>`);
-  return b.length ? `<div id="wq-top" data-k="${esc(wqKey(D.e))}" data-q="${hasQuiz ? 1 : 0}" class="mt-2 flex flex-wrap items-center gap-2">${b.join('')}</div>` : '';
+  if (nv && nv.list.length > 1) b.push(wqNavHtml(nv));
+  return b.length ? `<div id="wq-top" data-k="${esc(wqKey(D.e))}" data-q="${hasQuiz ? 1 : 0}" class="mt-2 flex flex-wrap items-center gap-2 md:hidden">${b.join('')}</div>` : '';
+}
+function wqHeaderNav(root, nv) { // 電腦版：「上一個 23 / 109 下一個」放到右上角「← 返回」旁邊（同一列）
+  root.querySelectorAll('#wq-top-d').forEach(n => n.remove());
+  if (!nv || nv.list.length < 2) return;
+  const bk = root.querySelector('header button[onclick="up()"]'); if (!bk) return;
+  let row = root.querySelector('#wq-hrow');
+  if (!row) { row = document.createElement('div'); row.id = 'wq-hrow'; row.className = 'hidden md:flex items-center justify-end gap-2'; bk.before(row); row.appendChild(bk); }
+  const t = document.createElement('div'); t.id = 'wq-top-d'; t.className = 'flex items-center gap-2'; t.innerHTML = wqNavHtml(nv);
+  row.prepend(t);
 }
 function wqPatch() {
   const root = document.getElementById('detail-text');
   if (typeof cur === 'undefined' || cur.view !== 'detail' || !root) return;
   let D = null; try { D = dnDetailData(); } catch (e) {}
   const old = root.querySelector('#wq-card'), top = root.querySelector('#wq-top');
-  if (!D || !D.e || !D.x) { if (old) old.remove(); if (top) top.remove(); return; }
+  if (!D || !D.e || !D.x) { if (old) old.remove(); if (top) top.remove(); root.querySelectorAll('#wq-top-d').forEach(n => n.remove()); return; }
   const qx = (D.src && !isLib(D.src)) ? D.src : D.x; // 詳解寫在別篇時，用那一篇的題池（字庫來源維持用本篇）
   const wk = wqKey(D.e), quizOk = !isLib(qx) && qx.passage && (D.e.type === 'word' || D.e.type === 'phrase'); // 測驗只給字／片語；上一個／下一個連句子詳解也有
   if (!quizOk && old) old.remove();
   if (top && top.dataset.k === wk && (!quizOk || top.dataset.q === '0' || (old && String(old.dataset.wq || '').startsWith(wk + '|')))) return; // 已經畫好（避免 MutationObserver 重複觸發）
-  if (old) old.remove(); if (top) top.remove();
+  if (old) old.remove(); if (top) top.remove(); root.querySelectorAll('#wq-top-d').forEach(n => n.remove());
   if (WQ.wk !== wk) { WQ.wk = wk; WQ.f = 'all'; WQ.lim = 15; WQ.open = false; WQ.card = false; } // 換了一個字：篩選與展開狀態重設
   const html = quizOk ? wqCardHtml(qx, D.e) : '', nv = wqNav(D);
   const h2 = root.querySelector('header h2'), th = wqTopHtml(D, nv, !!html);
-  if (h2 && th) { const t = document.createElement('div'); t.innerHTML = th; (root.querySelector('#ht-het') || h2).after(t.firstElementChild); }
+  if (h2 && th) { const t = document.createElement('div'); t.innerHTML = th; (root.querySelector('#ht-het') || h2).after(t.firstElementChild); wqHeaderNav(root, nv); }
   if (!html) return;
   const tmp = document.createElement('div'); tmp.innerHTML = html; const el = tmp.firstElementChild;
   const last = root.lastElementChild; // 最後一列是「← 返回／回報／音檔修復」按鈕
