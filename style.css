@@ -179,51 +179,51 @@ body:not([data-view="detail"]) #main .justify-between>.pr-badge{display:none!imp
 /* ===== 深入詳解區（#dp-box，由 deep.js 產生）=====
    和一般白色詳解卡區隔：紫色系（頁面主色靛藍的鄰近色）淡底卡片＋左側粗色條＋書本圖示標頭。
    裡面每一題是一張小卡：上方「類型標籤＋問題」，下方答案；四種類型各有一個代表色（--dp／--dp-bg）。 */
-#dp-box{border:1px solid #ddd6fe;border-left:5px solid #7c3aed;border-radius:.875rem;padding:.9rem 1rem;background:linear-gradient(180deg,#f5f3ff 0,#fff 9rem);box-shadow:0 1px 3px rgba(76,29,149,.10)}
-.dark #dp-box{border-color:rgba(167,139,250,.28);border-left-color:#8b5cf6;background:linear-gradient(180deg,rgba(124,58,237,.16) 0,#0f172a 9rem);box-shadow:none}
+#dp-box{border:1px solid #e6e1f6;border-left:4px solid #a99be8;border-radius:.875rem;padding:.9rem 1rem;background:#f8f7fd}
+.dark #dp-box{border-color:rgba(167,155,232,.20);border-left-color:#7d70d4;background:#171c2e}
 @media (min-width:768px){#dp-box{padding:1.1rem 1.25rem}}
 /* 標頭（收合時只看得到這一條）*/
 #dp-box .dp-sum{display:flex;align-items:center;gap:.7rem;cursor:pointer;list-style:none;user-select:none}
 #dp-box .dp-sum::-webkit-details-marker{display:none}
-#dp-box .dp-ico{flex:none;width:2.5rem;height:2.5rem;border-radius:.75rem;background:#7c3aed;color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(124,58,237,.35)}
+#dp-box .dp-ico{flex:none;width:2.5rem;height:2.5rem;border-radius:.75rem;background:#8a7de0;color:#fff;display:inline-flex;align-items:center;justify-content:center}
 #dp-box .dp-ico::before{content:"";width:1.35rem;height:1.35rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E") center/contain no-repeat}
-.dark #dp-box .dp-ico{background:#8b5cf6;box-shadow:none}
+.dark #dp-box .dp-ico{background:#7d70d4}
 #dp-box .dp-sum-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
-#dp-box .dp-sum-t{font-size:1.125rem;font-weight:800;color:#5b21b6}
-.dark #dp-box .dp-sum-t{color:#ddd6fe}
+#dp-box .dp-sum-t{font-size:1.125rem;font-weight:800;color:#4a4190}
+.dark #dp-box .dp-sum-t{color:#dcd8f4}
 #dp-box .dp-sum-s{font-size:.75rem;color:#64748b}
 .dark #dp-box .dp-sum-s{color:#94a3b8}
 #dp-box .dp-count,#dp-box .dp-wait{flex:none;font-size:.75rem;font-weight:700;border-radius:9999px;padding:.1rem .6rem}
-#dp-box .dp-count{background:#ede9fe;color:#6d28d9}
-.dark #dp-box .dp-count{background:rgba(139,92,246,.28);color:#ddd6fe}
-#dp-box .dp-wait{background:#fef3c7;color:#b45309}
+#dp-box .dp-count{background:#ebe8f9;color:#5a4fb5}
+.dark #dp-box .dp-count{background:rgba(125,112,212,.28);color:#dcd8f4}
+#dp-box .dp-wait{background:#fbf0d6;color:#a2570f}
 .dark #dp-box .dp-wait{background:rgba(245,158,11,.22);color:#fcd34d}
-#dp-box .dp-chev{flex:none;width:1.5rem;height:1.5rem;color:#7c3aed;transition:transform .2s;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
-.dark #dp-box .dp-chev{color:#c4b5fd}
+#dp-box .dp-chev{flex:none;width:1.5rem;height:1.5rem;color:#8a7de0;transition:transform .2s;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.dark #dp-box .dp-chev{color:#b9b0ec}
 #dp-box details[open]>summary .dp-chev{transform:rotate(180deg)}
-#dp-box .dp-inner{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed rgba(124,58,237,.35)}
+#dp-box .dp-inner{margin-top:.9rem;padding-top:.9rem;border-top:1px dashed rgba(138,125,224,.30)}
 /* 類型頁籤：膠囊、可橫向捲動、選中＝紫色 */
 #dp-box [role="tablist"]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 #dp-box [role="tablist"]::-webkit-scrollbar{display:none}
 #dp-box [role="tab"]{flex:none;white-space:nowrap;border-radius:9999px}
-#dp-box [role="tab"][aria-selected="true"]{background:#7c3aed;border-color:#7c3aed;color:#fff}
-.dark #dp-box [role="tab"][aria-selected="true"]{background:#8b5cf6;border-color:#8b5cf6}
+#dp-box [role="tab"][aria-selected="true"]{background:#7b6ed6;border-color:#7b6ed6;color:#fff}
+.dark #dp-box [role="tab"][aria-selected="true"]{background:#7d70d4;border-color:#7d70d4}
 /* 每一題 */
 #dp-box ul{list-style:none;margin:0;padding:0}
-#dp-box .dp-item{--dp:#2563eb;--dp-bg:#dbeafe;margin-top:.9rem;padding:.9rem 1rem;border-radius:.75rem;background:#fff;border:1px solid #e9e5ff;box-shadow:0 1px 2px rgba(15,23,42,.05);font-size:1rem;line-height:1.75;color:#1e293b}
-#dp-box .dp-item.dp-t-usage{--dp:#047857;--dp-bg:#d1fae5}
-#dp-box .dp-item.dp-t-compare{--dp:#0e7490;--dp-bg:#cffafe}
-#dp-box .dp-item.dp-t-story{--dp:#be185d;--dp-bg:#fce7f3}
-.dark #dp-box .dp-item{--dp:#93c5fd;--dp-bg:rgba(59,130,246,.22);background:rgba(2,6,23,.45);border-color:rgba(167,139,250,.2);box-shadow:none;color:#e2e8f0}
-.dark #dp-box .dp-item.dp-t-usage{--dp:#6ee7b7;--dp-bg:rgba(16,185,129,.22)}
-.dark #dp-box .dp-item.dp-t-compare{--dp:#67e8f9;--dp-bg:rgba(6,182,212,.22)}
-.dark #dp-box .dp-item.dp-t-story{--dp:#f9a8d4;--dp-bg:rgba(236,72,153,.22)}
+#dp-box .dp-item{--dp:#3b64c4;--dp-bg:#e4ecfb;margin-top:.9rem;padding:.9rem 1rem;border-radius:.75rem;background:#fff;border:1px solid #ebe8f7;font-size:1rem;line-height:1.75;color:#2b3245}
+#dp-box .dp-item.dp-t-usage{--dp:#2f7a5f;--dp-bg:#dcf1e7}
+#dp-box .dp-item.dp-t-compare{--dp:#287889;--dp-bg:#d9eef2}
+#dp-box .dp-item.dp-t-story{--dp:#a8467a;--dp-bg:#f7e3ee}
+.dark #dp-box .dp-item{--dp:#a3c4f3;--dp-bg:rgba(96,140,220,.20);background:rgba(255,255,255,.035);border-color:rgba(167,155,232,.16);color:#e2e6f0}
+.dark #dp-box .dp-item.dp-t-usage{--dp:#8fd9bb;--dp-bg:rgba(60,170,130,.20)}
+.dark #dp-box .dp-item.dp-t-compare{--dp:#86d6e4;--dp-bg:rgba(60,160,185,.20)}
+.dark #dp-box .dp-item.dp-t-story{--dp:#f0aacb;--dp-bg:rgba(210,90,150,.20)}
 #dp-box .dp-head{display:flex;align-items:flex-start;gap:.5rem}
 #dp-box .dp-chip{flex:none;margin-top:.2rem;font-size:.75rem;font-weight:700;line-height:1.4;padding:.1rem .6rem;border-radius:9999px;color:var(--dp);background:var(--dp-bg)}
-#dp-box .dp-q{flex:1;min-width:0;margin:0;font-size:1.0625rem;font-weight:700;line-height:1.55;color:#0f172a}
-.dark #dp-box .dp-q{color:#f8fafc}
+#dp-box .dp-q{flex:1;min-width:0;margin:0;font-size:1.0625rem;font-weight:700;line-height:1.55;color:#262d42}
+.dark #dp-box .dp-q{color:#eef0f7}
 #dp-box .dp-act{flex:none;font-size:.75rem;line-height:1.4;padding:.25rem .6rem;border-radius:.5rem;border:1px solid rgba(100,116,139,.35);color:#64748b;background:transparent;cursor:pointer}
-#dp-box .dp-act:hover{color:#7c3aed;border-color:#7c3aed}
+#dp-box .dp-act:hover{color:#6d62c9;border-color:#6d62c9}
 #dp-box .dp-quote{margin:.6rem 0 0;padding:.35rem .75rem;border-left:3px solid var(--dp);border-radius:0 .5rem .5rem 0;background:rgba(148,163,184,.14);font-size:.875rem;line-height:1.6;color:#475569}
 .dark #dp-box .dp-quote{color:#cbd5e1}
 #dp-box .dp-meta{margin-top:.4rem;font-size:.75rem;line-height:1.5;color:#64748b}
@@ -242,10 +242,10 @@ body:not([data-view="detail"]) #main .justify-between>.pr-badge{display:none!imp
 #dp-box .dp-story{padding:.8rem 1rem;border-radius:.75rem;background:rgba(148,163,184,.12);font-size:1.0625rem;line-height:1.95}
 #dp-box .dp-zh>summary{cursor:pointer;font-size:.875rem;color:#64748b}
 #dp-box .dp-zh>p{margin-top:.4rem;font-size:.9375rem;line-height:1.8}
-#dp-box .dp-exs-t{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#7c3aed}
-.dark #dp-box .dp-exs-t{color:#c4b5fd}
-#dp-box .dp-ex{display:flex;align-items:flex-start;gap:.5rem;margin-top:.45rem;padding:.55rem .7rem;border-radius:.625rem;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.14)}
-.dark #dp-box .dp-ex{background:rgba(139,92,246,.10);border-color:rgba(167,139,250,.22)}
+#dp-box .dp-exs-t{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#6d62c9}
+.dark #dp-box .dp-exs-t{color:#b9b0ec}
+#dp-box .dp-ex{display:flex;align-items:flex-start;gap:.5rem;margin-top:.45rem;padding:.55rem .7rem;border-radius:.625rem;background:rgba(138,125,224,.07);border:1px solid rgba(138,125,224,.15)}
+.dark #dp-box .dp-ex{background:rgba(125,112,212,.12);border-color:rgba(167,155,232,.20)}
 #dp-box .dp-ex>div{flex:1;min-width:0}
 #dp-box .dp-en{font-size:1rem;line-height:1.55}
 #dp-box .dp-zh-s{margin-top:.1rem;font-size:.8125rem;line-height:1.5;color:#64748b}
@@ -255,7 +255,7 @@ body:not([data-view="detail"]) #main .justify-between>.pr-badge{display:none!imp
 #dp-box .dp-pending{font-size:.8125rem;color:#b45309}
 .dark #dp-box .dp-pending{color:#fbbf24}
 #dp-box .dp-pending button{text-decoration:underline;cursor:pointer}
-#dp-box .dp-foot{margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed rgba(124,58,237,.35)}
+#dp-box .dp-foot{margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed rgba(138,125,224,.30)}
 /* 區塊內的 🔊／🎙：縮成跟內文行高相配的小圓鈕（詳解頁其他地方是 2.5rem） */
 body[data-view="detail"] #main #dp-box button[onclick^="vplay("],body[data-view="detail"] #main #dp-box button.pr-mic{width:1.875rem;height:1.875rem;min-width:1.875rem;margin:0 .35rem 0 0;vertical-align:-.5em}
 body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[data-view="detail"] #main #dp-box button.pr-mic::before{width:1rem;height:1rem}
@@ -264,3 +264,5 @@ body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[da
 #dp-box mark.dp-kw{background:var(--dp-bg);background:color-mix(in srgb,var(--dp-bg) 60%,transparent);color:var(--dp);font-weight:700;padding:0 .2em;border-radius:.3em}
 #dp-box .dp-h mark.dp-kw,#dp-box .dp-word mark.dp-kw{background:none;padding:0}
 #dp-box .dp-quote::before{content:"圈選的句子";display:block;margin-bottom:.1rem;font-size:.6875rem;font-weight:700;letter-spacing:.06em;color:var(--dp)}
+#dp-box .dp-foot .bg-indigo-600{background:#7b6ed6}
+#dp-box .dp-foot .bg-indigo-600:hover{background:#6d62c9}
