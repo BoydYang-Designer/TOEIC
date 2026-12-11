@@ -142,6 +142,36 @@ function prPosOf(text, zh, het) { // 找不到回傳空字串；het＝同字不�
     return [...new Set((hit.length ? hit : a).map(o => o.pos))].join(' / ');
   } catch (e) { return ''; }
 }
+/* ---------- 英文解釋的詞性：練習「英文解釋」那一項（主字 en／en2、多詞性 en、多義 en）時，在英文上方顯示它的詞性（n.／v.／adj. …）。
+   用英文原文（小寫、空白合併）對照；同一句英文對到多個詞性就都列出。找不到就不顯示。 */
+let PR_ENP = null, PR_ENP_N = -1;
+function prEnPosMap() {
+  const D = prArts();
+  const sig = D.length * 100000 + D.reduce((n, x) => n + ((x && x.extra_vocab) ? x.extra_vocab.length : 0) + ((x && x.vocab) ? x.vocab.length : 0), 0);
+  if (PR_ENP && PR_ENP_N === sig) return PR_ENP;
+  const m = new Map(), arr = a => Array.isArray(a) ? a : [];
+  const add = (en, pos) => {
+    en = prNorm(en); pos = String(pos == null ? '' : pos).trim();
+    if (!en || !pos) return;
+    const a = m.get(en) || []; if (!a.includes(pos)) a.push(pos); m.set(en, a);
+  };
+  D.forEach(x => {
+    arr(x.vocab).forEach(v => v && typeof v === 'object' && add(v.en, v.pos));
+    arr(x.extra_vocab).forEach(e => {
+      if (!e || typeof e !== 'object' || e.type === 'sentence') return;
+      add(e.en, e.pos); add(e.en2, e.pos);
+      arr(e.pos_uses).forEach(o => o && typeof o === 'object' && add(o.en, o.pos));
+      arr(e.senses).forEach(o => o && typeof o === 'object' && add(o.en, o.pos));
+    });
+  });
+  PR_ENP = m; PR_ENP_N = sig; return m;
+}
+function prEnPosH(text) { // 練習視窗：英文解釋上方的詞性小標籤（不是英文解釋、或查不到詞性＝空字串）
+  try {
+    const a = prEnPosMap().get(prNorm(text)); if (!a || !a.length) return '';
+    return `<p class="mb-1"><span class="inline-block align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(a.join(' / '))}</span></p>`;
+  } catch (e) { return ''; }
+}
 const prBest = k => ((S.pron || {})[k] || {}).b || 0;
 
 /* ---------- 紀錄 ---------- */
@@ -753,7 +783,7 @@ function prRender() {
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
-      ${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z = S.prZh ? (PR.zh || prZhOf(PR.text)) : ''; if (!z) return ''; const ps = prPosOf(PR.text, z, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z)}</p>`; })()}
+      ${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z)}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
       <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>
         <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
