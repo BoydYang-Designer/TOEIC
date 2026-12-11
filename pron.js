@@ -229,7 +229,7 @@ function prDetailKeys(x, v) {
   const het = typeof htHet === 'function' ? htHet(e) : new Map(); // 同字不同音：念的是 the record／to record 這種片語（hetero.js），各自記分
   arr(e.pos_uses).forEach((o, i) => { if (!o || typeof o !== 'object') return; const h = het.get('pos_uses:' + i); add(h ? h.say : (o.w || e.lemma || e.text)); exEn(o); });
   arr(e.senses).forEach((o, i) => { if (!o || typeof o !== 'object') return; const h = het.get('senses:' + i); add(h ? h.say : (e.lemma || e.text)); if (o.en) add(o.en); exEn(o); });
-  obj(e.forms).forEach(o => { if (o.w) add(o.w); exEn(o); });
+  arr(e.forms).forEach((o, i) => { if (!o || typeof o !== 'object') return; const h = het.get('forms:' + i); if (o.w) add(h ? h.say : o.w); exEn(o); });
   obj(e.derived).forEach(o => { if (o.w) add(o.w); });
   const cols = arr(e.collocations);
   cols.forEach(c => { add(typeof c === 'string' ? c : (c && (c.phrase || c.p)) || ''); });

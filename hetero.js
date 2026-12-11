@@ -16,13 +16,13 @@ const HT_CARRIER = { n: 'the ', v: 'to ', adj: 'very ' };
 const htArr = a => Array.isArray(a) ? a : (a ? [a] : []);
 const htIpaN = s => String(s || '').toLowerCase().replace(/[\/\s]/g, '').replace(/[ːˌ]/g, '').replace(/[ɪəɚʌᵻ]/g, 'ə');
 const htSfx = (a, b) => a !== b && ((b.startsWith(a) && b.length - a.length <= 3) || (a.startsWith(b) && a.length - b.length <= 3)); // 只差字尾（revise／revised）不算不同念法；與 auto-speech.py 的 ipa_sfx 一致
-function htSay(w, pos) { const m = String(pos || '').toLowerCase().match(/[a-z]+/); return (HT_CARRIER[m ? m[0] : ''] || '') + w; }
+function htSay(w, pos, label) { const m = String(pos || '').toLowerCase().match(/[a-z]+/), k = m ? m[0] : ''; if (k === 'v' && label) return (/第三人稱/.test(label) ? 'she ' : '') + w; /* forms：動詞第三人稱用 she presents；過去式等不會撞音，不加前綴 */ return (HT_CARRIER[k] || '') + w; }
 const HT_C = new WeakMap();
 function htHet(e) { // → Map('pos_uses:0' → { w, ipa, pos, say })；沒有同字不同音 → 空 Map
   if (!e || typeof e !== 'object') return new Map();
   if (HT_C.has(e)) return HT_C.get(e);
   const out = new Map(), base = String(e.lemma || e.text || e.word || '').trim(), grp = new Map();
-  if (!e.type || e.type === 'word') ['pos_uses', 'senses'].forEach(blk => htArr(e[blk]).forEach((o, i) => {
+  if (!e.type || e.type === 'word') ['pos_uses', 'senses', 'forms'].forEach(blk => htArr(e[blk]).forEach((o, i) => {
     if (!o || typeof o !== 'object' || !o.ipa) return;
     const w = String(o.w || base).trim(); if (!w) return;
     const k = w.toLowerCase(); if (!grp.has(k)) grp.set(k, []); grp.get(k).push({ blk, i, w, o });
@@ -30,11 +30,11 @@ function htHet(e) { // → Map('pos_uses:0' → { w, ipa, pos, say })；沒有�
   grp.forEach(list => {
     const vs = [...new Set(list.map(r => htIpaN(r.o.ipa)))];
     if (!vs.some((a, i) => vs.some((b, j) => j > i && !htSfx(a, b)))) return; // 沒有真正不同的念法（含只差字尾）→ 不算同字不同音
-    list.forEach(r => out.set(r.blk + ':' + r.i, { w: r.w, ipa: r.o.ipa, pos: r.o.pos || '', zh: r.o.zh || '', say: htSay(r.w, r.o.pos) }));
+    list.forEach(r => out.set(r.blk + ':' + r.i, { w: r.w, ipa: r.o.ipa, pos: r.o.pos || '', zh: r.o.zh || '', say: htSay(r.w, r.o.pos, r.o.label) }));
   });
   HT_C.set(e, out); return out;
 }
-if (typeof DN_AUSUF === 'object') { DN_AUSUF._hp = '詞性念法（同字不同音）'; DN_AUSUF._hs = '多義念法（同字不同音）'; } // 🔧 音檔修復面板的名稱
+if (typeof DN_AUSUF === 'object') { DN_AUSUF._hp = '詞性念法（同字不同音）'; DN_AUSUF._hs = '多義念法（同字不同音）'; DN_AUSUF._hf = '屈折形念法（同字不同音）'; } // 🔧 音檔修復面板的名稱
 
 function htPatch() {
   const root = document.getElementById('detail-text');
@@ -43,10 +43,11 @@ function htPatch() {
   if (!D || !D.e) return;
   const het = htHet(D.e); if (!het.size) return;
   root.querySelectorAll('button[onclick^="vplay("]').forEach(b => {
-    const oc = b.getAttribute('onclick') || '', m = /'(_pw|_sw)(\d+)'/.exec(oc);
-    if (m) { // 詞性／多義的單字 🔊 → 專屬念法
-      const h = het.get((m[1] === '_pw' ? 'pos_uses:' : 'senses:') + (+m[2] - 1)); if (!h) return;
-      b.setAttribute('onclick', oc.replace(m[0], `'${m[1] === '_pw' ? '_hp' : '_hs'}${m[2]}'`));
+    const oc = b.getAttribute('onclick') || '', m = /'(_pw|_sw|_f)(\d+)'/.exec(oc); // _f＝屈折變化的字（_fx 是例句，不會被比對到）
+    if (m) { // 詞性／多義／屈折形的單字 🔊 → 專屬念法
+      const T = { _pw: ['pos_uses:', '_hp'], _sw: ['senses:', '_hs'], _f: ['forms:', '_hf'] }[m[1]];
+      const h = het.get(T[0] + (+m[2] - 1)); if (!h) return;
+      b.setAttribute('onclick', oc.replace(m[0], `'${T[1]}${m[2]}'`));
       b.dataset.w = h.say; b.dataset.ipa = h.ipa; b.dataset.het = '1';
       b.dataset.pos = h.pos; b.dataset.zh = h.zh; // 🎙 練習視窗顯示這一筆自己的詞性與中文（pron.js 讀 data-pos／data-zh）
       const mic = b.nextElementSibling; // pron.js 若已經補了 🎙，改成練習這個片語
@@ -54,7 +55,7 @@ function htPatch() {
     }
   });
   root.querySelectorAll('button[data-het]').forEach(b => { // 有沒有專屬音檔（audio/daily/vocab/index.json 還沒讀到就先不標）
-    const m = /'(_h[ps]\d+)'/.exec(b.getAttribute('onclick') || ''); if (!m) return;
+    const m = /'(_h[psf]\d+)'/.exec(b.getAttribute('onclick') || ''); if (!m) return;
     const miss = !!(typeof VA !== 'undefined' && VA.files && !VA.files.has(dnSlug(b.dataset.t) + m[1] + '.mp3'));
     if (miss) b.dataset.nomp3 = '1'; else delete b.dataset.nomp3;
   });

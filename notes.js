@@ -432,13 +432,13 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
 }
 /* 孤兒檔判斷（與 auto-speech.py 的檔名規則一致）：檔名＝{單字slug}_{後綴}{第幾筆}[x{第幾句}].mp3
    後綴對應的詳解欄位見 DN_AU_FLD；「共用庫」那幾類現在放 words/，舊的 vocab/ 檔不會再被播放。 */
-const DN_AU_RE = /^(.*?)_(lm|en|cp|cf|cw|c|fx|f|mx|m|dx|d|pw|pe|pr|p|sw|se|sm|sx|s|kw|hp|hs|e)(\d*)(?:x(\d+))?\.mp3$/;
-const DN_AU_FLD = { p: 'pos_uses', pw: 'pos_uses', pe: 'pos_uses', hp: 'pos_uses', s: 'senses', sw: 'senses', se: 'senses', hs: 'senses', c: 'collocations', cp: 'collocations', cf: 'confusable', cw: 'confusable', f: 'forms', fx: 'forms', m: 'family', mx: 'family', d: 'derived', dx: 'derived', sm: 'similar', sx: 'similar', kw: 'key_words', pr: 'paraphrase', e: 'examples' };
+const DN_AU_RE = /^(.*?)_(lm|en|cp|cf|cw|c|fx|f|mx|m|dx|d|pw|pe|pr|p|sw|se|sm|sx|s|kw|hp|hs|hf|e)(\d*)(?:x(\d+))?\.mp3$/;
+const DN_AU_FLD = { p: 'pos_uses', pw: 'pos_uses', pe: 'pos_uses', hp: 'pos_uses', s: 'senses', sw: 'senses', se: 'senses', hs: 'senses', hf: 'forms', c: 'collocations', cp: 'collocations', cf: 'confusable', cw: 'confusable', f: 'forms', fx: 'forms', m: 'family', mx: 'family', d: 'derived', dx: 'derived', sm: 'similar', sx: 'similar', kw: 'key_words', pr: 'paraphrase', e: 'examples' };
 const DN_AU_SHARED = new Set(['lm', 'pw', 'sw', 'cp', 'cw', 'f', 'm', 'd', 'sm', 'kw']); // 現在走共用庫 words/
 function dnAuWhy(m, e) { // 為什麼判成孤兒（給人核對用）
   const sfx = m[2], k = +m[3] || 0, j = +m[4] || 0, lab = dnAuLabel('_' + sfx + (m[3] || '') + (m[4] ? 'x' + m[4] : ''));
   if (DN_AU_SHARED.has(sfx)) return `【${lab}】舊格式：這類單字發音現在放共用庫 words/，vocab/ 的這個檔不會再被播放`;
-  if (sfx === 'hp' || sfx === 'hs') return `【${lab}】這個字目前不是「同字不同音」，不需要專屬念法檔`;
+  if (sfx === 'hp' || sfx === 'hs' || sfx === 'hf') return `【${lab}】這個字目前不是「同字不同音」，不需要專屬念法檔`;
   if (sfx === 'en') return `【${lab}】詳解目前沒有這句英文解說（en${m[3] ? m[3] : ''}）`;
   const fld = DN_AU_FLD[sfx], arr = dnArr(e[fld]);
   if (!k) return `【${lab}】檔名沒有編號，無法對應到詳解的 ${fld}`;
