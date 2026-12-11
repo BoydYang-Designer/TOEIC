@@ -9511,6 +9511,24 @@
    "engine": "azure",
    "date": "2026-10-12 19:19"
   },
+  "audio/daily/vocab/amount_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-11 10:42",
+   "text": "how much money or how much of something there is",
+   "size": 26112
+  },
+  "audio/daily/vocab/amount_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-11 10:42",
+   "text": "to add up to a total of a certain number or sum",
+   "size": 27264
+  },
   "audio/daily/vocab/amount_s1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -188879,6 +188897,33 @@
    "date": "2026-12-03 17:22",
    "text": "The company buys fabric wholesale and sells clothes to the public.",
    "size": 37440
+  },
+  "audio/daily/vocab/wholesale_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-11 10:42",
+   "text": "the selling of goods in large amounts, usually to stores, not to the public",
+   "size": 44544
+  },
+  "audio/daily/vocab/wholesale_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-11 10:42",
+   "text": "sold or selling in large amounts to stores or companies",
+   "size": 33984
+  },
+  "audio/daily/vocab/wholesale_pe3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-11 10:43",
+   "text": "in large amounts to stores or companies, not to the public",
+   "size": 35520
   },
   "audio/daily/vocab/wholesale_sx1.mp3": {
    "voice": "af_heart",
