@@ -33,6 +33,37 @@
       ]
     },
     {
+      "id": "dpmxiqj7yxf2wp",
+      "word": "directory",
+      "type": "compare",
+      "words": [
+        "directory",
+        "folder"
+      ],
+      "quote": "",
+      "q": "電腦資料夾這兩個字的差別用法?",
+      "text": "一、先指正前提：兩個字在電腦裡多半指同一種東西\n- folder：圖形介面（Windows、macOS 的視窗與圖示）裡「用來放檔案的資料夾」。日常辦公室對話最常說這個字，如 save it in the Sales folder。\n- directory：同一種「放檔案的容器」，但是技術、系統的說法，常見於指令列、伺服器、程式與 IT 文件，如 change the current directory、the root directory。\n\n二、判斷方法\n1. 看場合：一般同事之間、教人點滑鼠、寫給非技術人員的信，用 folder。\n2. 看有沒有「路徑、指令、伺服器、系統設定」：IT 人員、技術文件、指令（cd = change directory）多半用 directory。\n3. 說法不是絕對規則，只是「多半如此」：資料夾視窗裡的東西，英文使用者常常也直接叫 directory，但口語很少反過來把 folder 用在指令與系統說明上。\n\n三、directory 還有電腦以外的常見意思（多益很常考）\n- directory：名錄、通訊錄、樓層指示牌，如 company directory（公司通訊錄）、building directory（大樓公司名錄）。\n- folder：這個意思沒有；folder 除了電腦資料夾，也可指實體的文件夾，不會用來指名錄。\n\n四、快速記法\n- 一般辦公室、給使用者看的畫面：folder。\n- 技術、路徑、指令、伺服器：directory。\n- 名錄、通訊錄、指示牌：只能用 directory。",
+      "examples": [
+        {
+          "en": "Please save the report in the Sales folder on the shared drive.",
+          "zh": "請把報告存在共用磁碟的業務資料夾裡。"
+        },
+        {
+          "en": "The IT team moved the backup files to another directory on the server.",
+          "zh": "資訊團隊把備份檔案移到伺服器上的另一個目錄。"
+        },
+        {
+          "en": "Please check the company directory for Mr. Lin's extension number.",
+          "zh": "請查公司通訊錄找林先生的分機號碼。"
+        },
+        {
+          "en": "The lobby has a folder showing every company in the building.",
+          "zh": "大廳有一個顯示大樓內所有公司的資料夾。",
+          "ok": false
+        }
+      ]
+    },
+    {
       "id": "dpmxh5xolbdilu",
       "word": "edition",
       "type": "compare",
