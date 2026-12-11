@@ -1,0 +1,884 @@
+{
+ "words": {
+  "accommodate": {
+   "topic": "BW",
+   "ctx": [
+    "biz",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "TT",
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "容納／滿足需求，旅館與職場皆常見，主題不確定",
+   "review": true
+  },
+  "incur": {
+   "topic": "FL",
+   "ctx": [
+    "biz",
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "formal",
+   "cefr": "C2",
+   "why": "招致費用或損失，屬財務面",
+   "review": false
+  },
+  "cancellation": {
+   "topic": "TT",
+   "ctx": [
+    "conv",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "BO",
+    "FL"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "取消預約或班次，最典型在旅遊訂位",
+   "review": false
+  },
+  "minimum": {
+   "topic": "TQ",
+   "ctx": [
+    "exam",
+    "formal"
+   ],
+   "cross": [
+    "FL",
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "最低量或最低額的度量概念",
+   "review": false
+  },
+  "selection": {
+   "topic": "BO",
+   "ctx": [
+    "conv",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "商品挑選與可選項目，偏銷售情境",
+   "review": false
+  },
+  "no later than": {
+   "topic": "TQ",
+   "ctx": [
+    "formal",
+    "email",
+    "work"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "formal",
+   "cefr": "B2",
+   "why": "表示時間截止點的片語",
+   "review": false
+  },
+  "nut allergies": {
+   "topic": "HM",
+   "ctx": [
+    "conv"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "過敏屬健康問題，常出現於餐飲",
+   "review": false
+  },
+  "please be advised": {
+   "topic": "BW",
+   "ctx": [
+    "formal",
+    "email",
+    "work"
+   ],
+   "cross": [
+    "SP"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "正式通知公告的開頭用語",
+   "review": false
+  },
+  "gladly": {
+   "topic": "ER",
+   "ctx": [
+    "conv",
+    "work"
+   ],
+   "cross": [
+    "PB"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "表達樂意的態度與感受",
+   "review": false
+  },
+  "guests": {
+   "topic": "DC",
+   "ctx": [
+    "conv",
+    "exam"
+   ],
+   "cross": [
+    "TT"
+   ],
+   "reg": "neutral",
+   "cefr": "A2",
+   "why": "賓客，生活與接待情境",
+   "review": false
+  },
+  "contingent upon": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "email",
+    "biz"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "formal",
+   "cefr": "C2",
+   "why": "以條件為前提，常見於合約條款",
+   "review": false
+  },
+  "occur": {
+   "topic": "AL",
+   "ctx": [
+    "conv",
+    "acad",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "泛指發生，無特定領域",
+   "review": false
+  },
+  "reschedule": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "conv",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "會議或行程改期，職場溝通常見",
+   "review": false
+  },
+  "qualification": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "EC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "求職資格與資歷",
+   "review": false
+  },
+  "candidate": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "PI"
+   ],
+   "reg": "neutral",
+   "cefr": "B1+",
+   "why": "應徵者，亦可指選舉候選人",
+   "review": false
+  },
+  "shortlist": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "biz"
+   ],
+   "cross": [
+    "PI"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "面試甄選中列入入圍名單",
+   "review": false
+  },
+  "panel": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "EC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "面試小組或評審團",
+   "review": true
+  },
+  "shortlisted": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "biz"
+   ],
+   "cross": [
+    "PI"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "面試甄選中入圍的狀態",
+   "review": false
+  },
+  "résumé": {
+   "topic": "BW",
+   "ctx": [
+    "email",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "EC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "求職履歷",
+   "review": false
+  },
+  "shortage": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "供應或庫存短缺",
+   "review": false
+  },
+  "quotation": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "採購銷售中的報價單",
+   "review": false
+  },
+  "procurement": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "formal"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "採購與供應鏈作業",
+   "review": false
+  },
+  "substitute": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "以替代品取代原料或商品",
+   "review": false
+  },
+  "lead time": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "work"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "technical",
+   "cefr": "B2+",
+   "why": "供應鏈的交貨前置時間",
+   "review": false
+  },
+  "in bulk": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "大量採購的方式",
+   "review": false
+  },
+  "scarcity": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "formal",
+    "acad"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "原料或資源稀少，領域略抽象",
+   "review": true
+  },
+  "sheets": {
+   "topic": "BO",
+   "ctx": [
+    "biz"
+   ],
+   "cross": [
+    "CE"
+   ],
+   "reg": "technical",
+   "cefr": "B1",
+   "why": "此處指板材原料，詞義依釋義判斷",
+   "review": true
+  },
+  "alloy": {
+   "topic": "BO",
+   "ctx": [
+    "biz"
+   ],
+   "cross": [
+    "CE"
+   ],
+   "reg": "technical",
+   "cefr": "C1",
+   "why": "金屬材料，製造原料",
+   "review": false
+  },
+  "lower-grade": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "產品品質等級較低",
+   "review": false
+  },
+  "exclusive": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "限定或獨家的銷售優惠",
+   "review": false
+  },
+  "complimentary": {
+   "topic": "DC",
+   "ctx": [
+    "conv",
+    "exam"
+   ],
+   "cross": [
+    "TT",
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "免費贈品，消費者角度",
+   "review": false
+  },
+  "redeem": {
+   "topic": "DC",
+   "ctx": [
+    "exam",
+    "conv"
+   ],
+   "cross": [
+    "BO",
+    "FL"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "兌換優惠券或點數",
+   "review": false
+  },
+  "on the spot": {
+   "topic": "AL",
+   "ctx": [
+    "conv",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "informal",
+   "cefr": "B2",
+   "why": "當場，泛用時間副詞片語",
+   "review": true
+  },
+  "combine": {
+   "topic": "AL",
+   "ctx": [
+    "conv",
+    "acad",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "B1+",
+   "why": "泛指結合，無特定領域",
+   "review": false
+  },
+  "associate": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "職場中的專員或同事",
+   "review": false
+  },
+  "complementary": {
+   "topic": "AL",
+   "ctx": [
+    "biz",
+    "acad",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "互補，抽象評價詞",
+   "review": false
+  },
+  "business associate": {
+   "topic": "BW",
+   "ctx": [
+    "biz",
+    "work"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "B2+",
+   "why": "商業往來的夥伴",
+   "review": false
+  },
+  "sales associate": {
+   "topic": "BO",
+   "ctx": [
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "BW",
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "零售銷售人員",
+   "review": false
+  },
+  "name badges": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "B1+",
+   "why": "活動或辦公室佩戴的名牌",
+   "review": false
+  },
+  "representative": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "BO",
+    "PI"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "公司代表或業務代表",
+   "review": false
+  },
+  "carrying case": {
+   "topic": "DC",
+   "ctx": [
+    "exam"
+   ],
+   "cross": [
+    "TC",
+    "TT"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "保護電腦的攜帶盒",
+   "review": false
+  },
+  "customer appreciation sale": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "零售促銷活動",
+   "review": false
+  },
+  "expire": {
+   "topic": "FL",
+   "ctx": [
+    "exam",
+    "formal",
+    "email"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "合約或證件到期失效",
+   "review": false
+  },
+  "renew": {
+   "topic": "FL",
+   "ctx": [
+    "email",
+    "exam",
+    "biz"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "續約或更新合約會員",
+   "review": false
+  },
+  "waive": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "email",
+    "biz"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "免除費用或權利",
+   "review": false
+  },
+  "term": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "指合約期間，但此字多義",
+   "review": true
+  },
+  "penalty": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "exam",
+    "biz"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "違約罰款",
+   "review": false
+  },
+  "result in": {
+   "topic": "AL",
+   "ctx": [
+    "acad",
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "表示因果的邏輯連接片語",
+   "review": false
+  },
+  "penalize": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "biz"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "對違約者罰款",
+   "review": false
+  },
+  "termination penalty": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "email",
+    "biz"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "合約解約的違約金",
+   "review": false
+  },
+  "due date": {
+   "topic": "FL",
+   "ctx": [
+    "email",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "neutral",
+   "cefr": "B1",
+   "why": "帳單或繳款到期日",
+   "review": false
+  },
+  "surcharge": {
+   "topic": "FL",
+   "ctx": [
+    "biz",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "TT",
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "額外附加費用",
+   "review": false
+  },
+  "fuel surcharge": {
+   "topic": "FL",
+   "ctx": [
+    "biz",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "TT",
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": "C1",
+   "why": "運輸附加燃油費",
+   "review": false
+  },
+  "deposit": {
+   "topic": "FL",
+   "ctx": [
+    "conv",
+    "exam"
+   ],
+   "cross": [
+    "DC",
+    "TT"
+   ],
+   "reg": "neutral",
+   "cefr": "B2",
+   "why": "訂金或押金，財務面",
+   "review": false
+  },
+  "laptop": {
+   "topic": "TC",
+   "ctx": [
+    "conv",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "neutral",
+   "cefr": "A2",
+   "why": "電腦硬體設備",
+   "review": false
+  },
+  "expiring": {
+   "topic": "FL",
+   "ctx": [
+    "exam",
+    "email"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "neutral",
+   "cefr": "B2+",
+   "why": "即將到期的合約或優惠",
+   "review": false
+  },
+  "expiry": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "DC"
+   ],
+   "reg": "formal",
+   "cefr": "C1",
+   "why": "到期的名詞，用於文件",
+   "review": false
+  },
+  "followed by": {
+   "topic": "AL",
+   "ctx": [
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "TQ"
+   ],
+   "reg": "neutral",
+   "cefr": "B1",
+   "why": "表示順序的連接片語",
+   "review": false
+  },
+  "session": {
+   "topic": "EC",
+   "ctx": [
+    "work",
+    "acad",
+    "exam"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "neutral",
+   "cefr": "B1+",
+   "why": "課程或會議場次，領域略多義",
+   "review": true
+  },
+  "written notice": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "formal",
+   "cefr": "B2",
+   "why": "合約中的書面通知條款",
+   "review": false
+  }
+ }
+}

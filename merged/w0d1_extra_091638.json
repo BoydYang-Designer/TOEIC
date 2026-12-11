@@ -1,0 +1,1053 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "incredulous",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ɪnˈkredʒələs/",
+   "pos": "adj.",
+   "zh": "不敢置信的；懷疑的",
+   "en": "not able or not willing to believe something",
+   "note": "形容人聽到令人意外的消息時，臉上或語氣中透出「真的嗎？」的反應，常見於新聞報導與敘述情境。語氣偏書面，用來描寫人，不用來描寫事情。",
+   "grammar_note": "incredulous 形容「人」的反應，不能形容事情或消息本身：\n✓ The manager was incredulous when she heard the price.\n✗ The price was incredulous.（形容事情要用 incredible）\n\n後面可接 at / of + 名詞，或 that 子句：\n✓ incredulous at the news\n✓ incredulous that the deal had failed",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "look incredulous",
+     "cefr": "C1",
+     "zh": "露出不敢置信的樣子【正式】",
+     "example": {
+      "en": "The staff looked incredulous when the CEO announced the merger.",
+      "zh": "執行長宣布合併時，員工們一臉不敢置信。"
+     }
+    },
+    {
+     "phrase": "an incredulous look",
+     "cefr": "C1",
+     "zh": "不敢置信的表情【正式】",
+     "example": {
+      "en": "He gave the client an incredulous look after hearing the offer.",
+      "zh": "他聽到報價後，對客戶投以不敢置信的眼神。"
+     }
+    },
+    {
+     "phrase": "incredulous at",
+     "cefr": "C1",
+     "zh": "對…感到難以置信【正式】",
+     "example": {
+      "en": "Investors were incredulous at the sudden drop in profits.",
+      "zh": "投資人對獲利突然下滑感到難以置信。"
+     }
+    },
+    {
+     "phrase": "incredulous that",
+     "cefr": "C1",
+     "zh": "難以相信…【正式】",
+     "example": {
+      "en": "She was incredulous that the order had been cancelled again.",
+      "zh": "她無法相信訂單又被取消了。"
+     }
+    },
+    {
+     "phrase": "incredulous tone",
+     "cefr": "C1",
+     "zh": "難以置信的語氣【正式】",
+     "example": {
+      "en": "\"Three months late?\" he asked in an incredulous tone.",
+      "zh": "「晚了三個月？」他用難以置信的語氣問道。"
+     }
+    },
+    {
+     "phrase": "incredulous laugh",
+     "cefr": "C2",
+     "zh": "不敢相信的苦笑【正式・非直覺：不是開心的笑，而是覺得荒謬而發出的笑】",
+     "example": {
+      "en": "She gave an incredulous laugh when she saw the bill.",
+      "zh": "她看到帳單時發出一聲不敢置信的苦笑。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "The team was incredulous when the manager said sales had doubled.",
+     "zh": "經理說銷售額翻倍時，團隊都不敢置信。"
+    },
+    {
+     "tag": "客訴",
+     "en": "The customer sounded incredulous when we said the refund would take a month.",
+     "zh": "我們說退款要一個月時，客人聽起來很不敢置信。"
+    },
+    {
+     "tag": "簡報",
+     "en": "Some listeners looked incredulous at the speaker's growth forecast.",
+     "zh": "有些聽眾對講者的成長預測露出懷疑的表情。"
+    },
+    {
+     "tag": "面試",
+     "en": "The interviewer was incredulous that she had never used the software.",
+     "zh": "面試官不敢相信她從沒用過這套軟體。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "incredible",
+     "ipa": "/ɪnˈkredəbəl/",
+     "cefr": "B2",
+     "diff": "incredible 形容事情「難以置信、太棒了」；incredulous 形容人「不相信」。",
+     "zh": "難以置信的；極好的",
+     "kind": [
+      "spell",
+      "root"
+     ],
+     "usage": "incredible 可形容事物，incredulous 只能形容人的反應。",
+     "example": {
+      "en": "The team's incredible results left the manager incredulous.",
+      "zh": "團隊驚人的成績讓經理感到難以置信。"
+     }
+    },
+    {
+     "word": "credible",
+     "ipa": "/ˈkredəbəl/",
+     "cefr": "C1",
+     "diff": "credible 是「可信的」，形容說法或來源；incredulous 是人「不相信」。",
+     "zh": "可信的",
+     "kind": [
+      "root",
+      "meaning"
+     ],
+     "example": {
+      "en": "The report gave no credible reason for the delay.",
+      "zh": "報告沒有給出任何可信的延誤理由。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "skeptical",
+     "ipa": "/ˈskeptɪkəl/",
+     "cefr": "B2",
+     "diff": "skeptical 是對某事持保留、需要證據才相信；incredulous 是當場覺得難以置信。",
+     "zh": "懷疑的",
+     "example": {
+      "en": "Investors are skeptical about the company's new plan.",
+      "zh": "投資人對公司的新計畫抱持懷疑。"
+     }
+    },
+    {
+     "word": "doubtful",
+     "ipa": "/ˈdaʊtfəl/",
+     "cefr": "B1+",
+     "diff": "doubtful 是不確定、沒把握；語氣比 incredulous 弱，也較口語。",
+     "zh": "懷疑的、不確定的",
+     "example": {
+      "en": "I am doubtful that we can finish by Friday.",
+      "zh": "我懷疑我們能否在星期五前完成。"
+     }
+    },
+    {
+     "phrase": "in disbelief",
+     "cefr": "B2",
+     "diff": "in disbelief 是片語，常放在動詞後面，意思接近 incredulous，用法比較口語。",
+     "zh": "不敢置信地",
+     "example": {
+      "en": "The staff listened in disbelief to the news.",
+      "zh": "員工難以置信地聽著這個消息。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "doubt",
+     "pos": "n.",
+     "zh": "懷疑",
+     "ipa": "/daʊt/",
+     "cefr": "B1",
+     "example": {
+      "en": "There is no doubt that the project will be late.",
+      "zh": "毫無疑問，這個專案會延誤。"
+     }
+    },
+    {
+     "w": "surprise",
+     "pos": "n.",
+     "zh": "驚訝；意外",
+     "ipa": "/sərˈpraɪz/",
+     "cefr": "A2+",
+     "example": {
+      "en": "The price increase came as a surprise to clients.",
+      "zh": "價格上漲讓客戶感到意外。"
+     }
+    },
+    {
+     "w": "shocked",
+     "pos": "adj.",
+     "zh": "震驚的",
+     "ipa": "/ʃɑːkt/",
+     "cefr": "B1",
+     "example": {
+      "en": "Staff were shocked by the sudden change in schedule.",
+      "zh": "員工對突然更改的時程感到震驚。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "credulous",
+     "pos": "adj.",
+     "zh": "輕信的",
+     "ipa": "/ˈkredʒələs/",
+     "cefr": "C2",
+     "link": "詞幹：容易相信別人；加 in-（不）變成 incredulous，像 incorrect、incomplete",
+     "example": {
+      "en": "Credulous buyers often trust every claim in an advertisement.",
+      "zh": "輕信的買家常相信廣告上的每一句話。"
+     }
+    },
+    {
+     "w": "incredulously",
+     "pos": "adv.",
+     "zh": "不敢置信地",
+     "ipa": "/ɪnˈkredʒələsli/",
+     "cefr": "C2",
+     "link": "incredulous + -ly，變成副詞，像 quickly、slowly",
+     "example": {
+      "en": "She stared incredulously at the total on the invoice.",
+      "zh": "她不敢置信地盯著發票上的總額。"
+     }
+    },
+    {
+     "w": "incredulity",
+     "pos": "n.",
+     "zh": "不敢置信",
+     "ipa": "/ˌɪnkrɪˈduːləti/",
+     "cefr": "C2",
+     "link": "incredulous 去掉 -ous 加 -ity，變成名詞，像 possible → possibility",
+     "example": {
+      "en": "He shook his head in incredulity at the news.",
+      "zh": "聽到消息，他難以置信地搖了搖頭。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "render",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ˈrendər/",
+   "pos": "v.",
+   "zh": "使成為；提供；作出（判決）",
+   "en": "to make someone or something become a certain way, or to give or provide something",
+   "note": "語氣正式，商務與法律文件常見：render a service（提供服務）、render A + adj（使 A 變得…）、services rendered（已提供的服務）。發票、合約上很常看到。",
+   "grammar_note": "render 當「使變成」時，句型是 render + 受詞 + 形容詞，不接 to V：\n✓ The error rendered the file useless.\n✗ The error rendered the file to be useless.（後面直接接形容詞）\n✗ The error rendered the file to open.（render 沒有「使…做」的用法）\n\n受詞是名詞時，不可把形容詞放在受詞前面：\n✓ The delay rendered the contract invalid.\n✗ The delay rendered invalid the contract.",
+   "forms": [
+    {
+     "w": "renders",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "使成為；提供",
+     "ipa": "/ˈrendərz/",
+     "example": {
+      "en": "The firm renders legal advice to small businesses in the area.",
+      "zh": "這家事務所為當地小型企業提供法律建議。"
+     }
+    },
+    {
+     "w": "rendered",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "使成為；提供了",
+     "ipa": "/ˈrendərd/",
+     "example": {
+      "en": "The power failure rendered all of our computers useless.",
+      "zh": "停電讓我們所有的電腦都無法使用。"
+     }
+    },
+    {
+     "w": "rendering",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在使成為；正在提供",
+     "ipa": "/ˈrendərɪŋ/",
+     "example": {
+      "en": "The firm is rendering support to clients around the clock.",
+      "zh": "這家公司全天候為客戶提供支援。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "render a service",
+     "cefr": "C1",
+     "zh": "提供服務【正式・商業】",
+     "example": {
+      "en": "The company renders a service that few other firms offer.",
+      "zh": "這家公司提供很少有其他公司提供的服務。"
+     }
+    },
+    {
+     "phrase": "services rendered",
+     "cefr": "C1",
+     "zh": "已提供的服務【正式・商業】",
+     "example": {
+      "en": "Payment is due for services rendered in the month of May.",
+      "zh": "五月份已提供服務的款項到期。"
+     }
+    },
+    {
+     "phrase": "render assistance",
+     "cefr": "C1",
+     "zh": "提供協助【正式】",
+     "example": {
+      "en": "Our staff will render assistance to all guests at the event.",
+      "zh": "我們的員工會在活動中協助所有賓客。"
+     }
+    },
+    {
+     "phrase": "render useless",
+     "cefr": "C1",
+     "zh": "使變得無用【正式】",
+     "example": {
+      "en": "The software update rendered the old files useless.",
+      "zh": "軟體更新讓舊檔案都變得無法使用。"
+     }
+    },
+    {
+     "phrase": "render a decision",
+     "cefr": "C1",
+     "zh": "作出裁決【正式・法律】",
+     "example": {
+      "en": "The court will render a decision on the case next week.",
+      "zh": "法院下週將對此案作出裁決。"
+     }
+    },
+    {
+     "phrase": "render speechless",
+     "cefr": "C2",
+     "zh": "使說不出話【非直覺：render 在此是「使成為某種狀態」，不是「渲染」】",
+     "example": {
+      "en": "The unexpected offer rendered the whole team speechless.",
+      "zh": "這個意外的報價讓整個團隊說不出話來。"
+     }
+    },
+    {
+     "phrase": "render invalid",
+     "cefr": "C1",
+     "zh": "使無效【正式・法律】",
+     "example": {
+      "en": "A missing signature can render the contract invalid.",
+      "zh": "漏簽名可能讓合約失效。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "電子郵件",
+     "en": "Thank you for the support you rendered during our busy season.",
+     "zh": "謝謝您在我們旺季期間提供的支援。"
+    },
+    {
+     "tag": "合約",
+     "en": "Late payment may render this agreement void after thirty days.",
+     "zh": "逾期付款可能使本協議在三十天後失效。"
+    },
+    {
+     "tag": "會議",
+     "en": "The new rule has rendered the old process unnecessary.",
+     "zh": "新規定使舊流程變得沒有必要。"
+    },
+    {
+     "tag": "簡報",
+     "en": "The architect rendered the new office as a 3D model.",
+     "zh": "建築師把新辦公室畫成了立體模型。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "tender",
+     "ipa": "/ˈtendər/",
+     "cefr": "C1",
+     "diff": "tender 是正式「提出」（辭呈、報價），結尾 -ender 與 render 同音；render 是提供或使成為。",
+     "zh": "提出；投標",
+     "kind": [
+      "sound"
+     ],
+     "example": {
+      "en": "The firm will tender its bid for the new road project.",
+      "zh": "這家公司將為新道路工程投標。"
+     }
+    },
+    {
+     "word": "surrender",
+     "ipa": "/səˈrendər/",
+     "cefr": "C1",
+     "diff": "surrender 是「投降、交出」，含有 render 的拼法與發音，但意思不同。",
+     "zh": "投降；交出",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The company had to surrender its license after the audit.",
+      "zh": "審計之後，公司必須交出執照。"
+     }
+    },
+    {
+     "word": "rent",
+     "ipa": "/rent/",
+     "cefr": "A2+",
+     "diff": "rent 是「租」，拼法與 render 只差幾個字母，意思無關。",
+     "zh": "租；租金",
+     "kind": [
+      "spell"
+     ],
+     "example": {
+      "en": "We pay the rent for this office on the first day.",
+      "zh": "我們在每月一號支付這間辦公室的租金。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "provide",
+     "ipa": "/prəˈvaɪd/",
+     "cefr": "B1",
+     "diff": "provide 很常用、較口語；render 較正式，常搭配 service、assistance。",
+     "zh": "提供",
+     "example": {
+      "en": "Our team will provide training for all new staff.",
+      "zh": "我們的團隊會為所有新員工提供訓練。"
+     }
+    },
+    {
+     "word": "make",
+     "ipa": "/meɪk/",
+     "cefr": "A1",
+     "diff": "make + 受詞 + 形容詞 表示「使變得…」，意思和 render 相同，但更口語。",
+     "zh": "使成為",
+     "example": {
+      "en": "The new system makes our work much easier.",
+      "zh": "新系統讓我們的工作輕鬆許多。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "offer",
+     "pos": "v.",
+     "zh": "提供",
+     "ipa": "/ˈɔːfər/",
+     "cefr": "A2+",
+     "example": {
+      "en": "The hotel offers free parking to all guests.",
+      "zh": "這間飯店提供所有房客免費停車。"
+     }
+    },
+    {
+     "w": "deliver",
+     "pos": "v.",
+     "zh": "遞送；提供",
+     "ipa": "/dɪˈlɪvər/",
+     "cefr": "B1",
+     "example": {
+      "en": "We deliver every order within two business days.",
+      "zh": "我們在兩個工作天內送達每筆訂單。"
+     }
+    },
+    {
+     "w": "perform",
+     "pos": "v.",
+     "zh": "執行",
+     "ipa": "/pərˈfɔːrm/",
+     "cefr": "B1",
+     "example": {
+      "en": "The staff perform safety checks every morning.",
+      "zh": "員工每天早上執行安全檢查。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "rendering",
+     "pos": "n.",
+     "zh": "效果圖；詮釋",
+     "ipa": "/ˈrendərɪŋ/",
+     "cefr": "C1",
+     "link": "render + -ing，把動作變成名詞，像 building、painting",
+     "example": {
+      "en": "The designer sent a rendering of the new lobby.",
+      "zh": "設計師寄來了新大廳的效果圖。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/ˈrendər/",
+     "zh": "使成為（某種狀態）",
+     "en": "to make someone or something become a certain way",
+     "distinguish": "後面接受詞加形容詞，例如 render it useless。",
+     "example": {
+      "en": "The storm rendered the main road impossible to use.",
+      "zh": "暴風雨使主要道路無法通行。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈrendər/",
+     "zh": "提供（服務、協助）",
+     "en": "to give or provide help or a service",
+     "distinguish": "後面接 service、assistance 等名詞，常見於發票與感謝信。",
+     "example": {
+      "en": "We will send a bill for the work rendered last month.",
+      "zh": "我們會就上個月提供的工作寄出帳單。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈrendər/",
+     "zh": "作出（判決、決定）",
+     "en": "to officially give a decision or opinion",
+     "distinguish": "受詞是 decision、verdict、judgment，用於法律或正式場合。",
+     "example": {
+      "en": "The judge rendered a decision in favor of the supplier.",
+      "zh": "法官作出了有利於供應商的判決。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈrendər/",
+     "zh": "呈現；繪製",
+     "en": "to show something in a picture or model",
+     "distinguish": "常見於設計、電腦圖像，指把設計做成圖像或模型。",
+     "example": {
+      "en": "The software can render the plan as a 3D image.",
+      "zh": "這套軟體能把平面圖做成立體影像。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "reconcile",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ˈrekənsaɪl/",
+   "pos": "v.",
+   "zh": "核對（帳目）；調和；使和好",
+   "en": "to make two things agree, or to end an argument between people",
+   "note": "會計與財務情境最常見的意思是「核對帳目，使兩邊數字一致」（reconcile accounts）；另外也指調和不同意見，或讓雙方和好。",
+   "grammar_note": "reconcile A with B 或 reconcile A and B，表示讓兩者一致或調和：\n✓ reconcile the report with the invoice\n✗ reconcile the report to the invoice\n\n「和好」用被動 be reconciled with 或主動 reconcile with：\n✓ The two partners reconciled with each other.\n✗ The two partners reconciled each other.",
+   "forms": [
+    {
+     "w": "reconciles",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "核對；調和",
+     "ipa": "/ˈrekənsaɪlz/",
+     "example": {
+      "en": "The accountant reconciles the bank statement every month.",
+      "zh": "會計每個月都會核對銀行對帳單。"
+     }
+    },
+    {
+     "w": "reconciled",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "核對了；調和了",
+     "ipa": "/ˈrekənsaɪld/",
+     "example": {
+      "en": "We reconciled the two reports before the audit began.",
+      "zh": "審計開始前，我們已核對兩份報告。"
+     }
+    },
+    {
+     "w": "reconciling",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在核對；正在調和",
+     "ipa": "/ˈrekənsaɪlɪŋ/",
+     "example": {
+      "en": "She is reconciling last quarter's accounts this afternoon.",
+      "zh": "她今天下午正在核對上一季的帳目。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "reconcile accounts",
+     "cefr": "C1",
+     "zh": "核對帳目【正式・商業】",
+     "example": {
+      "en": "The finance team must reconcile accounts before the month ends.",
+      "zh": "財務團隊必須在月底前核對帳目。"
+     }
+    },
+    {
+     "phrase": "reconcile a bank statement",
+     "cefr": "C1",
+     "zh": "核對銀行對帳單【正式・商業】",
+     "example": {
+      "en": "Please reconcile the bank statement with our cash records.",
+      "zh": "請把銀行對帳單與我們的現金紀錄核對。"
+     }
+    },
+    {
+     "phrase": "reconcile the difference",
+     "cefr": "C1",
+     "zh": "調和差異【正式・商業】",
+     "example": {
+      "en": "We need to reconcile the difference between the two totals.",
+      "zh": "我們需要查清兩個總額之間的差異。"
+     }
+    },
+    {
+     "phrase": "reconcile figures",
+     "cefr": "C1",
+     "zh": "核對數字【正式・商業】",
+     "example": {
+      "en": "He spent the morning trying to reconcile the sales figures.",
+      "zh": "他早上花了很多時間核對銷售數字。"
+     }
+    },
+    {
+     "phrase": "reconcile with",
+     "cefr": "C1",
+     "zh": "與…和好；使與…一致【正式】",
+     "example": {
+      "en": "The two partners finally reconciled with each other last year.",
+      "zh": "兩位合夥人去年終於和好了。"
+     }
+    },
+    {
+     "phrase": "reconcile oneself to",
+     "cefr": "C2",
+     "zh": "認命地接受【正式・非直覺：不是「核對」，而是勉強接受不喜歡的事】",
+     "example": {
+      "en": "He reconciled himself to a smaller bonus this year.",
+      "zh": "他認命接受今年較少的獎金。"
+     }
+    },
+    {
+     "phrase": "irreconcilable differences",
+     "cefr": "C2",
+     "zh": "無法調和的歧見【正式・法律】",
+     "example": {
+      "en": "The partners split because of irreconcilable differences about strategy.",
+      "zh": "合夥人因為策略上無法調和的歧見而分道揚鑣。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會計",
+     "en": "We reconcile our sales records with the bank report every week.",
+     "zh": "我們每週把銷售紀錄與銀行報告核對一次。"
+    },
+    {
+     "tag": "會議",
+     "en": "It is hard to reconcile the budget with our growth plan.",
+     "zh": "很難讓預算和我們的成長計畫相符。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Please reconcile the attached invoice and let me know of any gaps.",
+     "zh": "請核對附件的發票，若有差異請告訴我。"
+    },
+    {
+     "tag": "人際",
+     "en": "The manager helped the two teams reconcile after the argument.",
+     "zh": "經理幫助兩個團隊在爭吵後重修舊好。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "reconsider",
+     "ipa": "/ˌriːkənˈsɪdər/",
+     "cefr": "B2",
+     "diff": "reconsider 是「重新考慮」；reconcile 是調和或核對，開頭相同，意思不同。",
+     "zh": "重新考慮",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The board agreed to reconsider the plan next month.",
+      "zh": "董事會同意下個月重新考慮這個計畫。"
+     }
+    },
+    {
+     "word": "reconfirm",
+     "ipa": "/ˌriːkənˈfɜːrm/",
+     "cefr": "B2",
+     "diff": "reconfirm 是「再次確認」（訂位、行程）；reconcile 是核對帳目或調和差異。",
+     "zh": "再次確認",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "Please reconfirm your flight at least a day before.",
+      "zh": "請至少在前一天再次確認您的班機。"
+     }
+    },
+    {
+     "word": "recognize",
+     "ipa": "/ˈrekəɡnaɪz/",
+     "cefr": "B1+",
+     "diff": "recognize 是「認出、承認」，重音和音節數與 reconcile 相近，容易混淆。",
+     "zh": "認出；承認",
+     "kind": [
+      "sound"
+     ],
+     "example": {
+      "en": "The firm recognized her hard work with a bonus.",
+      "zh": "公司以獎金肯定她的努力。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "settle",
+     "ipa": "/ˈsetəl/",
+     "cefr": "B1+",
+     "diff": "settle 強調把爭議或帳款解決掉；reconcile 強調讓兩邊一致或恢復關係。",
+     "zh": "解決；結清",
+     "example": {
+      "en": "The two firms settled their dispute out of court.",
+      "zh": "兩家公司在庭外解決了爭議。"
+     }
+    },
+    {
+     "phrase": "make peace with",
+     "cefr": "B2",
+     "diff": "make peace with 是口語的「與…和好」，只用在人際關係，不用在帳目。",
+     "zh": "與…和好",
+     "example": {
+      "en": "He made peace with his old business partner last week.",
+      "zh": "他上週與舊合夥人和好了。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "audit",
+     "pos": "n.",
+     "zh": "審計；查帳",
+     "ipa": "/ˈɔːdɪt/",
+     "cefr": "B2",
+     "example": {
+      "en": "An outside firm will perform the annual audit in March.",
+      "zh": "外部公司將在三月進行年度審計。"
+     }
+    },
+    {
+     "w": "statement",
+     "pos": "n.",
+     "zh": "對帳單；聲明",
+     "ipa": "/ˈsteɪtmənt/",
+     "cefr": "B1",
+     "example": {
+      "en": "The bank sends a statement on the first of each month.",
+      "zh": "銀行每個月一號寄出對帳單。"
+     }
+    },
+    {
+     "w": "compromise",
+     "pos": "n.",
+     "zh": "妥協",
+     "ipa": "/ˈkɑːmprəmaɪz/",
+     "cefr": "B2",
+     "example": {
+      "en": "Both sides reached a compromise on the delivery date.",
+      "zh": "雙方就送貨日期達成了妥協。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "reconciliation",
+     "pos": "n.",
+     "zh": "核對；和解",
+     "ipa": "/ˌrekənsɪliˈeɪʃən/",
+     "cefr": "C1",
+     "link": "reconcile + -ation，把動作變成名詞，像 information、donation",
+     "example": {
+      "en": "The monthly bank reconciliation showed a small error.",
+      "zh": "每月的銀行對帳顯示出一個小錯誤。"
+     }
+    },
+    {
+     "w": "irreconcilable",
+     "pos": "adj.",
+     "zh": "無法調和的",
+     "ipa": "/ɪˌrekənˈsaɪləbəl/",
+     "cefr": "C2",
+     "link": "ir-（不）+ reconcile + -able（可以…的），不能調和，像 irregular",
+     "example": {
+      "en": "The two sides have irreconcilable views on pay.",
+      "zh": "雙方對薪資的看法無法調和。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/ˈrekənsaɪl/",
+     "zh": "核對（帳目、數字）",
+     "en": "to check that two sets of numbers match",
+     "distinguish": "對象是帳目、報表、數字，常見於會計。",
+     "example": {
+      "en": "The clerk reconciled the invoices with the payment records.",
+      "zh": "行政人員把發票和付款紀錄核對了一遍。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈrekənsaɪl/",
+     "zh": "調和（不同想法、要求）",
+     "en": "to find a way to make two different ideas work together",
+     "distinguish": "對象是兩個看似衝突的想法或目標。",
+     "example": {
+      "en": "It is hard to reconcile low prices with high quality.",
+      "zh": "要讓低價與高品質並存很不容易。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈrekənsaɪl/",
+     "zh": "使和好",
+     "en": "to make people friendly again after an argument",
+     "distinguish": "對象是人或團體，常用被動或 reconcile with。",
+     "example": {
+      "en": "The manager tried to reconcile the two angry coworkers.",
+      "zh": "經理試圖讓兩位生氣的同事和好。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "deem",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/diːm/",
+   "pos": "v.",
+   "zh": "認為；視為",
+   "en": "to think of something in a certain way after some thought",
+   "note": "語氣正式，常見於規定、合約與公告，表示「經判斷後認為」，常用被動：be deemed necessary（被認為有必要）。口語中較少用，通常改用 consider 或 think。",
+   "grammar_note": "deem + 受詞 + 形容詞／名詞，中間不加 as，也常省略 to be：\n✓ The plan was deemed necessary.\n✓ We deem it a risk.\n✗ We deem the plan as necessary.（deem 不接 as，要接 as 時請用 regard）\n\n受詞是 to V 時，要放 it 在前面：\n✓ The board deemed it wise to wait.\n✗ The board deemed to wait wise.",
+   "forms": [
+    {
+     "w": "deems",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "認為",
+     "ipa": "/diːmz/",
+     "example": {
+      "en": "The committee deems this proposal too costly for now.",
+      "zh": "委員會認為這個提案目前花費太高。"
+     }
+    },
+    {
+     "w": "deemed",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "認為了；被視為",
+     "ipa": "/diːmd/",
+     "example": {
+      "en": "The report was deemed incomplete by the review team.",
+      "zh": "這份報告被審查團隊認為不完整。"
+     }
+    },
+    {
+     "w": "deeming",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在認為",
+     "ipa": "/ˈdiːmɪŋ/",
+     "example": {
+      "en": "The agency is deeming the old rule out of date.",
+      "zh": "該機關正認定舊規定已經過時。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "deem necessary",
+     "cefr": "C1",
+     "zh": "認為有必要【正式・商業】",
+     "example": {
+      "en": "We will take any step the board deems necessary.",
+      "zh": "我們會採取董事會認為有必要的任何措施。"
+     }
+    },
+    {
+     "phrase": "deem appropriate",
+     "cefr": "C1",
+     "zh": "認為適當【正式・商業】",
+     "example": {
+      "en": "Please use the form you deem appropriate for this request.",
+      "zh": "請使用您認為適合這項申請的表格。"
+     }
+    },
+    {
+     "phrase": "deemed to be",
+     "cefr": "C1",
+     "zh": "被視為【正式・法律】",
+     "example": {
+      "en": "Any unpaid bill is deemed to be overdue after thirty days.",
+      "zh": "任何未付帳單在三十天後被視為逾期。"
+     }
+    },
+    {
+     "phrase": "deemed unsafe",
+     "cefr": "C1",
+     "zh": "被認為不安全【正式】",
+     "example": {
+      "en": "The old machine was deemed unsafe and removed from use.",
+      "zh": "那台舊機器被認為不安全，已停止使用。"
+     }
+    },
+    {
+     "phrase": "deem it wise to",
+     "cefr": "C1",
+     "zh": "認為…是明智的【正式】",
+     "example": {
+      "en": "The manager deemed it wise to review the contract again.",
+      "zh": "經理認為再次審閱合約是明智的。"
+     }
+    },
+    {
+     "phrase": "deem fit",
+     "cefr": "C2",
+     "zh": "認為適合、認為合適【正式・非直覺：fit 在此是「適合」，常和 see 或 as 連用，如 as you see fit】",
+     "example": {
+      "en": "You may revise the schedule as you deem fit.",
+      "zh": "你可以依你認為合適的方式修改時程表。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "合約",
+     "en": "The goods will be deemed accepted if no complaint is made.",
+     "zh": "如果沒有提出投訴，貨物將被視為已驗收。"
+    },
+    {
+     "tag": "公告",
+     "en": "Visitors without a pass will be deemed to have no access.",
+     "zh": "沒有通行證的訪客將被視為無權進入。"
+    },
+    {
+     "tag": "會議",
+     "en": "The committee deemed the plan too risky to approve this year.",
+     "zh": "委員會認為這個計畫風險太高，今年無法核准。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "If you deem the changes acceptable, please sign and return this form.",
+     "zh": "如果您認為這些變更可以接受，請簽名並寄回這份表格。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "seem",
+     "ipa": "/siːm/",
+     "cefr": "A2+",
+     "diff": "seem 是「看起來像」，是連綴動詞；deem 是「（經判斷）認為」，需要受詞。",
+     "zh": "似乎",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "seem 後面直接接形容詞（It seems fine）；deem 後面要先接受詞（deem it fine）。",
+     "example": {
+      "en": "The new plan seems fine, but the board deems it risky.",
+      "zh": "新計畫看起來不錯，但董事會認為有風險。"
+     }
+    },
+    {
+     "word": "dim",
+     "ipa": "/dɪm/",
+     "cefr": "B2",
+     "diff": "dim 是「昏暗的」，拼法只差一個字母，發音是短音 /ɪ/。",
+     "zh": "昏暗的",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The meeting room was dim, so we turned on more lights.",
+      "zh": "會議室很昏暗，所以我們多開了幾盞燈。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "consider",
+     "ipa": "/kənˈsɪdər/",
+     "cefr": "B1",
+     "diff": "consider 是最常用的說法，口語與書面皆可；deem 較正式，常見於規定與合約。",
+     "zh": "認為；考慮",
+     "example": {
+      "en": "We consider this project a top priority for the year.",
+      "zh": "我們認為這個專案是今年的首要任務。"
+     }
+    },
+    {
+     "phrase": "regard as",
+     "cefr": "B2",
+     "diff": "regard A as B 一定要加 as，deem 則不加；兩者意思相近，regard 較不那麼死板。",
+     "zh": "把…看作",
+     "example": {
+      "en": "Many clients regard our service as the best in town.",
+      "zh": "許多客戶認為我們的服務是全城最好的。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "judge",
+     "pos": "v.",
+     "zh": "判斷",
+     "ipa": "/dʒʌdʒ/",
+     "cefr": "B1",
+     "example": {
+      "en": "It is hard to judge the quality of a product online.",
+      "zh": "要在網路上判斷產品品質並不容易。"
+     }
+    },
+    {
+     "w": "assume",
+     "pos": "v.",
+     "zh": "假設",
+     "ipa": "/əˈsuːm/",
+     "cefr": "B2",
+     "example": {
+      "en": "We assume that the supplier will deliver on time.",
+      "zh": "我們假設供應商會準時交貨。"
+     }
+    },
+    {
+     "w": "regard",
+     "pos": "v.",
+     "zh": "看待",
+     "ipa": "/rɪˈɡɑːrd/",
+     "cefr": "B2",
+     "example": {
+      "en": "The firm regards customer service as its main strength.",
+      "zh": "這家公司把客戶服務視為主要優勢。"
+     }
+    }
+   ],
+   "derived": [],
+   "pos_uses": [],
+   "senses": []
+  }
+ ]
+}

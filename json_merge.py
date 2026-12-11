@@ -82,6 +82,8 @@ from pathlib import Path
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ID_RE = re.compile(r'^d([1-7])-(\d{3})-([emh])$')
+# 單字分類副檔：vt…_tags.json，也接受 vt…_tags(1).json、_tags (1).json、_tags_2.json、_tags-2.json、_tags.json(1)、_tags.json_2
+TAGS_RE = re.compile(r'_tags(?:[\s_-]*\(?\d+\)?)?\.json(?:[\s_-]*\(?\d+\)?)?$', re.I)
 
 
 # ---------- 詳解音檔位置檢查（與 auto-speech.py 的 plan_daily／網頁 notes.js 的檔名規則一致）----------
@@ -964,10 +966,10 @@ class Daily(Profile):
 
     def is_candidate(self, fname):
         stem = os.path.splitext(fname)[0]
-        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith(('_quiz.json', '_tags.json', '_deep.json'))
+        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith(('_quiz.json', '_deep.json')) and not TAGS_RE.search(fname)
 
     def is_auto(self, fname):
-        return bool(self.name_re.match(fname)) and not fname.lower().endswith(('_quiz.json', '_tags.json', '_deep.json'))
+        return bool(self.name_re.match(fname)) and not fname.lower().endswith(('_quiz.json', '_deep.json')) and not TAGS_RE.search(fname)
 
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
@@ -3675,7 +3677,7 @@ class VTags(Profile):
     done_note = '到網頁「🏷 單字分類」按「重新載入」，已分類的字就會從「未分類」消失；標為待確認的字會列在「待確認」。'
 
     def is_candidate(self, fname):
-        return fname.lower().endswith('_tags.json')
+        return bool(TAGS_RE.search(fname))
 
     def is_auto(self, fname):
         return self.is_candidate(fname)
@@ -5036,7 +5038,7 @@ def list_candidates(P, folder, main_path):
         names = []
     for n in names:
         p = os.path.join(folder, n)
-        if n.lower().endswith('.json') and os.path.isfile(p) and not n.startswith('.') \
+        if (n.lower().endswith('.json') or TAGS_RE.search(n)) and os.path.isfile(p) and not n.startswith('.') \
                 and n.lower() not in MAIN_NAMES and os.path.abspath(p) != main_path and P.is_candidate(n):
             found.append(os.path.abspath(p))
     return found
@@ -5051,7 +5053,7 @@ def auto_profile():
         names = []
     for k in ORDER:
         P = PROFILES[k]
-        n = sum(1 for f in names if f.lower().endswith('.json') and f.lower() not in MAIN_NAMES
+        n = sum(1 for f in names if (f.lower().endswith('.json') or TAGS_RE.search(f)) and f.lower() not in MAIN_NAMES
                 and P.is_candidate(f) and P.is_auto(f))
         if n > best_n:
             best, best_n = k, n

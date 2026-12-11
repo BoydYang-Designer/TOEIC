@@ -1,0 +1,1826 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "investor",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/ɪnˈvestər/",
+   "pos": "n.",
+   "zh": "投資人、投資者",
+   "en": "a person who puts money into a business to make more money",
+   "note": "多益常出現在財報、募資、新聞稿與會議情境，指出錢給公司或專案、期待獲利的人。常和 shareholder（股東）、funding（資金）一起出現。",
+   "forms": [
+    {
+     "w": "investors",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "投資人（複數）",
+     "ipa": "/ɪnˈvestərz/",
+     "example": {
+      "en": "Investors were pleased with the strong results this quarter.",
+      "zh": "投資人對本季亮眼的成績感到滿意。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "potential investor",
+     "cefr": "B2",
+     "zh": "潛在投資人【商業】",
+     "example": {
+      "en": "We are meeting a potential investor on Monday morning.",
+      "zh": "我們星期一早上要和一位潛在投資人見面。"
+     }
+    },
+    {
+     "phrase": "institutional investor",
+     "cefr": "C1",
+     "zh": "機構投資人【正式・商業】",
+     "example": {
+      "en": "Institutional investors bought most of the new shares last week.",
+      "zh": "機構投資人上週買下了大部分新股。"
+     }
+    },
+    {
+     "phrase": "attract investors",
+     "cefr": "B2",
+     "zh": "吸引投資人【商業】",
+     "example": {
+      "en": "A clear business plan will help us attract investors this year.",
+      "zh": "清楚的商業計畫會幫助我們今年吸引投資人。"
+     }
+    },
+    {
+     "phrase": "investor confidence",
+     "cefr": "C1",
+     "zh": "投資人信心【正式・商業】",
+     "example": {
+      "en": "Weak sales hurt investor confidence in the company.",
+      "zh": "疲弱的銷售損害了投資人對公司的信心。"
+     }
+    },
+    {
+     "phrase": "angel investor",
+     "cefr": "C1",
+     "zh": "天使投資人【商業・非直覺：angel 在此不是「天使」，而是指在早期出資支持新創的個人】",
+     "example": {
+      "en": "An angel investor gave the small startup its first funding.",
+      "zh": "一位天使投資人給了這家小新創公司第一筆資金。"
+     }
+    },
+    {
+     "phrase": "investor relations",
+     "cefr": "C1",
+     "zh": "投資人關係（部門）【正式・商業】",
+     "example": {
+      "en": "Please send the report to our investor relations team.",
+      "zh": "請把報告寄給我們的投資人關係團隊。"
+     }
+    },
+    {
+     "phrase": "seek an investor",
+     "cefr": "B2",
+     "zh": "尋找投資人【商業】",
+     "example": {
+      "en": "The young founder is trying to seek an investor for her app.",
+      "zh": "這位年輕創辦人正在為她的應用程式尋找投資人。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "The investor asked about our sales plan for next year.",
+     "zh": "投資人詢問我們明年的銷售計畫。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Please send the updated report to every investor by Friday.",
+     "zh": "請在星期五前把更新後的報告寄給每位投資人。"
+    },
+    {
+     "tag": "新聞",
+     "en": "Several investors sold their shares after profits fell sharply.",
+     "zh": "獲利大幅下滑後，幾位投資人賣掉了持股。"
+    },
+    {
+     "tag": "簡報",
+     "en": "Our goal is to show investors that the business can grow.",
+     "zh": "我們的目標是讓投資人看到這門生意能成長。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "inventor",
+     "ipa": "/ɪnˈventər/",
+     "cefr": "B2",
+     "diff": "inventor 是發明家，investor 是出錢的投資人，只差一個字母，聽起來也很像。",
+     "zh": "發明家",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The inventor needed an investor to build her new machine.",
+      "zh": "這位發明家需要一位投資人來製造她的新機器。"
+     }
+    },
+    {
+     "word": "investigator",
+     "ipa": "/ɪnˈvestɪɡeɪtər/",
+     "cefr": "C1",
+     "diff": "investigator 是調查員，字首相同、字根相近，但意思和錢無關。",
+     "zh": "調查員",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "An investigator checked the records before the investor signed.",
+      "zh": "在投資人簽約前，一位調查員查核了紀錄。"
+     }
+    },
+    {
+     "word": "shareholder",
+     "ipa": "/ˈʃerhoʊldər/",
+     "cefr": "B2",
+     "diff": "shareholder 專指持有公司股份的人；investor 範圍較廣，也包含買債券、房地產的人。",
+     "zh": "股東",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "Every shareholder received a copy of the annual report.",
+      "zh": "每位股東都收到一份年度報告。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "backer",
+     "ipa": "/ˈbækər/",
+     "cefr": "B2",
+     "diff": "backer 較口語，可指出錢或公開支持計畫的人；investor 通常期待獲得報酬。",
+     "zh": "資助者、支持者",
+     "example": {
+      "en": "The film found a new backer after the first one left.",
+      "zh": "第一位資助者離開後，這部電影找到了新的資助者。"
+     }
+    },
+    {
+     "word": "funder",
+     "ipa": "/ˈfʌndər/",
+     "cefr": "B2",
+     "diff": "funder 強調提供經費，常用在研究、公益專案；investor 強調投資賺錢。",
+     "zh": "出資者",
+     "example": {
+      "en": "The main funder of the research project is a local bank.",
+      "zh": "這個研究計畫的主要出資者是一家當地銀行。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "fund",
+     "pos": "n.",
+     "zh": "基金；資金",
+     "ipa": "/fʌnd/",
+     "cefr": "B1+",
+     "example": {
+      "en": "The company set up a fund for new training programs.",
+      "zh": "公司設立了一筆基金用於新的訓練課程。"
+     }
+    },
+    {
+     "w": "capital",
+     "pos": "n.",
+     "zh": "資本",
+     "ipa": "/ˈkæpɪtəl/",
+     "cefr": "B2",
+     "example": {
+      "en": "We need more capital before we can open a second store.",
+      "zh": "在開第二間店之前，我們需要更多資本。"
+     }
+    },
+    {
+     "w": "stock",
+     "pos": "n.",
+     "zh": "股票",
+     "ipa": "/stɑːk/",
+     "cefr": "B1+",
+     "example": {
+      "en": "Many people bought the company's stock after the news.",
+      "zh": "消息公布後，許多人買了這家公司的股票。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "invest",
+     "pos": "v.",
+     "zh": "投資",
+     "ipa": "/ɪnˈvest/",
+     "cefr": "B1+",
+     "link": "詞幹：把錢或時間投入某處，期待回報",
+     "example": {
+      "en": "The firm plans to invest in new software next year.",
+      "zh": "這家公司計畫明年投資新軟體。"
+     }
+    },
+    {
+     "w": "investment",
+     "pos": "n.",
+     "zh": "投資；投資額",
+     "ipa": "/ɪnˈvestmənt/",
+     "cefr": "B1+",
+     "link": "invest + -ment，表示行為或結果，像 payment、agreement",
+     "example": {
+      "en": "The new factory was a large investment for the company.",
+      "zh": "新工廠對公司來說是一筆很大的投資。"
+     }
+    },
+    {
+     "w": "reinvest",
+     "pos": "v.",
+     "zh": "再投資",
+     "ipa": "/ˌriːɪnˈvest/",
+     "cefr": "C1",
+     "link": "re-（再次）+ invest，像 rebuild、reuse",
+     "example": {
+      "en": "We will reinvest the profits in staff training.",
+      "zh": "我們會把獲利再投資在員工訓練上。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "chose",
+   "type": "word",
+   "lemma": "choose",
+   "cefr": "A2",
+   "ipa": "/tʃoʊz/",
+   "pos": "v.",
+   "zh": "選擇（choose 的過去式）",
+   "en": "picked one thing from two or more things (past form of choose)",
+   "note": "choose 的過去式，常見於描述公司、客戶或應徵者「當時做了什麼選擇」，例如選供應商、選方案。多益常考過去式與過去分詞 chosen 的區別。",
+   "grammar_note": "choose 是不規則動詞，三態是 choose – chose – chosen：\n✓ She chose the cheaper plan.（過去式）\n✗ She choosed the cheaper plan.（不規則動詞，不加 -ed）\n\n完成式與被動要用過去分詞 chosen，不是 chose：\n✓ The team has chosen a new leader.\n✗ The team has chose a new leader.（has 後面要接過去分詞）\n\n後面常接 to V 表示「決定做…」，不接 V-ing：\n✓ He chose to resign.\n✗ He chose resigning.",
+   "forms": [
+    {
+     "w": "chooses",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "選擇",
+     "ipa": "/ˈtʃuːzɪz/",
+     "example": {
+      "en": "Each customer chooses a delivery date at checkout.",
+      "zh": "每位顧客在結帳時選擇送貨日期。"
+     }
+    },
+    {
+     "w": "choosing",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在選擇",
+     "ipa": "/ˈtʃuːzɪŋ/",
+     "example": {
+      "en": "We are choosing a new vendor for office supplies.",
+      "zh": "我們正在挑選辦公用品的新廠商。"
+     }
+    },
+    {
+     "w": "chosen",
+     "label": "過去分詞",
+     "pos": "v.",
+     "zh": "被選擇",
+     "ipa": "/ˈtʃoʊzən/",
+     "example": {
+      "en": "Ms. Wu has been chosen to lead the sales team.",
+      "zh": "吳小姐已被選為業務團隊的領導者。"
+     }
+    },
+    {
+     "w": "chosen",
+     "label": "形容詞",
+     "pos": "adj.",
+     "zh": "被選中的",
+     "ipa": "/ˈtʃoʊzən/",
+     "example": {
+      "en": "The chosen candidate will start work next Monday.",
+      "zh": "被選中的應徵者下週一開始上班。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "chose to stay",
+     "cefr": "B1",
+     "zh": "選擇留下【口語・商業】",
+     "example": {
+      "en": "Many staff chose to stay after the company moved offices.",
+      "zh": "公司搬遷辦公室後，許多員工選擇留下來。"
+     }
+    },
+    {
+     "phrase": "carefully chose",
+     "cefr": "B1",
+     "zh": "仔細挑選【正式・商業】",
+     "example": {
+      "en": "The manager carefully chose each member of the new team.",
+      "zh": "經理仔細挑選了新團隊的每位成員。"
+     }
+    },
+    {
+     "phrase": "chose between",
+     "cefr": "B1",
+     "zh": "在…之間選擇【口語・商業】",
+     "example": {
+      "en": "Clients chose between a monthly plan and a yearly plan.",
+      "zh": "客戶在月繳方案和年繳方案之間做選擇。"
+     }
+    },
+    {
+     "phrase": "chose not to",
+     "cefr": "B2",
+     "zh": "選擇不…【正式】",
+     "example": {
+      "en": "The board chose not to raise prices this year.",
+      "zh": "董事會選擇今年不調漲價格。"
+     }
+    },
+    {
+     "phrase": "chose from",
+     "cefr": "B1",
+     "zh": "從…之中選出【口語・商業】",
+     "example": {
+      "en": "She chose from five designs shown in the catalog.",
+      "zh": "她從型錄上的五種設計中挑了一款。"
+     }
+    },
+    {
+     "phrase": "chose wisely",
+     "cefr": "B1",
+     "zh": "做了明智的選擇【口語・商業】",
+     "example": {
+      "en": "The company chose wisely when it hired Ms. Park.",
+      "zh": "公司雇用朴小姐是個明智的選擇。"
+     }
+    },
+    {
+     "phrase": "pick and choose",
+     "cefr": "C1",
+     "zh": "挑三揀四、任意挑選【口語・非直覺：字面是「挑和選」，實際帶有「只挑自己喜歡的、很挑剔」的意味】",
+     "example": {
+      "en": "Customers cannot pick and choose which terms to accept.",
+      "zh": "客戶不能只挑自己想接受的條款。"
+     }
+    },
+    {
+     "phrase": "nothing to choose between",
+     "cefr": "C1",
+     "zh": "兩者不分軒輊【正式・非直覺：字面是「兩者之間沒有東西可選」，實際是「兩者一樣好或一樣差，無從選起」】",
+     "example": {
+      "en": "There is nothing to choose between the two offers.",
+      "zh": "這兩個報價不分軒輊。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "採購",
+     "en": "The team chose the cheaper supplier after comparing three quotes.",
+     "zh": "團隊比較三份報價後，選了較便宜的供應商。"
+    },
+    {
+     "tag": "面試",
+     "en": "She chose this company because it offers good training programs.",
+     "zh": "她選擇這家公司，因為它提供很好的訓練課程。"
+    },
+    {
+     "tag": "會議",
+     "en": "We chose to delay the launch until next month.",
+     "zh": "我們決定把上市時間延到下個月。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Last year, our clients chose email as their main contact method.",
+     "zh": "去年，我們的客戶選擇電子郵件作為主要聯絡方式。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "choice",
+     "ipa": "/tʃɔɪs/",
+     "cefr": "B1",
+     "diff": "choice 是名詞（選擇、選項），chose 是動詞過去式；拼法與發音都接近。",
+     "zh": "選擇；選項",
+     "kind": [
+      "spell",
+      "root"
+     ],
+     "usage": "choice 是名詞，可說 make a choice；chose 是動詞，後面接受詞或 to V。",
+     "example": {
+      "en": "Customers have a choice of three delivery times.",
+      "zh": "顧客可以在三個送貨時段中做選擇。"
+     }
+    },
+    {
+     "word": "chase",
+     "ipa": "/tʃeɪs/",
+     "cefr": "B2",
+     "diff": "chase 是「追趕、追討」，拼法和 chose 的開頭很像，意思完全不同。",
+     "zh": "追趕；追討",
+     "kind": [
+      "spell"
+     ],
+     "example": {
+      "en": "We need to chase the client for the late payment.",
+      "zh": "我們得向客戶追討逾期的款項。"
+     }
+    },
+    {
+     "word": "reject",
+     "ipa": "/rɪˈdʒekt/",
+     "cefr": "B2",
+     "diff": "reject 是「拒絕」，與 chose（選中）意思相反，常成對出現。",
+     "zh": "拒絕；駁回",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "The client chose the first design and rejected the second.",
+      "zh": "客戶選了第一個設計，並拒絕了第二個。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "picked",
+     "ipa": "/pɪkt/",
+     "cefr": "A2",
+     "diff": "pick 比 choose 口語，常指從幾個中挑出一個，不一定經過仔細考慮。",
+     "zh": "挑選（過去式）",
+     "example": {
+      "en": "Ms. Chen picked the blue folder from the shelf.",
+      "zh": "陳小姐從架上挑了藍色的資料夾。"
+     }
+    },
+    {
+     "word": "selected",
+     "ipa": "/sɪˈlektɪd/",
+     "cefr": "B1+",
+     "diff": "select 比 choose 正式，常用在經過評估後的慎重挑選，如人選、方案。",
+     "zh": "挑選（過去式）",
+     "example": {
+      "en": "The committee selected three finalists for the award.",
+      "zh": "委員會選出三位入圍者角逐獎項。"
+     }
+    },
+    {
+     "phrase": "decided on",
+     "cefr": "B1",
+     "diff": "decided on 強調經過考慮後最後敲定某個選項，後面直接接名詞。",
+     "zh": "最後決定（選）",
+     "example": {
+      "en": "After a long talk, we decided on the second plan.",
+      "zh": "長談之後，我們最後決定採用第二個方案。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "select",
+     "pos": "v.",
+     "zh": "挑選",
+     "ipa": "/sɪˈlekt/",
+     "cefr": "B1+",
+     "example": {
+      "en": "Please select a time that works for everyone.",
+      "zh": "請選一個大家都方便的時間。"
+     }
+    },
+    {
+     "w": "decide",
+     "pos": "v.",
+     "zh": "決定",
+     "ipa": "/dɪˈsaɪd/",
+     "cefr": "A2",
+     "example": {
+      "en": "We will decide on the budget at tomorrow's meeting.",
+      "zh": "我們會在明天的會議上決定預算。"
+     }
+    },
+    {
+     "w": "prefer",
+     "pos": "v.",
+     "zh": "比較喜歡",
+     "ipa": "/prɪˈfɜːr/",
+     "cefr": "B1",
+     "example": {
+      "en": "Most clients prefer to receive invoices by email.",
+      "zh": "大多數客戶比較喜歡用電子郵件收發票。"
+     }
+    },
+    {
+     "w": "option",
+     "pos": "n.",
+     "zh": "選項",
+     "ipa": "/ˈɑːpʃən/",
+     "cefr": "B1",
+     "example": {
+      "en": "Each option has a different price and delivery time.",
+      "zh": "每個選項的價格和送貨時間都不同。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "choice",
+     "pos": "n.",
+     "zh": "選擇；選項",
+     "ipa": "/tʃɔɪs/",
+     "cefr": "B1",
+     "link": "choose 的名詞，字尾變成 -ice，像 voice",
+     "example": {
+      "en": "The hotel gives guests a choice of two breakfast menus.",
+      "zh": "這間飯店讓房客在兩種早餐菜單中選擇。"
+     }
+    },
+    {
+     "w": "choosy",
+     "pos": "adj.",
+     "zh": "挑剔的",
+     "ipa": "/ˈtʃuːzi/",
+     "cefr": "C1",
+     "link": "choos(e) + -y，表示「有…特性」，像 rainy、busy，指很會挑的人",
+     "example": {
+      "en": "Our customers are choosy about the quality of fabric.",
+      "zh": "我們的顧客對布料品質很挑剔。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/tʃuːz/",
+     "zh": "選出、挑選",
+     "en": "to pick one thing from several things",
+     "example": {
+      "en": "The committee chose Ms. Lee from ten applicants.",
+      "zh": "委員會從十位應徵者中選了李小姐。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/tʃuːz/",
+     "zh": "決定（做某事）",
+     "en": "to decide to do something because you want to",
+     "distinguish": "後面接 to V，強調自己主動決定要做某件事。",
+     "example": {
+      "en": "Some workers chose to leave before the merger.",
+      "zh": "有些員工在合併前選擇離職。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "pull out",
+   "type": "phrase",
+   "cefr": "B2",
+   "zh": "退出；撤出；拿出",
+   "en": "to stop taking part in something, or to take something out",
+   "note": "商務情境最常見的是「退出交易、合約或計畫」（pull out of a deal），也可指車輛駛出，或從包包、資料夾中拿出東西。",
+   "pattern": "人／公司 + pull out of + 交易／計畫；pull out + 物品",
+   "grammar_note": "「退出」的意思用 pull out of，of 後面接名詞或 V-ing，不可直接接受詞：\n✓ The investor pulled out of the deal.\n✗ The investor pulled out the deal.（這樣會變成「把交易拉出來」）\n\n「拿出」的意思可以拆開，代名詞一定要放中間：\n✓ She pulled out the file. / She pulled the file out.\n✓ She pulled it out.\n✗ She pulled out it.（受詞是代名詞時不能放在 out 後面）",
+   "examples": [
+    {
+     "tag": "投資",
+     "en": "The investor pulled out of the deal at the last minute.",
+     "zh": "投資人在最後一刻退出了這筆交易。"
+    },
+    {
+     "tag": "採購",
+     "en": "Two suppliers pulled out of the project last week.",
+     "zh": "兩家供應商上週退出了這個專案。"
+    },
+    {
+     "tag": "交通",
+     "en": "The shuttle bus pulled out of the station at nine.",
+     "zh": "接駁巴士九點駛出車站。"
+    },
+    {
+     "tag": "辦公室",
+     "en": "He pulled out the sales report and began the meeting.",
+     "zh": "他拿出銷售報告，然後開始開會。"
+    },
+    {
+     "tag": "簡報",
+     "en": "Please pull out the last page and check the figures.",
+     "zh": "請把最後一頁抽出來，檢查一下數字。"
+    }
+   ],
+   "similar": [
+    {
+     "word": "withdraw",
+     "ipa": "/wɪðˈdrɔː/",
+     "cefr": "B2",
+     "diff": "withdraw 較正式，常用在正式撤回申請、資金或支持；pull out 較口語。",
+     "zh": "撤回；退出",
+     "example": {
+      "en": "The company decided to withdraw its offer on Friday.",
+      "zh": "公司決定在星期五撤回報價。"
+     }
+    },
+    {
+     "phrase": "back out",
+     "cefr": "B2",
+     "diff": "back out 強調本來答應了卻臨時反悔退出，語氣比 pull out 更帶責備。",
+     "zh": "臨時反悔退出",
+     "example": {
+      "en": "The buyer backed out after we signed the first draft.",
+      "zh": "買方在我們簽下初稿後反悔退出。"
+     }
+    },
+    {
+     "phrase": "drop out",
+     "cefr": "B1+",
+     "diff": "drop out 常指中途離開課程、比賽或團體，不一定是正式交易。",
+     "zh": "中途退出",
+     "example": {
+      "en": "Three people dropped out of the training course.",
+      "zh": "三個人中途退出了訓練課程。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "pull off",
+     "cefr": "C1",
+     "diff": "pull off 是「成功做成困難的事」，和 pull out（退出）意思完全不同。",
+     "zh": "成功完成",
+     "kind": [
+      "spell",
+      "meaning"
+     ],
+     "example": {
+      "en": "The team pulled off a difficult launch in just two weeks.",
+      "zh": "團隊在短短兩週內成功完成困難的上市。"
+     }
+    },
+    {
+     "phrase": "pull over",
+     "cefr": "B2",
+     "diff": "pull over 是「把車開到路邊停下」，pull out 是「駛離」。",
+     "zh": "靠邊停車",
+     "kind": [
+      "spell"
+     ],
+     "example": {
+      "en": "The driver pulled over to check the map near the station.",
+      "zh": "司機把車停到路邊，在車站附近查看地圖。"
+     }
+    },
+    {
+     "phrase": "join in",
+     "cefr": "B1+",
+     "diff": "join in 是加入活動，與 pull out（退出）相反。",
+     "zh": "加入、參與",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "Two more firms decided to join in after Ms. Kim pulled out.",
+      "zh": "金小姐退出後，又有兩家公司決定加入。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "resign",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/rɪˈzaɪn/",
+   "pos": "v.",
+   "zh": "辭職",
+   "en": "to officially tell your employer that you are leaving your job",
+   "note": "人事公告、新聞與電子郵件常見，指正式辭去職位或董事會職務；語氣比 quit 正式。也可說 resign from the company。",
+   "grammar_note": "resign 表示辭去公司或組織時要加 from，辭去職位可直接接名詞：\n✓ He resigned from the company.\n✓ She resigned her position.\n✗ He resigned the company.（公司前面要有 from）\n\n說明辭掉的職稱用 as：\n✓ He resigned as sales director.\n\nresign oneself to 是另一個意思，to 後面接名詞或 V-ing：\n✓ She resigned herself to working late.\n✗ She resigned herself to work late.",
+   "forms": [
+    {
+     "w": "resigns",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "辭職",
+     "ipa": "/rɪˈzaɪnz/",
+     "example": {
+      "en": "If Mr. Hall resigns, we must find a new manager.",
+      "zh": "如果霍爾先生辭職，我們就得找新的經理。"
+     }
+    },
+    {
+     "w": "resigned",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "辭職了",
+     "ipa": "/rɪˈzaɪnd/",
+     "example": {
+      "en": "Ms. Tan resigned last Friday to start her own firm.",
+      "zh": "譚小姐上週五辭職，要自己開公司。"
+     }
+    },
+    {
+     "w": "resigned",
+     "label": "形容詞",
+     "pos": "adj.",
+     "zh": "認命的、順從的",
+     "ipa": "/rɪˈzaɪnd/",
+     "example": {
+      "en": "He gave a resigned smile when the plan was cancelled.",
+      "zh": "計畫被取消時，他露出無奈接受的微笑。"
+     }
+    },
+    {
+     "w": "resigning",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在辭職",
+     "ipa": "/rɪˈzaɪnɪŋ/",
+     "example": {
+      "en": "Mr. Ross is resigning to spend more time with family.",
+      "zh": "羅斯先生要辭職，好多陪陪家人。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "resign from the board",
+     "cefr": "B2",
+     "zh": "辭去董事會職務【正式・商業】",
+     "example": {
+      "en": "Two directors resigned from the board after the vote.",
+      "zh": "投票後，兩位董事辭去了董事會職務。"
+     }
+    },
+    {
+     "phrase": "resign as CEO",
+     "cefr": "B2",
+     "zh": "辭去執行長職務【正式・商業】",
+     "example": {
+      "en": "Mr. Evans will resign as CEO at the end of March.",
+      "zh": "艾文斯先生將在三月底辭去執行長一職。"
+     }
+    },
+    {
+     "phrase": "resign over",
+     "cefr": "C1",
+     "zh": "為了…事而辭職【正式・商業】",
+     "example": {
+      "en": "The finance chief resigned over the accounting error.",
+      "zh": "財務長因為會計錯誤而辭職。"
+     }
+    },
+    {
+     "phrase": "resign with immediate effect",
+     "cefr": "C1",
+     "zh": "即日起辭職【正式・商業】",
+     "example": {
+      "en": "She will resign with immediate effect, the company announced.",
+      "zh": "公司宣布，她將即日起辭職。"
+     }
+    },
+    {
+     "phrase": "resign in protest",
+     "cefr": "C1",
+     "zh": "以辭職表示抗議【正式】",
+     "example": {
+      "en": "Several managers resigned in protest against the new policy.",
+      "zh": "幾位經理以辭職抗議新政策。"
+     }
+    },
+    {
+     "phrase": "forced to resign",
+     "cefr": "B2",
+     "zh": "被迫辭職【正式・商業】",
+     "example": {
+      "en": "The director was forced to resign after the audit.",
+      "zh": "審計之後，那位主任被迫辭職。"
+     }
+    },
+    {
+     "phrase": "resign oneself to",
+     "cefr": "C1",
+     "zh": "認命、無奈接受【正式・非直覺：這裡不是「辭職」，而是「放棄抵抗、接受不愉快的事」】",
+     "example": {
+      "en": "He resigned himself to working late again tonight.",
+      "zh": "他無奈接受今晚又得加班。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "人事",
+     "en": "Ms. Park will resign next month to join another firm.",
+     "zh": "朴小姐下個月會辭職，轉到另一家公司。"
+    },
+    {
+     "tag": "新聞",
+     "en": "The company's chairman resigned after profits fell for two years.",
+     "zh": "公司董事長在獲利連續兩年下滑後辭職。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "I am writing to tell you that I have decided to resign.",
+     "zh": "我寫這封信是要告知您，我已決定辭職。"
+    },
+    {
+     "tag": "會議",
+     "en": "Staff were surprised when the director said he would resign.",
+     "zh": "主任說他要辭職時，員工都很驚訝。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "retire",
+     "ipa": "/rɪˈtaɪər/",
+     "cefr": "B1+",
+     "diff": "retire 是到了年紀離開工作並退休；resign 是在職期間主動辭職。",
+     "zh": "退休",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "Mr. Kim will retire next year after thirty years here.",
+      "zh": "金先生在這裡工作三十年後，明年將退休。"
+     }
+    },
+    {
+     "word": "assign",
+     "ipa": "/əˈsaɪn/",
+     "cefr": "B2",
+     "diff": "assign 是「指派」，字尾與發音很像 resign，但意思幾乎相反：被派工作，不是離職。",
+     "zh": "指派",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The manager will assign this task to Ms. Lee.",
+      "zh": "經理會把這項任務指派給李小姐。"
+     }
+    },
+    {
+     "word": "dismiss",
+     "ipa": "/dɪsˈmɪs/",
+     "cefr": "B2",
+     "diff": "dismiss 是公司主動讓人離職（解雇）；resign 是員工自己提出離職。",
+     "zh": "解雇",
+     "kind": [
+      "meaning",
+      "antonym"
+     ],
+     "example": {
+      "en": "The firm dismissed him, but Ms. Hu chose to resign.",
+      "zh": "公司解雇了他，但胡小姐選擇自己辭職。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "quit",
+     "ipa": "/kwɪt/",
+     "cefr": "B1",
+     "diff": "quit 很口語，可用於任何放棄的事；resign 較正式，用在正式職位。",
+     "zh": "辭職；放棄",
+     "example": {
+      "en": "He quit his job to start a small bakery.",
+      "zh": "他辭掉工作去開了一間小麵包店。"
+     }
+    },
+    {
+     "phrase": "step down",
+     "cefr": "B2",
+     "diff": "step down 常指高階主管或領導者卸任，語氣中性偏正式。",
+     "zh": "卸任、下台",
+     "example": {
+      "en": "The chairman will step down at the end of the year.",
+      "zh": "董事長將在年底卸任。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "employee",
+     "pos": "n.",
+     "zh": "員工",
+     "ipa": "/ɪmˈplɔɪiː/",
+     "cefr": "A2+",
+     "example": {
+      "en": "Every employee must complete the safety training this month.",
+      "zh": "每位員工這個月都必須完成安全訓練。"
+     }
+    },
+    {
+     "w": "notice",
+     "pos": "n.",
+     "zh": "通知（如離職預告）",
+     "ipa": "/ˈnoʊtɪs/",
+     "cefr": "B1",
+     "example": {
+      "en": "You must give one month's notice before you leave.",
+      "zh": "離職前你必須提前一個月通知。"
+     }
+    },
+    {
+     "w": "position",
+     "pos": "n.",
+     "zh": "職位",
+     "ipa": "/pəˈzɪʃən/",
+     "cefr": "B1",
+     "example": {
+      "en": "She has held this position for about five years.",
+      "zh": "她擔任這個職位大約五年了。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "resignation",
+     "pos": "n.",
+     "zh": "辭職；辭呈",
+     "ipa": "/ˌrezɪɡˈneɪʃən/",
+     "cefr": "B2",
+     "link": "resign + -ation，把動作變成名詞，像 donation、information",
+     "example": {
+      "en": "She handed in her resignation to the director on Monday.",
+      "zh": "她星期一把辭呈交給了主任。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/rɪˈzaɪn/",
+     "zh": "辭職、辭去（職位）",
+     "en": "to officially leave your job or position",
+     "example": {
+      "en": "The sales director resigned to join a rival company.",
+      "zh": "業務主任辭職，轉去一家競爭公司。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/rɪˈzaɪn/",
+     "zh": "認命、無奈接受（resign oneself to）",
+     "en": "to accept something bad because you cannot change it",
+     "distinguish": "一定搭配 oneself + to，後面接不愉快的事。",
+     "example": {
+      "en": "Staff resigned themselves to a longer work week.",
+      "zh": "員工無奈接受工時變長的事實。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "family business",
+   "type": "phrase",
+   "cefr": "B1",
+   "zh": "家族企業；家庭事業",
+   "en": "a company owned and run by members of the same family",
+   "note": "常出現在公司介紹、人物報導與求職情境。可指家人共同經營的小店，也可指代代相傳的大公司；join / run / take over the family business 是常見說法。",
+   "pattern": "join / run / take over + the family business",
+   "grammar_note": "family business 是可數名詞，複數是 family businesses，不是 families business：\n✓ Many family businesses are small.\n✗ Many families business are small.\n\n指特定那一家時要加冠詞或所有格：\n✓ She joined the family business. / our family business\n✗ She joined family business.",
+   "examples": [
+    {
+     "tag": "面試",
+     "en": "She joined the family business after finishing university.",
+     "zh": "她大學畢業後加入了家族企業。"
+    },
+    {
+     "tag": "新聞",
+     "en": "Many family businesses struggle when the founder retires.",
+     "zh": "許多家族企業在創辦人退休時會陷入困難。"
+    },
+    {
+     "tag": "簡報",
+     "en": "Our company began as a small family business in Tainan.",
+     "zh": "我們公司起初是台南的一間小型家族企業。"
+    },
+    {
+     "tag": "會議",
+     "en": "He will take over the family business next spring.",
+     "zh": "他明年春天會接手家族企業。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "family-owned company",
+     "cefr": "B2",
+     "diff": "family-owned company 強調股份由家族持有，語氣較正式，常見於報導與簡介。",
+     "zh": "家族持有的公司",
+     "example": {
+      "en": "This family-owned company has made furniture since 1950.",
+      "zh": "這家家族持有的公司從 1950 年就開始做家具。"
+     }
+    },
+    {
+     "phrase": "family firm",
+     "cefr": "B2",
+     "diff": "family firm 較偏向專業服務或較有規模的公司，如律師事務所、貿易公司。",
+     "zh": "家族事務所／公司",
+     "example": {
+      "en": "The family firm has served local clients for three generations.",
+      "zh": "這家家族公司已為當地客戶服務了三代。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "small business",
+     "cefr": "B1",
+     "diff": "small business 指規模小的公司，不一定由家人經營；family business 看的是所有權與經營者。",
+     "zh": "小型企業",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The bank offers loans to small businesses in the city.",
+      "zh": "這家銀行提供貸款給市內的小型企業。"
+     }
+    },
+    {
+     "phrase": "private company",
+     "cefr": "B2",
+     "diff": "private company 指股份未公開上市的公司，可能由家族或其他人持有。",
+     "zh": "私人公司（未上市）",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "As a private company, it does not share its sales figures.",
+      "zh": "作為一家私人公司，它不公開銷售數字。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "business expense",
+   "type": "phrase",
+   "cefr": "B2",
+   "zh": "業務開銷；營業費用",
+   "en": "money that a company or worker spends on things needed for work",
+   "note": "報帳、稅務與出差情境常見，指為工作而花的錢，如交通、餐費、辦公用品，通常需要收據才能申請核銷。",
+   "pattern": "claim + 費用 + as a business expense；cover / report + business expenses",
+   "grammar_note": "expense 是可數名詞，一般泛指時常用複數 business expenses：\n✓ Business expenses must be reported monthly.\n✗ Business expense must be reported monthly.（泛指時用複數）\n\n「把…列為業務開銷」用 as：\n✓ You can claim the dinner as a business expense.\n✗ You can claim the dinner for business expense.",
+   "examples": [
+    {
+     "tag": "會計",
+     "en": "Please keep every receipt for your business expenses this month.",
+     "zh": "請保留你這個月所有業務開銷的收據。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "The hotel cost will be covered as a business expense.",
+     "zh": "這筆飯店費用會當作業務開銷核銷。"
+    },
+    {
+     "tag": "出差",
+     "en": "Taxi fares during the trip count as business expenses.",
+     "zh": "出差期間的計程車費算是業務開銷。"
+    },
+    {
+     "tag": "稅務",
+     "en": "The company can deduct this cost as a business expense.",
+     "zh": "公司可以把這筆費用當作業務開銷來扣除。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "operating cost",
+     "cefr": "B2",
+     "diff": "operating cost 指公司日常營運所需的整體成本（租金、薪水），範圍較大；business expense 常指個別、可報帳的開銷。",
+     "zh": "營運成本",
+     "example": {
+      "en": "Rising rent has pushed up our operating costs this year.",
+      "zh": "租金上漲使我們今年的營運成本增加。"
+     }
+    },
+    {
+     "word": "overhead",
+     "ipa": "/ˈoʊvərhed/",
+     "cefr": "C1",
+     "diff": "overhead 指不直接用在產品上的固定開銷，如水電、租金；語氣偏專業。",
+     "zh": "（固定）管銷費用",
+     "example": {
+      "en": "We cut overhead by moving to a smaller office.",
+      "zh": "我們搬到較小的辦公室，降低了管銷費用。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "personal expense",
+     "cefr": "B1+",
+     "diff": "personal expense 是私人花費，不能報公帳；與 business expense 相反。",
+     "zh": "個人開支",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "Lunch with friends is a personal expense, not a business expense.",
+      "zh": "和朋友吃午餐是個人開支，不是業務開銷。"
+     }
+    },
+    {
+     "phrase": "capital expenditure",
+     "cefr": "C1",
+     "diff": "capital expenditure 是購買設備、建築等長期資產的支出；business expense 是日常營運的花費。",
+     "zh": "資本支出",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "Buying the new machine is a capital expenditure for the firm.",
+      "zh": "購買新機器對公司來說是一筆資本支出。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "dispute",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/ˈdɪspjuːt/",
+   "pos": "n.",
+   "zh": "爭議；糾紛；爭論",
+   "en": "a serious argument or disagreement, often about money, work, or rules",
+   "note": "多益常見於合約、付款、勞資與客訴情境，指雙方對金額、責任或條件有爭議。名詞重音在前 /ˈdɪspjuːt/，動詞重音在後 /dɪˈspjuːt/。",
+   "grammar_note": "名詞用 a dispute with 人 over / about 事：\n✓ a dispute with the supplier over late delivery\n✗ a dispute to the supplier（對象前面要用 with）\n\n動詞 dispute 是及物動詞，直接接名詞或 that 子句，不加 about：\n✓ The customer disputed the charge.\n✗ The customer disputed about the charge.",
+   "forms": [
+    {
+     "w": "disputes",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "爭議（複數）",
+     "ipa": "/ˈdɪspjuːts/",
+     "example": {
+      "en": "Most disputes with clients are about late payments.",
+      "zh": "與客戶的大多數糾紛都和延遲付款有關。"
+     }
+    },
+    {
+     "w": "disputes",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "對…提出異議",
+     "ipa": "/dɪˈspjuːts/",
+     "example": {
+      "en": "Mr. Lin disputes the total amount on the invoice.",
+      "zh": "林先生對發票上的總金額提出異議。"
+     }
+    },
+    {
+     "w": "disputed",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "提出異議了",
+     "ipa": "/dɪˈspjuːtɪd/",
+     "example": {
+      "en": "The customer disputed the charge on her credit card.",
+      "zh": "那位顧客對她信用卡上的費用提出異議。"
+     }
+    },
+    {
+     "w": "disputed",
+     "label": "形容詞",
+     "pos": "adj.",
+     "zh": "有爭議的",
+     "ipa": "/dɪˈspjuːtɪd/",
+     "example": {
+      "en": "The disputed amount will be reviewed by the finance team.",
+      "zh": "有爭議的金額會由財務團隊審查。"
+     }
+    },
+    {
+     "w": "disputing",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在爭論／提出異議",
+     "ipa": "/dɪˈspjuːtɪŋ/",
+     "example": {
+      "en": "The two firms are disputing who should pay the repair costs.",
+      "zh": "兩家公司正在爭論誰該負擔維修費用。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "settle a dispute",
+     "cefr": "B2",
+     "zh": "解決爭議【正式・商業】",
+     "example": {
+      "en": "Both sides met on Friday to settle the dispute.",
+      "zh": "雙方在星期五見面，要解決這個爭議。"
+     }
+    },
+    {
+     "phrase": "resolve a dispute",
+     "cefr": "C1",
+     "zh": "化解糾紛【正式・商業】",
+     "example": {
+      "en": "A clear contract can help resolve a dispute quickly.",
+      "zh": "清楚的合約能幫助快速化解糾紛。"
+     }
+    },
+    {
+     "phrase": "labor dispute",
+     "cefr": "C1",
+     "zh": "勞資糾紛【正式・商業】",
+     "example": {
+      "en": "A labor dispute stopped work at the factory for two days.",
+      "zh": "一場勞資糾紛讓工廠停工兩天。"
+     }
+    },
+    {
+     "phrase": "contract dispute",
+     "cefr": "C1",
+     "zh": "合約爭議【正式・商業】",
+     "example": {
+      "en": "The firm is in a contract dispute with its former supplier.",
+      "zh": "這家公司和前供應商有合約爭議。"
+     }
+    },
+    {
+     "phrase": "billing dispute",
+     "cefr": "C1",
+     "zh": "帳單爭議【商業】",
+     "example": {
+      "en": "Please contact us if you have a billing dispute.",
+      "zh": "如果您有帳單爭議，請與我們聯絡。"
+     }
+    },
+    {
+     "phrase": "in dispute",
+     "cefr": "B2",
+     "zh": "有爭議、尚未談妥【正式・商業】",
+     "example": {
+      "en": "The total amount is still in dispute between the two firms.",
+      "zh": "總金額仍在兩家公司之間有爭議。"
+     }
+    },
+    {
+     "phrase": "beyond dispute",
+     "cefr": "C1",
+     "zh": "無庸置疑【正式・非直覺：beyond 在此是「超出」，字面是「超出爭論範圍」，實際是「沒人能反駁」】",
+     "example": {
+      "en": "The quality of their service is beyond dispute.",
+      "zh": "他們的服務品質無庸置疑。"
+     }
+    },
+    {
+     "phrase": "bitter dispute",
+     "cefr": "C1",
+     "zh": "激烈的爭端【正式・非直覺：bitter 在此不是「苦」，而是「充滿敵意、很激烈」】",
+     "example": {
+      "en": "A bitter dispute over pay lasted for several months.",
+      "zh": "一場關於薪資的激烈爭端持續了好幾個月。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "We need to settle this dispute before the contract ends.",
+     "zh": "我們必須在合約結束前解決這個爭議。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "I am writing about a dispute on invoice number 4521.",
+     "zh": "我寫信是想談發票編號 4521 的爭議。"
+    },
+    {
+     "tag": "付款",
+     "en": "The client began a dispute because the amount looked too high.",
+     "zh": "客戶因為金額看起來太高而提出爭議。"
+    },
+    {
+     "tag": "新聞",
+     "en": "The airline and its pilots reached a deal after a long dispute.",
+     "zh": "航空公司與飛行員在長期爭議後達成協議。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "debate",
+     "ipa": "/dɪˈbeɪt/",
+     "cefr": "B2",
+     "diff": "debate 是有條理地討論不同意見，語氣較中性；dispute 帶有對立與衝突，常涉及利益。",
+     "zh": "辯論；討論",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The board had a long debate about the new budget.",
+      "zh": "董事會針對新預算進行了長時間的討論。"
+     }
+    },
+    {
+     "word": "dispatch",
+     "ipa": "/dɪˈspætʃ/",
+     "cefr": "C1",
+     "diff": "dispatch 是「派送、發送」，字首 dis- 與開頭 dispu- 看起來接近，意思不同。",
+     "zh": "派送；發送",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "We will dispatch the order as soon as payment arrives.",
+      "zh": "一收到款項，我們就會派送訂單。"
+     }
+    },
+    {
+     "word": "agreement",
+     "ipa": "/əˈɡriːmənt/",
+     "cefr": "B1",
+     "diff": "agreement 是意見一致或協議，與 dispute（爭議）相反，常成對出現。",
+     "zh": "協議；同意",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "After the dispute, both firms signed a new agreement.",
+      "zh": "爭議之後，兩家公司簽下了新協議。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "disagreement",
+     "ipa": "/ˌdɪsəˈɡriːmənt/",
+     "cefr": "B1+",
+     "diff": "disagreement 只是意見不同，不一定正式；dispute 較嚴重，常需要處理或談判。",
+     "zh": "意見不合",
+     "example": {
+      "en": "We had a small disagreement about the delivery date.",
+      "zh": "我們對送貨日期有些小小的意見不合。"
+     }
+    },
+    {
+     "word": "conflict",
+     "ipa": "/ˈkɑːnflɪkt/",
+     "cefr": "B2",
+     "diff": "conflict 強調利益或目標的衝突，範圍可大到國家；dispute 多是具體事項的爭議。",
+     "zh": "衝突",
+     "example": {
+      "en": "There was a conflict between the two sales teams.",
+      "zh": "兩個業務團隊之間出現了衝突。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "argument",
+     "pos": "n.",
+     "zh": "爭吵；論點",
+     "ipa": "/ˈɑːrɡjəmənt/",
+     "cefr": "B1",
+     "example": {
+      "en": "The two managers had an argument about the schedule.",
+      "zh": "兩位經理為了時程吵了一架。"
+     }
+    },
+    {
+     "w": "complaint",
+     "pos": "n.",
+     "zh": "投訴；抱怨",
+     "ipa": "/kəmˈpleɪnt/",
+     "cefr": "B1",
+     "example": {
+      "en": "We received a complaint about the late delivery.",
+      "zh": "我們收到一件關於延遲送貨的投訴。"
+     }
+    },
+    {
+     "w": "claim",
+     "pos": "n.",
+     "zh": "索賠；主張",
+     "ipa": "/kleɪm/",
+     "cefr": "B1+",
+     "example": {
+      "en": "She filed a claim for the damaged goods.",
+      "zh": "她為受損的貨物提出了索賠。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "disputable",
+     "pos": "adj.",
+     "zh": "可爭議的",
+     "ipa": "/dɪˈspjuːtəbəl/",
+     "cefr": "C1",
+     "link": "dispute + -able，表示「可以被…的」，像 readable、workable",
+     "example": {
+      "en": "The cost of the repair is still disputable.",
+      "zh": "維修費用仍有爭議空間。"
+     }
+    },
+    {
+     "w": "indisputable",
+     "pos": "adj.",
+     "zh": "無可爭辯的",
+     "ipa": "/ˌɪndɪˈspjuːtəbəl/",
+     "cefr": "C1",
+     "link": "in-（不）+ disputable，像 incorrect、incomplete",
+     "example": {
+      "en": "The report gave indisputable proof of the error.",
+      "zh": "報告提供了這項錯誤無可爭辯的證據。"
+     }
+    },
+    {
+     "w": "undisputed",
+     "pos": "adj.",
+     "zh": "公認的、無異議的",
+     "ipa": "/ˌʌndɪˈspjuːtɪd/",
+     "cefr": "C1",
+     "link": "un-（不）+ disputed，沒人提出異議，像 unknown、unfinished",
+     "example": {
+      "en": "The firm is the undisputed leader in this market.",
+      "zh": "這家公司是這個市場公認的領導者。"
+     }
+    }
+   ],
+   "pos_uses": [
+    {
+     "pos": "n.",
+     "ipa": "/ˈdɪspjuːt/",
+     "zh": "爭議、糾紛",
+     "en": "a serious argument between people or groups about something",
+     "example": {
+      "en": "The dispute over the contract lasted nearly three months.",
+      "zh": "關於合約的爭議持續了將近三個月。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/dɪˈspjuːt/",
+     "zh": "對…提出異議；質疑",
+     "en": "to say that something is not true or not correct",
+     "example": {
+      "en": "The client disputed the extra fees on the bill.",
+      "zh": "客戶對帳單上的額外費用提出異議。"
+     }
+    }
+   ],
+   "senses": []
+  },
+  {
+   "text": "preserve",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/prɪˈzɜːrv/",
+   "pos": "v.",
+   "zh": "保存；維護；保護",
+   "en": "to keep something safe or in its present condition",
+   "note": "多益常見於保存文件與資料、維護環境與古蹟、保住工作與聲譽等情境，也可指食物的保存。語氣偏正式，後面一定要接受詞。",
+   "grammar_note": "preserve 是及物動詞，主詞是物品時要用被動，不可以直接說 preserve 當不及物：\n✓ The records are well preserved.\n✗ The records preserve well.\n\npreserve 後面直接接名詞，保護免受什麼用 from：\n✓ preserve the files from damage\n✗ preserve to the files",
+   "forms": [
+    {
+     "w": "preserves",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "保存",
+     "ipa": "/prɪˈzɜːrvz/",
+     "example": {
+      "en": "The museum preserves old documents in a cool, dry room.",
+      "zh": "博物館把舊文件保存在涼爽乾燥的房間裡。"
+     }
+    },
+    {
+     "w": "preserved",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "保存了",
+     "ipa": "/prɪˈzɜːrvd/",
+     "example": {
+      "en": "The city preserved the old market building as a landmark.",
+      "zh": "這座城市把舊市場建築保存下來，當作地標。"
+     }
+    },
+    {
+     "w": "preserved",
+     "label": "形容詞",
+     "pos": "adj.",
+     "zh": "保存完好的；醃製的",
+     "ipa": "/prɪˈzɜːrvd/",
+     "example": {
+      "en": "The preserved fruit is sold in small glass jars.",
+      "zh": "這些蜜餞水果用小玻璃罐販售。"
+     }
+    },
+    {
+     "w": "preserving",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在保存",
+     "ipa": "/prɪˈzɜːrvɪŋ/",
+     "example": {
+      "en": "We are preserving all emails from the past five years.",
+      "zh": "我們正在保存過去五年的所有電子郵件。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "preserve the environment",
+     "cefr": "B2",
+     "zh": "保護環境【正式・商業】",
+     "example": {
+      "en": "The company wants to preserve the environment around the plant.",
+      "zh": "公司希望保護工廠周邊的環境。"
+     }
+    },
+    {
+     "phrase": "preserve food",
+     "cefr": "B2",
+     "zh": "保存食物【口語・商業】",
+     "example": {
+      "en": "Salt and low heat can help preserve food for longer.",
+      "zh": "鹽和低溫有助於讓食物保存得更久。"
+     }
+    },
+    {
+     "phrase": "preserve records",
+     "cefr": "B2",
+     "zh": "保存紀錄【正式・商業】",
+     "example": {
+      "en": "Firms must preserve records for at least seven years.",
+      "zh": "公司必須把紀錄至少保存七年。"
+     }
+    },
+    {
+     "phrase": "preserve one's reputation",
+     "cefr": "C1",
+     "zh": "維護聲譽【正式・商業】",
+     "example": {
+      "en": "Quick replies helped the firm preserve its reputation.",
+      "zh": "迅速回覆幫助公司維護了聲譽。"
+     }
+    },
+    {
+     "phrase": "preserve jobs",
+     "cefr": "C1",
+     "zh": "保住工作機會【正式・商業】",
+     "example": {
+      "en": "The deal will help preserve jobs at the local factory.",
+      "zh": "這筆交易有助於保住當地工廠的工作機會。"
+     }
+    },
+    {
+     "phrase": "preserve cash",
+     "cefr": "C1",
+     "zh": "保住現金、守住資金【商業】",
+     "example": {
+      "en": "We should preserve cash until sales start to improve.",
+      "zh": "在銷售回升之前，我們應該守住現金。"
+     }
+    },
+    {
+     "phrase": "preserve the status quo",
+     "cefr": "C1",
+     "zh": "維持現狀【正式】",
+     "example": {
+      "en": "The board voted to preserve the status quo for now.",
+      "zh": "董事會投票決定暫時維持現狀。"
+     }
+    },
+    {
+     "phrase": "well preserved",
+     "cefr": "B2",
+     "zh": "保存完好【口語・商業】",
+     "example": {
+      "en": "The old documents were well preserved in the archive.",
+      "zh": "舊文件在檔案室裡保存得很完好。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "We must preserve all contracts until the audit is complete.",
+     "zh": "在審計完成前，我們必須保存所有合約。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Please preserve these files and do not delete anything.",
+     "zh": "請保存這些檔案，不要刪除任何東西。"
+    },
+    {
+     "tag": "新聞",
+     "en": "The town voted to preserve the old train station.",
+     "zh": "小鎮投票決定保存這座舊火車站。"
+    },
+    {
+     "tag": "簡報",
+     "en": "Our plan will preserve quality while we lower our costs.",
+     "zh": "我們的計畫能在降低成本的同時維持品質。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "reserve",
+     "ipa": "/rɪˈzɜːrv/",
+     "cefr": "B1+",
+     "diff": "reserve 是「預訂、保留」，字形與發音只差一個字母；preserve 是保存、維護。",
+     "zh": "預訂；保留",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "reserve 常用在訂位、訂房：reserve a table；preserve 指讓東西不損壞或維持原狀。",
+     "example": {
+      "en": "Please reserve a meeting room for ten o'clock tomorrow.",
+      "zh": "請預訂明天十點的會議室。"
+     }
+    },
+    {
+     "word": "conserve",
+     "ipa": "/kənˈsɜːrv/",
+     "cefr": "C1",
+     "diff": "conserve 強調節約使用資源（水、電、能源）；preserve 強調保持原樣不受損。",
+     "zh": "節約；保育",
+     "kind": [
+      "root",
+      "meaning"
+     ],
+     "example": {
+      "en": "We should conserve energy by turning off lights at night.",
+      "zh": "我們應該在晚上關燈來節約能源。"
+     }
+    },
+    {
+     "word": "deserve",
+     "ipa": "/dɪˈzɜːrv/",
+     "cefr": "B2",
+     "diff": "deserve 是「應得」，結尾 -serve 發音相同，但意思不同。",
+     "zh": "應得、值得",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The whole team deserves a bonus for this project.",
+      "zh": "整個團隊都值得為這個專案拿到獎金。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "maintain",
+     "ipa": "/meɪnˈteɪn/",
+     "cefr": "B1+",
+     "diff": "maintain 強調持續維持良好狀態或水準（維修、品質）；preserve 強調不讓它消失或損壞。",
+     "zh": "維持；保養",
+     "example": {
+      "en": "We work hard to maintain good ties with our clients.",
+      "zh": "我們努力與客戶維持良好關係。"
+     }
+    },
+    {
+     "word": "protect",
+     "ipa": "/prəˈtekt/",
+     "cefr": "B1",
+     "diff": "protect 強調防止受到傷害；preserve 強調讓東西維持現有狀態。",
+     "zh": "保護",
+     "example": {
+      "en": "This password will protect your account from outside users.",
+      "zh": "這組密碼能保護你的帳號不被外人使用。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "storage",
+     "pos": "n.",
+     "zh": "儲存；倉儲",
+     "ipa": "/ˈstɔːrɪdʒ/",
+     "cefr": "B1+",
+     "example": {
+      "en": "The old files are kept in storage on the second floor.",
+      "zh": "舊檔案存放在二樓的儲藏處。"
+     }
+    },
+    {
+     "w": "archive",
+     "pos": "n.",
+     "zh": "檔案室；檔案庫",
+     "ipa": "/ˈɑːrkaɪv/",
+     "cefr": "B2+",
+     "example": {
+      "en": "All past reports are kept in the company archive.",
+      "zh": "所有過去的報告都保存在公司檔案室。"
+     }
+    },
+    {
+     "w": "conservation",
+     "pos": "n.",
+     "zh": "保育；節約",
+     "ipa": "/ˌkɑːnsərˈveɪʃən/",
+     "cefr": "C1",
+     "example": {
+      "en": "The firm donates money to wildlife conservation each year.",
+      "zh": "這家公司每年捐款給野生動物保育。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "preservation",
+     "pos": "n.",
+     "zh": "保存；維護",
+     "ipa": "/ˌprezərˈveɪʃən/",
+     "cefr": "C1",
+     "link": "preserve + -ation，把動作變成名詞，像 information、donation",
+     "example": {
+      "en": "The group works on the preservation of old buildings.",
+      "zh": "這個團體致力於古老建築的保存。"
+     }
+    },
+    {
+     "w": "preservative",
+     "pos": "n.",
+     "zh": "防腐劑",
+     "ipa": "/prɪˈzɜːrvətɪv/",
+     "cefr": "C1",
+     "link": "preserve + -ative，表示「有…功能的東西」，防止食物壞掉",
+     "example": {
+      "en": "This juice contains no artificial preservatives.",
+      "zh": "這款果汁不含人工防腐劑。"
+     }
+    }
+   ],
+   "pos_uses": [
+    {
+     "pos": "v.",
+     "ipa": "/prɪˈzɜːrv/",
+     "zh": "保存；維護",
+     "en": "to keep something safe or in its present condition",
+     "example": {
+      "en": "The museum works to preserve old maps and documents.",
+      "zh": "博物館努力保存古老的地圖與文件。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/prɪˈzɜːrv/",
+     "zh": "保護區；（常用複數）蜜餞、果醬",
+     "en": "a protected area for animals or plants, or fruit kept in sugar",
+     "example": {
+      "en": "The hotel sits next to a large nature preserve.",
+      "zh": "這間飯店緊鄰一大片自然保護區。"
+     }
+    }
+   ],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/prɪˈzɜːrv/",
+     "zh": "保存（物品、資料）",
+     "en": "to keep things from being lost or going bad",
+     "distinguish": "對象是食物、文件或資料，重點是不損壞、不遺失。",
+     "example": {
+      "en": "Cold storage helps preserve the fresh fish for shipping.",
+      "zh": "冷藏能讓新鮮魚類在運送途中保持品質。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/prɪˈzɜːrv/",
+     "zh": "維持（狀態、品質）",
+     "en": "to keep a quality or situation the same",
+     "distinguish": "對象是聲譽、品質、現金等抽象事物。",
+     "example": {
+      "en": "The new rules will preserve fair pay for all workers.",
+      "zh": "新規定將為所有員工維持公平的薪資。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/prɪˈzɜːrv/",
+     "zh": "保護（環境、古蹟）",
+     "en": "to protect nature or old places from harm",
+     "distinguish": "對象是環境、古蹟、文化，常出現在新聞與公益情境。",
+     "example": {
+      "en": "The city plans to preserve the old harbor for tourists.",
+      "zh": "市政府打算為觀光客保護這座老港口。"
+     }
+    }
+   ]
+  }
+ ]
+}
