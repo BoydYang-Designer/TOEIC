@@ -30,7 +30,7 @@ function htHet(e) { // → Map('pos_uses:0' → { w, ipa, pos, say })；沒有�
   grp.forEach(list => {
     const vs = [...new Set(list.map(r => htIpaN(r.o.ipa)))];
     if (!vs.some((a, i) => vs.some((b, j) => j > i && !htSfx(a, b)))) return; // 沒有真正不同的念法（含只差字尾）→ 不算同字不同音
-    list.forEach(r => out.set(r.blk + ':' + r.i, { w: r.w, ipa: r.o.ipa, pos: r.o.pos || '', say: htSay(r.w, r.o.pos) }));
+    list.forEach(r => out.set(r.blk + ':' + r.i, { w: r.w, ipa: r.o.ipa, pos: r.o.pos || '', zh: r.o.zh || '', say: htSay(r.w, r.o.pos) }));
   });
   HT_C.set(e, out); return out;
 }
@@ -48,6 +48,7 @@ function htPatch() {
       const h = het.get((m[1] === '_pw' ? 'pos_uses:' : 'senses:') + (+m[2] - 1)); if (!h) return;
       b.setAttribute('onclick', oc.replace(m[0], `'${m[1] === '_pw' ? '_hp' : '_hs'}${m[2]}'`));
       b.dataset.w = h.say; b.dataset.ipa = h.ipa; b.dataset.het = '1';
+      b.dataset.pos = h.pos; b.dataset.zh = h.zh; // 🎙 練習視窗顯示這一筆自己的詞性與中文（pron.js 讀 data-pos／data-zh）
       const mic = b.nextElementSibling; // pron.js 若已經補了 🎙，改成練習這個片語
       if (mic && mic.classList.contains('pr-mic')) { mic.dataset.pt = h.say; try { prRefreshBadges(); } catch (e) {} }
     }

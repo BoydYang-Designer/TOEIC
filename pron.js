@@ -418,6 +418,25 @@ function prFilesPanel() { // 詳解頁底部補上「📦 資料」面板（整�
 })();
 
 /* ---------- 練習視窗 ---------- */
+/* ---------- 同字不同音（to present／the present…）：詞性由前面的小字決定，中文取這個詞性的意思（先找目前這篇，再找其他篇） ---------- */
+function prHetInfo(text) { // → { pos, zh }；不是這種片語就回傳空字串
+  const none = { pos: '', zh: '' };
+  try {
+    const q = /^(to|the|a|an|very)\s+(\S+)$/.exec(prNorm(text)); if (!q) return none;
+    const pos = q[1] === 'to' ? 'v.' : q[1] === 'very' ? 'adj.' : 'n.', word = q[2];
+    let now = null; try { now = find(cur.w, cur.d); } catch (e) {}
+    for (const x of [now, ...prArts()]) {
+      if (!x) continue;
+      for (const e of [...(x.extra_vocab || []), ...(x.vocab || [])]) {
+        if (!e || prNorm(e.lemma || e.text || e.word) !== word) continue;
+        const hit = [e, ...(e.pos_uses || []), ...(e.senses || [])].find(o => o && o.pos === pos && o.zh);
+        if (hit) return { pos, zh: hit.zh };
+      }
+    }
+    return { pos, zh: '' };
+  } catch (e) { return none; }
+}
+
 function prOpen(text, src, seg) {
   try { if (typeof dnSelClear === 'function') dnSelClear(); } catch (e) {} // 換一句：清掉上一句的選取與入庫列
   prKeepTouch(); prKeepLog('開視窗');
@@ -425,6 +444,8 @@ function prOpen(text, src, seg) {
   if (PR.ex === 'play') prExFinish(true);
   try { spStop(); } catch (e) {} try { skStopAll(); } catch (e) {}
   Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, st: 'idle', final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false });
+  const hi = src && src.dataset && src.dataset.het ? prHetInfo(text) : { pos: '', zh: '' };
+  PR.pos = hi.pos; if (!PR.zh) PR.zh = hi.zh;
   let ov = document.getElementById('pron-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'pron-ov'; document.body.appendChild(ov); }
   prRender();
@@ -753,6 +774,24 @@ function prNav(dir) { // dir＝-1 上一句／+1 下一句；已經是頭尾就�
   try { dnToast(dir < 0 ? '已經是第一句' : '已經是最後一句'); } catch (e) {}
 }
 
+/* ---------- 單字本身的詞性：單字卡／詳解標題的 🎙（🔊 帶 data-vq）用這一筆詳解自己的 pos，不去合併其他文章的詞性 ---------- */
+function prOwnPos(src, text) {
+  try {
+    let ds = src && src.dataset; if (!ds || ds.het) return ''; // 同字不同音（the present…）照原本的判斷
+    if (ds.vq == null) { // 同一頁其他位置的同一個字：原本會列出多個詞性時，改用這頁標題／單字卡那一筆
+      if (!prPosOf(text, PR.zh || prZhOf(text), false).includes(' / ')) return '';
+      const h = [...document.querySelectorAll('#main button[data-vq]')].find(b => prNorm(b.dataset.w || b.dataset.t) === prNorm(text));
+      if (!h) return '';
+      ds = h.dataset;
+    }
+    const x = dnArt(ds.vq); if (!x) return '';
+    const v = ds.vw ? { word: ds.vw } : (x.vocab && x.vocab[+ds.vi]); if (!v) return '';
+    if (prNorm(v.word) !== prNorm(text)) return '';
+    const ex = dnFindExtraAny(x, v.word);
+    return (ex && ex.pos) || v.pos || '';
+  } catch (e) { return ''; }
+}
+
 function prRender() {
   const ov = document.getElementById('pron-ov'); if (!ov) return;
   const nv = prNavInfo();
@@ -783,7 +822,7 @@ function prRender() {
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
-      ${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z)}</p>`; })()}
+      ${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z)}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
       <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>
         <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
