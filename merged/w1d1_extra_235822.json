@@ -1,0 +1,75 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "in attendance",
+      "type": "phrase",
+      "zh": "出席的、在場的",
+      "en": "present at an event or meeting",
+      "en_zh": "出現在某個活動或會議上",
+      "ctx_zh": "出席的；在場的",
+      "note": "文章寫到 “Please confirm your attendance by replying to this e-mail no later than Friday.” 是要求大家確認出席；in attendance 則常用在正式報導或通知，說明誰有到場，語氣比 present 更正式。",
+      "pattern": "N + be in attendance / those in attendance",
+      "grammar_note": "in attendance 是固定片語，中間不加 the 或其他字：\n✓ Ms. Chen was in attendance.\n✗ Ms. Chen was in the attendance.（不能加 the）\n\n放在名詞後面修飾時，常用 those in attendance；後面接活動要用 at：\n✓ Those in attendance received a handout.\n✓ Many guests were in attendance at the meeting.\n✗ Many guests were in attendance the meeting.（活動前要加 at）",
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "All department heads were in attendance at the quarterly meeting.",
+          "zh": "所有部門主管都出席了季會。"
+        },
+        {
+          "tag": "活動",
+          "en": "Over two hundred guests were in attendance at the opening dinner.",
+          "zh": "兩百多位賓客出席了開幕晚宴。"
+        },
+        {
+          "tag": "通知",
+          "en": "The names of those in attendance will be listed in the minutes.",
+          "zh": "出席者的姓名會列在會議紀錄中。"
+        }
+      ],
+      "similar": [
+        {
+          "word": "present",
+          "ipa": "/ˈprezənt/",
+          "diff": "present 較口語，常放 be 後；in attendance 較正式。",
+          "zh": "在場的、出席的",
+          "example": {
+            "en": "Only five members were present when the meeting started.",
+            "zh": "會議開始時只有五位成員在場。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "word": "attend",
+          "ipa": "/əˈtend/",
+          "diff": "attend 是及物動詞，後面直接接活動，不加介系詞。",
+          "zh": "出席、參加",
+          "example": {
+            "en": "Please attend the safety training on Thursday afternoon.",
+            "zh": "請在星期四下午參加安全訓練。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "absent",
+          "ipa": "/ˈæbsənt/",
+          "diff": "absent 是「缺席的」，和 in attendance 意思相反。",
+          "zh": "缺席的",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Two staff members were absent because of the heavy rain.",
+            "zh": "兩位員工因為大雨而缺席。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "cefr": "C1"
+    }
+  ]
+}
