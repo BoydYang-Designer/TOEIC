@@ -670,11 +670,11 @@ function skLogInfo() {
   return ['UA: ' + navigator.userAgent, 'secure=' + window.isSecureContext + ' standalone=' + !!sa + ' SR=' + !!skSR() + ' MR=' + (typeof MediaRecorder !== 'undefined') + ' mobile=' + SK_MOB + ' ios=' + SK_IOS,
     '錄音檔(spkMr)=' + (S.spkMr === 1 ? '開' : '關') + ' 等待(spkWait)=' + (typeof S.spkWait === 'number' ? S.spkWait + 'ms' : '自動') + ' 模式=' + SK.mode + (SK.inl ? '(就地)' : '') + ' 連續失敗=' + SK.fail + ' continuous=' + (S.spkCont !== 0 ? '開' : '關') + ' 辨識物件=' + (S.spkReuse === 1 ? '重用' : '每次新建') + ' 常駐麥克風=' + (skKeepOn() ? '開' : '關') + (SK.keepSt ? '(持有中)' : ''), '----'].join('\n');
 }
-const skLogText = () => skLogInfo() + '\n' + SKLOG.slice(-160).join('\n');
+const skLogText = () => skLogInfo() + '\n' + SKLOG.slice(-200).join('\n');
 function skLog(m) {
   const t = new Date(), p = (n, w) => String(n).padStart(w, '0');
   SKLOG.push(p(t.getMinutes(), 2) + ':' + p(t.getSeconds(), 2) + '.' + p(t.getMilliseconds(), 3) + ' ' + m);
-  if (SKLOG.length > 300) SKLOG.shift();
+  if (SKLOG.length > 200) SKLOG.shift();
   const el = document.getElementById('sk-log'); if (el) { el.textContent = skLogText(); el.scrollTop = el.scrollHeight; }
 }
 function skDbg() { SK.dbg = !SK.dbg; skRender(); }

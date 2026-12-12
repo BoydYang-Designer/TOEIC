@@ -736,6 +736,21 @@
       "review": true
     },
     {
+      "word": "across the board",
+      "topic": "AL",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "表示全面一體適用的抽象慣用語，無特定領域",
+      "review": false
+    },
+    {
       "word": "activate",
       "topic": "TC",
       "ctx": [
@@ -2808,6 +2823,22 @@
       "review": false
     },
     {
+      "word": "at present",
+      "topic": "TQ",
+      "ctx": [
+        "formal",
+        "exam",
+        "work"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "formal",
+      "cefr": "B1+",
+      "why": "表示目前時間點的時間副詞片語",
+      "review": false
+    },
+    {
       "word": "at the register",
       "topic": "DC",
       "ctx": [
@@ -3348,6 +3379,23 @@
       "cefr": null,
       "why": "等候的抽象正式動詞，常見於書信",
       "review": false
+    },
+    {
+      "word": "award",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "SC",
+        "BW",
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "獎項涵蓋多領域，以表揚成就的文化面為主",
+      "review": true
     },
     {
       "word": "away",
@@ -5610,6 +5658,21 @@
       "review": false
     },
     {
+      "word": "ceremony",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "典禮儀式，涉及文化與傳統活動",
+      "review": true
+    },
+    {
       "word": "certificate",
       "topic": "EC",
       "ctx": [
@@ -5672,6 +5735,22 @@
       "cefr": null,
       "why": "主持會議的職務稱謂",
       "review": false
+    },
+    {
+      "word": "chamber",
+      "topic": "PI",
+      "ctx": [
+        "formal",
+        "biz"
+      ],
+      "cross": [
+        "SP",
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "B2+",
+      "why": "議院或議事廳，亦指商會，偏政治機構",
+      "review": true
     },
     {
       "word": "charging ports",
@@ -8707,6 +8786,22 @@
       "review": false
     },
     {
+      "word": "dealt",
+      "topic": "BW",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "BO",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "deal with 處理應付，多用於職場，亦可指發牌",
+      "review": true
+    },
+    {
       "word": "debit",
       "topic": "FL",
       "ctx": [
@@ -9909,6 +10004,22 @@
       "cefr": null,
       "why": "貨物或人員的派遣發送",
       "review": false
+    },
+    {
+      "word": "display",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "work"
+      ],
+      "cross": [
+        "TC",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "商品展示陳列最典型，亦可指螢幕顯示",
+      "review": true
     },
     {
       "word": "disposal",
@@ -11947,6 +12058,20 @@
       "review": false
     },
     {
+      "word": "exhaust",
+      "topic": "HM",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "使筋疲力盡偏身體狀態，亦可指用盡資源",
+      "review": true
+    },
+    {
       "word": "exhibit",
       "topic": "BO",
       "ctx": [
@@ -11961,6 +12086,21 @@
       "cefr": "B2",
       "why": "展覽與展品",
       "review": false
+    },
+    {
+      "word": "exhibit signs of",
+      "topic": "HM",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "顯現症狀或跡象，常見於醫療與病況描述",
+      "review": true
     },
     {
       "word": "exit",
@@ -12008,6 +12148,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "描述異國風情，無特定領域",
+      "review": false
+    },
+    {
+      "word": "expansion",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "CE",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "企業擴張或擴建，最典型在商業營運",
       "review": false
     },
     {
@@ -12187,6 +12344,22 @@
       "review": true
     },
     {
+      "word": "extent",
+      "topic": "AL",
+      "ctx": [
+        "acad",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "TQ"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "表示程度與範圍的抽象名詞，無特定領域",
+      "review": false
+    },
+    {
       "word": "extinguisher",
       "topic": "SP",
       "ctx": [
@@ -12278,6 +12451,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "淡弱模糊，亦指昏厥，多義",
+      "review": true
+    },
+    {
+      "word": "fair",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "形容公平的態度與行為，偏人的品行",
       "review": true
     },
     {
@@ -13491,6 +13679,20 @@
       "reg": "formal",
       "cefr": null,
       "why": "為房屋配置家具，也指提供",
+      "review": false
+    },
+    {
+      "word": "gallery",
+      "topic": "EC",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "美術館或畫廊，屬藝術與文化場所",
       "review": false
     },
     {
@@ -15687,6 +15889,22 @@
       "cefr": null,
       "why": "描述獨立自主的特質",
       "review": false
+    },
+    {
+      "word": "index",
+      "topic": "TC",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "FL",
+        "EC"
+      ],
+      "reg": "technical",
+      "cefr": "B2",
+      "why": "資料索引最典型，亦指指數與書後索引",
+      "review": true
     },
     {
       "word": "indicate",
@@ -18989,6 +19207,21 @@
       "review": false
     },
     {
+      "word": "medal",
+      "topic": "SC",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "MD",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "運動競賽獎牌最典型，亦指軍事勳章",
+      "review": false
+    },
+    {
       "word": "media",
       "topic": "EP",
       "ctx": [
@@ -19699,6 +19932,22 @@
       "reg": "informal",
       "cefr": null,
       "why": "日常小睡",
+      "review": false
+    },
+    {
+      "word": "narcissist",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "informal"
+      ],
+      "cross": [
+        "ER",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "描述人的自戀性格特質",
       "review": false
     },
     {
@@ -20435,6 +20684,21 @@
       "cefr": null,
       "why": "費用按比例計算的帳務說法",
       "review": false
+    },
+    {
+      "word": "on board",
+      "topic": "TT",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "在交通工具上最典型，亦指加入團隊或贊同",
+      "review": true
     },
     {
       "word": "on the shelf",
@@ -23129,6 +23393,37 @@
       "review": false
     },
     {
+      "word": "present a challenge",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "biz",
+        "acad"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "構成挑戰的抽象表達，無特定領域",
+      "review": false
+    },
+    {
+      "word": "present company excepted",
+      "topic": "ER",
+      "ctx": [
+        "conv",
+        "informal"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "informal",
+      "cefr": "C2",
+      "why": "說人壞話時禮貌排除在場者的社交用語",
+      "review": false
+    },
+    {
       "word": "presenter",
       "topic": "BW",
       "ctx": [
@@ -24136,6 +24431,22 @@
       "review": false
     },
     {
+      "word": "put forward",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "在會議中提出想法計畫或推薦人選，偏職場溝通",
+      "review": true
+    },
+    {
       "word": "put it in perspective",
       "topic": "AL",
       "ctx": [
@@ -24457,6 +24768,22 @@
       "cefr": "B2+",
       "why": "集結支持，亦指股價回升，多義",
       "review": true
+    },
+    {
+      "word": "rather than",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "表示對比取捨的邏輯連接詞，無特定領域",
+      "review": false
     },
     {
       "word": "ray",
@@ -24923,6 +25250,21 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "記錄與錄製多義，無單一領域",
+      "review": true
+    },
+    {
+      "word": "recovery",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "最典型是病後恢復，也可指經濟復甦或找回物品",
       "review": true
     },
     {
@@ -26987,6 +27329,21 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "新產品或系統全面推出",
+      "review": false
+    },
+    {
+      "word": "room and board",
+      "topic": "DC",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "TT",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "食宿費用，屬生活與住宿消費面",
       "review": false
     },
     {
@@ -31940,6 +32297,20 @@
       "review": false
     },
     {
+      "word": "tummy time",
+      "topic": "HM",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "嬰兒發展與育兒保健用語，屬照護範疇",
+      "review": true
+    },
+    {
       "word": "tuna",
       "topic": "DC",
       "ctx": [
@@ -33167,6 +33538,21 @@
       "review": true
     },
     {
+      "word": "vote",
+      "topic": "PI",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "投票與表決，屬選舉與政治情境",
+      "review": false
+    },
+    {
       "word": "voucher",
       "topic": "DC",
       "ctx": [
@@ -33480,6 +33866,21 @@
       "reg": "neutral",
       "cefr": null,
       "why": "重量屬度量，也與體重健康相關",
+      "review": false
+    },
+    {
+      "word": "welcome",
+      "topic": "ER",
+      "ctx": [
+        "conv",
+        "informal"
+      ],
+      "cross": [
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "歡迎的招呼與社交互動，日常會話常用",
       "review": false
     },
     {
