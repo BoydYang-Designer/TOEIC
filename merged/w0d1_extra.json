@@ -1,0 +1,402 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "vote",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/voʊt/",
+      "pos": "v./n.",
+      "zh": "v. 投票；n. 表決、一票",
+      "en": "v. to show your choice in a group, often by raising a hand or marking a paper; n. the act of voting, or one person's choice",
+      "note": "多益常出現在董事會、會議與員工票選的情境，可當動詞也可當名詞。後面接的介系詞決定語意：vote on 是「就某事表決」，vote for／against 是表明支持或反對。",
+      "grammar_note": "vote 後面的介系詞決定意思，不能亂換：\n✓ vote on the merger（就合併案進行表決，結果還沒定）\n✓ vote for the merger（投票支持合併案）\n✓ vote against the merger（投票反對合併案）\n✗ vote to the merger（介系詞用錯，要用 on／for／against）\n\nvote 後面表示「投票決定做某事」要接 to + V，不接 V-ing：\n✓ The board voted to approve the budget.\n✗ The board voted approving the budget.（vote to + V，不是 vote + V-ing）\n\nvote 當名詞時，動詞用 cast 或 take，不用 make：\n✓ cast a vote／take a vote\n✗ make a vote（母語人士不這樣搭配）",
+      "forms": [
+        {
+          "w": "votes",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "票、表決（複數）",
+          "ipa": "/voʊts/",
+          "example": {
+            "en": "Seven votes were needed to pass the new proposal.",
+            "zh": "要通過新提案需要七張票。"
+          }
+        },
+        {
+          "w": "votes",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "投票",
+          "ipa": "/voʊts/",
+          "example": {
+            "en": "Each member votes once during the annual meeting.",
+            "zh": "每位成員在年會中投一次票。"
+          }
+        },
+        {
+          "w": "voted",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "投票（過去式）",
+          "ipa": "/ˈvoʊtɪd/",
+          "example": {
+            "en": "The staff voted to move the meeting to Tuesday.",
+            "zh": "員工投票決定把會議改到星期二。"
+          }
+        },
+        {
+          "w": "voting",
+          "label": "現在分詞／動名詞",
+          "pos": "v.",
+          "zh": "投票（進行中）",
+          "ipa": "/ˈvoʊtɪŋ/",
+          "example": {
+            "en": "Voting will begin at nine and end at noon.",
+            "zh": "投票九點開始，中午結束。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "vote on",
+          "cefr": "B1",
+          "zh": "對某事進行表決（還沒決定立場）【正式・商業】",
+          "example": {
+            "en": "The board will vote on the merger next Monday.",
+            "zh": "董事會下週一將對合併案進行表決。"
+          }
+        },
+        {
+          "phrase": "vote for",
+          "cefr": "B1",
+          "zh": "投票支持（某人或某案）【正式・商業】",
+          "example": {
+            "en": "Most members plan to vote for the revised budget.",
+            "zh": "多數成員打算投票支持修訂後的預算。"
+          }
+        },
+        {
+          "phrase": "vote against",
+          "cefr": "B1+",
+          "zh": "投票反對（某人或某案）【正式・商業】",
+          "example": {
+            "en": "Two directors voted against the proposal to close the branch.",
+            "zh": "兩位董事投票反對關閉分公司的提案。"
+          }
+        },
+        {
+          "phrase": "cast a vote",
+          "cefr": "B2",
+          "zh": "投一票【正式】",
+          "example": {
+            "en": "Every member must cast a vote before noon on Friday.",
+            "zh": "每位成員必須在星期五中午前投票。"
+          }
+        },
+        {
+          "phrase": "take a vote",
+          "cefr": "B2",
+          "zh": "進行表決【正式・商業】",
+          "example": {
+            "en": "Let's take a vote before we end the meeting.",
+            "zh": "我們在會議結束前進行表決吧。"
+          }
+        },
+        {
+          "phrase": "put it to a vote",
+          "cefr": "B2",
+          "zh": "付諸表決【正式・商業】",
+          "example": {
+            "en": "The chair decided to put the plan to a vote.",
+            "zh": "主席決定把這個計畫付諸表決。"
+          }
+        },
+        {
+          "phrase": "majority vote",
+          "cefr": "B2",
+          "zh": "多數決【正式・商業】",
+          "example": {
+            "en": "The plan passed by a majority vote of the board.",
+            "zh": "這個計畫經董事會多數決通過。"
+          }
+        },
+        {
+          "phrase": "unanimous vote",
+          "cefr": "B2+",
+          "zh": "全體一致通過【正式・商業】",
+          "example": {
+            "en": "The committee approved the budget by a unanimous vote.",
+            "zh": "委員會以全體一致的表決通過預算。"
+          }
+        },
+        {
+          "phrase": "vote down",
+          "cefr": "B2",
+          "zh": "投票否決【正式・商業】",
+          "example": {
+            "en": "The council voted down the plan to raise parking fees.",
+            "zh": "議會投票否決了調漲停車費的計畫。"
+          }
+        },
+        {
+          "phrase": "vote of confidence",
+          "cefr": "B2+",
+          "zh": "信任投票；公開表示支持【正式・商業・非直覺：不一定真的投票，常用來比喻表示信任與支持】",
+          "example": {
+            "en": "The board gave the new CEO a strong vote of confidence.",
+            "zh": "董事會給了新任執行長強力的信任支持。"
+          }
+        },
+        {
+          "phrase": "vote in",
+          "cefr": "B2",
+          "zh": "投票選出（某人擔任職位）【正式・商業】",
+          "example": {
+            "en": "Members voted in a new treasurer at yesterday's meeting.",
+            "zh": "成員在昨天的會議中投票選出新任財務長。"
+          }
+        },
+        {
+          "phrase": "vote with your feet",
+          "cefr": "C1",
+          "zh": "用行動表態（不滿就直接離開或不買）【口語・非直覺：字面是「用腳投票」，實際是用離開、不再消費來表示反對】",
+          "example": {
+            "en": "If service stays poor, customers will vote with their feet.",
+            "zh": "如果服務一直很差，顧客就會用行動離開。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "The team will vote to choose a date for the retreat.",
+          "zh": "團隊將投票選出員旅的日期。"
+        },
+        {
+          "tag": "公司治理",
+          "en": "The vote on the merger is scheduled for Thursday morning.",
+          "zh": "合併案的表決排定在星期四早上。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please reply to this email to vote for your favorite design.",
+          "zh": "請回覆這封電子郵件，投票給你最喜歡的設計。"
+        },
+        {
+          "tag": "員工活動",
+          "en": "Employees can vote online for the best idea of the year.",
+          "zh": "員工可以在線上為年度最佳點子投票。"
+        },
+        {
+          "tag": "董事會",
+          "en": "The vote was close, so the board asked for a recount.",
+          "zh": "票數很接近，所以董事會要求重新計票。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "elect",
+          "ipa": "/ɪˈlekt/",
+          "cefr": "B2",
+          "diff": "elect 是「選出」某人擔任職位，直接接人；vote 是投票這個動作本身。",
+          "zh": "選舉、選出",
+          "kind": [
+            "meaning"
+          ],
+          "usage": "elect 是及物動詞，直接接人：elect Ms. Park；vote 要說 vote for Ms. Park。",
+          "example": {
+            "en": "Members elected Ms. Park as the new committee chair.",
+            "zh": "成員選出朴女士擔任新任委員會主席。"
+          }
+        },
+        {
+          "word": "ballot",
+          "ipa": "/ˈbælət/",
+          "cefr": "B2",
+          "diff": "ballot 是投票用的那張票或無記名投票的方式；vote 指投票的行為或一票。",
+          "zh": "選票、無記名投票",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "Please place your ballot in the box before noon today.",
+            "zh": "請在今天中午前把你的選票放進票箱。"
+          }
+        },
+        {
+          "word": "devote",
+          "ipa": "/dɪˈvoʊt/",
+          "cefr": "B2",
+          "diff": "拼法和發音都像 vote，但意思是「投入、奉獻」，和投票無關。",
+          "zh": "投入、奉獻",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "usage": "devote A to B 的 to 是介系詞，後面接名詞或 V-ing。",
+          "example": {
+            "en": "She devotes two hours each week to training new staff.",
+            "zh": "她每週花兩小時訓練新進員工。"
+          }
+        },
+        {
+          "word": "abstain",
+          "ipa": "/æbˈsteɪn/",
+          "cefr": "C1",
+          "diff": "abstain 是在表決時不投任何一邊（棄權），和投票表態相反。",
+          "zh": "棄權",
+          "kind": [
+            "antonym"
+          ],
+          "usage": "abstain 後面接 from + 名詞或 V-ing。",
+          "example": {
+            "en": "Two directors chose to abstain from the vote on pay.",
+            "zh": "兩位董事選擇在薪資表決中棄權。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "hold a vote",
+          "cefr": "B2",
+          "diff": "和 take a vote 意思相同，說法稍微更強調「舉辦」一場正式表決。",
+          "zh": "舉行表決",
+          "example": {
+            "en": "The union will hold a vote on the new contract.",
+            "zh": "工會將就新合約舉行表決。"
+          }
+        },
+        {
+          "word": "support",
+          "ipa": "/səˈpɔːrt/",
+          "cefr": "B1",
+          "diff": "support 表示支持，可以不經投票；vote for 一定是用投票表達支持。",
+          "zh": "支持",
+          "example": {
+            "en": "Most staff support the plan to start work earlier.",
+            "zh": "大部分員工支持提早上班的計畫。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "poll",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "民意調查、投票",
+          "ipa": "/poʊl/",
+          "example": {
+            "en": "A quick poll showed most staff like the new schedule.",
+            "zh": "一項快速調查顯示大多數員工喜歡新的時程。"
+          }
+        },
+        {
+          "w": "majority",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "多數",
+          "ipa": "/məˈdʒɔːrəti/",
+          "example": {
+            "en": "A majority of the board supports the merger plan.",
+            "zh": "董事會的多數成員支持合併計畫。"
+          }
+        },
+        {
+          "w": "motion",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "動議（會議中的正式提案）",
+          "ipa": "/ˈmoʊʃən/",
+          "example": {
+            "en": "Mr. Lee made a motion to extend the deadline.",
+            "zh": "李先生提出動議要延長截止日期。"
+          }
+        },
+        {
+          "w": "proposal",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "提案",
+          "ipa": "/prəˈpoʊzəl/",
+          "example": {
+            "en": "The board will review the proposal at Friday's meeting.",
+            "zh": "董事會將在星期五的會議審查這項提案。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "voter",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "投票人",
+          "ipa": "/ˈvoʊtər/",
+          "link": "vote + -er，做某事的人，像 worker、teacher、buyer",
+          "example": {
+            "en": "Every voter at the meeting received a copy of the report.",
+            "zh": "會議中每位投票人都拿到一份報告。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/voʊt/",
+          "zh": "投票",
+          "en": "to show your choice in a group by raising a hand or marking a paper",
+          "example": {
+            "en": "Please vote by Friday so we can count the results.",
+            "zh": "請在星期五前投票，我們才能計算結果。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/voʊt/",
+          "zh": "投票（行為）",
+          "en": "the act of choosing something by voting",
+          "example": {
+            "en": "The final vote will take place after lunch.",
+            "zh": "最後的投票將在午餐後進行。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/voʊt/",
+          "zh": "投票決定（做某事）",
+          "en": "to decide something as a group by voting",
+          "distinguish": "後面接 to + V，表示投票的結果是通過或決定做某事。",
+          "example": {
+            "en": "The board voted to approve the new budget on Monday.",
+            "zh": "董事會在星期一投票通過了新預算。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/voʊt/",
+          "zh": "表決（過程或結果）",
+          "en": "a formal way to decide something where each person gives a choice",
+          "distinguish": "指整場表決，常搭配 take、hold、put to。",
+          "example": {
+            "en": "A vote will be held after both sides present their ideas.",
+            "zh": "雙方說明想法後將舉行表決。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/voʊt/",
+          "zh": "一票、得票數",
+          "en": "one person's choice in a vote, or the number of choices a person gets",
+          "distinguish": "可數名詞，指單張票或票數，常說 have one vote、win the most votes。",
+          "example": {
+            "en": "The new design won with the most votes from staff.",
+            "zh": "新設計以員工最多的票數勝出。"
+          }
+        }
+      ]
+    }
+  ]
+}
