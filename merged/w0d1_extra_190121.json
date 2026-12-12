@@ -1,0 +1,237 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "stand out",
+      "type": "phrase",
+      "cefr": "B1+",
+      "zh": "突出、顯眼、脫穎而出",
+      "en": "to be easy to notice because you are different or better",
+      "note": "多益常用在求職、產品與行銷情境，說某人或某物比其他選項更醒目、更優秀。語氣正面，常和 from 或 among 連用。",
+      "pattern": "N + stand out + from / among + N",
+      "grammar_note": "stand out 是不及物片語動詞，後面不直接接受詞，也沒有被動：\n✓ Her résumé stood out.\n✗ Her résumé was stood out.（不及物，不能用被動）\n\n比較的對象用 from 或 among，不用 than：\n✓ stand out from the other candidates\n✓ stand out among similar brands\n✗ stand out than the other candidates（不是比較級句型）",
+      "examples": [
+        { "tag": "面試", "en": "Her clear answers made her stand out from other candidates.", "zh": "她清楚的回答讓她從其他應徵者中脫穎而出。" },
+        { "tag": "行銷", "en": "We need a logo that will stand out on the shelf.", "zh": "我們需要一個在貨架上顯眼的標誌。" },
+        { "tag": "會議", "en": "Three of the proposals really stood out during today's meeting.", "zh": "今天會議中有三份提案特別突出。" },
+        { "tag": "電子郵件", "en": "Please put the deadline in bold so it stands out.", "zh": "請把截止日期用粗體標示，讓它更顯眼。" },
+        { "tag": "產品", "en": "What makes your product stand out among similar brands?", "zh": "你們的產品在同類品牌中有什麼突出之處？" }
+      ],
+      "similar": [
+        { "phrase": "catch the eye", "cefr": "B2", "diff": "強調一下子吸引目光，多指外觀或設計；stand out 也可指能力或品質突出。", "zh": "吸引目光", "example": { "en": "The bright packaging will catch the eye of young buyers.", "zh": "明亮的包裝會吸引年輕買家的目光。" } },
+        { "word": "excel", "ipa": "/ɪkˈsel/", "cefr": "B2", "diff": "指在某方面表現特別好，後面常接 at 或 in；stand out 是與別人相比很醒目。", "zh": "表現優異", "example": { "en": "Our team excels at solving customer problems quickly.", "zh": "我們的團隊擅長快速解決客戶問題。" } }
+      ],
+      "confusable": [
+        { "word": "outstanding", "ipa": "/ˌaʊtˈstændɪŋ/", "cefr": "B2", "diff": "形容詞，「傑出的」，和 stand out 同字根；在帳務上也可指「未付清的」。", "zh": "傑出的；未付清的", "kind": ["root"], "usage": "stand out 是動詞片語，outstanding 是形容詞：✓ an outstanding result。", "example": { "en": "Ms. Park received an award for outstanding sales results.", "zh": "朴小姐因傑出的銷售成績獲獎。" } },
+        { "phrase": "stand for", "cefr": "B1", "diff": "拼法接近，但意思是「代表、象徵」，不是「突出」。", "zh": "代表、象徵", "kind": ["spell"], "example": { "en": "The letters CEO stand for chief executive officer.", "zh": "CEO 這幾個字母代表執行長。" } },
+        { "phrase": "blend in", "cefr": "B2", "diff": "意思相反，指融入周圍、不引人注意。", "zh": "融入、不顯眼", "kind": ["antonym"], "example": { "en": "New hires often try to blend in during their first week.", "zh": "新進員工第一週常常想要融入環境、不顯眼。" } }
+      ]
+    },
+    {
+      "text": "outdated",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˌaʊtˈdeɪtɪd/",
+      "pos": "adj.",
+      "zh": "過時的、老舊的",
+      "en": "no longer modern or useful",
+      "note": "多益常用來批評設備、軟體、資訊或政策已經不合時宜。常見句型是 be outdated 或放在名詞前面，語氣偏負面，暗示需要更新或汰換。",
+      "forms": [],
+      "collocations": [
+        { "phrase": "outdated technology", "cefr": "B2", "zh": "過時的技術【商業】", "example": { "en": "Many small firms still rely on outdated technology.", "zh": "許多小公司仍然依賴過時的技術。" } },
+        { "phrase": "outdated software", "cefr": "B2", "zh": "過時的軟體【商業・口語】", "example": { "en": "Please stop using outdated software on company laptops.", "zh": "請不要再在公司筆電上使用過時的軟體。" } },
+        { "phrase": "outdated equipment", "cefr": "B2", "zh": "老舊的設備【商業】", "example": { "en": "The factory lost money because of its outdated equipment.", "zh": "這間工廠因為設備老舊而虧損。" } },
+        { "phrase": "outdated information", "cefr": "B2", "zh": "過時的資訊【正式・商業】", "example": { "en": "The brochure still shows outdated information about our prices.", "zh": "這本手冊仍然列出過時的價格資訊。" } },
+        { "phrase": "outdated policy", "cefr": "B2", "zh": "不合時宜的政策【正式・商業】", "example": { "en": "This outdated policy no longer fits our growing business.", "zh": "這項過時的政策已不適合我們成長中的事業。" } },
+        { "phrase": "become outdated", "cefr": "B2", "zh": "變得過時【商業】", "example": { "en": "Training materials become outdated quickly in this industry.", "zh": "在這個產業裡，訓練教材很快就會過時。" } },
+        { "phrase": "look outdated", "cefr": "B2", "zh": "看起來很老舊【口語・商業】", "example": { "en": "The old logo makes our brand look outdated.", "zh": "舊的標誌讓我們的品牌看起來很老舊。" } },
+        { "phrase": "hopelessly outdated", "cefr": "C1", "zh": "完全過時、無可救藥地老舊【口語・非正式】", "example": { "en": "Our filing system is hopelessly outdated and needs replacing.", "zh": "我們的歸檔系統已經完全過時，需要更換。" } },
+        { "phrase": "behind the times", "cefr": "B2", "zh": "落伍、跟不上時代【口語・非直覺：字面是「在時間後面」，實際指想法或做法跟不上現代】", "example": { "en": "Some clients think our methods are behind the times.", "zh": "有些客戶認為我們的做法已經落伍。" } }
+      ],
+      "examples": [
+        { "tag": "IT", "en": "Our outdated software slows down the whole sales team.", "zh": "我們過時的軟體拖慢了整個業務團隊。" },
+        { "tag": "會議", "en": "The manager said our pricing policy is outdated.", "zh": "經理說我們的定價政策已經過時了。" },
+        { "tag": "採購", "en": "We plan to replace the outdated machines next quarter.", "zh": "我們計畫在下一季更換老舊的機器。" },
+        { "tag": "電子郵件", "en": "Some of the contact details in this file are outdated.", "zh": "這個檔案裡有些聯絡資料已經過時了。" },
+        { "tag": "行銷", "en": "Customers say our website is outdated and hard to use.", "zh": "顧客說我們的網站過時又難用。" }
+      ],
+      "similar": [
+        { "phrase": "out of date", "cefr": "B1", "diff": "意思幾乎相同，是三個字的說法；放在名詞前面時要寫成 out-of-date。", "zh": "過時的、過期的", "example": { "en": "Your address in our system is out of date.", "zh": "你在我們系統裡的地址已經過時了。" } },
+        { "word": "obsolete", "ipa": "/ˌɑːbsəˈliːt/", "cefr": "C1", "diff": "語氣比 outdated 更強，指已經完全沒人用、不再被生產或需要。", "zh": "已淘汰的", "example": { "en": "The old printers are obsolete, and parts are no longer made.", "zh": "舊印表機已被淘汰，零件也不再生產。" } }
+      ],
+      "confusable": [
+        { "word": "up-to-date", "ipa": "/ˌʌp tə ˈdeɪt/", "cefr": "B1+", "diff": "意思相反，指最新的、跟得上現況的。", "zh": "最新的", "kind": ["antonym"], "example": { "en": "Please keep your customer records up-to-date every week.", "zh": "請每週保持你的客戶紀錄是最新的。" } },
+        { "word": "expired", "ipa": "/ɪkˈspaɪərd/", "cefr": "B1+", "diff": "中文常都說「過期」，但 expired 是超過有效期限（證件、合約），outdated 是不再新穎或實用。", "zh": "過期的", "kind": ["zhsame"], "example": { "en": "Your contract expired last month, so please sign a new one.", "zh": "你的合約上個月已經到期，請簽一份新的。" } }
+      ],
+      "family": [
+        { "w": "update", "cefr": "B1", "pos": "v.", "zh": "更新", "ipa": "/ˌʌpˈdeɪt/", "example": { "en": "Please update the price list before noon.", "zh": "請在中午前更新價格表。" } },
+        { "w": "upgrade", "cefr": "B1+", "pos": "v.", "zh": "升級", "ipa": "/ˌʌpˈɡreɪd/", "example": { "en": "We will upgrade all office computers this summer.", "zh": "我們今年夏天會替所有辦公室電腦升級。" } },
+        { "w": "modern", "cefr": "A2+", "pos": "adj.", "zh": "現代的、新式的", "ipa": "/ˈmɑːdərn/", "example": { "en": "The company moved into a modern office downtown.", "zh": "公司搬進了市中心一間新式的辦公室。" } },
+        { "w": "replace", "cefr": "B1", "pos": "v.", "zh": "取代、更換", "ipa": "/rɪˈpleɪs/", "example": { "en": "We must replace the old copier soon.", "zh": "我們必須盡快更換舊影印機。" } }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "peace of mind",
+      "type": "phrase",
+      "cefr": "B1+",
+      "zh": "安心、心安",
+      "en": "a calm feeling because you are not worried",
+      "note": "多益常出現在保險、保固、客服與服務的廣告或說明中，強調讓客戶不用擔心。常用 give someone peace of mind 或 for peace of mind。",
+      "pattern": "give + 人 + peace of mind／for + one's + peace of mind",
+      "grammar_note": "peace of mind 是不可數名詞，前面不加 a，也不用複數：\n✓ This warranty gives customers peace of mind.\n✗ This warranty gives customers a peace of mind.（不可數，不加 a）\n\n表示「為了讓你安心」時，用 for your peace of mind，所有格要放在 for 後面：\n✓ For your peace of mind, we will confirm by phone.\n✗ For peace of your mind, we will confirm by phone.（所有格位置錯了）",
+      "examples": [
+        { "tag": "保固", "en": "A good warranty gives customers peace of mind.", "zh": "良好的保固讓客戶安心。" },
+        { "tag": "客服", "en": "Our 24-hour support team offers you peace of mind.", "zh": "我們二十四小時的客服團隊讓您安心。" },
+        { "tag": "電子郵件", "en": "For your peace of mind, we will confirm your order by phone.", "zh": "為了讓您安心，我們會以電話確認您的訂單。" },
+        { "tag": "職場", "en": "Regular safety checks give workers peace of mind on the job.", "zh": "定期的安全檢查讓員工工作時更安心。" },
+        { "tag": "財務", "en": "Saving a little each month gives me peace of mind.", "zh": "每個月存一點錢讓我心裡踏實。" }
+      ],
+      "similar": [
+        { "phrase": "a sense of security", "cefr": "B2", "diff": "強調「有保障的感覺」，比較正式；peace of mind 強調沒有煩惱、心裡平靜。", "zh": "安全感", "example": { "en": "Insurance gives small business owners a sense of security.", "zh": "保險讓小型企業主有安全感。" } },
+        { "word": "reassurance", "ipa": "/ˌriːəˈʃʊrəns/", "cefr": "B2+", "diff": "指別人說的話或做的事讓你放心，是一個動作或保證；peace of mind 是安心的狀態。", "zh": "保證、使人放心的話", "example": { "en": "The client wanted reassurance that the delivery would arrive on time.", "zh": "客戶希望得到貨物會準時送達的保證。" } }
+      ],
+      "confusable": [
+        { "phrase": "a piece of one's mind", "cefr": "B2", "diff": "peace 和 piece 發音相同；give someone a piece of your mind 是「直接痛罵」，意思完全不同。", "zh": "（直率的）責罵", "kind": ["sound", "spell"], "example": { "en": "After the delay, she gave the supplier a piece of her mind.", "zh": "因為延誤，她把供應商狠狠罵了一頓。" } },
+        { "phrase": "peace and quiet", "cefr": "B1+", "diff": "指環境安靜、不被打擾；peace of mind 指內心不擔心。", "zh": "寧靜、清靜", "kind": ["meaning"], "example": { "en": "I need some peace and quiet to finish this report.", "zh": "我需要一些清靜才能完成這份報告。" } }
+      ]
+    },
+    {
+      "text": "composure",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/kəmˈpoʊʒər/",
+      "pos": "n.",
+      "zh": "沉著、鎮定",
+      "en": "a calm state of mind, especially when things are difficult",
+      "note": "在商務情境常用來稱讚某人在壓力、客訴或危機中保持冷靜。最常見的搭配是 keep、lose、regain one's composure。",
+      "grammar_note": "composure 是不可數名詞，不加 a、不用複數，通常搭配所有格：\n✓ He lost his composure.\n✗ He lost a composure.（不可數，不加 a）\n\n動詞 compose 加反身代名詞時才是「使自己冷靜」：\n✓ She took a breath to compose herself.\n✗ She took a breath to composure herself.（composure 是名詞，不能當動詞）",
+      "forms": [],
+      "collocations": [
+        { "phrase": "keep one's composure", "cefr": "C1", "zh": "保持鎮定（也可用 maintain）【正式・商業】", "example": { "en": "Try to maintain your composure during difficult negotiations.", "zh": "在困難的談判中，請盡量保持鎮定。" } },
+        { "phrase": "lose one's composure", "cefr": "C1", "zh": "失去鎮定、失態【正式・商業】", "example": { "en": "Mr. Lee lost his composure when the server crashed.", "zh": "伺服器當機時，李先生失去了鎮定。" } },
+        { "phrase": "regain one's composure", "cefr": "C1", "zh": "恢復鎮定【正式】", "example": { "en": "After a short break, Anna quickly regained her composure.", "zh": "短暫休息後，安娜很快恢復了鎮定。" } },
+        { "phrase": "remarkable composure", "cefr": "C1", "zh": "令人佩服的沉著【正式】", "example": { "en": "The new manager handled the crisis with remarkable composure.", "zh": "新任經理以令人佩服的沉著處理這場危機。" } },
+        { "phrase": "composure under pressure", "cefr": "C1", "zh": "壓力下的沉著【正式・商業】", "example": { "en": "Good leaders show composure under pressure.", "zh": "好的領導者在壓力下仍能保持沉著。" } },
+        { "phrase": "with composure", "cefr": "C1", "zh": "沉著地、鎮定地【正式】", "example": { "en": "He answered the reporter's questions with composure.", "zh": "他沉著地回答記者的提問。" } },
+        { "phrase": "compose oneself", "cefr": "C1", "zh": "使自己冷靜下來【正式・非直覺：compose 在這裡不是「組成」或「寫」，而是「使平靜」】", "example": { "en": "Please take a moment to compose yourself before the call.", "zh": "通話前請花點時間讓自己冷靜下來。" } }
+      ],
+      "examples": [
+        { "tag": "客訴", "en": "The agent kept her composure while the customer shouted.", "zh": "客戶大聲吼叫時，客服人員仍保持鎮定。" },
+        { "tag": "會議", "en": "He lost his composure when the client rejected the plan.", "zh": "客戶拒絕這個計畫時，他失態了。" },
+        { "tag": "簡報", "en": "She regained her composure and finished the presentation.", "zh": "她恢復鎮定，並完成了簡報。" },
+        { "tag": "面試", "en": "The candidate showed great composure under tough questions.", "zh": "這位應徵者面對刁鑽的問題時表現得非常沉著。" }
+      ],
+      "similar": [
+        { "word": "calmness", "ipa": "/ˈkɑːmnəs/", "cefr": "B2", "diff": "較口語、較一般，指平靜的狀態；composure 強調在困難時控制住情緒。", "zh": "平靜", "example": { "en": "Her calmness helped the whole team stay focused.", "zh": "她的平靜讓整個團隊保持專注。" } },
+        { "word": "poise", "ipa": "/pɔɪz/", "cefr": "C1", "diff": "除了冷靜，還帶有優雅、自信的感覺，常形容演講或社交場合。", "zh": "沉穩自信的儀態", "example": { "en": "The speaker's poise impressed everyone in the room.", "zh": "講者沉穩的儀態讓在場所有人印象深刻。" } }
+      ],
+      "confusable": [
+        { "word": "exposure", "ipa": "/ɪkˈspoʊʒər/", "cefr": "B2", "diff": "字尾 -posure 發音相同，但意思是「曝光、接觸」。", "zh": "曝光、接觸", "kind": ["sound"], "example": { "en": "Our brand needs more exposure in overseas markets.", "zh": "我們的品牌需要在海外市場有更多曝光。" } },
+        { "word": "composition", "ipa": "/ˌkɑːmpəˈzɪʃən/", "cefr": "B2", "diff": "和 composure 同字根 compose，但指「組成、構成」或「作品」，不是「鎮定」。", "zh": "組成、構成", "kind": ["root"], "example": { "en": "The composition of the committee changed this year.", "zh": "委員會的組成今年有所改變。" } },
+        { "word": "panic", "ipa": "/ˈpænɪk/", "cefr": "B1+", "diff": "意思相反，指突然驚慌失措、失去冷靜。", "zh": "驚慌", "kind": ["antonym"], "example": { "en": "Don't panic if the file is missing; we have a backup.", "zh": "檔案不見也別慌，我們有備份。" } }
+      ],
+      "family": [
+        { "w": "calm", "cefr": "A2+", "pos": "adj.", "zh": "冷靜的", "ipa": "/kɑːm/", "example": { "en": "Please stay calm and follow the safety instructions.", "zh": "請保持冷靜並依照安全指示行動。" } },
+        { "w": "self-control", "cefr": "B2", "pos": "n.", "zh": "自制力", "ipa": "/ˌself kənˈtroʊl/", "example": { "en": "Self-control helps you avoid sending angry emails.", "zh": "自制力能幫你避免寄出憤怒的電子郵件。" } },
+        { "w": "pressure", "cefr": "B1", "pos": "n.", "zh": "壓力", "ipa": "/ˈpreʃər/", "example": { "en": "The team works well under pressure.", "zh": "這個團隊在壓力下表現良好。" } }
+      ],
+      "derived": [
+        { "w": "compose", "cefr": "B2", "pos": "v.", "zh": "組成；撰寫；使鎮定", "ipa": "/kəmˈpoʊz/", "link": "composure 的詞幹；compose + -ure（名詞字尾，像 pleasure、failure），把「使平靜」變成「平靜的狀態」", "example": { "en": "Please take a minute to compose a clear reply.", "zh": "請花一分鐘寫一封清楚的回覆。" } },
+        { "w": "composed", "cefr": "B2+", "pos": "adj.", "zh": "沉著的", "ipa": "/kəmˈpoʊzd/", "link": "compose + -ed，「被弄得平靜的」，也就是沉著的，像 relaxed、excited", "example": { "en": "She stayed composed throughout the interview.", "zh": "整場面試她都保持沉著。" } }
+      ],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "bold",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/boʊld/",
+      "pos": "adj.",
+      "zh": "大膽的；醒目的；粗體的",
+      "en": "not afraid to take risks, or strong and easy to see",
+      "note": "多益常見於形容決策、計畫、宣稱「大膽」，也用在設計與排版，指鮮明的顏色或粗體字。語氣多半正面，暗示有膽量、有魄力。",
+      "grammar_note": "bold 後面接 enough to V，不是 to enough：\n✓ She was bold enough to ask for a raise.\n✗ She was bold to enough ask for a raise.（enough 要放在形容詞後面）\n\nIt is bold of + 人 + to V：\n✓ It was bold of him to cut prices in half.\n✗ It was bold for him to cut prices in half.（評價人的性格用 of）\n\n標示粗體用 in bold，不加冠詞：\n✓ The date is in bold.\n✗ The date is in a bold.",
+      "forms": [
+        { "w": "bolder", "label": "比較級", "pos": "adj.", "zh": "更大膽的", "ipa": "/ˈboʊldər/", "example": { "en": "A bolder marketing plan could double our online sales.", "zh": "更大膽的行銷計畫可能讓我們的線上銷售加倍。" } },
+        { "w": "boldest", "label": "最高級", "pos": "adj.", "zh": "最大膽的", "ipa": "/ˈboʊldɪst/", "example": { "en": "This is the boldest design our team has ever made.", "zh": "這是我們團隊做過最大膽的設計。" } }
+      ],
+      "collocations": [
+        { "phrase": "a bold move", "cefr": "B2", "zh": "大膽的舉動【口語・商業】", "example": { "en": "Opening three stores at once was a bold move.", "zh": "一次開三家分店是大膽的舉動。" } },
+        { "phrase": "a bold step", "cefr": "B2", "zh": "大膽的一步【商業】", "example": { "en": "Cutting prices was a bold step for the company.", "zh": "降價對公司來說是大膽的一步。" } },
+        { "phrase": "a bold statement", "cefr": "B2", "zh": "大膽的說法、斷言【口語・商業】", "example": { "en": "The CEO made a bold statement about next year's sales.", "zh": "執行長對明年的銷售做出了大膽的宣告。" } },
+        { "phrase": "bold vision", "cefr": "B2", "zh": "大膽的願景【正式・商業】", "example": { "en": "Our director has a bold vision for the company.", "zh": "我們的主管對公司有大膽的願景。" } },
+        { "phrase": "bold colors", "cefr": "B2", "zh": "鮮明的顏色【口語・商業】", "example": { "en": "The brand's bold colors stand out in every store.", "zh": "這個品牌鮮明的顏色在每間店裡都很顯眼。" } },
+        { "phrase": "bold enough to", "cefr": "B2", "zh": "有膽量去做…【口語・商業】", "example": { "en": "Few employees are bold enough to question the boss.", "zh": "很少員工有膽量質疑老闆。" } },
+        { "phrase": "in bold", "cefr": "B2", "zh": "以粗體字（標示）【商業】", "example": { "en": "Important dates are printed in bold on the invoice.", "zh": "重要日期在發票上以粗體印出。" } },
+        { "phrase": "be so bold as to", "cefr": "C1", "zh": "冒昧地…、斗膽…【正式・非直覺：字面是「大膽到…」，實際是客氣地說「請容我冒昧提出」】", "example": { "en": "May I be so bold as to suggest another plan?", "zh": "請容我冒昧提出另一個計畫好嗎？" } },
+        { "phrase": "bold as brass", "cefr": "C2", "zh": "厚臉皮、毫不客氣地【口語・非直覺：brass 是黃銅，這裡比喻毫不害羞、理直氣壯，常帶貶義，多見於英式英語】", "example": { "en": "He walked into the meeting bold as brass, uninvited.", "zh": "他沒被邀請，卻厚著臉皮走進會議室。" } },
+        { "phrase": "Fortune favors the bold.", "cefr": "C1", "zh": "好運眷顧勇者。【口語・非直覺：fortune 是運氣，不是財富，指敢冒險的人更容易成功】", "example": { "en": "Fortune favors the bold, so let's launch the new line.", "zh": "好運眷顧勇者，我們就推出新產品線吧。" } }
+      ],
+      "examples": [
+        { "tag": "決策", "en": "The board made a bold decision to enter the Asian market.", "zh": "董事會做了進軍亞洲市場的大膽決定。" },
+        { "tag": "設計", "en": "The poster uses bold colors to attract young customers.", "zh": "這張海報用鮮明的色彩吸引年輕顧客。" },
+        { "tag": "廣告", "en": "The ad makes a bold claim about battery life.", "zh": "這則廣告對電池續航力做出大膽的宣稱。" },
+        { "tag": "談判", "en": "He was bold enough to ask for a higher salary.", "zh": "他有膽量要求更高的薪水。" },
+        { "tag": "市場", "en": "Bold moves are risky, but they can pay off.", "zh": "大膽的舉動有風險，但可能有回報。" }
+      ],
+      "similar": [
+        { "word": "brave", "ipa": "/breɪv/", "cefr": "B1", "diff": "指面對危險或困難時有勇氣；bold 在商業上更常指敢冒險、有魄力。", "zh": "勇敢的", "example": { "en": "It was brave of her to report the problem.", "zh": "她勇敢地回報了這個問題。" } },
+        { "word": "daring", "ipa": "/ˈderɪŋ/", "cefr": "B2", "diff": "和 bold 很接近，更強調敢嘗試新奇、有風險的做法。", "zh": "大膽創新的", "example": { "en": "The designer showed a daring new line of bags.", "zh": "這位設計師展出一系列大膽創新的包款。" } },
+        { "word": "striking", "ipa": "/ˈstraɪkɪŋ/", "cefr": "B2", "diff": "只用在外觀或印象上很醒目，不能表示「有膽量」。", "zh": "引人注目的", "example": { "en": "The new store has a striking glass front.", "zh": "新店有引人注目的玻璃外觀。" } }
+      ],
+      "confusable": [
+        { "word": "bald", "ipa": "/bɔːld/", "cefr": "B2", "diff": "拼法和發音都接近，但意思是「禿頭的」。", "zh": "禿頭的", "kind": ["spell", "sound"], "example": { "en": "The bald man at the front desk will help you.", "zh": "櫃檯那位禿頭的先生會協助你。" } },
+        { "word": "cautious", "ipa": "/ˈkɔːʃəs/", "cefr": "B1+", "diff": "意思相反，指小心、不願冒險。", "zh": "謹慎的", "kind": ["antonym"], "example": { "en": "Investors are cautious about the new market.", "zh": "投資人對這個新市場持謹慎態度。" } },
+        { "word": "reckless", "ipa": "/ˈrekləs/", "cefr": "B2+", "diff": "意思接近但帶貶義，指不顧後果的魯莽；bold 通常是正面的。", "zh": "魯莽的", "kind": ["meaning"], "example": { "en": "Reckless spending nearly closed the company last year.", "zh": "魯莽的花費去年差點讓公司倒閉。" } }
+      ],
+      "family": [
+        { "w": "risk", "cefr": "B1", "pos": "n.", "zh": "風險", "ipa": "/rɪsk/", "example": { "en": "Every new project carries some risk.", "zh": "每個新專案都有一些風險。" } },
+        { "w": "courage", "cefr": "B2", "pos": "n.", "zh": "勇氣", "ipa": "/ˈkɜːrɪdʒ/", "example": { "en": "It takes courage to admit a mistake.", "zh": "承認錯誤需要勇氣。" } },
+        { "w": "ambitious", "cefr": "B2", "pos": "adj.", "zh": "有野心的", "ipa": "/æmˈbɪʃəs/", "example": { "en": "The team set an ambitious goal for the year.", "zh": "團隊為今年訂下了有野心的目標。" } }
+      ],
+      "derived": [
+        { "w": "boldly", "cefr": "B2", "pos": "adv.", "zh": "大膽地", "ipa": "/ˈboʊldli/", "link": "bold + -ly，形容詞變副詞，像 quickly、clearly", "example": { "en": "The company boldly entered a new market last year.", "zh": "這家公司去年大膽進入了新市場。" } },
+        { "w": "boldness", "cefr": "B2+", "pos": "n.", "zh": "大膽、膽量", "ipa": "/ˈboʊldnəs/", "link": "bold + -ness，變成名詞，像 kindness、darkness", "example": { "en": "Her boldness in negotiations earned the team a better deal.", "zh": "她在談判中的膽量為團隊爭取到更好的條件。" } },
+        { "w": "embolden", "cefr": "C1", "pos": "v.", "zh": "使有膽量、鼓舞", "ipa": "/ɪmˈboʊldən/", "link": "em-（使）+ bold + -en（使成為），像 strengthen、widen", "example": { "en": "Early success emboldened the team to try new ideas.", "zh": "早期的成功鼓舞團隊嘗試新點子。" } }
+      ],
+      "pos_uses": [
+        { "pos": "adj.", "ipa": "/boʊld/", "zh": "大膽的、醒目的", "en": "not afraid to take risks, or strong and easy to see", "example": { "en": "The company needs bold ideas to survive this year.", "zh": "公司今年需要大膽的點子才能生存。" } },
+        { "pos": "n.", "ipa": "/boʊld/", "zh": "粗體字", "en": "thick, dark letters used to make words stand out", "example": { "en": "Use bold for headings and italics for notes.", "zh": "標題用粗體，備註用斜體。" } }
+      ],
+      "senses": [
+        { "pos": "adj.", "ipa": "/boʊld/", "zh": "大膽的、有魄力的", "en": "willing to take risks and try new things", "distinguish": "後面接 decision、move、plan 等抽象名詞時，通常是這個意思。", "example": { "en": "She gave a bold presentation that challenged the old strategy.", "zh": "她做了一場挑戰舊策略的大膽簡報。" } },
+        { "pos": "adj.", "ipa": "/boʊld/", "zh": "醒目的、鮮明的", "en": "very clear and easy to see", "distinguish": "後面接 colors、letters、design 等外觀名詞時，指視覺上鮮明。", "example": { "en": "The package has bold red letters that catch your eye.", "zh": "這個包裝有吸引目光的鮮紅大字。" } },
+        { "pos": "adj.", "ipa": "/boʊld/", "zh": "粗體的", "en": "printed with thick, dark lines", "distinguish": "後面接 type、font、text 等排版用語時，指粗體字。", "example": { "en": "Section titles appear in bold type on every page.", "zh": "每一頁的章節標題都以粗體印出。" } }
+      ]
+    },
+    {
+      "text": "go unnoticed",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "沒被注意到、未被察覺",
+      "en": "to not be seen or noticed by anyone",
+      "note": "多益常用在錯誤、變化或努力沒被發現的情境。否定形 not go unnoticed 很常見，表示「有被看見、受到肯定」。",
+      "pattern": "N + go unnoticed (by + 人)",
+      "grammar_note": "go 在這裡是連綴動詞，後面接形容詞 unnoticed，不是副詞，也不用被動：\n✓ The error went unnoticed.\n✗ The error was gone unnoticed.（go 沒有這種被動用法）\n✗ The error went unnoticeably.（要用形容詞 unnoticed）\n\n說明「誰沒注意到」時，用 by，不用 from：\n✓ The problem went unnoticed by the team.\n✗ The problem went unnoticed from the team.",
+      "examples": [
+        { "tag": "報告", "en": "The error in the report went unnoticed for two weeks.", "zh": "報告裡的錯誤兩個星期都沒被發現。" },
+        { "tag": "績效", "en": "Your hard work during the project did not go unnoticed.", "zh": "你在專案期間的努力沒有被忽視。" },
+        { "tag": "市場", "en": "Small changes in customer habits can go unnoticed at first.", "zh": "顧客習慣的小改變一開始可能不會被注意到。" },
+        { "tag": "財務", "en": "Late payments rarely go unnoticed by the finance department.", "zh": "財務部門很少會漏看延遲付款。" }
+      ],
+      "similar": [
+        { "phrase": "escape notice", "cefr": "C1", "diff": "意思相近，語氣更正式，常用在文章或書面報告。", "zh": "未被注意到", "example": { "en": "A small mistake can escape notice in a long contract.", "zh": "冗長的合約裡，小錯誤可能不被注意到。" } },
+        { "phrase": "go undetected", "cefr": "C1", "diff": "強調沒被「偵測、發現」，多用在錯誤、詐欺或問題；go unnoticed 較一般。", "zh": "未被偵測到", "example": { "en": "The software bug went undetected during all testing.", "zh": "這個軟體錯誤在所有測試中都沒被發現。" } }
+      ],
+      "confusable": [
+        { "phrase": "get noticed", "cefr": "B1+", "diff": "意思相反，指引起注意、被看見。", "zh": "被注意到", "kind": ["antonym"], "example": { "en": "We need a bold ad to get noticed by young buyers.", "zh": "我們需要大膽的廣告來吸引年輕買家的注意。" } },
+        { "word": "unnoticeable", "ipa": "/ʌnˈnoʊtɪsəbəl/", "cefr": "B2+", "diff": "和 unnoticed 同字根，但指「很難被看出來的」，描述事物本身的特性。", "zh": "不明顯的", "kind": ["root"], "usage": "unnoticed 說的是「實際上沒有人注意到」，unnoticeable 說的是「本來就很難被注意到」。", "example": { "en": "The scratch on the screen is almost unnoticeable.", "zh": "螢幕上的刮痕幾乎看不出來。" } }
+      ]
+    }
+  ]
+}
