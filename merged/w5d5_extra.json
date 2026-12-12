@@ -1,0 +1,59 @@
+{
+  "week": 5,
+  "day": 5,
+  "extra_vocab": [
+    {
+      "text": "campaign",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/kæmˈpeɪn/",
+      "pos": "n.",
+      "zh": "（宣傳）活動",
+      "en": "a planned set of actions to reach a goal, such as selling or raising money",
+      "ctx_zh": "主旨：社區圖書館活動指引",
+      "note": "在這封信裡，campaign 出現在主旨中，指以圖書館為訴求的公益行銷活動；Guidelines for the ... Campaign 表示這封信是客服在活動期間的應對指引。",
+      "grammar_note": "campaign 當動詞時通常是不及物，用 campaign for／against + N（為／反對…而發起活動）。",
+      "forms": [
+        { "w": "campaigns", "label": "複數／第三人稱單數", "pos": "n.", "zh": "活動（複數）；發起活動", "ipa": "/kæmˈpeɪnz/", "example": { "en": "We are running two campaigns at the same time this spring.", "zh": "今年春天我們同時在執行兩項活動。" } },
+        { "w": "campaigned", "label": "過去式／過去分詞", "pos": "v.", "zh": "發起活動", "ipa": "/kæmˈpeɪnd/", "example": { "en": "Several employees campaigned for a shorter workweek last year.", "zh": "去年有幾位員工發起活動，爭取縮短每週工時。" } },
+        { "w": "campaigning", "label": "現在分詞", "pos": "v.", "zh": "發起活動中", "ipa": "/kæmˈpeɪnɪŋ/", "example": { "en": "The organization has been campaigning for cleaner public parks since January.", "zh": "這個組織自一月起就一直在發起活動，爭取更乾淨的公園。" } }
+      ],
+      "collocations": [
+        { "phrase": "launch a campaign", "cefr": "B2", "zh": "發起活動", "example": { "en": "The company will launch a campaign to promote its new app.", "zh": "公司將發起一項活動來推廣它的新應用程式。" } },
+        { "phrase": "advertising campaign", "cefr": "B1+", "zh": "廣告活動", "example": { "en": "That advertising campaign increased online sales by twenty percent.", "zh": "那次廣告活動使線上銷售成長了百分之二十。" } },
+        { "phrase": "marketing campaign", "cefr": "B1+", "zh": "行銷活動", "example": { "en": "Our marketing campaign targets young professionals in major cities.", "zh": "我們的行銷活動鎖定大城市的年輕上班族。" } },
+        { "phrase": "run a campaign", "cefr": "B2", "zh": "執行活動", "example": { "en": "Her agency has run a campaign for three different clients.", "zh": "她的公司已為三家不同的客戶執行過活動。" } }
+      ],
+      "examples": [
+        { "tag": "行銷", "en": "Our social media campaign reached over one million people.", "zh": "我們的社群媒體活動觸及超過一百萬人。" },
+        { "tag": "會議", "en": "The campaign's main goal is to raise awareness of recycling.", "zh": "這項活動的主要目標是提高大眾對回收的認識。" },
+        { "tag": "電子郵件", "en": "We must finish all campaign materials before the launch date.", "zh": "我們必須在上市日之前完成所有活動素材。" }
+      ],
+      "confusable": [
+        { "word": "campus", "ipa": "/ˈkæmpəs/", "cefr": "B1+", "diff": "campus 是「校園、園區」，拼法開頭很像 campaign，但意思無關。", "zh": "校園、園區", "kind": ["spell"], "example": { "en": "The company campus has a new parking lot for visitors.", "zh": "公司園區新增了一個訪客停車場。" } },
+        { "word": "champagne", "ipa": "/ʃæmˈpeɪn/", "cefr": "B2", "diff": "champagne 是「香檳」，字尾 -paign／-pagne 發音都是 /peɪn/，聽起來和 campaign 很像，但意思無關。", "zh": "香檳", "kind": ["sound", "spell"], "example": { "en": "The team opened champagne after the campaign reached its goal.", "zh": "活動達成目標後，團隊開了香檳慶祝。" } }
+      ],
+      "similar": [
+        { "word": "drive", "ipa": "/draɪv/", "cefr": "B1+", "diff": "drive 常指為特定目標（如募款、招募）發起的集中行動，通常比 campaign 短、規模較小。", "zh": "（集中的）募集活動", "example": { "en": "The office is holding a food drive for the local shelter.", "zh": "辦公室正為當地收容所舉辦食物募集活動。" } },
+        { "word": "promotion", "ipa": "/prəˈmoʊʃən/", "cefr": "B1+", "diff": "promotion 多指促銷活動（折扣、贈品）；campaign 是更完整、更長期的整體規劃。", "zh": "促銷（活動）", "example": { "en": "The store is running a special promotion on all bottles.", "zh": "這家店正在對所有瓶子做特別促銷。" } },
+        { "word": "initiative", "ipa": "/ɪˈnɪʃətɪv/", "cefr": "B2+", "diff": "initiative 指為解決問題或達成目標而推動的新計畫，不一定是對外宣傳；campaign 通常強調對大眾的宣傳。", "zh": "（新）倡議、計畫", "example": { "en": "The company launched a new initiative to support local schools.", "zh": "公司推出一項新計畫來支持當地學校。" } }
+      ],
+      "family": [
+        { "w": "slogan", "cefr": "B2", "pos": "n.", "zh": "口號、標語", "ipa": "/ˈsloʊɡən/", "example": { "en": "The campaign slogan is short and easy to remember.", "zh": "這次活動的口號簡短又好記。" } },
+        { "w": "audience", "cefr": "B1+", "pos": "n.", "zh": "目標受眾", "ipa": "/ˈɔːdiəns/", "example": { "en": "Our target audience is parents of young children.", "zh": "我們的目標受眾是幼童的父母。" } },
+        { "w": "brand", "cefr": "B1", "pos": "n.", "zh": "品牌", "ipa": "/brænd/", "example": { "en": "The campaign helped improve the image of our brand.", "zh": "這次活動有助於提升我們的品牌形象。" } }
+      ],
+      "derived": [
+        { "w": "campaigner", "cefr": "B2+", "ipa": "/kæmˈpeɪnɚ/", "pos": "n.", "zh": "發起活動的人、倡議者", "link": "campaign + -er，做這件事的人，像 worker、manager", "example": { "en": "The campaigner spoke to local business owners about the library project.", "zh": "這位倡議者向當地企業主介紹圖書館計畫。" } }
+      ],
+      "pos_uses": [
+        { "pos": "n.", "ipa": "/kæmˈpeɪn/", "zh": "（宣傳）活動", "en": "a planned set of actions to sell something or reach a goal", "in_passage": true, "example": { "en": "The new advertising campaign will start on the first of March.", "zh": "新的廣告活動將在三月一日開始。" } },
+        { "pos": "v.", "ipa": "/kæmˈpeɪn/", "zh": "發起活動、倡議", "en": "to take part in planned actions to support or stop something", "example": { "en": "Local groups campaign for better public transportation downtown.", "zh": "當地團體發起活動，爭取市中心更好的大眾運輸。" } }
+      ],
+      "senses": [
+        { "pos": "n.", "ipa": "/kæmˈpeɪn/", "zh": "宣傳或行銷活動", "en": "a planned set of actions to sell something or reach a goal", "in_passage": true, "example": { "en": "The campaign raised thousands of dollars for the library.", "zh": "這項活動為圖書館募得數千美元。" } },
+        { "pos": "n.", "ipa": "/kæmˈpeɪn/", "zh": "競選活動", "en": "the work done to win an election", "distinguish": "看到 election、mayor、vote 等字，就是競選活動。", "example": { "en": "The mayor's campaign focused on jobs and housing.", "zh": "市長的競選活動著重在就業與住房。" } }
+      ]
+    }
+  ]
+}

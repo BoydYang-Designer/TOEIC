@@ -1,0 +1,250 @@
+{
+  "week": 1,
+  "day": 17,
+  "extra_vocab": [
+    {
+      "text": "detail",
+      "type": "word",
+      "ipa": "/ˈdiːteɪl/",
+      "pos": "n.",
+      "zh": "細節",
+      "en": "one small fact or part of something",
+      "ctx_zh": "現在，讓我們更詳細地看看 Nimble。",
+      "note": "\"Now, let's look at Nimble in more detail.\" 中，in more detail 是「更詳細地」。簡報者用這句從整體介紹轉進 Nimble 的細部說明，是簡報常用的過場句。",
+      "grammar_note": "detail 當「細節」是可數名詞；「更詳細地」說 in more detail，不加 s，也不寫成 in more details。\n\ndetail 當動詞是及物動詞，直接接受詞；要說明「說給誰聽」時，母語人士通常改用 explain／tell，不太用 detail ... to + 人：\n✓ The report details every cost.\n✓ She explained the plan to the team.\n✗ She detailed the plan to the team.（不太自然，說給誰聽時改用 explain）",
+      "forms": [
+        {
+          "w": "details",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "細節、詳細資料",
+          "ipa": "/ˈdiːteɪlz/",
+          "example": {
+            "en": "Please send me the details of the meeting by email.",
+            "zh": "請用電子郵件把會議的詳細資訊寄給我。"
+          }
+        },
+        {
+          "w": "details",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "詳細說明",
+          "ipa": "/dɪˈteɪlz/",
+          "example": {
+            "en": "The report details every cost of the new project.",
+            "zh": "這份報告詳細列出新專案的每一項費用。"
+          }
+        },
+        {
+          "w": "detailed",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "詳細說明了",
+          "ipa": "/dɪˈteɪld/",
+          "example": {
+            "en": "The manager detailed the new plan in Monday's meeting.",
+            "zh": "經理在星期一的會議中詳細說明了新計畫。"
+          }
+        },
+        {
+          "w": "detailed",
+          "label": "形容詞",
+          "pos": "adj.",
+          "zh": "詳細的",
+          "ipa": "/dɪˈteɪld/",
+          "example": {
+            "en": "Please give us a detailed report by Friday afternoon.",
+            "zh": "請在星期五下午之前給我們一份詳細的報告。"
+          }
+        },
+        {
+          "w": "detailing",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在詳細說明",
+          "ipa": "/dɪˈteɪlɪŋ/",
+          "example": {
+            "en": "She is detailing the budget in the next slide.",
+            "zh": "她正在下一張投影片裡詳細說明預算。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "in detail",
+          "zh": "詳細地【正式・商業】",
+          "example": {
+            "en": "We will discuss the budget in detail at the next meeting.",
+            "zh": "我們會在下次會議中詳細討論預算。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "attention to detail",
+          "zh": "注重細節【商業】",
+          "example": {
+            "en": "This job needs strong attention to detail and good organization.",
+            "zh": "這份工作需要很注重細節，而且要有條理。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "for more details",
+          "zh": "想知道更多詳情【商業】",
+          "example": {
+            "en": "For more details, please visit our website or call us.",
+            "zh": "如需更多詳情，請上我們的網站或來電洽詢。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "go into detail",
+          "zh": "詳細說明【口語・商業】",
+          "example": {
+            "en": "I do not have time to go into detail today.",
+            "zh": "我今天沒有時間詳細說明。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "採購",
+          "en": "The invoice shows every detail of the order, including prices.",
+          "zh": "這張請款單列出訂單的每個細節，包括價格。"
+        },
+        {
+          "tag": "合約",
+          "en": "She noticed a small detail that others missed in the contract.",
+          "zh": "她注意到合約中其他人漏掉的一個小細節。"
+        },
+        {
+          "tag": "簡報",
+          "en": "Now, let's look at the sales numbers in more detail.",
+          "zh": "現在，讓我們更仔細地看一下銷售數字。"
+        },
+        {
+          "tag": "出差",
+          "en": "Check every detail of your flight before you leave.",
+          "zh": "出發之前，請確認你航班的每個細節。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "retail",
+          "ipa": "/ˈriːteɪl/",
+          "diff": "retail 是零售；detail 是細節，兩字結尾都是 -tail，但意思無關。",
+          "zh": "零售",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "Our company sells products through both retail stores and online.",
+            "zh": "我們公司透過零售店和網路兩種管道銷售產品。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "word": "detain",
+          "ipa": "/dɪˈteɪn/",
+          "diff": "detain 是耽擱、扣留；detail 是細節，拼法只差最後一個字母。",
+          "zh": "耽擱、扣留",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "I was detained at the office by a late call.",
+            "zh": "我被一通很晚的電話耽擱在辦公室。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "family": [
+        {
+          "w": "information",
+          "pos": "n.",
+          "zh": "資訊",
+          "ipa": "/ˌɪnfɚˈmeɪʃn/",
+          "example": {
+            "en": "Please check the information on this form before you sign.",
+            "zh": "簽名之前，請先確認這張表格上的資訊。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "point",
+          "pos": "n.",
+          "zh": "要點",
+          "ipa": "/pɔɪnt/",
+          "example": {
+            "en": "That is a good point for the next meeting.",
+            "zh": "那是下次會議的好重點。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "feature",
+          "pos": "n.",
+          "zh": "特色、功能",
+          "ipa": "/ˈfiːtʃɚ/",
+          "example": {
+            "en": "The best feature of this phone is its battery.",
+            "zh": "這支手機最棒的特色是它的電池。"
+          },
+          "cefr": "B1+"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈdiːteɪl/",
+          "zh": "細節",
+          "en": "one small fact or part of something",
+          "in_passage": true,
+          "example": {
+            "en": "The contract has several important details about payment dates.",
+            "zh": "這份合約有幾個關於付款日期的重要細節。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/dɪˈteɪl/",
+          "zh": "詳細說明",
+          "en": "to give all the small facts about something",
+          "example": {
+            "en": "Please detail your travel costs in the expense report.",
+            "zh": "請在費用報告裡詳細列出你的差旅費用。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈdiːteɪl/",
+          "zh": "細節、細部",
+          "en": "one small fact or part of something",
+          "in_passage": true,
+          "example": {
+            "en": "The designer checked every detail before the final meeting.",
+            "zh": "設計師在最後一次會議之前檢查了每個細節。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈdiːteɪl/",
+          "zh": "詳細資料（常用複數）",
+          "en": "facts or information about something",
+          "distinguish": "和 for more、give、send 搭配的 details，指的是一整份資訊，而不是單一小地方。",
+          "example": {
+            "en": "Our email gives all the details about the new price list.",
+            "zh": "我們的電子郵件提供了新價目表的所有詳細資料。"
+          }
+        }
+      ],
+      "cefr": "B1"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾�
          詳解項目的檔名（不含文章 id，詳解搬到別篇或文章被刪都不會變孤兒；舊的 {文章id}-… 檔名請先用 migrate_vocab_names.py 轉換）：
           ‧ 跟著單字：{單字slug}{後綴}.mp3；‧ 跟著句子內容：入庫的整句與「所在句」＝{句子slug}.mp3（無後綴，同一句只錄一次）
           詳解項目的檔名後綴：（無）整句或所在句、_e 例句、_cp／_c 搭配與其例句、_f 屈折變化的字、_fx 屈折變化的例句、_m／_mx 相關字與例句、_cf 易混淆例句（易混淆的字本身走共用庫 words/）、
-          _sm／_sx 近義片語與例句、_en／_en2 英文解說、_pr 句子的同義改寫、_kw 句中值得注意的字、_d 衍生字、_pw／_p 多詞性的單字與例句、_hp／_hs 同字不同音（名詞／動詞念法不同）的專屬發音、_sw／_s 多義的單字與例句、_pe 多詞性每個詞性的英文解說、_se 多義每個意思的英文解說
+          _sm／_sx 近義片語與例句、_en／_en2 英文解說、_pr 句子的同義改寫、_kw 句中值得注意的字、_d 衍生字、_pw／_p 多詞性的單字與例句、_hp／_hs／_hf 同字不同音（名詞／動詞念法不同；多詞性／多義／屈折變化）的專屬發音、_sw／_s 多義的單字與例句、_pe 多詞性每個詞性的英文解說、_se 多義每個意思的英文解說
          網頁「＋」追加的例句：用法底下的 extra_examples 檔名是「原例句後綴＋x＋第幾句」，例如 surcharge_p1x2.mp3（多詞性第 1 筆的第 2 句追加句）、
          _c{k}x{j} 搭配、_fx{k}x{j} 屈折變化、_mx{k}x{j} 相關字、_sx{k}x{j} 近義、_s{k}x{j} 多義；examples／paraphrase 直接接在陣列後面，沿用 _e{k}／_pr{k}
          ※ 單字類（單字本身、原形、屈折變化、同字族、相關字、搭配片語、多詞性／多義的單字）改放共用庫
@@ -57,7 +57,8 @@ Azure 設定：金鑰與區域只從 Windows 環境變數讀取（絕不寫進�
   setx SPEECH_KEY "你的金鑰"      setx SPEECH_REGION "eastasia"（小寫、無空格），設定後重開終端機／重新登入
   python auto-speech.py --check-azure   檢查金鑰、區域，並逐一測試每個聲音的 高→低 各級是否可用（只合成幾個字元），告訴你實際會用到哪一級
 
-參數：--cli 強制使用文字模式（沒有 tkinter 時會自動使用）；--dry 只列清單不產生；--manifest 只重建 daily 的 vocab/index.json。
+參數：--cli 強制使用文字模式（沒有 tkinter 時會自動使用）；--dry 只列清單不產生；--manifest 只重建 daily 的 vocab/index.json；
+  --clean-orphans（舊名 --clean-deep）把 vocab/ 裡現在沒有任何詳解用到的孤兒 mp3 移到 audio-backup/orphans/（視窗按鈕「清理孤兒音檔」）。
 
 文字紀錄：voices-log.json 也記每個 mp3 念的文字與檔案大小。文稿改過的檔會自動列入補錄清單（↻）；手動覆蓋的檔下次執行時自動更新紀錄。
   舊檔沒有文字紀錄：確定現有 mp3 都正確時執行一次 python auto-speech.py daily --stamp --dry 建立基準（要在下一次 json_merge.py 之前）。
@@ -168,7 +169,7 @@ MAKE_KEYWORDS = True          # 句子詳解的「句中值得注意的字」（
 MAKE_POS = True               # 多詞性（pos_uses）：每個詞性的單字發音 _pw{k}.mp3 ＋ 例句 _p{k}.mp3 ＋ 英文解說 _pe{k}.mp3
 MAKE_PHRASES = True           # 簡報常用句型（presentation_phrases[].phrase）整句 {句型slug}.mp3（放 vocab/，與網頁 speakPhrase 一致；省略號不念）
 MAKE_SENSE = True             # 多義（senses）：每個意思的單字發音 _sw{k}.mp3 ＋ 例句 _s{k}.mp3 ＋ 英文解說 _se{k}.mp3
-MAKE_HET = True               # 同字不同音（record 名詞／動詞念法不同）：pos_uses／senses 裡同一個字有 2 種以上不同音標時，每個項目另錄專屬音檔 _hp{k}／_hs{k}.mp3（念「帶詞性的小片語」：the record／to record／very alternate）；規則與網頁 hetero.js 一致
+MAKE_HET = True               # 同字不同音（record 名詞／動詞念法不同）：pos_uses／senses／forms 裡同一個字有 2 種以上不同音標（只差字尾不算）時，每個項目另錄專屬音檔 _hp{k}／_hs{k}／_hf{k}.mp3（念「帶詞性的小片語」：the record／to record／very alternate；屈折形動詞第三人稱念 she records）；規則與網頁 hetero.js 一致
 MAKE_EXTRA_EX = True          # 網頁「＋」追加的例句（各用法底下的 extra_examples）：_p{k}x{j}／_s{k}x{j}／_c{k}x{j}／_fx{k}x{j}／_mx{k}x{j}／_sx{k}x{j}.mp3
 PASSAGE_RATE = "-5%"          # 文章語速
 VOCAB_RATE = "-10%"           # 單字／句子語速（單字慢一點比較聽得清楚）
@@ -245,7 +246,7 @@ def check_text(path, text):
 def need(path, sig, rate, text=None):
     """回傳 None＝不用做；"new"＝缺檔；"redo"＝檔案在，但版本和目前設定不同（依 STATE["redo"] 決定要不要列入）。
     sig＝聲音（Part 7 多人聊天為各段聲音用 | 相連）。"""
-    if STATE.get("wanted") is not None:   # --clean-deep：記下目前所有用得到的檔
+    if STATE.get("wanted") is not None:   # --clean-orphans（舊名 --clean-deep）：記下目前所有用得到的檔
         STATE["wanted"].add(Path(path))
     if not ok_file(path):
         return "new"
@@ -753,18 +754,29 @@ def ipa_norm(s):
     return re.sub(r"[ɪəɚʌᵻ]", "ə", s)   # 弱母音視為同一個：/ˈestəmət/ 與 /ˈestɪmət/ 是同一種念法
 
 
-def het_say(w, pos):
+def het_say(w, pos, label=None):
     m = re.search(r"[a-z]+", str(pos or "").lower())
-    return HET_CARRIER.get(m.group(0) if m else "", "") + w
+    k = m.group(0) if m else ""
+    if k == "v" and label:   # forms：動詞第三人稱用 she presents；過去式等不會撞音，不加前綴（與 hetero.js 的 htSay 一致）
+        return ("she " if "第三人稱" in str(label) else "") + w
+    return HET_CARRIER.get(k, "") + w
+
+
+def ipa_sfx(a, b):
+    """只差字尾（revise /rɪˈvaɪz/ 與 revised /rɪˈvaɪzd/）：是不同拼法的字，不算同字不同音；與 hetero.js 的 htSfx 一致。"""
+    return a != b and ((b.startswith(a) and len(b) - len(a) <= 3) or (a.startswith(b) and len(a) - len(b) <= 3))
+
+
+HET_BLOCKS = (("pos_uses", "hp"), ("senses", "hs"), ("forms", "hf"))   # 區塊 → 檔名後綴（hetero.js：_hp／_hs／_hf）
 
 
 def het_items(e):
-    """→ {("pos_uses"|"senses", 0起算的序號): 要念的小片語}；沒有同字不同音 → {}"""
+    """→ {("pos_uses"|"senses"|"forms", 0起算的序號): 要念的小片語}；沒有同字不同音 → {}。規則與網頁 hetero.js 的 htHet 一致（改一邊要改另一邊）。"""
     out, grp = {}, {}
     if e.get("type") not in (None, "", "word"):
         return out
     base = str(e.get("lemma") or e.get("text") or "").strip()
-    for blk in ("pos_uses", "senses"):
+    for blk, _ in HET_BLOCKS:
         for i, o in enumerate(e.get(blk) or []):
             if not isinstance(o, dict) or not o.get("ipa"):
                 continue
@@ -772,10 +784,11 @@ def het_items(e):
             if w:
                 grp.setdefault(w.lower(), []).append((blk, i, w, o))
     for lst in grp.values():
-        if len({ipa_norm(o["ipa"]) for _, _, _, o in lst}) < 2:
-            continue
+        vs = list(dict.fromkeys(ipa_norm(o["ipa"]) for _, _, _, o in lst))
+        if not any(not ipa_sfx(a, b) for n, a in enumerate(vs) for b in vs[n + 1:]):
+            continue   # 沒有真正不同的念法（含只差字尾）
         for blk, i, w, o in lst:
-            out[(blk, i)] = het_say(w, o.get("pos"))
+            out[(blk, i)] = het_say(w, o.get("pos"), o.get("label"))
     return out
 
 
@@ -917,41 +930,86 @@ def save_deep_record(root: Path, files):
     (root / DEEP_REC).write_text(json.dumps(dict(files=files), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def clean_deep(root: Path, confirm, log=print):
-    """把「為深入詳解錄的、現在沒有任何地方用到」的句子 mp3 移到 audio-backup/deep/（不直接刪除）。
-    confirm(清單文字) 回傳 True 才移動。words/ 是共用單字庫，不清。"""
+MAKE_ALL_NAMES = ("MAKE_DEEP", "MAKE_CTX", "MAKE_VOCAB", "MAKE_PHRASES", "MAKE_EXAMPLES", "MAKE_COLLOC", "MAKE_FORMS", "MAKE_FAMILY",
+                  "MAKE_DERIVED", "MAKE_CONFUSABLE", "MAKE_SIMILAR", "MAKE_EN", "MAKE_PARA", "MAKE_KEYWORDS", "MAKE_POS", "MAKE_SENSE",
+                  "MAKE_HET", "MAKE_EXTRA_EX")
+
+
+def clean_orphans(root: Path, confirm, log=print):
+    """清理孤兒音檔：audio/daily/vocab/ 裡「現在 daily.json／daily-marks／word_deep.json 沒有任何地方用到」的 mp3，
+    移到 audio-backup/orphans/（不直接刪除，放錯了可以搬回來）。包含深入詳解、單字詳解（例如改成同音後不再用的 detail_hp1.mp3）等所有詳解項目。
+    不動的檔：words/（共用單字庫，其他頁面可能也在用）、舊檔名 w1d1-…（請先跑 migrate_vocab_names.py）。
+    判斷方式：跑一次 plan_daily，記下它「需要」的每個檔名（need() 會登記），不在清單裡的就是孤兒。"""
+    off = [n for n in MAKE_ALL_NAMES if not globals().get(n)]
+    if off:
+        log(f"{'、'.join(off)} 有關閉，無法確認哪些檔還在用，為了安全不清理。")
+        return
     try:
-        json.loads((root / "word_deep.json").read_text(encoding="utf-8-sig"))["items"]
+        load_daily_items(root)
     except (OSError, ValueError, KeyError, TypeError) as ex:
-        log(f"讀不到 word_deep.json，為了安全不清理：{ex}")
+        log(f"讀不到 {CFG['daily']['file']}，為了安全不清理：{ex}")
         return
-    if not (MAKE_DEEP and MAKE_CTX and MAKE_VOCAB and MAKE_PHRASES):
-        log("MAKE_DEEP／MAKE_CTX／MAKE_VOCAB／MAKE_PHRASES 有關閉，無法確認哪些檔還在用，不清理。")
-        return
+    f = root / "word_deep.json"
+    if f.is_file():
+        try:
+            json.loads(f.read_text(encoding="utf-8-sig"))["items"]
+        except (OSError, ValueError, KeyError, TypeError) as ex:
+            log(f"讀不到 word_deep.json，為了安全不清理：{ex}")
+            return
     STATE["wanted"] = set()
     try:
         plan_daily(root)
         used = {p.name for p in STATE["wanted"] if p.parent.name == "vocab"}
     finally:
         STATE["wanted"] = None
-    made, vdir = load_deep_record(root), root / VOCAB_SUB
-    old = sorted(n for n in made if n not in used and (vdir / n).is_file())
-    if not old:
-        log("深入詳解沒有可清理的舊音檔。")
+    vdir = root / VOCAB_SUB
+    if not used or not vdir.is_dir():
+        log("算不出任何還在用的詳解音檔（資料可能是空的），為了安全不清理。")
         return
-    listing = "\n".join(f"{n}　{made[n].get('text', '')[:60]}" for n in old)
+    allf = sorted(p.name for p in vdir.glob("*.mp3"))
+    legacy = [n for n in allf if re.match(r"w\d+d\d+-", n)]
+    old = [n for n in allf if n not in used and n not in legacy]
+    if legacy:
+        log(f"略過 {len(legacy)} 個舊檔名（{legacy[0]} …），請先執行 migrate_vocab_names.py。")
+    if not old:
+        log("沒有孤兒音檔。")
+        return
+    made = load_deep_record(root)
+
+    def what(n):
+        rec = STATE["log"].get(rel_key(vdir / n)) or {}
+        return str(rec.get("text") or (made.get(n) or {}).get("text") or "")[:60]
+
+    listing = "\n".join(f"{n}　{what(n)}" for n in old)
     log(listing)
-    if not confirm(f"找到 {len(old)} 個舊音檔：\n\n{listing[:1500]}\n\n移到 audio-backup/deep/ 嗎？"):
+    warn = "\n⚠ 超過一半的檔都被判成孤兒，請先確認 daily.json 是不是最新、完整的。\n" if len(old) > max(20, len(allf) // 2) else ""
+    try:
+        (root / "orphans-list.txt").write_text(listing, encoding="utf-8")   # 完整清單另存，確認視窗只放前幾個（清單太長會把按鈕擠出螢幕）
+    except OSError:
+        pass
+    lines = listing.split("\n")
+    head = "\n".join(lines[:12]) + (f"\n…（還有 {len(lines) - 12} 個，完整清單在記錄區與 orphans-list.txt）" if len(lines) > 12 else "")
+    if not confirm(f"找到 {len(old)} 個孤兒音檔（vocab/ 共 {len(allf)} 個）：\n{warn}\n{head}\n\n移到 audio-backup/orphans/ 嗎？"):
         log("沒有移動任何檔案。")
         return
-    dest = root / "audio-backup" / "deep"
+    dest = root / "audio-backup" / "orphans"
     dest.mkdir(parents=True, exist_ok=True)
     for n in old:
-        (vdir / n).replace(dest / n)
+        target = dest / n
+        if target.exists():   # 備份裡已有同名檔：加時間戳，不覆蓋
+            target = dest / f"{Path(n).stem}-{int(time.time())}.mp3"
+        (vdir / n).replace(target)
         made.pop(n, None)
+        if STATE["log"].pop(rel_key(vdir / n), None) is not None:
+            STATE["dirty"] += 1
     save_deep_record(root, made)
+    if STATE["dirty"]:
+        save_log(root)
     write_manifest(root, log)
     log(f"已移動 {len(old)} 個檔到 {dest}")
+
+
+clean_deep = clean_orphans   # 舊名稱（--clean-deep、舊版視窗按鈕）沿用
 
 
 def plan_daily(root: Path):
@@ -1077,9 +1135,10 @@ def plan_daily(root: Path):
                         want.append((f"{base}_{esuf}{k}.mp3", en.strip()))
                     if isinstance(o.get("en"), str) and o["en"].strip():   # 每個詞性／意思的英文解說：檔名 _pe{k}／_se{k}，與 notes.js 詳解頁意思卡、詞性區、多義區的 🔊 一致
                         want.append((f"{base}_{'pe' if key == 'pos_uses' else 'se'}{k}.mp3", o["en"].strip()))
-            if MAKE_HET and e["type"] == "word":   # 同字不同音：每個詞性／意思各錄一個「帶詞性的小片語」，檔名 {字}_hp{k}（pos_uses 第 k 筆）／{字}_hs{k}（senses 第 k 筆），與網頁 hetero.js 的 🔊 一致
+            if MAKE_HET and e["type"] == "word":   # 同字不同音：每個詞性／意思／屈折形各錄一個「帶詞性的小片語」，檔名 {字}_hp{k}（pos_uses 第 k 筆）／{字}_hs{k}（senses）／{字}_hf{k}（forms），與網頁 hetero.js 的 🔊 一致
+                hsuf = dict(HET_BLOCKS)
                 for (hk, hi), say in het_items(e).items():
-                    want.append((f"{base}_{'hp' if hk == 'pos_uses' else 'hs'}{hi + 1}.mp3", say))
+                    want.append((f"{base}_{hsuf[hk]}{hi + 1}.mp3", say))
             if MAKE_EXTRA_EX:   # 網頁「＋」追加的例句：每個用法底下的 extra_examples，檔名 {字}_{原例句後綴}{第幾筆}x{第幾句}.mp3（只會接在最後面，既有編號不位移）
                 for fld, esuf in (("collocations", "c"), ("forms", "fx"), ("family", "mx"), ("similar", "sx"), ("derived", "dx"), ("pos_uses", "p"), ("senses", "s")):
                     for k, o in enumerate(e.get(fld) or [], 1):
@@ -2516,7 +2575,7 @@ def run_gui(root: Path, spec: Spec):
     ttk.Button(act, text="執行 Scan總表與音檔.py", command=lambda: run_scan(root, log)).pack(side="right")
     if spec.daily:
         ttk.Button(act, text="重建 vocab/index.json", command=lambda: write_manifest(root, log)).pack(side="right", padx=4)
-        ttk.Button(act, text="清理深入詳解舊音檔", command=lambda: clean_deep(root, lambda m: messagebox.askyesno("清理舊音檔", m), log)).pack(side="right", padx=4)
+        ttk.Button(act, text="清理孤兒音檔", command=lambda: log("執行中，請等這一輪做完再清理。") if S["running"] else clean_orphans(root, lambda m: messagebox.askyesno("清理孤兒音檔", m), log)).pack(side="right", padx=4)
 
     REDO_CHOICES = ["只補缺的檔", "補缺 ＋ 聲音／語速和目前設定不同的檔", "補缺 ＋ 不同的檔 ＋ 沒有紀錄的舊檔"]
     redo_var = tk.StringVar(value=REDO_CHOICES[STATE["redo"]])
@@ -2775,7 +2834,7 @@ def main():
             print("用法：python auto-speech.py [part1|part2|part3|part4|part5|part6|part7|daily] [--cli] [--dry] [--manifest] [--azure|--edge|--kokoro]")
             return
         spec = SPECS[key]
-    elif "--manifest" in flags or "--clean-deep" in flags:
+    elif "--manifest" in flags or "--clean-orphans" in flags or "--clean-deep" in flags:
         spec = SPECS["daily"]
 
     root = find_root(spec)
@@ -2787,8 +2846,8 @@ def main():
     if "--manifest" in flags:
         write_manifest(root)
         return
-    if "--clean-deep" in flags:
-        clean_deep(root, lambda m: input(m + " (y/N) ").strip().lower() == "y")
+    if "--clean-orphans" in flags or "--clean-deep" in flags:
+        clean_orphans(root, lambda m: input(m + " (y/N) ").strip().lower() == "y")
         return
 
     want_cli = "--cli" in flags or "--dry" in flags
