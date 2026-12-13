@@ -667,7 +667,7 @@ function skgBarH() { // 固定在上方的導讀區：開關永遠在；開啟�
 const SKLOG = [];
 function skLogInfo() {
   const sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-  return ['UA: ' + navigator.userAgent, 'secure=' + window.isSecureContext + ' standalone=' + !!sa + ' SR=' + !!skSR() + ' MR=' + (typeof MediaRecorder !== 'undefined') + ' mobile=' + SK_MOB + ' ios=' + SK_IOS,
+  return ['版本=外接麥克風-3', 'UA: ' + navigator.userAgent, 'secure=' + window.isSecureContext + ' standalone=' + !!sa + ' SR=' + !!skSR() + ' MR=' + (typeof MediaRecorder !== 'undefined') + ' mobile=' + SK_MOB + ' ios=' + SK_IOS,
     '錄音檔(spkMr)=' + (S.spkMr === 1 ? '開' : '關') + ' 等待(spkWait)=' + (typeof S.spkWait === 'number' ? S.spkWait + 'ms' : '自動') + ' 模式=' + SK.mode + (SK.inl ? '(就地)' : '') + ' 連續失敗=' + SK.fail + ' continuous=' + (S.spkCont !== 0 ? '開' : '關') + ' 辨識物件=' + (S.spkReuse === 1 ? '重用' : '每次新建') + ' 常駐麥克風=' + (skKeepOn() ? '開' : '關') + (SK.keepSt ? '(持有中)' : ''), '----'].join('\n');
 }
 const skLogText = () => skLogInfo() + '\n' + SKLOG.slice(-200).join('\n');
