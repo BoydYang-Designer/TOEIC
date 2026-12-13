@@ -836,12 +836,35 @@ async function skMicInfo(st) {
     skLog('可用輸入裝置=' + (ds.filter(d => d.kind === 'audioinput').map(d => d.label || '(無名稱)').join('｜') || '(無)'));
   } catch (e) { skLog('讀取麥克風資訊失敗 ' + (e && e.message)); }
 }
+/* 取麥克風：有外接（USB／Lightning）麥克風就指定用它。iPhone 只給 {audio:true} 時可能仍拿內建麥克風；藍牙耳機的名稱不符合，不會被指定。
+   S.spkExt = 0 可關閉。指定失敗就沿用系統給的那支。 */
+const SK_EXT_MIC = /usb|lightning/i;
+async function skExtId() {
+  try {
+    const d = (await navigator.mediaDevices.enumerateDevices()).find(x => x.kind === 'audioinput' && x.deviceId && SK_EXT_MIC.test(x.label));
+    return d ? d.deviceId : '';
+  } catch (e) { return ''; }
+}
+async function skGetMic() {
+  const md = navigator.mediaDevices, ext = id => md.getUserMedia({ audio: { deviceId: { exact: id } } });
+  if (S.spkExt === 0) return md.getUserMedia({ audio: true });
+  let id = await skExtId(); // 還沒授權前拿不到裝置名稱，這時會是空的
+  if (id) { try { return await ext(id); } catch (e) { skLog('指定外接麥克風失敗 ' + (e && e.name) + ' ' + (e && e.message)); } }
+  const st = await md.getUserMedia({ audio: true });
+  id = await skExtId();
+  const t = st.getAudioTracks()[0];
+  if (!id || (t && SK_EXT_MIC.test(t.label))) return st;
+  try {
+    const st2 = await ext(id); // 先拿到新的，再關舊的
+    st.getTracks().forEach(x => x.stop()); skLog('已改用外接麥克風'); return st2;
+  } catch (e) { skLog('改用外接麥克風失敗 ' + (e && e.name) + ' ' + (e && e.message)); return st; }
+}
 async function skKeepGet() {
   const k = SK.keepSt, t0 = k && k.getAudioTracks()[0];
   if (t0 && t0.readyState === 'live' && !t0.muted) { k.getAudioTracks().forEach(t => { t.enabled = true; }); return k; } // 播放時只是暫時靜音（enabled=false），錄音前恢復
   if (k) skLog('常駐麥克風 失效（readyState=' + (t0 && t0.readyState) + ' muted=' + (t0 && t0.muted) + '），重新取得');
   skKeepFree();
-  const st = await navigator.mediaDevices.getUserMedia({ audio: true }); SK.keepSt = st;
+  const st = await skGetMic(); SK.keepSt = st;
   skMicInfo(st);
   const t = st.getAudioTracks()[0];
   skLog('常駐麥克風 取得 readyState=' + (t && t.readyState) + ' muted=' + (t && t.muted));
@@ -910,7 +933,7 @@ async function skMediaStart(tk) {
   let stream;
   try {
     if (keep) stream = await skKeepGet();
-    else { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); skMicInfo(stream); skLog('getUserMedia 成功 track=' + (stream.getAudioTracks()[0] || {}).readyState + ' muted=' + (stream.getAudioTracks()[0] || {}).muted); }
+    else { stream = await skGetMic(); skMicInfo(stream); skLog('getUserMedia 成功 track=' + (stream.getAudioTracks()[0] || {}).readyState + ' muted=' + (stream.getAudioTracks()[0] || {}).muted); }
   } catch (e) {
     skLog('getUserMedia 失敗 ' + (e && e.name) + ' ' + (e && e.message));
     SK.err = e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '取不到麥克風（可能被別的 App 佔用）。請按下方「🔧 重置麥克風」，再錄一次。';
