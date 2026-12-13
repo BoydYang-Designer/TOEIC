@@ -667,7 +667,7 @@ function skgBarH() { // 固定在上方的導讀區：開關永遠在；開啟�
 const SKLOG = [];
 function skLogInfo() {
   const sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-  return ['版本=外接麥克風-3', 'UA: ' + navigator.userAgent, 'secure=' + window.isSecureContext + ' standalone=' + !!sa + ' SR=' + !!skSR() + ' MR=' + (typeof MediaRecorder !== 'undefined') + ' mobile=' + SK_MOB + ' ios=' + SK_IOS,
+  return ['UA: ' + navigator.userAgent, 'secure=' + window.isSecureContext + ' standalone=' + !!sa + ' SR=' + !!skSR() + ' MR=' + (typeof MediaRecorder !== 'undefined') + ' mobile=' + SK_MOB + ' ios=' + SK_IOS,
     '錄音檔(spkMr)=' + (S.spkMr === 1 ? '開' : '關') + ' 等待(spkWait)=' + (typeof S.spkWait === 'number' ? S.spkWait + 'ms' : '自動') + ' 模式=' + SK.mode + (SK.inl ? '(就地)' : '') + ' 連續失敗=' + SK.fail + ' continuous=' + (S.spkCont !== 0 ? '開' : '關') + ' 辨識物件=' + (S.spkReuse === 1 ? '重用' : '每次新建') + ' 常駐麥克風=' + (skKeepOn() ? '開' : '關') + (SK.keepSt ? '(持有中)' : ''), '----'].join('\n');
 }
 const skLogText = () => skLogInfo() + '\n' + SKLOG.slice(-200).join('\n');
@@ -694,8 +694,7 @@ function skLogH() {
     <div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">兩次錄音間隔（測試用）</span>${wb(0)}${wb(350)}${wb(700)}${wb(1200)}</div>
     <div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">continuous</span><button onclick="skCont(1)" class="${skSeg(S.spkCont !== 0)} !py-1">開</button><button onclick="skCont(0)" class="${skSeg(S.spkCont === 0)} !py-1">關</button><span class="text-slate-500 ml-2">辨識物件</span><button onclick="skReuse(0)" class="${skSeg(S.spkReuse !== 1)} !py-1">每次新建</button><button onclick="skReuse(1)" class="${skSeg(S.spkReuse === 1)} !py-1">重用</button></div>
     <div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">常駐麥克風</span><button onclick="skKeepSet(1)" class="${skSeg(skKeepOn())} !py-1">開</button><button onclick="skKeepSet(0)" class="${skSeg(!skKeepOn())} !py-1">關</button><span class="text-slate-400">開＝整個練習頁面只開一次麥克風，不關掉</span></div>
-    <pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-80 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre>
-    <button onclick="skLogCopy()" class="${skCtl} w-full mt-2">📋 複製全部紀錄</button></div>`;
+    <pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-80 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre></div>`;
 }
 const SK_MOB = SK_IOS || /Android/i.test(navigator.userAgent);
 const skUseMr = () => true; // 是否同時用 MediaRecorder 錄音檔
@@ -709,10 +708,10 @@ function skReleaseAudio() {
 }
 function skSrNew(tk, fresh) { // 建一個新的語音辨識物件（每次重啟都用新的，比重複 start 同一個穩）
   const SRc = skSR(); if (!SRc) return null;
-  const r = (fresh && S.spkReuse === 1 && SK.keep) || new SRc(); SK.srPend = true; SK.keep = r; SK.sr = r; SK.t0 = Date.now();
+  const r = (fresh && S.spkReuse === 1 && SK.keep) || new SRc(); SK.keep = r; SK.sr = r; SK.t0 = Date.now();
   r.lang = 'en-US'; r.continuous = S.spkCont !== 0; r.interimResults = true; r.maxAlternatives = 5; // 5 個候選：skScoreHeard 在「只有一個定稿片段」時各算一次取最高分
   const id = (SK.srN = (SK.srN || 0) + 1), up = () => { if (r === SK.sr) SK.everUp = true; }; // 只有 soundstart／speechstart／result 才算「真的收到聲音」；audiostart 只代表辨識開了，麥克風死掉時它一樣會出現
-  const ev = n => () => { if (r === SK.sr && (n === 'audiostart' || n === 'audioend')) SK.srPend = false; skLog('SR#' + id + ' ' + n + ' +' + (Date.now() - (SK.t0 || 0)) + 'ms' + (r === SK.sr ? '' : '（舊的）')); if (n === 'soundstart' || n === 'speechstart') up(); };
+  const ev = n => () => { skLog('SR#' + id + ' ' + n + ' +' + (Date.now() - (SK.t0 || 0)) + 'ms' + (r === SK.sr ? '' : '（舊的）')); if (n === 'soundstart' || n === 'speechstart') up(); };
   ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'].forEach(n => { r['on' + n] = ev(n); });
   skLog('SR#' + id + ' 建立');
   r.onresult = e => {
@@ -829,53 +828,12 @@ function skPlayPrep() {
   skKeepFree(); skAudioSession('playback');
 }
 function skKeepSet(v) { S.spkKeep = v; save(); skKeepFree(); skLog('設定 常駐麥克風=' + (v ? '開' : '關')); skRender(); }
-/* 診斷用（只寫紀錄，不改錄音行為）：實際用到的麥克風，以及系統列出的所有輸入裝置 */
-async function skMicInfo(st) {
-  try {
-    const t = st.getAudioTracks()[0]; skLog('實際使用麥克風=' + ((t && t.label) || '(無名稱)'));
-    const ds = await navigator.mediaDevices.enumerateDevices();
-    skLog('可用輸入裝置=' + (ds.filter(d => d.kind === 'audioinput').map(d => d.label || '(無名稱)').join('｜') || '(無)'));
-  } catch (e) { skLog('讀取麥克風資訊失敗 ' + (e && e.message)); }
-}
-/* 取麥克風：有外接（USB／Lightning）麥克風就指定用它。iPhone 只給 {audio:true} 時可能仍拿內建麥克風；藍牙耳機的名稱不符合，不會被指定。
-   S.spkExt = 0 可關閉。指定失敗就沿用系統給的那支。 */
-const SK_EXT_MIC = /usb|lightning/i;
-async function skExtId() {
-  try {
-    const d = (await navigator.mediaDevices.enumerateDevices()).find(x => x.kind === 'audioinput' && x.deviceId && SK_EXT_MIC.test(x.label));
-    return d ? d.deviceId : '';
-  } catch (e) { return ''; }
-}
-async function skGetMic() {
-  const md = navigator.mediaDevices, ext = id => md.getUserMedia({ audio: { deviceId: { exact: id } } });
-  if (S.spkExt === 0) return md.getUserMedia({ audio: true });
-  let id = await skExtId(); // 還沒授權前拿不到裝置名稱，這時會是空的
-  if (id) { try { return await ext(id); } catch (e) { skLog('指定外接麥克風失敗 ' + (e && e.name) + ' ' + (e && e.message)); } }
-  const st = await md.getUserMedia({ audio: true });
-  id = await skExtId();
-  const t = st.getAudioTracks()[0];
-  if (!id || (t && SK_EXT_MIC.test(t.label))) return st;
-  try {
-    const st2 = await ext(id); // 先拿到新的，再關舊的
-    st.getTracks().forEach(x => x.stop()); skLog('已改用外接麥克風'); return st2;
-  } catch (e) { skLog('改用外接麥克風失敗 ' + (e && e.name) + ' ' + (e && e.message)); return st; }
-}
-/* 外接麥克風：語音辨識啟動時 iOS 會中斷已開著的 USB 串流（track ended），所以等辨識啟動完成（最多 3 秒）再取用 */
-async function skSrReady() {
-  if (!SK.srPend) return;
-  const t0 = Date.now();
-  while (SK.srPend && Date.now() - t0 < 3000) await new Promise(r => setTimeout(r, 50));
-  await new Promise(r => setTimeout(r, 300));
-  skLog('等語音辨識啟動 ' + (Date.now() - t0) + 'ms 後取用麥克風');
-}
 async function skKeepGet() {
-  if (await skExtId()) await skSrReady();
   const k = SK.keepSt, t0 = k && k.getAudioTracks()[0];
   if (t0 && t0.readyState === 'live' && !t0.muted) { k.getAudioTracks().forEach(t => { t.enabled = true; }); return k; } // 播放時只是暫時靜音（enabled=false），錄音前恢復
   if (k) skLog('常駐麥克風 失效（readyState=' + (t0 && t0.readyState) + ' muted=' + (t0 && t0.muted) + '），重新取得');
   skKeepFree();
-  const st = await skGetMic(); SK.keepSt = st;
-  skMicInfo(st);
+  const st = await navigator.mediaDevices.getUserMedia({ audio: true }); SK.keepSt = st;
   const t = st.getAudioTracks()[0];
   skLog('常駐麥克風 取得 readyState=' + (t && t.readyState) + ' muted=' + (t && t.muted));
   if (t) { t.onended = () => { skLog('常駐麥克風 track ended'); if (SK.keepSt === st) SK.keepSt = null; }; t.onmute = () => skLog('常駐麥克風 mute'); t.onunmute = () => skLog('常駐麥克風 unmute'); }
@@ -943,7 +901,7 @@ async function skMediaStart(tk) {
   let stream;
   try {
     if (keep) stream = await skKeepGet();
-    else { stream = await skGetMic(); skMicInfo(stream); skLog('getUserMedia 成功 track=' + (stream.getAudioTracks()[0] || {}).readyState + ' muted=' + (stream.getAudioTracks()[0] || {}).muted); }
+    else { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); skLog('getUserMedia 成功 track=' + (stream.getAudioTracks()[0] || {}).readyState + ' muted=' + (stream.getAudioTracks()[0] || {}).muted); }
   } catch (e) {
     skLog('getUserMedia 失敗 ' + (e && e.name) + ' ' + (e && e.message));
     SK.err = e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '取不到麥克風（可能被別的 App 佔用）。請按下方「🔧 重置麥克風」，再錄一次。';
