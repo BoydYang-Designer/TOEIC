@@ -828,12 +828,21 @@ function skPlayPrep() {
   skKeepFree(); skAudioSession('playback');
 }
 function skKeepSet(v) { S.spkKeep = v; save(); skKeepFree(); skLog('設定 常駐麥克風=' + (v ? '開' : '關')); skRender(); }
+/* 診斷用（只寫紀錄，不改錄音行為）：實際用到的麥克風，以及系統列出的所有輸入裝置 */
+async function skMicInfo(st) {
+  try {
+    const t = st.getAudioTracks()[0]; skLog('實際使用麥克風=' + ((t && t.label) || '(無名稱)'));
+    const ds = await navigator.mediaDevices.enumerateDevices();
+    skLog('可用輸入裝置=' + (ds.filter(d => d.kind === 'audioinput').map(d => d.label || '(無名稱)').join('｜') || '(無)'));
+  } catch (e) { skLog('讀取麥克風資訊失敗 ' + (e && e.message)); }
+}
 async function skKeepGet() {
   const k = SK.keepSt, t0 = k && k.getAudioTracks()[0];
   if (t0 && t0.readyState === 'live' && !t0.muted) { k.getAudioTracks().forEach(t => { t.enabled = true; }); return k; } // 播放時只是暫時靜音（enabled=false），錄音前恢復
   if (k) skLog('常駐麥克風 失效（readyState=' + (t0 && t0.readyState) + ' muted=' + (t0 && t0.muted) + '），重新取得');
   skKeepFree();
   const st = await navigator.mediaDevices.getUserMedia({ audio: true }); SK.keepSt = st;
+  skMicInfo(st);
   const t = st.getAudioTracks()[0];
   skLog('常駐麥克風 取得 readyState=' + (t && t.readyState) + ' muted=' + (t && t.muted));
   if (t) { t.onended = () => { skLog('常駐麥克風 track ended'); if (SK.keepSt === st) SK.keepSt = null; }; t.onmute = () => skLog('常駐麥克風 mute'); t.onunmute = () => skLog('常駐麥克風 unmute'); }
@@ -901,7 +910,7 @@ async function skMediaStart(tk) {
   let stream;
   try {
     if (keep) stream = await skKeepGet();
-    else { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); skLog('getUserMedia 成功 track=' + (stream.getAudioTracks()[0] || {}).readyState + ' muted=' + (stream.getAudioTracks()[0] || {}).muted); }
+    else { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); skMicInfo(stream); skLog('getUserMedia 成功 track=' + (stream.getAudioTracks()[0] || {}).readyState + ' muted=' + (stream.getAudioTracks()[0] || {}).muted); }
   } catch (e) {
     skLog('getUserMedia 失敗 ' + (e && e.name) + ' ' + (e && e.message));
     SK.err = e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '取不到麥克風（可能被別的 App 佔用）。請按下方「🔧 重置麥克風」，再錄一次。';
