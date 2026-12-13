@@ -1735,8 +1735,8 @@ function textModeOf(x) {
   const raw = cur.pair || (en && zh) ? 'pair' : en ? 'en' : zh ? 'zh' : '';
   return { raw, eff: raw };
 }
-let TXPREF = null; // 文稿顯示偏好（英文／中文／對照／收合）：同一次使用中換篇、換週時沿用；重新整理後回到預設
-function txPrefSave() { const m = textModeOf(find(cur.w, cur.d)).raw; TXPREF = { enOpen: m === 'en' || m === 'pair', zhOpen: m === 'zh' || m === 'pair', pair: m === 'pair' }; }
+let TXPREF = (() => { try { const o = JSON.parse(localStorage.getItem('dailytxmode') || 'null'); if (o && typeof o === 'object') return { enOpen: !!o.enOpen, zhOpen: !!o.zhOpen, pair: !!o.pair }; } catch (e) {} return null; })(); // 文稿顯示偏好（英文／中文／對照／收合）：換篇、換週、重新整理後都沿用（存在這台裝置的 localStorage，鍵名 dailytxmode）
+function txPrefSave() { const m = textModeOf(find(cur.w, cur.d)).raw; TXPREF = { enOpen: m === 'en' || m === 'pair', zhOpen: m === 'zh' || m === 'pair', pair: m === 'pair' }; try { localStorage.setItem('dailytxmode', JSON.stringify(TXPREF)); } catch (e) {} }
 function setTextMode(m) { // 再點一次目前的模式＝收合
   const x = find(cur.w, cur.d), cm = textModeOf(x);
   if (m === cm.eff) m = '';
@@ -2279,7 +2279,7 @@ function ldRestore(o) { // 先把那一篇開成內文頁（返回鍵才會回�
   const x = find(o.w, o.d), t = o.det || {};
   const ok = t.kind === 'vocab' ? !!(x.vocab && x.vocab[t.i]) : t.kind === 'pp' ? !!(x.presentation_phrases && x.presentation_phrases[t.i]) : t.kind === 'extra' ? !!t.text : false;
   if (!ok) return false;
-  SEC = 'learn'; cur = { w: o.w, d: o.d, nw: o.w, view: 'day', showTranscript: false };
+  SEC = 'learn'; cur = Object.assign({ w: o.w, d: o.d, nw: o.w, view: 'day', showTranscript: false }, TXPREF || {});
   render();
   if (t.kind === 'vocab') dnOpenVocab(t.i); else if (t.kind === 'pp') dnOpenPP(t.i); else dnOpenExtra(idOf(x), t.text);
   return true;

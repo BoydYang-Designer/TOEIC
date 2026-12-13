@@ -807,7 +807,8 @@ function prRender() {
   const lbl = rec ? (long ? '🔴 錄音中…念完再點一次停止' : '🔴 請念出來…') : prep ? '⏳ 準備麥克風…' : (SK.mineRel || PR.ex === 'settle') ? '⏳ 正在關閉播放音檔…完成後即可錄音' : PR.ex === 'play' ? '🔊 範例播放中…請先按「⏹ 停止」，音檔關閉後才能錄音' : prPlaying() ? '🔊 播放錄音中…請先按「⏹ 停止回放」，音檔關閉後才能錄音' : proc ? '⏳ 辨識中…' : PR.dead ? '⚠ 麥克風被系統卡住了，請看下方說明' : '點麥克風開始（或按 P 鍵）';
   let res = '';
   if (r) {
-    if (r.none) res = '<p class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</p>';
+    if (r.recOnly) res = '<p class="text-sm">錄音完成（只錄音模式：不辨識，沒有分數）。可以按下面的「聽我的錄音」回放。</p>';
+    else if (r.none) res = '<p class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</p>';
     else res = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}</div>${prConfH(r)}
       <p class="leading-relaxed">${skWordsH(r.words)}</p>${r.pct >= 100 ? '' : skDiffH({ heard: r.heard, diff: r.diff })}`; // 100 分不顯示「你說的」對照與紅字／括號說明，有錯才出現
   }
@@ -834,6 +835,7 @@ function prRender() {
         <div class="min-w-0 flex-1"><p class="text-xs text-slate-500 leading-snug">${lbl}</p>
           <p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p></div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div></section>
       <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
+      ${skMicModeH(true)}
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
       ${dbg}
       <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
@@ -857,7 +859,7 @@ function prToggle() {
   if (PR.st !== 'idle') return;
   if (PR.ex !== '' || prPlaying() || SK.mineRel) { try { dnToast('請先按 ⏹ 停止播放，等音檔關閉後再錄音'); } catch (e) {} return; } // 播放（含關閉中）時不接著錄音
   const SRc = skSR();
-  if (!SRc) { PR.err = '此瀏覽器不支援語音辨識。'; prRender(); return; }
+  if (!SRc && skMicMode() !== 'rec') { PR.err = '此瀏覽器不支援語音辨識。'; prRender(); return; }
   prKeepLog('錄音前'); prKeepTouch();
   let freed = false;
   if (!prKeepOn() && SK.keepSt && !(typeof cur !== 'undefined' && cur.view === 'speak')) { try { skKeepFree(); freed = true; SK.lastEnd = Date.now(); } catch (e) {} }
@@ -872,18 +874,37 @@ function prToggle() {
 }
 function prGo(tk) {
   if (tk !== PR.tk || PR.st !== 'prep') return;
-  PR.st = 'rec'; PR.everUp = false; PR.stopping = false;
-  const r = prSrNew(tk, true);
-  try { r.start(); skLog('PR r.start() 成功'); prSrWatch(tk, r); }
-  catch (e) { skLog('PR r.start() 丟出 ' + (e && e.name) + ' ' + (e && e.message)); PR.sr = null; PR.st = 'idle'; PR.err = '語音辨識沒有啟動成功。請再錄一次；還是不行請把 App 從多工畫面上滑關掉再開。'; prRender(); return; }
-  prMediaStart(tk);
+  const mm = skMicMode(); // 麥克風模式（speak.js 的設定，兩邊共用）：orig＝辨識＋錄音（內建，原本做法）／sr＝只辨識（外接）／rec＝只錄音（外接）
+  if (mm === 'orig') { PR.extDev = null; prGo2(tk, mm); return; } // 原本的做法：同步開始（保留使用者手勢，iOS 需要）
+  const fail = msg => { if (tk !== PR.tk || PR.st !== 'prep') return; PR.err = msg; PR.st = 'idle'; prRender(); };
+  skExtResolve().then(async d => {
+    if (tk !== PR.tk || PR.st !== 'prep') return;
+    if (!d) { const e = skExtGet(); fail(e && e.label ? '找不到外接麥克風「' + e.label + '」：請確認接好，再按下方「切換」→「偵測」重新選一次。' : '找不到外接麥克風：請先插好，再按下方「切換」→「偵測」並選擇它。'); return; }
+    PR.extDev = d;
+    if (mm === 'sr') {
+      try { skKeepFree(); } catch (e) {} // 辨識一開，已開著的串流本來就會被系統中斷；先放掉
+      if (!(await skPrimeExt(tk, d))) { const m = SK.err; SK.err = ''; fail(m); return; }
+      if (tk !== PR.tk || PR.st !== 'prep') return;
+    }
+    prGo2(tk, mm);
+  });
+}
+function prGo2(tk, mm) {
+  PR.st = 'rec'; PR.everUp = false; PR.stopping = false; PR.mm = mm;
+  skLog('PR 開始錄音 模式=' + mm + (PR.extDev ? ' 外接=' + PR.extDev.label : ''));
+  if (mm !== 'rec') {
+    const r = prSrNew(tk, true);
+    try { r.start(); skLog('PR r.start() 成功'); prSrWatch(tk, r); }
+    catch (e) { skLog('PR r.start() 丟出 ' + (e && e.name) + ' ' + (e && e.message)); PR.sr = null; PR.st = 'idle'; PR.err = '語音辨識沒有啟動成功。請再錄一次；還是不行請把 App 從多工畫面上滑關掉再開。'; prRender(); return; }
+  }
+  if (mm !== 'sr') prMediaStart(tk); // 只辨識：完全不碰麥克風串流
   clearTimeout(PR.timer); PR.timer = setTimeout(() => { if (PR.st === 'rec' && tk === PR.tk) prStop(); }, prWc(PR.text) <= 3 ? 15000 : 60000);
   prRender();
 }
 function prSrNew(tk, fresh) { // 每次（含重啟）都建新的辨識物件，比重複 start 同一個穩
   const SRc = skSR(); if (!SRc) return null;
   const r = (fresh && S.prReuse === 1 && PR.keep) || new SRc(); r._ended = false; PR.keep = r; PR.sr = r; PR.t0 = Date.now(); // 預設每次新建（實測：重用時第 2 次就靜音）。S.prReuse=1 才重用（對照測試用）
-  r.lang = 'en-US'; r.continuous = S.spkCont !== 0; r.interimResults = true; r.maxAlternatives = 5;
+  SK.srUsed = true; r.lang = 'en-US'; r.continuous = S.spkCont !== 0; r.interimResults = true; r.maxAlternatives = 5;
   const id = (PR.srN = (PR.srN || 0) + 1), few = prWc(PR.text) <= 3;
   const ev = n => () => { skLog('PR SR#' + id + ' ' + n + ' +' + (Date.now() - PR.t0) + 'ms' + (r === PR.sr ? '' : '（舊的）')); if ((n === 'soundstart' || n === 'speechstart') && r === PR.sr) PR.everUp = true; }; // 只有 soundstart／speechstart／result 才算真的收到聲音；audiostart 只代表辨識開了
   ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'].forEach(n => { r['on' + n] = ev(n); });
@@ -953,16 +974,19 @@ async function prSrReopen(tk, n) {
 /* ---------- 同步錄下自己的聲音（只存記憶體；做法同 skMediaStart）＋ 偵測麥克風是不是全靜音 ---------- */
 async function prMediaStart(tk) {
   PR.mr = null; PR.chunks = [];
-  if (!prRecOn()) return; // 只用語音辨識（S.prRec=0）：完全不碰 getUserMedia
+  if (PR.mm === 'sr' || (PR.mm !== 'rec' && !prRecOn())) return; // 只用語音辨識（S.prRec=0 或「只辨識」模式）：完全不碰 getUserMedia；「只錄音」模式一定要錄
+  const dev = PR.mm === 'rec' && PR.extDev ? PR.extDev.deviceId : ''; // 只錄音：指定外接麥克風；其他模式不指定（原本做法）
   if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
   const keep = prKeepOn();
   let stream;
   try {
-    if (keep) stream = await skKeepGet();
-    else { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const t0 = stream.getAudioTracks()[0] || {}; skLog('PR getUserMedia 成功 track=' + t0.readyState + ' muted=' + t0.muted + ' enabled=' + t0.enabled); }
+    if (keep) stream = await skKeepGet(dev);
+    else { stream = await navigator.mediaDevices.getUserMedia(dev ? { audio: { deviceId: { exact: dev } } } : { audio: true }); const t0 = stream.getAudioTracks()[0] || {}; skLog('PR getUserMedia 成功 label=' + t0.label + ' track=' + t0.readyState + ' muted=' + t0.muted + ' enabled=' + t0.enabled); }
   } catch (e) {
     skLog('PR getUserMedia 失敗 ' + (e && e.name) + ' ' + (e && e.message));
     PR.err = e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '取不到麥克風（可能被別的 App 佔用）。請再錄一次；還是不行請把 App 從多工畫面上滑關掉再開。';
+    if (dev && e && (e.name === 'OverconstrainedError' || e.name === 'NotFoundError')) PR.err = '找不到指定的外接麥克風：請確認接好，再按下方「切換」→「偵測」重新選一次。';
+    if (PR.mm === 'rec') { const m = PR.err; prCancel(true); PR.err = m; prRender(); } // 只錄音沒有辨識可以撐著，直接結束這次
     return;
   }
   if (PR.st !== 'rec' || tk !== PR.tk) { if (!keep) stream.getTracks().forEach(t => t.stop()); return; }
@@ -1022,6 +1046,7 @@ function prStop() {
 }
 function prCancel(keepBlob) {
   const had = !!(PR.sr || PR.mr || PR.stream); if (had) SK.lastEnd = Date.now();
+  try { skPrimeFree(); } catch (e) {}
   PR.tk++; clearTimeout(PR.timer); clearTimeout(PR.wd); clearTimeout(PR.mt); PR.stopping = true;
   const r = PR.sr; PR.sr = null;
   if (r) { r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) {} }
@@ -1032,6 +1057,7 @@ function prCancel(keepBlob) {
   if (!keepBlob) prMineDrop(); // 換字、關閉視窗、切到背景：舊錄音一律刪掉
 }
 function prFinish() {
+  try { skPrimeFree(); } catch (e) {}
   const r = PR.sr; PR.sr = null; PR.srEnd = null; PR.st = 'idle'; SK.lastEnd = Date.now(); clearTimeout(PR.wd);
   if (r) { r.onresult = r.onend = r.onerror = null; if (!r._ended) { try { r.abort(); } catch (e) {} } } // 確實關掉辨識，釋放麥克風
   const m = PR.mr; PR.mr = null; PR.mrDone = null;
@@ -1041,6 +1067,7 @@ function prFinish() {
   skLog('PR 完成 heard=' + heard.length + '字 blob=' + (PR.blob ? PR.blob.size + 'B' : '無') + ' peak=' + (PR.pk || 0).toFixed(4) + ' blocks=' + PR.blk);
   if (!heard && !PR.err && PR.blk >= 6 && PR.pk <= 0.0001) { PR.res = null; prMicDead(); return; } // 還沒到 1.8 秒檢查就按了停止，但錄到的全是 0：一樣是串流死了
   // 注意：只是「沒說話／沒辨識到」不放掉常駐麥克風（speak.js 實測：放掉再重取＝全靜音）
+  if (PR.mm === 'rec') { PR.fail = 0; PR.cands = null; PR.res = PR.err ? null : { recOnly: true }; prRender(); return; } // 只錄音：沒有辨識、沒有分數，只留錄音可回放
   PR.fail = heard ? 0 : PR.fail + 1; // 沒辨識到字連續 2 次 → 畫面提醒
   // 候選：只有一段時，辨識引擎給的前幾名候選都試，取最高分（單字常聽成同音字，第二、三名才是對的）
   let c = PR.alts.length === 1 ? PR.alts[0].slice() : [PR.final], cf = PR.alts.length === 1 ? (PR.confs[0] || []).slice() : [PR.confs.length ? PR.confs.reduce((n, a, i) => { const w = Math.max(1, String((PR.alts[i] || [])[0] || '').trim().split(/\s+/).length); n.s += (typeof a[0] === 'number' ? a[0] : 0) * w; n.w += w; return n; }, { s: 0, w: 0 }) : null].map(o => o && o.w && o.s > 0 ? o.s / o.w : undefined); // cf：每個候選的辨識信心（0～1；瀏覽器沒給或只有一段以上時沒有）

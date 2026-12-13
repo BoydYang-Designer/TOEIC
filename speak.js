@@ -710,7 +710,11 @@ const skUseMr = () => skMicMode() !== 'sr'; // 是否同時用 MediaRecorder 錄
 const skLs = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
 const skMicMode = () => { const m = skLs('dailyspkmic'); return m === 'sr' || m === 'rec' ? m : 'orig'; };
 const skHoldOn = () => skLs('dailyspkhold') === '1';
-function skHoldSet(v) { skLs('dailyspkhold', v ? '1' : '0'); skLog('設定 只辨識預熱串流=' + (v ? '保持開著' : '取得後放掉')); skRender(); }
+function skHoldSet(v) { skLs('dailyspkhold', v ? '1' : '0'); skLog('設定 只辨識預熱串流=' + (v ? '保持開著' : '取得後放掉')); skMicRefresh(); }
+/* 麥克風模式卡片也會出現在詳解的發音練習視窗（pron.js），所以重畫、忙碌判斷要兩邊都管 */
+function skMicBusy() { try { if (SK.st !== 'idle') return true; if (typeof PR !== 'undefined' && PR.st !== 'idle') return true; } catch (e) {} return false; }
+function skMicRefresh() { if (document.getElementById('pron-ov') && typeof prRender === 'function') prRender(); else if (typeof cur !== 'undefined' && cur.view === 'speak') skRender(); }
+function skMicOpen(v) { SK.micOpen = !!v; skMicRefresh(); }
 function skExtGet() { try { return JSON.parse(skLs('dailyspkext') || 'null'); } catch (e) { return null; } }
 function skExtSave(d) { skLs('dailyspkext', JSON.stringify(d ? { id: d.deviceId || d.id || '', label: d.label || '' } : null)); }
 const skBuiltin = d => /iphone|ipad|ipod|built-?in|internal|內建|內置/i.test((d && d.label) || '');
@@ -742,41 +746,49 @@ async function skExtResolve() { // 找出要用的外接麥克風：先比 devic
   return d;
 }
 async function skDevScan() {
-  if (SK.st !== 'idle' || SK.devBusy) return;
-  SK.devBusy = true; SK.err = ''; skRender();
+  if (skMicBusy() || SK.devBusy) return;
+  SK.devBusy = true; SK.devErr = ''; skMicRefresh();
   try {
     SK.devs = await skDevList(true);
     skLog('偵測麥克風：' + (SK.devs.map(d => (d.label || '(無名稱)') + (skBuiltin(d) ? '[內建]' : '')).join(' | ') || '空'));
-    if (SK.devs.length && !SK.devs.some(d => d.label)) SK.err = '沒拿到麥克風名稱：請允許麥克風權限後再按「偵測」。';
-    else if (!SK.devs.length) SK.err = '偵測不到任何麥克風。';
+    if (SK.devs.length && !SK.devs.some(d => d.label)) SK.devErr = '沒拿到麥克風名稱：請允許麥克風權限後再按「偵測」。';
+    else if (!SK.devs.length) SK.devErr = '偵測不到任何麥克風。';
     else if (!skExtGet()) { const c = SK.devs.filter(d => !skBuiltin(d)); if (c.length === 1) skExtSave(c[0]); }
-  } catch (e) { SK.err = '偵測麥克風失敗：' + ((e && (e.message || e.name)) || ''); }
-  SK.devBusy = false; skRender();
+  } catch (e) { SK.devErr = '偵測麥克風失敗：' + ((e && (e.message || e.name)) || ''); }
+  SK.devBusy = false; skMicRefresh();
 }
 function skExtPick(id) {
   const d = (SK.devs || []).find(x => x.deviceId === id); if (!d) return;
-  skExtSave(d); skLog('選擇外接麥克風 ' + d.label); skRender();
+  skExtSave(d); skLog('選擇外接麥克風 ' + d.label); skMicRefresh();
 }
 function skMicSet(m) {
-  if (SK.st !== 'idle') { if (typeof dnToast === 'function') dnToast('錄音中不能切換，請先停止'); return; }
+  if (skMicBusy()) { if (typeof dnToast === 'function') dnToast('錄音中不能切換，請先停止'); return; }
   if (m !== 'sr' && m !== 'rec') m = 'orig';
-  skLs('dailyspkmic', m); SK.err = ''; SK.fail = 0; skLog('切換麥克風模式 → ' + m);
-  if (m !== 'orig' && !(SK.devs && SK.devs.length) && !skExtGet()) skDevScan(); else skRender();
+  skLs('dailyspkmic', m);
+  if (m === 'rec' && SK.srUsed) { // 實測：這個頁面用過語音辨識之後，外接麥克風再錄就是全靜音（peak=0），只有重新載入頁面才會恢復
+    skLog('語音辨識用過，切到只錄音前先重新載入頁面'); if (typeof dnToast === 'function') dnToast('正在重新載入頁面，讓外接麥克風恢復…'); setTimeout(() => location.reload(), 500); return;
+  }
+  SK.err = ''; SK.devErr = ''; SK.fail = 0; skLog('切換麥克風模式 → ' + m);
+  if (m !== 'orig' && !(SK.devs && SK.devs.length) && !skExtGet()) skDevScan(); else skMicRefresh();
 }
-function skMicModeH() {
-  const m = skMicMode(), busy = SK.st !== 'idle', ext = skExtGet();
+function skMicModeH(compact) { // compact＝詳解的發音練習視窗用：平常只顯示一行，按「切換」才展開
+  const m = skMicMode(), busy = skMicBusy(), ext = skExtGet();
+  const nm = m === 'sr' ? '只辨識（外接）' : m === 'rec' ? '只錄音（外接）' : '辨識＋錄音（內建）';
+  if (compact && !SK.micOpen) return `<div class="mb-3 flex items-center justify-between gap-2 text-xs"><span class="text-slate-500">🎤 麥克風模式：<b class="text-slate-700 dark:text-slate-200">${nm}</b></span><button onclick="skMicOpen(1)" class="${skCtl} !py-1 text-xs">切換</button></div>`;
   const b = (v, t, s) => `<button onclick="skMicSet('${v}')" ${busy ? 'disabled' : ''} aria-pressed="${m === v}" class="min-w-0 rounded-xl px-2 py-2 text-left cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${m === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}"><span class="block text-sm font-bold leading-tight">${t}</span><span class="block text-[0.6875rem] leading-tight mt-1 opacity-80">${s}</span></button>`;
   const tip = m === 'sr' ? '只辨識：不錄音，所以沒有回放、儲存與重音比對。語音辨識不能指定裝置，開始前會先喚醒一次外接麥克風，讓系統把輸入切過去。'
-    : m === 'rec' ? '只錄音：用外接麥克風錄音，不開語音辨識（不會互相干擾）。沒有分數，但可以回放、儲存、比對重音。'
+    : m === 'rec' ? '只錄音：用外接麥克風錄音，不開語音辨識（不會互相干擾）。沒有分數，但可以回放。'
     : '原本的做法：不指定裝置（系統預設），辨識與錄音同時進行。';
   let dev = '';
   if (m !== 'orig') {
     const l = SK.devs || [], hit = ext ? (l.find(d => d.deviceId && d.deviceId === ext.id) || l.find(d => ext.label && d.label === ext.label)) : null;
     const sel = l.length ? `<select onchange="skExtPick(this.value)" ${busy ? 'disabled' : ''} class="min-w-0 flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-sm">${hit ? '' : '<option value="">— 請選擇 —</option>'}${l.map((d, i) => `<option value="${esc(d.deviceId)}" ${hit && hit.deviceId === d.deviceId ? 'selected' : ''}>${esc(d.label || ('麥克風 ' + (i + 1)))}${skBuiltin(d) ? '（內建）' : ''}</option>`).join('')}</select>`
       : `<b class="min-w-0 flex-1 truncate text-sm">${ext && ext.label ? esc(ext.label) : '尚未選擇'}</b>`;
-    dev = `<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-xs text-slate-500 shrink-0">外接麥克風</span>${sel}<button onclick="skDevScan()" ${busy || SK.devBusy ? 'disabled' : ''} class="${skCtl} !py-1.5 text-xs shrink-0 disabled:opacity-50">${SK.devBusy ? '偵測中…' : '🔍 偵測'}</button></div><p class="mt-1 text-[0.6875rem] text-slate-400">先插好外接麥克風再按「偵測」，第一次會跳出麥克風權限；之後錄音會自動用這支。</p>`;
+    dev = `<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-xs text-slate-500 shrink-0">外接麥克風</span>${sel}<button onclick="skDevScan()" ${busy || SK.devBusy ? 'disabled' : ''} class="${skCtl} !py-1.5 text-xs shrink-0 disabled:opacity-50">${SK.devBusy ? '偵測中…' : '🔍 偵測'}</button></div><p class="mt-1 text-[0.6875rem] text-slate-400">先插好外接麥克風再按「偵測」，第一次會跳出麥克風權限；之後錄音會自動用這支。（語音練習與詳解發音練習共用這個設定）</p>`;
   }
-  return `<section class="${card} px-3 py-3 mb-4"><p class="text-xs text-slate-500 mb-2">🎤 麥克風模式（這台裝置）</p><div class="grid grid-cols-3 gap-2">${b('orig', '辨識＋錄音', '內建麥克風（原本）')}${b('sr', '只辨識', '外接麥克風・不錄音')}${b('rec', '只錄音', '外接麥克風・不辨識')}</div><p class="mt-2 text-xs text-slate-400 leading-relaxed">${tip}</p>${dev}</section>`;
+  const err = SK.devErr ? `<p class="mt-2 text-xs text-rose-600 dark:text-rose-400">${esc(SK.devErr)}</p>` : '';
+  const close = compact ? `<button onclick="skMicOpen(0)" class="${skCtl} !py-1 text-xs">收起</button>` : '';
+  return `<section class="${card} px-3 py-3 mb-4"><div class="flex items-center justify-between gap-2 mb-2"><p class="text-xs text-slate-500">🎤 麥克風模式（這台裝置）</p>${close}</div><div class="grid grid-cols-3 gap-2">${b('orig', '辨識＋錄音', '內建麥克風（原本）')}${b('sr', '只辨識', '外接麥克風・不錄音')}${b('rec', '只錄音', '外接麥克風・不辨識')}</div><p class="mt-2 text-xs text-slate-400 leading-relaxed">${tip}</p>${dev}${err}</section>`;
 }
 async function skPrimeExt(tk, d) { // 只辨識模式：開始辨識前先對外接麥克風做一次 getUserMedia，讓系統把輸入切到它；回傳 false＝失敗（已設好錯誤訊息）
   const md = navigator.mediaDevices; if (!(md && md.getUserMedia)) return true;
@@ -806,7 +818,7 @@ function skReleaseAudio() {
 function skSrNew(tk, fresh) { // 建一個新的語音辨識物件（每次重啟都用新的，比重複 start 同一個穩）
   const SRc = skSR(); if (!SRc) return null;
   const r = (fresh && S.spkReuse === 1 && SK.keep) || new SRc(); SK.keep = r; SK.sr = r; SK.t0 = Date.now();
-  r.lang = 'en-US'; r.continuous = S.spkCont !== 0; r.interimResults = true; r.maxAlternatives = 5; // 5 個候選：skScoreHeard 在「只有一個定稿片段」時各算一次取最高分
+  SK.srUsed = true; r.lang = 'en-US'; r.continuous = S.spkCont !== 0; r.interimResults = true; r.maxAlternatives = 5; // 5 個候選：skScoreHeard 在「只有一個定稿片段」時各算一次取最高分
   const id = (SK.srN = (SK.srN || 0) + 1), up = () => { if (r === SK.sr) SK.everUp = true; }; // 只有 soundstart／speechstart／result 才算「真的收到聲音」；audiostart 只代表辨識開了，麥克風死掉時它一樣會出現
   const ev = n => () => { skLog('SR#' + id + ' ' + n + ' +' + (Date.now() - (SK.t0 || 0)) + 'ms' + (r === SK.sr ? '' : '（舊的）')); if (n === 'soundstart' || n === 'speechstart') up(); };
   ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'].forEach(n => { r['on' + n] = ev(n); });
@@ -1295,7 +1307,7 @@ function skPermHelp() { // 權限被拒絕時，依這台裝置顯示怎麼打�
 function skResetH() { // 平常是不顯眼的小字；連續沒收到聲音或出錯時變成明顯的橘色按鈕
   const hot = SK.fail >= 2 || !!SK.err;
   return hot
-    ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${SK.fail >= 2 ? '連續 ' + SK.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(SK.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<button onclick="skReset()" class="${skCtl} !bg-amber-500 !text-white hover:!bg-amber-600">🔧 重置麥克風</button></div>`
+    ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${SK.fail >= 2 ? '連續 ' + SK.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(SK.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<button onclick="skReset()" class="${skCtl} !bg-amber-500 !text-white hover:!bg-amber-600">🔧 重置麥克風</button> <button onclick="location.reload()" class="${skCtl} ml-1">🔄 重新載入頁面</button></div>`
     : `<button onclick="skReset()" class="text-xs text-slate-400 underline underline-offset-2 cursor-pointer">🔧 麥克風沒反應？按此重置</button>`;
 }
 function skDiffH(r) { // 你說的文字：念錯／多念標紅，漏念的用 ( ) 顯示
@@ -1310,7 +1322,7 @@ function skResultH(r, wordsH, sc) { // r：本次結果；wordsH：已上色的�
   if (!r) return '';
   sc = sc || (skIsSent() ? 's' : 'w');
   let head;
-  if (r.mm === 'rec') head = r.silent ? '<span class="text-sm text-rose-600 dark:text-rose-400">錄到的是全靜音：外接麥克風沒有收到聲音。請確認接好，再錄一次（還是不行請按「🔧 重置麥克風」）。</span>' : '<span class="text-sm">錄音完成（只錄音模式：不辨識，沒有分數）。可以回放、儲存。</span>';
+  if (r.mm === 'rec') head = r.silent ? '<span class="text-sm text-rose-600 dark:text-rose-400">錄到的是全靜音：外接麥克風沒有收到聲音。請按「重新載入頁面」再錄一次（這個頁面用過語音辨識後，外接麥克風常會變成全靜音，重新載入才會恢復）。</span> <button onclick="location.reload()" class="' + skCtl + ' !py-1 text-xs">🔄 重新載入頁面</button>' : '<span class="text-sm">錄音完成（只錄音模式：不辨識，沒有分數）。可以回放、儲存。</span>';
   else if (!r.sup) head = '<span class="text-sm">錄音完成。此瀏覽器沒有自動評分，請回放後對照原文。</span>';
   else if (!r.heard) head = '<span class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</span>';
   else head = `<span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>`;
