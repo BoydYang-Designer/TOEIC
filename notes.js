@@ -37,7 +37,8 @@ function dnSg(w) {
   if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1);       // magnets → magnet
   return w;
 }
-const dnKey = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[a-z]+/g, dnSg);
+const DN_KEY_C = new Map(); // dnKey 是純函式，同一個字串只算一次（搜尋、入庫總覽、入庫彙整都大量呼叫）
+const dnKey = s => { const r = String(s == null ? '' : s); let v = DN_KEY_C.get(r); if (v === undefined) { v = r.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[a-z]+/g, dnSg); if (DN_KEY_C.size > 30000) DN_KEY_C.clear(); DN_KEY_C.set(r, v); } return v; };
 const dnId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function dnModal(html) {
   let m = document.getElementById('dn-modal');
@@ -212,7 +213,21 @@ function dnElsewhere(qid, text) { // 同一個字在「其他篇」的入庫狀�
   return o ? { label: dnLabel(dnArt(o.qid)), merged: false } : null;
 }
 /* 同一個字在多篇入庫時只算一份：以最早（週、天）那一篇的入庫為「主」，其他篇只標示「共用」，不重複進提示詞、不重複計數 */
-const dnPrimaryOf = m => { const k = dnKey(m.text); return dnMarks().filter(q => !q.own && dnKey(q.text) === k && dnArt(q.qid)).sort((p, q) => { const P = dnArt(p.qid), Q = dnArt(q.qid); return P.week - Q.week || P.day - Q.day || (p.id < q.id ? -1 : p.id > q.id ? 1 : 0); })[0] || m; };
+/* 「同一個字的主要那一筆」：一次掃過全部標記建好對照表（原本每筆都再掃一遍全部標記並排序 → O(n²)）。
+   快取只在同一個事件迴圈內有效，且標記陣列換了、筆數變了就重算；就地改標記的地方（匯入合併）要呼叫 dnPvReset()。 */
+let DN_PV = null, DN_PV_T = 0;
+const dnPvReset = () => { DN_PV = null; };
+function dnPvMap() {
+  const a = dnMarks();
+  if (DN_PV && DN_PV.arr === a && DN_PV.len === a.length && DN_PV.dl === DATA.length) return DN_PV.map;
+  const map = new Map(), art = new Map(), getA = qid => { if (!art.has(qid)) art.set(qid, dnArt(qid) || null); return art.get(qid); };
+  const better = (p, q) => { const P = getA(p.qid), Q = getA(q.qid); return (P.week - Q.week || P.day - Q.day || (p.id < q.id ? -1 : p.id > q.id ? 1 : 0)) < 0; };
+  a.forEach(m => { if (!m || m.own || !getA(m.qid)) return; const k = dnKey(m.text), cur = map.get(k); if (!cur || better(m, cur)) map.set(k, m); });
+  DN_PV = { arr: a, len: a.length, dl: DATA.length, map };
+  if (!DN_PV_T) DN_PV_T = setTimeout(() => { DN_PV_T = 0; DN_PV = null; }, 0);
+  return map;
+}
+const dnPrimaryOf = m => dnPvMap().get(dnKey(m.text)) || m;
 const dnIsPrimary = m => !m.own && dnPrimaryOf(m).id === m.id; // own＝「本篇入庫（複習用）」：不補詳解、不進提示詞、不算缺口
 const dnMerged = m => { const x = dnArt(m.qid); return !!(x && dnExtraSrc(x, m.text)); }; // 本篇或其他篇有詳解都算已寫回
 const dnOff = (root, node, off) => { const r = document.createRange(); r.selectNodeContents(root); r.setEnd(node, off); return r.toString().length; };
@@ -1250,7 +1265,7 @@ function dnImportMarks(input) {
         if (!r || typeof r.id !== 'string' || typeof r.qid !== 'string' || !r.text) return;
         const n = { id: r.id, qid: r.qid, text: String(r.text), type: DNT[r.type] ? r.type : 'word', ctx: String(r.ctx || r.text), from: +r.from || 0, to: +r.to || 0, note: String(r.note || ''), ...(r.nw ? { nw: String(r.nw) } : {}), ...(r.own ? { own: true } : {}), created: +r.created || Date.now(), updated: +r.updated || +r.created || Date.now() };
         const o = dnMarks().find(q => q.id === n.id) || dnMarks().find(q => q.qid === n.qid && dnKey(q.text) === dnKey(n.text));
-        if (!o) { dnMarks().push(n); add++; } else if (n.updated > (o.updated || 0)) { n.id = o.id; Object.assign(o, n); if (!n.own) delete o.own; upd++; }
+        if (!o) { dnMarks().push(n); dnPvReset(); add++; } else if (n.updated > (o.updated || 0)) { n.id = o.id; Object.assign(o, n); if (!n.own) delete o.own; dnPvReset(); upd++; }
       });
       save(); dnToast(`匯入完成：新增 ${add}、更新 ${upd}`); render();
     } catch (e) { alert('匯入失敗：' + e.message); }
@@ -1771,11 +1786,16 @@ const dnBankBtn = () => `<button onclick="dnNav('bank')" class="${btn} w-full mt
 /* ======================= 側欄「單字搜尋」（桌機學習側欄；輸入時只更新結果，不重繪側欄，所以不會失去焦點）=======================
    資料來源＝入庫總覽（dnBankItems）的單字／片語；點結果：有詳解→詳解頁，只有核心單字卡→核心單字卡，還沒詳解→入庫總覽（待補詳解）。 */
 const WS = { q: '' };
+let WS_IDX = null, WS_T; // 搜尋索引：點進搜尋框時才重建一次，打字時只做比對（避免每個按鍵都重算整個字庫）
+function wsIndex() {
+  if (!WS_IDX) WS_IDX = dnBankItems(true).filter(it => dnBankKind(it) !== 'sent').map(it => ({ it, hay: dnBankHay(it), key: dnKey(it.text) }));
+  return WS_IDX;
+}
 function wsHits() {
   const q = dnKey(WS.q); if (!q) return [];
-  const sc = it => { const t = dnKey(it.text); return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 3; };
-  return dnBankItems(true).filter(it => dnBankKind(it) !== 'sent' && dnBankHay(it).includes(q))
-    .sort((a, b) => sc(a) - sc(b) || dnKey(a.text).localeCompare(dnKey(b.text)));
+  const sc = k => k === q ? 0 : k.startsWith(q) ? 1 : k.includes(q) ? 2 : 3;
+  return wsIndex().filter(x => x.hay.includes(q))
+    .sort((x, y) => sc(x.key) - sc(y.key) || x.key.localeCompare(y.key)).map(x => x.it);
 }
 function wsList() {
   if (!dnKey(WS.q)) return '';
@@ -1807,7 +1827,7 @@ function wsAddNw() {
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
-  nwSave(); WS.q = ''; dnToast(`已加入新單字「${t}」（不綁週次）`); render();
+  nwSave(); WS.q = ''; WS_IDX = null; dnToast(`已加入新單字「${t}」（不綁週次）`); render();
 }
 function wsOpen(i) {
   const it = wsHits()[i]; if (!it) return;
@@ -1816,9 +1836,9 @@ function wsOpen(i) {
   else wsMore();
 }
 function wsMore() { DN.bk.q = WS.q; DN.bk.tab = 'word'; dnNav('bank'); }
-function wsIn(v) { WS.q = v; const el = document.getElementById('ws-res'); if (el) el.innerHTML = wsList(); }
-function wsClear() { WS.q = ''; const i = document.getElementById('ws-q'); if (i) { i.value = ''; i.focus(); } wsIn(''); }
-const wsBox = () => `<div class="mt-3"><div class="flex gap-1.5"><input id="ws-q" type="search" value="${esc(WS.q)}" placeholder="🔍 搜尋單字（英文或中文）" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="wsIn(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();wsHits().length?wsOpen(0):wsAddNw()}else if(event.key==='Escape'){wsClear()}" class="${dnInp} flex-1 min-w-0"></div><div id="ws-res">${wsList()}</div></div>`;
+function wsIn(v) { WS.q = v; clearTimeout(WS_T); WS_T = setTimeout(() => { const el = document.getElementById('ws-res'); if (el) el.innerHTML = wsList(); }, 120); }
+function wsClear() { WS.q = ''; const i = document.getElementById('ws-q'); if (i) { i.value = ''; i.focus(); } clearTimeout(WS_T); const el = document.getElementById('ws-res'); if (el) el.innerHTML = ''; }
+const wsBox = () => `<div class="mt-3"><div class="flex gap-1.5"><input id="ws-q" type="search" onfocus="WS_IDX=null" value="${esc(WS.q)}" placeholder="🔍 搜尋單字（英文或中文）" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="wsIn(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();wsHits().length?wsOpen(0):wsAddNw()}else if(event.key==='Escape'){wsClear()}" class="${dnInp} flex-1 min-w-0"></div><div id="ws-res">${wsList()}</div></div>`;
 function dnRenderBank() {
   const B = DN.bk, all = dnBankItems(true), cnt = t => all.filter(it => dnBankTab(it, t)).length;
   const tabs = [['word', '單字'], ['multi', '多義單字'], ['phrase', '片語'], ['sent', '句子'], ['todo', '待補詳解']];
