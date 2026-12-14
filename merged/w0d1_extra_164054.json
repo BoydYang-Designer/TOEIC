@@ -1,0 +1,920 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "silo",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/ˈsaɪloʊ/",
+      "pos": "n.",
+      "zh": "（部門間的）壁壘、各自為政的單位；筒倉",
+      "en": "a team or system that works alone and does not share information with others",
+      "en_zh": "獨自運作、不和其他人分享資訊的團隊或系統",
+      "note": "商務上最常用比喻義，指部門各做各的、資訊不流通，常見說法是 work in silos 和 break down silos，語感偏負面。原本的意思是存放穀物的高塔。",
+      "grammar_note": "表示「各自為政」時，常用複數且不加冠詞：\n✓ Our departments work in silos.\n✗ Our departments work in a silos.（複數前不加 a）",
+      "forms": [
+        {
+          "w": "silos",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "壁壘、筒倉（複數）",
+          "ipa": "/ˈsaɪloʊz/",
+          "example": {
+            "en": "The new system connects silos across sales, service and finance.",
+            "zh": "新系統把業務、客服和財務之間的壁壘串接起來。"
+          }
+        },
+        {
+          "w": "silos",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "使隔離",
+          "ipa": "/ˈsaɪloʊz/",
+          "example": {
+            "en": "The old software silos customer data in each branch office.",
+            "zh": "舊軟體把顧客資料隔離在各個分公司裡。"
+          }
+        },
+        {
+          "w": "siloed",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "（被）隔離的",
+          "ipa": "/ˈsaɪloʊd/",
+          "example": {
+            "en": "Important sales data was siloed in one small department.",
+            "zh": "重要的銷售資料被封閉在一個小部門裡。"
+          }
+        },
+        {
+          "w": "siloing",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "隔離中",
+          "ipa": "/ˈsaɪloʊɪŋ/",
+          "example": {
+            "en": "Managers are siloing information, so other teams cannot plan well.",
+            "zh": "主管們把資訊各自扣住，使其他團隊無法好好規劃。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "break down silos",
+          "cefr": "C1",
+          "zh": "打破部門壁壘【商業・非直覺：不是拆掉穀倉，而是讓部門彼此合作】",
+          "example": {
+            "en": "Weekly joint meetings help us break down silos between teams.",
+            "zh": "每週的聯合會議幫助我們打破團隊間的壁壘。"
+          }
+        },
+        {
+          "phrase": "work in silos",
+          "cefr": "C1",
+          "zh": "各自為政地工作【商業・非直覺：不是在穀倉裡上班，而是彼此不交流】",
+          "example": {
+            "en": "When teams work in silos, they often repeat the same tasks.",
+            "zh": "團隊各自為政時，常常重複做同樣的工作。"
+          }
+        },
+        {
+          "phrase": "data silo",
+          "cefr": "C1",
+          "zh": "資料孤島【商業】",
+          "example": {
+            "en": "A data silo makes it hard to check customer records.",
+            "zh": "資料孤島讓查詢顧客紀錄變得困難。"
+          }
+        },
+        {
+          "phrase": "information silo",
+          "cefr": "C1",
+          "zh": "資訊孤島【商業】",
+          "example": {
+            "en": "The company wants to remove every information silo this year.",
+            "zh": "公司希望今年消除所有的資訊孤島。"
+          }
+        },
+        {
+          "phrase": "departmental silos",
+          "cefr": "C1",
+          "zh": "部門壁壘【正式・商業】",
+          "example": {
+            "en": "Departmental silos slowed down the launch of our new product.",
+            "zh": "部門壁壘拖慢了我們新產品的上市。"
+          }
+        },
+        {
+          "phrase": "silo mentality",
+          "cefr": "C2",
+          "zh": "本位主義【商業・非直覺：指只顧自己部門、不願分享的心態】",
+          "example": {
+            "en": "A silo mentality can damage trust between marketing and sales.",
+            "zh": "本位主義可能損害行銷和業務部門間的信任。"
+          }
+        },
+        {
+          "phrase": "grain silo",
+          "cefr": "C1",
+          "zh": "穀倉、筒倉【正式】",
+          "example": {
+            "en": "The farm company plans to build a new grain silo.",
+            "zh": "這家農業公司計畫建造一座新的穀倉。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "We need to stop acting like silos and share our plans.",
+          "zh": "我們必須停止各自為政，分享彼此的計畫。"
+        },
+        {
+          "tag": "管理",
+          "en": "The new director wants to remove silos within the company.",
+          "zh": "新任總監想消除公司內部的壁壘。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please upload your files so that knowledge does not stay in silos.",
+          "zh": "請上傳你的檔案，讓知識不會被各自封存。"
+        },
+        {
+          "tag": "農產採購",
+          "en": "The silo can hold enough wheat for three months of production.",
+          "zh": "這座筒倉可儲存足夠三個月生產用的小麥。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "solo",
+          "cefr": "B1",
+          "ipa": "/ˈsoʊloʊ/",
+          "diff": "solo 是「單獨的、獨自地」；silo 是隔離的單位或筒倉。",
+          "zh": "單獨的",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "usage": "solo 常當形容詞或副詞，silo 主要當名詞。",
+          "example": {
+            "en": "Kevin made his first solo business trip to Japan.",
+            "zh": "Kevin 第一次獨自到日本出差。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "compartment",
+          "cefr": "B2",
+          "ipa": "/kəmˈpɑːrtmənt/",
+          "diff": "compartment 是實體的分隔空間，比喻用法不像 silo 那麼常見。",
+          "zh": "隔層、隔間",
+          "example": {
+            "en": "Please put your laptop bag in the overhead compartment.",
+            "zh": "請把你的電腦包放進頭頂置物櫃。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "department",
+          "cefr": "A2+",
+          "pos": "n.",
+          "zh": "部門",
+          "ipa": "/dɪˈpɑːrtmənt/",
+          "example": {
+            "en": "Each department must send its report before Friday afternoon.",
+            "zh": "每個部門必須在週五下午前送出報告。"
+          }
+        },
+        {
+          "w": "barrier",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "障礙、隔閡",
+          "ipa": "/ˈberiər/",
+          "example": {
+            "en": "Language can be a barrier when we work with foreign clients.",
+            "zh": "和外國客戶合作時，語言可能是一種障礙。"
+          }
+        },
+        {
+          "w": "isolation",
+          "cefr": "B2+",
+          "pos": "n.",
+          "zh": "孤立、隔離",
+          "ipa": "/ˌaɪsəˈleɪʃən/",
+          "example": {
+            "en": "Remote workers may feel isolation without regular team meetings.",
+            "zh": "沒有定期團隊會議，遠距員工可能感到孤立。"
+          }
+        },
+        {
+          "w": "warehouse",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "倉庫",
+          "ipa": "/ˈwerˌhaʊs/",
+          "example": {
+            "en": "The goods will leave our warehouse on Monday morning.",
+            "zh": "貨物將於週一早上從我們的倉庫出貨。"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈsaɪloʊ/",
+          "zh": "壁壘、筒倉",
+          "en": "a separate team or a tall building for storing things",
+          "en_zh": "獨立運作的團隊，或用來存放東西的高大建物",
+          "example": {
+            "en": "Each office became a silo with its own rules.",
+            "zh": "每個辦公室都變成有自己規則的獨立小圈子。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/ˈsaɪloʊ/",
+          "zh": "使隔離、各自封存",
+          "en": "to keep people or information separate from others",
+          "en_zh": "讓人或資訊和其他部分分開",
+          "example": {
+            "en": "We should not silo customer feedback in one team.",
+            "zh": "我們不該把顧客意見只留在一個團隊裡。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈsaɪloʊ/",
+          "zh": "部門壁壘、孤立單位",
+          "en": "a group or system that does not share with others",
+          "en_zh": "不和他人分享的團體或系統",
+          "distinguish": "談部門、資料、合作時是這個意思。",
+          "example": {
+            "en": "The finance team should not become a silo.",
+            "zh": "財務團隊不應該變成一個封閉的單位。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈsaɪloʊ/",
+          "zh": "筒倉、穀倉",
+          "en": "a tall round building used for storing grain",
+          "en_zh": "用來儲存穀物的高大圓形建物",
+          "distinguish": "談農場、穀物、儲存時是這個意思。",
+          "example": {
+            "en": "Workers checked the silo before loading the new corn.",
+            "zh": "工人在裝入新玉米前檢查了筒倉。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "conformity",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/kənˈfɔːrməti/",
+      "pos": "n.",
+      "zh": "遵從、順從；符合（規定或標準）",
+      "en": "behavior or work that follows the rules or standards of a group",
+      "en_zh": "遵循團體規則或標準的行為或做法",
+      "note": "在多益商務情境多見於品質與法規，例如 in conformity with（符合…）。談組織文化時指大家做法一致、不敢不同，語感可能偏負面。",
+      "grammar_note": "conformity 通常不可數，「符合某標準」用 in conformity with：\n✓ The product is in conformity with safety rules.\n✗ The product is in a conformity with safety rules.（不加 a）\n✗ The product is in conformity to with safety rules.（介系詞只用一個）",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "in conformity with",
+          "cefr": "C1",
+          "zh": "符合、遵照【正式・商業】",
+          "example": {
+            "en": "All machines were built in conformity with national safety standards.",
+            "zh": "所有機器都依照國家安全標準製造。"
+          }
+        },
+        {
+          "phrase": "ensure conformity",
+          "cefr": "C1",
+          "zh": "確保符合規定【正式・商業】",
+          "example": {
+            "en": "Regular checks ensure conformity across all of our factories.",
+            "zh": "定期檢查確保我們所有工廠都符合規定。"
+          }
+        },
+        {
+          "phrase": "certificate of conformity",
+          "cefr": "C1",
+          "zh": "合格證明書【正式・商業】",
+          "example": {
+            "en": "Please attach the certificate of conformity to the shipment documents.",
+            "zh": "請把合格證明書附在出貨文件上。"
+          }
+        },
+        {
+          "phrase": "conformity assessment",
+          "cefr": "C2",
+          "zh": "符合性評鑑【正式・商業】",
+          "example": {
+            "en": "The new device must pass a conformity assessment before sale.",
+            "zh": "新裝置上市前必須通過符合性評鑑。"
+          }
+        },
+        {
+          "phrase": "social conformity",
+          "cefr": "C1",
+          "zh": "社會從眾【正式】",
+          "example": {
+            "en": "Social conformity affects what many customers choose to buy.",
+            "zh": "社會從眾心理影響許多顧客的購買選擇。"
+          }
+        },
+        {
+          "phrase": "pressure toward conformity",
+          "cefr": "C1",
+          "zh": "要求一致的壓力【正式】",
+          "example": {
+            "en": "New staff often feel pressure toward conformity during meetings.",
+            "zh": "新員工在會議中常感受到要和大家一致的壓力。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "品質管理",
+          "en": "The inspector confirmed the conformity of the parts with our design.",
+          "zh": "檢驗員確認零件符合我們的設計。"
+        },
+        {
+          "tag": "法規",
+          "en": "Our contracts are reviewed for conformity with local laws.",
+          "zh": "我們的合約會經過審查，確認符合當地法律。"
+        },
+        {
+          "tag": "公司文化",
+          "en": "Too much conformity can reduce creative ideas in a team.",
+          "zh": "過度順從可能減少團隊中的創意想法。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Kindly check the report for conformity with the company format.",
+          "zh": "煩請檢查報告是否符合公司格式。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "confirmation",
+          "cefr": "B1+",
+          "ipa": "/ˌkɑːnfərˈmeɪʃən/",
+          "diff": "confirmation 是「確認」；conformity 是「遵從、符合」。",
+          "zh": "確認",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "We will send a confirmation email after you book the room.",
+            "zh": "您訂房後，我們會寄出確認信。"
+          }
+        },
+        {
+          "word": "uniformity",
+          "cefr": "C1",
+          "ipa": "/ˌjuːnəˈfɔːrməti/",
+          "diff": "uniformity 強調每個都一樣；conformity 強調照著規定或他人做。",
+          "zh": "一致性",
+          "kind": [
+            "root",
+            "meaning"
+          ],
+          "example": {
+            "en": "The uniformity of our packaging helps customers recognize the brand.",
+            "zh": "包裝的一致性幫助顧客認出我們的品牌。"
+          }
+        },
+        {
+          "word": "individuality",
+          "cefr": "C1",
+          "ipa": "/ˌɪndɪˌvɪdʒuˈæləti/",
+          "diff": "individuality 是個人特色，和順從大家的 conformity 相反。",
+          "zh": "個人特色",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "Our design team values individuality and welcomes unusual ideas.",
+            "zh": "我們的設計團隊重視個人特色，也歡迎不尋常的想法。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "compliance",
+          "cefr": "B2+",
+          "ipa": "/kəmˈplaɪəns/",
+          "diff": "compliance 多指遵守法律與公司規定，是商務上更常用的字。",
+          "zh": "法規遵循",
+          "example": {
+            "en": "The bank hired more staff to check compliance with regulations.",
+            "zh": "銀行增聘人員檢查法規遵循情況。"
+          }
+        },
+        {
+          "word": "obedience",
+          "cefr": "C1",
+          "ipa": "/oʊˈbiːdiəns/",
+          "diff": "obedience 強調服從命令，上下關係的意味較強。",
+          "zh": "服從",
+          "example": {
+            "en": "Good leaders want honest advice, not only obedience from staff.",
+            "zh": "好的領導者要的是員工的誠實建議，而不只是服從。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "standard",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "標準",
+          "ipa": "/ˈstændərd/",
+          "example": {
+            "en": "Every product must meet our quality standard before shipping.",
+            "zh": "每件產品出貨前都必須達到我們的品質標準。"
+          }
+        },
+        {
+          "w": "regulation",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "法規",
+          "ipa": "/ˌreɡjəˈleɪʃən/",
+          "example": {
+            "en": "The new regulation will affect food companies next year.",
+            "zh": "新法規明年將影響食品公司。"
+          }
+        },
+        {
+          "w": "requirement",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "要求、必要條件",
+          "ipa": "/rɪˈkwaɪərmənt/",
+          "example": {
+            "en": "A college degree is a requirement for this management job.",
+            "zh": "大學學歷是這份管理職的必要條件。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "conform",
+          "cefr": "B2+",
+          "ipa": "/kənˈfɔːrm/",
+          "pos": "v.",
+          "zh": "遵從、符合",
+          "link": "conformity 的動詞原形，常接 to：conform to rules。",
+          "example": {
+            "en": "All suppliers must conform to our new packaging rules.",
+            "zh": "所有供應商都必須遵守我們的新包裝規定。"
+          }
+        },
+        {
+          "w": "conformist",
+          "cefr": "C2",
+          "ipa": "/kənˈfɔːrmɪst/",
+          "pos": "n.",
+          "zh": "墨守成規的人",
+          "link": "conform + -ist，做這種事的人，像 artist、tourist。",
+          "example": {
+            "en": "He is a conformist who rarely questions his manager's ideas.",
+            "zh": "他是個很少質疑主管想法的順從者。"
+          }
+        },
+        {
+          "w": "nonconformity",
+          "cefr": "C2",
+          "ipa": "/ˌnɑːnkənˈfɔːrməti/",
+          "pos": "n.",
+          "zh": "不符合項目、不合格",
+          "link": "non-（不）+ conformity，像 nonstop 的 non-。",
+          "example": {
+            "en": "The auditor found one nonconformity in the packing area.",
+            "zh": "稽核員在包裝區發現一項不符合。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/kənˈfɔːrməti/",
+          "zh": "符合規定、合乎標準",
+          "en": "the state of matching a rule or standard",
+          "en_zh": "符合某項規則或標準的狀態",
+          "distinguish": "談產品、法規、文件時多是這個意思。",
+          "example": {
+            "en": "The test proves the conformity of this product.",
+            "zh": "這項測試證明本產品符合標準。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/kənˈfɔːrməti/",
+          "zh": "順從、從眾",
+          "en": "behaving in the same way as most other people",
+          "en_zh": "表現得和大多數人一樣",
+          "distinguish": "談人、團體、文化時多是這個意思。",
+          "example": {
+            "en": "The manager does not expect conformity in every discussion.",
+            "zh": "經理並不期待每次討論大家都意見一致。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "herd mentality",
+      "type": "phrase",
+      "cefr": "C2",
+      "zh": "從眾心理、羊群心理",
+      "en": "the habit of doing what most other people do without thinking carefully",
+      "en_zh": "沒有仔細思考就跟著多數人做的習慣",
+      "note": "常用於投資、消費行為與團隊決策話題，指人看到別人怎麼做就跟著做。語感負面，暗示缺乏獨立判斷。",
+      "pattern": "herd mentality among + 人 / follow a herd mentality",
+      "grammar_note": "herd mentality 通常當不可數名詞，泛指這種心理時不加 a：\n✓ Herd mentality can affect investors.\n✗ A herd mentality can affect investors.（泛指這種心理時不加 a）\n\n指「某一群人的從眾心理」用 among：\n✓ herd mentality among young buyers\n✗ herd mentality between young buyers（多數人的群體用 among）",
+      "examples": [
+        {
+          "tag": "投資",
+          "en": "Herd mentality often pushes stock prices much higher than expected.",
+          "zh": "從眾心理常把股價推得遠高於預期。"
+        },
+        {
+          "tag": "行銷",
+          "en": "Online reviews can create herd mentality among new customers.",
+          "zh": "網路評論可能在新顧客間造成從眾心理。"
+        },
+        {
+          "tag": "會議",
+          "en": "Let's avoid herd mentality and study the numbers before voting.",
+          "zh": "我們別盲目跟風，投票前先研究數字。"
+        },
+        {
+          "tag": "採購",
+          "en": "Herd mentality led many stores to order too much stock.",
+          "zh": "從眾心理使許多商店訂了過多存貨。"
+        }
+      ],
+      "similar": [
+        {
+          "word": "groupthink",
+          "cefr": "C2",
+          "ipa": "/ˈɡruːpˌθɪŋk/",
+          "diff": "groupthink 指團體內為了和諧而不質疑；herd mentality 指盲目跟隨多數人。",
+          "zh": "團體迷思",
+          "example": {
+            "en": "Groupthink stopped the board from seeing the risks of the plan.",
+            "zh": "團體迷思讓董事會看不到這項計畫的風險。"
+          }
+        },
+        {
+          "phrase": "bandwagon effect",
+          "cefr": "C2",
+          "diff": "bandwagon effect 強調某事越受歡迎，就有越多人加入。",
+          "zh": "跟風效應",
+          "example": {
+            "en": "The bandwagon effect helped the new phone sell very quickly.",
+            "zh": "跟風效應讓新手機銷售得非常快。"
+          }
+        },
+        {
+          "phrase": "follow the crowd",
+          "cefr": "B2+",
+          "diff": "follow the crowd 是動詞片語，較口語，描述跟著別人做的行為。",
+          "zh": "隨波逐流",
+          "example": {
+            "en": "Smart buyers compare prices instead of just trying to follow the crowd.",
+            "zh": "聰明的買家會比價，而不只是跟著大家走。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "word": "heard",
+          "cefr": "A2",
+          "ipa": "/hɜːrd/",
+          "diff": "heard 是 hear 的過去式，和 herd 發音相同但意思無關。",
+          "zh": "聽到了",
+          "kind": [
+            "sound",
+            "spell"
+          ],
+          "usage": "heard 是動詞；herd 是名詞「獸群」，也可當動詞「驅趕」。",
+          "example": {
+            "en": "I heard that the meeting has moved to Thursday afternoon.",
+            "zh": "我聽說會議改到週四下午了。"
+          }
+        },
+        {
+          "phrase": "mental health",
+          "cefr": "B2",
+          "diff": "mental health 是心理健康；mentality 是思考方式，不是健康狀態。",
+          "zh": "心理健康",
+          "kind": [
+            "root"
+          ],
+          "example": {
+            "en": "The company offers programs to support the mental health of employees.",
+            "zh": "公司提供支持員工心理健康的方案。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "dissent",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/dɪˈsent/",
+      "pos": "n.",
+      "zh": "異議、不同意見",
+      "en": "strong disagreement with an opinion or decision that most people accept",
+      "en_zh": "對多數人接受的意見或決定表示強烈不同意",
+      "note": "語氣比 disagreement 正式，常見於董事會、政策與會議紀錄。常和 voice、express 搭配。",
+      "grammar_note": "動詞 dissent 是不及物，反對的對象前要加 from：\n✓ Two members dissented from the decision.\n✗ Two members dissented the decision.（缺少 from）\n\n名詞泛指異議時不可數：\n✓ There was little dissent.\n✗ There were little dissents.（不加 -s，也不用 were）",
+      "forms": [
+        {
+          "w": "dissents",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "提出異議",
+          "ipa": "/dɪˈsents/",
+          "example": {
+            "en": "Ms. Lin often dissents when the budget seems unrealistic.",
+            "zh": "預算看起來不切實際時，林女士常提出異議。"
+          }
+        },
+        {
+          "w": "dissented",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "提出了異議",
+          "ipa": "/dɪˈsentɪd/",
+          "example": {
+            "en": "Only one director dissented during yesterday's board meeting.",
+            "zh": "昨天的董事會上只有一位董事表示反對。"
+          }
+        },
+        {
+          "w": "dissenting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "持異議的",
+          "ipa": "/dɪˈsentɪŋ/",
+          "example": {
+            "en": "The minutes should record every dissenting opinion from the committee.",
+            "zh": "會議紀錄應記下委員會的每一項不同意見。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "voice dissent",
+          "cefr": "C1",
+          "zh": "說出異議【正式】",
+          "example": {
+            "en": "Employees should feel safe to voice dissent at work.",
+            "zh": "員工應該能安心地在工作中說出不同意見。"
+          }
+        },
+        {
+          "phrase": "express dissent",
+          "cefr": "C1",
+          "zh": "表達異議【正式】",
+          "example": {
+            "en": "Several shareholders wrote letters to express dissent about the merger.",
+            "zh": "幾位股東寫信表達對合併案的異議。"
+          }
+        },
+        {
+          "phrase": "without dissent",
+          "cefr": "C1",
+          "zh": "無異議地【正式】",
+          "example": {
+            "en": "The committee approved the new schedule without dissent.",
+            "zh": "委員會無異議通過新時程。"
+          }
+        },
+        {
+          "phrase": "dissent from",
+          "cefr": "C1",
+          "zh": "不同意、對…持異議【正式】",
+          "example": {
+            "en": "I must dissent from the view that sales will recover soon.",
+            "zh": "我無法認同銷售很快會回升的看法。"
+          }
+        },
+        {
+          "phrase": "suppress dissent",
+          "cefr": "C2",
+          "zh": "壓制異議【正式】",
+          "example": {
+            "en": "Leaders who suppress dissent may miss serious problems.",
+            "zh": "壓制異議的領導者可能忽略嚴重的問題。"
+          }
+        },
+        {
+          "phrase": "internal dissent",
+          "cefr": "C1",
+          "zh": "內部反對聲音【正式・商業】",
+          "example": {
+            "en": "Internal dissent delayed the company's plan to close two stores.",
+            "zh": "內部反對聲音延後了公司關閉兩家店的計畫。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "The chairperson asked whether there was any dissent before closing.",
+          "zh": "主席在散會前詢問是否有任何異議。"
+        },
+        {
+          "tag": "管理",
+          "en": "Healthy dissent helps a team find weak points in plans.",
+          "zh": "良性的異議幫助團隊找出計畫中的弱點。"
+        },
+        {
+          "tag": "公司政策",
+          "en": "There was growing dissent among staff about the new shifts.",
+          "zh": "員工對新班表的不滿聲浪日益增加。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "If you wish to dissent, please reply before Friday noon.",
+          "zh": "如果您有異議，請在週五中午前回覆。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "descent",
+          "cefr": "C1",
+          "ipa": "/dɪˈsent/",
+          "diff": "descent 是「下降」或「血統」，和 dissent 發音相同。",
+          "zh": "下降、血統",
+          "kind": [
+            "sound",
+            "spell"
+          ],
+          "example": {
+            "en": "The plane began its descent twenty minutes before landing.",
+            "zh": "飛機在降落前二十分鐘開始下降。"
+          }
+        },
+        {
+          "word": "decent",
+          "cefr": "B2",
+          "ipa": "/ˈdiːsənt/",
+          "diff": "decent 是「像樣的、不錯的」，重音在第一音節。",
+          "zh": "不錯的",
+          "kind": [
+            "spell"
+          ],
+          "usage": "decent 是形容詞；dissent 是名詞或動詞。",
+          "example": {
+            "en": "The job offers a decent salary and flexible working hours.",
+            "zh": "這份工作提供不錯的薪水和彈性工時。"
+          }
+        },
+        {
+          "word": "consent",
+          "cefr": "B2",
+          "ipa": "/kənˈsent/",
+          "diff": "consent 是「同意、許可」，和 dissent 意思相反。",
+          "zh": "同意",
+          "kind": [
+            "antonym",
+            "sound"
+          ],
+          "usage": "consent 當動詞接 to；dissent 當動詞接 from。",
+          "example": {
+            "en": "We need your written consent before sharing your personal data.",
+            "zh": "分享您的個資前，我們需要您的書面同意。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "disagreement",
+          "cefr": "B1+",
+          "ipa": "/ˌdɪsəˈɡriːmənt/",
+          "diff": "disagreement 較日常，指一般的意見不合。",
+          "zh": "意見分歧",
+          "example": {
+            "en": "We had a small disagreement about the delivery date.",
+            "zh": "我們對交貨日期有一點意見分歧。"
+          }
+        },
+        {
+          "word": "objection",
+          "cefr": "B2",
+          "ipa": "/əbˈdʒekʃən/",
+          "diff": "objection 是針對特定提案提出的反對理由，後面常接 to。",
+          "zh": "反對",
+          "example": {
+            "en": "Our client raised an objection to the higher service fee.",
+            "zh": "客戶對較高的服務費提出反對。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "opinion",
+          "cefr": "A2+",
+          "pos": "n.",
+          "zh": "意見",
+          "ipa": "/əˈpɪnjən/",
+          "example": {
+            "en": "We would like to hear your opinion about the design.",
+            "zh": "我們想聽聽您對這項設計的意見。"
+          }
+        },
+        {
+          "w": "debate",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "辯論",
+          "ipa": "/dɪˈbeɪt/",
+          "example": {
+            "en": "The budget caused a long debate among the department heads.",
+            "zh": "預算引發部門主管間的長時間辯論。"
+          }
+        },
+        {
+          "w": "protest",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "抗議",
+          "ipa": "/ˈproʊtest/",
+          "example": {
+            "en": "Workers held a protest against the change in holiday pay.",
+            "zh": "員工發起抗議，反對假日薪資的變動。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "dissenter",
+          "cefr": "C2",
+          "ipa": "/dɪˈsentər/",
+          "pos": "n.",
+          "zh": "持異議者",
+          "link": "dissent + -er，做這件事的人，像 worker、speaker。",
+          "example": {
+            "en": "The only dissenter explained why the price was too high.",
+            "zh": "唯一的反對者說明了為何價格太高。"
+          }
+        },
+        {
+          "w": "dissension",
+          "cefr": "C2",
+          "ipa": "/dɪˈsenʃən/",
+          "pos": "n.",
+          "zh": "（團體內的）爭執、不和",
+          "link": "dissent 去 t 加 -sion，指一群人之間的不和。",
+          "example": {
+            "en": "Dissension within the team made the project fall behind schedule.",
+            "zh": "團隊內部的不和使專案進度落後。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/dɪˈsent/",
+          "zh": "異議",
+          "en": "an opinion that is against what most people think",
+          "en_zh": "和多數人想法相反的意見",
+          "example": {
+            "en": "Her dissent was noted in the meeting record.",
+            "zh": "她的異議記錄在會議紀錄中。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/dɪˈsent/",
+          "zh": "持異議",
+          "en": "to say that you do not agree with a decision",
+          "en_zh": "表示自己不同意某項決定",
+          "example": {
+            "en": "Any member may dissent before the plan is approved.",
+            "zh": "計畫通過前，任何成員都可以提出異議。"
+          }
+        }
+      ],
+      "senses": []
+    }
+  ]
+}

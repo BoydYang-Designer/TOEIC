@@ -1,0 +1,287 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "filter bubble",
+      "type": "phrase",
+      "cefr": "C1",
+      "zh": "過濾泡泡、同溫層（只看到自己偏好資訊的狀態）",
+      "en": "a situation where websites mostly show you information that matches your own interests or opinions",
+      "en_zh": "網站大多只顯示符合你自己興趣或看法的資訊的一種狀況",
+      "note": "常用於網路行銷、社群媒體與資訊科技話題，指演算法依照你過去的點擊來挑內容，讓你少看到不同的意見。語感偏負面，多半用來提醒風險。",
+      "pattern": "be in a filter bubble / break out of a filter bubble",
+      "grammar_note": "filter bubble 是可數名詞，單數時前面要有 a、the 或所有格：\n✓ We may be living in a filter bubble.\n✗ We may be living in filter bubble.（缺少冠詞）\n\n表示「身在泡泡裡」用 in，「跳出泡泡」用 break out of：\n✓ She wants to break out of her filter bubble.\n✗ She wants to break out from in her filter bubble.（介系詞多餘）",
+      "examples": [
+        {
+          "tag": "行銷",
+          "en": "A filter bubble can stop customers from seeing our new products.",
+          "zh": "過濾泡泡可能讓顧客看不到我們的新產品。"
+        },
+        {
+          "tag": "會議",
+          "en": "Our team needs to break out of its filter bubble.",
+          "zh": "我們的團隊需要跳出自己的同溫層。"
+        },
+        {
+          "tag": "市場調查",
+          "en": "If you only read one news site, you may enter a filter bubble.",
+          "zh": "如果你只看一個新聞網站，可能會陷入過濾泡泡。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Please read the attached report about filter bubbles and online advertising.",
+          "zh": "請閱讀附件中關於過濾泡泡與網路廣告的報告。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "echo chamber",
+          "cefr": "C1",
+          "diff": "echo chamber 強調身邊的人一直重複相同意見；filter bubble 強調網站或演算法替你篩選內容。",
+          "zh": "同溫層、回音室",
+          "example": {
+            "en": "The online group became an echo chamber with no different opinions.",
+            "zh": "那個網路社團變成了沒有不同意見的同溫層。"
+          }
+        },
+        {
+          "phrase": "information bubble",
+          "cefr": "C1",
+          "diff": "information bubble 的說法較廣，不一定是演算法造成的，也可能是自己只挑某些來源。",
+          "zh": "資訊泡泡",
+          "example": {
+            "en": "Managers in an information bubble may miss important market changes.",
+            "zh": "處在資訊泡泡中的主管可能會錯過重要的市場變化。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "spam filter",
+          "cefr": "B1+",
+          "diff": "spam filter 是擋掉垃圾郵件的工具；filter bubble 是看不到不同資訊的狀態。",
+          "zh": "垃圾郵件過濾器",
+          "kind": [
+            "root"
+          ],
+          "example": {
+            "en": "The spam filter moved your email to the wrong folder.",
+            "zh": "垃圾郵件過濾器把你的信移到了錯誤的資料夾。"
+          }
+        },
+        {
+          "phrase": "economic bubble",
+          "cefr": "B2+",
+          "diff": "economic bubble 指價格漲得過高、可能突然下跌的經濟泡沫，和資訊無關。",
+          "zh": "經濟泡沫",
+          "kind": [
+            "root"
+          ],
+          "example": {
+            "en": "Investors fear that the economic bubble may burst next year.",
+            "zh": "投資人擔心經濟泡沫明年可能破裂。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "groupthink",
+      "type": "word",
+      "cefr": "C2",
+      "ipa": "/ˈɡruːpˌθɪŋk/",
+      "pos": "n.",
+      "zh": "團體迷思",
+      "en": "when people in a group agree too easily and do not question ideas",
+      "en_zh": "團體裡的人太輕易同意，而且不去質疑想法的情況",
+      "note": "常用於管理、會議與決策話題，指大家為了維持和氣而不敢提出反對意見，結果做出不好的決定。帶有明顯的負面語氣。",
+      "grammar_note": "groupthink 是不可數名詞，不加 a，也不加 -s：\n✓ Groupthink can lead to poor decisions.\n✗ A groupthink can lead to poor decisions.（不可數，不加 a）\n\n它是名詞，不當動詞使用：\n✓ The team fell into groupthink.\n✗ The team groupthought about the plan.（沒有這種動詞用法）",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "avoid groupthink",
+          "cefr": "C2",
+          "zh": "避免團體迷思【商業】",
+          "example": {
+            "en": "To avoid groupthink, ask each member to write ideas first.",
+            "zh": "為了避免團體迷思，請每位成員先寫下想法。"
+          }
+        },
+        {
+          "phrase": "prevent groupthink",
+          "cefr": "C2",
+          "zh": "防止團體迷思【正式・商業】",
+          "example": {
+            "en": "An outside adviser can help prevent groupthink on the board.",
+            "zh": "外部顧問能幫助董事會防止團體迷思。"
+          }
+        },
+        {
+          "phrase": "fall into groupthink",
+          "cefr": "C2",
+          "zh": "陷入團體迷思【商業・非直覺：fall into 在此是「陷入某種狀態」，不是「掉進去」】",
+          "example": {
+            "en": "Small teams can easily fall into groupthink under time pressure.",
+            "zh": "小團隊在時間壓力下很容易陷入團體迷思。"
+          }
+        },
+        {
+          "phrase": "lead to groupthink",
+          "cefr": "C2",
+          "zh": "導致團體迷思【正式・商業】",
+          "example": {
+            "en": "A very strong leader may lead to groupthink in meetings.",
+            "zh": "作風非常強勢的領導者可能導致會議出現團體迷思。"
+          }
+        },
+        {
+          "phrase": "suffer from groupthink",
+          "cefr": "C2",
+          "zh": "受團體迷思所害【正式・商業】",
+          "example": {
+            "en": "The company suffered from groupthink and ignored customer complaints.",
+            "zh": "那家公司受團體迷思影響，忽視了顧客的抱怨。"
+          }
+        },
+        {
+          "phrase": "the danger of groupthink",
+          "cefr": "C2",
+          "zh": "團體迷思的危險【正式】",
+          "example": {
+            "en": "Our trainer explained the danger of groupthink to new managers.",
+            "zh": "我們的講師向新任主管說明團體迷思的危險。"
+          }
+        },
+        {
+          "phrase": "a culture of groupthink",
+          "cefr": "C2",
+          "zh": "充滿團體迷思的組織文化【商業】",
+          "example": {
+            "en": "A culture of groupthink makes employees afraid to disagree.",
+            "zh": "充滿團體迷思的文化讓員工不敢表達反對。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "Nobody questioned the budget, which was a clear sign of groupthink.",
+          "zh": "沒有人質疑預算，這是團體迷思的明顯跡象。"
+        },
+        {
+          "tag": "管理",
+          "en": "Good managers welcome different opinions to reduce groupthink.",
+          "zh": "好的主管歡迎不同意見，以減少團體迷思。"
+        },
+        {
+          "tag": "專案檢討",
+          "en": "The project failed partly because of groupthink among senior staff.",
+          "zh": "專案失敗的部分原因是資深員工之間的團體迷思。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "consensus",
+          "cefr": "B2+",
+          "ipa": "/kənˈsensəs/",
+          "diff": "consensus 是討論後達成的共識，語氣中性或正面；groupthink 是沒有認真思考就同意。",
+          "zh": "共識",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "After a long discussion, the team reached a consensus.",
+            "zh": "經過長時間討論後，團隊達成了共識。"
+          }
+        },
+        {
+          "word": "dissent",
+          "cefr": "C1",
+          "ipa": "/dɪˈsent/",
+          "diff": "dissent 是表達不同意，和 groupthink 的一味附和相反。",
+          "zh": "異議",
+          "kind": [
+            "antonym"
+          ],
+          "usage": "dissent 可當名詞或動詞；當動詞時常接 from，groupthink 只當名詞。",
+          "example": {
+            "en": "The chairperson encouraged dissent before the final vote.",
+            "zh": "主席在最後表決前鼓勵大家提出異議。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "herd mentality",
+          "cefr": "C2",
+          "diff": "herd mentality 指盲目跟著多數人做，常用於消費者或投資人；groupthink 多指團體內部的決策。",
+          "zh": "從眾心理",
+          "example": {
+            "en": "Herd mentality caused many investors to buy the same stock.",
+            "zh": "從眾心理讓許多投資人買了同一支股票。"
+          }
+        },
+        {
+          "word": "conformity",
+          "cefr": "C1",
+          "ipa": "/kənˈfɔːrməti/",
+          "diff": "conformity 是遵從團體或規定，語氣較中性，也可用於「符合標準」（in conformity with）。",
+          "zh": "順從、遵從",
+          "example": {
+            "en": "Too much conformity can stop staff from sharing new ideas.",
+            "zh": "過度順從可能讓員工不再分享新想法。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "brainstorming",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "腦力激盪",
+          "ipa": "/ˈbreɪnˌstɔːrmɪŋ/",
+          "example": {
+            "en": "We held a brainstorming session to plan the new campaign.",
+            "zh": "我們舉行腦力激盪會議來規劃新的宣傳活動。"
+          }
+        },
+        {
+          "w": "teamwork",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "團隊合作",
+          "ipa": "/ˈtiːmˌwɜːrk/",
+          "example": {
+            "en": "Good teamwork helped us finish the order on time.",
+            "zh": "良好的團隊合作幫助我們準時完成訂單。"
+          }
+        },
+        {
+          "w": "agreement",
+          "cefr": "B1",
+          "pos": "n.",
+          "zh": "同意、協議",
+          "ipa": "/əˈɡriːmənt/",
+          "example": {
+            "en": "The two departments finally reached an agreement on costs.",
+            "zh": "兩個部門終於就成本達成協議。"
+          }
+        },
+        {
+          "w": "objection",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "反對意見",
+          "ipa": "/əbˈdʒekʃən/",
+          "example": {
+            "en": "Does anyone have an objection to the new schedule?",
+            "zh": "有人對新的時程表有反對意見嗎？"
+          }
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    }
+  ]
+}
