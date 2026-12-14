@@ -1,0 +1,48 @@
+{
+  "week": 3,
+  "day": 6,
+  "extra_vocab": [
+    {
+      "text": "expire",
+      "type": "word",
+      "ipa": "/ɪkˈspaɪər/",
+      "pos": "v.",
+      "zh": "到期、期滿、失效",
+      "en": "to end because the time allowed has finished",
+      "note": "在這篇文章中，Our maintenance contract expires at the end of this month 表示維護合約本月底就到期，所以兩人要討論是否續約。expire 的主詞通常是合約、證件、優惠等有期限的東西，不用於人，且不接受詞。",
+      "forms": [
+        {"w": "expires", "label": "第三人稱單數", "pos": "v.", "zh": "到期", "ipa": "/ɪkˈspaɪərz/", "example": {"en": "The warranty on this laptop expires after two years of use.", "zh": "這台筆電的保固在使用兩年後到期。"}},
+        {"w": "expired", "label": "過去式／過去分詞", "pos": "v./adj.", "zh": "已到期的、已過期的", "ipa": "/ɪkˈspaɪərd/", "example": {"en": "My passport expired last week, so I cannot travel on Monday.", "zh": "我的護照上週到期了，所以星期一無法出差。"}},
+        {"w": "expiring", "label": "現在分詞", "pos": "v.", "zh": "即將到期", "ipa": "/ɪkˈspaɪərɪŋ/", "example": {"en": "Several expiring contracts need to be reviewed before the end of June.", "zh": "好幾份即將到期的合約必須在六月底前審閱。"}},
+        {"w": "expiration", "label": "名詞", "pos": "n.", "zh": "到期、屆滿", "ipa": "/ˌekspəˈreɪʃən/", "example": {"en": "The expiration of the lease gave us a chance to negotiate.", "zh": "租約到期讓我們有機會重新議價。"}}
+      ],
+      "collocations": [
+        {"phrase": "expire on + 日期", "zh": "在某日到期", "example": {"en": "Your membership will expire on December 31.", "zh": "您的會員資格將在十二月三十一日到期。"}, "cefr": "B2"},
+        {"phrase": "expiration date", "zh": "到期日、有效期限", "example": {"en": "Please check the expiration date on your passport.", "zh": "請確認您護照上的有效期限。"}, "cefr": "B2"},
+        {"phrase": "about to expire", "zh": "即將到期", "example": {"en": "The special offer is about to expire this Friday.", "zh": "這項特別優惠將在本週五到期。"}, "cefr": "B2"},
+        {"phrase": "expired contract", "zh": "已到期的合約", "example": {"en": "An expired contract must be renewed before the service continues.", "zh": "已到期的合約必須先續約，服務才能繼續。"}, "cefr": "B2"}
+      ],
+      "examples": [
+        {"tag": "合約", "en": "Our lease expires in June, so we need to start looking for a new office.", "zh": "我們的租約六月到期，所以必須開始找新辦公室。"},
+        {"tag": "電子郵件", "en": "This is a reminder that your software license will expire next week.", "zh": "提醒您，您的軟體授權將在下週到期。"},
+        {"tag": "客服", "en": "The coupon expired yesterday, but we can still offer a small discount.", "zh": "這張優惠券昨天已到期，但我們仍可提供小額折扣。"}
+      ],
+      "confusable": [
+        {"word": "end", "ipa": "/end/", "diff": "end 泛指結束，主詞可以是會議、活動、關係等；expire 專指有期限的東西（合約、證件、優惠）時間到而失效。", "example": {"en": "The training session will end at noon, followed by lunch.", "zh": "訓練課程將在中午結束，接著是午餐。"}, "cefr": "A2", "zh": "結束", "kind": ["meaning"]},
+        {"word": "terminate", "ipa": "/ˈtɜːrməneɪt/", "diff": "terminate 指由某一方主動終止合約或關係，語氣正式；expire 是期限自然屆滿，不是任何一方主動結束。", "example": {"en": "Either party may terminate the agreement with thirty days' written notice.", "zh": "任何一方都可以書面通知三十天後終止協議。"}, "cefr": "C1", "zh": "終止", "kind": ["meaning"]}
+      ],
+      "family": [
+        {"w": "expiration", "pos": "n.", "zh": "到期、屆滿", "ipa": "/ˌekspəˈreɪʃən/", "example": {"en": "The expiration of the contract is next month.", "zh": "合約下個月屆滿。"}, "cefr": "B2"},
+        {"w": "deadline", "pos": "n.", "zh": "截止日期", "ipa": "/ˈdedlaɪn/", "example": {"en": "The deadline for the application is May 10.", "zh": "申請截止日是五月十日。"}, "cefr": "B1"},
+        {"w": "valid", "pos": "adj.", "zh": "有效的", "ipa": "/ˈvælɪd/", "example": {"en": "This ticket is valid for three months.", "zh": "這張票的有效期限是三個月。"}, "cefr": "B2"}
+      ],
+      "derived": [
+        {"w": "expiration", "ipa": "/ˌekspəˈreɪʃən/", "pos": "n.", "zh": "到期、屆滿", "link": "expire + -ation，把「到期」變成名詞，像 explore → exploration", "cefr": "B2", "example": {"en": "Please check the expiration of your insurance before booking the trip.", "zh": "訂行程之前，請先確認你的保險何時到期。"}},
+        {"w": "expiry", "ipa": "/ɪkˈspaɪəri/", "pos": "n.", "zh": "到期（英式）", "link": "expire 的 e 換成 y，變成名詞，英式用法較常見", "cefr": "C1", "example": {"en": "The expiry date of the contract is printed on the first page.", "zh": "合約的到期日印在第一頁。"}}
+      ],
+      "pos_uses": [],
+      "senses": [],
+      "cefr": "B2"
+    }
+  ]
+}

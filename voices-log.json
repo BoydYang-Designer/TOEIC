@@ -40009,6 +40009,24 @@
    "engine": "azure",
    "date": "2026-10-29 17:07"
   },
+  "audio/daily/vocab/commerce_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:47",
+   "text": "The new product has strong commercial potential in overseas markets.",
+   "size": 41280
+  },
+  "audio/daily/vocab/commerce_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:47",
+   "text": "The software is now commercially available in more than ten countries.",
+   "size": 39168
+  },
   "audio/daily/vocab/commerce_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -76452,6 +76470,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 15:01"
+  },
+  "audio/daily/vocab/expire_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 16:07",
+   "text": "Please check the expiration of your insurance before booking the trip.",
+   "size": 38016
+  },
+  "audio/daily/vocab/expire_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 16:07",
+   "text": "The expiry date of the contract is printed on the first page.",
+   "size": 33984
   },
   "audio/daily/vocab/expire_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -123241,13 +123277,10 @@
    "size": 33216
   },
   "audio/daily/vocab/outdated_e2.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-14 09:35",
    "text": "The manager said our pricing policy is outdated.",
-   "size": 28800
+   "size": 73779,
+   "engine": "manual",
+   "date": "2026-12-14 15:54"
   },
   "audio/daily/vocab/outdated_e3.mp3": {
    "voice": "af_heart",
