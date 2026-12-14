@@ -229,7 +229,7 @@ function dnCtxOf(p, from, to, text) {
   return s ? p.slice(s[0], s[1]).trim() : text;
 }
 let dnSelT;
-document.addEventListener('selectionchange', () => { clearTimeout(dnSelT); dnSelT = setTimeout(dnSelRead, 200); });
+document.addEventListener('selectionchange', () => { clearTimeout(dnSelT); dnSelT = setTimeout(() => { try { dnSelRead(); } catch (e) { console.error(e); try { dnToast('選字錯誤：' + (e && e.message || e)); } catch (x) {} } }, 200); }); // 診斷用：手機上沒有主控台，錯誤直接用提示顯示
 /* 全域入庫判斷：已在入庫清單、任何一篇的核心單字、或任何一篇的詳解，都算已在庫 */
 function dnBanked(text) {
   const k = dnKey(text), m = dnMarks().find(q => dnKey(q.text) === k);
