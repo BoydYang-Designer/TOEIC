@@ -1,0 +1,21 @@
+{
+  "week": 1,
+  "day": 3,
+  "extra_vocab": [
+    {
+      "text": "committee",
+      "example_add": [
+        {
+          "block": "derived",
+          "w": "subcommittee",
+          "examples": [
+            { "en": "The finance subcommittee will review the budget before the board meeting.", "zh": "財務小組委員會會在董事會議前審查預算。" }
+          ]
+        }
+      ],
+      "ex_done": [
+        { "id": "xmxiq70ubxphf", "result": "added" }
+      ]
+    }
+  ]
+}

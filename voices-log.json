@@ -292,6 +292,24 @@
    "engine": "azure",
    "date": "2026-10-12 19:50"
   },
+  "audio/daily/vocab/aboard_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Passengers may board the shuttle bus at Gate four.",
+   "size": 29568
+  },
+  "audio/daily/vocab/aboard_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Our onboarding program helps new employees learn the systems quickly.",
+   "size": 38784
+  },
   "audio/daily/vocab/aboard_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -333,6 +351,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:50"
+  },
+  "audio/daily/vocab/aboard_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "part of a team or project; also, on a ship, plane, or train",
+   "size": 37248
+  },
+  "audio/daily/vocab/aboard_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "on or inside a ship, plane, or train",
+   "size": 25344
   },
   "audio/daily/vocab/aboard_sx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -479,6 +515,204 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-29 17:11"
+  },
+  "audio/daily/vocab/abroad_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Many of our engineers go abroad for training every year.",
+   "size": 33024
+  },
+  "audio/daily/vocab/abroad_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "She wants to work abroad for two years after graduation.",
+   "size": 31104
+  },
+  "audio/daily/vocab/abroad_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The scholarship helps students study abroad at top universities.",
+   "size": 35136
+  },
+  "audio/daily/vocab/abroad_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Staff who travel abroad must report their plans in advance.",
+   "size": 36096
+  },
+  "audio/daily/vocab/abroad_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Our new director has lived abroad for ten years.",
+   "size": 29760
+  },
+  "audio/daily/vocab/abroad_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "We receive many orders from abroad during the holiday season.",
+   "size": 33216
+  },
+  "audio/daily/vocab/abroad_c7.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The retailer plans to expand abroad within the next two years.",
+   "size": 35136
+  },
+  "audio/daily/vocab/abroad_c8.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Our brand is well known at home and abroad.",
+   "size": 24768
+  },
+  "audio/daily/vocab/abroad_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "All passengers are now aboard, and the flight will leave soon.",
+   "size": 32256
+  },
+  "audio/daily/vocab/abroad_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The firm offers a broad range of products to its clients.",
+   "size": 33024
+  },
+  "audio/daily/vocab/abroad_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Our sales at home grew, but sales abroad stayed flat.",
+   "size": 32064
+  },
+  "audio/daily/vocab/abroad_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Mr. Lin will be abroad on business until next Friday.",
+   "size": 33216
+  },
+  "audio/daily/vocab/abroad_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "I am currently abroad, so I will reply when I return.",
+   "size": 33024
+  },
+  "audio/daily/vocab/abroad_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Our products are sold in more than twenty countries abroad.",
+   "size": 31488
+  },
+  "audio/daily/vocab/abroad_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The company offers staff a chance to work abroad.",
+   "size": 27648
+  },
+  "audio/daily/vocab/abroad_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "in or to another country",
+   "size": 20160
+  },
+  "audio/daily/vocab/abroad_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Many of our customers live overseas and order online.",
+   "size": 35328
+  },
+  "audio/daily/vocab/abroad_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The firm hired a foreign consultant to advise on exports.",
+   "size": 37056
+  },
+  "audio/daily/vocab/abroad_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "She works in the international sales department.",
+   "size": 26688
+  },
+  "audio/daily/vocab/abroad_mx4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Domestic sales were stronger than exports this quarter.",
+   "size": 33024
+  },
+  "audio/daily/vocab/abroad_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "We have three overseas offices in Asia and Europe.",
+   "size": 30144
+  },
+  "audio/daily/vocab/abroad_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The company is internationally known for its quality service.",
+   "size": 33984
   },
   "audio/daily/vocab/absence_c1.mp3": {
    "voice": "af_heart",
@@ -26449,6 +26683,15 @@
    "engine": "azure",
    "date": "2026-11-09 11:39"
   },
+  "audio/daily/vocab/booth_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Employees must wear a safety boot near the factory floor.",
+   "size": 34944
+  },
   "audio/daily/vocab/booth_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -26547,6 +26790,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 11:39"
+  },
+  "audio/daily/vocab/booth_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "You can buy a train pass at the kiosk in the lobby.",
+   "size": 28992
   },
   "audio/daily/vocab/both-systems-have-their-own-advantages.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -40056,6 +40308,15 @@
    "date": "2026-12-11 16:50",
    "text": "A subcommittee will study the safety plan and report next week.",
    "size": 37248
+  },
+  "audio/daily/vocab/committee_dx1x1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The finance subcommittee will review the budget before the board meeting.",
+   "size": 37440
   },
   "audio/daily/vocab/committee_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -121340,6 +121601,87 @@
    "text": "The two teams are in agreement on the delivery date.",
    "size": 30528
   },
+  "audio/daily/vocab/on-exhibit_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "We plan to exhibit our new line at the spring fair.",
+   "size": 28416
+  },
+  "audio/daily/vocab/on-exhibit_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The new phone will be on sale starting next Monday.",
+   "size": 29184
+  },
+  "audio/daily/vocab/on-exhibit_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Our latest laptops will be on exhibit at the Taipei trade show.",
+   "size": 37824
+  },
+  "audio/daily/vocab/on-exhibit_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The photos are on exhibit in the lobby until the end of May.",
+   "size": 35712
+  },
+  "audio/daily/vocab/on-exhibit_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Several of our products will be on exhibit at Booth 12.",
+   "size": 33408
+  },
+  "audio/daily/vocab/on-exhibit_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Is the new robot still on exhibit this week?",
+   "size": 26688
+  },
+  "audio/daily/vocab/on-exhibit_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "shown to the public in a museum, gallery, or trade show",
+   "size": 33024
+  },
+  "audio/daily/vocab/on-exhibit_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Samples of every fabric are on display in our showroom.",
+   "size": 33792
+  },
+  "audio/daily/vocab/on-exhibit_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The prototype will be on show during the three-day fair.",
+   "size": 30144
+  },
   "audio/daily/vocab/on-our-current-prototype-the-two-sides-m-193453.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -125847,6 +126189,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:26"
+  },
+  "audio/daily/vocab/panel_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Each panelist will have five minutes to answer the question.",
+   "size": 31680
   },
   "audio/daily/vocab/panel_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -139462,36 +139813,36 @@
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-14 15:10",
-   "text": "Our new product line became profitable within six months.",
-   "size": 33600
+   "date": "2026-12-14 15:28",
+   "text": "The new product line has become very profitable for us.",
+   "size": 34368
   },
   "audio/daily/vocab/profit_dx2.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-14 15:10",
-   "text": "We are reviewing the profitability of every product before the budget meeting.",
-   "size": 40320
+   "date": "2026-12-14 15:28",
+   "text": "We are reviewing the profitability of each product line this month.",
+   "size": 35136
   },
   "audio/daily/vocab/profit_dx3.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-14 15:10",
-   "text": "The board decided to close the unprofitable branch next spring.",
-   "size": 37056
+   "date": "2026-12-14 15:28",
+   "text": "We plan to stop selling the unprofitable models next year.",
+   "size": 34368
   },
   "audio/daily/vocab/profit_dx4.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-14 15:10",
-   "text": "The factory has operated profitably since it upgraded its equipment.",
-   "size": 38784
+   "date": "2026-12-14 15:28",
+   "text": "The factory has been running profitably since last spring.",
+   "size": 32832
   },
   "audio/daily/vocab/profit_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -139570,17 +139921,17 @@
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-14 15:10",
-   "text": "the money a business has left after paying its costs",
-   "size": 29184
+   "date": "2026-12-14 15:28",
+   "text": "the money a business has left after paying all its costs",
+   "size": 31680
   },
   "audio/daily/vocab/profit_pe2.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-14 15:10",
-   "text": "to gain money or other good things from something",
+   "date": "2026-12-14 15:28",
+   "text": "to gain money or some other good thing from something",
    "size": 28224
   },
   "audio/daily/vocab/profit_sx1.mp3": {
@@ -195257,6 +195608,330 @@
    "engine": "azure",
    "date": "2026-10-29 13:57"
   },
+  "audio/daily/vocab/wear_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Hotel staff must wear a uniform during every shift.",
+   "size": 33024
+  },
+  "audio/daily/vocab/wear_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Workers wear a mask when they handle the chemicals.",
+   "size": 29568
+  },
+  "audio/daily/vocab/wear_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The new manager wears glasses and always carries a notebook.",
+   "size": 34560
+  },
+  "audio/daily/vocab/wear_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Our office allows casual wear on Fridays.",
+   "size": 27648
+  },
+  "audio/daily/vocab/wear_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "The warranty does not cover normal wear and tear.",
+   "size": 28224
+  },
+  "audio/daily/vocab/wear_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "These work boots will wear out in about a year.",
+   "size": 25728
+  },
+  "audio/daily/vocab/wear_c7.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The effect of the discount will wear off after the holiday.",
+   "size": 31872
+  },
+  "audio/daily/vocab/wear_c8.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Our customers' patience is wearing thin after the third delay.",
+   "size": 37632
+  },
+  "audio/daily/vocab/wear_c9.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "In a small startup, everyone has to wear many hats.",
+   "size": 31872
+  },
+  "audio/daily/vocab/wear_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Where can I find the staff who wear red uniforms?",
+   "size": 28416
+  },
+  "audio/daily/vocab/wear_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Please put on your safety vest before entering the warehouse.",
+   "size": 32832
+  },
+  "audio/daily/vocab/wear_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The company will launch a new wearable device next spring.",
+   "size": 31872
+  },
+  "audio/daily/vocab/wear_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The helmet protects the wearer from falling objects on site.",
+   "size": 33408
+  },
+  "audio/daily/vocab/wear_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Employees must wear a uniform while working at the front desk.",
+   "size": 35328
+  },
+  "audio/daily/vocab/wear_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Please wear a helmet when you enter the construction area.",
+   "size": 31872
+  },
+  "audio/daily/vocab/wear_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "These shoes wear well, so they will last for years.",
+   "size": 29184
+  },
+  "audio/daily/vocab/wear_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "Heavy use will wear the machine parts down over time.",
+   "size": 29952
+  },
+  "audio/daily/vocab/wear_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "to have clothes or something on your body",
+   "size": 24192
+  },
+  "audio/daily/vocab/wear_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "She wears a safety helmet whenever she visits the factory floor.",
+   "size": 36864
+  },
+  "audio/daily/vocab/wear_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "All staff wore name badges at yesterday's trade show.",
+   "size": 31680
+  },
+  "audio/daily/vocab/wear_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "These tires have worn down faster than we expected.",
+   "size": 29760
+  },
+  "audio/daily/vocab/wear_fx4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The worn carpet in the lobby needs replacing soon.",
+   "size": 30528
+  },
+  "audio/daily/vocab/wear_fx5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Visitors must be wearing safety glasses inside the laboratory.",
+   "size": 40320
+  },
+  "audio/daily/vocab/wear_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The store sells both men's clothing and children's clothing.",
+   "size": 31488
+  },
+  "audio/daily/vocab/wear_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Each driver receives a uniform on the first day.",
+   "size": 29184
+  },
+  "audio/daily/vocab/wear_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "She chose a simple outfit for the job interview.",
+   "size": 27456
+  },
+  "audio/daily/vocab/wear_p1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Everyone in the lab must wear gloves and safety glasses.",
+   "size": 34560
+  },
+  "audio/daily/vocab/wear_p2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The machine shows signs of wear after five years of use.",
+   "size": 31872
+  },
+  "audio/daily/vocab/wear_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "to have clothes or something on your body",
+   "size": 24192
+  },
+  "audio/daily/vocab/wear_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "damage that happens after something has been used for a long time",
+   "size": 35904
+  },
+  "audio/daily/vocab/wear_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Staff at the registration desk wear a yellow badge.",
+   "size": 28032
+  },
+  "audio/daily/vocab/wear_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "The brake pads wear out quickly on rough mountain roads.",
+   "size": 30720
+  },
+  "audio/daily/vocab/wear_se1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "to have clothes, glasses, or a badge on your body",
+   "size": 29760
+  },
+  "audio/daily/vocab/wear_se2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "to become thin or damaged after a lot of use",
+   "size": 26880
+  },
+  "audio/daily/vocab/wear_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "She had on a gray suit at the client meeting.",
+   "size": 24192
+  },
+  "audio/daily/vocab/wear_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "Guests are asked to dress in business attire for the dinner.",
+   "size": 32256
+  },
   "audio/daily/vocab/webpage_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -206804,6 +207479,24 @@
    "engine": "azure",
    "date": "2026-11-01 09:05"
   },
+  "audio/daily/words/at-home-and-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "at home and abroad",
+   "size": 15744
+  },
+  "audio/daily/words/at-home.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "at home",
+   "size": 13248
+  },
   "audio/daily/words/at-its-peak.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -210974,6 +211667,15 @@
    "engine": "azure",
    "date": "2026-11-10 15:55"
   },
+  "audio/daily/words/boot.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "boot",
+   "size": 11904
+  },
   "audio/daily/words/booth-number.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -213590,6 +214292,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 13:15"
+  },
+  "audio/daily/words/casual-wear.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "casual wear",
+   "size": 15168
   },
   "audio/daily/words/casual.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -225925,6 +226636,15 @@
    "engine": "azure",
    "date": "2026-10-30 11:04"
   },
+  "audio/daily/words/dress-in.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "dress in",
+   "size": 13440
+  },
   "audio/daily/words/dress-pants.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -229997,6 +230717,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 16:24"
+  },
+  "audio/daily/words/expand-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "expand abroad",
+   "size": 15552
   },
   "audio/daily/words/expand-the-fleet.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -234300,6 +235029,15 @@
    "engine": "azure",
    "date": "2026-10-26 17:02"
   },
+  "audio/daily/words/from-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "from abroad",
+   "size": 13824
+  },
   "audio/daily/words/from-scratch.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -235717,6 +236455,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 13:56"
+  },
+  "audio/daily/words/go-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "go abroad",
+   "size": 13632
   },
   "audio/daily/words/go-after.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -237417,6 +238164,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-30 23:34"
+  },
+  "audio/daily/words/have-on.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "have on",
+   "size": 12864
   },
   "audio/daily/words/have-patience-with.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -244808,6 +245564,15 @@
    "engine": "azure",
    "date": "2026-10-29 17:06"
   },
+  "audio/daily/words/kiosk.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "kiosk",
+   "size": 12864
+  },
   "audio/daily/words/kiss-up-to.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -246433,6 +247198,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 16:34"
+  },
+  "audio/daily/words/live-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "live abroad",
+   "size": 14400
   },
   "audio/daily/words/live-jazz.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -253147,6 +253921,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-17 15:30"
+  },
+  "audio/daily/words/on-sale.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "on sale",
+   "size": 13824
+  },
+  "audio/daily/words/on-show.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "on show",
+   "size": 14016
   },
   "audio/daily/words/on-site.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -274940,6 +275732,15 @@
    "engine": "azure",
    "date": "2026-11-11 12:05"
   },
+  "audio/daily/words/study-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "study abroad",
+   "size": 14784
+  },
   "audio/daily/words/study-biology.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -280700,6 +281501,15 @@
    "engine": "azure",
    "date": "2026-11-10 17:10"
   },
+  "audio/daily/words/travel-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "travel abroad",
+   "size": 14784
+  },
   "audio/daily/words/travel-adapter.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -285367,11 +286177,119 @@
    "engine": "azure",
    "date": "2026-11-11 13:30"
   },
+  "audio/daily/words/wear-a-uniform.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "wear a uniform",
+   "size": 14784
+  },
   "audio/daily/words/wear-a-wristwatch.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 17:17"
+  },
+  "audio/daily/words/wear-and-tear.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "wear and tear",
+   "size": 14400
+  },
+  "audio/daily/words/wear-glasses.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "wear glasses",
+   "size": 15552
+  },
+  "audio/daily/words/wear-many-hats.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wear many hats",
+   "size": 13632
+  },
+  "audio/daily/words/wear-off.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wear off",
+   "size": 12864
+  },
+  "audio/daily/words/wear-out.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "wear out",
+   "size": 13056
+  },
+  "audio/daily/words/wear-thin.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wear thin",
+   "size": 14208
+  },
+  "audio/daily/words/wear.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "wear",
+   "size": 11712
+  },
+  "audio/daily/words/wearable.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wearable",
+   "size": 12672
+  },
+  "audio/daily/words/wearer.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wearer",
+   "size": 12672
+  },
+  "audio/daily/words/wearing.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wearing",
+   "size": 12864
+  },
+  "audio/daily/words/wears.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wears",
+   "size": 12864
   },
   "audio/daily/words/weather-forecast.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -285912,6 +286830,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:52"
+  },
+  "audio/daily/words/where.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "where",
+   "size": 10944
   },
   "audio/daily/words/whereas.mp3": {
    "voice": "af_heart",
@@ -286996,11 +287923,29 @@
    "engine": "azure",
    "date": "2026-11-10 15:52"
   },
+  "audio/daily/words/wore.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "wore",
+   "size": 11904
+  },
   "audio/daily/words/work-a-shift.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-14 21:08"
+  },
+  "audio/daily/words/work-abroad.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:27",
+   "text": "work abroad",
+   "size": 14400
   },
   "audio/daily/words/work-anniversary.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -287364,6 +288309,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 17:36"
+  },
+  "audio/daily/words/worn.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-14 15:28",
+   "text": "worn",
+   "size": 12672
   },
   "audio/daily/words/worried.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
