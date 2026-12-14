@@ -229,7 +229,22 @@ function dnCtxOf(p, from, to, text) {
   return s ? p.slice(s[0], s[1]).trim() : text;
 }
 let dnSelT;
-document.addEventListener('selectionchange', () => { clearTimeout(dnSelT); dnSelT = setTimeout(() => { try { dnSelRead(); } catch (e) { console.error(e); try { dnToast('選字錯誤：' + (e && e.message || e)); } catch (x) {} } }, 200); }); // 診斷用：手機上沒有主控台，錯誤直接用提示顯示
+/* ===== 診斷用（找出手機選字不跳入庫列的原因；問題解決後換回原本那一行）===== */
+function dnDbg(m) { let d = document.getElementById('dn-dbg'); if (!d) { d = document.createElement('div'); d.id = 'dn-dbg'; d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(0,0,0,.82);color:#7CFC00;font:11px/1.35 monospace;padding:3px 6px;pointer-events:none;white-space:pre-wrap;word-break:break-all'; document.body.appendChild(d); } d.textContent = m; }
+document.addEventListener('selectionchange', () => { clearTimeout(dnSelT); dnSelT = setTimeout(() => {
+  const L = [], s = window.getSelection();
+  L.push('1 event ' + new Date().toTimeString().slice(0, 8));
+  try {
+    L.push('2 view=' + cur.view + ' detail-text=' + !!document.getElementById('detail-text') + ' collapsed=' + (s ? s.isCollapsed : 'nosel') + ' sel="' + (s ? String(s).slice(0, 30) : '') + '"');
+    DN.sel = null;
+    dnSelRead();
+    L.push('3 DN.sel=' + (DN.sel ? JSON.stringify({ t: DN.sel.text, ty: DN.sel.type, src: DN.sel.src }) : 'null'));
+    const b = document.getElementById('dn-bar');
+    if (b) { const r = b.getBoundingClientRect(); L.push('4 bar display=' + b.style.display + ' top=' + Math.round(r.top) + ' h=' + Math.round(r.height) + ' winH=' + innerHeight + ' z=' + getComputedStyle(b).zIndex + ' pos=' + getComputedStyle(b).position); }
+    else L.push('4 no #dn-bar');
+  } catch (e) { L.push('ERR ' + (e && e.message || e)); }
+  dnDbg(L.join('\n'));
+}, 200); });
 /* 全域入庫判斷：已在入庫清單、任何一篇的核心單字、或任何一篇的詳解，都算已在庫 */
 function dnBanked(text) {
   const k = dnKey(text), m = dnMarks().find(q => dnKey(q.text) === k);
