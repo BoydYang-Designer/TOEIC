@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "dpmxoflzlglrl2",
+      "word": "extent",
+      "type": "compare",
+      "words": ["extent", "extend"],
+      "quote": "extent 🎙3＋",
+      "q": "如何分辨與記得這兩個字差別",
+      "text": "一、先直接回答\n\n- extent：名詞，意思是「程度、範圍、規模」。\n- extend：動詞，意思是「延長、延伸、擴大、提供（邀請、協助）」。\n\n簡單說：extent 是「一個東西」（程度有多大），extend 是「一個動作」（把某物拉長或擴大）。\n\n二、判斷方法\n\n1. 看句子缺的是名詞還是動詞：前面有 the／some／great 這類字，或後面接 of，多半是名詞 extent；前面有 to、will、can，或主詞後直接接動作，多半是動詞 extend。\n2. 看字尾：extent 的字尾是 -t，名詞結尾；extend 的字尾是 -d，而且結尾是 end（尾端），有「一路延伸到盡頭」的動作感。\n3. 看詞形變化：extend 可以變 extends、extended、extending；extent 是名詞，不會加 -ed 或 -ing。\n\n三、記憶口訣\n\n- extent：結尾 tent（帳篷），帳篷有大小，所以代表「範圍、大小」。\n- extend：結尾 end（結束／尾端），把尾端往外拉，所以是「延長」。\n\n四、常見搭配（多半如此，不是絕對規則）\n\n- extent：to some extent（在某種程度上）、to a large extent（在很大程度上）、the extent of the damage（損害的範圍）、to the extent that...（到……的程度）。\n- extend：extend a deadline（延長期限）、extend a contract（延長合約）、extend an invitation（發出邀請）、extend business hours（延長營業時間）。\n\n五、補充\n\n- extend 的名詞是 extension（延期、分機），不是 extent。所以「申請延期」是 request an extension，不要寫成 request an extent。\n- 兩個字來自同一個拉丁文字根，意思相近，只是詞性與用法不同。"
+      ,
+      "examples": [
+        { "en": "We need to know the extent of the damage first.", "zh": "我們必須先了解損害的範圍。" },
+        { "en": "The client agreed to extend the contract for one year.", "zh": "客戶同意將合約延長一年。" },
+        { "en": "Please extent the deadline until next Friday afternoon.", "zh": "錯誤：這裡需要動詞，應改為 extend。", "ok": false },
+        { "en": "The extend of the damage is still unclear to us.", "zh": "錯誤：這裡需要名詞，應改為 extent。", "ok": false }
+      ]
+    }
+  ]
+}

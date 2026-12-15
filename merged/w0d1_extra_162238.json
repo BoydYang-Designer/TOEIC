@@ -1,0 +1,62 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "yet",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/jet/",
+      "pos": "adv.",
+      "zh": "還（沒）；到目前為止；然而",
+      "en": "up to now, usually used in questions and negative sentences",
+      "en_zh": "到現在為止，通常用在疑問句和否定句",
+      "note": "多益常見於進度確認與追蹤郵件，例如 Has ... yet? 和 not ... yet，用來問或說明某件事到現在有沒有完成。have yet to + V 是較正式的「尚未」，當連接詞的 yet 則表示出人意料的對比，如 simple yet effective。",
+      "grammar_note": "yet 當副詞時用在否定句與疑問句，通常放句尾，搭配現在完成式；肯定句要改用 already：\n✓ Have you sent the invoice yet?\n✓ The report has not been finished yet.\n✗ I have finished the report yet.（肯定句不用 yet，要用 already）\n\nhave yet to + V 本身就是「還沒」的意思，不能再加 not：\n✓ We have yet to receive the payment.\n✗ We have not yet to receive the payment.（yet to 已含否定意思）\n\nyet 當連接詞時，本身已表示對比，不需要再和 but 連用：\n✓ The plan is simple yet effective.\n✗ The plan is simple but yet effective.（but 和 yet 意思重複）",
+      "forms": [],
+      "collocations": [
+        { "phrase": "not yet", "cefr": "A2", "zh": "還沒；尚未【口語・商業】", "example": { "en": "Not yet, but the supplier promised to call us this afternoon.", "zh": "還沒，但供應商答應今天下午會打給我們。" } },
+        { "phrase": "have yet to", "cefr": "B2", "zh": "尚未（做某事）【正式・商業】", "example": { "en": "We have yet to receive the payment from the client.", "zh": "我們還沒收到客戶的款項。" } },
+        { "phrase": "as yet", "cefr": "B2", "zh": "到目前為止；迄今【正式】", "example": { "en": "As yet, no decision has been made about the new office.", "zh": "到目前為止，關於新辦公室還沒有做出決定。" } },
+        { "phrase": "yet another", "cefr": "B2", "zh": "又一個【口語・非直覺：yet 在此不是「還沒」，而是「再多一個」，常帶有厭煩的語氣】", "example": { "en": "Here is yet another reminder about the deadline on Friday.", "zh": "這是關於週五截止日期的又一次提醒。" } },
+        { "phrase": "yet again", "cefr": "B2", "zh": "又一次；再度【口語・非直覺：yet 在此是加強語氣，表示「又發生了一次」】", "example": { "en": "Sales fell yet again in the third quarter of this year.", "zh": "今年第三季的銷售額又再度下滑。" } },
+        { "phrase": "and yet", "cefr": "B2", "zh": "儘管如此；然而【正式・商業】", "example": { "en": "The plan seemed risky, and yet it worked very well.", "zh": "這個計畫看起來有風險，然而成效很好。" } },
+        { "phrase": "simple yet effective", "cefr": "B2", "zh": "簡單卻有效【商業】", "example": { "en": "The new filing system is simple yet effective for small offices.", "zh": "這套新的歸檔系統簡單卻很有效，適合小型辦公室。" } },
+        { "phrase": "not just yet", "cefr": "B1+", "zh": "現在還不行【口語・非直覺：just 在此是加強語氣，不是「剛剛」，意思是「再等一下」】", "example": { "en": "Can we sign the contract now? Not just yet.", "zh": "我們現在可以簽約了嗎？還不行。" } },
+        { "phrase": "the best is yet to come", "cefr": "B2", "zh": "最好的還在後頭【口語・慣用語・非直覺：yet to come 是「尚未發生」，整句表示好事還在後面】", "example": { "en": "Our sales are strong, but the best is yet to come.", "zh": "我們的銷售很強勁，但最好的還在後頭。" } }
+      ],
+      "examples": [
+        { "tag": "電子郵件", "en": "Have you received the updated schedule from the sales team yet?", "zh": "你收到業務團隊更新後的時程表了嗎？" },
+        { "tag": "進度報告", "en": "The contract has not been signed yet, but we expect it soon.", "zh": "合約還沒簽，但我們預期很快會簽。" },
+        { "tag": "會議", "en": "We have yet to decide who will lead the new project.", "zh": "我們還沒決定由誰來帶領新專案。" },
+        { "tag": "對比", "en": "The offer is generous, yet many staff still refuse it.", "zh": "這個條件很優厚，然而許多員工仍然拒絕。" }
+      ],
+      "confusable": [
+        { "word": "already", "ipa": "/ɔːlˈredi/", "cefr": "B1", "diff": "already 用在肯定句，表示「已經」；yet 用在否定句與疑問句，表示「還沒」或「已經了嗎」。", "zh": "已經", "kind": ["meaning", "antonym"], "usage": "already 放在動詞前或句尾，yet 通常放句尾；肯定句說 has already sent，否定句說 has not sent yet。", "example": { "en": "The manager has already approved the budget for next month.", "zh": "經理已經核准了下個月的預算。" } },
+        { "word": "still", "ipa": "/stɪl/", "cefr": "A2", "diff": "still 表示「到現在仍然」，放在動詞前；not yet 是「還沒（以後會）」，語氣較中性。", "zh": "仍然；還是", "kind": ["meaning"], "example": { "en": "We are still waiting for the supplier to reply.", "zh": "我們仍在等供應商回覆。" } },
+        { "word": "yes", "ipa": "/jes/", "cefr": "A1", "diff": "拼法和發音都只差最後一個字母，但 yes 是「是的」，不是時間副詞。", "zh": "是的", "kind": ["spell", "sound"], "example": { "en": "Yes, the report is ready, but it is not signed yet.", "zh": "是的，報告準備好了，但還沒簽名。" } }
+      ],
+      "similar": [
+        { "phrase": "so far", "cefr": "B1", "diff": "so far 肯定、否定句都能用，語氣中性；yet 只用在否定句與疑問句。", "zh": "到目前為止", "example": { "en": "So far, the project has stayed within the budget.", "zh": "到目前為止，專案都沒有超出預算。" } },
+        { "word": "but", "ipa": "/bʌt/", "cefr": "A1", "diff": "but 是最普通的對比連接詞；yet 的對比更強，常帶有「出乎意料」的語氣。", "zh": "但是", "example": { "en": "The product is cheap, but the quality is not very good.", "zh": "這個產品很便宜，但品質不太好。" } },
+        { "word": "nevertheless", "ipa": "/ˌnevərðəˈles/", "cefr": "C1", "diff": "比 yet 更正式，常放句首或句中，多用在書面報告與正式信件。", "zh": "儘管如此", "example": { "en": "Sales dropped; nevertheless, the company stayed profitable this year.", "zh": "銷售下滑，儘管如此，公司今年仍有獲利。" } }
+      ],
+      "family": [
+        { "w": "however", "cefr": "B1", "pos": "adv.", "zh": "然而；不過", "ipa": "/haʊˈevər/", "example": { "en": "The price is high; however, the service is excellent.", "zh": "價格很高，不過服務很棒。" } },
+        { "w": "although", "cefr": "B1", "pos": "conj.", "zh": "雖然", "ipa": "/ɔːlˈðoʊ/", "example": { "en": "Although the meeting was long, we reached an agreement.", "zh": "雖然會議很長，我們還是達成了協議。" } },
+        { "w": "until", "cefr": "B1", "pos": "conj.", "zh": "直到", "ipa": "/ənˈtɪl/", "example": { "en": "Please wait here until the manager calls your name.", "zh": "請在這裡等到經理叫您的名字。" } },
+        { "w": "eventually", "cefr": "B2", "pos": "adv.", "zh": "最後；終究", "ipa": "/ɪˈventʃuəli/", "example": { "en": "The supplier eventually delivered all the parts we ordered.", "zh": "供應商最後把我們訂的零件全部送到了。" } }
+      ],
+      "derived": [],
+      "pos_uses": [
+        { "pos": "adv.", "ipa": "/jet/", "zh": "還（沒）；到目前為止", "en": "up to now, usually used in questions and negative sentences", "en_zh": "到現在為止，通常用在疑問句和否定句", "example": { "en": "The manager has not replied to my email yet.", "zh": "經理還沒有回覆我的電子郵件。" } },
+        { "pos": "conj.", "ipa": "/jet/", "zh": "然而；但是", "en": "used to show a surprising difference between two ideas", "en_zh": "用來表示兩個想法之間出人意料的對比", "example": { "en": "The price is low, yet the quality is excellent.", "zh": "價格很低，然而品質很好。" } }
+      ],
+      "senses": [
+        { "pos": "adv.", "ipa": "/jet/", "zh": "又；再（一次）", "en": "once more, often when something is annoying", "en_zh": "再一次，常帶有厭煩的語氣", "distinguish": "常接 another、again 或 more，強調「又多了一個」，不是「還沒」。", "example": { "en": "The printer broke down yet again this morning.", "zh": "印表機今天早上又壞了。" } },
+        { "pos": "adv.", "ipa": "/jet/", "zh": "更加（加強比較級）", "en": "even, used to make a comparison stronger", "en_zh": "甚至更，用來加強比較的語氣", "distinguish": "放在比較級前，如 yet faster、yet more，語氣正式。", "example": { "en": "The new system is fast, and the next version will be yet faster.", "zh": "新系統很快，而下一個版本會更快。" } },
+        { "pos": "adv.", "ipa": "/jet/", "zh": "仍有可能", "en": "still possible in the future, even if it looks unlikely now", "en_zh": "即使現在看起來不太可能，將來仍有可能", "distinguish": "常和 may、could 連用，如 may yet、could yet。", "example": { "en": "The company may yet win the contract if it lowers its price.", "zh": "如果降價，這家公司仍有可能拿下合約。" } }
+      ]
+    }
+  ]
+}
