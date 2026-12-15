@@ -69,7 +69,7 @@
 
   /* 搭配字塊：刻意不用 <button> 也不把 onclick 寫成 vplay(…)，避免被全站「播放鈕」樣式（圓形圖示）與 pron.js（自動加 🎙）改掉外觀。
      發音規則和詳解的「搭配片語」(_cp) 完全相同：共用單字庫 words/{slug}.mp3（詳解已經錄過的直接沿用）→ 沒有就機器發音；缺的由 auto-speech.py 補錄到同一個位置。 */
-  const collChip = (en, zh) => `<span role="button" tabindex="0" onclick="dpSay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dpSay(this)}" data-w="${esc(en)}" aria-label="播放" class="dp-coll indent-0 inline-flex items-baseline gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1 mr-1.5 mb-1.5 text-sm leading-snug cursor-pointer hover:border-indigo-400"><span>${esc(en)}</span><span class="text-xs text-slate-500">${esc(zh)}</span></span>`;
+  const collChip = (en, zh) => `<span role="button" tabindex="0" onclick="dpSay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dpSay(this)}" data-w="${esc(en)}" aria-label="播放" class="dp-coll indent-0 inline-flex items-baseline gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 mr-2 mb-2 text-base leading-snug cursor-pointer hover:border-indigo-400"><span>${esc(en)}</span><span class="text-sm text-slate-500">${esc(zh)}</span></span>`;
   window.dpSay = el => { try { vplay('', 'deep', '_cp0', el.dataset.w); } catch (e) {} };
 
   /* 🔧 音檔修復用：這個字的深入詳解會念到的每一項（規則與畫面上的 🔊、auto-speech.py 的 deep_jobs 一致）。
