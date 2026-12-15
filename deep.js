@@ -49,6 +49,15 @@
 
   /* 🔊：詳解頁上已經有同一個字／同一句的 🔊 → 照抄它的播放設定（同一個 mp3）；沒有 → 單字查共用發音庫 words/，再沒有就機器發音。
      一律走 vplay，pron.js 的 🎙 與錄音保護才會一起生效。aria-label 刻意不用「發音」，避免被音檔修復清單當成詳解的音檔格。 */
+  // 一行「- 單字：English phrase（中文）、English phrase（中文）。」→ 搭配字塊（整行都符合才算，其他條列不受影響）
+  const CPH = /([A-Za-z][\x20-\x7E’‘“”]*?)（([^）]*)）/g;
+  const parseColl = raw => {
+    const m = /^-\s+([A-Za-z][A-Za-z' -]*)：(.+)$/.exec(raw);
+    if (!m) return null;
+    const items = [...m[2].matchAll(CPH)].map(x => [x[1].trim(), x[2].trim()]);
+    if (!items.length || m[2].replace(CPH, '').replace(/[、，,\s。]/g, '')) return null;
+    return { word: m[1].trim(), items };
+  };
   const EGL = /^([A-Za-z][\x20-\x7E’‘“”]*?[.!?])（(.*)）$/; // 一行「English sentence.（中文）」＝說明裡的例句
   const norm = t => String(t || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().replace(/^["']+|[.!?。"']+$/g, '');
   const source = text => { const k = norm(text); return [...document.querySelectorAll('#detail-text button[onclick^="vplay("]')].find(el => !el.closest('#dp-box') && norm(el.dataset.w) === k); };
@@ -58,12 +67,18 @@
     return `<button onclick="${esc(oc)}" data-t="${esc(s ? s.dataset.t : 'deep')}" data-w="${esc(s ? s.dataset.w : text)}" aria-label="播放" class="indent-0 shrink-0 text-xs text-slate-400 hover:text-indigo-600 cursor-pointer">🔊</button>`;
   };
 
+  /* 搭配字塊：刻意不用 <button> 也不把 onclick 寫成 vplay(…)，避免被全站「播放鈕」樣式（圓形圖示）與 pron.js（自動加 🎙）改掉外觀；
+     點了才呼叫 vplay，播放規則和例句一樣：有 vocab/{slug}.mp3 就播，沒有就機器發音。 */
+  const collChip = (en, zh) => `<span role="button" tabindex="0" onclick="dpSay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dpSay(this)}" data-t="deep" data-w="${esc(en)}" aria-label="播放" class="dp-coll indent-0 inline-flex items-baseline gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1 mr-1.5 mb-1.5 text-sm leading-snug cursor-pointer hover:border-indigo-400"><span class="text-xs text-slate-400">🔊</span><span>${esc(en)}</span><span class="text-xs text-slate-500">${esc(zh)}</span></span>`;
+  window.dpSay = el => { try { vplay('', el.dataset.t || 'deep', '_ctx', el.dataset.w); } catch (e) {} };
+
   /* 🔧 音檔修復用：這個字的深入詳解會念到的每一項（規則與畫面上的 🔊、auto-speech.py 的 deep_jobs 一致）。
      回傳 { slots: 和 dnAuSlots 同格式, used: 全部深入詳解用到的句子檔名 } */
   const speakables = r => {
     const a = r.a || {}, out = [];
     (r.words && r.words.length ? r.words : [r.word]).filter(Boolean).forEach(w => out.push({ text: w, isWord: true, label: '單字' }));
     String(a.text || '').split('\n').forEach(l => { const m = /^(?:-|\d+\.)\s+([^：]{1,30})：/.exec(l.trim()); if (m && /^[A-Za-z][A-Za-z' -]*$/.test(m[1].trim())) out.push({ text: m[1].trim(), isWord: true, label: '條列單字' }); });
+    String(a.text || '').split('\n').forEach(l => { const c = parseColl(l.trim()); if (c) c.items.forEach(([en]) => out.push({ text: en, label: '搭配' })); });
     String(a.text || '').split('\n').forEach(l => { const m = EGL.exec(l.trim()); if (m) out.push({ text: m[1].trim(), label: '說明裡的例句' }); });
     (Array.isArray(a.examples) ? a.examples : []).forEach((x, i) => { if (x && x.en && x.ok !== false) out.push({ text: x.en, label: '例句 #' + (i + 1) }); });
     if (a.en) out.push({ text: a.en, label: '短文' });
@@ -110,6 +125,8 @@
     if (eg) return `<p class="dp-li"><span style="visibility:hidden" aria-hidden="true">• </span>${spk(eg[1].trim())} ${esc(eg[1].trim())}（${esc(eg[2])}）</p>`;
     if (/^[一二三四五六七八九十]+、/.test(l) || /^【[^】]*】$/.test(l))
       return `<h4 class="dp-h">${l}</h4>`;
+    const co = parseColl(raw);
+    if (co) return `<p class="dp-li">• ${spk(co.word, true)} <b>${esc(co.word)}</b>：<span class="block indent-0 mt-1">${co.items.map(([en, zh]) => collChip(en, zh)).join('')}</span></p>`;
     if (/^(-|\d+\.)\s/.test(l))
       return `<p class="dp-li">${l.replace(/^-\s/, '• ').replace(/^((?:•|\d+\.)\s*)([^：]{1,30})：/, (m, mark, term) => {
         const w = term.replace(/&#0?39;|&#x27;|&apos;/g, "'").trim(); // 冒號前是英文單字／片語才加 🔊
@@ -305,7 +322,7 @@
 - words 是這一題綁定的單字（第一個是主字），這些字的詳解頁也會顯示這一題；請讓 words 裡每個字都有被講到（grammar／usage 只講和這題有關的部分；story 的 en 讓每個字至少出現 1 次，主字 3–4 次）。各題互不相干，不要把別題的內容寫進來。
 - 練習題：type 是 compare 時請附 3–5 題，其他類型適合時才加。quiz 陣列，每題 {"q":"含 ____ 的句子","options":[4 個選項],"answer":正確選項的索引（0 起算）,"why":"一行理由"}。答案和理由只放在 quiz，不要寫進 text；text 最後一段可以是「練習」小標題，題目會顯示在它後面，讓我選答案看對錯。
 - 說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），這一行會自動加上發音鈕；同一句也要放進 examples，才不會重複錄音檔。
-- type 是 compare 時，text 依序寫：一、先看總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，例如「- extend：v. 延長、延伸。畫面：一條線被拉長。」，下一行放一句例句）；二、判斷方法；三、常考搭配；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。
+- type 是 compare 時，text 依序寫：一、先看總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，例如「- extend：v. 延長、延伸。畫面：一條線被拉長。」，下一行放一句例句）；二、判斷方法；三、常考搭配（每個字一行「- 單字：English phrase（中文）、English phrase（中文）」，英文搭配寫在全形括號前，每個搭配會變成可點擊發音的字塊）；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。
 - 詞性一律用縮寫 n.、v.、adj.、adv.（例如「- extend：v. 延長」），不要寫「名詞」「動詞」「形容詞」「副詞」。
 - text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前（例如「- addition：…」），段落之間空一行。修正了 old 哪些地方只在聊天回覆說明，不要寫進 text。
 【輸出】請產生可下載的 JSON 檔案，檔名 ${D.e.text.replace(/[^A-Za-z0-9]+/g, '_')}_${stamp}_deep.json（UTF-8、純 JSON）。同時在聊天裡用繁體中文條列主要內容（每題結論與重點例句，不要貼出整份 JSON）。無法產生檔案時才附 json 程式碼區塊。
