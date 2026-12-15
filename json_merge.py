@@ -3824,6 +3824,22 @@ class WordDeep(Profile):
         for k in ('words', 'examples'):
             if k in e and not isinstance(e[k], list):
                 er.append('%s 必須是陣列' % k)
+        qz = e.get('quiz')   # 練習題：[{q, options:[…], answer:索引（0 起算，或 A～）, why}]
+        if qz is not None:
+            if not isinstance(qz, list):
+                er.append('quiz 必須是陣列')
+            else:
+                for i, x in enumerate(qz, 1):
+                    opts = x.get('options') if isinstance(x, dict) else None
+                    if not isinstance(opts, list) or len(opts) < 2 or any(not str(o or '').strip() for o in opts):
+                        er.append('quiz 第 %d 題：options 要有 2 個以上、不能空白' % i)
+                        continue
+                    if not str(x.get('q') or '').strip():
+                        er.append('quiz 第 %d 題：缺少 q' % i)
+                    a = x.get('answer')
+                    pos = a if isinstance(a, int) and not isinstance(a, bool) else 'ABCDEF'.find(str(a or '').strip().upper()[:1] or '?')
+                    if not 0 <= pos < len(opts):
+                        er.append('quiz 第 %d 題：answer 要是 0～%d 的索引（或 A～）' % (i, len(opts) - 1))
         return er, []
 
     def same_content(self, a, b):

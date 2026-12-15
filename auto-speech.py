@@ -889,15 +889,21 @@ def deep_jobs(root: Path, items, vdir, wdir, seen):
             continue
         words = [str(w).strip() for w in (r.get("words") or [r.get("word")]) if str(w or "").strip()]
         terms = list(words)
+        inline = []   # 說明文字裡一行「English sentence.（中文）」的英文句（和 examples 同一句就是同一個 mp3，不會重錄）
         for line in str(r.get("text") or "").split("\n"):   # 「- exhibit：…」冒號前的英文
             m = re.match(r"(?:-|\d+\.)\s+([^：]{1,30})：", line.strip())
             if m and re.fullmatch(r"[A-Za-z][A-Za-z' -]*", m.group(1).strip()):
                 terms.append(m.group(1).strip())
+            g = re.match(r"([A-Za-z][\x20-\x7E’‘“”]*?[.!?])（", line.strip())
+            if g:
+                inline.append(g.group(1).strip())
         sents = [str(x.get("en") or "").strip() for x in r.get("examples") or [] if isinstance(x, dict) and x.get("ok") is not False]
+        sents += inline
         sents.append(str(r.get("en") or "").strip())
         found = [have[norm(w)] for w in words if norm(w) in have]
         want = [(wdir / f"{slug(t)}.mp3", speak_text(t)) for t in terms]
         want += [(vdir / f"{slug(t)}.mp3", t) for t in sents if t and not (found and all(key(t) in s for s in found))]
+        want = list(dict(want).items())   # 同一個檔只算一次（說明裡的例句與 examples 相同時）
         for p, t in want:
             if p.parent == vdir:
                 made[p.name] = dict(text=t, words=words)

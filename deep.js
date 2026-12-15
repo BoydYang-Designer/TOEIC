@@ -49,6 +49,7 @@
 
   /* 🔊：詳解頁上已經有同一個字／同一句的 🔊 → 照抄它的播放設定（同一個 mp3）；沒有 → 單字查共用發音庫 words/，再沒有就機器發音。
      一律走 vplay，pron.js 的 🎙 與錄音保護才會一起生效。aria-label 刻意不用「發音」，避免被音檔修復清單當成詳解的音檔格。 */
+  const EGL = /^([A-Za-z][\x20-\x7E’‘“”]*?[.!?])（(.*)）$/; // 一行「English sentence.（中文）」＝說明裡的例句
   const norm = t => String(t || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().replace(/^["']+|[.!?。"']+$/g, '');
   const source = text => { const k = norm(text); return [...document.querySelectorAll('#detail-text button[onclick^="vplay("]')].find(el => !el.closest('#dp-box') && norm(el.dataset.w) === k); };
   const spk = (text, isWord) => {
@@ -63,6 +64,7 @@
     const a = r.a || {}, out = [];
     (r.words && r.words.length ? r.words : [r.word]).filter(Boolean).forEach(w => out.push({ text: w, isWord: true, label: '單字' }));
     String(a.text || '').split('\n').forEach(l => { const m = /^(?:-|\d+\.)\s+([^：]{1,30})：/.exec(l.trim()); if (m && /^[A-Za-z][A-Za-z' -]*$/.test(m[1].trim())) out.push({ text: m[1].trim(), isWord: true, label: '條列單字' }); });
+    String(a.text || '').split('\n').forEach(l => { const m = EGL.exec(l.trim()); if (m) out.push({ text: m[1].trim(), label: '說明裡的例句' }); });
     (Array.isArray(a.examples) ? a.examples : []).forEach((x, i) => { if (x && x.en && x.ok !== false) out.push({ text: x.en, label: '例句 #' + (i + 1) }); });
     if (a.en) out.push({ text: a.en, label: '短文' });
     return out;
@@ -99,9 +101,13 @@
   const mark = (html, re) => !re ? html : html.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(re, '<mark class="dp-kw">$1</mark>')).join('');
 
   // 把 text 依行首符號排版：一、／【標題】→ 小標題；- 或 1. → 條列（冒號前加粗）；空行 → 間距
-  const fmt = (s, re) => esc(s).split('\n').map(l => {
-    l = l.trim();
+  const fmt = (s, re) => String(s).split('\n').map(raw => {
+    raw = raw.trim(); const l = esc(raw);
     if (!l) return '<div class="dp-gap"></div>';
+    // 「English sentence.（中文）」→ 英文前加 🔊；和下方「例句」是同一句時，播放設定與 mp3 都沿用，不另外錄
+    const eg = EGL.exec(raw);
+    // 和單字條列行同一個 class、同樣寬度的（看不見的）「• 」，讓 🔊 與單字條列的 🔊 左右對齊
+    if (eg) return `<p class="dp-li"><span style="visibility:hidden" aria-hidden="true">• </span>${spk(eg[1].trim())} ${esc(eg[1].trim())}（${esc(eg[2])}）</p>`;
     if (/^[一二三四五六七八九十]+、/.test(l) || /^【[^】]*】$/.test(l))
       return `<h4 class="dp-h">${l}</h4>`;
     if (/^(-|\d+\.)\s/.test(l))
@@ -112,6 +118,30 @@
     return `<p class="dp-p">${l.replace(/^(【[^】]*】)/, '<b>$1</b>')}</p>`;
   }).map(h => mark(h, re)).join('');
 
+  /* 練習題：a.quiz = [{ q, options:[…], answer:正確選項索引（0 起算，也可寫 "B"）, why }]，顯示在說明（text）之後 */
+  const qz = a => {
+    if (!Array.isArray(a.quiz) || !a.quiz.length) return '';
+    const L = 'ABCDEF';
+    return `<div class="dp-quiz mt-2 mb-3">${a.quiz.map((x, i) => {
+      const opts = Array.isArray(x.options) ? x.options : [];
+      const ans = typeof x.answer === 'number' ? x.answer : L.indexOf(String(x.answer || '').trim().toUpperCase()[0]);
+      return `<div class="dp-qz mb-3" data-ans="${ans}" data-why="${esc(x.why || '')}"><p class="dp-p">${i + 1}. ${esc(x.q || '')}</p><div class="flex flex-col gap-1.5 mt-1">${opts.map((o, j) => `<button type="button" onclick="dpQz(this,${j})" class="dp-qo text-left text-sm rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 cursor-pointer">(${L[j]}) ${esc(o)}</button>`).join('')}</div><p class="dp-qr hidden text-sm mt-1.5"></p></div>`;
+    }).join('')}<button type="button" onclick="dpQzReset()" class="text-xs underline cursor-pointer text-slate-500">重做這組練習</button></div>`;
+  };
+  window.dpQz = (btn, j) => {
+    const box = btn.closest('.dp-qz'); if (!box || box.dataset.done) return;
+    box.dataset.done = '1';
+    const ans = +box.dataset.ans;
+    [...box.querySelectorAll('.dp-qo')].forEach((el, k) => {
+      el.disabled = true; el.classList.remove('cursor-pointer');
+      if (k === ans) el.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950', 'text-emerald-800', 'dark:text-emerald-200');
+      else if (k === j) el.classList.add('border-red-400', 'bg-red-50', 'dark:bg-red-950', 'text-red-700', 'dark:text-red-300');
+    });
+    const r = box.querySelector('.dp-qr'); r.classList.remove('hidden');
+    r.textContent = (j === ans ? '✓ 答對了。' : '✗ 答錯了，正確答案是 (' + 'ABCDEF'[ans] + ')。') + (box.dataset.why ? ' ' + box.dataset.why : '');
+  };
+  window.dpQzReset = () => refresh();
+
   function item(r, word) {
     const re = kwRe([word, r.word, ...(r.words || [])]);
     // 圈選的句子只在「不是單純圈了某個綁定單字」、也沒有重複出現在問題裡時才顯示（否則和標題、字詞膠囊重複）
@@ -120,7 +150,7 @@
     let body = `<p class="dp-pending">${r.draft ? '草稿' : '待回答'}　<button onclick="dpEdit('${esc(r.id)}')" class="underline cursor-pointer">${r.draft ? '繼續寫' : '編輯'}</button></p>`;
     if (a) {
       const hi = s => mark(esc(s), re);
-      body = (a.text ? `<div class="dp-text">${fmt(a.text, re)}</div>` : '')
+      body = (a.text ? `<div class="dp-text">${fmt(a.text, re)}</div>` : '') + qz(a)
         + (a.en ? `<div class="dp-story"><p class="whitespace-pre-line">${spk(a.en)} ${hi(a.en)}</p></div>` : '')
         + (a.zh ? `<details class="dp-zh"><summary>中文翻譯</summary><p class="whitespace-pre-line">${esc(a.zh)}</p></details>` : '')
         + (Array.isArray(a.examples) && a.examples.length ? `<div class="dp-exs"><p class="dp-exs-t">例句</p>${a.examples.map(x => `<div class="dp-ex${x.ok === false ? ' dp-bad' : ''}">${x.ok === false ? '<span class="dp-x" title="錯誤示範" aria-label="錯誤示範">✗</span>' : spk(x.en || '')}<div><p class="dp-en">${hi(x.en || '')}</p><p class="dp-zh-s">${esc(x.zh || '')}</p></div></div>`).join('')}</div>` : '');
@@ -273,9 +303,13 @@
 - type 是 story（q 是風格）：en 寫 80–120 字，word 出現 3–4 次，只挑 2–3 個常見用法；zh 放中文翻譯。
 - 題目有 replaces 時是「整頁重寫」：q 是我希望的說明方式。參考 old，但從頭寫成一篇完整、有條理的新說明（words 裡每個字都要講到，修正 old 的錯誤），examples 可給 4–8 句。replaces 照抄，old 不要輸出。
 - words 是這一題綁定的單字（第一個是主字），這些字的詳解頁也會顯示這一題；請讓 words 裡每個字都有被講到（grammar／usage 只講和這題有關的部分；story 的 en 讓每個字至少出現 1 次，主字 3–4 次）。各題互不相干，不要把別題的內容寫進來。
+- 練習題：type 是 compare 時請附 3–5 題，其他類型適合時才加。quiz 陣列，每題 {"q":"含 ____ 的句子","options":[4 個選項],"answer":正確選項的索引（0 起算）,"why":"一行理由"}。答案和理由只放在 quiz，不要寫進 text；text 最後一段可以是「練習」小標題，題目會顯示在它後面，讓我選答案看對錯。
+- 說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），這一行會自動加上發音鈕；同一句也要放進 examples，才不會重複錄音檔。
+- type 是 compare 時，text 依序寫：一、先看總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，例如「- extend：v. 延長、延伸。畫面：一條線被拉長。」，下一行放一句例句）；二、判斷方法；三、常考搭配；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。
+- 詞性一律用縮寫 n.、v.、adj.、adv.（例如「- extend：v. 延長」），不要寫「名詞」「動詞」「形容詞」「副詞」。
 - text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前（例如「- addition：…」），段落之間空一行。修正了 old 哪些地方只在聊天回覆說明，不要寫進 text。
 【輸出】請產生可下載的 JSON 檔案，檔名 ${D.e.text.replace(/[^A-Za-z0-9]+/g, '_')}_${stamp}_deep.json（UTF-8、純 JSON）。同時在聊天裡用繁體中文條列主要內容（每題結論與重點例句，不要貼出整份 JSON）。無法產生檔案時才附 json 程式碼區塊。
-格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"text":"","examples":[{"en":"","zh":""}],"en":"","zh":""}]}
+格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"text":"","examples":[{"en":"","zh":""}],"quiz":[],"en":"","zh":""}]}
 id、word、type、words、quote、q 照抄下面的題目；用不到的回答欄位省略。
 
 ${JSON.stringify(list, null, 2)}`);
