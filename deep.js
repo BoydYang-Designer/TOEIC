@@ -67,10 +67,10 @@
     return `<button onclick="${esc(oc)}" data-t="${esc(s ? s.dataset.t : 'deep')}" data-w="${esc(s ? s.dataset.w : text)}" aria-label="播放" class="indent-0 shrink-0 text-xs text-slate-400 hover:text-indigo-600 cursor-pointer">🔊</button>`;
   };
 
-  /* 搭配字塊：刻意不用 <button> 也不把 onclick 寫成 vplay(…)，避免被全站「播放鈕」樣式（圓形圖示）與 pron.js（自動加 🎙）改掉外觀；
-     點了才呼叫 vplay，播放規則和例句一樣：有 vocab/{slug}.mp3 就播，沒有就機器發音。 */
-  const collChip = (en, zh) => `<span role="button" tabindex="0" onclick="dpSay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dpSay(this)}" data-t="deep" data-w="${esc(en)}" aria-label="播放" class="dp-coll indent-0 inline-flex items-baseline gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1 mr-1.5 mb-1.5 text-sm leading-snug cursor-pointer hover:border-indigo-400"><span class="text-xs text-slate-400">🔊</span><span>${esc(en)}</span><span class="text-xs text-slate-500">${esc(zh)}</span></span>`;
-  window.dpSay = el => { try { vplay('', el.dataset.t || 'deep', '_ctx', el.dataset.w); } catch (e) {} };
+  /* 搭配字塊：刻意不用 <button> 也不把 onclick 寫成 vplay(…)，避免被全站「播放鈕」樣式（圓形圖示）與 pron.js（自動加 🎙）改掉外觀。
+     發音規則和詳解的「搭配片語」(_cp) 完全相同：共用單字庫 words/{slug}.mp3（詳解已經錄過的直接沿用）→ 沒有就機器發音；缺的由 auto-speech.py 補錄到同一個位置。 */
+  const collChip = (en, zh) => `<span role="button" tabindex="0" onclick="dpSay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dpSay(this)}" data-w="${esc(en)}" aria-label="播放" class="dp-coll indent-0 inline-flex items-baseline gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1 mr-1.5 mb-1.5 text-sm leading-snug cursor-pointer hover:border-indigo-400"><span>${esc(en)}</span><span class="text-xs text-slate-500">${esc(zh)}</span></span>`;
+  window.dpSay = el => { try { vplay('', 'deep', '_cp0', el.dataset.w); } catch (e) {} };
 
   /* 🔧 音檔修復用：這個字的深入詳解會念到的每一項（規則與畫面上的 🔊、auto-speech.py 的 deep_jobs 一致）。
      回傳 { slots: 和 dnAuSlots 同格式, used: 全部深入詳解用到的句子檔名 } */
@@ -78,7 +78,7 @@
     const a = r.a || {}, out = [];
     (r.words && r.words.length ? r.words : [r.word]).filter(Boolean).forEach(w => out.push({ text: w, isWord: true, label: '單字' }));
     String(a.text || '').split('\n').forEach(l => { const m = /^(?:-|\d+\.)\s+([^：]{1,30})：/.exec(l.trim()); if (m && /^[A-Za-z][A-Za-z' -]*$/.test(m[1].trim())) out.push({ text: m[1].trim(), isWord: true, label: '條列單字' }); });
-    String(a.text || '').split('\n').forEach(l => { const c = parseColl(l.trim()); if (c) c.items.forEach(([en]) => out.push({ text: en, label: '搭配' })); });
+    String(a.text || '').split('\n').forEach(l => { const c = parseColl(l.trim()); if (c) c.items.forEach(([en]) => out.push({ text: en, isWord: true, label: '搭配' })); });
     String(a.text || '').split('\n').forEach(l => { const m = EGL.exec(l.trim()); if (m) out.push({ text: m[1].trim(), label: '說明裡的例句' }); });
     (Array.isArray(a.examples) ? a.examples : []).forEach((x, i) => { if (x && x.en && x.ok !== false) out.push({ text: x.en, label: '例句 #' + (i + 1) }); });
     if (a.en) out.push({ text: a.en, label: '短文' });

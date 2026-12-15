@@ -897,9 +897,9 @@ def deep_jobs(root: Path, items, vdir, wdir, seen):
             g = re.match(r"([A-Za-z][\x20-\x7E’‘“”]*?[.!?])（", line.strip())
             if g:
                 inline.append(g.group(1).strip())
-            cm = re.match(r"-\s+[A-Za-z][A-Za-z' -]*：(.+)$", line.strip())   # 「- 單字：phrase（中文）、phrase（中文）」搭配字塊
+            cm = re.match(r"-\s+[A-Za-z][A-Za-z' -]*：(.+)$", line.strip())   # 「- 單字：phrase（中文）、phrase（中文）」搭配字塊：和詳解的搭配片語一樣放共用庫 words/，已經有的不重錄
             if cm and re.fullmatch(r"(?:[A-Za-z][\x20-\x7E’‘“”]*?（[^）]*）[、，,\s。]*)+", cm.group(1)):
-                inline += [x.strip() for x in re.findall(r"([A-Za-z][\x20-\x7E’‘“”]*?)（[^）]*）", cm.group(1))]
+                terms += [x.strip() for x in re.findall(r"([A-Za-z][\x20-\x7E’‘“”]*?)（[^）]*）", cm.group(1))]
         sents = [str(x.get("en") or "").strip() for x in r.get("examples") or [] if isinstance(x, dict) and x.get("ok") is not False]
         sents += inline
         sents.append(str(r.get("en") or "").strip())
