@@ -13,10 +13,11 @@
      ⑤ 標題下方顯示「📢 同字不同音：n. /…/　v. /…/」。
    與 auto-speech.py 的 het_items() 規則必須一致（改一邊要改另一邊）。 */
 const HT_CARRIER = { n: 'the ', v: 'to ', adj: 'very ' };
+const HT_CARRIER_W = { overall: { adj: 'the ' } }; // 單字專屬前綴（優先於 HT_CARRIER）：不分程度的形容詞（overall）不能用 very，改念 the overall；pron.js 的 prHetInfo 會在 the 找不到名詞時改當形容詞；auto-speech.py 的 HET_CARRIER 也要加同一份
 const htArr = a => Array.isArray(a) ? a : (a ? [a] : []);
 const htIpaN = s => String(s || '').toLowerCase().replace(/[\/\s]/g, '').replace(/[ːˌ]/g, '').replace(/[ɪəɚʌᵻ]/g, 'ə');
 const htSfx = (a, b) => a !== b && ((b.startsWith(a) && b.length - a.length <= 3) || (a.startsWith(b) && a.length - b.length <= 3)); // 只差字尾（revise／revised）不算不同念法；與 auto-speech.py 的 ipa_sfx 一致
-function htSay(w, pos, label) { const m = String(pos || '').toLowerCase().match(/[a-z]+/), k = m ? m[0] : ''; if (k === 'v' && label) return (/第三人稱/.test(label) ? 'she ' : '') + w; /* forms：動詞第三人稱用 she presents；過去式等不會撞音，不加前綴 */ return (HT_CARRIER[k] || '') + w; }
+function htSay(w, pos, label) { const m = String(pos || '').toLowerCase().match(/[a-z]+/), k = m ? m[0] : ''; if (k === 'v' && label) return (/第三人稱/.test(label) ? 'she ' : '') + w; /* forms：動詞第三人稱用 she presents；過去式等不會撞音，不加前綴 */ const ov = HT_CARRIER_W[String(w).toLowerCase()]; return ((ov && ov[k]) || HT_CARRIER[k] || '') + w; }
 const HT_C = new WeakMap();
 function htHet(e) { // → Map('pos_uses:0' → { w, ipa, pos, say })；沒有同字不同音 → 空 Map
   if (!e || typeof e !== 'object') return new Map();

@@ -424,9 +424,10 @@ function prHetInfo(text) { // → { pos, zh }；不是這種片語就回傳空�
   const none = { pos: '', zh: '' };
   try {
     const q = /^(to|the|a|an|very)\s+(\S+)$/.exec(prNorm(text)); if (!q) return none;
-    const pos = q[1] === 'to' ? 'v.' : q[1] === 'very' ? 'adj.' : 'n.', word = q[2];
+    const base = q[1] === 'to' ? 'v.' : q[1] === 'very' ? 'adj.' : 'n.', word = q[2];
+    const tries = q[1] === 'the' ? ['n.', 'adj.'] : [base]; // the overall：名詞找不到時改當形容詞（hetero.js HT_CARRIER_W）
     let now = null; try { now = find(cur.w, cur.d); } catch (e) {}
-    for (const x of [now, ...prArts()]) {
+    for (const pos of tries) for (const x of [now, ...prArts()]) {
       if (!x) continue;
       for (const e of [...(x.extra_vocab || []), ...(x.vocab || [])]) {
         if (!e || prNorm(e.lemma || e.text || e.word) !== word) continue;
@@ -434,7 +435,7 @@ function prHetInfo(text) { // → { pos, zh }；不是這種片語就回傳空�
         if (hit) return { pos, zh: hit.zh };
       }
     }
-    return { pos, zh: '' };
+    return { pos: base, zh: '' };
   } catch (e) { return none; }
 }
 
@@ -828,7 +829,7 @@ function prRender() {
       ${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text); return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
       <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>
-        <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prStrictSet(${prStrictOn() ? 0 : 1})" title="評分模式：寬鬆＝5 個候選取最高分；嚴格＝只看引擎第 1 候選。點一下切換，已有結果會立刻重新計分" class="${skCtl}">${prStrictOn() ? '🎯 嚴格' : '🎯 寬鬆'}</button><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
+        <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
       <section class="sticky top-0 z-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md px-3 py-2 mb-2"><div class="flex items-center gap-3">
         <button onclick="prToggle()" ${busy ? 'disabled' : ''} class="h-12 w-12 shrink-0 rounded-full text-xl shadow ${micCls}" aria-label="錄音">${rec ? '⏹' : '🎙'}</button>
         <div class="min-w-0 flex-1"><p class="text-xs text-slate-500 leading-snug">${lbl}</p>
