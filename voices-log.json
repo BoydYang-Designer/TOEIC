@@ -117711,6 +117711,87 @@
    "engine": "azure",
    "date": "2026-11-20 10:47"
   },
+  "audio/daily/vocab/meteor-shower_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "The museum displays a meteorite that fell near the town.",
+   "size": 31872
+  },
+  "audio/daily/vocab/meteor-shower_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "The meteorologist said the sky will be clear on Saturday.",
+   "size": 32640
+  },
+  "audio/daily/vocab/meteor-shower_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "Visitors can see a comet from the hotel garden tonight.",
+   "size": 31872
+  },
+  "audio/daily/vocab/meteor-shower_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "Our hotel will host a meteor shower viewing party on Friday.",
+   "size": 37440
+  },
+  "audio/daily/vocab/meteor-shower_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "Please join us on the roof to watch the meteor shower tonight.",
+   "size": 33216
+  },
+  "audio/daily/vocab/meteor-shower_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "The company trip includes a night tour to see the meteor shower.",
+   "size": 36288
+  },
+  "audio/daily/vocab/meteor-shower_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "Tickets for the meteor shower tour sell out every year.",
+   "size": 29568
+  },
+  "audio/daily/vocab/meteor-shower_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "a time when many small pieces of space rock burn and make bright lines in the night sky",
+   "size": 47040
+  },
+  "audio/daily/vocab/meteor-shower_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "Guests can make a wish when they see shooting stars.",
+   "size": 26112
+  },
   "audio/daily/vocab/method_c1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -221255,6 +221336,15 @@
    "engine": "azure",
    "date": "2026-11-20 22:12"
   },
+  "audio/daily/words/comet.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "comet",
+   "size": 12288
+  },
   "audio/daily/words/comfort.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -255228,6 +255318,33 @@
    "engine": "azure",
    "date": "2026-11-20 10:47"
   },
+  "audio/daily/words/meteor-shower.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "meteor shower",
+   "size": 14784
+  },
+  "audio/daily/words/meteorite.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "meteorite",
+   "size": 13632
+  },
+  "audio/daily/words/meteorologist.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "meteorologist",
+   "size": 15744
+  },
   "audio/daily/words/meter.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -277044,6 +277161,15 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-30 13:58"
+  },
+  "audio/daily/words/shooting-stars.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-15 09:49",
+   "text": "shooting stars",
+   "size": 15744
   },
   "audio/daily/words/shop-at.mp3": {
    "voice": "en-US-AvaMultilingualNeural",

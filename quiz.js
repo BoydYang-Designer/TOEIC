@@ -7,7 +7,7 @@
      🔤 單字：英文解釋選單字／中文選英文／例句克漏字／詞形／搭配／多義／易混淆／近義／衍生字／相關字／（句子）同義改寫／字族分類（fc，詞性可複選）；答完可播整句 mp3
      🎧 聽力（題幹只能聽，答完才顯示文字）：聽詞形（-s、-ed、-ing…）／聽音辨字（易混淆裡標 sound／spell 的字）／聽英文解釋選字／聽搭配／聽原文選字
      🗣️ 句子與搭配（QZ_SECS 的 sent，用詳解的所有例句）：看中文說英文（sv，口說，附 2–3 個提示字）／聽例句選中文（lz，無字幕）／中文排列句子（sw，點球標）／搭配詞配對（cm，3–5 組）／你說我念（rp，口說，音檔只播一次、不顯示文字）；
-        🔤 單字另有「單字拼音」（sp：聽發音＋詞性＋中文，打字拼出單字；只出單一個字）；
+        🔤 單字另有「單字拼音」（sp：聽發音＋詞性＋中文，打字拼出單字；只出單一個字）；「多義配對」（mm：一個字的各個字義例句配意思，右邊多一個干擾意思）；
         口說題可跳過，跳過的不記錄、不計入成績（一回成績＝有作答的題答對數 ÷ 作答題數，沒麥克風也能通過）
    「題目面向」＝最小單位，每個面向各自記錄（鍵 = 文章 id | 字 | 面向 | 內容雜湊，與題目順序無關）。
 
@@ -424,7 +424,7 @@ function qzListen(x) {
   return Q.filter(Boolean);
 }
 /* ===== 🗣️ 句子與搭配、字族分類：不是選擇題的題型 =====
-   q.mode：sv＝看中文說英文（口說）、rp＝你說我念（口說）、sp＝單字拼音（打字）、sw＝中文排列句子、cm＝搭配詞配對、fc＝字族分類；選擇題 mode＝mc（lz 聽例句選中文也是選擇題，只是歸在 🗣️ 句子與搭配）。
+   q.mode：sv＝看中文說英文（口說）、rp＝你說我念（口說）、sp＝單字拼音（打字）、mm＝多義配對、sw＝中文排列句子、cm＝搭配詞配對、fc＝字族分類；選擇題 mode＝mc（lz 聽例句選中文也是選擇題，只是歸在 🗣️ 句子與搭配）。
    這幾種題沒有選項（opts＝[]、ans＝-1），正解文字放 q.ansT；作答中的狀態放 QZ.X；做完用 qzXFinish 記錄（口說題按「下一題」才記錄）。 */
 const QZ_STOP = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'have', 'will', 'your', 'their', 'there', 'which', 'would', 'could', 'should', 'about', 'been', 'were', 'when', 'what', 'also', 'into', 'than', 'then', 'them', 'they', 'these', 'those', 'before', 'after', 'please', 'every', 'other', 'some', 'more', 'must', 'shall', 'because', 'while', 'where']);
 const qzMk = o => Object.assign({ art: 0, cap: QZ_WORD_CAP, w: '', base: '', stemAu: null, au: null, opts: [], ans: -1, why: '', sentAu: null, lis: 0, ansT: '', mode: 'mc' }, o);
@@ -474,6 +474,23 @@ function qzFcWords(e) { // 字族分類：詞本身＋derived＋forms，每個�
   all.forEach(o => { if (pick.length < 6 && !pick.includes(o)) pick.push(o); });
   return pick.length >= 3 && has().size >= 2 ? pick : null;
 }
+function qzMmQ(x, e) {
+  const T = e.text, wk = qzKey(e.lemma || e.text), seen = new Set(), items = [];
+  qzArr(e.senses).forEach(s => {
+    const en = s && s.example && String(s.example.en || '').trim(); if (!en || !s.zh || seen.has(en) || seen.has(s.zh) || items.length >= 5) return;
+    seen.add(en); seen.add(s.zh);
+    const m = qzFind(en, T) || (qzFormSurf(e, en) || {}).m || null;
+    items.push({ p: en, m: m ? [m.from, m.to] : null, pzh: s.example.zh || '', en: s.en || '', zh: s.zh, pos: s.pos || e.pos || '' });
+  });
+  if (items.length < 2) return [];
+  const parts = z => String(z).replace(/（[^）]*）/g, '').split(/[、，；,;／/]/).map(v => v.trim()).filter(Boolean), own = new Set(items.flatMap(o => parts(o.zh)));
+  const others = qzExtras(x).filter(o => o && o.type !== 'sentence' && o.en && o.zh && qzKey(o.lemma || o.text) !== wk && !parts(o.zh).some(v => own.has(v)));
+  const same = others.filter(o => o.pos === items[0].pos), d = qzShuf(same.length ? same : others)[0];
+  const right = items.map(o => ({ en: o.en, zh: o.zh })).concat(d ? [{ en: qzMask(d.en, d.text), zh: d.zh }] : []);
+  return [qzMk({ key: `${wk}|mm|${qzH(items.map(o => o.p).sort().join('|'))}`, sec: 'vocab', mode: 'mm', kind: '多義配對', w: wk, cap: 1, stem: `<p class="text-xs text-slate-500 mb-1">多義配對：<b>${esc(T)}</b></p><p class="text-sm">每一句裡的 <b>${esc(T)}</b> 是哪個意思？先點左邊的句子，再點右邊的意思；點已配好的可以取消。${d ? '右邊有一個用不到。' : ''}</p>`, items, right, ansT: items.map(o => `${o.p} ＝ ${o.zh}`).join('；'), why: items.map(o => `<p><b>${esc(o.zh)}</b>${o.en ? ` <span class="text-slate-500">${esc(o.en)}</span>` : ''}</p><p class="mb-2">${esc(o.p)}<span class="block text-slate-500">${esc(o.pzh)}</span></p>`).join('') })];
+}
+const qzMmSent = it => it.m ? `${esc(it.p.slice(0, it.m[0]))}<b class="text-indigo-600 dark:text-indigo-400">${esc(it.p.slice(it.m[0], it.m[1]))}</b>${esc(it.p.slice(it.m[1]))}` : esc(it.p);
+const qzMmMean = o => `${o.en ? `<span class="block">${esc(o.en)}</span>` : ''}<span class="block ${o.en ? 'text-xs opacity-80' : ''}">${esc(o.zh)}</span>`;
 function qzDrill(x) {
   const Q = [], wc = s => (String(s).match(/\S+/g) || []).length;
   qzExtras(x).filter(e => e && e.text && e.type !== 'sentence').forEach(e => {
@@ -497,6 +514,8 @@ function qzDrill(x) {
     if (!ph && e.zh && /^[A-Za-z][A-Za-z'’-]*$/.test(T)) {
       Q.push(qzMk({ key: id('sp|' + qzH(T.toLowerCase())), sec: 'vocab', mode: 'sp', lis: 1, kind: '單字拼音', w: wk, au: { kind: 'vplay', text: T, suf: '', fb: T }, stem: `<p class="text-xs text-slate-500 mb-1">聽發音，把這個單字拼出來：</p><p class="text-xl font-bold leading-relaxed">${e.pos ? `<span class="text-base font-normal text-slate-400 mr-2">${esc(e.pos)}</span>` : ''}${esc(qzMask(e.zh, T))}</p>`, ansT: T, why: why0 }));
     }
+    /* 多義配對：這個字的每個字義各一句例句，一次配完；右邊多放一個別的字的意思當干擾，最後一組不能靠刪去法 */
+    qzMmQ(x, e).forEach(q => Q.push(q));
     /* ② 搭配詞配對 */
     qzCmGroups(e).forEach(g => {
       const key = id('cm|' + qzH(g.map(o => o.p).join('|')));
@@ -516,7 +535,7 @@ function qzXInit(q) {
   if (QZ.X && QZ.X.q === q) return QZ.X;
   const X = { q, msg: '', res: null, done: false };
   if (q.mode === 'sw') { X.ord = qzShuf(q.tok.map((_, i) => i)); if (X.ord.length > 1 && X.ord.every((v, i) => v === i)) X.ord = X.ord.slice(1).concat(X.ord[0]); X.ans = []; }
-  if (q.mode === 'cm') { X.ord = qzShuf(q.items.map((_, i) => i)); if (X.ord.every((v, i) => v === i)) X.ord = X.ord.slice(1).concat(X.ord[0]); X.pair = q.items.map(() => -1); X.sel = -1; } // ord[j]＝右邊第 j 格放的是第幾個搭配的中文；pair[i]＝左邊第 i 個配到右邊第幾格
+  if (q.mode === 'cm' || q.mode === 'mm') { X.ord = qzShuf((q.right || q.items).map((_, i) => i)); if (X.ord.every((v, i) => v === i)) X.ord = X.ord.slice(1).concat(X.ord[0]); X.pair = q.items.map(() => -1); X.sel = -1; } // ord[j]＝右邊第 j 格放的是第幾個搭配的中文；pair[i]＝左邊第 i 個配到右邊第幾格
   if (q.mode === 'fc') { X.ord = qzShuf(q.fw.map((_, i) => i)); X.pick = q.fw.map(() => []); }
   QZ.X = X; return X;
 }
@@ -528,7 +547,7 @@ function qzFrame(q, inner) {
 }
 const qzXFoot = (q, ok) => `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了'}</p><div class="space-y-1 leading-relaxed">${q.why}</div>${q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine} !py-1.5 mt-3 text-xs">🔊 播放整句</button>` : ''}</div><button onclick="qzNext()" class="${btn} ${dnPri} w-full mt-4">${QZ.i + 1 >= QZ.qs.length ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>`;
 function qzRunX(q) {
-  const X = qzXInit(q), inner = { sv: qzRunSv, rp: qzRunRp, sp: qzRunSp, sw: qzRunSw, cm: qzRunCm, fc: qzRunFc }[q.mode](q, X);
+  const X = qzXInit(q), inner = { sv: qzRunSv, rp: qzRunRp, sp: qzRunSp, sw: qzRunSw, cm: qzRunCm, mm: qzRunCm, fc: qzRunFc }[q.mode](q, X);
   main.innerHTML = qzFrame(q, inner);
   if (q.mode === 'sp' && !X.done && !X.auto) { // 第一次出現：自動播一次、游標放進輸入框
     X.auto = true; const el = document.getElementById('qz-sp'); if (el) el.focus();
@@ -658,12 +677,12 @@ function qzRunCm(q, X) {
   const L = q.items.map((it, i) => {
     const j = X.pair[i], on = j >= 0;
     const c = done ? (on && ok(i, j) ? QZ_OKC : QZ_NGC) : on ? QZ_PAL[i % 5] : (X.sel === i ? 'border-indigo-500 ring-2 ring-indigo-300 bg-indigo-50 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800');
-    return `<button ${done ? 'disabled' : `onclick="qzCmL(${i})"`} class="w-full text-left rounded-lg border px-3 py-3 text-sm ${c}"><span class="inline-block w-5 text-center rounded-full bg-slate-200 dark:bg-slate-700 text-xs mr-1">${i + 1}</span>${esc(it.p)}${done ? (on && ok(i, j) ? ' <b class="text-emerald-600">✓</b>' : ' <b class="text-rose-600">✗</b>') : ''}</button>`;
+    return `<button ${done ? 'disabled' : `onclick="qzCmL(${i})"`} class="w-full text-left rounded-lg border px-3 py-3 text-sm ${c}"><span class="inline-block w-5 text-center rounded-full bg-slate-200 dark:bg-slate-700 text-xs mr-1">${i + 1}</span>${q.mode === 'mm' ? qzMmSent(it) : esc(it.p)}${done ? (on && ok(i, j) ? ' <b class="text-emerald-600">✓</b>' : ' <b class="text-rose-600">✗</b>') : ''}</button>`;
   }).join('');
   const R = X.ord.map((oi, j) => {
     const k = X.pair.indexOf(j), on = k >= 0;
     const c = done ? (on ? (ok(k, j) ? QZ_OKC : QZ_NGC) : 'border-slate-200 dark:border-slate-800 opacity-60') : on ? QZ_PAL[k % 5] : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800';
-    return `<button ${done ? 'disabled' : `onclick="qzCmR(${j})"`} class="w-full text-left rounded-lg border px-3 py-3 text-sm ${c}">${on ? `<span class="inline-block w-5 text-center rounded-full bg-slate-200 dark:bg-slate-700 text-xs mr-1">${k + 1}</span>` : ''}${esc(q.items[oi].zh)}</button>`;
+    return `<button ${done ? 'disabled' : `onclick="qzCmR(${j})"`} class="w-full text-left rounded-lg border px-3 py-3 text-sm ${c}">${on ? `<span class="inline-block w-5 text-center rounded-full bg-slate-200 dark:bg-slate-700 text-xs mr-1">${k + 1}</span>` : ''}${q.mode === 'mm' ? qzMmMean(q.right[oi]) : esc(q.items[oi].zh)}</button>`;
   }).join('');
   const full = X.pair.every(j => j >= 0);
   return `${q.stem}
@@ -680,7 +699,7 @@ function qzCmR(j) {
 function qzCmCheck() {
   const q = QZ.qs[QZ.i], X = QZ.X; if (!X || X.q !== q || X.done || !X.pair.every(j => j >= 0)) return;
   X.res = q.items.every((_, i) => X.ord[X.pair[i]] === i);
-  qzXFinish(q, X.res, q.items.map((it, i) => `${it.p} → ${q.items[X.ord[X.pair[i]]].zh}`).join('；'), false);
+  qzXFinish(q, X.res, q.items.map((it, i) => `${it.p} → ${(q.right || q.items)[X.ord[X.pair[i]]].zh}`).join('；'), false);
 }
 
 /* ④ 字族分類（歸 🔤 單字）：每個字的詞性可以複選，選的組合要和正解「完全一樣」才算對 */
@@ -850,7 +869,7 @@ const QZ_CATS = [
     ['英文解釋 → 單字', '看英文解釋，選出是哪個字／片語'], ['中文 → 英文', '看中文意思，選出英文'],
     ['例句克漏字', '詳解例句挖空，選出正確的字'], ['詞形', '句子挖空，選出正確的詞形（時態、詞性變化）'],
     ['搭配詞', '填入空格，完成常用搭配'], ['非直覺搭配', '字面推不出來的搭配，選出真正的意思'],
-    ['多義', '這個句子裡的字是哪一個意思'], ['衍生字', '同一字族的衍生字'],
+    ['多義', '這個句子裡的字是哪一個意思'], ['多義配對', '同一個字的幾句例句，配上各自的意思（互動題）'], ['衍生字', '同一字族的衍生字'],
     ['近義字', '哪一個字和題目的字意思最接近'], ['易混淆', '易混淆字，句子填空'],
     ['反義字', '哪一個字和題目的字意思相反'], ['相關字', '相關字，句子填空'],
     ['字族分類', '把同一字族的字，依詞性分類（互動題）'], ['單字拼音', '聽發音、看詞性與中文，打出單字拼法'], ['同義改寫', '哪一句和題幹意思最接近（句子類詳解）']]],
@@ -985,7 +1004,7 @@ const QZ_FIELDS = {
     en: '英文解釋→單字、聽解釋選字', note: '只顯示在詳解頁；可選：由 AI 補寫成題目（quiz_items.json，src＝note）', grammar_note: '程式不自動出題（會有多個合理答案）；答完在解析顯示 💡（qzWhyWord）。由 AI 補寫成題目，存在 quiz_items.json（src＝grammar_note）',
     forms: '詞形、聽詞形、字族分類（fc）、看中文說英文／排列句子的例句', collocations: '搭配詞、聽搭配、非直覺搭配（zh 含【非直覺】）、搭配詞配對（cm，≥3 組）、看中文說英文／排列句子的例句', examples: '例句克漏字、聽例句選中文、聽詞形、（出現屈折形時）詞形、看中文說英文（sv）、排列句子（sw）',
     confusable: '易混淆（句子填空）、聽音辨字（kind 含 sound／spell）、反義字（kind 含 antonym）；diff／usage 只顯示在解析；kind 為 meaning／root／zhsame 沒有專屬題型',
-    similar: '近義字（example 也當 sv／sw 的例句）', family: '相關字（example 也當 sv／sw 的例句）', derived: '衍生字（link 只顯示在解析）、字族分類（fc）', pos_uses: '字族分類（fc）複選詞性的依據（主字多詞性）；其餘只顯示在詳解頁', senses: '多義（≥2 筆）、原文字義（in_passage）',
+    similar: '近義字（example 也當 sv／sw 的例句）', family: '相關字（example 也當 sv／sw 的例句）', derived: '衍生字（link 只顯示在解析）、字族分類（fc）', pos_uses: '字族分類（fc）複選詞性的依據（主字多詞性）；其餘只顯示在詳解頁', senses: '多義、多義配對（≥2 筆）、原文字義（in_passage）',
     nw_done: '（網頁內部標記，不出題）', ex_done: '（網頁內部標記，不出題）', usages: '✗ 資料很少，用途待確認'
   },
   phrase: {
@@ -1022,11 +1041,12 @@ const QZ_AI_TEXT = [
   '■ 出題範圍（單字測驗設定頁最上方）：全部／📄 文章內／🔍 詳解延伸（QZ.scope，存在 qzPrefV1；舊版的「🎯 文章單字」已併入文章內，載入偏好時 word 會轉成 art）。依題目內容判斷（qzScopeOf）：q.art（建題時確認句子出自原文）或 q.aw（題目的字 q.w 有出現在 passage；qzBuild 用 qzArtWords 的 wk 集合設定，要先設 aw 再算 scope）任一成立＝文章內，其餘＝詳解延伸。原文題規則：答案的字（原形或同詞性詞形）要出現在 passage（qzArtWords）；句子只用原文（qzSents，用 timing.js 的 splitSentences，略過 To:／Subject: 標頭）；干擾選項只取原文的字或其中文（qzArtPick，不足時只出 3 個選項，不拿文章外的字補）。原文題型：原文克漏字、原文字義（詳解 senses 標 in_passage 的字）、聽原文選字（用 speak.js 的 skPlay 播原文那一句），以及原文字的英文解釋→單字、中文→英文、聽解釋選字。同一句原文一回只出一題（base）。文章裡的字的其他詳解題（詞形、搭配、非直覺搭配、易混淆、近義、反義、衍生字、相關字、例句克漏字、多義、聽例句、聽詞形、聽音辨字、聽搭配、AI 補寫題）也算文章內，但句子是詳解例句、干擾選項不限文章裡的字。不在文章裡的字的題、同義改寫等沒有對應單字的題算詳解延伸。範圍只影響抽題（qzScoped，先篩範圍再依紀錄分類）；作答紀錄的鍵不變，一回紀錄多存 scope（舊紀錄的 scope 可能是 word，顯示時當成文章內）。新增題型只要 q.w 設成詳解字的 lemma（qzKey(e.lemma || e.text)），就會自動依「字有沒有在文章裡」歸類。',
   '■ 單字測驗題庫：每次開測驗時，從該篇「當下」的資料（核心單字 + extra_vocab 詳解）即時產生；新增單字只要有詳解就自動進題庫。',
   '■ 單字測驗題型與題目鍵（key 後綴；key 不可改，改了舊紀錄會失效）：qzVocab＝英文解釋→單字(en)、中文→英文(zh)、例句克漏字(ex|)、詞形(fx|、fm|)、搭配詞(col|、vc)、多義(sn|)、衍生字(dv|)、近義字(sm|)、易混淆(cf|)、反義字(an|)、相關字(fa|)、非直覺搭配(ci|，collocations.zh 含【非直覺】；干擾選項只取別的字的搭配意思)、同義改寫(pp)；qzListen＝聽詞形(lf|)、聽音辨字(ld|)、聽解釋選字(le)、聽搭配(lc|)（聽例句選中文 lz| 也在 qzListen 產生，但 sec＝sent，q.lis＝1 代表題幹只能聽）；qzArtSent＝原文克漏字(pc|)、原文字義(ps|)、聽原文選字(pl|)。grammar_note 目前只在解析顯示 💡，不出題。',
-  '■ 句子與搭配、字族分類（qzDrill；不是選擇題）：q.mode＝mc（預設，選擇題）／sv／rp／sp／sw／cm／fc；qzRun 遇到非 mc 會交給 qzRunX。這些題沒有選項（opts＝[]、ans＝-1），正解文字放 q.ansT，作答中的狀態放 QZ.X，判完用 qzXFinish 記錄（口說題按「下一題」才記錄）。結果頁的錯題用 qzXAns 顯示。'+
+  '■ 句子與搭配、字族分類（qzDrill；不是選擇題）：q.mode＝mc（預設，選擇題）／sv／rp／sp／mm／sw／cm／fc；qzRun 遇到非 mc 會交給 qzRunX。這些題沒有選項（opts＝[]、ans＝-1），正解文字放 q.ansT，作答中的狀態放 QZ.X，判完用 qzXFinish 記錄（口說題按「下一題」才記錄）。結果頁的錯題用 qzXAns 顯示。'+
   '例句來源 qzSentSrc：詳解的 examples、collocations、forms、senses、confusable、similar、family、derived 的 example（音檔後綴 _e／_c／_fx／_s／_cf／_sx／_mx／_dx）；同一句例句一回只出一題（base＝sn|句子雜湊，例句克漏字 ex|、聽詞形 lf|、聽例句選中文 lz|、sv、sw 共用）。'+
   'sv 看中文說英文（鍵 sv|句子雜湊，sec＝sent，4 個字以上的例句）：顯示中文＋2–3 個提示字（目標詞＋1–2 個內容字，依句中順序，qzHints）；🎤 用 quizart.js 的 QM（qmStart／qmStop）＋ qaScore（→ speechmatch.js 的 skScoreHeard／skCompare）；算對＝整句 ≥ qaPassS()（80）且目標詞念對（qzSvScore）；可重說，按「下一題」才記錄最後一次；可「跳過」＝不記錄、不計入成績；設定頁可勾「不出口說題」（QZ.nomic，存在 qzPrefV1），瀏覽器不支援語音辨識時自動不出（qzNoMic／qzUse）。quizart.js 的 qaNeedMic 會多問 qzNeedMic，口說題進行中 speak.js 不放掉常駐麥克風。'+
   'sw 中文排列句子（鍵 sw|句子雜湊，4–16 個字的例句；點球標排成句子，句尾標點固定；全部位置都對才算對）。cm 搭配詞配對（鍵 cm|雜湊；一個字的 collocations 依序每 3–5 組一題，少於 3 組不出；中文＝zh 去掉【非直覺】後面的註記，重複的中文不出；先點左邊英文再點右邊中文，全部配對正確才算對）。fc 字族分類（鍵 fc|雜湊，sec＝vocab；詞本身＋derived＋forms，3–6 個字、至少 2 種詞性，歸 n./v./adj./adv.，同拼法有多個詞性如 update n./v.，詞性取自主字 pos、derived／forms 的 pos 與 pos_uses；介面可複選，選的組合要和正解完全一樣才算對）。'+
   '這些題都以 q.w＝詳解字 lemma 歸類文章內／詳解延伸。',
+  'mm 多義配對（鍵 字|mm|雜湊，sec＝vocab）：senses 中有 zh＋例句的 ≥2 筆才出（最多 5 句）；左＝例句、右＝英文解釋＋中文，另加本篇別的字的一個意思當干擾；全部配對正確才算對；畫面與 cm 共用 qzRunCm。',
   'rp 你說我念（鍵 字|rp|句子雜湊，sec＝sent，4–14 個字的例句）：音檔按鈕只能按一次，作答前不顯示文字；辨識到聲音就用 qzSvScore 判分並記錄（不能重念），沒辨識到可重錄；qzIsSpeak 與 sv 一起受「不出口說題」控制。sp 單字拼音（鍵 字|sp|雜湊，sec＝vocab）：自動播單字、可重播，顯示詞性與中文，打字作答，不分大小寫。',
   '■ 題型總覽（🧭，QZ.st＝cat，QZ_CATS 列出題型）：每種題型可「測驗 N 題」（N＝QZ_CATP.n：預設選項 3／5／8／10／20，也可輸入 1–50，存在 qzCatPrefV1）。勾「記錄成績」（預設）＝QZ.cat＝{ kind }、QZ.demo＝false：每題照常 qzRecord，結束時 qzDrillSave 另存一筆 T|題型|時間 到 toeicQuizDrillV1（顯示在題型旁邊的「最近一次測驗」），不呼叫 qzSaveSession；不勾＝試測（QZ.demo）。題型的題目先取這一篇，不夠 N 題再從別篇補（q.srcA）。詳解頁小測驗卡片裡的「🧭 這個字的題型總覽」（wqKindHtml／wqStartKind）是同一個概念，但固定一個字、指定一種題型（WQ.kind／QZ.woK），成績一樣只記每題。兩者和一般單字小測驗共用 qzBuild 題庫與 toeicQuizV1 紀錄。',
   '■ AI 補寫的題目（方案 B，qzCustom）：程式自動出題做不到的「文法提醒／片語句型／句型類／重點說明」題，由 AI 寫成選擇題，存在獨立檔 quiz_items.json（不放在 daily.json；daily.js 的 boot 呼叫 qzLoadItems 讀入，檔案不存在也沒關係）。每題 {id, a, w, src, kind, stem, opts, ans, why}：a＝文章代號（w1d1）、w＝對應的詳解字（要等於 extra_vocab 的 text，文章內的範圍才抓得到）、src＝來源欄位（grammar_note／pattern／sentence／note，用來統計「這篇還有哪些沒出過題」）、kind＝題型標籤（文法／片語句型／句型／重點）、ans＝正解在 opts 的位置（從 0 算；網頁會自動打亂選項）。題目鍵＝文章id|字|qi|id，所以 id 不能改（改同一題請用同一個 id 覆蓋）。這些題和自動題混在同一個題池，歸在 🔤 單字，範圍依「w 這個字有沒有出現在文章裡」判斷：有＝📄 文章內，沒有＝🔍 詳解延伸。流程：本頁第 ③ 項「請 AI 補寫文法／片語題」複製提示詞（會排除已有題目的字，一批 5–20 個字）→ AI 回傳 w1d1_quiz.json → json_merge.py 選「綜合測驗題」合併進 quiz_items.json（會檢查格式，但無法檢查「答案是否唯一」）。',

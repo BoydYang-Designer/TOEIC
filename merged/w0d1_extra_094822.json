@@ -1,0 +1,97 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "on board",
+      "type": "phrase",
+      "cefr": "B1+",
+      "zh": "在（船、飛機、車）上；加入、贊同",
+      "en": "on a ship, plane, or train; or happy to join or support a plan",
+      "en_zh": "在船、飛機或火車上；或是樂意加入或支持某個計畫",
+      "note": "出差情境常用在登機與搭乘公告；商務情境也常用來表示「團隊成員到位」或「同意支持某個計畫」，如 get someone on board。",
+      "pattern": "be on board｜get + 人 + on board｜be on board with + N",
+      "grammar_note": "board 當動詞表示「登上」時，直接接交通工具，不加 on：\n✓ Please board the train at Gate 5.\n✗ Please board on the train.（board 是及物動詞，不需要介系詞）\n\non board 固定用 on，不用 in；後面可直接接交通工具，也可單獨使用：\n✓ All passengers are on board.\n✓ on board the flight\n✗ in board the flight（固定用 on）\n\n表示「同意、支持」時，常見句型是 get + 人 + on board 或 be on board with + N：\n✓ We need the manager on board before we start.\n✓ I'm on board with the new plan.",
+      "examples": [
+        {
+          "tag": "登機",
+          "en": "Passengers are asked to stay seated once everyone is on board.",
+          "zh": "所有人上機後，請乘客保持就座。"
+        },
+        {
+          "tag": "團隊",
+          "en": "Welcome on board! We are happy to have you on the team.",
+          "zh": "歡迎加入！我們很高興你加入團隊。"
+        },
+        {
+          "tag": "專案",
+          "en": "We need the finance team on board before we start the project.",
+          "zh": "開始專案前，我們需要財務團隊的支持。"
+        },
+        {
+          "tag": "會議",
+          "en": "Most managers are on board with the new work schedule.",
+          "zh": "大多數經理都贊同新的工作時程。"
+        },
+        {
+          "tag": "航班服務",
+          "en": "Meals and drinks are sold on board the flight.",
+          "zh": "航班上有販售餐點與飲料。"
+        }
+      ],
+      "similar": [
+        {
+          "word": "aboard",
+          "ipa": "/əˈbɔːrd/",
+          "cefr": "B2",
+          "diff": "aboard 是單字，語氣較正式，只指「在船、飛機、車上」；on board 還能表示「加入、贊同」。",
+          "zh": "在（交通工具）上",
+          "example": {
+            "en": "All passengers are now aboard, and the plane will leave soon.",
+            "zh": "所有乘客都已上機，飛機即將起飛。"
+          }
+        },
+        {
+          "phrase": "in agreement",
+          "cefr": "B2",
+          "diff": "in agreement 專指意見一致，語氣較正式；on board with 比較口語，也帶有「願意參與」的意思。",
+          "zh": "意見一致",
+          "example": {
+            "en": "The two teams are in agreement on the delivery date.",
+            "zh": "兩個團隊對交貨日期意見一致。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "word": "onboard",
+          "ipa": "/ˈɑːnbɔːrd/",
+          "cefr": "B2",
+          "diff": "onboard 是一個字的形容詞，放在名詞前，意思是「機上的、車上的」。",
+          "zh": "機上的、車上的",
+          "kind": [
+            "spell"
+          ],
+          "usage": "onboard 放在名詞前，如 onboard Wi-Fi；on board 是兩個字的片語，放在動詞後。",
+          "example": {
+            "en": "The onboard Wi-Fi was slow during our flight to Seoul.",
+            "zh": "飛往首爾的航班上，機上無線網路很慢。"
+          }
+        },
+        {
+          "phrase": "on the board",
+          "cefr": "B1",
+          "diff": "on the board 是「在板子上」或「在董事會裡」，沒有「在交通工具上」的意思。",
+          "zh": "在板子上、在董事會",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "His name was written on the board before the meeting.",
+            "zh": "會議前，他的名字被寫在板子上。"
+          }
+        }
+      ]
+    }
+  ]
+}
