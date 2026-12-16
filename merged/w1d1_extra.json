@@ -1,0 +1,245 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "executive",
+      "type": "word",
+      "ipa": "/ɪɡˈzekjətɪv/",
+      "pos": "n.",
+      "zh": "高階主管；經理人員",
+      "en": "a person who has an important position in a company",
+      "en_zh": "在公司裡擔任重要職位的人",
+      "note": "executive 指在公司中有決策權的高階主管，語氣正式，常見於人事公告、新聞稿與公司簡介。當形容詞時則表示「高階的、執行的」。",
+      "ctx_zh": "高階主管",
+      "grammar_note": "executive 當名詞時可數，兩位以上要加 s：\n✓ Two executives will join the meeting.（executive 是名詞，指兩位主管）\n✗ Two executive will join the meeting.（複數名詞漏了 s）\n\nexecutive 當形容詞時放在名詞前面，executive 本身不加 s，要變複數就加在後面的名詞：\n✓ Our executive assistants are very busy.（s 加在 assistant）\n✗ Our executives assistants are very busy.（形容詞沒有複數）\n✓ We read two executive summaries.（summary 變成 summaries）",
+      "forms": [
+        {
+          "w": "executives",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "高階主管（複數）",
+          "ipa": "/ɪɡˈzekjətɪvz/",
+          "example": {
+            "en": "Several executives will attend the quarterly review meeting.",
+            "zh": "數位高階主管將出席季度檢討會議。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "senior executive",
+          "zh": "資深高階主管【正式・商業】",
+          "example": {
+            "en": "She was promoted to senior executive last spring.",
+            "zh": "她去年春天升任資深高階主管。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "chief executive officer",
+          "zh": "執行長（CEO）【正式・商業】",
+          "example": {
+            "en": "The chief executive officer will speak at the annual meeting.",
+            "zh": "執行長將在年會上發言。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "executive summary",
+          "zh": "（報告的）摘要、重點整理【商業・非直覺：不是「主管的摘要」，而是放在報告最前面的精簡版】",
+          "example": {
+            "en": "Please send the executive summary to all board members.",
+            "zh": "請把摘要寄給所有董事會成員。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "phrase": "executive assistant",
+          "zh": "高階主管助理【商業】",
+          "example": {
+            "en": "My executive assistant will arrange the travel schedule.",
+            "zh": "我的主管助理會安排差旅行程。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "executive decision",
+          "zh": "高層決策；果斷的決定【商業】",
+          "example": {
+            "en": "Closing the old branch was an executive decision.",
+            "zh": "關閉舊分公司是高層的決策。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "phrase": "sales executive",
+          "zh": "業務主管【商業】",
+          "example": {
+            "en": "The sales executive visited three clients in Taichung today.",
+            "zh": "業務主管今天拜訪了三位台中客戶。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "人事",
+          "en": "The company hired a new executive to lead the marketing team.",
+          "zh": "公司聘請了一位新主管來帶領行銷團隊。"
+        },
+        {
+          "tag": "會議",
+          "en": "Our executives meet every Monday to discuss the weekly goals.",
+          "zh": "我們的高階主管每週一開會討論本週目標。"
+        },
+        {
+          "tag": "決策",
+          "en": "As an executive, she must make quick and careful decisions.",
+          "zh": "身為高階主管，她必須做出快速又謹慎的決定。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "exclusive",
+          "ipa": "/ɪkˈskluːsɪv/",
+          "diff": "exclusive 是「獨家的、專屬的」；executive 是「高階主管」。兩字開頭 ex- 與字尾 -ive 相同，節奏也相近。",
+          "zh": "獨家的、專屬的",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The store has exclusive rights to sell this product.",
+            "zh": "這家店擁有這項產品的獨家銷售權。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "word": "director",
+          "ipa": "/dəˈrektər/",
+          "diff": "director 是「董事、部門主管或導演」；executive 泛指高階管理人員。director 常指某個部門或董事會的職位。",
+          "zh": "董事、總監、導演",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "The marketing director reports to the chief executive officer.",
+            "zh": "行銷總監向執行長報告。"
+          },
+          "cefr": "B1+"
+        }
+      ],
+      "similar": [
+        {
+          "word": "manager",
+          "ipa": "/ˈmænɪdʒər/",
+          "diff": "manager 是管理團隊或部門的「經理」，層級通常低於 executive。",
+          "zh": "經理",
+          "example": {
+            "en": "The store manager will train all the new staff.",
+            "zh": "店經理會訓練所有新進員工。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "senior official",
+          "diff": "senior official 是「資深官員」，常用於政府或大型機構；executive 多用於企業。",
+          "zh": "資深官員",
+          "example": {
+            "en": "A senior official will announce the new policy tomorrow.",
+            "zh": "一位資深官員明天將宣布新政策。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "family": [
+        {
+          "w": "director",
+          "pos": "n.",
+          "zh": "董事；主管",
+          "ipa": "/dəˈrektər/",
+          "example": {
+            "en": "The director approved the plan after a short review.",
+            "zh": "主管在簡短審查後核准了計畫。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "w": "president",
+          "pos": "n.",
+          "zh": "總裁；總經理",
+          "ipa": "/ˈprezɪdənt/",
+          "example": {
+            "en": "The president will visit our Singapore office next week.",
+            "zh": "總裁下週會拜訪我們的新加坡辦公室。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "officer",
+          "pos": "n.",
+          "zh": "（公司）高階職員；官員",
+          "ipa": "/ˈɔːfɪsər/",
+          "example": {
+            "en": "The chief financial officer will present the budget today.",
+            "zh": "財務長今天將報告預算。"
+          },
+          "cefr": "B1+"
+        }
+      ],
+      "derived": [
+        {
+          "w": "execute",
+          "pos": "v.",
+          "zh": "執行；實施",
+          "ipa": "/ˈeksɪkjuːt/",
+          "link": "execute 是詞幹「執行」；executive 加 -ive，是「負責執行（決策）的人」",
+          "example": {
+            "en": "The team must execute the plan before the end of May.",
+            "zh": "團隊必須在五月底前執行這項計畫。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "w": "execution",
+          "pos": "n.",
+          "zh": "執行；實施",
+          "ipa": "/ˌeksɪˈkjuːʃən/",
+          "link": "execute + -ion，變成名詞，像 action、decision",
+          "example": {
+            "en": "The execution of the new policy will begin in June.",
+            "zh": "新政策將在六月開始實施。"
+          },
+          "cefr": "B2+"
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/ɪɡˈzekjətɪv/",
+          "zh": "高階主管",
+          "en": "a person with a high position who makes important decisions in a company",
+          "en_zh": "在公司裡職位高、負責做重要決定的人",
+          "example": {
+            "en": "An executive from our head office will visit tomorrow.",
+            "zh": "總公司的一位高階主管明天會來訪。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ɪɡˈzekjətɪv/",
+          "zh": "行政的；高階主管的",
+          "en": "about managing a company and making important decisions",
+          "en_zh": "和管理公司、做重要決定有關的",
+          "example": {
+            "en": "The executive committee will review the budget on Friday.",
+            "zh": "執行委員會星期五將審查預算。"
+          }
+        }
+      ],
+      "senses": [],
+      "cefr": "B2"
+    }
+  ]
+}
