@@ -1,0 +1,348 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "freight",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/freɪt/",
+      "pos": "n.",
+      "zh": "貨運、貨物、運費",
+      "en": "goods that are moved by ship, plane, train, or truck, or the cost of moving them",
+      "en_zh": "用船、飛機、火車或卡車運送的貨物，或運送它們的費用",
+      "note": "freight 在商務郵件和物流文件裡很常見，可指「運送貨物這件事」、「被運送的貨物」或「運費」，要看上下文判斷。它是不可數名詞，常和 air、sea 搭配，說明貨物的運送方式。",
+      "grammar_note": "freight 當名詞時是不可數名詞，不加 a，也不加複數 s：\n✓ We ship the freight by sea.\n✗ We ship a freight by sea.\n✗ Two freights arrived today.（要數量時改用 shipments 或 loads）\n\nfreight 放在名詞前面當修飾語時，用單數形：\n✓ freight charges\n✗ freights charges",
+      "forms": [
+        {
+          "w": "freights",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "運送貨物（第三人稱單數）",
+          "ipa": "/freɪts/",
+          "example": {
+            "en": "Our supplier freights all large orders directly to the customer.",
+            "zh": "我們的供應商把所有大訂單直接運送給客戶。"
+          }
+        },
+        {
+          "w": "freighted",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "運送貨物（過去式）",
+          "ipa": "/ˈfreɪtɪd/",
+          "example": {
+            "en": "The parts were freighted to Singapore at the end of May.",
+            "zh": "這些零件在五月底被運送到新加坡。"
+          }
+        },
+        {
+          "w": "freighting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "運送貨物（進行式）",
+          "ipa": "/ˈfreɪtɪŋ/",
+          "example": {
+            "en": "We are freighting the samples to your office this afternoon.",
+            "zh": "我們今天下午會把樣品運送到貴公司辦公室。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "air freight",
+          "cefr": "B2",
+          "zh": "空運【商業】",
+          "example": {
+            "en": "Air freight is expensive, but the parts will arrive in two days.",
+            "zh": "空運很貴，但零件兩天內就會到。"
+          }
+        },
+        {
+          "phrase": "sea freight",
+          "cefr": "B2",
+          "zh": "海運【商業】",
+          "example": {
+            "en": "Sea freight is cheaper, so we choose it for heavy goods.",
+            "zh": "海運比較便宜，所以我們用它運送重貨。"
+          }
+        },
+        {
+          "phrase": "freight charges",
+          "cefr": "B2",
+          "zh": "貨運費用【商業・正式】",
+          "example": {
+            "en": "Please check whether freight charges are included in the total price.",
+            "zh": "請確認總價是否包含貨運費用。"
+          }
+        },
+        {
+          "phrase": "freight forwarder",
+          "cefr": "C1",
+          "zh": "貨運承攬業者【商業】",
+          "example": {
+            "en": "Our freight forwarder will arrange customs paperwork for this order.",
+            "zh": "我們的貨運承攬業者會處理這筆訂單的報關文件。"
+          }
+        },
+        {
+          "phrase": "freight rate",
+          "cefr": "B2+",
+          "zh": "運費費率【商業】",
+          "example": {
+            "en": "The freight rate to Europe rose by ten percent this month.",
+            "zh": "這個月到歐洲的運費費率上漲了百分之十。"
+          }
+        },
+        {
+          "phrase": "freight prepaid",
+          "cefr": "C1",
+          "zh": "運費預付【商業・正式・非直覺：prepaid 是「事先付清」，由賣方先付運費】",
+          "example": {
+            "en": "The offer is freight prepaid, so you pay nothing on delivery.",
+            "zh": "這個報價是運費預付，所以到貨時您不用付任何費用。"
+          }
+        },
+        {
+          "phrase": "freight train",
+          "cefr": "B1+",
+          "zh": "貨運列車【一般】",
+          "example": {
+            "en": "A freight train brings coal to the power plant daily.",
+            "zh": "貨運列車每天把煤運到發電廠。"
+          }
+        },
+        {
+          "phrase": "freight elevator",
+          "cefr": "B2",
+          "zh": "貨梯【口語・美式】",
+          "example": {
+            "en": "Please use the freight elevator to move the boxes upstairs.",
+            "zh": "請用貨梯把箱子搬到樓上。"
+          }
+        },
+        {
+          "phrase": "pay the freight",
+          "cefr": "C1",
+          "zh": "付運費；也指承擔費用或後果【口語・商業・非直覺：字面是付貨運費，實際也可指「為某事買單」】",
+          "example": {
+            "en": "Under this contract, the buyer will pay the freight to Taipei.",
+            "zh": "依照這份合約，買方要負擔運到台北的運費。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "電子郵件",
+          "en": "Please confirm whether the price includes freight to our warehouse.",
+          "zh": "請確認價格是否包含運到我們倉庫的貨運費。"
+        },
+        {
+          "tag": "採購",
+          "en": "We will send the order by air freight to save time.",
+          "zh": "為了節省時間，我們會用空運寄出這筆訂單。"
+        },
+        {
+          "tag": "物流",
+          "en": "The freight left the port yesterday and should arrive next Monday.",
+          "zh": "這批貨昨天離開港口，預計下星期一抵達。"
+        },
+        {
+          "tag": "報價",
+          "en": "Freight is listed as a separate item on the invoice.",
+          "zh": "運費在發票上是單獨列出的一項。"
+        },
+        {
+          "tag": "動詞用法",
+          "en": "We freight most of our products to customers in Asia.",
+          "zh": "我們把大部分產品運送給亞洲的客戶。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "fright",
+          "cefr": "C1",
+          "ipa": "/fraɪt/",
+          "diff": "fright 是「驚嚇」，拼法只差一個字母 e，發音母音也不同；freight 才是貨運。",
+          "zh": "驚嚇",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The loud alarm gave the staff a fright, but no one was hurt.",
+            "zh": "響亮的警報讓員工嚇了一跳，但沒有人受傷。"
+          }
+        },
+        {
+          "word": "freighter",
+          "cefr": "B2+",
+          "ipa": "/ˈfreɪtər/",
+          "diff": "freighter 是運貨的船或飛機，freight 是被運送的貨物或運費。",
+          "zh": "貨輪、貨機",
+          "kind": ["root"],
+          "example": {
+            "en": "The freighter carried our freight from Hamburg to Taipei.",
+            "zh": "這艘貨輪把我們的貨從漢堡運到台北。"
+          }
+        },
+        {
+          "word": "fare",
+          "cefr": "B1",
+          "ipa": "/fer/",
+          "diff": "fare 是搭乘交通工具的「車資、票價」，freight 是運送貨物的費用，中文常都說成「運費」。",
+          "zh": "車資、票價",
+          "kind": ["zhsame"],
+          "usage": "fare 的對象是乘客，freight 的對象是貨物，不能互換。",
+          "example": {
+            "en": "The train fare for each employee is covered by the company.",
+            "zh": "每位員工的火車車資由公司負擔。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "shipping",
+          "cefr": "B1",
+          "ipa": "/ˈʃɪpɪŋ/",
+          "diff": "shipping 偏向「出貨、寄送」，網購常用；freight 偏向大量或大型貨物的運輸。",
+          "zh": "運送、運費",
+          "example": {
+            "en": "Shipping is free for orders over one hundred dollars.",
+            "zh": "訂單超過一百元即免運費。"
+          }
+        },
+        {
+          "word": "haulage",
+          "cefr": "C1",
+          "ipa": "/ˈhɔːlɪdʒ/",
+          "diff": "haulage 多指用卡車或火車在陸上運貨，較常見於英式英語。",
+          "zh": "貨運（陸運）",
+          "example": {
+            "en": "The haulage company delivers our goods to the factory daily.",
+            "zh": "這家貨運公司每天把我們的貨送到工廠。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "cargo",
+          "cefr": "B2",
+          "ipa": "/ˈkɑːrɡoʊ/",
+          "pos": "n.",
+          "zh": "（船、飛機上的）貨物",
+          "example": {
+            "en": "The cargo was checked by customs before it left the port.",
+            "zh": "貨物在離港前已由海關檢查。"
+          }
+        },
+        {
+          "w": "shipment",
+          "cefr": "B1+",
+          "ipa": "/ˈʃɪpmənt/",
+          "pos": "n.",
+          "zh": "一批出貨的貨物",
+          "example": {
+            "en": "Your shipment will be sent out tomorrow morning.",
+            "zh": "您的貨物明天早上就會寄出。"
+          }
+        },
+        {
+          "w": "carrier",
+          "cefr": "B2",
+          "ipa": "/ˈkæriər/",
+          "pos": "n.",
+          "zh": "運輸業者",
+          "example": {
+            "en": "We changed carriers because the old one was often late.",
+            "zh": "我們換了運輸業者，因為原本那家常常延誤。"
+          }
+        },
+        {
+          "w": "delivery",
+          "cefr": "A2+",
+          "ipa": "/dɪˈlɪvəri/",
+          "pos": "n.",
+          "zh": "送貨、交貨",
+          "example": {
+            "en": "Delivery usually takes three to five business days.",
+            "zh": "送貨通常需要三到五個工作天。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "freighter",
+          "cefr": "B2+",
+          "ipa": "/ˈfreɪtər/",
+          "pos": "n.",
+          "zh": "貨輪、貨機",
+          "link": "freight + -er，運貨的東西，像 computer、printer",
+          "example": {
+            "en": "The freighter will reach the port early on Tuesday.",
+            "zh": "這艘貨輪將在星期二一早抵達港口。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/freɪt/",
+          "zh": "貨運、貨物",
+          "en": "goods that are moved from one place to another, or the business of moving them",
+          "en_zh": "從一地運到另一地的貨物，或運送貨物的業務",
+          "example": {
+            "en": "Most of our freight goes through the port of Kaohsiung.",
+            "zh": "我們大部分的貨物都經過高雄港。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/freɪt/",
+          "zh": "運送（貨物）",
+          "en": "to send goods by ship, plane, train, or truck",
+          "en_zh": "用船、飛機、火車或卡車運送貨物",
+          "example": {
+            "en": "The company freights fresh fruit to Japan every week.",
+            "zh": "這家公司每週把新鮮水果運送到日本。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/freɪt/",
+          "zh": "貨運（運輸方式或業務）",
+          "en": "the system or business of moving goods from place to place",
+          "en_zh": "把貨物從一地運到另一地的方式或業務",
+          "distinguish": "前面常有 air、sea、rail 等字，說明運輸方式。",
+          "example": {
+            "en": "We use air freight for urgent orders from overseas clients.",
+            "zh": "海外客戶的急單，我們使用空運。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/freɪt/",
+          "zh": "貨物",
+          "en": "the goods that are being carried",
+          "en_zh": "正在被運送的貨物",
+          "distinguish": "常和 load、unload、damaged 等動詞或形容詞一起出現。",
+          "example": {
+            "en": "Workers unloaded the freight from the truck before noon.",
+            "zh": "工人在中午前把貨物從卡車上卸下來。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/freɪt/",
+          "zh": "運費",
+          "en": "the money you pay to move goods",
+          "en_zh": "運送貨物所付的錢",
+          "distinguish": "出現在報價單、發票，和 included、extra、cost 等字一起出現。",
+          "example": {
+            "en": "The freight is added to the price at checkout.",
+            "zh": "運費會在結帳時加到價格裡。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -36526,6 +36526,24 @@
    "engine": "azure",
    "date": "2026-10-12 15:01"
   },
+  "audio/daily/vocab/checkout_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:39",
+   "text": "The company pays for a yearly health checkup for every employee.",
+   "size": 35328
+  },
+  "audio/daily/vocab/checkout_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:39",
+   "text": "Please check the visitor list before you approve the request.",
+   "size": 32448
+  },
   "audio/daily/vocab/checkout_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -43646,6 +43664,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-28 21:51"
+  },
+  "audio/daily/vocab/complaints_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:39",
+   "text": "Our new stroller design is compliant with all safety standards.",
+   "size": 37248
+  },
+  "audio/daily/vocab/complaints_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:39",
+   "text": "Several customers complain about the long waiting time every week.",
+   "size": 39168
   },
   "audio/daily/vocab/complaints_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -88691,6 +88727,348 @@
    "engine": "azure",
    "date": "2026-11-10 16:33"
   },
+  "audio/daily/vocab/freight_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Air freight is expensive, but the parts will arrive in two days.",
+   "size": 37632
+  },
+  "audio/daily/vocab/freight_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Sea freight is cheaper, so we choose it for heavy goods.",
+   "size": 31296
+  },
+  "audio/daily/vocab/freight_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Please check whether freight charges are included in the total price.",
+   "size": 34560
+  },
+  "audio/daily/vocab/freight_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Our freight forwarder will arrange customs paperwork for this order.",
+   "size": 36864
+  },
+  "audio/daily/vocab/freight_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "The freight rate to Europe rose by ten percent this month.",
+   "size": 32448
+  },
+  "audio/daily/vocab/freight_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "The offer is freight prepaid, so you pay nothing on delivery.",
+   "size": 34752
+  },
+  "audio/daily/vocab/freight_c7.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "A freight train brings coal to the power plant daily.",
+   "size": 29952
+  },
+  "audio/daily/vocab/freight_c8.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Please use the freight elevator to move the boxes upstairs.",
+   "size": 36288
+  },
+  "audio/daily/vocab/freight_c9.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Under this contract, the buyer will pay the freight to Taipei.",
+   "size": 32832
+  },
+  "audio/daily/vocab/freight_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The loud alarm gave the staff a fright, but no one was hurt.",
+   "size": 32256
+  },
+  "audio/daily/vocab/freight_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The freighter carried our freight from Hamburg to Taipei.",
+   "size": 29568
+  },
+  "audio/daily/vocab/freight_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The train fare for each employee is covered by the company.",
+   "size": 33984
+  },
+  "audio/daily/vocab/freight_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The freighter will reach the port early on Tuesday.",
+   "size": 27072
+  },
+  "audio/daily/vocab/freight_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Please confirm whether the price includes freight to our warehouse.",
+   "size": 31872
+  },
+  "audio/daily/vocab/freight_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "We will send the order by air freight to save time.",
+   "size": 27264
+  },
+  "audio/daily/vocab/freight_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "The freight left the port yesterday and should arrive next Monday.",
+   "size": 35712
+  },
+  "audio/daily/vocab/freight_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Freight is listed as a separate item on the invoice.",
+   "size": 30720
+  },
+  "audio/daily/vocab/freight_e5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "We freight most of our products to customers in Asia.",
+   "size": 32448
+  },
+  "audio/daily/vocab/freight_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "goods that are moved by ship, plane, train, or truck, or the cost of moving them",
+   "size": 45504
+  },
+  "audio/daily/vocab/freight_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Our supplier freights all large orders directly to the customer.",
+   "size": 36672
+  },
+  "audio/daily/vocab/freight_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "The parts were freighted to Singapore at the end of May.",
+   "size": 27648
+  },
+  "audio/daily/vocab/freight_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "We are freighting the samples to your office this afternoon.",
+   "size": 30336
+  },
+  "audio/daily/vocab/freight_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "The cargo was checked by customs before it left the port.",
+   "size": 32448
+  },
+  "audio/daily/vocab/freight_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "Your shipment will be sent out tomorrow morning.",
+   "size": 26112
+  },
+  "audio/daily/vocab/freight_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "We changed carriers because the old one was often late.",
+   "size": 32064
+  },
+  "audio/daily/vocab/freight_mx4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "Delivery usually takes three to five business days.",
+   "size": 31488
+  },
+  "audio/daily/vocab/freight_p1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "Most of our freight goes through the port of Kaohsiung.",
+   "size": 29184
+  },
+  "audio/daily/vocab/freight_p2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The company freights fresh fruit to Japan every week.",
+   "size": 30720
+  },
+  "audio/daily/vocab/freight_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "goods that are moved from one place to another, or the business of moving them",
+   "size": 41664
+  },
+  "audio/daily/vocab/freight_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "to send goods by ship, plane, train, or truck",
+   "size": 28416
+  },
+  "audio/daily/vocab/freight_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "We use air freight for urgent orders from overseas clients.",
+   "size": 33792
+  },
+  "audio/daily/vocab/freight_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "Workers unloaded the freight from the truck before noon.",
+   "size": 30528
+  },
+  "audio/daily/vocab/freight_s3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The freight is added to the price at checkout.",
+   "size": 24384
+  },
+  "audio/daily/vocab/freight_se1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "the system or business of moving goods from place to place",
+   "size": 33408
+  },
+  "audio/daily/vocab/freight_se2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "the goods that are being carried",
+   "size": 18240
+  },
+  "audio/daily/vocab/freight_se3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "the money you pay to move goods",
+   "size": 18624
+  },
+  "audio/daily/vocab/freight_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "Shipping is free for orders over one hundred dollars.",
+   "size": 31104
+  },
+  "audio/daily/vocab/freight_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "The haulage company delivers our goods to the factory daily.",
+   "size": 36864
+  },
   "audio/daily/vocab/freighter_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -88714,6 +89092,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 17:07"
+  },
+  "audio/daily/vocab/freighter_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:21",
+   "text": "Please fix the typo: the form says fright instead of freight.",
+   "size": 34368
+  },
+  "audio/daily/vocab/freighter_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:21",
+   "text": "Air freight costs more than sea freight, but it is much faster.",
+   "size": 33984
   },
   "audio/daily/vocab/freighter_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -213507,6 +213903,15 @@
    "engine": "azure",
    "date": "2026-11-10 15:51"
   },
+  "audio/daily/words/air-freight.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "air freight",
+   "size": 13632
+  },
   "audio/daily/words/air-freighter.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -245569,6 +245974,15 @@
    "engine": "azure",
    "date": "2026-11-09 13:19"
   },
+  "audio/daily/words/freight-charges.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freight charges",
+   "size": 15168
+  },
   "audio/daily/words/freight-container.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -245584,11 +245998,56 @@
    "engine": "azure",
    "date": "2026-11-10 15:55"
   },
+  "audio/daily/words/freight-forwarder.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freight forwarder",
+   "size": 14592
+  },
+  "audio/daily/words/freight-prepaid.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freight prepaid",
+   "size": 14784
+  },
+  "audio/daily/words/freight-rate.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freight rate",
+   "size": 13632
+  },
+  "audio/daily/words/freight-train.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freight train",
+   "size": 14784
+  },
   "audio/daily/words/freight.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 17:07"
+  },
+  "audio/daily/words/freighted.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freighted",
+   "size": 12864
   },
   "audio/daily/words/freighter.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -245601,6 +246060,21 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 17:07"
+  },
+  "audio/daily/words/freighting.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "freighting",
+   "size": 13056
+  },
+  "audio/daily/words/freights.mp3": {
+   "text": "freights",
+   "size": 32819,
+   "engine": "manual",
+   "date": "2026-12-16 15:35"
   },
   "audio/daily/words/frequent-flyer.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -245702,6 +246176,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 16:33"
+  },
+  "audio/daily/words/fright.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:21",
+   "text": "fright",
+   "size": 11904
   },
   "audio/daily/words/fringe-benefits.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -248932,6 +249415,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 17:09"
+  },
+  "audio/daily/words/haulage.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:25",
+   "text": "haulage",
+   "size": 13248
   },
   "audio/daily/words/have-a-bone-to-pick-with.mp3": {
    "voice": "af_heart",
@@ -268665,6 +269157,15 @@
    "engine": "azure",
    "date": "2026-11-10 15:36"
   },
+  "audio/daily/words/pay-the-freight.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "pay the freight",
+   "size": 14016
+  },
   "audio/daily/words/pay-the-remainder.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -282237,6 +282738,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 17:03"
+  },
+  "audio/daily/words/sea-freight.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-16 15:24",
+   "text": "sea freight",
+   "size": 13440
   },
   "audio/daily/words/seafood.mp3": {
    "voice": "en-US-AvaMultilingualNeural",

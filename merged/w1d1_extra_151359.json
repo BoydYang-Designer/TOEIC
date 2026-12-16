@@ -1,0 +1,277 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "forwarded",
+      "type": "word",
+      "lemma": "forward",
+      "ipa": "/ˈfɔːrwərdɪd/",
+      "pos": "v.",
+      "zh": "轉寄；轉交",
+      "en": "sent a message or an e-mail on to another person",
+      "en_zh": "把訊息或電子郵件再傳給另一個人",
+      "ctx_zh": "我已經把你的申請轉給財務長了。",
+      "note": "這句 have forwarded 是現在完成式，表示「已經把你的申請轉給財務長了」，語氣客氣、有效率，常見於客服與行政信件。",
+      "grammar_note": "forward（轉寄）後面要說出「轉什麼」，再用 to 說「給誰」：\n✓ I forwarded the e-mail to Ms. Chen.（轉什麼：the e-mail；給誰：Ms. Chen）\n✗ I forwarded to Ms. Chen.（沒有說轉什麼）\n\n也可以先說人、再說東西，這時不加 to：\n✓ Please forward me the e-mail.（給誰：me；轉什麼：the e-mail）\n✗ Please forward to me the e-mail.（不自然：to me 不要插在 forward 和 the e-mail 中間，要說 forward the e-mail to me）\n\nhave／has 表示「已經做了」時，後面的動詞要加 -ed：\n✓ I have forwarded your request.（我已經轉出你的申請）\n✓ She has forwarded your request.（主詞是 she，用 has）\n✗ I have forward your request.（forward 少了 -ed）",
+      "forms": [
+        {
+          "w": "forwards",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "轉寄",
+          "ipa": "/ˈfɔːrwərdz/",
+          "example": {
+            "en": "Ms. Chen forwards all customer questions to the support team.",
+            "zh": "陳小姐會把所有客戶問題轉給客服團隊。"
+          }
+        },
+        {
+          "w": "forwarding",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在轉寄",
+          "ipa": "/ˈfɔːrwərdɪŋ/",
+          "example": {
+            "en": "I am forwarding the invoice to our accounting department now.",
+            "zh": "我現在正把發票轉給我們的會計部門。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "forward an e-mail",
+          "zh": "轉寄電子郵件【口語・商業】",
+          "example": {
+            "en": "Could you forward the e-mail to everyone on the team?",
+            "zh": "你可以把這封電子郵件轉寄給團隊所有人嗎？"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "forward a request",
+          "zh": "轉交申請【商業】",
+          "example": {
+            "en": "Please forward any requests to the personnel department.",
+            "zh": "請把任何申請轉交給人事部門。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "forwarding address",
+          "zh": "轉寄地址、新地址【正式・非直覺：不是「向前的地址」，而是搬家後郵件要轉去的新地址】",
+          "example": {
+            "en": "She left a forwarding address at the post office.",
+            "zh": "她在郵局留下了轉寄地址。"
+          },
+          "cefr": "B2+"
+        },
+        {
+          "phrase": "look forward to",
+          "zh": "期待【正式・非直覺：forward 在此是「向前」，to 是介系詞，後面接名詞或 V-ing】",
+          "example": {
+            "en": "We look forward to hearing from you soon.",
+            "zh": "我們期待很快收到您的回覆。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "move forward",
+          "zh": "向前進；繼續推進【商業】",
+          "example": {
+            "en": "Let's move forward with the plan after the budget is approved.",
+            "zh": "預算核准後，我們就推動這項計畫。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "put forward",
+          "zh": "提出（意見、計畫）【正式・非直覺：不是「往前放」，而是「提出供討論」】",
+          "example": {
+            "en": "She put forward a new idea at the meeting.",
+            "zh": "她在會議上提出了一個新想法。"
+          },
+          "cefr": "B2+"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "電子郵件",
+          "en": "I forwarded the customer's complaint to the service team.",
+          "zh": "我把客戶的投訴轉給了客服團隊。"
+        },
+        {
+          "tag": "會議",
+          "en": "Please forward the agenda to everyone before the meeting starts.",
+          "zh": "請在會議開始前把議程轉寄給所有人。"
+        },
+        {
+          "tag": "郵件",
+          "en": "The post office will forward your mail to the new address.",
+          "zh": "郵局會把你的郵件轉寄到新地址。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "foreword",
+          "ipa": "/ˈfɔːrwɜːrd/",
+          "diff": "foreword 是書的「序言」，發音與 forward 幾乎相同，只能靠拼法分辨。",
+          "kind": ["sound", "spell"],
+          "zh": "序言、前言",
+          "example": {
+            "en": "The company president wrote the foreword for our annual report.",
+            "zh": "公司總裁為我們的年報寫了序言。"
+          },
+          "cefr": "C2"
+        },
+        {
+          "word": "backward",
+          "ipa": "/ˈbækwərd/",
+          "diff": "backward 是「向後」，和 forward「向前」方向相反，常成對出現。",
+          "kind": ["antonym"],
+          "zh": "向後的、倒退的",
+          "example": {
+            "en": "Sales moved backward last quarter instead of forward.",
+            "zh": "上一季銷售不進反退。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "pass on",
+          "diff": "pass on 較口語，可轉交訊息或物品；forward 多用於轉寄電子郵件或正式轉交文件。",
+          "zh": "轉交、轉告",
+          "example": {
+            "en": "Could you pass on this message to Mr. Lin?",
+            "zh": "你可以把這則訊息轉告林先生嗎？"
+          },
+          "cefr": "B2"
+        },
+        {
+          "word": "redirect",
+          "ipa": "/ˌriːdəˈrekt/",
+          "diff": "redirect 是「改道、改送」，像把郵件或來電送到別處；forward 是把收到的東西再傳給別人。",
+          "zh": "改送、轉接",
+          "example": {
+            "en": "We will redirect all calls to the new office number.",
+            "zh": "我們會把所有來電轉接到新辦公室的號碼。"
+          },
+          "cefr": "B2+"
+        }
+      ],
+      "family": [
+        {
+          "w": "attach",
+          "pos": "v.",
+          "zh": "附上（附件）",
+          "ipa": "/əˈtætʃ/",
+          "example": {
+            "en": "Please attach the report to your e-mail before sending it.",
+            "zh": "寄出前請把報告附在電子郵件上。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "w": "reply",
+          "pos": "v.",
+          "zh": "回覆",
+          "ipa": "/rɪˈplaɪ/",
+          "example": {
+            "en": "Please reply to this e-mail no later than Friday.",
+            "zh": "請最晚在星期五前回覆這封郵件。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "recipient",
+          "pos": "n.",
+          "zh": "收件人",
+          "ipa": "/rɪˈsɪpiənt/",
+          "example": {
+            "en": "The recipient of the package must sign for it.",
+            "zh": "包裹的收件人必須簽收。"
+          },
+          "cefr": "B2+"
+        }
+      ],
+      "derived": [
+        {
+          "w": "forwarder",
+          "pos": "n.",
+          "zh": "貨運承攬業者；轉運者",
+          "ipa": "/ˈfɔːrwərdər/",
+          "link": "forward + -er，做事的人，像 worker、teacher；常見於 freight forwarder",
+          "example": {
+            "en": "Our freight forwarder will handle the shipment to Singapore.",
+            "zh": "我們的貨運承攬業者會處理運往新加坡的貨物。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/ˈfɔːrwərd/",
+          "zh": "轉寄；轉交",
+          "en": "to send a message you received on to someone else",
+          "en_zh": "把你收到的訊息再傳給別人",
+          "in_passage": true,
+          "example": {
+            "en": "Please forward this message to the entire sales team.",
+            "zh": "請把這則訊息轉寄給整個業務團隊。"
+          }
+        },
+        {
+          "pos": "adv.",
+          "ipa": "/ˈfɔːrwərd/",
+          "zh": "向前",
+          "en": "toward the front or toward the future",
+          "en_zh": "朝向前方或未來",
+          "example": {
+            "en": "The company is looking forward to a strong year.",
+            "zh": "公司期待著強勁的一年。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˈfɔːrwərd/",
+          "zh": "向前的；前瞻的",
+          "en": "moving toward the front, or thinking about the future",
+          "en_zh": "往前移動的，或考慮到未來的",
+          "example": {
+            "en": "We need a forward plan for the next five years.",
+            "zh": "我們需要一份未來五年的前瞻計畫。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/ˈfɔːrwərd/",
+          "zh": "轉寄（電子郵件、訊息）",
+          "en": "to send a message you received to someone else",
+          "en_zh": "把你收到的訊息傳給別人",
+          "in_passage": true,
+          "example": {
+            "en": "I will forward the details as soon as I receive them.",
+            "zh": "我一收到細節就會轉寄給你。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/ˈfɔːrwərd/",
+          "zh": "（把郵件）轉寄到新地址",
+          "en": "to send letters or packages to someone's new address",
+          "en_zh": "把信件或包裹寄到某人的新地址",
+          "distinguish": "句中出現 mail、package、new address 時，指的是實體郵件的轉寄。",
+          "example": {
+            "en": "Please forward my mail to the Taipei office after May.",
+            "zh": "五月之後請把我的郵件轉寄到台北辦公室。"
+          }
+        }
+      ],
+      "cefr": "B2"
+    }
+  ]
+}
