@@ -136,7 +136,7 @@ function prPosMap() {
 }
 function prPosOf(text, zh, het) { // 找不到回傳空字串；het＝同字不同音（念的是 the record／to record，要先去掉前面的小字）
   try {
-    let t = prNorm(text); if (het) t = t.replace(/^(the|to|very)\s+/, '');
+    let t = prNorm(text); if (het) t = t.replace(/^a\s+(record)\s+high$/, '$1').replace(/^(the|to|very)\s+/, '');
     if (prWc(t) > 3) return '';
     const a = prPosMap().get(t); if (!a || !a.length) return '';
     const hit = zh ? a.filter(o => o.zh && o.zh === zh) : [];
@@ -423,7 +423,8 @@ function prFilesPanel() { // 詳解頁底部補上「📦 資料」面板（整�
 function prHetInfo(text) { // → { pos, zh }；不是這種片語就回傳空字串
   const none = { pos: '', zh: '' };
   try {
-    const q = /^(to|the|a|an|very)\s+(\S+)$/.exec(prNorm(text)); if (!q) return none;
+    const t = prNorm(text), rh = /^a\s+(record)\s+high$/.exec(t); // a record high：record 當形容詞的念法（不能說 very record）
+    const q = rh ? [t, 'very', rh[1]] : /^(to|the|a|an|very)\s+(\S+)$/.exec(t); if (!q) return none;
     const base = q[1] === 'to' ? 'v.' : q[1] === 'very' ? 'adj.' : 'n.', word = q[2];
     const tries = q[1] === 'the' ? ['n.', 'adj.'] : [base]; // the overall：名詞找不到時改當形容詞（hetero.js HT_CARRIER_W）
     let now = null; try { now = find(cur.w, cur.d); } catch (e) {}
