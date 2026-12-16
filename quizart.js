@@ -223,11 +223,11 @@ function qaRun() {
         <p class="text-sm text-slate-600 dark:text-slate-300 mb-1">${esc(s.pre)}<b class="text-indigo-600 dark:text-indigo-400">${esc(b.surf)}</b>${esc(s.post)}</p>
         ${b.surf.toLowerCase() !== e.text.toLowerCase() ? `<p class="text-xs text-slate-500">文中用的是 <b>${esc(b.surf)}</b>（${esc(e.text)} 的變化形）</p>` : ''}<div class="text-sm space-y-0.5">${qzWhyWord(e)}</div></li>`;
     }).join('');
-    bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${okN}/${n}</p><ul class="space-y-2">${li}</ul><button onclick="qaNext()" class="${btn} ${dnPri} w-full mt-4">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button></div>`;
+    bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${okN}/${n}</p><ul class="space-y-2">${li}</ul></div>`;
   }
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.pi + (P.done ? 1 : 0)) / np * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${n} 個空格</span>${P.done ? '' : '<span class="text-xs text-slate-500">點空格 → 點下方球標</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
+    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="${btn} ${dnPri} flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${n} 個空格</span>${P.done ? '' : '<span class="text-xs text-slate-500">點空格 → 點下方球標</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
 }
 function qaResultA() {
   const x = QZ.x, n = QA.res.length, ok = QA.res.filter(r => r.ok).length, pc = n ? Math.round(ok / n * 100) : 0, pass = n && ok / n >= QZ_PASS, bad = QA.res.filter(r => !r.ok);
@@ -428,11 +428,11 @@ function qbRun() {
   if (!P.done) bottom = `<div class="sticky bottom-0 md:bottom-3 z-20 -mx-3 md:mx-0 mt-3 p-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t md:border md:rounded-xl border-slate-200 dark:border-slate-800">${qbPanel(P)}<button onclick="qbSubmit()" class="${btn} ${dnLine} w-full mt-3">完成本頁（已念 ${doneN}/${bs.length}）</button></div>`;
   else {
     const li = bs.map(s => { const ok = qbSentOk(s), e = s.blank.lex.e; return `<li class="rounded-lg border p-3 ${ok ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800'}"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="${dnChip}">${qbNo(P, s)}</span><span class="font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}">${ok ? '✓' : '✗'}</span>${s.res ? `<span class="rounded-full px-2 py-0.5 text-xs font-bold ${skPctCls(s.res.pct)}">${s.res.pct}%</span><span class="text-xs">空格字${qbBlankOk(s) ? '念對' : '沒念對'}</span>` : '<span class="text-xs text-slate-500">沒念</span>'}<button type="button" onclick="qbSay(${s.idx},1)" class="ml-auto text-slate-400 hover:text-indigo-600 text-lg" aria-label="聽原音">${qaPlaying(s.seg) ? '⏹' : '🔊'}</button></div><p class="text-sm leading-relaxed mb-1">${s.res ? skWordsH(s.res.words) : esc(s.t)}</p><div class="text-sm space-y-0.5">${qzWhyWord(e)}</div></li>`; }).join('');
-    bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${bs.filter(qbSentOk).length}/${bs.length}</p><ul class="space-y-2">${li}</ul><button onclick="qaNext()" class="${btn} ${dnPri} w-full mt-4">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button></div>`;
+    bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${bs.filter(qbSentOk).length}/${bs.length}</p><ul class="space-y-2">${li}</ul></div>`;
   }
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 口說挖空`, qaExitBtn())
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.pi + (P.done ? 1 : 0)) / np * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${bs.length} 句要念</span>${P.done ? '' : '<span class="text-xs text-slate-500">點有底色的句子 → 🎤 念整句</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
+    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="${btn} ${dnPri} flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${bs.length} 句要念</span>${P.done ? '' : '<span class="text-xs text-slate-500">點有底色的句子 → 🎤 念整句</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
 }
 function qbSel(i) {
   const P = QA.pages[QA.pi]; if (!P || P.done || !P.sents[i] || !P.sents[i].blank) return;
@@ -471,12 +471,13 @@ function qcRun() {
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 跟讀`, qaExitBtn())
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.ci + (it.res ? 1 : 0)) / n * 100)}%"></div></div>
     <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.ci + 1} / ${n} 句</span><button onclick="qcTxt(1)" class="${dnSm}">文字：${QA.ctxt ? '顯示' : '遮住'}</button><button onclick="qmReset()" class="${dnSm} ml-auto">🔧 重置麥克風</button></div>
+    ${it.res ? qzTopBar(listen.replace(' flex-1', '') + `<button onclick="qcNext()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${QA.ci < n - 1 ? '下一句' : '看成績'}</button>`) : ''}
     <p class="text-lg leading-8 mb-4 whitespace-pre-line ${show ? '' : 'text-slate-400'}">${show ? esc(it.s.t) : '🙈 文字已遮住：先聽，再跟著念'}</p>
-    <div class="flex gap-2">${listen}${mic}</div>
+    <div class="flex gap-2">${it.res ? '' : listen}${mic}</div>
     ${rec ? '<p id="qa-heard" class="text-sm min-h-[1.5rem] mt-3 text-slate-600 dark:text-slate-300">…</p>' : ''}
     ${!rec && !proc && it.msg ? `<p class="text-sm text-rose-600 dark:text-rose-400 mt-3">${esc(it.msg)}</p>` : ''}
     ${it.res && !rec && !proc ? `<div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">${qaResH(it.res)}</div>` : ''}</div>
-    <div class="flex gap-2 mt-4"><button onclick="qcNext()" ${it.res && !rec && !proc ? '' : 'disabled'} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${QA.ci < n - 1 ? '下一句' : '看成績'}</button><button onclick="qcNext(1)" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnLine} disabled:opacity-40">跳過（0 分）</button></div>`;
+    ${it.res ? '' : `<div class="flex justify-end mt-4"><button onclick="qcNext(1)" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnLine} disabled:opacity-40">跳過（0 分）</button></div>`}`;
 }
 function qcPlay() {
   const it = QA.cq[QA.ci]; if (!it || QM.st !== 'idle') return;
@@ -488,7 +489,7 @@ function qcMic() {
   if (QM.st === 'rec') { qmStop(); qaRender(); return; }
   if (QM.st !== 'idle') return;
   const ci = QA.ci; it.msg = ''; QA.rec = { ci };
-  if (qmStart((heard, err) => { QA.rec = null; if (QA.st !== 'run' || QA.ci !== ci) return; if (!heard) it.msg = err || '沒有辨識到聲音，靠近麥克風再試一次。'; else it.res = qaScore(it.s.t, heard); qaRender(); })) qaRender(); else QA.rec = null;
+  if (qmStart((heard, err) => { QA.rec = null; if (QA.st !== 'run' || QA.ci !== ci) return; if (!heard) it.msg = err || '沒有辨識到聲音，靠近麥克風再試一次。'; else it.res = qaScore(it.s.t, heard); qaRender(); if (it.res) qzShowBar(); })) qaRender(); else QA.rec = null;
 }
 function qcNext(skip) {
   const it = QA.cq[QA.ci]; if (!it || (!it.res && !skip) || QM.st !== 'idle') return;

@@ -266,3 +266,29 @@ body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[da
 #dp-box .dp-quote::before{content:"圈選的句子";display:block;margin-bottom:.1rem;font-size:.6875rem;font-weight:700;letter-spacing:.06em;color:var(--dp)}
 #dp-box .dp-foot .bg-indigo-600{background:#7b6ed6}
 #dp-box .dp-foot .bg-indigo-600:hover{background:#6d62c9}
+
+/* ===== 深入詳解：手機閱讀版（只影響寬度 767px 以下）===== */
+@media (max-width:767px){
+#dp-box{padding:.75rem .5rem;border-left-width:3px}
+#dp-box .dp-inner{margin-top:.7rem;padding-top:.7rem}
+#dp-box .dp-item{padding:.85rem .7rem;line-height:1.8}
+/* 標題列：類型標籤和按鈕一行，問題自己一整行 */
+#dp-box .dp-head{flex-wrap:wrap;justify-content:space-between;align-items:center}
+#dp-box .dp-chip{margin-top:0}
+#dp-box .dp-q{order:3;flex:0 0 100%;font-size:1.125rem}
+#dp-box .dp-act{min-height:2rem}
+#dp-box .dp-h{margin:1.4rem 0 .6rem;font-size:1rem}
+#dp-box .dp-p{margin:.6rem 0}
+/* 條列：減少懸掛縮排，每一項之間多留空 */
+#dp-box .dp-li{margin-top:.8rem;padding-left:.8rem;text-indent:-.8rem}
+/* 搭配字塊：一個一行，英文在上、中文在下 */
+#dp-box .dp-coll{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;width:100%;margin:0 0 .5rem;padding:.55rem .75rem}
+#dp-box .dp-story{padding:.75rem .7rem}
+#dp-box .dp-ex{padding:.65rem .55rem}
+#dp-box .dp-en{font-size:1.0625rem;line-height:1.6}
+#dp-box .dp-zh-s{margin-top:.25rem;font-size:.875rem;line-height:1.6}
+/* 練習題：字大一點、好按 */
+#dp-box .dp-qo{font-size:1rem;line-height:1.5;padding:.7rem .75rem;min-height:2.75rem}
+#dp-box .dp-qr{font-size:.9375rem;line-height:1.7}
+#dp-box [role="tab"]{min-height:2.5rem}
+}

@@ -540,16 +540,31 @@ function qzXInit(q) {
   if (q.mode === 'fc') { X.ord = qzShuf(q.fw.map((_, i) => i)); X.pick = q.fw.map(() => []); }
   QZ.X = X; return X;
 }
+/* 作答後的操作列：固定放在題目卡最上方，看完詳解不用捲到底 */
+const qzTopBar = inner => `<div id="qz-bar" class="flex items-center gap-2 mb-3">${inner}</div>`;
+const qzShowBar = () => { // 只有看不到（含被手機版固定頂端列蓋住）時才捲動
+  const e = document.getElementById('qz-bar'); if (!e) return;
+  const side = window.matchMedia('(max-width:767px)').matches && document.getElementById('side'); // 電腦版 #side 在左側，不會蓋到
+  const top = (side ? side.getBoundingClientRect().height : 0) + 8, r = e.getBoundingClientRect();
+  if (r.top < top || r.bottom > window.innerHeight) window.scrollBy(0, r.top - top);
+};
+function qzXBar(q) {
+  const X = QZ.X, sv = q.mode === 'sv', busy = sv && (QM.st === 'rec' || QM.st === 'proc');
+  if (!X || !(X.done || (sv && X.res))) return '';
+  const say = sv || q.sentAu ? `<button type="button" onclick="qzSay('f')" ${busy ? 'disabled' : ''} class="${btn} ${dnLine} disabled:opacity-40">${sv ? '🔊 聽正確念法' : '🔊 播放整句'}</button>` : '';
+  return qzTopBar(say + `<button onclick="${sv ? 'qzSvNext' : 'qzNext'}()" ${busy ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${QZ.i + 1 >= QZ.qs.length ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>`);
+}
 function qzFrame(q, inner) {
   const x = QZ.x, n = QZ.qs.length, si = qzSecInfo(q.sec), bk = QZ.demo ? QZ_BK.demo : (QZ_BK[q.bucket] || QZ_BK.never), done = QZ.picked != null;
   return qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QZ.i + (done ? 1 : 0)) / n * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">${QZ.i + 1} / ${n}</span><span class="${dnChip}">${si[1]} ${si[2]}</span><span class="${dnChip}">${esc(q.kind)}</span>${qzSrcChip(q)}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${bk[1]}">${bk[0]}</span></div>${inner}</div>`;
+    <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">${QZ.i + 1} / ${n}</span><span class="${dnChip}">${si[1]} ${si[2]}</span><span class="${dnChip}">${esc(q.kind)}</span>${qzSrcChip(q)}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${bk[1]}">${bk[0]}</span></div>${qzXBar(q)}${inner}</div>`;
 }
-const qzXFoot = (q, ok) => `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了'}</p><div class="space-y-1 leading-relaxed">${q.why}</div>${q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine} !py-1.5 mt-3 text-xs">🔊 播放整句</button>` : ''}</div><button onclick="qzNext()" class="${btn} ${dnPri} w-full mt-4">${QZ.i + 1 >= QZ.qs.length ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>`;
+const qzXFoot = (q, ok) => `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了'}</p><div class="space-y-1 leading-relaxed">${q.why}</div></div>`;
 function qzRunX(q) {
   const X = qzXInit(q), inner = { sv: qzRunSv, rp: qzRunRp, sp: qzRunSp, sw: qzRunSw, cm: qzRunCm, mm: qzRunCm, fc: qzRunFc }[q.mode](q, X);
   main.innerHTML = qzFrame(q, inner);
+  const mark = X.done ? 'done' : q.mode === 'sv' && X.res; if (mark && X.shown !== mark) { X.shown = mark; qzShowBar(); }
   if (q.mode === 'sp' && !X.done && !X.auto) { // 第一次出現：自動播一次、游標放進輸入框
     X.auto = true; const el = document.getElementById('qz-sp'); if (el) el.focus();
     setTimeout(() => { if (QZ.st === 'run' && QZ.qs[QZ.i] === q && !X.done) qzPlay(); }, 250);
@@ -572,8 +587,8 @@ function qzRunSv(q, X) {
     <div class="flex gap-2 mt-4">${mic}</div>
     ${rec ? '<p id="qa-heard" class="text-sm min-h-[1.5rem] mt-3 text-slate-600 dark:text-slate-300">…</p>' : ''}
     ${!rec && !proc && X.msg ? `<p class="text-sm text-rose-600 dark:text-rose-400 mt-3">${esc(X.msg)}</p>` : ''}
-    ${r && !rec && !proc ? `<div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">${q.tr ? `<p class="text-sm mb-2">目標詞 <b>${esc(q.tgS)}</b>：${r.tok ? '<b class="text-emerald-600">✓ 念對了</b>' : '<b class="text-rose-600">✗ 沒念對</b>'}　整句：${r.ok ? '<b class="text-emerald-600">✓ 通過</b>' : '<b class="text-rose-600">✗ 未通過</b>'}（要 ≥ ${qaPassS()}%）</p>` : `<p class="text-sm mb-2">整句：${r.ok ? '<b class="text-emerald-600">✓ 通過</b>' : '<b class="text-rose-600">✗ 未通過</b>'}（要 ≥ ${qaPassS()}%）</p>`}${qaResH(r)}<p class="text-sm text-slate-500 mt-2">${esc(q.zh)}</p><button type="button" onclick="qzSay('f')" class="${btn} ${dnLine} !py-1.5 mt-3 text-xs">🔊 聽正確念法</button></div>` : ''}
-    <div class="flex flex-wrap gap-2 mt-4">${r ? `<button onclick="qzSvNext()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${QZ.i + 1 >= QZ.qs.length ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>` : ''}<button onclick="qzSkip()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnLine} disabled:opacity-40">🔇 現在不方便說話，跳過</button><button onclick="qzSvReset()" class="${dnSm} ml-auto">🔧 重置麥克風</button></div>
+    ${r && !rec && !proc ? `<div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">${q.tr ? `<p class="text-sm mb-2">目標詞 <b>${esc(q.tgS)}</b>：${r.tok ? '<b class="text-emerald-600">✓ 念對了</b>' : '<b class="text-rose-600">✗ 沒念對</b>'}　整句：${r.ok ? '<b class="text-emerald-600">✓ 通過</b>' : '<b class="text-rose-600">✗ 未通過</b>'}（要 ≥ ${qaPassS()}%）</p>` : `<p class="text-sm mb-2">整句：${r.ok ? '<b class="text-emerald-600">✓ 通過</b>' : '<b class="text-rose-600">✗ 未通過</b>'}（要 ≥ ${qaPassS()}%）</p>`}${qaResH(r)}<p class="text-sm text-slate-500 mt-2">${esc(q.zh)}</p></div>` : ''}
+    <div class="flex flex-wrap gap-2 mt-4"><button onclick="qzSkip()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnLine} disabled:opacity-40">🔇 現在不方便說話，跳過</button><button onclick="qzSvReset()" class="${dnSm} ml-auto">🔧 重置麥克風</button></div>
     <p class="text-xs text-slate-400 mt-2">跳過的題不記錄、不計入成績；可以重說，按「下一題」才記錄最後一次。</p>`;
 }
 function qzSvScore(q, heard) {
@@ -1406,16 +1421,17 @@ function qzRun() {
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QZ.i + (done ? 1 : 0)) / n * 100)}%"></div></div>
     <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">${QZ.i + 1} / ${n}</span><span class="${dnChip}">${si[1]} ${si[2]}</span><span class="${dnChip}">${esc(q.kind)}</span>${qzSrcChip(q)}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${bk[1]}">${bk[0]}</span></div>
+    ${done ? qzTopBar((q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine}">🔊 播放整句</button>` : '') + `<button onclick="qzNext()" class="${btn} ${dnPri} flex-1">${QZ.i + 1 >= n ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>`) : ''}
     ${q.au ? `<button onclick="qzPlay()" class="${btn} ${dnPri} mb-3">▶ ${done ? '再播一次' : '播放'}</button> <span class="text-xs text-slate-400">可以重複播放（鍵盤 P）</span>` : ''}
     <div class="flex items-start gap-2"><div class="flex-1 min-w-0">${q.stem}</div>${q.stemAu ? qzSpk("'s'") : ''}</div>
     <div class="space-y-2 mt-4">${q.opts.map(opt).join('')}</div>
-    ${done ? `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了，正解是 ' + 'ABCD'[q.ans]}</p><div class="space-y-1 leading-relaxed">${q.why}</div>${qzRepHtml(q)}${q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine} !py-1.5 mt-3 text-xs">🔊 播放整句</button>` : ''}</div><button onclick="qzNext()" class="${btn} ${dnPri} w-full mt-4">${QZ.i + 1 >= n ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>` : ''}</div>`;
+    ${done ? `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm"><p class="font-semibold mb-2 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '🎉 答對了' : '❌ 答錯了，正解是 ' + 'ABCD'[q.ans]}</p><div class="space-y-1 leading-relaxed">${q.why}</div>${qzRepHtml(q)}</div>` : ''}</div>`;
   if (!done && q.au && q.lis) setTimeout(() => { if (QZ.st === 'run' && QZ.qs[QZ.i] === q && QZ.picked == null) qzPlay(); }, 250);
 }
 function qzAnswer(i) {
   const q = QZ.qs[QZ.i]; if (!q || QZ.picked != null) return;
   QZ.picked = i; const ok = i === q.ans; QZ.res.push({ q, i, ok }); qzRecord(q, ok);
-  qzStopAudio(); qzRun();
+  qzStopAudio(); qzRun(); qzShowBar();
   if (q.sec === 'vocab' && q.opts[q.ans] && q.opts[q.ans].au) setTimeout(() => { if (QZ.qs[QZ.i] === q) qzSay(q.ans); }, 150);
 }
 function qzNext() {
