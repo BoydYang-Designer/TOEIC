@@ -717,6 +717,117 @@
           "why": "will 後面要動詞，營業時間是「延長」，用 extend。"
         }
       ]
+    },
+    {
+      "id": "dpmxptzfrvxdko",
+      "word": "put forward",
+      "type": "compare",
+      "words": [
+        "put forward",
+        "move up",
+        "bring forward",
+        "reschedule",
+        "postpone"
+      ],
+      "quote": "The meeting has been put forward from Friday to Wednesday.",
+      "q": "時間提前最自然的表達是甚麼",
+      "text": "一、先看總表\n- put forward：v. 提出（想法、計畫）；英式英語也可指把時間提前。畫面：把東西推到大家面前。\nThe meeting was put forward to Wednesday.（會議被提前到星期三。）\n- move up：v. 提前（美式最常用）。畫面：在時間軸上往前移。\nWe moved up the meeting to nine o'clock.（我們把會議提前到九點。）\n- bring forward：v. 提前（英式常見）。畫面：把未來的日期拉到眼前。\nCan we bring forward the deadline to Tuesday?（我們能把截止日提前到星期二嗎？）\n- reschedule：v. 改期（方向不一定）。畫面：把行事曆上的格子換位置。\nWe need to reschedule the call for an earlier time.（我們需要把電話會議改到較早的時間。）\n- postpone：v. 延後。畫面：把日期往後推。\nMs. Chen postponed the training until next week.（陳小姐把訓練延到下週。）\n\n二、判斷方法\n1. 先看方向：要「提前」用 move up 或 bring forward；要「延後」用 postpone；只是「改期」用 reschedule，最好補上 to an earlier time 或 to Thursday。\n2. 再看英式或美式：美式多用 move up，英式多用 bring forward。\n3. put forward 的主要意思其實是「提出」。用在時間上多半只有英式英語會這樣用，而且對方可能會誤會，所以不是最自然的第一選擇。\nPlease put forward your ideas at tomorrow's meeting.（請在明天的會議上提出你的想法。）\n4. postpone 只能往後，不能搭配「提前」：\nWe postponed the meeting to an earlier date.（我們把會議延後到較早的日期。）\nWe moved up the meeting to Wednesday.（我們把會議提前到星期三。）\n\n三、常考搭配\n- put forward：put forward a proposal（提出提案）、put forward a plan（提出計畫）、put forward a candidate（推薦人選）\n- move up：move up the meeting（把會議提前）、move up the deadline（把截止日提前）、move up the schedule（提前時程）\n- bring forward：bring forward the date（把日期提前）、bring forward a meeting（把會議提前）、bring forward the launch（提前上市）\n- reschedule：reschedule a meeting（重新安排會議）、reschedule an appointment（改約）、reschedule for next week（改到下週）\n- postpone：postpone the launch（延後上市）、postpone until next month（延到下個月）、postpone indefinitely（無限期延後）\n\n四、最容易混的地方\n1. put forward 有兩個意思：「提出」最常見，「把時間提前」多半只在英式英語出現。寫信給國際客戶時，用 move up 或 bring forward 比較安全。\n2. reschedule 沒有方向，只說改期。想講提前或延後，要自己補時間：\nCan we reschedule the call to Thursday?（我們可以把電話會議改到星期四嗎？）\n3. 中文的「延期」「改期」都能翻成 postpone 或 reschedule，但 postpone 一定是往後。\n4. move forward 方向模糊，同一句可能被理解成提前，也可能是延後，多半要避免。\n\n五、練習\n請選出最自然的一個，答案與理由在題目後面。",
+      "examples": [
+        {
+          "en": "The meeting was put forward to Wednesday.",
+          "zh": "會議被提前到星期三。"
+        },
+        {
+          "en": "We moved up the meeting to nine o'clock.",
+          "zh": "我們把會議提前到九點。"
+        },
+        {
+          "en": "Can we bring forward the deadline to Tuesday?",
+          "zh": "我們能把截止日提前到星期二嗎？"
+        },
+        {
+          "en": "We need to reschedule the call for an earlier time.",
+          "zh": "我們需要把電話會議改到較早的時間。"
+        },
+        {
+          "en": "Ms. Chen postponed the training until next week.",
+          "zh": "陳小姐把訓練延到下週。"
+        },
+        {
+          "en": "Please put forward your ideas at tomorrow's meeting.",
+          "zh": "請在明天的會議上提出你的想法。"
+        },
+        {
+          "en": "We postponed the meeting to an earlier date.",
+          "zh": "我們把會議延後到較早的日期。",
+          "ok": false
+        },
+        {
+          "en": "We moved up the meeting to Wednesday.",
+          "zh": "我們把會議提前到星期三。"
+        },
+        {
+          "en": "Can we reschedule the call to Thursday?",
+          "zh": "我們可以把電話會議改到星期四嗎？"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Can we ____ the 3 p.m. meeting to 1 p.m.? I have a flight at 4.",
+          "options": [
+            "move up",
+            "postpone",
+            "put off",
+            "delay"
+          ],
+          "answer": 0,
+          "why": "從三點改到一點是提前，用 move up；其餘三個都是延後。"
+        },
+        {
+          "q": "The product launch was ____ until next month because the samples were not ready.",
+          "options": [
+            "brought forward",
+            "postponed",
+            "moved up",
+            "put forward"
+          ],
+          "answer": 1,
+          "why": "until next month 表示延後，只有 postponed 是往後。"
+        },
+        {
+          "q": "(British English) We decided to ____ the deadline from Friday to Wednesday.",
+          "options": [
+            "bring forward",
+            "push back",
+            "postpone",
+            "delay"
+          ],
+          "answer": 0,
+          "why": "從星期五到星期三是提前，英式用 bring forward。"
+        },
+        {
+          "q": "Mr. Kim wants to ____ a new idea at tomorrow's meeting.",
+          "options": [
+            "put forward",
+            "move up",
+            "postpone",
+            "bring forward"
+          ],
+          "answer": 0,
+          "why": "提出想法是 put forward 最常見的意思。"
+        },
+        {
+          "q": "I cannot attend on Monday, so could we ____ the call?",
+          "options": [
+            "reschedule",
+            "put forward",
+            "move up",
+            "bring forward"
+          ],
+          "answer": 0,
+          "why": "只知道要改期、不知道要提前或延後，用沒有方向的 reschedule。"
+        }
+      ]
     }
   ]
 }
