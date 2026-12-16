@@ -35,17 +35,67 @@
   function inject() {
     const row = document.querySelector('#dn-bar > div');
     if (!row || row.querySelector('#dp-add') || !document.getElementById('dp-box')) return;
-    const btnEl = document.createElement('button');
-    btnEl.id = 'dp-add'; btnEl.textContent = '＋ 疑問區';
-    btnEl.className = 'text-sm rounded-lg px-3 py-1.5 cursor-pointer border border-amber-400 text-amber-700 dark:text-amber-300';
-    btnEl.onmousedown = e => e.preventDefault();
-    btnEl.onclick = () => {
-      if (!DN.sel) return;
-      sel = { text: DN.sel.text, ctx: DN.sel.ctx || sel.ctx };
-      DN.sel = null; dnBar(); dpAsk('usage');
-    };
-    row.appendChild(btnEl);
+    const wrap = document.createElement('div');
+    wrap.id = 'dp-add'; wrap.className = 'basis-full flex flex-wrap items-center gap-1.5';
+    wrap.innerHTML = '<span class="text-xs text-slate-500">加到深入詳解</span>';
+    const n = basket().words.length;
+    [['grammar', '＋ 文法'], ['usage', '＋ 意思／用法'], ['compare', '＋ 單字比較' + (n ? '（' + n + '）' : '')], ['story', '＋ 印象短文']].forEach(([type, label]) => {
+      const c = document.createElement('button');
+      if (type === 'compare') c.id = 'dp-cmp';
+      c.textContent = label;
+      c.className = 'text-sm rounded-lg px-3 py-1.5 cursor-pointer border border-amber-400 text-amber-700 dark:text-amber-300';
+      c.onmousedown = e => e.preventDefault();
+      c.onclick = type === 'compare' ? cmpAdd : () => askSel(type);
+      wrap.appendChild(c);
+    });
+    row.appendChild(wrap);
   }
+  function askSel(type) {
+    const D = data(); if (!D || !DN.sel) return;
+    sel = { text: DN.sel.text, ctx: DN.sel.ctx || sel.ctx };
+    DN.sel = null; dnBar();
+    if (type !== 'story') return dpAsk(type);
+    const w = /^[A-Za-z][A-Za-z' -]{0,39}$/.test(sel.text) && kk(sel.text) !== kk(D.e.text) ? sel.text : ''; // 短文：圈到的字一起綁定
+    dpAsk('story', { word: D.e.text, w, quote: '' });
+  }
+
+  /* 比較籃：圈選的字先收在這裡（存在 localStorage，換頁、重新整理都還在），收齊再一次開比較頁 */
+  const BKEY = KEY + '-basket';
+  const basket = () => { try { const x = JSON.parse(localStorage.getItem(BKEY)); if (x && Array.isArray(x.words)) return x; } catch (e) {} return { word: '', words: [] }; };
+  const keepB = x => { try { if (x.words.length) localStorage.setItem(BKEY, JSON.stringify(x)); else localStorage.removeItem(BKEY); } catch (e) { dnToast('儲存失敗'); } tray(); };
+  function cmpAdd() {
+    const D = data(); if (!D || !DN.sel) return;
+    let t = DN.sel.text.trim();
+    if (!/^[A-Za-z][A-Za-z' -]{0,39}$/.test(t)) return dnToast('比較籃只收單字或短片語');
+    t = t.replace(/^[A-Z](?=[a-z' -]*$)/, ch => ch.toLowerCase()); // 句首大寫改回小寫（Edit → edit）
+    const B = basket(); if (!B.words.length) B.word = D.e.text; // 第一次加入時的那一頁＝主字
+    if (kk(t) === kk(B.word) || B.words.some(w => kk(w) === kk(t))) return dnToast('這個字已經在比較裡了');
+    B.words.push(t); keepB(B); dnSelClear(); dnToast('已加入比較：' + t + '（共 ' + B.words.length + ' 個）');
+  }
+  function tray() {
+    let el = document.getElementById('dp-tray');
+    const B = basket(), box = document.getElementById('dp-box'), bar = document.getElementById('dn-bar');
+    const show = B.words.length && box && box.getClientRects().length && !(bar && bar.style.display !== 'none'); // 圈選列出現時先讓位
+    if (!show) { if (el && el.style.display !== 'none') el.style.display = 'none'; return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'dp-tray';
+      el.className = 'fixed inset-x-2 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[30rem] rounded-xl border border-emerald-400 bg-white dark:bg-slate-900 shadow-xl p-2.5';
+      Object.assign(el.style, { position: 'fixed', zIndex: '40', bottom: 'calc(4.5rem + env(safe-area-inset-bottom, 0px))' });
+      document.body.appendChild(el);
+    }
+    const key = JSON.stringify(B);
+    if (el.dataset.k !== key) { // 內容有變才重畫，避免 MutationObserver 一直觸發自己
+      el.dataset.k = key;
+      el.innerHTML = `<p class="text-xs text-slate-500 mb-1.5">比較籃（主字：${esc(B.word)}）</p><div class="flex flex-wrap items-center gap-1.5">`
+        + B.words.map((w, i) => `<span class="inline-flex items-center gap-1 text-sm rounded-lg pl-3 pr-1 py-1 ${dnLine}">${esc(w)}<button onclick="dpBDel(${i})" class="cursor-pointer px-1" aria-label="移除 ${esc(w)}">×</button></span>`).join('')
+        + `<span class="ml-auto flex gap-1.5">${b('dpBClear()', '清空')}${b('dpBOpen()', '開比較頁', dnPri)}</span></div>`;
+    }
+    if (el.style.display === 'none') el.style.display = '';
+  }
+  window.dpBDel = i => { const B = basket(); B.words.splice(i, 1); keepB(B); };
+  window.dpBClear = () => { if (confirm('清空比較籃？')) keepB({ word: '', words: [] }); };
+  window.dpBOpen = () => { const B = basket(); if (B.words.length) dpAsk('compare', { word: B.word, w: B.words.join(', '), quote: '' }); };
+  new MutationObserver(tray).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
 
   /* 🔊：詳解頁上已經有同一個字／同一句的 🔊 → 照抄它的播放設定（同一個 mp3）；沒有 → 單字查共用發音庫 words/，再沒有就機器發音。
      一律走 vplay，pron.js 的 🎙 與錄音保護才會一起生效。aria-label 刻意不用「發音」，避免被音檔修復清單當成詳解的音檔格。 */
@@ -208,7 +258,7 @@
     return `<details ${opened ? 'open' : ''} ontoggle="dpToggle(this.open)"><summary class="dp-sum"><span class="dp-ico" aria-hidden="true"></span><span class="dp-sum-main"><span class="dp-sum-t">深入詳解</span><span class="dp-sum-s">這個字的文法、用法、比較與短文</span></span>${L.length ? `<span class="dp-count">${L.length}</span>` : ''}${wait ? `<span class="dp-wait">待回答 ${wait}</span>` : ''}<span class="dp-chev" aria-hidden="true"></span></summary><div class="dp-inner"><div class="flex flex-wrap gap-2 mt-3" role="tablist">${tabs}</div>
       <ul>${listHtml(shown, word)}</ul>${shown.length ? '' : '<p class="text-xs text-slate-500 mt-3">這一類還沒有內容。</p>'}
       <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}</div>
-      <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 疑問區」。</p>
+      <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 文法／意思／用法／單字比較／印象短文」。</p>
       <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}</div></div></div></details>`;
   }
 
@@ -305,7 +355,7 @@
     const rec = { id: draft.id || dnId('dp'), type: draft.type, word: draft.word, quote: draft.quote || '', replaces: draft.replaces, words: [draft.word, ...other], q, a: null, draft: !!isDraft, t: Date.now() };
     const L = load(), i = L.findIndex(v => v.id === rec.id);
     if (i < 0) L.push(rec); else L[i] = rec;
-    if (save(L)) { opened = true; filter = rec.type; sel = { text: '', ctx: '' }; dnClose(); refresh(); if (isDraft) dnToast('已暫存在深入詳解區'); }
+    if (save(L)) { if (rec.type === 'compare') { cmpPick[kk(rec.word)] = rec.id; if (kk(basket().word) === kk(rec.word)) keepB({ word: '', words: [] }); } opened = true; filter = rec.type; sel = { text: '', ctx: '' }; dnClose(); refresh(); if (isDraft) dnToast('已暫存在深入詳解區'); }
   };
 
   window.dpDel = id => { if (confirm('刪除這一題？')) { save(load().filter(r => r.id !== id)); refresh(); } };

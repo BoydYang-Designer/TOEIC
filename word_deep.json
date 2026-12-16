@@ -870,6 +870,114 @@
       ]
     },
     {
+      "id": "dpmxq4eng4u3zh",
+      "word": "postpone",
+      "type": "compare",
+      "words": [
+        "postpone",
+        "delay",
+        "defer",
+        "suspend",
+        "put off"
+      ],
+      "quote": "",
+      "q": "這些用法差異",
+      "text": "【結論】改到以後再做，最常用 postpone；進度被耽擱用 delay；付款、決定等正式地暫緩用 defer；進行中或有效的事先叫停用 suspend；put off 是口語版的「延後、拖著不做」。\n\n一、先看總表\n\n- postpone：v. 延期、延後舉行。畫面：把行事曆上的會議移到下週。\nWe decided to postpone the meeting until next Monday.（我們決定把會議延到下週一。）\n\n- delay：v. 延誤、耽擱、延後。n. 延誤。畫面：機場看板上班機時間往後跳。\nHeavy rain delayed the delivery by two days.（大雨讓送貨延誤了兩天。）\n\n- defer：v. 延緩、暫緩（正式用語）。畫面：帳單上的付款日被往後挪。\nThe company agreed to defer the payment until March.（公司同意把付款延到三月。）\n\n- suspend：v. 暫停、中止；使停職或停權。畫面：生產線按下暫停鍵。\nThe factory will suspend production during the safety inspection.（工廠將在安全檢查期間暫停生產。）\n\n- put off：v. 延後、拖延（片語動詞，較口語）。畫面：把文件推到一旁，改天再看。\nPlease do not put off your expense report any longer.（請別再拖延你的費用報告了。）\n\n二、判斷方法\n\n依序問三個問題：\n1. 事情是不是已經在進行或生效中，現在要先停下來？是的話用 suspend，例如服務、生產、帳號。\n2. 是不是比預定的慢，尤其因為天氣、塞車等狀況？多半用 delay。delay 也可以是刻意延後，例如 delay the launch。\n3. 是主動改時間嗎？一般用 postpone；付款、稅款、入學這類正式的暫緩多半用 defer；日常對話可用 put off。\n\n文法重點：postpone、delay、defer、put off 後面接動作時用 V-ing，不接 to V。\nWe had to postpone hiring new staff until next year.（我們只好把招募新人延到明年。）\n受詞是代名詞時，要放在 put 和 off 中間：put it off，不說 put off it。\n\n三、常考搭配\n\n- postpone：postpone a meeting（延後會議）、postpone until further notice（延期至另行通知）\n- delay：a flight delay（班機延誤）、without delay（立即）、be delayed by traffic（因塞車耽擱）\n- defer：defer payment（延後付款）、deferred income（遞延收入）、defer a decision（暫緩決定）\n- suspend：suspend service（暫停服務）、suspend an account（停用帳號）、suspend an employee（讓員工停職）\n- put off：put off a decision（拖著不做決定）、put it off（把它延後）\n\n四、最容易混的地方\n\n- postpone 和 delay：postpone 通常是有人決定改期，多半會有新時間；delay 常是被狀況拖慢。這是傾向，不是絕對規則。\n- postpone 和 suspend：還沒開始的活動改期用 postpone；已經在進行的服務先停掉用 suspend。\n- defer 和 differ：拼法接近，differ 是「不同」。defer to 另有「聽從某人意見」的意思。\n- defer 的變化形要重複 r：deferred、deferring。\n- put off 和 call off：put off 是延後，call off 是取消。\n\n五、練習\n\n選出最適合空格的字，答完看理由。",
+      "examples": [
+        {
+          "en": "We decided to postpone the meeting until next Monday.",
+          "zh": "我們決定把會議延到下週一。"
+        },
+        {
+          "en": "Heavy rain delayed the delivery by two days.",
+          "zh": "大雨讓送貨延誤了兩天。"
+        },
+        {
+          "en": "The company agreed to defer the payment until March.",
+          "zh": "公司同意把付款延到三月。"
+        },
+        {
+          "en": "The factory will suspend production during the safety inspection.",
+          "zh": "工廠將在安全檢查期間暫停生產。"
+        },
+        {
+          "en": "Please do not put off your expense report any longer.",
+          "zh": "請別再拖延你的費用報告了。"
+        },
+        {
+          "en": "We had to postpone hiring new staff until next year.",
+          "zh": "我們只好把招募新人延到明年。"
+        },
+        {
+          "en": "We will postpone to sign the contract until Friday.",
+          "zh": "錯誤：postpone 後面接 V-ing，要說 postpone signing。",
+          "ok": false
+        },
+        {
+          "en": "The meeting is on Friday, so do not put off it.",
+          "zh": "錯誤：代名詞要放中間，要說 put it off。",
+          "ok": false
+        }
+      ],
+      "quiz": [
+        {
+          "q": "The bank will ____ your account if it detects unusual activity.",
+          "options": [
+            "postpone",
+            "suspend",
+            "put off",
+            "defer"
+          ],
+          "answer": 1,
+          "why": "停用使用中的帳號用 suspend。"
+        },
+        {
+          "q": "Our flight was ____ for three hours because of heavy fog.",
+          "options": [
+            "delayed",
+            "suspended",
+            "deferred",
+            "put off"
+          ],
+          "answer": 0,
+          "why": "班機因天候延誤幾小時，慣用 delayed。"
+        },
+        {
+          "q": "The manager decided to postpone ____ the new system.",
+          "options": [
+            "to launch",
+            "launch",
+            "launching",
+            "launched"
+          ],
+          "answer": 2,
+          "why": "postpone 後面接 V-ing。"
+        },
+        {
+          "q": "This task is boring, but you should not put ____.",
+          "options": [
+            "off it",
+            "it off",
+            "off to it",
+            "it to off"
+          ],
+          "answer": 1,
+          "why": "代名詞放在 put 和 off 中間。"
+        },
+        {
+          "q": "Members may ____ payment of the annual fee until April.",
+          "options": [
+            "delaying",
+            "differ",
+            "defer",
+            "put"
+          ],
+          "answer": 2,
+          "why": "正式地延後付款用 defer。"
+        }
+      ]
+    },
+    {
       "id": "dpmxptzfrvxdko",
       "word": "put forward",
       "type": "compare",
