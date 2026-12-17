@@ -1638,7 +1638,7 @@ class Daily(Profile):
                 _bad = ['%s：%r' % (b, o.get('cefr')) for b, o in _cfs if 'cefr' in o and o['cefr'] not in CEFR_VALUES]
                 if _bad:
                     er.append('「%s」cefr 只能是 %s，有不合法的值：%s' % (t, '／'.join(CEFR_VALUES), '；'.join(_bad[:5])))
-                elif not v.get('cefr'):
+                elif not v.get('cefr') and not v.get('proper'):
                     wa.append('「%s」缺少 cefr（詞條本身的 CEFR 等級；網頁維護區可請 AI 補評）' % t)
                 elif any('cefr' not in o for _, o in _cfs[1:]):
                     wa.append('「%s」derived／family／confusable／similar／collocations 有項目缺 cefr（舊資料可忽略，新詳解每一筆都要有）' % t)

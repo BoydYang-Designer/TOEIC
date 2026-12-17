@@ -116,6 +116,15 @@ HD_MARK = ":DragonHD"         # 聲音名稱含這串就視為 HD 聲音
 HD_FALLBACK = True         # HD 聲音被拒絕（例如這個區域沒有 HD）時，依序降級：Multilingual（中）→ 標準 Neural（低），不讓整批失敗。False＝不准降到比設定差
 TRY_OMNI = True            # 設定是 DragonHD 的聲音，先試更新的 Dragon HD Omni（預覽版）；這個區域不支援就自動退回 DragonHD（被拒絕 2 次且從未成功就不再試）
 HD_PARAMS = "temperature=0.7" # HD 聲音的隨機度（0～1，越低越穩定、每次念法越一致；預設 1.0）。設成 "" 就不加
+# 發音字典：專有名詞（地名、人名、公司名）TTS 唸錯時，改成「聽起來對的拼法」。
+# 也可放 pronounce.json（和 daily.json 同資料夾，格式 {"Kaohsiung": "Gow-shee-ong"}），會和這裡合併。
+# 只在合成時替換，不影響網頁顯示、檔名與版本紀錄。區分大小寫、整字比對。
+PRONOUNCE = {
+    # "Kaohsiung": "Gow-shee-ong",
+    # "Nguyen": "Win",
+}
+PRON_FILE = "pronounce.json"
+PRON = dict(map={}, re=None)
 # --- Kokoro（本機離線免費）---
 KOKORO_REPO = "hexgrad/Kokoro-82M"
 KOKORO_SR = 24000             # Kokoro 固定輸出 24kHz
@@ -187,6 +196,23 @@ def ok_file(p: Path) -> bool:
     return p.exists() and p.stat().st_size > 1000
 
 
+def load_pron(root):
+    d = dict(PRONOUNCE)
+    try:
+        j = json.loads((Path(root) / PRON_FILE).read_text(encoding="utf-8-sig"))
+        if isinstance(j, dict):
+            d.update({str(k): str(v) for k, v in j.items() if not str(k).startswith("_") and str(k).strip()})
+    except (OSError, ValueError):
+        pass
+    keys = sorted((k for k in d if k.strip()), key=len, reverse=True)
+    PRON["map"] = d
+    PRON["re"] = re.compile(r"(?<![A-Za-z])(" + "|".join(re.escape(k) for k in keys) + r")(?![A-Za-z])") if keys else None
+
+
+def apply_pron(t):
+    return PRON["re"].sub(lambda m: PRON["map"][m.group(1)], t) if PRON["re"] else t
+
+
 # ------------------------------- 版本紀錄（voices-log.json） -------------------------------
 # STATE["redo"]：0＝只補缺的檔；1＝再加上「紀錄的聲音／語速／引擎和目前設定不同」的檔；2＝再加上「沒有紀錄的舊檔」
 STATE = dict(root=None, log={}, redo=0, dirty=0, stamp=False)
@@ -200,6 +226,7 @@ def begin(root):
     """讀取版本紀錄（每個 plan_* 開頭呼叫）。"""
     root = Path(root)
     STATE["root"] = root
+    load_pron(root)
     try:
         j = json.loads(log_path(root).read_text(encoding="utf-8-sig"))
         STATE["log"] = j.get("files") or {} if isinstance(j, dict) else {}
@@ -820,7 +847,7 @@ def collect_entries(root, items):
             t = str(v.get("text") or v.get("word") or "").strip()
             if t:
                 typ = v.get("type") or ("phrase" if re.search(r"\s", t) else "word")
-                ents[(qid, norm(t))] = dict(qid=qid, text=t, type=typ, ctx=None, examples=v.get("examples") or [],
+                ents[(qid, norm(t))] = dict(qid=qid, text=t, type=typ, proper=bool(v.get("proper")), ctx=None, examples=v.get("examples") or [],
                                             collocations=v.get("collocations") or [], forms=v.get("forms") or [],
                                             family=v.get("family") or [], derived=v.get("derived") or [],
                                             confusable=v.get("confusable") or [], similar=v.get("similar") or [],
@@ -1173,7 +1200,7 @@ def plan_daily(root: Path):
                     seen.add(p)
                 jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
             if jobs:
-                kind = {"word": "單字", "phrase": "片語", "sentence": "句子"}.get(e["type"], "單字")
+                kind = "專名" if e.get("proper") else {"word": "單字", "phrase": "片語", "sentence": "句子"}.get(e["type"], "單字")
                 groups.append(dict(key=f"{e['qid']}:{e['text']}", kind=kind, total=len(want), voice=VOCAB_VOICE, jobs=jobs,
                                    word=str(e["text"]), lemma=str(e.get("lemma") or "")))   # word／lemma：給「依單字勾選」比對用
         if MAKE_CTX:   # 核心單字（vocab）在「該篇文章」裡的所在句：詳解沿用他篇時，網頁仍會播本篇那一句，所以要另外補錄
@@ -1503,6 +1530,7 @@ def rate_to_speed(rate):
 
 def plain_text(t):
     """Kokoro 吃純文字（不能像 SSML 那樣做 XML 跳脫）。"""
+    t = apply_pron(t)
     t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -1916,6 +1944,7 @@ def prosody_open(rate):
 
 
 def clean_text(t):
+    t = apply_pron(t)
     t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", t)   # XML 不允許的控制字元
     return xml_escape(re.sub(r"\s+", " ", t).strip())
 

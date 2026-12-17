@@ -65,7 +65,11 @@ function nwTok(t) { // 單字 → 含常見屈折變化的樣式
   if (/[^aeiou][aeiou][^aeiouwxy]$/.test(t)) a.push(b + t.slice(-1) + '(?:ed|ing|er|ers)');
   return '(?:' + a.join('|') + ')';
 }
-function nwRe(text) {
+function nwRe(text, proper) {
+  if (proper) { // 專有名詞：精確比對（區分大小寫、不加 -s/-ed/-ing），Reading 不會誤中 reading
+    const t = String(text).trim().replace(/\s+/g, ' '); if (!t) return null;
+    try { return new RegExp('(?<![A-Za-z0-9])' + nwEsc(t).replace(/ /g, '\\s+') + '(?![A-Za-z0-9])'); } catch (e) { return null; }
+  }
   const w = String(text).toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) || [];
   if (!w.length) return null;
   try { return new RegExp('\\b' + w.map(nwTok).join('[\\s-]+') + '\\b', 'i'); } catch (e) { return null; }
@@ -77,7 +81,7 @@ function nwFindArt(n) { // 這個新單字被哪一篇文章採用：核心單�
     if ((a.vocab || []).some(v => dnKey(v.word) === k)) return { x: a, via: 'vocab' };
     if (dnFindExtra(a, n.text)) return { x: a, via: 'extra' };
   }
-  const re = nwRe(n.text); if (!re) return null;
+  const re = nwRe(n.text, n.proper); if (!re) return null;
   for (const a of dnArts()) {
     if (base.has(idOf(a))) continue;
     const m = re.exec(String(a.passage || '')); if (m) return { x: a, via: 'passage', hit: m[0], from: m.index };
@@ -119,7 +123,7 @@ function nwStatus(n) {
   if (!adopted) { st = 'pending'; supp = !!(note && libEnt && !rec); } // supp：通用詳解已有、但備註還沒被 AI 處理 → 也列進「待補充詳解」
   else if (note) st = ent ? (rec ? 'updated' : 'supplement') : 'waitdetail';
   else st = 'removable';
-  return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt ? 'done' : (lm ? 'wait' : ''), tsl: nwTslHit(n.text) };
+  return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt ? 'done' : (lm ? 'wait' : ''), tsl: n.proper ? null : nwTslHit(n.text) };
 }
 const nwIsDone = n => !!nwDoneRec(n);
 
@@ -180,6 +184,7 @@ function nwLibCopy(ids) { // ids：單一 id 字串，或 id 陣列；省略＝�
   ns.forEach(n => {
     const m = nwLibMark(n) || dnLibMark(LIB, n.text);
     if (!m.nw) m.nw = n.id; // 記下來源：之後在入庫彙整刪掉它，就不會又被自動加回來
+    if (n.proper) m.proper = 1; // 專有名詞：dnPrompt 才會改用專有名詞模板
     keys.add(dnKey(m.text));
   });
   save();
@@ -272,7 +277,8 @@ function nwPoolKeys() { return new Set(nwPending().map(o => tslNz(o.n.text))); }
 function nwGenLines() {
   const ps = nwPending(); if (!ps.length) return [];
   const L = ['【我的新單字（優先採用）】', `・以下是使用者自己遇到、想學的新單字／片語（${ps.length} 個，依加入順序）。原則上請用 2–5 個自然地寫進本篇 passage（不是硬性規定，可依文章情境增加或減少），優先順序高於下方的 TSL 候選單字，目標是與 TSL 候選字大約各占一半：`];
-  ps.forEach(({ n, s }, i) => L.push(`  ${i + 1}. ${n.text}（${n.type === 'phrase' ? '片語' : '單字'}｜${s.tsl ? 'TSL 核心單字 #' + s.tsl.r : '非 TSL 核心單字'}${s.lib === 'done' ? '｜已有通用詳解（字庫）' : ''}）` + (nwHasNote(n) ? `｜備註：${String(n.note).trim().replace(/\s+/g, ' ')}` : '') + (n.own ? '｜獨立詳解：請當成獨立項目，lemma 用它自己，不併進其他字' : '')));
+  ps.forEach(({ n, s }, i) => L.push(`  ${i + 1}. ${n.text}（${n.type === 'phrase' ? '片語' : '單字'}｜${s.tsl ? 'TSL 核心單字 #' + s.tsl.r : '非 TSL 核心單字'}${s.lib === 'done' ? '｜已有通用詳解（字庫）' : ''}）` + (nwHasNote(n) ? `｜備註：${String(n.note).trim().replace(/\s+/g, ' ')}` : '') + (n.own ? '｜獨立詳解：請當成獨立項目，lemma 用它自己，不併進其他字' : '')
+    + (n.proper ? '｜專有名詞（地名／人名／公司名）：passage 裡必須保留原本的大小寫與拼法，不要改成小寫、不要加變化形、不要放進 vocab' : '')));
   L.push('・情境真的放不進本篇主題的字可以跳過，不要硬塞（沒用到的會留給之後的文章）；單字可用原形或自然的屈折變化，片語要照原樣出現在 passage 裡。',
     '・標「TSL 核心單字」的字：除了寫進 passage，也要放進 vocab（算在 vocab 總數 3–6 個之內，並優先於 TSL 候選單字）。',
     '・標「非 TSL 核心單字」的字：寫進 passage 即可，不要放進 vocab；文章合併進 daily.json 後，網頁會自動把它入庫，之後再用「入庫彙整」請 AI 補詳解。',
@@ -354,7 +360,7 @@ const nwNormText = t => { t = String(t || '').trim().replace(/\s+/g, ' '); retur
 function nwHint() {
   const el = document.getElementById('nw-w'), h = document.getElementById('nw-hint'); if (!el || !h) return;
   const pc = document.getElementById('nw-p'), isP = !!(pc && pc.checked), t = isP ? nwCleanText(el.value) : nwNormText(el.value); if (!t || !/[A-Za-z]/.test(t)) { h.innerHTML = ''; return; }
-  const row = (c, s) => `<span class="block ${c}">${s}</span>`, out = [], tsl = nwTslHit(t);
+  const row = (c, s) => `<span class="block ${c}">${s}</span>`, out = [], tsl = isP ? null : nwTslHit(t);
   if (!isP && /^[A-Z][a-z'’-]+$/.test(String(el.value).trim())) out.push(row('text-sky-600 dark:text-sky-400', 'ℹ 首字大寫的單字會自動轉成小寫；如果是地名、人名或公司名，請勾下面的「專有名詞」。'));
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) out.push(row('text-amber-600 dark:text-amber-400', '⚠ 這個字已經在新單字清單裡（有不同的備註才能再加一筆）'));
   const bk = dnBanked(t), cv = nwCovered(t);

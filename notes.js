@@ -989,15 +989,16 @@ const dnIsProper = (x, m) => { // m.proper 有明確值（1／0）就以它為�
 };
 const dnProperRules = () => [
   '【專有名詞規則（只適用標示「專有名詞」的項目；與上面「內容規則（單字、片語）」衝突時，一律以這裡為準）】',
-  '- 這類項目是人名、地名、公司／品牌／機構名。每一筆照常寫 type（一個字是 word、有空格是 phrase），text 保留正確的大小寫並與項目完全相同；另外多寫 "proper": true 與 "pk"（只能是 place＝地名、person＝人名、company＝公司／品牌／機構、other＝其他）。不要自己發明新的 type。',
-  '- 必寫：text、type、proper、pk、cefr、zh、en、en_zh、note、examples；text 是單字時還要有 ipa 與 pos（pos 固定寫 "n."）；有文章時照上面規則寫 ctx_zh。',
-  '- zh：台灣常用的中文名稱（東京、新加坡）；公司或品牌寫「中文名（公司）」，沒有通用中文名就寫音譯或原名；人名寫音譯並加「（人名）」。en：用簡單英文一句話說明它是什麼（例：the capital city of Japan），en 裡不要出現 text 本身；en_zh 是它的繁體中文翻譯。cefr：依這個名稱在一般英語的熟悉度判斷（國際知名的城市、大公司約 A2–B1，較少見的 B2 以上）。',
+  '- 這類項目是人名、地名、公司／品牌／機構名。每一筆照常寫 type（一個字是 word、有空格是 phrase），text 保留正確的大小寫並與項目完全相同；另外多寫 "proper": true 與 "pk"（只能是 place＝地名、person＝人名、company＝公司／品牌／機構／產品名、other＝節日、事件、其他）。不要自己發明新的 type。',
+  '- 必寫：text、type、proper、pk、cefr（人名可省略）、zh、en、en_zh、note、examples；text 是單字時還要有 ipa 與 pos（pos 固定寫 "n."）；有文章時照上面規則寫 ctx_zh。',
+  '- zh：台灣常用的中文名稱（東京、新加坡）；公司或品牌寫「中文名（公司）」，沒有通用中文名就寫音譯或原名；人名寫音譯並加「（人名）」。en：用簡單英文一句話說明它是什麼（例：the capital city of Japan），en 裡盡量不要出現 text 本身（公司名等實在避不開時可以）；en_zh 是它的繁體中文翻譯。cefr：地名、公司名依一般英語的熟悉度判斷（國際知名的城市、大公司約 A2–B1，較少見的 B2 以上）；人名可以省略 cefr。',
   '- ipa：美式、斜線包住，用英語裡最常見的唸法（例：Tokyo /ˈtoʊkioʊ/）；有空格的名稱（phrase）不用寫 ipa。',
   '- note（1–3 句）：說明這個名稱在多益情境裡通常怎麼出現（出差、航班、分公司、展覽、客戶、供應商…），以及發音或拼法的提醒；有所在句就照上面 note 的規則引用，不要寫成百科。',
   '- examples：2–4 句，8–15 字、商務情境、必須真的用到這個名稱；每句加 tag。',
   '- collocations（選填）：只放真的自然、多益常見的 2–5 個（地名例：flights to Tokyo、the Tokyo office、based in Tokyo；公司名例：the Acme account、a contract with Acme）；每一筆要有 phrase、zh、example（en＋zh）、cefr，zh 不用寫【語域】；沒有合適的就整個省略，不要湊數；人名不要寫搭配。',
   '- grammar_note（選填）：只有真的有學習點才寫，例如地名前通常不加 the（in Tokyo，不是 in the Tokyo）、搭配的介係詞（in／to／from＋地名）、公司名接單數還是複數動詞、人名的稱謂（Mr.／Ms.／Dr.）；沒有就省略。',
   '- 人名只需要：zh、note（稱謂與唸法）、2 句例句。',
+  '- 如果這個名稱和一般單字同拼法（只差大小寫，例如 Apple／apple、Reading／reading、Turkey／turkey、Mark／mark），全題庫同一個字只能有一筆詳解，會互相覆蓋：請不要寫，直接在聊天裡告訴我，由我決定怎麼處理。',
   '- 一律不要寫：forms、derived、family、pos_uses、senses、confusable、similar、lemma（這類項目本來就沒有這些，寫了測驗會出奇怪的題目）。重整「已有詳解」的專有名詞時，現有詳解若有這些欄位，請直接刪除——這是例外，優先於後面「重整任務」的「原樣抄回」與「順序鎖定」；其他欄位仍照重整規則。',
   ''
 ];

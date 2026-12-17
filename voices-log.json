@@ -117745,6 +117745,159 @@
    "engine": "kokoro",
    "date": "2026-11-26 15:19"
   },
+  "audio/daily/vocab/layover_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "A long layover gave us time to visit the city.",
+   "size": 30144
+  },
+  "audio/daily/vocab/layover_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "A short layover leaves little time to change terminals.",
+   "size": 33024
+  },
+  "audio/daily/vocab/layover_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "We have a layover in Dubai on the way to Cairo.",
+   "size": 27648
+  },
+  "audio/daily/vocab/layover_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "The airline booked a hotel for our overnight layover.",
+   "size": 29760
+  },
+  "audio/daily/vocab/layover_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "Your layover time in Tokyo will be three hours.",
+   "size": 30720
+  },
+  "audio/daily/vocab/layover_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The layout of the new terminal is easy to understand.",
+   "size": 31104
+  },
+  "audio/daily/vocab/layover_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "My layover in Tokyo is long enough for a quick meeting.",
+   "size": 33216
+  },
+  "audio/daily/vocab/layover_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "Do you prefer a direct flight or one with a layover?",
+   "size": 31488
+  },
+  "audio/daily/vocab/layover_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "Because of the delay, our layover was shortened to forty minutes.",
+   "size": 35328
+  },
+  "audio/daily/vocab/layover_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "Please check whether the hotel offers free shuttles for layover passengers.",
+   "size": 39552
+  },
+  "audio/daily/vocab/layover_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "a short stop between two flights during a trip",
+   "size": 25920
+  },
+  "audio/daily/vocab/layover_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "Long layovers can make business trips very tiring.",
+   "size": 30336
+  },
+  "audio/daily/vocab/layover_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "Please send me your itinerary before the trip.",
+   "size": 26496
+  },
+  "audio/daily/vocab/layover_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "The goods are in transit and will arrive Friday.",
+   "size": 28224
+  },
+  "audio/daily/vocab/layover_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Boarding starts forty minutes before the flight leaves.",
+   "size": 28224
+  },
+  "audio/daily/vocab/layover_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "We planned a two-day stopover in Singapore on the way.",
+   "size": 30528
+  },
+  "audio/daily/vocab/layover_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "We missed our connection because the first flight was late.",
+   "size": 31872
+  },
   "audio/daily/vocab/lead-time_cf1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -120493,6 +120646,141 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-26 15:53"
+  },
+  "audio/daily/vocab/london_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "The London office will host the annual sales meeting.",
+   "size": 31680
+  },
+  "audio/daily/vocab/london_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "We hired a London-based design firm for the new logo.",
+   "size": 31680
+  },
+  "audio/daily/vocab/london_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Our hotel is in central London, near the station.",
+   "size": 30912
+  },
+  "audio/daily/vocab/london_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "I will fly to London for the trade fair.",
+   "size": 23616
+  },
+  "audio/daily/vocab/london_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Many banks have their head offices in the City of London.",
+   "size": 32640
+  },
+  "audio/daily/vocab/london_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "A Londoner showed us the way to the conference center.",
+   "size": 28608
+  },
+  "audio/daily/vocab/london_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Ms. Lee is traveling to London for a client meeting next week.",
+   "size": 35712
+  },
+  "audio/daily/vocab/london_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Our European headquarters have been located in London for ten years.",
+   "size": 38208
+  },
+  "audio/daily/vocab/london_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "The flight from Taipei to London takes about fourteen hours.",
+   "size": 35136
+  },
+  "audio/daily/vocab/london_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Please send the documents to our London office by Friday.",
+   "size": 32832
+  },
+  "audio/daily/vocab/london_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "the capital city of England and the United Kingdom",
+   "size": 31104
+  },
+  "audio/daily/vocab/london_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Our company has three sales offices in northern England.",
+   "size": 33408
+  },
+  "audio/daily/vocab/london_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Many foreign firms invest in Britain every year.",
+   "size": 30528
+  },
+  "audio/daily/vocab/london_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "The company plans to open a branch in the capital.",
+   "size": 28416
+  },
+  "audio/daily/vocab/london_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "The company moved its head office to the British capital.",
+   "size": 30528
   },
   "audio/daily/vocab/long-story-short_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -158848,6 +159136,249 @@
    "engine": "azure",
    "date": "2026-11-21 22:44"
   },
+  "audio/daily/vocab/reassign_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The company may reassign someone to the new project.",
+   "size": 29760
+  },
+  "audio/daily/vocab/reassign_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Please reassign this task to someone with more time.",
+   "size": 28416
+  },
+  "audio/daily/vocab/reassign_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "HR will reassign duties after the department reorganizes.",
+   "size": 38016
+  },
+  "audio/daily/vocab/reassign_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Several staff members were reassigned to the night shift.",
+   "size": 31680
+  },
+  "audio/daily/vocab/reassign_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The support lead will reassign the ticket to the IT team.",
+   "size": 33408
+  },
+  "audio/daily/vocab/reassign_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "We should reassign resources to the more urgent project.",
+   "size": 32448
+  },
+  "audio/daily/vocab/reassign_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The manager will assign the new hires to different teams.",
+   "size": 30144
+  },
+  "audio/daily/vocab/reassign_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Mr. Chen will resign at the end of the month.",
+   "size": 28800
+  },
+  "audio/daily/vocab/reassign_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "We will redistribute the budget among the four departments.",
+   "size": 30912
+  },
+  "audio/daily/vocab/reassign_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Her reassignment to the Paris office starts next month.",
+   "size": 32064
+  },
+  "audio/daily/vocab/reassign_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Let's reassign this project to someone with more experience.",
+   "size": 32640
+  },
+  "audio/daily/vocab/reassign_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "I am writing to inform you that you have been reassigned.",
+   "size": 31680
+  },
+  "audio/daily/vocab/reassign_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Employees will not be reassigned without prior notice.",
+   "size": 32064
+  },
+  "audio/daily/vocab/reassign_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Ms. Cho reassigned the complaint to a more senior agent.",
+   "size": 33024
+  },
+  "audio/daily/vocab/reassign_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "to give a person a new job or place to work, or to give a task to a different person",
+   "size": 48000
+  },
+  "audio/daily/vocab/reassign_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The manager reassigns tasks whenever someone is out sick.",
+   "size": 34752
+  },
+  "audio/daily/vocab/reassign_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Mr. Ross was reassigned to the Chicago sales team.",
+   "size": 33216
+  },
+  "audio/daily/vocab/reassign_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Reassigning the work took less time than we expected.",
+   "size": 28992
+  },
+  "audio/daily/vocab/reassign_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The board will appoint a new sales director next week.",
+   "size": 30528
+  },
+  "audio/daily/vocab/reassign_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Good managers delegate routine work to their team members.",
+   "size": 34368
+  },
+  "audio/daily/vocab/reassign_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Staff rotate between the front desk and the call center.",
+   "size": 30912
+  },
+  "audio/daily/vocab/reassign_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The company reassigned three engineers to the Berlin project.",
+   "size": 35712
+  },
+  "audio/daily/vocab/reassign_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The task was reassigned after the first manager left.",
+   "size": 33216
+  },
+  "audio/daily/vocab/reassign_se1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "to give a person a new job or send them to a new place to work",
+   "size": 35904
+  },
+  "audio/daily/vocab/reassign_se2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "to give a job or task to a different person",
+   "size": 26688
+  },
+  "audio/daily/vocab/reassign_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "She asked to transfer to the marketing department.",
+   "size": 27264
+  },
+  "audio/daily/vocab/reassign_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The firm plans to redeploy staff to busier stores.",
+   "size": 30912
+  },
   "audio/daily/vocab/reassure_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -164881,6 +165412,231 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-19 14:50"
+  },
+  "audio/daily/vocab/relocate_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The factory will relocate to a bigger site next year.",
+   "size": 29568
+  },
+  "audio/daily/vocab/relocate_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The company offered to relocate employees at its own expense.",
+   "size": 36096
+  },
+  "audio/daily/vocab/relocate_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "They plan to relocate the headquarters to a cheaper city.",
+   "size": 32064
+  },
+  "audio/daily/vocab/relocate_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Many engineers are willing to relocate overseas for higher pay.",
+   "size": 39360
+  },
+  "audio/daily/vocab/relocate_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Several families were forced to relocate after the flood.",
+   "size": 33216
+  },
+  "audio/daily/vocab/relocate_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "We could not locate the missing invoice in the files.",
+   "size": 27456
+  },
+  "audio/daily/vocab/relocate_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The manager will allocate more budget to the sales team.",
+   "size": 30336
+  },
+  "audio/daily/vocab/relocate_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The relocation of the office will take about two weeks.",
+   "size": 29760
+  },
+  "audio/daily/vocab/relocate_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "She agreed to relocate when the company offered a promotion.",
+   "size": 33984
+  },
+  "audio/daily/vocab/relocate_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "The company decided to relocate its call center to Manila.",
+   "size": 34752
+  },
+  "audio/daily/vocab/relocate_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Our store will relocate to the new mall in March.",
+   "size": 26496
+  },
+  "audio/daily/vocab/relocate_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "Please let us know if you are willing to relocate.",
+   "size": 28800
+  },
+  "audio/daily/vocab/relocate_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "to move a business or an office to a new place, or to move a worker to a new place for work",
+   "size": 48768
+  },
+  "audio/daily/vocab/relocate_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The company relocates employees to Asia when new offices open.",
+   "size": 38400
+  },
+  "audio/daily/vocab/relocate_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Our head office relocated to Taipei two years ago.",
+   "size": 32256
+  },
+  "audio/daily/vocab/relocate_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "We are relocating the warehouse closer to the port.",
+   "size": 27456
+  },
+  "audio/daily/vocab/relocate_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The headquarters will remain in Chicago after the merger.",
+   "size": 32832
+  },
+  "audio/daily/vocab/relocate_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Our new branch opens in the city center next week.",
+   "size": 30144
+  },
+  "audio/daily/vocab/relocate_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The manager assigned two engineers to the Seoul project.",
+   "size": 32640
+  },
+  "audio/daily/vocab/relocate_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The firm relocated its factory to reduce costs.",
+   "size": 30528
+  },
+  "audio/daily/vocab/relocate_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The company will relocate Ms. Wu to its Tokyo office.",
+   "size": 33792
+  },
+  "audio/daily/vocab/relocate_se1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "to move a business or an office to a new place",
+   "size": 27264
+  },
+  "audio/daily/vocab/relocate_se2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "to move a worker to a new place for work",
+   "size": 23424
+  },
+  "audio/daily/vocab/relocate_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The company will move to a new building in May.",
+   "size": 25728
+  },
+  "audio/daily/vocab/relocate_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "He asked to transfer to the finance team next month.",
+   "size": 31680
   },
   "audio/daily/vocab/remainder_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -177591,6 +178347,132 @@
    "engine": "kokoro",
    "date": "2026-12-14 09:37",
    "text": "The CEO became emotional during her last speech to staff.",
+   "size": 33600
+  },
+  "audio/daily/vocab/seoul_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The Seoul office will launch the new product in May.",
+   "size": 28800
+  },
+  "audio/daily/vocab/seoul_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "A Seoul-based supplier will deliver the parts next week.",
+   "size": 30528
+  },
+  "audio/daily/vocab/seoul_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "I fly to Seoul twice a month for work.",
+   "size": 23040
+  },
+  "audio/daily/vocab/seoul_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Nearly half of the population lives in the Seoul metropolitan area.",
+   "size": 40704
+  },
+  "audio/daily/vocab/seoul_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "You can transfer in Seoul before flying on to Tokyo.",
+   "size": 33408
+  },
+  "audio/daily/vocab/seoul_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Mr. Park will visit our Seoul branch next month.",
+   "size": 29184
+  },
+  "audio/daily/vocab/seoul_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The flight from Taipei to Seoul takes about two and a half hours.",
+   "size": 36096
+  },
+  "audio/daily/vocab/seoul_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Our Asian sales team is based in Seoul.",
+   "size": 25152
+  },
+  "audio/daily/vocab/seoul_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Please confirm the meeting time with the Seoul office.",
+   "size": 30144
+  },
+  "audio/daily/vocab/seoul_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "the capital city of South Korea",
+   "size": 21120
+  },
+  "audio/daily/vocab/seoul_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Our products are very popular in Korea and Japan.",
+   "size": 32064
+  },
+  "audio/daily/vocab/seoul_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The government moved several offices out of the capital.",
+   "size": 30912
+  },
+  "audio/daily/vocab/seoul_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Incheon Airport is the main gateway to South Korea.",
+   "size": 31296
+  },
+  "audio/daily/vocab/seoul_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The president will visit the South Korean capital next week.",
    "size": 33600
   },
   "audio/daily/vocab/separately_cf1.mp3": {
@@ -191878,6 +192760,294 @@
    "engine": "azure",
    "date": "2026-10-28 13:50"
   },
+  "audio/daily/vocab/switch_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "We plan to switch to a new accounting system in April.",
+   "size": 31104
+  },
+  "audio/daily/vocab/switch_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Please switch off your phones during the meeting.",
+   "size": 25344
+  },
+  "audio/daily/vocab/switch_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Could you switch on the projector before we start?",
+   "size": 26496
+  },
+  "audio/daily/vocab/switch_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "She wants to switch jobs and work closer to home.",
+   "size": 28608
+  },
+  "audio/daily/vocab/switch_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Let's switch seats so our guests can face the screen.",
+   "size": 29760
+  },
+  "audio/daily/vocab/switch_c6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "The store was accused of a bait and switch with its sale prices.",
+   "size": 34944
+  },
+  "audio/daily/vocab/switch_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "A tailor will stitch the company logo onto each uniform.",
+   "size": 35328
+  },
+  "audio/daily/vocab/switch_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We appreciate your swift reply to our request.",
+   "size": 28032
+  },
+  "audio/daily/vocab/switch_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Please call the switchboard if you cannot reach him directly.",
+   "size": 32448
+  },
+  "audio/daily/vocab/switch_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "We may switch suppliers if the prices keep rising.",
+   "size": 29184
+  },
+  "audio/daily/vocab/switch_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Can I switch shifts with you on Friday?",
+   "size": 22272
+  },
+  "audio/daily/vocab/switch_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Turn off the main switch before you open the machine.",
+   "size": 28608
+  },
+  "audio/daily/vocab/switch_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Customers can switch from the monthly plan to the yearly plan.",
+   "size": 35712
+  },
+  "audio/daily/vocab/switch_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "to change from one thing to another, or to exchange places or things with another person",
+   "size": 49728
+  },
+  "audio/daily/vocab/switch_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "He often switches between two projects during the same day.",
+   "size": 32256
+  },
+  "audio/daily/vocab/switch_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Please turn off all switches before leaving the factory.",
+   "size": 32640
+  },
+  "audio/daily/vocab/switch_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We switched to a cheaper supplier last quarter.",
+   "size": 27264
+  },
+  "audio/daily/vocab/switch_fx4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Many customers are switching to our online service.",
+   "size": 30912
+  },
+  "audio/daily/vocab/switch_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Please convert the file to a PDF before sending it.",
+   "size": 32256
+  },
+  "audio/daily/vocab/switch_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We will replace the old machines with newer models.",
+   "size": 29760
+  },
+  "audio/daily/vocab/switch_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The night shift starts at ten and ends at six.",
+   "size": 27456
+  },
+  "audio/daily/vocab/switch_p1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The company will switch to a four-day work week.",
+   "size": 25344
+  },
+  "audio/daily/vocab/switch_p2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The light switch is next to the main door.",
+   "size": 23040
+  },
+  "audio/daily/vocab/switch_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "to change from one thing to another",
+   "size": 20736
+  },
+  "audio/daily/vocab/switch_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "a button that turns a machine on or off, or a change from one thing to another",
+   "size": 41856
+  },
+  "audio/daily/vocab/switch_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Many users switch to a different plan after the trial.",
+   "size": 31872
+  },
+  "audio/daily/vocab/switch_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Could you switch desks with me so I can sit by the window?",
+   "size": 32448
+  },
+  "audio/daily/vocab/switch_se1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "to change from one thing to another",
+   "size": 20736
+  },
+  "audio/daily/vocab/switch_se2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "to exchange places or things with another person",
+   "size": 30720
+  },
+  "audio/daily/vocab/switch_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We need to change our delivery date to Friday.",
+   "size": 27072
+  },
+  "audio/daily/vocab/switch_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "You can exchange the shirt for a different size.",
+   "size": 24960
+  },
+  "audio/daily/vocab/switch_sx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Let's swap desks so I can sit near the window.",
+   "size": 28032
+  },
   "audio/daily/vocab/switching-to-is-a-possibility-because.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -197958,6 +199128,132 @@
    "engine": "azure",
    "date": "2026-10-26 16:15"
   },
+  "audio/daily/vocab/tokyo_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The Tokyo office handles all our orders from Japan.",
+   "size": 32640
+  },
+  "audio/daily/vocab/tokyo_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We signed a contract with a Tokyo-based trading company.",
+   "size": 32832
+  },
+  "audio/daily/vocab/tokyo_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We will fly to Tokyo on Sunday evening.",
+   "size": 26304
+  },
+  "audio/daily/vocab/tokyo_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The video call starts at nine o'clock Tokyo time.",
+   "size": 28416
+  },
+  "audio/daily/vocab/tokyo_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "More than thirty million people live in the Greater Tokyo area.",
+   "size": 37824
+  },
+  "audio/daily/vocab/tokyo_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Ms. Tanaka left for Tokyo to attend the trade show.",
+   "size": 33408
+  },
+  "audio/daily/vocab/tokyo_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The last flight to Tokyo leaves at eleven o'clock tonight.",
+   "size": 31488
+  },
+  "audio/daily/vocab/tokyo_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Our Japanese customers contact us through the Tokyo office.",
+   "size": 36096
+  },
+  "audio/daily/vocab/tokyo_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Let's hold the next meeting in Tokyo instead of Osaka.",
+   "size": 33792
+  },
+  "audio/daily/vocab/tokyo_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "the capital city of Japan",
+   "size": 19200
+  },
+  "audio/daily/vocab/tokyo_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We export electronic parts to Japan every month.",
+   "size": 30912
+  },
+  "audio/daily/vocab/tokyo_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Our factory in Osaka produces about ten thousand units daily.",
+   "size": 40512
+  },
+  "audio/daily/vocab/tokyo_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The company's headquarters moved from Osaka to Tokyo last year.",
+   "size": 39552
+  },
+  "audio/daily/vocab/tokyo_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Several foreign banks opened branches in the Japanese capital.",
+   "size": 37056
+  },
   "audio/daily/vocab/toll_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -201165,6 +202461,321 @@
    "date": "2026-12-09 13:57",
    "text": "The training will take place in Room 5.",
    "size": 23040
+  },
+  "audio/daily/vocab/transport_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Many employees use public transport to get to the office.",
+   "size": 34944
+  },
+  "audio/daily/vocab/transport_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Higher fuel prices have raised our transport costs this year.",
+   "size": 37056
+  },
+  "audio/daily/vocab/transport_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "What is the best means of transport to the airport?",
+   "size": 27072
+  },
+  "audio/daily/vocab/transport_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "The new office has excellent transport links to the city center.",
+   "size": 34560
+  },
+  "audio/daily/vocab/transport_c5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Trucks transport goods from the factory to the port.",
+   "size": 28224
+  },
+  "audio/daily/vocab/transport_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Passengers must transfer at Taipei Station to reach the airport.",
+   "size": 37440
+  },
+  "audio/daily/vocab/transport_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Your package is in transit and should arrive on Monday.",
+   "size": 33216
+  },
+  "audio/daily/vocab/transport_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Transportation costs are included in the final price.",
+   "size": 31104
+  },
+  "audio/daily/vocab/transport_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "The machine is small enough to be easily transportable.",
+   "size": 29952
+  },
+  "audio/daily/vocab/transport_dx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "We signed a contract with a local transporter for deliveries.",
+   "size": 35136
+  },
+  "audio/daily/vocab/transport_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "The company will cover your transport to the airport.",
+   "size": 28224
+  },
+  "audio/daily/vocab/transport_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Good transport is important when we choose a new office location.",
+   "size": 39168
+  },
+  "audio/daily/vocab/transport_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "We transport all orders by truck within two working days.",
+   "size": 32832
+  },
+  "audio/daily/vocab/transport_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Transport is the largest expense in our monthly budget.",
+   "size": 33984
+  },
+  "audio/daily/vocab/transport_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the moving of people or goods from one place to another, or the vehicles and systems used for this",
+   "size": 54144
+  },
+  "audio/daily/vocab/transport_fx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "The truck transports frozen food from the port to the warehouse.",
+   "size": 34752
+  },
+  "audio/daily/vocab/transport_fx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Our team transported the equipment to the exhibition hall yesterday.",
+   "size": 38592
+  },
+  "audio/daily/vocab/transport_fx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "We are transporting the samples to the lab this afternoon.",
+   "size": 32064
+  },
+  "audio/daily/vocab/transport_hp1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the transport",
+   "size": 13824
+  },
+  "audio/daily/vocab/transport_hp2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "to transport",
+   "size": 14592
+  },
+  "audio/daily/vocab/transport_hs1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the transport",
+   "size": 13824
+  },
+  "audio/daily/vocab/transport_hs2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the transport",
+   "size": 13824
+  },
+  "audio/daily/vocab/transport_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "The company provides every sales manager with a company vehicle.",
+   "size": 36864
+  },
+  "audio/daily/vocab/transport_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Our logistics team tracks every delivery from the warehouse.",
+   "size": 33984
+  },
+  "audio/daily/vocab/transport_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Many staff commute to the office by train.",
+   "size": 24960
+  },
+  "audio/daily/vocab/transport_p1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "The company pays for transport to and from the airport.",
+   "size": 30720
+  },
+  "audio/daily/vocab/transport_p2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "We transport fresh fruit to stores across the country.",
+   "size": 30912
+  },
+  "audio/daily/vocab/transport_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the moving of people or goods, or the vehicles used for it",
+   "size": 31680
+  },
+  "audio/daily/vocab/transport_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "to carry people or goods from one place to another",
+   "size": 29568
+  },
+  "audio/daily/vocab/transport_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Transport of the goods will take about three days.",
+   "size": 27840
+  },
+  "audio/daily/vocab/transport_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Public transport in this city is cheap and very reliable.",
+   "size": 35328
+  },
+  "audio/daily/vocab/transport_se1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the act of moving people or goods from one place to another",
+   "size": 33792
+  },
+  "audio/daily/vocab/transport_se2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "the vehicles and systems used to move people, such as buses and trains",
+   "size": 41088
+  },
+  "audio/daily/vocab/transport_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Air freight is faster but more expensive than sea freight.",
+   "size": 33984
+  },
+  "audio/daily/vocab/transport_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "Free shipping is available for orders over fifty dollars.",
+   "size": 34368
   },
   "audio/daily/vocab/trap_c1.mp3": {
    "voice": "af_heart",
@@ -227610,6 +229221,15 @@
    "engine": "azure",
    "date": "2026-10-28 13:50"
   },
+  "audio/daily/words/bait-and-switch.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "bait and switch",
+   "size": 14784
+  },
   "audio/daily/words/bake-a-cake.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -228963,6 +230583,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 11:48"
+  },
+  "audio/daily/words/be-reassigned-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "be reassigned to",
+   "size": 16896
   },
   "audio/daily/words/be-reimbursed-for.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -231237,6 +232866,15 @@
    "date": "2026-12-09 13:42",
    "text": "bring up",
    "size": 11904
+  },
+  "audio/daily/words/britain.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Britain",
+   "size": 13248
   },
   "audio/daily/words/broad-appeal.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -233970,6 +235608,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 12:22"
+  },
+  "audio/daily/words/central-london.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "central London",
+   "size": 15552
   },
   "audio/daily/words/central.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -249321,6 +250968,15 @@
    "engine": "azure",
    "date": "2026-11-09 10:57"
   },
+  "audio/daily/words/england.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "England",
+   "size": 12864
+  },
   "audio/daily/words/english-textbook.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -254717,6 +256373,33 @@
    "text": "fly to Geneva",
    "size": 15552
   },
+  "audio/daily/words/fly-to-london.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "fly to London",
+   "size": 15552
+  },
+  "audio/daily/words/fly-to-seoul.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "fly to Seoul",
+   "size": 14400
+  },
+  "audio/daily/words/fly-to-tokyo.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "fly to Tokyo",
+   "size": 15744
+  },
   "audio/daily/words/fly.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -255206,6 +256889,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-16 17:44"
+  },
+  "audio/daily/words/forced-to-relocate.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "forced to relocate",
+   "size": 16320
   },
   "audio/daily/words/forced-to-resign.mp3": {
    "voice": "af_heart",
@@ -258441,6 +260133,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 20:32"
+  },
+  "audio/daily/words/greater-tokyo.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Greater Tokyo",
+   "size": 15744
   },
   "audio/daily/words/greatly-appreciated.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -266756,6 +268457,15 @@
    "engine": "azure",
    "date": "2026-11-09 13:16"
   },
+  "audio/daily/words/japan.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Japan",
+   "size": 13440
+  },
   "audio/daily/words/jazz-band.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -267577,6 +269287,15 @@
    "engine": "kokoro",
    "date": "2026-11-30 09:31"
   },
+  "audio/daily/words/korea.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Korea",
+   "size": 12864
+  },
   "audio/daily/words/lab-technician.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -268101,12 +269820,39 @@
    "engine": "azure",
    "date": "2026-10-12 19:49"
   },
+  "audio/daily/words/layover-in.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "layover in",
+   "size": 14784
+  },
+  "audio/daily/words/layover-time.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "layover time",
+   "size": 15744
+  },
   "audio/daily/words/layover.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-12-02 17:23"
+  },
+  "audio/daily/words/layovers.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "layovers",
+   "size": 14592
   },
   "audio/daily/words/lays.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -269588,11 +271334,56 @@
    "engine": "azure",
    "date": "2026-11-11 13:25"
   },
+  "audio/daily/words/logistics.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "logistics",
+   "size": 14208
+  },
   "audio/daily/words/logo.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:49"
+  },
+  "audio/daily/words/london-based.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "London-based",
+   "size": 14784
+  },
+  "audio/daily/words/london-office.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "London office",
+   "size": 15936
+  },
+  "audio/daily/words/london.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "london",
+   "size": 13248
+  },
+  "audio/daily/words/londoner.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "Londoner",
+   "size": 13056
   },
   "audio/daily/words/loner.mp3": {
    "voice": "af_heart",
@@ -269615,6 +271406,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-31 11:30"
+  },
+  "audio/daily/words/long-layover.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "long layover",
+   "size": 15360
   },
   "audio/daily/words/long-story-short.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -271796,6 +273596,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 22:07"
+  },
+  "audio/daily/words/means-of-transport.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "means of transport",
+   "size": 16512
   },
   "audio/daily/words/means.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -277473,6 +279282,15 @@
    "engine": "azure",
    "date": "2026-11-10 16:05"
   },
+  "audio/daily/words/osaka.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Osaka",
+   "size": 14208
+  },
   "audio/daily/words/other-than.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -278365,6 +280183,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:02"
+  },
+  "audio/daily/words/overnight-layover.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "overnight layover",
+   "size": 17280
   },
   "audio/daily/words/overnight.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -287368,11 +289195,92 @@
    "engine": "azure",
    "date": "2026-11-21 22:44"
   },
+  "audio/daily/words/reassign-a-task.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassign a task",
+   "size": 16896
+  },
+  "audio/daily/words/reassign-a-ticket.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassign a ticket",
+   "size": 16320
+  },
+  "audio/daily/words/reassign-duties.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassign duties",
+   "size": 16320
+  },
+  "audio/daily/words/reassign-resources.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassign resources",
+   "size": 18048
+  },
+  "audio/daily/words/reassign-someone-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassign someone to",
+   "size": 18624
+  },
   "audio/daily/words/reassign.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 21:00"
+  },
+  "audio/daily/words/reassigned.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassigned",
+   "size": 14400
+  },
+  "audio/daily/words/reassigning.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassigning",
+   "size": 14400
+  },
+  "audio/daily/words/reassignment.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassignment",
+   "size": 14400
+  },
+  "audio/daily/words/reassigns.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "reassigns",
+   "size": 15168
   },
   "audio/daily/words/reassurance.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -288189,6 +290097,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:32"
+  },
+  "audio/daily/words/redeploy.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "redeploy",
+   "size": 14400
   },
   "audio/daily/words/redesign.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -289342,11 +291259,83 @@
    "engine": "azure",
    "date": "2026-11-09 12:44"
   },
+  "audio/daily/words/relocate-employees.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "relocate employees",
+   "size": 17280
+  },
+  "audio/daily/words/relocate-overseas.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "relocate overseas",
+   "size": 17472
+  },
+  "audio/daily/words/relocate-the-headquarters.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "relocate the headquarters",
+   "size": 18240
+  },
+  "audio/daily/words/relocate-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "relocate to",
+   "size": 16512
+  },
   "audio/daily/words/relocate.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 17:08"
+  },
+  "audio/daily/words/relocated.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "relocated",
+   "size": 14784
+  },
+  "audio/daily/words/relocates.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "relocates",
+   "size": 14592
+  },
+  "audio/daily/words/relocating.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "relocating",
+   "size": 14784
+  },
+  "audio/daily/words/relocation.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "relocation",
+   "size": 15936
   },
   "audio/daily/words/reluctance.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -294866,6 +296855,42 @@
    "text": "sentimentally",
    "size": 14784
   },
+  "audio/daily/words/seoul-based.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Seoul-based",
+   "size": 13824
+  },
+  "audio/daily/words/seoul-metropolitan-area.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Seoul metropolitan area",
+   "size": 18432
+  },
+  "audio/daily/words/seoul-office.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "Seoul office",
+   "size": 14592
+  },
+  "audio/daily/words/seoul.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "seoul",
+   "size": 12288
+  },
   "audio/daily/words/separate-entity.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -295872,6 +297897,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 15:36"
+  },
+  "audio/daily/words/short-layover.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:15",
+   "text": "short layover",
+   "size": 14400
   },
   "audio/daily/words/short-passage.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -299109,6 +301143,15 @@
    "engine": "azure",
    "date": "2026-10-30 11:05"
   },
+  "audio/daily/words/stitch.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "stitch",
+   "size": 12672
+  },
   "audio/daily/words/stock-market-index.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -299144,6 +301187,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-19 14:50"
+  },
+  "audio/daily/words/stopover.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:16",
+   "text": "stopover",
+   "size": 13440
   },
   "audio/daily/words/stoppage.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -301559,6 +303611,15 @@
    "engine": "azure",
    "date": "2026-10-16 17:43"
   },
+  "audio/daily/words/swift.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "swift",
+   "size": 12096
+  },
   "audio/daily/words/swing-door.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -301610,6 +303671,42 @@
    "engine": "azure",
    "date": "2026-10-28 13:50"
   },
+  "audio/daily/words/switch-jobs.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "switch jobs",
+   "size": 14208
+  },
+  "audio/daily/words/switch-off.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "switch off",
+   "size": 12672
+  },
+  "audio/daily/words/switch-on.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "switch on",
+   "size": 13248
+  },
+  "audio/daily/words/switch-seats.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "switch seats",
+   "size": 14016
+  },
   "audio/daily/words/switch-to.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -301628,6 +303725,33 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-30 14:00"
+  },
+  "audio/daily/words/switched.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "switched",
+   "size": 12672
+  },
+  "audio/daily/words/switches.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "switches",
+   "size": 14016
+  },
+  "audio/daily/words/switching.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "switching",
+   "size": 13632
   },
   "audio/daily/words/swivel-around.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -303566,6 +305690,15 @@
    "engine": "azure",
    "date": "2026-10-30 23:34"
   },
+  "audio/daily/words/the-british-capital.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "the British capital",
+   "size": 15360
+  },
   "audio/daily/words/the-captain-of-a-ship.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -303577,6 +305710,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 15:35"
+  },
+  "audio/daily/words/the-city-of-london.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:03",
+   "text": "the City of London",
+   "size": 16320
   },
   "audio/daily/words/the-cupboard-is-bare.mp3": {
    "voice": "af_heart",
@@ -303716,6 +305858,15 @@
    "date": "2026-12-09 13:52",
    "text": "the gist of",
    "size": 14208
+  },
+  "audio/daily/words/the-japanese-capital.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "the Japanese capital",
+   "size": 16704
   },
   "audio/daily/words/the-landlord-s-approval.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -303860,6 +306011,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 11:03"
+  },
+  "audio/daily/words/the-south-korean-capital.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "the South Korean capital",
+   "size": 17472
   },
   "audio/daily/words/the-southeast-corner.mp3": {
    "voice": "af_heart",
@@ -304773,6 +306933,42 @@
    "engine": "azure",
    "date": "2026-11-09 11:38"
   },
+  "audio/daily/words/tokyo-based.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Tokyo-based",
+   "size": 14784
+  },
+  "audio/daily/words/tokyo-office.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Tokyo office",
+   "size": 15552
+  },
+  "audio/daily/words/tokyo-time.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "Tokyo time",
+   "size": 15168
+  },
+  "audio/daily/words/tokyo.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "tokyo",
+   "size": 13632
+  },
   "audio/daily/words/toll-free-number.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -305626,6 +307822,15 @@
    "engine": "kokoro",
    "date": "2026-12-02 17:22"
   },
+  "audio/daily/words/transfer-in-seoul.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:17",
+   "text": "transfer in Seoul",
+   "size": 15936
+  },
   "audio/daily/words/transfer-of-ownership.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -306004,6 +308209,33 @@
    "text": "transpiring",
    "size": 15168
   },
+  "audio/daily/words/transport-costs.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:18",
+   "text": "transport costs",
+   "size": 16128
+  },
+  "audio/daily/words/transport-goods.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "transport goods",
+   "size": 16128
+  },
+  "audio/daily/words/transport-links.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "transport links",
+   "size": 15552
+  },
   "audio/daily/words/transport.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -306018,6 +308250,42 @@
    "date": "2026-12-17 15:23",
    "text": "transportable",
    "size": 14400
+  },
+  "audio/daily/words/transported.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "transported",
+   "size": 14016
+  },
+  "audio/daily/words/transporter.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "transporter",
+   "size": 14400
+  },
+  "audio/daily/words/transporting.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "transporting",
+   "size": 14400
+  },
+  "audio/daily/words/transports.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:19",
+   "text": "transports",
+   "size": 14208
   },
   "audio/daily/words/trap-heat.mp3": {
    "voice": "af_heart",
