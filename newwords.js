@@ -430,7 +430,7 @@ function nwWhere(s) {
 function nwOwn(id) {
   const n = nwList().find(q => q.id === id); if (!n) return;
   n.own = n.own ? 0 : 1; nwTouch(n); nwSave();
-  dnToast(n.own ? '已設為獨立詳解：等新文章採用後入庫' : '已取消獨立詳解');
+  dnToast(n.own ? '已設為獨立詳解：可按「通用詳解」複製它自己的提示詞，或等新文章採用後入庫' : '已取消獨立詳解');
   nwRefresh();
 }
 /* 在別篇再入庫「已有詳解」的字 → 建一筆新單字，備註帶這篇的所在句 → 進「待補充詳解」，AI 看現有詳解判斷要不要補 */
@@ -445,6 +445,7 @@ function nwAddSupplement(s, ctx, art) {
 }
 function nwRow(n) {
   const s = nwStatus(n), st = NW_ST[s.st], done = s.st === 'updated' || s.st === 'removable';
+  const via = !n.own && !!(s.ent && dnKey(s.ent.e.text || s.ent.e.word) !== dnKey(n.text) && !(s.ent.e.lemma && dnKey(s.ent.e.lemma) === dnKey(n.text))); // via：這個字沒有自己的詳解，只是收在別的字詳解的衍生字／屈折變化裡（differentiate ← differ）
   const msg = {
     pending: s.tsl ? `多益核心單字（TSL #${s.tsl.r}）：新增文章時優先排進文章與核心單字` : '非核心單字：被文章採用後會自動入庫',
     waitdetail: '已入庫、詳解還沒寫回：備註會隨詳解提示詞一起交給 AI（到「📌 入庫彙整」複製）',
@@ -452,14 +453,14 @@ function nwRow(n) {
     updated: s.rec ? esc(NW_RES[s.rec.o.result] || '已處理') + (s.rec.o.fix ? `（AI 判斷備註有誤字：${esc(s.rec.o.fix)}）` : '') : '',
     removable: '已被文章採用或已在庫'
   }[s.st] + (n.own && s.st === 'pending' ? '<br>獨立詳解：等新文章採用後入庫，不併入其他字的詳解' : '')
-    + (s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge.py 合併' : '')
+    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge.py 合併' : '')
     + (nwWordFix(n) ? `<br><span class="text-amber-600 dark:text-amber-400">⚠ AI 判斷這個字拼錯了，應該是 <b>${esc(nwWordFix(n))}</b></span> <button onclick="nwFixWord('${n.id}')" class="${dnSm}">改正</button>` : ''), wh = nwWhere(s);
   return `<div class="py-3 flex items-start gap-2">
     <button onclick="speak(this.dataset.t)" data-t="${esc(n.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0 mt-0.5" aria-label="發音">🔊</button>
     <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5"><b class="text-base break-words">${esc(n.text)}</b><span class="${dnChip}">${n.type === 'phrase' ? '片語' : '單字'}</span>${s.tsl ? `<span class="${dnChip} !bg-indigo-100 !text-indigo-800 dark:!bg-indigo-950 dark:!text-indigo-300">TSL #${s.tsl.r}</span>` : ''}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${st.c}">${st.label}</span></div>
       ${nwHasNote(n) ? `<p class="text-xs text-amber-700 dark:text-amber-300 mt-1 break-words">備註：${esc(n.note)}</p>` : ''}
       <p class="text-xs text-slate-500 mt-1 leading-relaxed">${msg}${wh ? `<br>${wh}` : ''}</p></div>
-    <div class="flex flex-col gap-1 shrink-0">${!s.ent && s.st === 'pending' && nwLibOn() ? `<button onclick="nwLibCopy('${n.id}')" class="${dnSm}" title="不掛任何文章，直接請 AI 寫通用詳解">${s.lm ? '再複製' : '通用詳解'}</button>` : ''}${s.ent ? `<button onclick="dnOpenExtra('${idOf(s.ent.a)}',this.dataset.t)" data-t="${esc(s.ent.e.text || s.ent.e.word)}" class="${dnSm}">詳解</button>` : ''}${s.ent && typeof wqBtn === 'function' ? wqBtn(s.ent.a, s.ent.e.text || s.ent.e.word, s.ent.e.type, dnSm, '') : ''}${n.own ? (s.st === 'pending' ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">取消獨立</button>` : '') : (s.bk && s.bk.where === 'forms' ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">單獨入庫</button>` : '')}<button onclick="nwEdit('${n.id}')" class="${dnSm}">✎</button><button onclick="nwDel('${n.id}')" class="text-xs ${done ? 'rounded-lg px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700' : 'text-rose-500 hover:underline'} cursor-pointer">移除</button></div></div>`;
+    <div class="flex flex-col gap-1 shrink-0">${!s.ent && s.st === 'pending' && nwLibOn() ? `<button onclick="nwLibCopy('${n.id}')" class="${dnSm}" title="不掛任何文章，直接請 AI 寫通用詳解">${s.lm ? '再複製' : '通用詳解'}</button>` : ''}${s.ent ? `<button onclick="dnOpenExtra('${idOf(s.ent.a)}',this.dataset.t)" data-t="${esc(s.ent.e.text || s.ent.e.word)}" class="${dnSm}">詳解</button>` : ''}${s.ent && !via && typeof wqBtn === 'function' ? wqBtn(s.ent.a, s.ent.e.text || s.ent.e.word, s.ent.e.type, dnSm, '') : ''}${n.own ? (s.st === 'pending' ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">取消獨立</button>` : '') : ((s.bk && s.bk.where === 'forms') || (s.st === 'pending' && via) ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">單獨入庫</button>` : '')}<button onclick="nwEdit('${n.id}')" class="${dnSm}">✎</button><button onclick="nwDel('${n.id}')" class="text-xs ${done ? 'rounded-lg px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700' : 'text-rose-500 hover:underline'} cursor-pointer">移除</button></div></div>`;
 }
 function nwListHtml() {
   const c = nwCounts(), tab = DN.nwTab, T = [['all', '全部', c.all], ['pending', '待採用', c.pending], ['todo', '待補充詳解', c.todo], ['rem', '可移除', c.rem]];
