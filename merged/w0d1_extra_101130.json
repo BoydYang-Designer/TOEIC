@@ -1,0 +1,67 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "edit",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/ˈedɪt/",
+      "pos": "v.",
+      "zh": "編輯、修改（文件）；剪輯（影片、錄音）",
+      "en": "to change a text so that it is correct or better, or to cut and put together a video or recording",
+      "en_zh": "修改文字使它正確或更好，或剪接並組合影片或錄音",
+      "note": "在多益商務情境中，edit 最常用在修改報告、電子郵件、簡報，也常見於「可編輯的檔案」與「請編輯後再寄回」這類指示。語氣中性，比 revise 更偏向逐字修改文字。",
+      "grammar_note": "edit 是及物動詞，後面直接接受詞，不加 on、in 等介系詞：\n✓ Please edit the report before Friday.\n✗ Please edit on the report before Friday.（edit 直接接受詞）\n\nedit out 是可分開的片語動詞，受詞是代名詞時一定放在中間：\n✓ edit the last paragraph out\n✓ edit out the last paragraph\n✓ edit it out\n✗ edit out it（代名詞不能放在 out 後面）",
+      "forms": [
+        { "w": "edits", "label": "第三人稱單數", "pos": "v.", "zh": "編輯、修改", "ipa": "/ˈedɪts/", "example": { "en": "Ms. Tran edits every press release before it goes out.", "zh": "陳小姐在每份新聞稿發出前都會編輯修改。" } },
+        { "w": "edited", "label": "過去式／過去分詞", "pos": "v.", "zh": "編輯了、修改了", "ipa": "/ˈedɪtɪd/", "example": { "en": "I edited the contract and sent it back this morning.", "zh": "我修改了合約，今天早上已經寄回去了。" } },
+        { "w": "editing", "label": "現在分詞／動名詞", "pos": "v.", "zh": "正在編輯；編輯工作", "ipa": "/ˈedɪtɪŋ/", "example": { "en": "Editing the video took the team three full days.", "zh": "剪輯這支影片花了團隊整整三天。" } },
+        { "w": "edits", "label": "複數", "pos": "n.", "zh": "修改（複數）", "ipa": "/ˈedɪts/", "example": { "en": "Please send me your edits by tomorrow noon.", "zh": "請在明天中午前把你的修改寄給我。" } }
+      ],
+      "collocations": [
+        { "phrase": "edit a document", "cefr": "B1", "zh": "編輯文件【商業】", "example": { "en": "Everyone on the team can edit a shared document.", "zh": "團隊中的每個人都可以編輯共用文件。" } },
+        { "phrase": "edit a video", "cefr": "B1+", "zh": "剪輯影片【口語・商業】", "example": { "en": "She can edit a video in less than an hour.", "zh": "她不到一小時就能剪輯完一支影片。" } },
+        { "phrase": "edit for clarity", "cefr": "B2", "zh": "為了清楚易懂而修改【正式・商業】", "example": { "en": "I only edited the proposal for clarity and length.", "zh": "我只為了清楚易懂與長度而修改了提案。" } },
+        { "phrase": "heavily edited", "cefr": "B2", "zh": "大幅修改過的【口語】", "example": { "en": "The final report was heavily edited by the legal team.", "zh": "最後的報告被法務團隊大幅修改過。" } },
+        { "phrase": "edit out", "cefr": "B2", "zh": "刪除、剪掉（內容）【口語・非直覺：out 表示「去掉」，不是「在外面」】", "example": { "en": "We had to edit out the last two minutes.", "zh": "我們得把最後兩分鐘剪掉。" } },
+        { "phrase": "edit mode", "cefr": "B1+", "zh": "編輯模式【商業】", "example": { "en": "Switch to edit mode if you want to change the file.", "zh": "如果你想更改檔案，請切換到編輯模式。" } }
+      ],
+      "examples": [
+        { "tag": "電子郵件", "en": "Please edit the attached draft and send it back to me.", "zh": "請編輯附件的草稿，然後寄回給我。" },
+        { "tag": "行銷", "en": "The designer will edit the photos before the brochure is printed.", "zh": "設計師會在宣傳冊印刷前修飾這些照片。" },
+        { "tag": "會議", "en": "I need to edit my slides before the meeting starts.", "zh": "我需要在會議開始前修改我的投影片。" },
+        { "tag": "媒體", "en": "She edits a weekly newsletter for the sales department.", "zh": "她為業務部門編輯一份每週電子報。" }
+      ],
+      "confusable": [
+        { "word": "audit", "ipa": "/ˈɔːdɪt/", "cefr": "B2", "diff": "audit 是查帳、稽核；edit 是修改文字或剪輯。兩字都以 -dit 結尾，且重音都在第一音節。", "zh": "查帳、稽核", "kind": ["spell", "sound"], "usage": "audit 的受詞通常是帳目、公司或流程；edit 的受詞是文字、影片等內容。", "example": { "en": "The firm will audit our accounts next month.", "zh": "這家事務所下個月會查核我們的帳目。" } },
+        { "word": "edible", "ipa": "/ˈedəbl/", "cefr": "C1", "diff": "edible 是形容詞，意思是可食用的；edit 是動詞，指編輯。兩字開頭相同，重音位置也相同。", "zh": "可食用的", "kind": ["spell", "sound"], "usage": "edible 是形容詞，用來形容食物；edit 是動詞。", "example": { "en": "All the packaging for this snack is edible.", "zh": "這款點心的所有包裝都是可以食用的。" } }
+      ],
+      "similar": [
+        { "word": "revise", "ipa": "/rɪˈvaɪz/", "cefr": "B2", "diff": "revise 是根據意見或新資訊修改內容，範圍較大；edit 更常指逐字修改、修飾文字。", "zh": "修訂", "example": { "en": "We need to revise the budget after the meeting.", "zh": "會議後我們需要修訂預算。" } },
+        { "word": "proofread", "ipa": "/ˈpruːfriːd/", "cefr": "B2+", "diff": "proofread 只是檢查並改正拼字與文法錯誤；edit 還可能調整內容、順序與語氣。", "zh": "校對", "example": { "en": "Please proofread the letter before you send it.", "zh": "寄出信件前請先校對一遍。" } }
+      ],
+      "family": [
+        { "w": "draft", "cefr": "B1", "pos": "n.", "zh": "草稿", "ipa": "/dræft/", "example": { "en": "I will send you the first draft tomorrow.", "zh": "我明天會寄給你初稿。" } },
+        { "w": "format", "cefr": "B1+", "pos": "v.", "zh": "設定格式", "ipa": "/ˈfɔːrmæt/", "example": { "en": "Please format the table so it fits one page.", "zh": "請設定表格格式，讓它能放進一頁。" } },
+        { "w": "publish", "cefr": "B1", "pos": "v.", "zh": "出版、發表", "ipa": "/ˈpʌblɪʃ/", "example": { "en": "The company will publish the report next week.", "zh": "公司下週會發表這份報告。" } },
+        { "w": "review", "cefr": "B1", "pos": "v.", "zh": "審閱", "ipa": "/rɪˈvjuː/", "example": { "en": "Our manager will review the document this afternoon.", "zh": "我們的經理今天下午會審閱這份文件。" } }
+      ],
+      "derived": [
+        { "w": "editor", "cefr": "B1", "pos": "n.", "zh": "編輯", "ipa": "/ˈedɪtər/", "link": "edit + -or，做這件事的人，像 actor、visitor", "example": { "en": "The editor asked for a shorter version of the article.", "zh": "編輯要求提供這篇文章的較短版本。" } },
+        { "w": "editable", "cefr": "B2", "pos": "adj.", "zh": "可編輯的", "ipa": "/ˈedɪtəbl/", "link": "edit + -able，可以被編輯的，像 readable、available", "example": { "en": "Please send an editable version of the file.", "zh": "請寄一份可編輯的檔案版本。" } },
+        { "w": "edition", "cefr": "B1+", "pos": "n.", "zh": "版本、版次", "ipa": "/ɪˈdɪʃn/", "link": "edit + -ion，編輯出來的成果，像 collection、production", "example": { "en": "The second edition of the manual is out now.", "zh": "這本手冊的第二版現在已經出版。" } },
+        { "w": "editorial", "cefr": "C1", "pos": "adj.", "zh": "編輯的；社論", "ipa": "/ˌedɪˈtɔːriəl/", "link": "editor + -ial，和編輯有關的，像 industrial、commercial", "example": { "en": "The editorial team meets every Monday morning.", "zh": "編輯團隊每週一早上開會。" } },
+        { "w": "unedited", "cefr": "C1", "pos": "adj.", "zh": "未經編輯的", "ipa": "/ʌnˈedɪtɪd/", "link": "un-（不）+ edited（被編輯過的），像 unpaid、unfinished", "example": { "en": "Do not share the unedited video with clients.", "zh": "不要把未經剪輯的影片分享給客戶。" } }
+      ],
+      "pos_uses": [
+        { "pos": "v.", "ipa": "/ˈedɪt/", "zh": "編輯、修改；剪輯", "en": "to change a text to make it correct or better, or to cut a video", "en_zh": "修改文字使它正確或更好，或剪接影片", "example": { "en": "Please edit this email before you send it to the client.", "zh": "請在把這封電子郵件寄給客戶前先修改一下。" } },
+        { "pos": "n.", "ipa": "/ˈedɪt/", "zh": "修改、編輯", "en": "a change that you make to a text or video", "en_zh": "對文字或影片所做的改動", "example": { "en": "I made a few small edits to your slides.", "zh": "我對你的投影片做了幾處小修改。" } }
+      ],
+      "senses": [
+        { "pos": "v.", "ipa": "/ˈedɪt/", "zh": "編輯、修改（文件）", "en": "to change a text so that it is correct, clear, or better", "en_zh": "修改文字使它正確、清楚或更好", "example": { "en": "Can you edit this report and fix the spelling mistakes?", "zh": "你可以修改這份報告並改正拼字錯誤嗎？" } },
+        { "pos": "v.", "ipa": "/ˈedɪt/", "zh": "剪輯（影片、錄音）", "en": "to cut and put together parts of a video or recording", "en_zh": "剪接並組合影片或錄音的各個部分", "distinguish": "和 video、film、photo、footage 等字一起出現時，指剪輯或修圖。", "example": { "en": "The team will edit the interview before it goes online.", "zh": "團隊會在訪談上線前先剪輯。" } }
+      ]
+    }
+  ]
+}

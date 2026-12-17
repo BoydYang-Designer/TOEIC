@@ -1526,16 +1526,31 @@ function renderDay() {
 
 function renderBook() {
   const ks = Object.keys(S.saved);
-  let v = '', q = '';
+  let v = '', q = '', vn = 0; // vn：實際顯示出來的生詞收藏數（入庫已被刪掉的收藏不算）
   
   ks.forEach(k => {
-    const [type, id, idx] = k.split(':');
-    const x = DATA.find(d => idOf(d) === id);
+    const [type, id, ...rest] = k.split(':'), idx = rest.join(':');
+    const x = type === 'm' && typeof dnArt === 'function' ? dnArt(id) : DATA.find(d => idOf(d) === id);
     if (!x) return;
     const rm = `<button onclick="toggleSave('${k}')" class="text-xs text-rose-500 hover:underline">移除</button>`;
     
-    if (type === 'v') {
-      const w = x.vocab[idx]; if (!w) return;
+    if (type === 'm') { // 入庫卡片的收藏（m:文章id:入庫id）：資料取自入庫項目與已寫回的詳解
+      const m = typeof dnMarks === 'function' ? dnMarks().find(o => o.id === idx && o.qid === id) : null; if (!m) return;
+      const e = typeof dnFindExtraAny === 'function' ? dnFindExtraAny(x, m.text) : null; vn++;
+      v += `<div class="${card} p-4 flex justify-between items-start">
+        <div>
+          <div class="flex items-center gap-2">
+            <b class="text-base">${esc(m.text)}</b>
+            <span class="text-xs text-slate-400">${e ? esc(e.pos || '') + ' ' + esc(e.ipa || '') : ''}</span>
+            <button onclick="vplay('${m.qid}', this.dataset.w, '', this.dataset.w)" data-w="${esc(m.text)}" data-vq="${m.qid}" data-vw="${esc(m.text)}" class="text-sm">🔊</button>
+          </div>
+          <p class="text-sm font-medium mt-1">${e && e.zh ? esc(e.zh) : '<span class="text-slate-400">尚無詳解</span>'}</p>
+          ${e && e.en ? `<p class="text-xs text-slate-500 mt-1">${esc(e.en)}</p>` : ''}
+        </div>
+        ${rm}
+      </div>`;
+    } else if (type === 'v') {
+      const w = x.vocab[idx]; if (!w) return; vn++;
       v += `<div class="${card} p-4 flex justify-between items-start">
         <div>
           <div class="flex items-center gap-2">
@@ -1568,7 +1583,7 @@ function renderBook() {
       <div>
         <h3 class="font-bold text-base mb-3 flex items-center gap-2">
           <span>📖 生詞收藏</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${ks.filter(k=>k.startsWith('v:')).length}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${vn}</span>
         </h3>
         <div class="space-y-3">${v || '<p class="text-xs text-slate-400">目前沒有收藏任何生詞。</p>'}</div>
       </div>

@@ -682,9 +682,13 @@ function dnSaveMark() {
   const nt = (document.getElementById('dn-mn') || {}).value || '';
   m.type = on || m.type; m.note = nt.trim(); m.updated = Date.now(); save(); dnClose(); render();
 }
-function dnDelMark(id) { if (!confirm('確定刪除這筆入庫？')) return; if (typeof nwOnMarkDel === 'function') nwOnMarkDel(id); S.marks = dnMarks().filter(m => m.id !== id); save(); dnClose(); render(); }
-function dnDelMark2(id) { if (!confirm('確定刪除這筆入庫？')) return; if (typeof nwOnMarkDel === 'function') nwOnMarkDel(id); S.marks = dnMarks().filter(m => m.id !== id); save(); render(); }
+function dnDelMark(id) { if (!confirm('確定刪除這筆入庫？')) return; if (typeof nwOnMarkDel === 'function') nwOnMarkDel(id); dnSavedDrop(id); S.marks = dnMarks().filter(m => m.id !== id); save(); dnClose(); render(); }
+function dnDelMark2(id) { if (!confirm('確定刪除這筆入庫？')) return; if (typeof nwOnMarkDel === 'function') nwOnMarkDel(id); dnSavedDrop(id); S.marks = dnMarks().filter(m => m.id !== id); save(); render(); }
 
+/* 入庫卡片的「收藏單字」：和核心單字卡一樣放進生詞本（S.saved），鍵＝m:文章id:入庫id（生詞本頁 renderBook 的 'm' 分支顯示）。句子不收；入庫 id 含特殊字元的（字庫自動項目）不顯示按鈕 */
+const dnSaveKey = m => 'm:' + m.qid + ':' + m.id;
+const dnSaveBtn = m => (m.type === 'sentence' || !/^[\w-]+$/.test(String(m.id)) || !/^[\w-]+$/.test(String(m.qid))) ? '' : `<button onclick="toggleSave('${dnSaveKey(m)}')" class="${btn} mt-2 text-xs w-full border border-slate-200 dark:border-slate-800 ${S.saved[dnSaveKey(m)] ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950 dark:text-amber-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}">${S.saved[dnSaveKey(m)] ? '★ 已加入生詞本' : '☆ 收藏單字'}</button>`;
+function dnSavedDrop(markId) { const m = dnMarks().find(q => q.id === markId); if (m && S.saved) delete S.saved[dnSaveKey(m)]; } // 刪掉入庫時一併移除它在生詞本的收藏
 function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致，初步說明取自已寫回的 extra_vocab（zh／en／note）
   const x = dnArt(m.qid), e = x && dnFindExtraAny(x, m.text), full = m.type === 'sentence';
   const sp = e && e.ipa ? `<p class="text-xs text-slate-400">${esc(e.ipa)}</p>` : '';
@@ -697,15 +701,18 @@ function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
           <button onclick="dnOpenMark('${m.id}')" class="text-base font-bold text-left break-words underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(full && m.text.length > 80 ? m.text.slice(0, 80) + '…' : m.text)}</button>${pos}
-          <span class="ml-1 align-middle text-[0.625rem] rounded px-1.5 py-0.5 ${DNTC[m.type]}">${DNT[m.type]}</span>${m.own ? '<span class="ml-1 align-middle text-[0.625rem] rounded px-1.5 py-0.5 bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">複習用</span>' : ''}${sp}
+          <span class="ml-1 align-middle whitespace-nowrap text-[0.625rem] rounded px-1.5 py-0.5 ${DNTC[m.type]}">${DNT[m.type]}</span>${m.own ? '<span class="ml-1 align-middle text-[0.625rem] rounded px-1.5 py-0.5 bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">複習用</span>' : ''}${sp}
         </div>
         <button onclick="vplay('${m.qid}', this.dataset.w, '', this.dataset.w)" data-w="${esc(m.text)}" data-vq="${m.qid}" data-vw="${esc(m.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0">🔊</button>${dnLvSlot(e)}
       </div>
       ${body}
     </div>
+    <div>
     <div class="flex gap-2 mt-3">
       ${e ? (typeof wqBtn === 'function' && dnArt(m.qid) ? wqBtn(dnArt(m.qid), m.text, m.type, `${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800`, `<button onclick="dnOpenMark('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>`) : `<button onclick="dnOpenMark('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›</button>`) : ''}
       ${e ? '' : `<button onclick="dnMarkMenu('${m.id}')" class="${btn} text-xs flex-1 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">備註／類型／刪除</button>`}${m.own ? `<button onclick="dnDelMark2('${m.id}')" class="${btn} text-xs text-rose-500 border border-slate-200 dark:border-slate-800">移除</button>` : ''}
+    </div>
+    ${dnSaveBtn(m)}
     </div>
   </div>`;
 }
