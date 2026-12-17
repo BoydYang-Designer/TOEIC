@@ -1225,13 +1225,15 @@ let MTOPEN = (() => { try { return localStorage.getItem('maintTools') !== '0'; }
 function toggleMTools() { MTOPEN = !MTOPEN; try { localStorage.setItem('maintTools', MTOPEN ? '1' : '0'); } catch (e) {} renderSide(); if (cur.view === 'maint') render(); }
 function mtItems() {
   const v = cur.view, warn = 'text-rose-600 dark:text-rose-400', amber = 'text-amber-600 dark:text-amber-400';
-  const nwN = typeof nwCounts === 'function' ? nwCounts().all : '';
+  const nwN = typeof nwCounts === 'function' ? nwCounts().todo : null; // 待補充詳解
+  let mkN = null; // 入庫彙整「待補詳解」：和該頁籤同一算法（未寫回的字＋核心單字缺詳解）
+  try { mkN = dnMarks().filter(dnIsPrimary).filter(m => !dnMerged(m)).length + dnCoreN(dnCoreGaps('none')); } catch (e) {}
   const aud = AU.idx ? DATA.filter(x => !itemOk(x)).length : null;
   return [
-    { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: dnMarks().length + ' 個字' },
-    { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN + ' 個' },
+    { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
+    { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
     { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
-    { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts === 'function' ? '未分類 ' + vtCounts().todo : '', cls: typeof vtCounts === 'function' && vtCounts().todo ? amber : '' },
+    { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts !== 'function' ? '' : VT.loaded ? '未分類 ' + vtCounts().todo : '未讀到分類檔', cls: typeof vtCounts === 'function' && VT.loaded && vtCounts().todo ? amber : '' },
     { on: 'openAudio()', on_: v === 'audio', t: '🎧 音檔／Timing', sub: aud == null ? '未讀到 mp3 清單' : '未完成 ' + aud, cls: aud ? amber : '' },
     { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 回報彙整', sub: '待處理 ' + dnOpenRpN(), cls: dnOpenRpN() ? warn : '' },
     { on: 'openTrash()', on_: v === 'trash', t: '🗑 Trash', sub: trItems().length + ' 筆' },
@@ -2307,6 +2309,7 @@ async function boot() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     setItems(itemsOf(await res.json()));
     await auLoad();
+    try { if (typeof vtLoad === 'function') await vtLoad(); } catch (e) {} // vocab_tags.json：側欄「未分類」數要先讀到它
     try { if (typeof qzLoadItems === 'function') await qzLoadItems(); } catch (e) {} // quiz_items.json（AI 補寫的綜合測驗題；沒有也沒關係）
     await trLoad(); // trash-index.json（沒有就當作 Trash 是空的，不會報錯）
   } catch (e) { return bootFail(e); }
