@@ -34266,6 +34266,24 @@
    "engine": "azure",
    "date": "2026-11-10 15:36"
   },
+  "audio/daily/vocab/cashier_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:28",
+   "text": "The shop gives a small discount if you pay in cash.",
+   "size": 27648
+  },
+  "audio/daily/vocab/cashier_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 17:28",
+   "text": "Our new café is completely cashless and accepts only cards.",
+   "size": 38400
+  },
   "audio/daily/vocab/cashier_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
