@@ -33,6 +33,84 @@
       ]
     },
     {
+      "id": "dpmxr5casihqwe",
+      "word": "differ",
+      "type": "compare",
+      "words": [
+        "differ",
+        "differentiate",
+        "vary"
+      ],
+      "quote": "",
+      "q": "這些單字使用差異有哪些,是否還有相似容易搞混需要新增的單字也加入.",
+      "text": "一、先看總表\n\n- differ：v. 不同、相異；意見不同。畫面：兩樣東西並排，看得出不一樣。\nOur two offices differ in size and staffing levels.（我們兩間辦公室的規模和人員配置不同。）\n\n- differentiate：v. 區分、使有差異。畫面：拿尺把兩樣東西量開、分清楚。\nThe label helps customers differentiate our products from cheaper ones.（標籤幫助顧客把我們的產品和較便宜的區分開來。）\n\n- vary：v. 變動、因情況而不同。畫面：數字隨情況上下起伏。\nPrices vary depending on the size of your order.（價格依訂單大小而不同。）\n\n二、判斷方法\n\n1. differ 講的是「兩者之間有差別」，是一種狀態，多半接 from（與…不同）或 in（在…方面）；接 on / about 時是「意見不同」。\n2. differentiate 是「有人去做區分」，後面通常要有受詞，多半用 differentiate A from B；主詞通常是人、特色或標籤。\n3. vary 講的是「隨條件而變動、不固定」，常搭配 depending on、widely、by。看到「依地區、季節、訂單量而不同」，多半用 vary。\n4. 先問自己：是「兩者比較有差別」（differ）、「把兩者分開」（differentiate），還是「隨情況變來變去」（vary）。\n\n三、常考搭配\n\n- differ：differ from（與…不同）、differ in（在…方面不同）、differ on（對…意見不同）、differ about（對…意見不同）\n- differentiate：differentiate A from B（把 A 和 B 區分開）、differentiate between（區分…之間的差別）\n- vary：vary in（在…方面不同）、vary depending on（依…而不同）、vary widely（差異很大）、vary by region（依地區而異）\n- distinguish：distinguish A from B（分辨 A 和 B）、distinguish between（分辨…之間）\n\n四、最容易混的地方\n\n- differ 和 vary：differ 是兩者「相比有差別」，vary 是「隨條件變動」。說「價格依季節而不同」用 vary，說「A 公司和 B 公司不同」用 differ。\n- differ 和 differentiate：differ 不需要受詞（A differs from B），differentiate 需要有人去區分。不要寫 differentiate from 後面沒有受詞的句子。\n- 一個常見錯誤是 differ than。多半寫成 differ from，than 不是標準用法。\n- distinguish（v. 分辨、認出）和 differentiate 很像，都能接 from。distinguish 偏「看得出差別、認得出來」，differentiate 偏「刻意做出區分、讓自己與眾不同」。\n- different 是 adj.，不能當動詞用；differ 才是 v.。名詞是 difference（n. 差異）。\n\n五、練習\n\n請選出最適合填入空格的單字或片語。",
+      "examples": [
+        {
+          "en": "Our two offices differ in size and staffing levels.",
+          "zh": "我們兩間辦公室的規模和人員配置不同。"
+        },
+        {
+          "en": "The label helps customers differentiate our products from cheaper ones.",
+          "zh": "標籤幫助顧客把我們的產品和較便宜的區分開來。"
+        },
+        {
+          "en": "Prices vary depending on the size of your order.",
+          "zh": "價格依訂單大小而不同。"
+        },
+        {
+          "en": "The new plan differs than the old one.",
+          "zh": "新計畫與舊計畫不同。",
+          "ok": false
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Delivery times ____ widely by region.",
+          "options": [
+            "vary",
+            "differentiate",
+            "distinguish",
+            "differ from"
+          ],
+          "answer": 0,
+          "why": "「隨地區變動」用 vary，常搭配 widely。"
+        },
+        {
+          "q": "The two managers ____ on how to cut costs.",
+          "options": [
+            "differ",
+            "differentiate",
+            "vary",
+            "distinguish"
+          ],
+          "answer": 0,
+          "why": "differ on 表示「對…意見不同」。"
+        },
+        {
+          "q": "We use bright colors to ____ our brand from others.",
+          "options": [
+            "differ",
+            "differentiate",
+            "vary",
+            "change"
+          ],
+          "answer": 1,
+          "why": "有人刻意把 A 和 B 區分開，用 differentiate A from B。"
+        },
+        {
+          "q": "It is hard to ____ the real logo from the fake one.",
+          "options": [
+            "differ",
+            "vary",
+            "distinguish",
+            "change"
+          ],
+          "answer": 2,
+          "why": "「分辨、認出」用 distinguish A from B。"
+        }
+      ]
+    },
+    {
       "id": "dpmxiqj7yxf2wp",
       "word": "directory",
       "type": "compare",

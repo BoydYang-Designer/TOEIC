@@ -5046,6 +5046,48 @@ def open_preview(root, title, secs, notes, audio_notes, skipped, on_merge):
     return win
 
 
+def folder_jsons(folder):
+    """資料夾「直接底下」的 .json 檔（不含子資料夾、不含隱藏檔），新的排前面。"""
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return []
+    out = []
+    for n in names:
+        p = os.path.join(folder, n)
+        if n.lower().endswith('.json') and not n.startswith('.') and os.path.isfile(p):
+            out.append(p)
+    return sorted(out, key=lambda q: (os.path.getmtime(q), q), reverse=True)
+
+
+def cleanup_targets(main_path):
+    """backup／merged 資料夾可能在主檔旁邊，也可能在程式所在資料夾；兩處都找（去重）。"""
+    roots, seen = [], set()
+    for r in (os.path.dirname(os.path.abspath(main_path)) if main_path else None, BASE):
+        if r and os.path.normcase(os.path.abspath(r)) not in seen:
+            seen.add(os.path.normcase(os.path.abspath(r)))
+            roots.append(os.path.abspath(r))
+    return {sub: [d for d in (os.path.join(r, sub) for r in roots) if os.path.isdir(d)] for sub in ('backup', 'merged')}
+
+
+def delete_files(paths):
+    """逐一刪除，回傳（成功數, 釋放的位元組, 失敗清單）。"""
+    ok, size, bad = 0, 0, []
+    for p in paths:
+        try:
+            s = os.path.getsize(p)
+            os.remove(p)
+            ok += 1
+            size += s
+        except OSError as ex:
+            bad.append('%s（%s）' % (os.path.basename(p), ex))
+    return ok, size, bad
+
+
+def fmt_size(n):
+    return '%.1f MB' % (n / 1048576.0) if n >= 1048576 else '%.0f KB' % (n / 1024.0)
+
+
 def list_candidates(P, folder, main_path):
     found = []
     try:
@@ -5151,8 +5193,9 @@ def run_gui(start):
     root.geometry('1120x720')
     root.minsize(760, 600)
 
-    st = {'prof': PROFILES[start], 'main': None, 'rows': {}, 'infos': {}, 'merged': {}}
+    st = {'prof': PROFILES[start], 'main': None, 'rows': {}, 'infos': {}, 'merged': {}, 'same': []}
     move_var = tk.BooleanVar(value=True)
+    del_same_var = tk.BooleanVar(value=True)   # 內容與主檔相同、不需合併的副檔：直接刪除（不移到 merged）
     main_var = tk.StringVar()
     prof_var = tk.StringVar(value=start)
     ttk.Style().configure('Treeview', rowheight=28)
@@ -5183,6 +5226,7 @@ def run_gui(start):
     mid.pack(fill='x')
     ttk.Label(mid, text='副檔（可多選：Ctrl / Shift）', font=(None, 10, 'bold')).pack(side='left')
     ttk.Button(mid, text='重新掃描', command=lambda: refresh()).pack(side='right')
+    ttk.Button(mid, text='刪除內容相同的副檔', command=lambda: delete_same()).pack(side='right', padx=(0, 8))
 
     # 清單
     box = ttk.Frame(root, padding=(12, 0))
@@ -5210,6 +5254,8 @@ def run_gui(start):
     bot = ttk.Frame(root, padding=12)
     bot.pack(fill='x')
     ttk.Checkbutton(bot, text='合併成功後，把副檔移到 merged 資料夾', variable=move_var).pack(side='left')
+    ttk.Checkbutton(bot, text='內容相同的副檔直接刪除', variable=del_same_var).pack(side='left', padx=(12, 0))
+    ttk.Button(bot, text='清理 backup／merged…', command=lambda: open_cleanup()).pack(side='left', padx=(12, 0))
     ttk.Button(bot, text='合併選取的檔案', command=lambda: do_merge()).pack(side='right')
     ttk.Button(bot, text='模擬合併（預覽變更）', command=lambda: do_preview()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='手動錄音清單…', command=lambda: manual_clicked()).pack(side='right', padx=(0, 8))
@@ -5291,7 +5337,7 @@ def run_gui(start):
         ctx_base = p_.make_ctx(items, data) if data is not None else {}
         existing = {p_.key(x): x for x in items if isinstance(x, dict)}
         tree.delete(*tree.get_children())
-        st['rows'], st['infos'] = {}, {}
+        st['rows'], st['infos'], st['same'] = {}, {}, []
         auto = []
         for i, p in enumerate(list_candidates(p_, BASE, st['main'])):
             info = analyze(p_, p, ctx_base, items)
@@ -5315,6 +5361,7 @@ def run_gui(start):
                     status = '✖ 資料有誤：' + ents[0][1][0]
                 elif ok_e and same == len(ok_e) and not bad:
                     status = '＝ 內容與主檔相同，不需合併'
+                    st['same'].append(p)
                 else:
                     parts = ['✔ 可合併' if not bad else '✔ 部分可合併（%d 筆有誤）' % bad]
                     if new:
@@ -5361,6 +5408,71 @@ def run_gui(start):
             set_detail('\n'.join(lines))
 
     tree.bind('<<TreeviewSelect>>', on_select)
+
+    def delete_same(ask=True):
+        """刪除「內容與主檔相同、不需合併」的副檔（只刪目前清單裡標示 ＝ 的檔案）。"""
+        files = [p for p in st['same'] if os.path.isfile(p)]
+        if not files:
+            messagebox.showinfo('沒有可刪除的檔案', '目前沒有「內容與主檔相同」的副檔。', parent=root)
+            return
+        if ask and not messagebox.askyesno('刪除內容相同的副檔', '以下 %d 個副檔內容與主檔完全相同，不需合併：\n\n%s\n\n要刪除它們嗎？（無法復原）' % (
+                len(files), '\n'.join('• ' + os.path.basename(f) for f in files[:15]) + ('\n…' if len(files) > 15 else '')), parent=root):
+            return
+        ok, size, bad = delete_files(files)
+        refresh()
+        messagebox.showinfo('已刪除', '已刪除 %d 個內容相同的副檔（%s）。' % (ok, fmt_size(size)) + ('\n\n刪不掉：\n' + '\n'.join(bad) if bad else ''), parent=root)
+
+    def open_cleanup():
+        """刪除 backup／merged 資料夾裡的 json（backup 可保留最新 N 份）。"""
+        tg = cleanup_targets(st['main'])
+        files = {sub: [f for d in tg[sub] for f in folder_jsons(d)] for sub in tg}
+        win = tk.Toplevel(root)
+        win.title('清理 backup／merged')
+        win.transient(root)
+        win.resizable(False, False)
+        frm = ttk.Frame(win, padding=16)
+        frm.pack(fill='both', expand=True)
+        ttk.Label(frm, text='刪除資料夾裡的 json（只刪 .json，不動子資料夾；刪除後無法復原）', font=(None, 10, 'bold')).pack(anchor='w')
+        v_bak, v_mer, v_keep = tk.BooleanVar(value=True), tk.BooleanVar(value=True), tk.IntVar(value=1)
+        total = lambda fs: fmt_size(sum(os.path.getsize(f) for f in fs if os.path.isfile(f)))
+        ttk.Checkbutton(frm, text='backup：%d 個（%s）— 合併前自動備份的主檔' % (len(files['backup']), total(files['backup'])), variable=v_bak).pack(anchor='w', pady=(10, 0))
+        kr = ttk.Frame(frm)
+        kr.pack(anchor='w', padx=(24, 0))
+        ttk.Label(kr, text='每個題庫保留最新').pack(side='left')
+        ttk.Spinbox(kr, from_=0, to=99, width=4, textvariable=v_keep).pack(side='left', padx=4)
+        ttk.Label(kr, text='份備份（0＝全部刪除）').pack(side='left')
+        ttk.Checkbutton(frm, text='merged：%d 個（%s）— 已合併完、移過去的副檔' % (len(files['merged']), total(files['merged'])), variable=v_mer).pack(anchor='w', pady=(10, 0))
+        for sub in ('backup', 'merged'):
+            ttk.Label(frm, text='%s 位置：%s' % (sub, '；'.join(tg[sub]) or '（找不到這個資料夾）'), foreground='#666').pack(anchor='w', pady=(6, 0))
+
+        def go():
+            try:
+                keep_n = max(0, int(v_keep.get()))
+            except (tk.TclError, ValueError):
+                keep_n = 1
+            todo = []
+            if v_bak.get():
+                by = {}   # 依檔名前綴（daily_、quiz_…）分組，每組保留最新 keep_n 份
+                for f in files['backup']:
+                    by.setdefault(re.sub(r'_\d{8}_\d{6}.*$', '', os.path.basename(f)), []).append(f)
+                for fs in by.values():
+                    todo += sorted(fs, key=lambda q: (os.path.getmtime(q), q), reverse=True)[keep_n:]
+            if v_mer.get():
+                todo += files['merged']
+            if not todo:
+                messagebox.showinfo('沒有要刪的檔案', '勾選的項目裡沒有可刪除的 json。', parent=win)
+                return
+            if not messagebox.askyesno('確認刪除', '即將刪除 %d 個 json（%s），無法復原。\n\n確定嗎？' % (len(todo), total(todo)), parent=win):
+                return
+            ok, size, bad = delete_files(todo)
+            win.destroy()
+            messagebox.showinfo('已清理', '已刪除 %d 個 json，釋出 %s。' % (ok, fmt_size(size)) + ('\n\n刪不掉：\n' + '\n'.join(bad[:10]) if bad else ''), parent=root)
+
+        bt = ttk.Frame(frm)
+        bt.pack(fill='x', pady=(16, 0))
+        ttk.Button(bt, text='刪除', command=go).pack(side='right')
+        ttk.Button(bt, text='取消', command=win.destroy).pack(side='right', padx=(0, 8))
+        win.grab_set()
 
     def do_preview():
         p_ = P()
@@ -5428,7 +5540,13 @@ def run_gui(start):
             if plan['skipped']:
                 msg += '\n\n' + '\n'.join('• %s：%s' % s for s in plan['skipped'])
             if plan['same'] and not plan['skipped']:
-                messagebox.showinfo('不需更新', msg, parent=root)
+                same_sel = [p for p in paths if p in st['same'] and os.path.isfile(p)]
+                if same_sel and messagebox.askyesno('不需更新', msg + '\n\n這 %d 個副檔內容與主檔完全相同，要刪除它們嗎？（無法復原）' % len(same_sel), parent=root):
+                    ok_, size_, bad_ = delete_files(same_sel)
+                    refresh()
+                    messagebox.showinfo('已刪除', '已刪除 %d 個內容相同的副檔（%s）。' % (ok_, fmt_size(size_)), parent=root)
+                elif not same_sel:
+                    messagebox.showinfo('不需更新', msg, parent=root)
             else:
                 messagebox.showwarning('無法合併', msg, parent=root)
             return
@@ -5471,20 +5589,27 @@ def run_gui(start):
             messagebox.showerror('寫入失敗', '主檔沒有被修改。\n\n%s' % ex, parent=root)
             return
 
-        moved = []
-        if move_var.get():
-            for p, ok in plan['file_ok'].items():
-                if ok:
-                    try:
-                        move_to_merged(p)
-                        moved.append(os.path.basename(p))
-                    except Exception:
-                        pass
+        moved, removed = [], []
+        same_set = set(st['same'])
+        for p, ok in plan['file_ok'].items():
+            if not ok:
+                continue
+            try:
+                if del_same_var.get() and p in same_set:   # 內容與主檔相同、不需合併 → 直接刪除（不留在 merged）
+                    os.remove(p)
+                    removed.append(os.path.basename(p))
+                elif move_var.get():
+                    move_to_merged(p)
+                    moved.append(os.path.basename(p))
+            except Exception:
+                pass
         msg = '完成！已合併 %d 筆（新增 %d、更新 %d）。\n備份：%s' % (
             len(keep), len([k for k in keep if k in plan['add']]), len([k for k in keep if k in plan['replace']]),
             os.path.relpath(bak, BASE))
         if moved:
             msg += '\n已移到 merged：' + '、'.join(moved)
+        if removed:
+            msg += '\n內容相同、已刪除：' + '、'.join(removed)
         msg += '\n\n' + p_.done_note
         if LAST_MERGE_INFO:
             msg += '\n\n' + '\n'.join('• ' + n for n in LAST_MERGE_INFO)
