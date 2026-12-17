@@ -1,0 +1,61 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "reservation",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/ˌrezərˈveɪʃn/",
+      "pos": "n.",
+      "zh": "預訂、預約；疑慮、保留意見",
+      "en": "an arrangement to keep a room, table, or seat for you, or a feeling of doubt about something",
+      "en_zh": "為你保留房間、餐桌或座位的安排，或對某件事感到的疑慮",
+      "note": "在多益商務情境中最常見的是飯店、餐廳、機票的預訂，如 make／confirm／cancel a reservation。表示「疑慮」時幾乎都用複數 reservations，語氣較客氣、委婉。",
+      "grammar_note": "「預訂」常用的介系詞：for 接人數，at 接時間，under 接姓名：\n✓ a reservation for four people\n✓ a reservation at seven o'clock\n✓ a reservation under the name of Lin\n\n表示「疑慮」時通常用複數，後面接 about：\n✓ I have some reservations about the plan.\n✗ I have a reservation of the plan.（疑慮要用複數 reservations，介系詞用 about）",
+      "forms": [
+        { "w": "reservations", "label": "複數", "pos": "n.", "zh": "預訂；疑慮（複數）", "ipa": "/ˌrezərˈveɪʃnz/", "example": { "en": "We have reservations for all twenty guests on Friday.", "zh": "我們已經為星期五的二十位賓客全部訂好了位子。" } }
+      ],
+      "collocations": [
+        { "phrase": "make a reservation", "cefr": "B1", "zh": "訂位、預約【口語・商業】", "example": { "en": "I would like to make a reservation for dinner.", "zh": "我想預訂晚餐的位子。" } },
+        { "phrase": "confirm a reservation", "cefr": "B1+", "zh": "確認預訂【正式・商業】", "example": { "en": "Please confirm your reservation by email before Monday.", "zh": "請在星期一前用電子郵件確認你的預訂。" } },
+        { "phrase": "cancel a reservation", "cefr": "B1", "zh": "取消預訂【口語・商業】", "example": { "en": "You may cancel a reservation up to two days before.", "zh": "你最晚可以在兩天前取消預訂。" } },
+        { "phrase": "hotel reservation", "cefr": "B1", "zh": "飯店訂房【商業】", "example": { "en": "The travel agent will handle the hotel reservation for us.", "zh": "旅行社會替我們處理飯店訂房。" } },
+        { "phrase": "reservation number", "cefr": "B1+", "zh": "訂位代號、預約編號【商業】", "example": { "en": "Please give the clerk your reservation number at check-in.", "zh": "辦理入住時，請把你的預約編號告訴櫃檯人員。" } },
+        { "phrase": "have reservations about", "cefr": "B2", "zh": "對…有所疑慮【正式・非直覺：reservations 在此不是「訂位」，而是「保留的疑慮」】", "example": { "en": "Several managers have reservations about the new budget.", "zh": "有幾位經理對新預算有所疑慮。" } },
+        { "phrase": "without reservation", "cefr": "B2+", "zh": "毫無保留地【正式・非直覺：字面像「沒有訂位」，實際是「完全沒有疑慮、全心支持」】", "example": { "en": "I can recommend this supplier without reservation.", "zh": "我可以毫無保留地推薦這家供應商。" } },
+        { "phrase": "advance reservation", "cefr": "B2", "zh": "事先預訂【正式・商業】", "example": { "en": "Advance reservation is required for groups of ten or more.", "zh": "十人以上的團體需要事先預訂。" } }
+      ],
+      "examples": [
+        { "tag": "出差", "en": "I made a reservation at the hotel near the airport.", "zh": "我在機場附近的飯店訂了房。" },
+        { "tag": "餐廳", "en": "Do you have a reservation for tonight?", "zh": "請問您今晚有訂位嗎？" },
+        { "tag": "電子郵件", "en": "Your reservation is confirmed for Tuesday at noon.", "zh": "您的預約已確認，時間是星期二中午。" },
+        { "tag": "會議", "en": "She said she had some reservations about the schedule.", "zh": "她說她對這個時程有些疑慮。" }
+      ],
+      "confusable": [
+        { "word": "preservation", "ipa": "/ˌprezərˈveɪʃn/", "cefr": "B2+", "diff": "preservation 是保存、保護；reservation 是預訂或疑慮。兩字只差第一個字母，發音與重音也幾乎相同。", "zh": "保存、保護", "kind": ["spell", "sound"], "example": { "en": "The museum is responsible for the preservation of old maps.", "zh": "博物館負責保存古地圖。" } },
+        { "word": "observation", "ipa": "/ˌɑːbzərˈveɪʃn/", "cefr": "B2", "diff": "observation 是觀察或意見；reservation 是預訂或疑慮。兩字字尾 -vation 相同，重音位置也相同。", "zh": "觀察、意見", "kind": ["spell", "sound"], "example": { "en": "Her observation helped us find the problem in the process.", "zh": "她的觀察幫助我們找出流程中的問題。" } }
+      ],
+      "similar": [
+        { "word": "booking", "ipa": "/ˈbʊkɪŋ/", "cefr": "B1", "diff": "booking 在英式英語更常用，也常用於機票、活動、場地；reservation 美式更常用，特別是餐廳與飯店。", "zh": "預訂", "example": { "en": "We need a booking for the conference room on Monday.", "zh": "我們需要預訂星期一的會議室。" } },
+        { "word": "appointment", "ipa": "/əˈpɔɪntmənt/", "cefr": "A2+", "diff": "appointment 是和人約定的見面時間，如看醫生、開會；reservation 是為你保留的位子或房間。", "zh": "約診、預約會面", "example": { "en": "I have an appointment with the dentist at three.", "zh": "我下午三點和牙醫有約診。" } }
+      ],
+      "family": [
+        { "w": "booking", "cefr": "B1", "pos": "n.", "zh": "預訂", "ipa": "/ˈbʊkɪŋ/", "example": { "en": "Online booking is easier than calling the hotel.", "zh": "網路預訂比打電話給飯店更方便。" } },
+        { "w": "appointment", "cefr": "A2+", "pos": "n.", "zh": "約定、預約", "ipa": "/əˈpɔɪntmənt/", "example": { "en": "Please make an appointment with the sales manager.", "zh": "請和業務經理預約一個時間。" } },
+        { "w": "doubt", "cefr": "B1", "pos": "n.", "zh": "疑慮、懷疑", "ipa": "/daʊt/", "example": { "en": "There is no doubt that the plan will work.", "zh": "這個計畫毫無疑問會成功。" } },
+        { "w": "concern", "cefr": "B1+", "pos": "n.", "zh": "擔憂", "ipa": "/kənˈsɜːrn/", "example": { "en": "The client raised a concern about the delivery date.", "zh": "客戶對交貨日期提出了擔憂。" } }
+      ],
+      "derived": [
+        { "w": "reserve", "cefr": "B1+", "pos": "v.", "zh": "預訂、保留", "ipa": "/rɪˈzɜːrv/", "link": "reserve + -ation，把「預訂」這個動作變成名詞，像 inform → information、organize → organization", "example": { "en": "I reserved a table for six at the restaurant.", "zh": "我在餐廳預訂了一張六人桌。" } },
+        { "w": "reserved", "cefr": "B2", "pos": "adj.", "zh": "已預訂的；內向的", "ipa": "/rɪˈzɜːrvd/", "link": "reserve + -ed，被保留起來的，像 booked、limited", "example": { "en": "This reserved seat is for the guest speaker.", "zh": "這個保留座位是給演講嘉賓的。" } },
+        { "w": "unreserved", "cefr": "C1", "pos": "adj.", "zh": "未預訂的；毫無保留的", "ipa": "/ˌʌnrɪˈzɜːrvd/", "link": "un-（不）+ reserved（被保留的），像 unpaid、unfinished", "example": { "en": "Unreserved seats are available on a first-come basis.", "zh": "未預訂的座位依先到先得的方式提供。" } }
+      ],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˌrezərˈveɪʃn/", "zh": "預訂、預約", "en": "an arrangement to keep a room, table, seat, or ticket for you", "en_zh": "為你保留房間、餐桌、座位或票券的安排", "example": { "en": "We need a reservation for the conference dinner.", "zh": "我們需要為會議晚宴預訂位子。" } },
+        { "pos": "n.", "ipa": "/ˌrezərˈveɪʃn/", "zh": "疑慮、保留意見", "en": "a feeling of doubt that you have about a plan or idea", "en_zh": "你對某個計畫或想法所感到的疑慮", "distinguish": "後面接 about，或前面有 have、express 時，通常指疑慮，而且多用複數。", "example": { "en": "The board expressed some reservations about the merger.", "zh": "董事會對這次合併表達了一些疑慮。" } }
+      ]
+    }
+  ]
+}

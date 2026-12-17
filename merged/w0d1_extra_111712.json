@@ -1,0 +1,354 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "doubt",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/daʊt/",
+      "pos": "n.",
+      "zh": "懷疑、疑慮；不確定、猶豫",
+      "en": "a feeling that something may not be true, or the state of not being sure",
+      "en_zh": "覺得某事可能不是真的的感覺，或是不確定的狀態",
+      "note": "商務情境常說 no doubt、without a doubt 表示「毫無疑問」，語氣肯定。also 常用 have doubts about 委婉表達對計畫或報價有保留。b 不發音。",
+      "grammar_note": "doubt 當動詞，肯定句後面接 that／whether／if 子句，否定句通常用 that：\n✓ I doubt that the supplier will deliver on time.\n✓ I doubt whether the plan will work.\n✗ I doubt the supplier won't deliver on time.（doubt 本身已有否定意味，不要再加 not 造成混亂）\n\nno doubt 與 there is no doubt that 後面不要再用 whether：\n✓ There is no doubt that sales will grow.\n✗ There is no doubt whether sales will grow.",
+      "forms": [
+        {
+          "w": "doubts",
+          "label": "複數／第三人稱單數",
+          "pos": "n.",
+          "zh": "疑慮（複數）",
+          "ipa": "/daʊts/",
+          "example": {
+            "en": "Several managers expressed doubts about the new pricing plan.",
+            "zh": "幾位經理對新的定價計畫表達了疑慮。"
+          }
+        },
+        {
+          "w": "doubted",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "懷疑了",
+          "ipa": "/ˈdaʊtɪd/",
+          "example": {
+            "en": "Nobody doubted that she would finish the project on time.",
+            "zh": "沒有人懷疑她會準時完成專案。"
+          }
+        },
+        {
+          "w": "doubting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "懷疑中",
+          "ipa": "/ˈdaʊtɪŋ/",
+          "example": {
+            "en": "Some clients are doubting whether our new service is worth the price.",
+            "zh": "有些客戶懷疑我們的新服務是否值這個價錢。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "no doubt",
+          "cefr": "B1+",
+          "zh": "無疑地、肯定【口語・商業】",
+          "example": {
+            "en": "No doubt the new manager will make some changes.",
+            "zh": "新經理無疑會做出一些改變。"
+          }
+        },
+        {
+          "phrase": "without a doubt",
+          "cefr": "B2",
+          "zh": "毫無疑問【口語・商業】",
+          "example": {
+            "en": "She is, without a doubt, our best sales representative.",
+            "zh": "她毫無疑問是我們最好的業務代表。"
+          }
+        },
+        {
+          "phrase": "beyond (a) doubt",
+          "cefr": "B2+",
+          "zh": "無庸置疑、確定無誤【正式】",
+          "example": {
+            "en": "The test results proved the quality problem beyond doubt.",
+            "zh": "測試結果無庸置疑地證明了品質問題。"
+          }
+        },
+        {
+          "phrase": "in doubt",
+          "cefr": "B2",
+          "zh": "不確定、有疑問【正式・商業】",
+          "example": {
+            "en": "If you are in doubt, please ask your supervisor.",
+            "zh": "如果你不確定，請詢問你的主管。"
+          }
+        },
+        {
+          "phrase": "have doubts about",
+          "cefr": "B2",
+          "zh": "對…有疑慮【商業】",
+          "example": {
+            "en": "Many investors have doubts about the company's future profits.",
+            "zh": "許多投資人對公司未來的獲利有疑慮。"
+          }
+        },
+        {
+          "phrase": "raise doubts about",
+          "cefr": "B2+",
+          "zh": "引發對…的疑慮【正式・商業】",
+          "example": {
+            "en": "The late delivery raised doubts about the supplier's reliability.",
+            "zh": "延遲交貨引發了對供應商可靠度的疑慮。"
+          }
+        },
+        {
+          "phrase": "cast doubt on",
+          "cefr": "C1",
+          "zh": "使人對…產生懷疑【正式・非直覺：cast 在此是「投下」，不是「演員選角」，意思是把疑慮投向某事物】",
+          "example": {
+            "en": "The new data casts doubt on last year's sales report.",
+            "zh": "新數據使人對去年的銷售報告產生懷疑。"
+          }
+        },
+        {
+          "phrase": "give someone the benefit of the doubt",
+          "cefr": "C1",
+          "zh": "在沒有證據時先往好處想【口語・非直覺：字面是「給某人懷疑的好處」，實際是先相信對方沒有錯】",
+          "example": {
+            "en": "Let's give him the benefit of the doubt until we know more.",
+            "zh": "在我們知道更多之前，先相信他沒有錯吧。"
+          }
+        },
+        {
+          "phrase": "I doubt it",
+          "cefr": "B1",
+          "zh": "我想不太可能【口語】",
+          "example": {
+            "en": "Will the factory finish early? I doubt it, honestly.",
+            "zh": "工廠會提早完成嗎？老實說我覺得不太可能。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "There is no doubt that online sales are growing quickly.",
+          "zh": "網路銷售毫無疑問正快速成長。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "I doubt that we can finish the report by Friday.",
+          "zh": "我覺得我們不太可能在星期五前完成報告。"
+        },
+        {
+          "tag": "採購",
+          "en": "We have some doubts about the quality of this supplier's products.",
+          "zh": "我們對這家供應商的產品品質有些疑慮。"
+        },
+        {
+          "tag": "客服",
+          "en": "If you are in doubt about the warranty, call our hotline.",
+          "zh": "如果你對保固有疑問，請撥打我們的專線。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "debt",
+          "cefr": "B1+",
+          "ipa": "/det/",
+          "diff": "debt 是債務，和 doubt 一樣 b 不發音，拼法也很像，但意思完全不同。",
+          "zh": "債務",
+          "kind": ["spell", "sound"],
+          "example": {
+            "en": "The company paid off its debt ahead of schedule.",
+            "zh": "這家公司提前還清了債務。"
+          }
+        },
+        {
+          "word": "suspect",
+          "cefr": "B2",
+          "ipa": "/səˈspekt/",
+          "diff": "suspect 是覺得壞事可能是真的；doubt 是覺得某事可能不是真的，方向相反。",
+          "zh": "懷疑（有…）",
+          "kind": ["meaning", "zhsame"],
+          "usage": "suspect 和 doubt 中文都常翻成「懷疑」，但 I suspect he is late 是「我猜他遲到了」，I doubt he is late 是「我不相信他遲到」。",
+          "example": {
+            "en": "I suspect the invoice contains a mistake, so please check it.",
+            "zh": "我懷疑這張發票有錯，所以請檢查一下。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "question",
+          "cefr": "B1",
+          "ipa": "/ˈkwestʃən/",
+          "diff": "question 當動詞是質疑、提出疑問，語氣比 doubt 更直接，常是公開提出。",
+          "zh": "質疑",
+          "example": {
+            "en": "Some staff questioned the need for another long meeting.",
+            "zh": "有些員工質疑再開一場長會議的必要。"
+          }
+        },
+        {
+          "phrase": "have reservations about",
+          "cefr": "B2+",
+          "diff": "have reservations about 比 have doubts about 更委婉，常用在客氣地表達保留意見。",
+          "zh": "對…有所保留",
+          "example": {
+            "en": "We have reservations about signing the contract this week.",
+            "zh": "我們對本週簽約有所保留。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "skeptical",
+          "cefr": "B2+",
+          "pos": "adj.",
+          "zh": "持懷疑態度的",
+          "ipa": "/ˈskeptɪkəl/",
+          "example": {
+            "en": "Investors are skeptical about the company's growth plan.",
+            "zh": "投資人對公司的成長計畫持懷疑態度。"
+          }
+        },
+        {
+          "w": "uncertainty",
+          "cefr": "B2",
+          "pos": "n.",
+          "zh": "不確定性",
+          "ipa": "/ʌnˈsɜːrtnti/",
+          "example": {
+            "en": "Economic uncertainty has slowed down our hiring plans.",
+            "zh": "經濟的不確定性拖慢了我們的招募計畫。"
+          }
+        },
+        {
+          "w": "hesitate",
+          "cefr": "B2",
+          "pos": "v.",
+          "zh": "猶豫",
+          "ipa": "/ˈhezɪteɪt/",
+          "example": {
+            "en": "Please do not hesitate to contact us with any questions.",
+            "zh": "如有任何問題，請不要猶豫，直接聯絡我們。"
+          }
+        },
+        {
+          "w": "confidence",
+          "cefr": "B1+",
+          "pos": "n.",
+          "zh": "信心",
+          "ipa": "/ˈkɑːnfɪdəns/",
+          "example": {
+            "en": "The strong results gave investors more confidence in our company.",
+            "zh": "亮眼的成績讓投資人對我們公司更有信心。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "doubtful",
+          "cefr": "B2",
+          "pos": "adj.",
+          "zh": "令人懷疑的、不確定的",
+          "ipa": "/ˈdaʊtfəl/",
+          "link": "doubt + -ful（充滿），充滿疑慮的，像 helpful、careful",
+          "example": {
+            "en": "It is doubtful that the shipment will arrive before Monday.",
+            "zh": "貨物是否能在星期一前送到很令人懷疑。"
+          }
+        },
+        {
+          "w": "doubtless",
+          "cefr": "C1",
+          "pos": "adv.",
+          "zh": "無疑地",
+          "ipa": "/ˈdaʊtləs/",
+          "link": "doubt + -less（沒有），沒有疑問的，像 careless、useless",
+          "example": {
+            "en": "Doubtless, the board will approve the budget next week.",
+            "zh": "董事會無疑會在下週核准預算。"
+          }
+        },
+        {
+          "w": "undoubted",
+          "cefr": "C1",
+          "pos": "adj.",
+          "zh": "毫無疑問的",
+          "ipa": "/ʌnˈdaʊtɪd/",
+          "link": "un-（不）+ doubted（被懷疑的），沒被懷疑的，像 unlimited",
+          "example": {
+            "en": "Her undoubted skills made her the best choice for the job.",
+            "zh": "她毫無疑問的能力使她成為這份工作的最佳人選。"
+          }
+        },
+        {
+          "w": "undoubtedly",
+          "cefr": "C1",
+          "pos": "adv.",
+          "zh": "無疑地",
+          "ipa": "/ʌnˈdaʊtɪdli/",
+          "link": "undoubted + -ly，把形容詞變副詞，像 quickly、clearly",
+          "example": {
+            "en": "This is undoubtedly the best offer we have received so far.",
+            "zh": "這無疑是我們目前收到的最好報價。"
+          }
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "n.",
+          "ipa": "/daʊt/",
+          "zh": "懷疑、疑慮",
+          "en": "a feeling that something may not be true or right",
+          "en_zh": "覺得某事可能不是真的或不正確的感覺",
+          "example": {
+            "en": "There is some doubt about whether the deal will go through.",
+            "zh": "這筆交易是否會成交還有些疑問。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/daʊt/",
+          "zh": "懷疑、不相信",
+          "en": "to think that something is probably not true or will probably not happen",
+          "en_zh": "認為某事可能不是真的或可能不會發生",
+          "example": {
+            "en": "I doubt that the client will accept this offer.",
+            "zh": "我懷疑客戶會接受這個報價。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/daʊt/",
+          "zh": "懷疑、疑慮",
+          "en": "a feeling that you do not believe something or do not trust it",
+          "en_zh": "你不相信某事或不信任某事的感覺",
+          "distinguish": "後面常接 about 或 that 子句，如 doubts about the plan。",
+          "example": {
+            "en": "Customers have doubts about the safety of the new product.",
+            "zh": "顧客對這項新產品的安全性有疑慮。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/daʊt/",
+          "zh": "不確定、猶豫",
+          "en": "the state of not being sure about what to do or what is true",
+          "en_zh": "不確定該怎麼做或什麼是真的的狀態",
+          "distinguish": "常和 in、no 連用，如 in doubt（不確定）、no doubt（毫無疑問）。",
+          "example": {
+            "en": "When in doubt, check the company guide before you reply.",
+            "zh": "不確定的時候，回覆前請先查公司手冊。"
+          }
+        }
+      ]
+    }
+  ]
+}

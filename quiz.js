@@ -469,6 +469,10 @@ function qzFcWords(e) { // 字族分類：詞本身＋derived＋forms，每個�
   const m = new Map(), add = (w, pos, zh) => { w = String(w || '').trim(); const ps = qzPosKeys(pos); if (!w || /\s/.test(w) || !ps.length) return; const k = w.toLowerCase(); let o = m.get(k); if (!o) { o = { w, set: [], zh: zh || '' }; m.set(k, o); } ps.forEach(p => { if (!o.set.includes(p)) o.set.push(p); }); };
   add(e.text, e.pos, e.zh); qzArr(e.derived).forEach(d => d && add(d.w, d.pos, d.zh)); qzArr(e.forms).forEach(f => f && add(f.w, f.pos, f.zh));
   qzArr(e.pos_uses).forEach(p => { if (!p) return; const o = m.get(String(p.w || e.lemma || e.text || '').trim().toLowerCase()); if (o) qzPosKeys(p.pos).forEach(k => { if (!o.set.includes(k)) o.set.push(k); }); }); // 只補「已經在名單裡的字」的詞性，不新增字（題目鍵不變）
+  /* 同一字族裡有動詞時，它的 -s／-ed／-ing 變化形本身也是動詞（reserved 是 reserve 的過去式／過去分詞）：資料只寫 adj. 的也要補上 v.，才和題目提示「變化形本身還是 v.」一致 */
+  const vInfl = v => { const s = v.toLowerCase(), r = new Set([s, s + 's', s + 'es', s + 'ed', s + 'd', s + 'ing']); if (/e$/.test(s)) r.add(s.slice(0, -1) + 'ing'); if (/[^aeiou]y$/.test(s)) { r.add(s.slice(0, -1) + 'ies'); r.add(s.slice(0, -1) + 'ied'); } if (/[^aeiou][aeiou][^aeiouwxy]$/.test(s)) { r.add(s + s.slice(-1) + 'ed'); r.add(s + s.slice(-1) + 'ing'); } return r; };
+  const vs = [...m.values()].filter(o => o.set.includes('v.')).map(o => vInfl(o.w));
+  m.forEach((o, k) => { if (!o.set.includes('v.') && vs.some(r => r.has(k))) o.set.push('v.'); });
   const all = [...m.values()], has = () => new Set(pick.flatMap(o => o.set)), pick = all.length ? [all[0]] : [];
   if (all.length < 3 || new Set(all.flatMap(o => o.set)).size < 2) return null;
   all.slice(1).forEach(o => { if (pick.length < 6 && o.set.some(p => !has().has(p))) pick.push(o); }); // 先讓每一種詞性都有代表
@@ -719,6 +723,9 @@ function qzCmCheck() {
 }
 
 /* ④ 字族分類（歸 🔤 單字）：每個字的詞性可以複選，選的組合要和正解「完全一樣」才算對 */
+/* 字族分類：字不切斷（不換行），太長的字依長度縮小字級（11 字以內 1.125rem，之後每多一字縮 0.045rem，最小 0.8rem）；
+   字加選項一行放不下時，選項整組換到下一行（外層 flex-wrap）。 */
+const qzFcFs = w => Math.max(0.8, Math.min(1.125, 1.125 - (String(w).length - 11) * 0.045)).toFixed(3);
 function qzRunFc(q, X) {
   const done = X.done, keys = Object.keys(QZ_POS);
   const rows = X.ord.map(i => {
@@ -729,7 +736,7 @@ function qzRunFc(q, X) {
       const mark = done ? (right && on ? ' ✓' : right ? '（漏選）' : on ? ' ✗' : '') : (on ? ' ☑' : '');
       return `<button ${done ? 'disabled' : `onclick="qzFcPick(${i},'${k}')"`} class="rounded-lg border px-3 py-2 text-sm ${c}">${k}${mark}</button>`;
     }).join('');
-    return `<div class="flex flex-wrap items-center gap-2 py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-0"><span class="w-32 shrink-0 font-bold text-lg">${esc(f.w)}</span><div class="flex flex-wrap gap-2">${btns}</div></div>`;
+    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-0"><span class="shrink-0 max-w-full whitespace-nowrap font-bold" style="min-width:8rem;line-height:1.5;font-size:${qzFcFs(f.w)}rem">${esc(f.w)}</span><div class="flex flex-wrap gap-2">${btns}</div></div>`;
   }).join('');
   const full = X.pick.every(p => p.length);
   return `${q.stem}<div class="mt-3">${rows}</div>
@@ -1643,7 +1650,7 @@ function wqCardTarget(x, text, type) { // 和詳解頁同一套判斷 → { qx, 
   const ex = dnFindExtraAny(x, text), t = (ex && ex.type) || type || (/\s/.test(text) ? 'phrase' : 'word');
   if (t !== 'word' && t !== 'phrase') return null;
   const src = ex ? dnExtraSrc(x, text) : null, qx = (src && !isLib(src)) ? src : x;
-  if (isLib(qx) || !qx.passage) return null;
+  if (!qx.passage) return null; // TSL 字庫（isLib）也可以考：成績記在 w0d1
   const wk = wqKey({ lemma: ex && ex.lemma, text });
   return (wqGroups(qx).get(wk) || []).filter(wqUsable).length >= WQ.min ? { qx, wk } : null;
 }
@@ -1792,7 +1799,7 @@ function wqPatch() {
   const old = root.querySelector('#wq-card'), top = root.querySelector('#wq-top');
   if (!D || !D.e || !D.x) { if (old) old.remove(); if (top) top.remove(); root.querySelectorAll('#wq-top-d').forEach(n => n.remove()); return; }
   const qx = (D.src && !isLib(D.src)) ? D.src : D.x; // 詳解寫在別篇時，用那一篇的題池（字庫來源維持用本篇）
-  const wk = wqKey(D.e), quizOk = !isLib(qx) && qx.passage && (D.e.type === 'word' || D.e.type === 'phrase'); // 測驗只給字／片語；上一個／下一個連句子詳解也有
+  const wk = wqKey(D.e), quizOk = qx.passage && (D.e.type === 'word' || D.e.type === 'phrase'); // 測驗只給字／片語；上一個／下一個連句子詳解也有
   if (!quizOk && old) old.remove();
   if (top && top.dataset.k === wk && (!quizOk || top.dataset.q === '0' || (old && String(old.dataset.wq || '').startsWith(wk + '|')))) return; // 已經畫好（避免 MutationObserver 重複觸發）
   if (old) old.remove(); if (top) top.remove(); root.querySelectorAll('#wq-top-d').forEach(n => n.remove());

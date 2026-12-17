@@ -321,6 +321,13 @@ function dnStems(w) { // 這個字可能的原形（含自己）
   if (w.length >= 5 && w.endsWith('ing')) base(w.slice(0, -3));
   if (w.length >= 5 && w.endsWith('ied')) add(w.slice(0, -3) + 'y');
   else if (w.length >= 4 && w.endsWith('ed')) base(w.slice(0, -2));
+  /* 衍生字（名詞化／形容詞／副詞）：preservation→preserve、postponement→postpone、reasonable→reason、quickly→quick。
+     只拿來比對「是不是同一個字族」，猜錯頂多多問一次，不會擋住入庫 */
+  if (w.length >= 8 && (w.endsWith('ation') || w.endsWith('ative'))) { const b = w.slice(0, -5); add(b); add(b + 'e'); add(b + 'ate'); } // preservation→preserv→preserve、donation→donate、alternative→alternate
+  if (w.length >= 7 && w.endsWith('ment')) add(w.slice(0, -4));                                       // postponement→postpone、payment→pay
+  if (w.length >= 7 && w.endsWith('iness')) add(w.slice(0, -5) + 'y'); else if (w.length >= 7 && w.endsWith('ness')) add(w.slice(0, -4)); // happiness→happy、darkness→dark
+  if (w.length >= 6 && w.endsWith('ily')) add(w.slice(0, -3) + 'y'); else if (w.length >= 7 && w.endsWith('ly')) add(w.slice(0, -2)); // easily→easy、quickly→quick
+  if (w.length >= 8 && /(able|ible)$/.test(w)) { const b = w.slice(0, -4); add(b); add(b + 'e'); }  // available→avail、reasonable→reason、usable→use
   if (w.length >= 6 && w.endsWith('ier')) add(w.slice(0, -3) + 'y');
   else if (w.length >= 6 && w.endsWith('er')) base(w.slice(0, -2));
   if (w.length >= 7 && w.endsWith('iest')) add(w.slice(0, -4) + 'y');
@@ -335,13 +342,15 @@ function dnRelated(text) { // 找「同一個字的另一種變化形」已入�
     const e = dnExtraOf(a).find(q => hit(q.text || q.word)); if (e) return { text: e.text || e.word, where: 'extra', qid: idOf(a) };
   }
   const m = dnMarks().find(q => dnArt(q.qid) && hit(q.text));
-  return m ? { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) } : null;
+  if (m) return { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) };
+  if (typeof nwList === 'function') { const n = nwList().find(q => q && q.text && !/\s/.test(String(q.text).trim()) && hit(q.text)); if (n) return { text: n.text, where: 'new' }; } // 🆕 新單字清單裡的字也算
+  return null;
 }
-const dnRelWhere = r => r.where === 'vocab' ? '是核心單字' : r.where === 'extra' ? '已有詳解' : '已入庫';
-function dnRelAsk(text) { // 要入庫前：有變化形已在庫就問一下；回傳 true＝照樣入庫
+const dnRelWhere = r => r.where === 'vocab' ? '是核心單字' : r.where === 'extra' ? '已有詳解' : r.where === 'new' ? '在新單字清單裡' : '已入庫';
+function dnRelAsk(text, what) { // 要入庫（或加入新單字）前：有變化形／衍生字已在庫就問一下；回傳 true＝照樣加入
   if (dnBanked(text)) return true;
   const r = dnRelated(text); if (!r) return true;
-  return confirm(`「${r.text}」${dnRelWhere(r)}。\n\n還要另外入庫「${text}」嗎？`);
+  return confirm(`「${r.text}」${dnRelWhere(r)}，和「${text}」看起來是同一個字的變化形或衍生字。\n\n還要另外${what || '入庫'}「${text}」嗎？`);
 }
 function dnBar() {
   let el = document.getElementById('dn-bar');
@@ -600,6 +609,7 @@ function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單
   if (!t || !/[A-Za-z]/.test(t) || /[\u4e00-\u9fff]/.test(t) || t.length > 80) { dnToast('新單字只收英文單字或短片語'); return; }
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
+  if (!dnRelAsk(t, '加入新單字')) return;
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); dnSelClear(); dnToast('已加入新單字（不綁週次）'); render();
@@ -1835,6 +1845,7 @@ function wsAddNw() {
   if (typeof nwList !== 'function') { dnToast('新單字模組沒載入'); return; }
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
+  if (!dnRelAsk(t, '加入新單字')) return;
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); WS.q = ''; WS_IDX = null; dnToast(`已加入新單字「${t}」（不綁週次）`); render();

@@ -1,0 +1,25 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "deferral",
+      "similar_add": [
+        {
+          "word": "deferment",
+          "ipa": "/dɪˈfɜːrmənt/",
+          "cefr": "C1",
+          "diff": "deferment 意思和 deferral 幾乎相同，可以互換；deferment 較常用在付款、學貸或服役的延期，deferral 的用法更廣。",
+          "zh": "延期、延繳",
+          "example": {
+            "en": "The student asked for a deferment of her loan payments.",
+            "zh": "這位學生申請延後繳交她的貸款款項。"
+          }
+        }
+      ],
+      "nw_done": [
+        { "id": "nmxr187azq5ik", "result": "added" }
+      ]
+    }
+  ]
+}

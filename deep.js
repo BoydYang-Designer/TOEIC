@@ -36,14 +36,17 @@
     const row = document.querySelector('#dn-bar > div');
     if (!row || row.querySelector('#dp-add') || !document.getElementById('dp-box')) return;
     const wrap = document.createElement('div');
-    wrap.id = 'dp-add'; wrap.className = 'basis-full flex flex-wrap items-center gap-1.5';
-    wrap.innerHTML = '<span class="text-xs text-slate-500">加到深入詳解</span>';
+    const dk = document.documentElement.classList.contains('dark'); // 行內樣式：不依賴 Tailwind 有沒有編進這些 class
+    wrap.id = 'dp-add'; wrap.className = 'basis-full flex flex-wrap items-center gap-1';
+    Object.assign(wrap.style, { marginTop: '6px', padding: '4px 6px', borderRadius: '8px', border: '1px dashed ' + (dk ? '#a16207' : '#fbbf24'), background: dk ? 'rgba(120,53,15,.25)' : '#fffbeb' }); // 和上面的入庫列分開：虛線框＋淡琥珀底
+    wrap.innerHTML = '<span style="font-size:0.6875rem;color:' + (dk ? '#fcd34d' : '#b45309') + ';font-weight:600">🔗 加到深入詳解</span>';
     const n = basket().words.length;
     [['grammar', '＋ 文法'], ['usage', '＋ 意思／用法'], ['compare', '＋ 單字比較' + (n ? '（' + n + '）' : '')], ['story', '＋ 印象短文']].forEach(([type, label]) => {
       const c = document.createElement('button');
       if (type === 'compare') c.id = 'dp-cmp';
       c.textContent = label;
-      c.className = 'text-sm rounded-lg px-3 py-1.5 cursor-pointer border border-amber-400 text-amber-700 dark:text-amber-300';
+      c.className = 'rounded-md cursor-pointer border border-amber-400 text-amber-700 dark:text-amber-300';
+      Object.assign(c.style, { fontSize: '0.75rem', padding: '2px 7px', lineHeight: '1.4' }); // 比入庫列的按鈕小一級
       c.onmousedown = e => e.preventDefault();
       c.onclick = type === 'compare' ? cmpAdd : () => askSel(type);
       wrap.appendChild(c);

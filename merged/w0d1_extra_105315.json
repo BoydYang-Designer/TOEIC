@@ -1,0 +1,22 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "reservation",
+      "collocation_add": [
+        {
+          "phrase": "have reservations for",
+          "zh": "已預訂了（某人數、某日期的位子）",
+          "example": {
+            "en": "We have reservations for six people at seven tonight.",
+            "zh": "我們已預訂今晚七點六個人的位子。"
+          }
+        }
+      ],
+      "ex_done": [
+        { "id": "xmxqys9buu9bw", "result": "added" }
+      ]
+    }
+  ]
+}
