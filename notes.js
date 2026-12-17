@@ -760,6 +760,7 @@ const dnKindChips = o => dnArr(o && o.kind).filter(k => DN_KIND[k]).map(k => ` <
 function dnGapsOf(m, force) { // force＝true：詳解頁單一字的維護用，不檢查是不是「主入庫」
   const x = dnArt(m.qid), e = x && dnFindExtraAny(x, m.text); if (!e || (!force && !dnIsPrimary(m))) return [];
   if (m.type === 'sentence') return dnSentGaps(e);
+  if (e.proper) return (e.en && String(e.en).trim()) ? [] : ['en']; // 專有名詞：沒有 forms／derived／pos_uses…，只檢查英文解說
   const g = [];
   if (!(e.en && String(e.en).trim())) g.push('en');
   if (m.type === 'word') {
@@ -972,11 +973,45 @@ function dnLevelPrompt(x, bi) { // 第 bi 批（0 起算）；回傳提示詞文
     '（範例只示範格式；內容請依上面的項目寫，不要照抄範例的字或等級。）'
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 }
+/* ---------- 專有名詞（地名、人名、公司／品牌／機構名）----------
+   旗標：詳解（extra_vocab 的一筆）寫 "proper": true ＋ "pk"（place／person／company／other）；type 照常是 word／phrase
+         （json_merge.py 只認 word／phrase／sentence 三種 type，所以不另開 type）。
+   來源：🆕 新單字勾「專有名詞」（nw.proper）→ 入庫項目 m.proper → dnPrompt 在該項目標「專有名詞」並附上下面的模板；
+         已有詳解的字，在詳解頁「🔧 維護」勾「這是專有名詞」重整（dnReviseBox → dnRevisePrompt 的 m.proper）。
+   模板只要 ipa／pos／zh／en／en_zh／note／ctx_zh／cefr／2–4 句例句，加上有意義的搭配與 grammar_note；
+         沒有 forms、derived、family、pos_uses、senses、confusable、similar。
+   連動：dnGapsOf（未完整詳解）只檢查 en；json_merge.py 不再為這些欄位缺漏跳警告；quiz.js 只出適合專有名詞的題型。 */
+const DN_PK = { place: '地名', person: '人名', company: '公司／品牌／機構', other: '其他' };
+const dnIsProper = (x, m) => { // m.proper 有明確值（1／0）就以它為準（重整視窗的勾選）；否則看現有詳解有沒有標 proper
+  if (!m || m.type === 'sentence') return false;
+  if (m.proper != null) return !!m.proper;
+  const e = x && typeof dnFindExtraAny === 'function' ? dnFindExtraAny(x, m.text) : null; return !!(e && e.proper);
+};
+const dnProperRules = () => [
+  '【專有名詞規則（只適用標示「專有名詞」的項目；與上面「內容規則（單字、片語）」衝突時，一律以這裡為準）】',
+  '- 這類項目是人名、地名、公司／品牌／機構名。每一筆照常寫 type（一個字是 word、有空格是 phrase），text 保留正確的大小寫並與項目完全相同；另外多寫 "proper": true 與 "pk"（只能是 place＝地名、person＝人名、company＝公司／品牌／機構、other＝其他）。不要自己發明新的 type。',
+  '- 必寫：text、type、proper、pk、cefr、zh、en、en_zh、note、examples；text 是單字時還要有 ipa 與 pos（pos 固定寫 "n."）；有文章時照上面規則寫 ctx_zh。',
+  '- zh：台灣常用的中文名稱（東京、新加坡）；公司或品牌寫「中文名（公司）」，沒有通用中文名就寫音譯或原名；人名寫音譯並加「（人名）」。en：用簡單英文一句話說明它是什麼（例：the capital city of Japan），en 裡不要出現 text 本身；en_zh 是它的繁體中文翻譯。cefr：依這個名稱在一般英語的熟悉度判斷（國際知名的城市、大公司約 A2–B1，較少見的 B2 以上）。',
+  '- ipa：美式、斜線包住，用英語裡最常見的唸法（例：Tokyo /ˈtoʊkioʊ/）；有空格的名稱（phrase）不用寫 ipa。',
+  '- note（1–3 句）：說明這個名稱在多益情境裡通常怎麼出現（出差、航班、分公司、展覽、客戶、供應商…），以及發音或拼法的提醒；有所在句就照上面 note 的規則引用，不要寫成百科。',
+  '- examples：2–4 句，8–15 字、商務情境、必須真的用到這個名稱；每句加 tag。',
+  '- collocations（選填）：只放真的自然、多益常見的 2–5 個（地名例：flights to Tokyo、the Tokyo office、based in Tokyo；公司名例：the Acme account、a contract with Acme）；每一筆要有 phrase、zh、example（en＋zh）、cefr，zh 不用寫【語域】；沒有合適的就整個省略，不要湊數；人名不要寫搭配。',
+  '- grammar_note（選填）：只有真的有學習點才寫，例如地名前通常不加 the（in Tokyo，不是 in the Tokyo）、搭配的介係詞（in／to／from＋地名）、公司名接單數還是複數動詞、人名的稱謂（Mr.／Ms.／Dr.）；沒有就省略。',
+  '- 人名只需要：zh、note（稱謂與唸法）、2 句例句。',
+  '- 一律不要寫：forms、derived、family、pos_uses、senses、confusable、similar、lemma（這類項目本來就沒有這些，寫了測驗會出奇怪的題目）。重整「已有詳解」的專有名詞時，現有詳解若有這些欄位，請直接刪除——這是例外，優先於後面「重整任務」的「原樣抄回」與「順序鎖定」；其他欄位仍照重整規則。',
+  ''
+];
+const dnProperExample = () => [
+  '▸ 專有名詞（標示「專有名詞」的項目用這個格式）',
+  FENCE + 'json',
+  '{ "text": "Tokyo", "type": "word", "proper": true, "pk": "place", "cefr": "A2", "ipa": "/ˈtoʊkioʊ/", "pos": "n.", "zh": "東京", "en": "the capital city of Japan", "en_zh": "日本的首都", "note": "出差、航班與分公司的情境很常出現；結尾的 o 要唸清楚。", "grammar_note": "地名前通常不加 the：in Tokyo、to Tokyo、from Tokyo。", "examples": [ { "tag": "出差", "en": "Our team will fly to Tokyo on Monday.", "zh": "我們的團隊星期一會飛往東京。" }, { "tag": "分公司", "en": "She transferred to the Tokyo office last year.", "zh": "她去年調到東京辦公室。" } ], "collocations": [ { "phrase": "the Tokyo office", "zh": "東京辦公室", "cefr": "A2", "example": { "en": "The Tokyo office opens an hour earlier.", "zh": "東京辦公室早一小時開門。" } } ] }',
+  FENCE
+];
 function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的項目（新單字補充區用的 [{ m, fill }]）
   const x = dnArt(qid); if (!x) return '';
-  const its0 = dnPromptItems(qid, only, fillAll).concat(extraIts || []), its = rng ? its0.slice(rng[0], rng[1]) : its0, lv = x.level || {}, sc = lv.score || 600, isAdd = o => !!(o.fill && o.fill.includes('nwnote') && typeof nwCfOnly === 'function' && nwCfOnly(o.m)), hasAdd = its.some(isAdd), hasFill = its.some(o => o.fill && !isAdd(o)), hasNw = typeof nwNotesFor === 'function' && its.some(o => nwNotesFor(o.m).length);
+  const its0 = dnPromptItems(qid, only, fillAll).concat(extraIts || []), its = rng ? its0.slice(rng[0], rng[1]) : its0, lv = x.level || {}, sc = lv.score || 600, isAdd = o => !!(o.fill && o.fill.includes('nwnote') && typeof nwCfOnly === 'function' && nwCfOnly(o.m)), hasAdd = its.some(isAdd), hasFill = its.some(o => o.fill && !isAdd(o)), hasNw = typeof nwNotesFor === 'function' && its.some(o => nwNotesFor(o.m).length), hasProper = its.some(o => !isAdd(o) && dnIsProper(x, o.m));
   const items = its.map(({ m, fill }, i) => {
-    let t = `${i + 1}. ` + (isAdd({ m, fill }) ? '【只追加】' : fill ? '【補齊】' : '') + `type=${m.type}｜text="${m.text}"` + (m.type === 'sentence' || !m.ctx ? '' : `｜所在句："${m.ctx}"`) + (typeof nwNoteTxt === 'function' ? nwNoteTxt(m) : (m.note ? `｜我的備註：${m.note}` : ''));
+    let t = `${i + 1}. ` + (isAdd({ m, fill }) ? '【只追加】' : fill ? '【補齊】' : '') + `type=${m.type}｜text="${m.text}"` + (dnIsProper(x, m) ? '｜專有名詞' : '') + (m.type === 'sentence' || !m.ctx ? '' : `｜所在句："${m.ctx}"`) + (typeof nwNoteTxt === 'function' ? nwNoteTxt(m) : (m.note ? `｜我的備註：${m.note}` : ''));
     if (isAdd({ m, fill })) { // 「＋新增易混淆字」：不附整筆現有詳解，只附現有項目的字（避免重複），AI 只回新增的
       const e0 = dnFindExtraAny(x, m.text) || {}, ws = a => dnArr(a).map(o => typeof o === 'string' ? o : (o && (o.word || o.phrase))).filter(Boolean).join('、') || '（無）';
       t += `\n   本字：${[e0.ipa, e0.pos, e0.zh].filter(Boolean).join(' ')}\n   現有易混淆（不要重複，也不要改動）：${ws(e0.confusable)}\n   現有近義片語（不要重複）：${ws(e0.similar)}`;
@@ -1057,6 +1092,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '- 多義 senses（單字）：同一個詞性裡「不同的意思」（例：bill 當 n. 時有「帳單」「法案」「紙鈔」；issue 當 n. 時有「議題」「發行期數」）。不同詞性的差異放 pos_uses，這裡只放「同詞性、不同意思」，兩邊不要重複列同一件事。最多 4 個，只列多益常見的；本篇用到的那個意思加 "in_passage": true 並排第一，其餘依多益常見度排序。每一筆要有 pos、ipa（該詞性的美式音標）、zh、en（同程度的簡單英文一句話，只放英文）、en_zh（把這句 en 翻成通順的繁體中文，只放翻譯，每一筆都必填；網頁顯示在 zh 的正下方）、example（en + zh，8–15 字、商務情境、必須真的用該意思），可加 distinguish 一句話說明和其他意思如何從情境分辨。如果這個字在多益只有一個常見意思，輸出 "senses": []（空陣列，網頁會視為已確認）。',
     '- 原形 lemma（單字）：如果項目的 text 是變化形（如 billed、updates、submitted、working），要多寫 "lemma": "原形"（bill、update、submit、work）；這時 pos_uses、senses、forms、derived 都以「原形」為準來寫（例：text 是 billed，就要寫 bill 當 n. 與 v. 的各種詞性、bill 的各個意思）；本篇文章實際用到的詞性或意思標 "in_passage": true（billed 在文章裡是動詞 → bill 的 v. 那一筆）。pos_uses 每一筆可選加 "w"（該筆的拼法，預設就是原形）：只有變化形本身另有常見的獨立詞性時才寫（例：interested 當形容詞 → "w": "interested"）。forms 列原形的屈折形，不含 text 本身與原形。text 本身就是原形時不要寫 lemma。',
     '',
+    ...(hasProper ? dnProperRules() : []),
     '【內容規則（句子）】',
     '- 句子的 text 必須整句照抄。翻譯與解釋要參考上面的「文章全文」來判斷 it、this、they 等指代與語氣，但只解釋這一句。',
     '- zh：整句繁體中文翻譯，通順自然。',
@@ -1102,8 +1138,10 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     FENCE + 'json',
     '{ "text": "（整句照抄）", "type": "sentence", "zh": "整句中文翻譯", "note": "（選填）這句在文章裡的語氣與用途", "chunks": [ { "en": "Please submit your report", "zh": "請提交你的報告" }, { "en": "by Friday", "zh": "在星期五之前" } ], "structure": "句型結構拆解，例如：Please + V（祈使）＋ by + 時間", "grammar": [ { "point": "by + 時間", "explain": "…" } ], "pattern": "Please + V + by + 時間", "paraphrase": [ { "en": "同義改寫（意思相同、換說法）", "zh": "…" } ], "examples": [ { "en": "同句型、換內容的例句", "zh": "…" } ], "key_words": [ { "w": "submit", "ipa": "/səbˈmɪt/", "pos": "v.", "zh": "提交" }, { "w": "no later than", "zh": "最遲在…之前" } ] }',
     FENCE,
+    ...(hasProper ? dnProperExample() : []),
     '單字／片語的例句數量依情境自行判斷（見「內容規則」）；句子的欄位與數量見「內容規則（句子）」。單字與片語詞條，以及 derived／family／confusable／similar／collocations 的每一筆物件，都要有 "cefr"（見「單字等級」規則；各範例省略）。',
     '【輸出前自我檢查】（【只追加】的項目不適用）寫完先逐項確認，缺的補齊再輸出：① confusable、similar 的每一筆都有 zh 與 example（單字另有 ipa）；② collocations 的每一筆都有 zh 與 example；③ family 的每一筆都有 zh、ipa、example；derived 的每一筆都有 zh、ipa、link；④ pos_uses、senses 的每一筆都有 pos、ipa、zh、en（英文解釋）、en_zh（en 的繁體中文翻譯）、example；⑤ forms 的每一筆都有 ipa 與 example；⑥ 分類是否放對：forms 只放屈折變化（複數、過去式、-ing 等），加字尾或字首長出的字（如 submission）放 derived，family 只放不同詞幹的相關字，不要和 derived 重複（重整既有詳解時，不可為此刪除或移動既有項目，只在聊天裡說明，讓我自己處理）；⑦ collocations 的每一筆 zh 都帶【語域】，字面推不出意思的再加【非直覺】說明；⑧ 音標一致：短 e 一律寫 e（如 /send/、/ˈdedlaɪn/），不用 ɛ。',
+    ...(hasProper ? ['標示「專有名詞」的項目不適用上面的 ①–⑧（它們沒有 forms、derived、family、pos_uses、senses、confusable、similar）；這些項目改檢查：有 proper: true 與 pk、cefr、zh、en、en_zh、note、2–4 句含該名稱的例句（單字另有 ipa、pos），且沒有寫任何上述不適用的欄位。'] : []),
     ...(hasNw ? ['含「新單字備註」的項目，每一筆都要多加 "nw_done" 陣列（見「新單字備註」規則），格式例："nw_done": [ { "id": "n1abc", "result": "added" } ]。'] : [])
   ].join('\n');
 }
@@ -1415,7 +1453,7 @@ function dnReviseDl() { // ⬇ 下載現有詳解
 function dnReviseCopyJson() { const C = dnReviseCtx(); if (!C) return; auCopy(dnReviseJson(C)); dnToast('已複製現有詳解 JSON'); }
 function dnRevisePrompt(note) {
   const C = dnReviseCtx(); if (!C) return '';
-  const now = Date.now(), m = { id: '~rv', qid: idOf(C.s), text: C.text, type: C.type, ctx: C.ctx, from: 0, to: 0, note: '', created: now, updated: now };
+  const now = Date.now(), pe = typeof document !== 'undefined' ? document.getElementById('dn-rv-proper') : null, m = { id: '~rv', qid: idOf(C.s), text: C.text, type: C.type, ctx: C.ctx, from: 0, to: 0, note: '', created: now, updated: now, ...(pe ? { proper: pe.checked ? 1 : 0 } : {}) };
   const base = dnPrompt(idOf(C.s), new Set(), false, [{ m, fill: null }]); if (!base) return '';
   const block = [
     '【重整任務（這個字已經有詳解，但有問題，要重新整理）】',
@@ -1531,6 +1569,7 @@ function dnReviseBox() { // 放在「⚑ 回報問題」視窗裡（從詳解頁
   return `<details id="dn-rv" open class="rounded-lg border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/20 p-3 mb-3"><summary class="cursor-pointer select-none text-sm font-semibold text-indigo-700 dark:text-indigo-300">🔧 維護「${esc(C.text)}」的詳解（複製這個字的 AI 提示詞）</summary>
     <p class="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">① 重整（修正錯誤）</p>
     <p class="mt-1 text-xs text-slate-500 leading-relaxed">上面「描述問題」寫的內容，加上下面勾選的欄位，會一起放進提示詞；都沒有＝請 AI 全面檢查。這個視窗不用關，也可以同時送出回報。</p>${dnFixBox(C)}
+    ${C.type !== 'sentence' ? `<label class="flex items-start gap-1.5 mt-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="dn-rv-proper" ${C.ex && C.ex.proper ? 'checked' : ''} class="h-4 w-4 mt-0.5 shrink-0"><span>🌏 這是專有名詞（地名、人名、公司名）：用專有名詞模板重整，並刪掉用不到的欄位（forms、derived…）</span></label>` : ''}
     <div class="flex flex-wrap gap-2 mt-2"><button onclick="dnReviseCopy()" class="${b} ${dnPri} cursor-pointer">複製重整提示詞（含現有詳解）</button><button onclick="dnReviseDl()" class="${dnSm}">⬇ 下載現有詳解 JSON</button><button onclick="dnReviseCopyJson()" class="${dnSm}">複製現有詳解 JSON</button>${typeof qzWordQuizDl === 'function' ? `<button onclick="qzWordQuizDl()" class="${dnSm}">⬇ 這個字的測驗題</button>` : ''}</div>
     <p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">流程：複製提示詞 → 貼給 AI → AI 回傳 w${C.s.week}d${C.s.day}_extra.json → 放進 json_merge.py 所在資料夾合併（同一個字整筆取代舊的）。「下載」是把現在這筆存成同格式的檔案，可當附件給 AI 或備份。</p>
     ${dnWordMaintRows(C, b)}</details>`;

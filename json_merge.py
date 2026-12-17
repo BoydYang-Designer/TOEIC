@@ -50,6 +50,8 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      {"text":"against","collocation_add":[{"phrase":"race against time","zh":"與時間賽跑","example":{"en":"…","zh":"…"}}],"ex_done":[{"id":"x…","result":"added"}]}
      每筆要有 phrase、zh、example.en（單字型搭配另要 ipa）；接在 collocations 最後面（重複的略過），既有 mp3 編號 _cp{n}／_c{n} 不位移；
      新搭配的 phrase 與 example 音檔（{字}_cp{n}.mp3、{字}_c{n}.mp3）由自動語音產生。example_add 可以是空陣列（視為沒有）。
+  3g. 專有名詞（地名、人名、公司名）：完整詳解多寫 "proper": true 與 "pk"（place／person／company／other），type 仍是 word／phrase；
+     不檢查 collocations／forms／derived／pos_uses／senses 有沒有寫（這些欄位若有內容會提醒建議刪掉）；網頁「未完整詳解」也只檢查 en。
   3h. 單字等級補丁（CEFR；網頁維護區「AI prompts 維護更新」的「補評等級」專用，放在 w1d1_extra.json 的 extra_vocab 裡）：
      {"text":"submit","cefr":"B1","level_set":[{"block":"derived","w":"resubmit","cefr":"B2"},{"block":"collocations","phrase":"submit a report","cefr":"B1"},{"block":"confusable","word":"summit","cefr":"C1"}]}
      只標等級、不動其他內容：頂層 cefr＝詞條本身；level_set 每筆指到現有詳解的某一項（block：derived／family／confusable／similar／collocations；
@@ -178,6 +180,8 @@ ADD_FIELDS = (('confusable_add', 'confusable'), ('similar_add', 'similar'), ('co
 ADD_ALLOWED = {'text', 'type', 'confusable_add', 'similar_add', 'collocation_add', 'nw_done', 'example_add', 'ex_done', 'cefr', 'level_set'}
 # 單字等級（CEFR）：詞條頂層 cefr；延伸字用 level_set 指到 derived／family／confusable／similar／collocations 的某一項
 CEFR_VALUES = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
+PROPER_PK = ('place', 'person', 'company', 'other')   # 專有名詞（proper: true）的子類別：地名／人名／公司品牌機構／其他
+PROPER_NOT_USED = ('forms', 'derived', 'family', 'pos_uses', 'senses', 'confusable', 'similar', 'lemma')   # 專有名詞不需要的欄位（有內容會提醒）
 LV_BLOCKS = {'derived': ('w',), 'family': ('w',), 'confusable': ('word', 'phrase'), 'similar': ('phrase', 'word'), 'collocations': ('phrase', 'p')}
 CF_KINDS = ('spell', 'sound', 'meaning', 'root', 'zhsame', 'antonym')
 
@@ -1506,6 +1510,19 @@ class Daily(Profile):
             if v.get('type') not in self.XTYPES:
                 er.append("「%s」type 必須是 word／phrase／sentence" % t)
                 continue
+            if 'proper' in v:   # 專有名詞（地名、人名、公司名）：只是旗標，type 仍是 word／phrase
+                if v['proper'] is not True:
+                    er.append('「%s」proper 只能是 true（不是專有名詞就不要寫這個欄位）' % t)
+                elif v['type'] == 'sentence':
+                    er.append('「%s」是句子，不能標 proper' % t)
+                elif v.get('pk') not in PROPER_PK:
+                    er.append('「%s」是專有名詞，需要 pk（%s）' % (t, '／'.join(PROPER_PK)))
+                else:
+                    bad = [f for f in PROPER_NOT_USED if v.get(f)]
+                    if bad:
+                        wa.append('「%s」是專有名詞，不需要 %s（測驗會出奇怪的題目），建議刪掉' % (t, '、'.join(bad)))
+            elif 'pk' in v:
+                er.append('「%s」有 pk 但沒有 proper: true' % t)
             k = self.xkey(v)
             if k in seen:
                 er.append('「%s」在這個檔案裡重複' % t)
@@ -1544,7 +1561,7 @@ class Daily(Profile):
                     wa.append('「%s」key_words 有項目缺 w／zh，或單字缺 ipa／pos' % t)
             if v['type'] in ('word', 'phrase') and not str(v.get('en') or '').strip():
                 wa.append('「%s」缺少 en（英文解說）' % t)
-            if v['type'] == 'word':
+            if v['type'] == 'word' and not v.get('proper'):   # 專有名詞沒有屈折變化、衍生字、多詞性…，不檢查這些欄位有沒有寫
                 cs = v.get('collocations')
                 if not (isinstance(cs, list) and cs):
                     wa.append('「%s」沒有 collocations（常用搭配＋例句）' % t)

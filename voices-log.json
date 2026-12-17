@@ -71949,6 +71949,105 @@
    "engine": "azure",
    "date": "2026-11-25 17:15"
   },
+  "audio/daily/vocab/due-to_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "The new software is due to be released next Monday.",
+   "size": 31296
+  },
+  "audio/daily/vocab/due-to_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "Thanks to your quick response, we solved the problem today.",
+   "size": 32256
+  },
+  "audio/daily/vocab/due-to_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:31",
+   "text": "Due to a staff shortage, check-in lines are longer than usual.",
+   "size": 35520
+  },
+  "audio/daily/vocab/due-to_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:31",
+   "text": "Due to the manager's illness, today's meeting has been canceled.",
+   "size": 34752
+  },
+  "audio/daily/vocab/due-to_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:31",
+   "text": "Due to road work, the main entrance will be closed tomorrow.",
+   "size": 33984
+  },
+  "audio/daily/vocab/due-to_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:31",
+   "text": "Due to high demand, delivery may take up to ten days.",
+   "size": 33216
+  },
+  "audio/daily/vocab/due-to_e5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:31",
+   "text": "The delay was due to a problem with the engine.",
+   "size": 26688
+  },
+  "audio/daily/vocab/due-to_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "because of something",
+   "size": 15360
+  },
+  "audio/daily/vocab/due-to_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "Flights were canceled because of the strong winds.",
+   "size": 27456
+  },
+  "audio/daily/vocab/due-to_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "Owing to a technical problem, the system is temporarily unavailable.",
+   "size": 42816
+  },
+  "audio/daily/vocab/due-to_sx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "Sales dropped as a result of the new competitor.",
+   "size": 29184
+  },
   "audio/daily/vocab/due_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -225289,6 +225388,15 @@
    "engine": "azure",
    "date": "2026-10-29 17:06"
   },
+  "audio/daily/words/as-a-result-of.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "as a result of",
+   "size": 14784
+  },
   "audio/daily/words/as-a-result.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -228494,6 +228602,15 @@
    "engine": "azure",
    "date": "2026-10-12 14:53"
   },
+  "audio/daily/words/be-due-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "be due to + 動詞",
+   "size": 25536
+  },
   "audio/daily/words/be-eager-to.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -229059,6 +229176,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 12:54"
+  },
+  "audio/daily/words/because-of.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "because of",
+   "size": 13248
   },
   "audio/daily/words/because.mp3": {
    "voice": "af_heart",
@@ -278417,6 +278543,15 @@
    "engine": "azure",
    "date": "2026-10-12 14:53"
   },
+  "audio/daily/words/owing-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "owing to",
+   "size": 14400
+  },
   "audio/daily/words/own.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -303349,6 +303484,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 11:01"
+  },
+  "audio/daily/words/thanks-to.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 16:32",
+   "text": "thanks to",
+   "size": 14208
   },
   "audio/daily/words/thanks.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
