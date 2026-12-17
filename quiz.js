@@ -4,7 +4,7 @@
    splitSentences（timing.js，切原文句子）／skPlay（speak.js，播原文句子）／dnNav／dnToast／dnKey／dnExtraOf／dnLine／dnPri／dnSm／dnChip／dnBackBtn／vplay（單字、英文解釋、例句的 mp3 走詳解頁同一套，沒有檔案就機器發音）
 
    題庫：不寫死，每次打開設定頁時，從「這一篇現在」的詳解資料（核心單字 vocab＋extra_vocab）即時組出來。
-     🔤 單字：英文解釋選單字／中文選英文／例句克漏字／詞形／搭配／多義／易混淆／近義／衍生字／相關字／（句子）同義改寫／字族分類（fc，詞性可複選）；答完可播整句 mp3
+     🔤 單字：英文解釋選單字／中文選英文／例句克漏字／詞形／搭配／多義／易混淆／近義／衍生字／相關字／（句子）同義改寫／字族分類（fc，詞性可複選）／介係詞（kind＝介係詞，詳解 grammar_note＋搭配例句，把介係詞挖空，見 qzPrep）；答完可播整句 mp3
      🎧 聽力（題幹只能聽，答完才顯示文字）：聽詞形（-s、-ed、-ing…）／聽音辨字（易混淆裡標 sound／spell 的字）／聽英文解釋選字／聽搭配／聽原文選字
      🗣️ 句子與搭配（QZ_SECS 的 sent，用詳解的所有例句）：看中文說英文（sv，口說，附 2–3 個提示字）／聽例句選中文（lz，無字幕）／中文排列句子（sw，點球標）／搭配詞配對（cm，3–5 組）／你說我念（rp，口說，音檔只播一次、不顯示文字）；
         🔤 單字另有「單字拼音」（sp：聽發音＋詞性＋中文，打字拼出單字；只出單一個字）；「多義配對」（mm：一個字的各個字義例句配意思，右邊多一個干擾意思）；
@@ -270,6 +270,85 @@ function qzMake(o) {
 }
 const qzWhyWord = e => `<p><b>${esc(e.text)}</b>${e.ipa ? ` <span class="text-slate-400">${esc(e.ipa)}</span>` : ''}${e.pos ? ' ' + esc(e.pos) : ''}${e.zh ? ' — ' + esc(e.zh) : ''}</p>${e.en ? `<p class="text-slate-500">${esc(e.en)}</p>` : ''}${e.grammar_note ? `<p class="text-xs text-slate-500 mt-1 whitespace-pre-line">💡 ${esc(e.grammar_note)}</p>` : ''}`;
 const qzStemCloze = (sent, hint) => `<p class="text-lg leading-relaxed">${esc(sent).replace(qzBlankStr, '<span class="inline-block min-w-[4rem] border-b-2 border-indigo-500 text-center text-indigo-500">？</span>')}</p>${hint ? `<p class="text-xs text-slate-400 mt-1">${hint}</p>` : ''}`;
+
+/* ===== 🔗 介係詞題（kind＝「介係詞」，歸在 🔤 單字）=====
+   不用 AI 補寫：從詳解資料即時組題（qzBuildOf 呼叫 qzPrep）。
+   ① 單字（單一個字）：讀 grammar_note，抓出「這個字接哪些介係詞」（沒有否定語氣的句段＝正解候選 pos；
+      有「不能／不是／不接…」的句段＝常見錯誤 neg，優先拿來當干擾選項）→ 在 examples／collocations／forms 的例句裡，
+      找「這個字（含詞形變化）後面 0–2 個字內接 pos 介係詞」的句子 → 把那個介係詞挖空。
+   ② 片語／搭配（collocations 的 phrase、或詳解本身是片語）：phrase 裡有介係詞（不在第一個字）→ 在例句裡找「前一個字＋介係詞」→ 挖空。
+   安全規則：to 只有後面接名詞（限定詞／代名詞／V-ing／大寫字）才算介係詞（排除不定詞 to V）；
+             干擾項避開「也常說得通」的介係詞（QZP_ALSO，例如答案是 in 就不放 on／at）；干擾項一律不放 grammar_note 認可的介係詞。
+   題目鍵＝字|prep|雜湊（句子＋位置），解析附原句、中文與該字的 grammar_note。 */
+const QZP_PREP = ['by', 'to', 'for', 'of', 'on', 'in', 'at', 'with', 'from', 'about', 'into', 'as', 'over', 'under', 'through', 'after', 'before', 'within', 'between', 'against', 'among', 'upon', 'toward', 'towards', 'during', 'across', 'without'];
+const QZP_SET = new Set(QZP_PREP), QZP_ALT = QZP_PREP.join('|');
+const QZP_FILL = ['in', 'on', 'at', 'for', 'to', 'of', 'with', 'from', 'by', 'about', 'into', 'over'], QZP_TRIO = ['in', 'on', 'at'];
+const QZP_NEG = /不能|不可|不是|不接|不要|不用|不會|不得|別用|別寫|錯誤|誤用|而非|而不是|不加/;
+const QZP_NP = new Set(['the', 'a', 'an', 'our', 'your', 'their', 'his', 'her', 'its', 'my', 'this', 'that', 'these', 'those', 'all', 'each', 'every', 'any', 'me', 'us', 'them', 'him', 'it', 'you', 'what', 'whom', 'which']);
+const QZP_FUNC = new Set(['a', 'an', 'the', 'be', 'is', 'are', 'am', 'was', 'were', 'been', 'being', 'to', 'of', 'in', 'on', 'at', 'and', 'or', 'not', 'no', 'one', 'it']);
+function qzpNote(note) { // grammar_note → { pos, neg }（英文介係詞集合）
+  const pos = new Set(), neg = new Set();
+  String(note || '').split(/[。；;，,\n]/).forEach(cl => {
+    const isNeg = QZP_NEG.test(cl), isPrepNote = /介係詞|介系詞/.test(cl);
+    let toks = (cl.match(/[A-Za-z]+/g) || []).map(t => t.toLowerCase()).filter(t => QZP_SET.has(t));
+    if (!isPrepNote && /\bto\s*\+?\s*V\b|to\s*\+?\s*原形|不定詞/i.test(cl)) toks = toks.filter(t => t !== 'to'); // 不定詞 to 不算介係詞
+    toks.forEach(t => (isNeg ? neg : pos).add(t));
+  });
+  pos.forEach(t => neg.delete(t));
+  return { pos, neg };
+}
+function qzpToOk(sent, endIdx) { // 答案是 to：後面要像名詞（限定詞／代名詞／V-ing／大寫字）才算介係詞
+  const m = /^\s*([A-Za-z][A-Za-z'’-]*)/.exec(sent.slice(endIdx)); if (!m) return false;
+  const w = m[1]; return QZP_NP.has(w.toLowerCase()) || /ing$/i.test(w) || /^[A-Z]/.test(w);
+}
+const QZP_ALSO = { in: ['on', 'at', 'of', 'within', 'into', 'during'], on: ['in', 'at', 'about', 'upon', 'over', 'of'], at: ['in', 'on', 'about', 'by'], for: ['to', 'of', 'on', 'about'], to: ['for', 'of', 'into', 'toward', 'towards', 'on'], of: ['for', 'in', 'about', 'from', 'on', 'to'], about: ['on', 'of', 'over', 'at'], with: ['by'], by: ['with', 'through', 'at'], from: ['of', 'by'], as: ['for'], into: ['in', 'to'], over: ['on', 'about'], upon: ['on'], during: ['in', 'through', 'over', 'within', 'at'], through: ['by', 'during', 'over'], within: ['in'], between: ['among'], among: ['between'], after: ['in'] }; // 常常也說得通的介係詞：不拿來當干擾項
+function qzpDs(ans, np) { // 3 個干擾選項：grammar_note 明講「不是」的優先（作者認定是錯的），再從常見介係詞補（避開容易互通的）
+  const a = ans.toLowerCase(), also = new Set(QZP_ALSO[a] || []), bad = new Set([a, ...np.pos]);
+  const first = qzShuf([...np.neg].filter(p => !bad.has(p))), rest = qzShuf(QZP_FILL.filter(p => !bad.has(p) && !also.has(p) && !first.includes(p)));
+  return first.concat(rest).slice(0, 3);
+}
+function qzpHits(e, np) { // 這個詳解的所有「可挖空」候選：[{ sent, zh, from, to, ans, src }]
+  const out = [], seen = new Set(), text = String(e.text || '').trim(), toks = text.split(/\s+/);
+  const add = (sent, zh, from, to, src) => {
+    const ans = sent.slice(from, to), k = sent + '|' + from; if (seen.has(k)) return;
+    if (ans.toLowerCase() === 'to' && !qzpToOk(sent, to)) return;
+    seen.add(k); out.push({ sent, zh: zh || '', from, to, ans: ans.toLowerCase(), src });
+  };
+  const sents = [].concat(qzArr(e.examples), qzArr(e.forms).map(f => f && f.example), qzArr(e.collocations).map(c => c && c.example)).filter(s => s && s.en);
+  // ① 單字：grammar_note 的 pos 介係詞，接在字後面 0–2 個字內
+  if (toks.length === 1 && /^[A-Za-z'-]+$/.test(text) && np.pos.size) {
+    const b = text.toLowerCase(), stem = qzRx(b.length > 4 ? b.slice(0, b.length - 2) : b);
+    const rx = new RegExp('\\b' + stem + "[A-Za-z]*\\s+(?:[A-Za-z'’-]+\\s+){0,2}?(" + QZP_ALT + ')\\b', 'i');
+    sents.forEach(s => { const m = rx.exec(s.en); if (!m) return; const p = m[1].toLowerCase(); if (!np.pos.has(p)) return; const to = m.index + m[0].length, from = to - m[1].length; add(s.en, s.zh, from, to, 'note'); });
+  }
+  // ② 片語／搭配：phrase 裡的介係詞（不在第一個字、取最後一個），在例句裡找「前一個字＋介係詞」
+  const phrase = (ph, list) => {
+    const t = String(ph || '').trim().split(/\s+/); if (t.length < 2 || t.length > 6 || t.some(w => /^(someone|something|sth|sb|one's|someone's|\.\.\.|…)$/i.test(w) || /[\/()]/.test(w))) return;
+    let pi = -1; t.forEach((w, i) => { if (i > 0 && QZP_SET.has(w.toLowerCase())) pi = i; }); if (pi < 1) return;
+    const ans = t[pi].toLowerCase(), prev = t[pi - 1].replace(/[^A-Za-z'-]/g, '').toLowerCase(); if (!prev || QZP_FUNC.has(prev)) return;
+    if (ans === 'to' && pi === t.length - 1) return; // be able to / willing to：多半是不定詞
+    const stem = qzRx(prev.length > 4 ? prev.slice(0, prev.length - 2) : prev), rx = new RegExp('\\b' + stem + "[A-Za-z]*\\s+(" + qzRx(ans) + ')\\b', 'i');
+    list.forEach(s => { const m = rx.exec(s.en); if (!m) return; const to = m.index + m[0].length, from = to - m[1].length; add(s.en, s.zh, from, to, 'phr'); });
+  };
+  if (toks.length > 1) phrase(text, sents);
+  qzArr(e.collocations).forEach(c => { if (c && c.phrase && c.example && c.example.en) phrase(c.phrase, [c.example]); });
+  return out.sort((a, b) => (a.src === 'note' ? 0 : 1) - (b.src === 'note' ? 0 : 1));
+}
+function qzPrep(x) {
+  const Q = [];
+  qzExtras(x).forEach(e => {
+    if (!e || !e.text || e.type === 'sentence') return;
+    const np = qzpNote(e.grammar_note), wk = qzKey(e.lemma || e.text);
+    qzpHits(e, np).slice(0, 3).forEach(h => {
+      const ds = qzpDs(h.ans, np); if (ds.length < 3) return;
+      const q = qzMake({ key: `${wk}|prep|${qzH(h.sent + '|' + h.from)}`, sec: 'vocab', kind: '介係詞', w: wk,
+        stem: qzStemCloze(qzBlankAt(h.sent, h.from, h.to), h.zh ? esc(h.zh) : ''), ans: h.ans, ds,
+        why: `<p><span class="text-slate-500">${esc(h.sent.slice(0, h.from))}</span><b>${esc(h.sent.slice(h.from, h.to))}</b><span class="text-slate-500">${esc(h.sent.slice(h.to))}</span></p>${h.zh ? `<p class="text-xs text-slate-400">${esc(h.zh)}</p>` : ''}<div class="mt-2">${qzWhyWord(e)}</div>` });
+      if (q) Q.push(q);
+    });
+  });
+  return Q;
+}
 
 /* ===== 🔤 單字 ===== */
 const QZ_POS = { 'n.': '名詞 n.', 'v.': '動詞 v.', 'adj.': '形容詞 adj.', 'adv.': '副詞 adv.' }; // 字族分類（fc）的詞性選項
@@ -802,7 +881,7 @@ function qzBuild(x) { // 本篇原有的題目不變；另外補上「詳解在�
   return Q.concat(add);
 }
 function qzBuildOf(x) {
-  const aid = idOf(x), Q = [].concat(qzVocab(x), qzListen(x), qzArtSent(x), qzCustom(x), qzDrill(x)), seen = new Map(), aw = new Set([...qzArtWords(x).values()].map(o => o.wk));
+  const aid = idOf(x), Q = [].concat(qzVocab(x), qzListen(x), qzArtSent(x), qzCustom(x), qzPrep(x), qzDrill(x)), seen = new Map(), aw = new Set([...qzArtWords(x).values()].map(o => o.wk));
   Q.filter(Boolean).forEach(q => { q.key = aid + '|' + q.key; q.aw = !!(q.w && aw.has(q.w)); q.scope = qzScopeOf(q); if (!seen.has(q.key)) seen.set(q.key, q); });
   return [...seen.values()];
 }
@@ -971,7 +1050,7 @@ const QZ_CATS = [
     ['多義', '這個句子裡的字是哪一個意思'], ['多義配對', '同一個字的幾句例句，配上各自的意思（互動題）'], ['衍生字', '同一字族的衍生字'],
     ['近義字', '哪一個字和題目的字意思最接近'], ['易混淆', '易混淆字，句子填空'],
     ['反義字', '哪一個字和題目的字意思相反'], ['相關字', '相關字，句子填空'],
-    ['字族分類', '把同一字族的字，依詞性分類（互動題）'], ['單字拼音', '聽發音、看詞性與中文，打出單字拼法'], ['同義改寫', '哪一句和題幹意思最接近（句子類詳解）']]],
+    ['字族分類', '把同一字族的字，依詞性分類（互動題）'], ['單字拼音', '聽發音、看詞性與中文，打出單字拼法'], ['同義改寫', '哪一句和題幹意思最接近（句子類詳解）'], ['介係詞', '句子挖空，選出正確的介係詞（abide ＿ the rules）']]],
   ['listen', '🎧', '聽力', [
     ['聽原文選字', '聽文章裡的一句話，選出這句有出現的單字'], ['聽詞形', '聽句子，選出句子裡用到的詞形'],
     ['聽音辨字', '聽單字，選出你聽到的拼法'], ['聽解釋選字', '聽英文解釋，選出它說的單字／片語'], ['聽搭配', '聽句子，選出句子裡用到的搭配']]],
@@ -1157,7 +1236,7 @@ const QZ_AI_TEXT = [
   '■ 接點：daily.js 的 qzEntry(x)（入口卡，位於「語音練習」下方）、render 的 V map 的 quiz、離開頁面時呼叫 qzStopAudio()；notes.js 的 dnUp 把 quiz 視為子頁（返回鍵）。',
   '■ 改檔注意：原檔是 CRLF 換行（notes.js 有 12 行是 LF），請保留原換行，不要整檔轉換；請直接回傳「完整檔案」供我覆蓋。介面為繁體中文、Tailwind、純前端靜態網站。',
   '■ 選項中文：答完題後，單字測驗每個英文選項下方顯示中文（qzOptZh；字典 qzZhDict 從 DATA 的 vocab／extra_vocab 的 text、forms、derived、family、similar、confusable、collocations 與例句自動收集，查不到就不顯示）。',
-  '■ ⚑ 回報這題（quiz.js 的 qzRepHtml／qzRepGo／qzReviseLines）：選擇題（mc）答完後，解析區和結果頁的錯題卡有「⚑ 題目有問題？」四個快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤），按下去開 notes.js 的 dnOpenReport 視窗（kind＝quiz），不另存一份：回報存在 S.reports，和「⚑ 回報彙整」同一份（有狀態、可匯出匯入）。snap＝{ q, opts, ans, sel, why, w（q.w，詳解字的 key）, key（題目鍵）, src（ai＝AI 補寫題、auto＝程式自動題）, kind }；ref＝AI 補寫題填 quiz_items.json 的 id，自動題填題目鍵。sv／sw／cm／fc 沒有回報鈕。詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫 qzReviseLines(C)，附上這個字現有的 AI 補寫題和還沒處理的題目回報；AI 若發現題目要修，另外輸出 w?d?_quiz.json（id 不變，json_merge.py「綜合測驗題」合併，同 id 覆蓋）。src＝auto 的回報要改程式或詳解資料，不是改 quiz_items.json。',
+  '■ ⚑ 回報這題（quiz.js 的 qzRepHtml／qzRepGo／qzReviseLines）：選擇題（mc）答完後，解析區和結果頁的錯題卡有「⚑ 題目有問題？」預設收合，點開有四個快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤）和一個自己輸入的欄位（其他問題），按下去開 notes.js 的 dnOpenReport 視窗（kind＝quiz），不另存一份：回報存在 S.reports，和「⚑ 回報彙整」同一份（有狀態、可匯出匯入）。snap＝{ q, opts, ans, sel, why, w（q.w，詳解字的 key）, key（題目鍵）, src（ai＝AI 補寫題、auto＝程式自動題）, kind }；ref＝AI 補寫題填 quiz_items.json 的 id，自動題填題目鍵。sv／sw／cm／fc 沒有回報鈕。詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫 qzReviseLines(C)，附上這個字現有的 AI 補寫題和還沒處理的題目回報；AI 若發現題目要修，另外輸出 w?d?_quiz.json（id 不變，json_merge.py「綜合測驗題」合併，同 id 覆蓋）。src＝auto 的回報要改程式或詳解資料，不是改 quiz_items.json。',
   '■ 給 AI 的資料：「📋 資料（給 AI）」頁的檔案清單有「題目回報」（qzFileData 的 reports：待處理的 kind＝quiz 回報）與 quiz_items.json；詳解頁回報視窗的「⬇ 這個字的測驗題」（qzWordQuizDl）下載這個字的 AI 補寫題＋待處理回報。',
   '■ 干擾選項規則：「英文解釋→單字」「中文→英文」（qzVocab 的 en／zh）的干擾選項優先取易混淆（confusable），不取 similar、family（它們放進英文解釋也說得通，會變成兩個答案；qzDistract 的 ban 參數）。易混淆的句子填空（cf|）也一樣：kind 含 meaning（義近）的易混淆字不當干擾選項，只留 sound／spell／root／antonym 等句意會明顯不通的字。',
   '■ 維護提醒（給接手的 AI）：每次更新綜合測驗後，請一併檢查本頁「資料（給 AI）」的內容是否還正確——這份說明（QZ_AI_TEXT）和「需要提供的檔案」清單（QZ_FILES）——有變動就在同一次修改裡更新，並在回覆中告訴我改了哪些，這樣下一位 AI 拿到的資料才不會過時。'
@@ -1528,11 +1607,11 @@ const qzRepAid = () => QZ.a || (QZ.x ? idOf(QZ.x) : '');
 const qzRepRef = q => { const m = /\|qi\|(.+)$/.exec(String(q.key)); return m ? m[1] : String(q.key); };
 const qzRepOpen = q => typeof dnReports === 'function' ? dnReports().find(r => r.kind === 'quiz' && r.qid === qzRepAid() && r.ref === qzRepRef(q) && (r.status === 'open' || r.status === 'fixing')) : null;
 const qzRepSnap = (q, picked) => ({ q: qzPlain(q.stem), opts: q.opts.map(o => String(o.t)), ans: q.ans, sel: picked == null ? null : picked, why: [qzPlain(q.why)], w: q.w || '', key: String(q.key), src: /\|qi\|/.test(String(q.key)) ? 'ai' : 'auto', kind: q.kind || '' });
-function qzRepGo(ri, code) { // ri＝結果頁第幾筆作答（null＝目前這一題）
+function qzRepGo(ri, code, txt) { // ri＝結果頁第幾筆作答（null＝目前這一題）
   const R = ri == null ? null : QZ.res[ri], q = R ? R.q : QZ.qs[QZ.i], picked = R ? R.i : QZ.picked;
   if (!q || qzIsX(q) || typeof dnOpenReport !== 'function') return;
   const o = q.opts, A = 'ABCD'[q.ans] + '. ' + o[q.ans].t, P = picked != null && picked !== q.ans && o[picked] ? 'ABCD'[picked] + '. ' + o[picked].t : '';
-  const hint = { multi: P ? `多個選項都對：我選的 ${P} 也說得通（和正解 ${A} 都成立）。` : `多個選項都對：除了正解 ${A}，還有別的選項也說得通（請補充是哪一個）：`, ans: `答案有誤：正解不該是 ${A}，應該是（請補充）：`, stem: '題幹不通順或有錯字：', why: '解析有誤：' }[code] || '';
+  const hint = { multi: P ? `多個選項都對：我選的 ${P} 也說得通（和正解 ${A} 都成立）。` : `多個選項都對：除了正解 ${A}，還有別的選項也說得通（請補充是哪一個）：`, ans: `答案有誤：正解不該是 ${A}，應該是（請補充）：`, stem: '題幹不通順或有錯字：', why: '解析有誤：', custom: '其他問題：' + (txt || '') }[code] || '';
   dnOpenReport(qzRepAid(), qzRepRef(q), 'quiz');
   if (DN.rp) { DN.rp.snap = qzRepSnap(q, picked); if (!DN.rp.note) DN.rp.note = hint; dnRpModal(); }
 }
@@ -1541,8 +1620,11 @@ function qzRepBar(q, ri) {
   if (!q || qzIsX(q) || typeof dnOpenReport !== 'function') return '';
   const open = qzRepOpen(q), c = 'text-[0.6875rem] rounded-lg px-2 py-1 border border-slate-300 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
   if (open) return `<p class="mt-3 text-xs text-slate-500">⚑ 這題已回報（${esc((typeof DRS !== 'undefined' && DRS[open.status]) || open.status)}）<button type="button" onclick="event.stopPropagation();dnEditReport('${open.id}')" class="${c} ml-1">看／編輯</button></p>`;
-  return `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-xs text-slate-500">⚑ 題目有問題？</span>${QZ_REP.map(([k, t]) => `<button type="button" onclick="event.stopPropagation();qzRepGo(${ri == null ? 'null' : ri},'${k}')" class="${c}">${t}</button>`).join('')}</div>`;
+  const id = 'qzrp-' + (ri == null ? 'cur' : ri), go = `qzRepCustom(${ri == null ? 'null' : ri},'${id}')`;
+  // 預設收合（<details>），要回報再點開：快速理由＋自己輸入的欄位（理由不一定在選項裡）
+  return `<details class="mt-3" onclick="event.stopPropagation()"><summary class="text-xs text-slate-500 cursor-pointer select-none">⚑ 題目有問題？（點開回報）</summary><div class="mt-2 flex flex-wrap items-center gap-1.5">${QZ_REP.map(([k, t]) => `<button type="button" onclick="event.stopPropagation();qzRepGo(${ri == null ? 'null' : ri},'${k}')" class="${c}">${t}</button>`).join('')}</div><div class="mt-2 flex items-center gap-1.5"><input id="${id}" type="text" autocomplete="off" enterkeyhint="send" placeholder="其他問題，自己輸入…" onkeydown="event.stopPropagation();if(event.key==='Enter'&&!event.isComposing){event.preventDefault();${go}}" class="flex-1 min-w-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-2 py-1 text-xs"><button type="button" onclick="event.stopPropagation();${go}" class="${c}">送出</button></div></details>`;
 }
+function qzRepCustom(ri, id) { const el = document.getElementById(id); qzRepGo(ri, 'custom', el ? el.value.trim() : ''); }
 function qzWordQuizDl() { // 詳解頁回報視窗的「⬇ 這個字的測驗題」：這個字的 AI 補寫題＋待處理回報，存成 JSON 附件
   const C = typeof dnReviseCtx === 'function' ? dnReviseCtx() : null; if (!C) return;
   const keys = new Set([qzKey(C.text), qzKey((C.ex && C.ex.lemma) || C.text)]), aid = idOf(C.s);

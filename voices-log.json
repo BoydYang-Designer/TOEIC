@@ -208222,6 +208222,51 @@
    "engine": "azure",
    "date": "2026-10-28 11:44"
   },
+  "audio/daily/vocab/valid_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:34",
+   "text": "The campaign was effective, but the discount code is no longer valid.",
+   "size": 41664
+  },
+  "audio/daily/vocab/valid_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:34",
+   "text": "The system rejected the order because the card number was invalid.",
+   "size": 39360
+  },
+  "audio/daily/vocab/valid_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:34",
+   "text": "Please confirm the validity of this contract before signing.",
+   "size": 34752
+  },
+  "audio/daily/vocab/valid_dx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:34",
+   "text": "We need to validate the data before sending the report.",
+   "size": 32448
+  },
+  "audio/daily/vocab/valid_dx4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:34",
+   "text": "Validation of the results will take two more days.",
+   "size": 28992
+  },
   "audio/daily/vocab/valid_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -212105,6 +212150,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 17:16"
+  },
+  "audio/daily/vocab/warranty_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:30",
+   "text": "The store sells a protection plan that covers accidental damage.",
+   "size": 38592
   },
   "audio/daily/vocab/wave_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -285101,6 +285155,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-11 13:13"
+  },
+  "audio/daily/words/protection-plan.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-17 15:30",
+   "text": "protection plan",
+   "size": 16320
   },
   "audio/daily/words/protection.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
