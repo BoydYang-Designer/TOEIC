@@ -321,13 +321,6 @@ function dnStems(w) { // 這個字可能的原形（含自己）
   if (w.length >= 5 && w.endsWith('ing')) base(w.slice(0, -3));
   if (w.length >= 5 && w.endsWith('ied')) add(w.slice(0, -3) + 'y');
   else if (w.length >= 4 && w.endsWith('ed')) base(w.slice(0, -2));
-  /* 衍生字（名詞化／形容詞／副詞）：preservation→preserve、postponement→postpone、reasonable→reason、quickly→quick。
-     只拿來比對「是不是同一個字族」，猜錯頂多多問一次，不會擋住入庫 */
-  if (w.length >= 8 && (w.endsWith('ation') || w.endsWith('ative'))) { const b = w.slice(0, -5); add(b); add(b + 'e'); add(b + 'ate'); } // preservation→preserv→preserve、donation→donate、alternative→alternate
-  if (w.length >= 7 && w.endsWith('ment')) add(w.slice(0, -4));                                       // postponement→postpone、payment→pay
-  if (w.length >= 7 && w.endsWith('iness')) add(w.slice(0, -5) + 'y'); else if (w.length >= 7 && w.endsWith('ness')) add(w.slice(0, -4)); // happiness→happy、darkness→dark
-  if (w.length >= 6 && w.endsWith('ily')) add(w.slice(0, -3) + 'y'); else if (w.length >= 7 && w.endsWith('ly')) add(w.slice(0, -2)); // easily→easy、quickly→quick
-  if (w.length >= 8 && /(able|ible)$/.test(w)) { const b = w.slice(0, -4); add(b); add(b + 'e'); }  // available→avail、reasonable→reason、usable→use
   if (w.length >= 6 && w.endsWith('ier')) add(w.slice(0, -3) + 'y');
   else if (w.length >= 6 && w.endsWith('er')) base(w.slice(0, -2));
   if (w.length >= 7 && w.endsWith('iest')) add(w.slice(0, -4) + 'y');
@@ -342,15 +335,13 @@ function dnRelated(text) { // 找「同一個字的另一種變化形」已入�
     const e = dnExtraOf(a).find(q => hit(q.text || q.word)); if (e) return { text: e.text || e.word, where: 'extra', qid: idOf(a) };
   }
   const m = dnMarks().find(q => dnArt(q.qid) && hit(q.text));
-  if (m) return { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) };
-  if (typeof nwList === 'function') { const n = nwList().find(q => q && q.text && !/\s/.test(String(q.text).trim()) && hit(q.text)); if (n) return { text: n.text, where: 'new' }; } // 🆕 新單字清單裡的字也算
-  return null;
+  return m ? { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) } : null;
 }
-const dnRelWhere = r => r.where === 'vocab' ? '是核心單字' : r.where === 'extra' ? '已有詳解' : r.where === 'new' ? '在新單字清單裡' : '已入庫';
-function dnRelAsk(text, what) { // 要入庫（或加入新單字）前：有變化形／衍生字已在庫就問一下；回傳 true＝照樣加入
+const dnRelWhere = r => r.where === 'vocab' ? '是核心單字' : r.where === 'extra' ? '已有詳解' : '已入庫';
+function dnRelAsk(text) { // 要入庫前：有變化形已在庫就問一下；回傳 true＝照樣入庫
   if (dnBanked(text)) return true;
   const r = dnRelated(text); if (!r) return true;
-  return confirm(`「${r.text}」${dnRelWhere(r)}，和「${text}」看起來是同一個字的變化形或衍生字。\n\n還要另外${what || '入庫'}「${text}」嗎？`);
+  return confirm(`「${r.text}」${dnRelWhere(r)}。\n\n還要另外入庫「${text}」嗎？`);
 }
 function dnBar() {
   let el = document.getElementById('dn-bar');
@@ -545,10 +536,11 @@ function dnAuRender() {
   const thead = '<thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead>';
   const orows = A.orph.map((r, i) => `<li class="flex flex-wrap items-center gap-2" id="dn-au-o${i}"><code class="text-xs break-all">${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}<span class="text-xs text-slate-500">${r.rec ? '錄 ' + esc(r.rec) : r.mtime ? '改 ' + fm(r.mtime) : ''} ${kb(r.size)}</span><button onclick="dnAuPlayFile('${esc(r.dir + r.name)}')" class="${dnSm}">▶</button>${r.old ? `<span class="basis-full text-xs">錄的文字：${esc(r.old)}</span>` : ''}<span class="basis-full text-[0.6875rem] text-amber-700 dark:text-amber-300">判斷理由：${esc(r.why || '')}</span></li>`).join('');
   const fb = (k, label) => `<button onclick="dnAuOnly('${k}')" class="${dnSm} ${A.only === k ? '!bg-indigo-600 !text-white' : ''}">${label}</button>`;
-  dnModal(`<div class="${card} w-full max-w-4xl p-4 md:p-5"><div class="flex items-center justify-between mb-2"><h2 class="font-bold">🔧 音檔修復 · ${esc(A.e)}</h2><button onclick="dnAuStop();dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
-    <p class="text-xs text-slate-500 mb-2 leading-relaxed">▶ 只播 mp3 本身（不會退回語音合成）。<span class="text-fuchsia-600 font-semibold">紫紅框</span>＝文稿改過、mp3 還是舊的。${A.hasLog ? '' : '（讀不到 voices-log.json，無法比對文字；用 file:// 開啟也讀不到。）'}</p>
+  const _dk = document.documentElement.classList.contains('dark'), _pd = window.matchMedia && matchMedia('(min-width:768px)').matches ? '1.25rem' : '1rem'; // 標題＋搜尋列固定在上方：用行內樣式，不依賴 Tailwind class
+  dnModal(`<div class="${card} w-full max-w-4xl p-4 md:p-5"><div style="position:sticky;top:0;z-index:10;margin:-0.5rem -${_pd} 0.5rem;padding:0.5rem ${_pd} 0.25rem;background:${_dk ? '#0f172a' : '#fff'};border-bottom:1px solid ${_dk ? '#334155' : '#e2e8f0'}"><div class="flex items-center justify-between mb-2"><h2 class="font-bold">🔧 音檔修復 · ${esc(A.e)}</h2><button onclick="dnAuStop();dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
     <div class="flex gap-2 mb-2"><input id="dn-au-q" value="${esc(A.q)}" placeholder="貼上文字或 mp3 檔名，跳到那一列（Enter＝下一筆）" class="${dnInp}" oninput="dnAuFind(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();dnAuFind(this.value,true)}"><button onclick="dnAuFind(document.getElementById('dn-au-q').value,true)" class="${dnSm} shrink-0">下一筆</button></div>
-    <p id="dn-au-msg" class="text-xs text-slate-500 mb-2"></p>
+    <p id="dn-au-msg" class="text-xs text-slate-500 mb-2"></p></div>
+    <p class="text-xs text-slate-500 mb-2 leading-relaxed">▶ 只播 mp3 本身（不會退回語音合成）。<span class="text-fuchsia-600 font-semibold">紫紅框</span>＝文稿改過、mp3 還是舊的。${A.hasLog ? '' : '（讀不到 voices-log.json，無法比對文字；用 file:// 開啟也讀不到。）'}</p>
     <div class="flex flex-wrap items-center gap-2 mb-2">${fb('', '全部（' + (A.slots.length + A.deep.length) + '）')}${fb('changed', '文字已更新（' + n('changed') + '）')}${fb('replaced', '已手動覆蓋（' + n('replaced') + '）')}${fb('miss', '沒有 mp3（' + n('miss') + '）')}${fb('norec', '無文字紀錄（' + n('norec') + '）')}
       <button onclick="dnAuPlayAll()" class="${dnSm}">▶ 依序播放</button><button onclick="dnAuStop()" class="${dnSm}">■ 停止</button><span class="text-xs text-slate-500">孤兒 ${A.orph.length}</span></div>
     <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="p-3 text-xs text-slate-400">這一類沒有項目。</td></tr>'}</tbody></table></div>
@@ -609,7 +601,6 @@ function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單
   if (!t || !/[A-Za-z]/.test(t) || /[\u4e00-\u9fff]/.test(t) || t.length > 80) { dnToast('新單字只收英文單字或短片語'); return; }
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
-  if (!dnRelAsk(t, '加入新單字')) return;
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); dnSelClear(); dnToast('已加入新單字（不綁週次）'); render();
@@ -1845,7 +1836,6 @@ function wsAddNw() {
   if (typeof nwList !== 'function') { dnToast('新單字模組沒載入'); return; }
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
-  if (!dnRelAsk(t, '加入新單字')) return;
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); WS.q = ''; WS_IDX = null; dnToast(`已加入新單字「${t}」（不綁週次）`); render();
