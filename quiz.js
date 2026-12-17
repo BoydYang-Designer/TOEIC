@@ -743,7 +743,34 @@ function qzFcCheck() {
   X.res = q.fw.every((f, i) => f.set.length === X.pick[i].length && f.set.every(p => X.pick[i].includes(p)));
   qzXFinish(q, X.res, q.fw.map((f, i) => `${f.w} ${keys.filter(k => X.pick[i].includes(k)).join('/')}`).join('；'), false);
 }
-function qzBuild(x) {
+/* 本篇的字（核心單字＋本篇入庫的單字／片語），但詳解放在「別處」的（TSL 字庫，或別週的文章）→ 回傳 [{ e: 詳解, src: 詳解所在的篇 }]，出題時當成本篇的詳解用。
+   來源一律是 dnExtraSrc 找到的那一篇（全題庫同一個字只有一份詳解，取最早的）。本篇自己有詳解的字不會出現在這裡。 */
+function qzBorrowed(x) {
+  if (typeof dnExtraSrc !== 'function' || typeof dnMarksOf !== 'function' || !x || isLib(x)) return [];
+  const has = new Set(qzExtras(x).map(e => qzKey((e && e.text) || ''))), out = [];
+  (x.vocab || []).map(v => v.word).concat(dnMarksOf(idOf(x)).filter(m => m.type !== 'sentence').map(m => m.text)).forEach(t => {
+    const k = qzKey(t || ''); if (!k || has.has(k)) return;
+    const src = dnExtraSrc(x, t), e = src && idOf(src) !== idOf(x) ? dnFindExtra(src, t) : null;
+    if (e && e.type !== 'sentence' && e.text) { has.add(k); has.add(qzKey(e.text)); out.push({ e, src }); }
+  });
+  return out;
+}
+const qzLibExtras = x => qzBorrowed(x).filter(o => isLib(o.src)).map(o => o.e); // 只要字庫來源的詳解（舊介面，保留）
+function qzBuild(x) { // 本篇原有的題目不變；另外補上「詳解在別處」的本篇字的題目
+  /* 來源是 TSL 字庫：成績記在本篇（鍵沿用本篇 id，和以前一樣，舊紀錄不動）。
+     來源是別週的文章：只借「詳解題」（不出原文題，因為原文句子屬於那一篇），鍵改用來源那篇的 id →
+     和在那一篇考同一題寫同一筆紀錄，成績共用（q.srcA 讓題目標「來自 w?d?」）。整回成績、「✓ 已通過」仍只記在本篇。 */
+  const bw = qzBorrowed(x), Q = qzBuildOf(x); if (!bw.length) return Q;
+  const srcOf = new Map(bw.map(o => [qzKey(o.e.lemma || o.e.text), o.src])), keys = new Set(Q.map(q => q.key)), own = new Set(Q.map(q => q.w)), pre = idOf(x) + '|';
+  const more = qzBuildOf(Object.assign({}, x, { extra_vocab: qzExtras(x).concat(bw.map(o => o.e)) })), add = [];
+  more.forEach(q => {
+    const src = srcOf.get(q.w); if (!src || own.has(q.w) || keys.has(q.key)) return;
+    if (!isLib(src)) { if (q.art) return; q.key = idOf(src) + '|' + q.key.slice(pre.length); q.srcA = idOf(src); }
+    add.push(q);
+  });
+  return Q.concat(add);
+}
+function qzBuildOf(x) {
   const aid = idOf(x), Q = [].concat(qzVocab(x), qzListen(x), qzArtSent(x), qzCustom(x), qzDrill(x)), seen = new Map(), aw = new Set([...qzArtWords(x).values()].map(o => o.wk));
   Q.filter(Boolean).forEach(q => { q.key = aid + '|' + q.key; q.aw = !!(q.w && aw.has(q.w)); q.scope = qzScopeOf(q); if (!seen.has(q.key)) seen.set(q.key, q); });
   return [...seen.values()];
@@ -764,7 +791,14 @@ const QZ_PR_PASS = 90;
 const qzPrOn = () => typeof prDetailPct === 'function';
 function qzPrWords(x) { // Map：字的 key（q.w）→ { pct, pl }
   const m = new Map(); if (!qzPrOn() || !x) return m;
-  try { wqWords(x).forEach(w => { const r = prDetailPct(idOf(x), null, w.text); if (r) m.set(w.key, r); }); } catch (e) {}
+  try {
+    wqWords(x).forEach(w => {
+      let r = prDetailPct(idOf(x), null, w.text);
+      const s = typeof dnExtraSrc === 'function' ? dnExtraSrc(x, w.text) : null; // 詳解在別篇的字：練習進度可能記在來源那篇 → 兩邊各取較高的
+      if (s && idOf(s) !== idOf(x)) { const r2 = prDetailPct(idOf(s), null, w.text); if (r2) r = r ? Object.assign({}, r, { pl: Math.max(r.pl, r2.pl), pct: Math.max(r.pct, r2.pct) }) : r2; }
+      if (r) m.set(w.key, r);
+    });
+  } catch (e) {}
   return m;
 }
 const qzPrPass = r => !!r && (!QZ.pr.l || r.pl >= QZ_PR_PASS) && (!QZ.pr.s || r.pct >= QZ_PR_PASS);
@@ -993,7 +1027,7 @@ function qzCatStart(kind) {
     for (const a of qzShuf(typeof DATA !== 'undefined' ? DATA : [])) {
       if (qs.length >= N) break; if (!a || !a.passage || isLib(a) || idOf(a) === idOf(ax)) continue;
       const p = qzBuild(a).filter(hit); if (!p.length) continue;
-      qzCatPick(p, N - qs.length, rm).forEach(q => { q.srcA = idOf(a); qs.push(q); });
+      qzCatPick(p, N - qs.length, rm).forEach(q => { if (!q.srcA) q.srcA = idOf(a); qs.push(q); });
     }
   }
   if (!qs.length) { dnToast('每一篇都沒有這種題型的題目'); return; }
@@ -1528,7 +1562,7 @@ const WQ = { order: null, n: 8, na: 10, min: 3, cache: new Map(), f: 'all', lim:
 function wqKey(e) { return qzKey(e.lemma || e.text); } // 與 quiz.js qzVocab 的 wk 相同
 
 function wqGroups(x) { // 這一篇的題池依字分組（有快取；詳解資料或 AI 補寫題變了就重建）
-  const aid = idOf(x), sig = aid + '|' + (typeof QZ_ITEMS !== 'undefined' ? QZ_ITEMS.length : 0) + '|' + qzExtras(x).length + '|' + (x.vocab || []).length;
+  const aid = idOf(x), sig = aid + '|' + (typeof QZ_ITEMS !== 'undefined' ? QZ_ITEMS.length : 0) + '|' + qzExtras(x).length + '|' + (x.vocab || []).length + '|' + qzBorrowed(x).map(o => qzKey(o.e.text) + '@' + idOf(o.src)).join(',');
   const c = WQ.cache.get(aid); if (c && c.sig === sig) return c.g;
   const g = new Map();
   try { qzBuild(x).forEach(q => { if (!q.w) return; if (!g.has(q.w)) g.set(q.w, []); g.get(q.w).push(q); }); } catch (e) { console.error('wordquiz', e); }
@@ -1539,7 +1573,7 @@ const wqUsable = q => !(qzIsSpeak(q) && qzNoMic()) && !(QZ.nosnd && (qzIsSpeak(q
 function wqWords(x) { // 本篇的字／片語（順序：核心單字，再接 extra_vocab）→ [{ key, text, det }]；key＝題庫的 q.w，det＝開詳解用的 cur.det
   const V = x.vocab || [], vk = new Set(V.map(v => qzKey(v.word))), out = [], seen = new Set();
   const add = (key, text, det) => { if (!key || seen.has(key)) return; seen.add(key); out.push({ key, text, det }); };
-  V.forEach((v, i) => { const k = qzKey(v.word), ex = qzExtras(x).find(e => e && e.type !== 'sentence' && qzKey(e.text) === k); add(qzKey(ex ? (ex.lemma || ex.text) : v.word), v.word, { kind: 'vocab', i }); });
+  V.forEach((v, i) => { const k = qzKey(v.word), ex = qzExtras(x).find(e => e && e.type !== 'sentence' && qzKey(e.text) === k) || (typeof dnFindExtraAny === 'function' ? [dnFindExtraAny(x, v.word)].find(e => e && e.type !== 'sentence') : null); add(qzKey(ex ? (ex.lemma || ex.text) : v.word), v.word, { kind: 'vocab', i }); });
   qzExtras(x).forEach(e => { if (!e || e.type === 'sentence' || !e.text || vk.has(qzKey(e.text))) return; add(qzKey(e.lemma || e.text), e.text, { kind: 'extra', text: e.text }); });
   if (typeof dnMarksOf === 'function' && typeof dnExtraSrc === 'function') dnMarksOf(idOf(x)).forEach(m => { // 本篇入庫、但詳解寫在別篇的字（例如 W1D1 的 revised → W2D4）
     if (m.type === 'sentence') return;

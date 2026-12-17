@@ -1,0 +1,126 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "grit",
+      "type": "word",
+      "cefr": "C1",
+      "ipa": "/ɡrɪt/",
+      "pos": "n.",
+      "zh": "毅力、勇氣；沙礫、碎石",
+      "en": "strong courage and the will to keep going, or very small pieces of stone or sand",
+      "en_zh": "強大的勇氣與堅持下去的意志，或非常細小的石塊或沙粒",
+      "note": "在商務情境常用來稱讚人在困難中不放棄的毅力，如 show grit、grit and determination。另一個意思是路上或機器裡的細沙碎石，常見於天氣與設備的說明。",
+      "grammar_note": "grit 表示「毅力」時是不可數名詞，不加 a，也不加 s：\n✓ She showed real grit during the project.\n✗ She showed a grit during the project.\n\ngrit one's teeth 的所有格要和主詞一致：\n✓ He gritted his teeth and finished the report.\n✗ He gritted the teeth and finished the report.（要用 his，和主詞 he 一致）",
+      "forms": [
+        { "w": "grits", "label": "第三人稱單數", "pos": "v.", "zh": "撒砂；咬緊（牙關）", "ipa": "/ɡrɪts/", "example": { "en": "The city grits the main roads before every snowstorm.", "zh": "每次暴風雪前，市政府都會在主要道路上撒砂。" } },
+        { "w": "gritted", "label": "過去式／過去分詞", "pos": "v.", "zh": "咬緊（牙關）；撒了砂", "ipa": "/ˈɡrɪtɪd/", "example": { "en": "She gritted her teeth and finished the long meeting.", "zh": "她咬緊牙關，撐完了那場冗長的會議。" } },
+        { "w": "gritting", "label": "現在分詞", "pos": "v.", "zh": "咬緊（牙關）；撒砂", "ipa": "/ˈɡrɪtɪŋ/", "example": { "en": "Gritting his teeth, he answered the angry client's call.", "zh": "他咬緊牙關，接起了那位憤怒客戶的電話。" } }
+      ],
+      "collocations": [
+        { "phrase": "show grit", "cefr": "C1", "zh": "展現毅力【口語・商業】", "example": { "en": "The new manager showed real grit during the crisis.", "zh": "新任經理在危機期間展現了真正的毅力。" } },
+        { "phrase": "grit and determination", "cefr": "C1", "zh": "毅力與決心【正式・商業】", "example": { "en": "With grit and determination, the team met every deadline.", "zh": "憑著毅力與決心，團隊趕上了每個截止日。" } },
+        { "phrase": "sheer grit", "cefr": "C1", "zh": "全憑毅力【口語】", "example": { "en": "The small firm survived on sheer grit alone.", "zh": "這家小公司全憑毅力才撐了下來。" } },
+        { "phrase": "grit one's teeth", "cefr": "C1", "zh": "咬緊牙關忍耐【口語・非直覺：字面是「把牙齒磨在一起」，實際是忍著不適或不滿繼續做下去】", "example": { "en": "I gritted my teeth and smiled at the rude customer.", "zh": "我咬緊牙關，對那位無禮的顧客微笑。" } },
+        { "phrase": "true grit", "cefr": "C1", "zh": "真正的毅力、堅韌不拔【口語】", "example": { "en": "Starting a business alone takes true grit.", "zh": "獨自創業需要真正的毅力。" } },
+        { "phrase": "grit the roads", "cefr": "C1", "zh": "在道路上撒砂防滑【口語・非直覺：grit 在此是動詞，指撒砂防滑，不是「毅力」】", "example": { "en": "Crews will grit the roads before the morning rush hour.", "zh": "工作人員會在早上尖峰時間前，在道路上撒砂。" } }
+      ],
+      "examples": [
+        { "tag": "團隊管理", "en": "Our sales team has the grit to win tough deals.", "zh": "我們的業務團隊有毅力去拿下困難的案子。" },
+        { "tag": "人資面試", "en": "We want someone with talent and a lot of grit.", "zh": "我們想找有才華又很有毅力的人。" },
+        { "tag": "設備維修", "en": "Grit in the machine caused the production delay.", "zh": "機器裡的細砂造成了生產延誤。" },
+        { "tag": "天氣通知", "en": "Please drive slowly because there is grit on the road.", "zh": "路上有砂礫，請慢速駕駛。" }
+      ],
+      "confusable": [
+        { "word": "great", "ipa": "/ɡreɪt/", "cefr": "A1", "diff": "great 是形容詞，意思是很棒的、很大的；grit 是名詞，指毅力或砂礫。兩字開頭相同、拼法相近。", "zh": "很棒的、偉大的", "kind": ["spell", "sound"], "usage": "great 是形容詞，放在名詞前；grit 是名詞，不能直接修飾名詞。", "example": { "en": "That was a great presentation, and she showed grit.", "zh": "那場簡報很棒，而且她展現了毅力。" } },
+        { "word": "grid", "ipa": "/ɡrɪd/", "cefr": "B2", "diff": "grid 是方格或電網；grit 是砂礫或毅力，兩字只差最後一個字母，發音也很接近。", "zh": "方格、電力網", "kind": ["spell", "sound"], "example": { "en": "The power grid failed during the storm last night.", "zh": "昨晚暴風雨期間，電力網故障了。" } }
+      ],
+      "similar": [
+        { "word": "determination", "ipa": "/dɪˌtɜːrməˈneɪʃn/", "cefr": "B2", "diff": "determination 是決心，強調下定決心要完成；grit 更強調在困難中仍然撐下去的毅力。", "zh": "決心", "example": { "en": "Her determination helped us win the new contract.", "zh": "她的決心幫助我們贏得了新合約。" } },
+        { "word": "perseverance", "ipa": "/ˌpɜːrsəˈvɪrəns/", "cefr": "C1", "diff": "perseverance 較正式，強調長期持續努力；grit 較口語，帶有勇氣與韌性的感覺。", "zh": "毅力、不屈不撓", "example": { "en": "Perseverance is the key to long-term business success.", "zh": "毅力是長期事業成功的關鍵。" } }
+      ],
+      "family": [
+        { "w": "determination", "cefr": "B2", "pos": "n.", "zh": "決心", "ipa": "/dɪˌtɜːrməˈneɪʃn/", "example": { "en": "We admire her determination to finish the training.", "zh": "我們佩服她完成訓練的決心。" } },
+        { "w": "persistence", "cefr": "B2+", "pos": "n.", "zh": "堅持", "ipa": "/pərˈsɪstəns/", "example": { "en": "His persistence finally convinced the client to sign.", "zh": "他的堅持終於說服客戶簽約。" } },
+        { "w": "courage", "cefr": "B1+", "pos": "n.", "zh": "勇氣", "ipa": "/ˈkɜːrɪdʒ/", "example": { "en": "It takes courage to admit a mistake at work.", "zh": "在工作中承認錯誤需要勇氣。" } },
+        { "w": "resilience", "cefr": "C1", "pos": "n.", "zh": "復原力、韌性", "ipa": "/rɪˈzɪliəns/", "example": { "en": "The company showed resilience after losing its biggest client.", "zh": "這家公司在失去最大客戶後展現了韌性。" } }
+      ],
+      "derived": [
+        { "w": "gritty", "cefr": "C1", "pos": "adj.", "zh": "有砂礫的；堅毅的", "ipa": "/ˈɡrɪti/", "link": "grit + -y，有很多砂礫的，像 sandy、dusty；也可引申為「堅毅的」", "example": { "en": "The report gives a gritty picture of the factory's problems.", "zh": "這份報告毫不修飾地描繪了工廠的問題。" } }
+      ],
+      "pos_uses": [
+        { "pos": "n.", "ipa": "/ɡrɪt/", "zh": "毅力；砂礫", "en": "strong courage and will, or tiny pieces of stone or sand", "en_zh": "強大的勇氣與意志，或細小的石塊或沙粒", "example": { "en": "Years of hard work built her grit.", "zh": "多年的辛勤工作培養了她的毅力。" } },
+        { "pos": "v.", "ipa": "/ɡrɪt/", "zh": "咬緊（牙關）；撒砂", "en": "to press your teeth together hard, or to spread small stones or sand on a road", "en_zh": "用力把牙齒咬緊，或在路面上撒小石塊或沙", "example": { "en": "Workers grit the parking lot after every snowfall.", "zh": "每次下雪後，工人都會在停車場撒砂。" } }
+      ],
+      "senses": [
+        { "pos": "n.", "ipa": "/ɡrɪt/", "zh": "毅力、勇氣", "en": "strong courage and the will to keep trying when things are hard", "en_zh": "在困難時仍繼續努力的強大勇氣與意志", "example": { "en": "It takes grit to run a business through a recession.", "zh": "在經濟衰退中經營一家公司需要毅力。" } },
+        { "pos": "n.", "ipa": "/ɡrɪt/", "zh": "沙礫、碎石", "en": "very small pieces of stone or sand", "en_zh": "非常細小的石塊或沙粒", "distinguish": "和 road、machine、dust 等實物名詞一起出現時，指沙礫。", "example": { "en": "Grit in the filter can damage the whole system.", "zh": "濾網裡的砂礫會損壞整個系統。" } }
+      ]
+    },
+    {
+      "text": "credit",
+      "type": "word",
+      "cefr": "B1",
+      "ipa": "/ˈkredɪt/",
+      "pos": "n.",
+      "zh": "信用、賒帳；功勞、讚賞；（課程的）學分",
+      "en": "a way of buying now and paying later, or praise for something good that you did, or a point you earn for finishing a course",
+      "en_zh": "先買東西、之後再付款的方式，或因為做了好事而得到的稱讚，或完成課程所得到的學分",
+      "note": "在多益商務情境中最常見的是「信用、賒帳」（on credit、credit card、credit limit）與「功勞」（give credit to、take credit for）。付款與帳務文件裡也常看到 credit 當動詞，表示把款項記入帳戶。",
+      "grammar_note": "credit 當動詞時有兩種句型，受詞位置不同：\n✓ credit A with B（把 B 的功勞歸給 A）\n✓ credit B to A（把 B 歸功於 A）\n✗ credit A for B 在正式寫作中較不常用；較自然的是 give A credit for B\n\ntake credit for 後面接名詞或 V-ing，不接原形動詞：\n✓ He took credit for finishing the project.\n✗ He took credit for finish the project.（介系詞 for 後面要用 V-ing）\n\ncredit 表示「信用、賒帳」時是不可數名詞，前面不加 a：\n✓ We bought the equipment on credit.\n✗ We bought the equipment on a credit.",
+      "forms": [
+        { "w": "credits", "label": "複數／第三人稱單數", "pos": "n.", "zh": "學分；（影片等的）工作人員名單", "ipa": "/ˈkredɪts/", "example": { "en": "She needs ten more credits to finish her degree.", "zh": "她還需要再修十個學分才能完成學位。" } },
+        { "w": "credited", "label": "過去式／過去分詞", "pos": "v.", "zh": "將款項記入；歸功於", "ipa": "/ˈkredɪtɪd/", "example": { "en": "The bank credited the refund to my account yesterday.", "zh": "銀行昨天把退款記入了我的帳戶。" } },
+        { "w": "crediting", "label": "現在分詞", "pos": "v.", "zh": "將款項記入；歸功於", "ipa": "/ˈkredɪtɪŋ/", "example": { "en": "We are crediting your account with the full amount.", "zh": "我們正把全額款項記入你的帳戶。" } }
+      ],
+      "collocations": [
+        { "phrase": "on credit", "cefr": "B1", "zh": "賒帳、以信用購買【商業】", "example": { "en": "Many small shops sell goods to regular clients on credit.", "zh": "許多小店會讓老客戶賒帳購買商品。" } },
+        { "phrase": "credit card", "cefr": "A2", "zh": "信用卡【口語・商業】", "example": { "en": "Do you accept payment by credit card?", "zh": "你們接受信用卡付款嗎？" } },
+        { "phrase": "line of credit", "cefr": "B2", "zh": "信用額度、融資額度【正式・商業】", "example": { "en": "The bank offered us a line of credit.", "zh": "銀行提供了我們一筆融資額度。" } },
+        { "phrase": "credit limit", "cefr": "B1+", "zh": "信用額度上限【商業】", "example": { "en": "Your credit limit will increase next month.", "zh": "你的信用額度上限下個月會提高。" } },
+        { "phrase": "credit history", "cefr": "B2", "zh": "信用紀錄【正式・商業】", "example": { "en": "A good credit history helps you get a loan.", "zh": "良好的信用紀錄有助於你申請貸款。" } },
+        { "phrase": "give credit to", "cefr": "B1+", "zh": "把功勞歸給（某人）【正式・商業】", "example": { "en": "We should give credit to the whole design team.", "zh": "我們應該把功勞歸給整個設計團隊。" } },
+        { "phrase": "take credit for", "cefr": "B2", "zh": "把功勞攬在自己身上【口語・商業】", "example": { "en": "He often takes credit for other people's work.", "zh": "他常把別人的工作成果攬為自己的功勞。" } },
+        { "phrase": "store credit", "cefr": "B1+", "zh": "商店儲值金、退貨抵用金【口語・商業】", "example": { "en": "The shop gave me store credit instead of a refund.", "zh": "商店給了我抵用金，而不是退款。" } },
+        { "phrase": "to your credit", "cefr": "B2+", "zh": "值得稱讚的是（你）【口語・非直覺：to your credit 不是「對你的信用」，而是「這點應該給你肯定」】", "example": { "en": "To your credit, you admitted the mistake right away.", "zh": "值得稱讚的是，你立刻承認了錯誤。" } },
+        { "phrase": "credit where credit is due", "cefr": "B2+", "zh": "該肯定的就要肯定【口語・非直覺：重複 credit，是在提醒別忘了給有功的人應有的稱讚】", "example": { "en": "Credit where credit is due: Ana saved this project.", "zh": "該肯定的就要肯定：安娜救了這個專案。" } }
+      ],
+      "examples": [
+        { "tag": "付款", "en": "You can buy the furniture now and pay on credit.", "zh": "你可以現在買家具，以賒帳方式付款。" },
+        { "tag": "會議", "en": "The manager gave the whole team credit for the sales growth.", "zh": "經理把業績成長的功勞歸給整個團隊。" },
+        { "tag": "電子郵件", "en": "We will credit the full amount to your account today.", "zh": "我們今天會把全額款項退入你的帳戶。" },
+        { "tag": "教育訓練", "en": "This course is worth three credits at the local college.", "zh": "這門課在當地學院算三個學分。" },
+        { "tag": "客服", "en": "Your account now shows a credit of fifty dollars.", "zh": "你的帳戶現在顯示有五十美元的貸方餘額。" }
+      ],
+      "confusable": [
+        { "word": "debit", "ipa": "/ˈdebɪt/", "cefr": "B2", "diff": "debit 是從帳戶扣款（借方），credit 是把款項記入帳戶（貸方），兩者意思相反，常成對出現。", "zh": "借方、扣款", "kind": ["antonym", "spell"], "example": { "en": "The bank will debit the fee from your account.", "zh": "銀行會從你的帳戶扣除這筆費用。" } },
+        { "word": "credible", "ipa": "/ˈkredəbl/", "cefr": "B2+", "diff": "credible 是形容詞，意思是可信的；credit 是名詞或動詞，指信用或功勞。兩字同字根（相信），拼法也很像。", "zh": "可信的", "kind": ["root", "spell", "sound"], "usage": "credible 是形容詞，用來形容資料、人或理由；credit 不能這樣用。", "example": { "en": "The report gives a credible reason for the delay.", "zh": "這份報告為延誤提出了可信的理由。" } },
+        { "word": "credential", "ipa": "/krɪˈdenʃl/", "cefr": "C1", "diff": "credential 是資格證明或證書；credit 是信用或功勞，兩字同字根，拼法相近。", "zh": "資格證明", "kind": ["root", "spell"], "example": { "en": "Please show your credentials at the security desk.", "zh": "請在保全櫃檯出示你的資格證明。" } }
+      ],
+      "similar": [
+        { "word": "recognition", "ipa": "/ˌrekɪɡˈnɪʃn/", "cefr": "B2", "diff": "recognition 是公開的肯定與表揚，語氣較正式；credit 表示「功勞歸屬」，更口語。", "zh": "肯定、表揚", "example": { "en": "She received recognition for her excellent customer service.", "zh": "她因為優秀的客戶服務而受到表揚。" } },
+        { "word": "praise", "ipa": "/preɪz/", "cefr": "B1+", "diff": "praise 是口頭或書面的稱讚；credit 指把成果算在某人名下，不一定有說稱讚的話。", "zh": "稱讚", "example": { "en": "The client had only praise for our fast delivery.", "zh": "客戶對我們快速的交貨只有讚美。" } }
+      ],
+      "family": [
+        { "w": "debit", "cefr": "B2", "pos": "n.", "zh": "借方、扣款", "ipa": "/ˈdebɪt/", "example": { "en": "The debit appeared on my statement this morning.", "zh": "這筆扣款今天早上出現在我的對帳單上。" } },
+        { "w": "loan", "cefr": "B1", "pos": "n.", "zh": "貸款", "ipa": "/loʊn/", "example": { "en": "The bank approved a small loan for our shop.", "zh": "銀行核准了我們店的一筆小額貸款。" } },
+        { "w": "refund", "cefr": "B1", "pos": "n.", "zh": "退款", "ipa": "/ˈriːfʌnd/", "example": { "en": "You can ask for a full refund within thirty days.", "zh": "你可以在三十天內要求全額退款。" } }
+      ],
+      "derived": [
+        { "w": "creditor", "cefr": "B2+", "pos": "n.", "zh": "債權人", "ipa": "/ˈkredɪtər/", "link": "credit + -or，借錢給別人的人，像 actor、visitor", "example": { "en": "The company must pay its creditors by the end of June.", "zh": "這家公司必須在六月底前付款給債權人。" } },
+        { "w": "creditable", "cefr": "C1", "pos": "adj.", "zh": "值得稱讚的", "ipa": "/ˈkredɪtəbl/", "link": "credit + -able，值得被給予功勞的，像 reliable、acceptable", "example": { "en": "The team made a creditable effort despite the delay.", "zh": "儘管有延誤，團隊仍付出了值得稱讚的努力。" } },
+        { "w": "discredit", "cefr": "C1", "pos": "v.", "zh": "使失去信譽、抹黑", "ipa": "/dɪsˈkredɪt/", "link": "dis-（相反）+ credit（信用），讓人失去信用，像 disagree、dislike", "example": { "en": "False rumors may discredit our new product.", "zh": "不實的謠言可能使我們的新產品失去信譽。" } }
+      ],
+      "pos_uses": [
+        { "pos": "n.", "ipa": "/ˈkredɪt/", "zh": "信用、賒帳；功勞", "en": "a way to pay later, or praise for something you did", "en_zh": "先買東西、之後再付款的方式，或因你所做之事而得到的稱讚", "example": { "en": "We offer thirty days of credit to regular buyers.", "zh": "我們給老客戶三十天的賒帳期。" } },
+        { "pos": "v.", "ipa": "/ˈkredɪt/", "zh": "將款項記入（帳戶）；將功勞歸給", "en": "to put money into an account, or to say that someone did something good", "en_zh": "把錢存入帳戶，或說某人做了一件好事", "example": { "en": "The bank will credit your account within two days.", "zh": "銀行會在兩天內把款項記入你的帳戶。" } }
+      ],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈkredɪt/", "zh": "信用、賒帳", "en": "a way of buying something now and paying for it later", "en_zh": "現在先買東西、之後再付款的方式", "example": { "en": "Customers may buy the machines on credit.", "zh": "客戶可以用賒帳的方式購買這些機器。" } },
+        { "pos": "n.", "ipa": "/ˈkredɪt/", "zh": "功勞、讚賞", "en": "praise or thanks for something good that someone did", "en_zh": "因為某人做了好事而給的稱讚或感謝", "distinguish": "和 give、take、deserve 等動詞一起出現時，通常指功勞。", "example": { "en": "Ms. Park deserves credit for the successful launch.", "zh": "朴小姐應該為這次成功的上市獲得肯定。" } },
+        { "pos": "n.", "ipa": "/ˈkredɪt/", "zh": "（課程的）學分", "en": "a point that you earn when you finish a course", "en_zh": "完成一門課程時所得到的一個單位", "distinguish": "和 course、college、degree 等字一起出現時，指學分。", "example": { "en": "Employees can earn credit by attending this workshop.", "zh": "員工參加這場工作坊可以獲得學分。" } }
+      ]
+    }
+  ]
+}
