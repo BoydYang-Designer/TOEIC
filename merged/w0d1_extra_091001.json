@@ -1,0 +1,358 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "adit",
+      "type": "word",
+      "cefr": "C2",
+      "ipa": "/ˈædɪt/",
+      "pos": "n.",
+      "zh": "（礦坑的）水平入口、平巷",
+      "en": "a flat tunnel that people use to enter a mine",
+      "en_zh": "人們用來進入礦坑的水平隧道",
+      "note": "這是採礦與工程領域的專業字，多益商務情境很少見，主要出現在礦業、能源或工地報告。容易和 audit（查帳）、edit（編輯）搞混。",
+      "forms": [
+        { "w": "adits", "label": "複數", "pos": "n.", "zh": "水平入口（複數）", "ipa": "/ˈædɪts/", "example": { "en": "The engineers inspected both adits before the mine reopened.", "zh": "礦坑重新開放前，工程師檢查了兩個水平入口。" } }
+      ],
+      "collocations": [
+        { "phrase": "enter the adit", "cefr": "C2", "zh": "進入平巷入口【正式】", "example": { "en": "Workers must wear helmets before they enter the adit.", "zh": "工人進入平巷入口前必須戴安全帽。" } },
+        { "phrase": "seal an adit", "cefr": "C2", "zh": "封閉平巷【正式】", "example": { "en": "The company decided to seal the old adit for safety.", "zh": "公司為了安全決定封閉那條舊平巷。" } },
+        { "phrase": "drive an adit", "cefr": "C2", "zh": "開鑿平巷【正式・非直覺：drive 在此是「開鑿、掘進」，不是「開車」】", "example": { "en": "The team will drive a new adit into the hillside.", "zh": "團隊將在山坡上開鑿一條新的平巷。" } }
+      ],
+      "examples": [
+        { "tag": "工地報告", "en": "The main adit is about two hundred meters long.", "zh": "主要的平巷大約有兩百公尺長。" },
+        { "tag": "安全檢查", "en": "Safety officers checked the air quality at the adit.", "zh": "安全人員檢查了平巷入口的空氣品質。" },
+        { "tag": "專案會議", "en": "We need a permit before we reopen the adit.", "zh": "重新開放平巷之前，我們需要許可證。" }
+      ],
+      "confusable": [
+        { "word": "audit", "ipa": "/ˈɔːdɪt/", "cefr": "B2", "diff": "audit 是查帳、稽核，和礦坑完全無關；兩字只是拼法與發音有些接近。", "zh": "查帳、稽核", "kind": ["spell", "sound"], "usage": "audit 可當名詞或動詞；adit 只有名詞。", "example": { "en": "The auditor will review our accounts next week.", "zh": "稽核人員下週會審查我們的帳目。" } },
+        { "word": "edit", "ipa": "/ˈedɪt/", "cefr": "B1", "diff": "edit 是編輯、修改文件；adit 是礦坑入口，只有第一個字母不同。", "zh": "編輯、修改", "kind": ["spell", "sound"], "example": { "en": "Please edit the report before you send it.", "zh": "請在寄出報告前先編輯修改。" } }
+      ],
+      "similar": [
+        { "word": "tunnel", "ipa": "/ˈtʌnl/", "cefr": "B1", "diff": "tunnel 指任何隧道，範圍很廣；adit 專指通往礦坑的水平入口。", "zh": "隧道", "example": { "en": "The new tunnel will shorten the trip to the port.", "zh": "新隧道會縮短前往港口的行程。" } },
+        { "word": "entrance", "ipa": "/ˈentrəns/", "cefr": "A2", "diff": "entrance 是一般的入口，用途很廣；adit 只用在礦坑。", "zh": "入口", "example": { "en": "Please meet me at the main entrance at nine.", "zh": "請九點在大門入口與我會合。" } }
+      ],
+      "family": [
+        { "w": "mine", "cefr": "B1", "pos": "n.", "zh": "礦坑、礦場", "ipa": "/maɪn/", "example": { "en": "The mine employs more than three hundred workers.", "zh": "這座礦場雇用了三百多名工人。" } },
+        { "w": "shaft", "cefr": "B2", "pos": "n.", "zh": "（垂直的）豎井", "ipa": "/ʃæft/", "example": { "en": "A lift carries workers down the shaft each morning.", "zh": "每天早上有升降機載工人下到豎井。" } },
+        { "w": "tunnel", "cefr": "B1", "pos": "n.", "zh": "隧道", "ipa": "/ˈtʌnl/", "example": { "en": "The tunnel connects the factory to the warehouse.", "zh": "這條隧道連接工廠與倉庫。" } }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "listing",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ˈlɪstɪŋ/",
+      "pos": "n.",
+      "zh": "清單、名錄；（網站上的）刊登項目；（股票的）上市",
+      "en": "a written list, or an item that is shown on a website or list, or the act of putting a company on a stock market",
+      "en_zh": "書面的清單，或登在網站或名單上的項目，或讓公司在股市掛牌的行為",
+      "note": "在多益常見於求才、房屋、商品網站的刊登資料，以及電話簿、節目表這類名錄。談到公司股票時，listing 則指「上市」。",
+      "forms": [
+        { "w": "listings", "label": "複數", "pos": "n.", "zh": "清單、刊登項目（複數）", "ipa": "/ˈlɪstɪŋz/", "example": { "en": "We checked all the job listings on the website.", "zh": "我們查看了網站上所有的求才刊登資料。" } }
+      ],
+      "collocations": [
+        { "phrase": "job listing", "cefr": "B1", "zh": "職缺刊登【商業】", "example": { "en": "The job listing closes at the end of this week.", "zh": "這則職缺刊登在本週結束時截止。" } },
+        { "phrase": "property listing", "cefr": "B2", "zh": "房屋刊登資料【商業】", "example": { "en": "Each property listing includes photos and a floor plan.", "zh": "每筆房屋刊登資料都附有照片和平面圖。" } },
+        { "phrase": "stock market listing", "cefr": "B2", "zh": "股票上市【正式・商業】", "example": { "en": "The firm plans a stock market listing next year.", "zh": "這家公司計畫明年股票上市。" } },
+        { "phrase": "TV listings", "cefr": "B1", "zh": "電視節目表【口語】", "example": { "en": "I checked the TV listings for tonight's news.", "zh": "我查了電視節目表看今晚的新聞。" } },
+        { "phrase": "update a listing", "cefr": "B1+", "zh": "更新刊登內容【商業】", "example": { "en": "Please update the listing with our new phone number.", "zh": "請在刊登內容中更新我們的新電話號碼。" } },
+        { "phrase": "listing price", "cefr": "B2", "zh": "（房屋等的）刊登售價【商業】", "example": { "en": "The listing price is lower than similar offices nearby.", "zh": "這個刊登售價比附近類似的辦公室低。" } }
+      ],
+      "examples": [
+        { "tag": "人資", "en": "Our job listing received over fifty applications this week.", "zh": "我們的職缺刊登本週收到了五十多份申請。" },
+        { "tag": "電子郵件", "en": "I attached a listing of all available office spaces.", "zh": "我附上了所有可租辦公室的清單。" },
+        { "tag": "不動產", "en": "The new listing has been online for only two days.", "zh": "這筆新的刊登資料才上線兩天。" },
+        { "tag": "財經", "en": "The listing of the company's shares starts on Monday.", "zh": "這家公司的股票上市從星期一開始。" }
+      ],
+      "confusable": [
+        { "word": "lasting", "ipa": "/ˈlæstɪŋ/", "cefr": "B2", "diff": "lasting 是形容詞，意思是持久的；listing 是名詞，意思是清單。拼法與發音只差一個母音。", "zh": "持久的", "kind": ["spell", "sound"], "usage": "lasting 放在名詞前，如 lasting effect；listing 本身就是名詞。", "example": { "en": "Good service leaves a lasting impression on clients.", "zh": "好的服務會讓客戶留下持久的印象。" } },
+        { "word": "listening", "ipa": "/ˈlɪsnɪŋ/", "cefr": "A2", "diff": "listening 是「聽」的動作，中間有 n；listing 是清單，兩字拼法相近。", "zh": "聆聽", "kind": ["spell", "sound"], "example": { "en": "Listening carefully helps you understand client needs.", "zh": "仔細聆聽能幫助你了解客戶的需求。" } }
+      ],
+      "similar": [
+        { "word": "list", "ipa": "/lɪst/", "cefr": "A2", "diff": "list 是最基本的「清單」，適用範圍最廣；listing 常指正式刊登的項目或整份名錄。", "zh": "清單", "example": { "en": "Please send me a list of today's meetings.", "zh": "請寄給我今天會議的清單。" } },
+        { "word": "directory", "ipa": "/dəˈrektəri/", "cefr": "B1+", "diff": "directory 是按類別整理的名錄，如電話簿、公司通訊錄；listing 可以只是其中的一筆。", "zh": "名錄、通訊錄", "example": { "en": "Her number is in the company directory.", "zh": "她的號碼在公司通訊錄裡。" } }
+      ],
+      "family": [
+        { "w": "catalog", "cefr": "B1", "pos": "n.", "zh": "商品目錄", "ipa": "/ˈkætəlɔːɡ/", "example": { "en": "The catalog shows every product in our new line.", "zh": "這本目錄列出我們新系列的所有產品。" } },
+        { "w": "directory", "cefr": "B1+", "pos": "n.", "zh": "名錄、通訊錄", "ipa": "/dəˈrektəri/", "example": { "en": "You can find his office in the staff directory.", "zh": "你可以在員工通訊錄找到他的辦公室。" } },
+        { "w": "inventory", "cefr": "B2", "pos": "n.", "zh": "庫存清單", "ipa": "/ˈɪnvəntɔːri/", "example": { "en": "We count the inventory at the end of each month.", "zh": "我們每個月底清點庫存。" } }
+      ],
+      "derived": [
+        { "w": "unlisted", "cefr": "B2", "pos": "adj.", "zh": "未列入名單的、未上市的", "ipa": "/ʌnˈlɪstɪd/", "link": "un-（不）+ listed（被列出的），沒有被列在名單上，像 unknown、unpaid", "example": { "en": "Her phone number is unlisted in the company directory.", "zh": "她的電話號碼沒有列在公司通訊錄裡。" } }
+      ],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈlɪstɪŋ/", "zh": "清單、名錄", "en": "a written list of names, items, or events", "en_zh": "寫出名稱、項目或活動的清單", "example": { "en": "The listing shows every train that leaves after noon.", "zh": "這份清單列出中午過後出發的所有火車班次。" } },
+        { "pos": "n.", "ipa": "/ˈlɪstɪŋ/", "zh": "（網站上的）刊登項目", "en": "an item that someone puts on a website to sell or advertise", "en_zh": "有人放上網站來銷售或宣傳的項目", "distinguish": "看到 job、property、product 等字時，通常是這個意思。", "example": { "en": "The apartment listing has already received twenty inquiries.", "zh": "那筆公寓刊登資料已經收到二十件詢問。" } },
+        { "pos": "n.", "ipa": "/ˈlɪstɪŋ/", "zh": "（股票的）上市", "en": "the act of putting a company's shares on a stock market", "en_zh": "讓公司股票在股票市場掛牌交易的行為", "distinguish": "和 stock、shares、exchange 等財經字一起出現時，指上市。", "example": { "en": "The listing will raise money for the new factory.", "zh": "這次上市會為新工廠籌到資金。" } }
+      ]
+    },
+    {
+      "text": "leaflet",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ˈliːflət/",
+      "pos": "n.",
+      "zh": "傳單、摺頁小冊子",
+      "en": "a small printed paper that gives information or advertises something",
+      "en_zh": "提供資訊或做宣傳的小張印刷紙",
+      "note": "多益常見於活動宣傳、產品說明與公共資訊，通常是免費發送或放在櫃檯供人取閱的一張或一小疊紙。",
+      "forms": [
+        { "w": "leaflets", "label": "複數", "pos": "n.", "zh": "傳單（複數）", "ipa": "/ˈliːfləts/", "example": { "en": "We printed five hundred leaflets for the grand opening.", "zh": "我們為開幕活動印了五百張傳單。" } }
+      ],
+      "collocations": [
+        { "phrase": "hand out leaflets", "cefr": "B1+", "zh": "發傳單【口語】", "example": { "en": "Two interns will hand out leaflets near the station.", "zh": "兩位實習生會在車站附近發傳單。" } },
+        { "phrase": "distribute leaflets", "cefr": "B2", "zh": "分發傳單【正式・商業】", "example": { "en": "The shop will distribute leaflets to nearby homes.", "zh": "這家店會把傳單分發給附近的住家。" } },
+        { "phrase": "information leaflet", "cefr": "B2", "zh": "資訊摺頁【商業】", "example": { "en": "An information leaflet comes with every product.", "zh": "每件產品都附有一份資訊摺頁。" } },
+        { "phrase": "leaflet campaign", "cefr": "B2", "zh": "傳單宣傳活動【商業】", "example": { "en": "The leaflet campaign increased visits to our new store.", "zh": "傳單宣傳活動讓我們新店的客流增加了。" } },
+        { "phrase": "pick up a leaflet", "cefr": "B1", "zh": "拿一份傳單【口語】", "example": { "en": "Visitors can pick up a leaflet at the front desk.", "zh": "訪客可以在櫃檯拿一份傳單。" } }
+      ],
+      "examples": [
+        { "tag": "行銷", "en": "The leaflet lists all the discounts for this month.", "zh": "這張傳單列出本月所有的折扣。" },
+        { "tag": "活動", "en": "Please put a leaflet on every chair before the talk.", "zh": "演講前請在每張椅子上放一張傳單。" },
+        { "tag": "客服", "en": "A leaflet at the counter explains our return policy.", "zh": "櫃檯上的一份傳單說明我們的退貨政策。" }
+      ],
+      "confusable": [
+        { "word": "leaf", "ipa": "/liːf/", "cefr": "A2", "diff": "leaf 是樹葉，也可指書的一張紙；leaflet 字根相同但指宣傳用的小張印刷品。", "zh": "葉子、（書的）一張紙", "kind": ["root", "spell"], "example": { "en": "Please leaf through the file and find the contract.", "zh": "請翻閱那份檔案，找出合約。" } },
+        { "word": "booklet", "ipa": "/ˈbʊklət/", "cefr": "B1", "diff": "booklet 是有數頁裝訂的小冊子；leaflet 通常只有一張或一張摺起來的紙。字尾 -let 相同，意思是「小的」。", "zh": "小冊子", "kind": ["spell", "meaning"], "example": { "en": "The booklet explains how to use the new software.", "zh": "這本小冊子說明如何使用新軟體。" } }
+      ],
+      "similar": [
+        { "word": "flyer", "ipa": "/ˈflaɪər/", "cefr": "B1+", "diff": "flyer 多指單張的宣傳廣告，語氣較口語；leaflet 也可用來放資訊說明。", "zh": "傳單", "example": { "en": "We posted a flyer about the sale on the door.", "zh": "我們把特賣的傳單貼在門上。" } },
+        { "word": "brochure", "ipa": "/broʊˈʃʊr/", "cefr": "B1+", "diff": "brochure 通常是印刷精美、摺好的多頁介紹，用來宣傳公司或產品；leaflet 較簡單。", "zh": "宣傳冊", "example": { "en": "Our travel brochure features five hotels in Taipei.", "zh": "我們的旅遊宣傳冊介紹了台北的五家飯店。" } },
+        { "word": "pamphlet", "ipa": "/ˈpæmflət/", "cefr": "B2", "diff": "pamphlet 是裝訂的薄冊，常討論一個主題；leaflet 多為單張或摺頁。", "zh": "小冊子", "example": { "en": "The pamphlet explains our health insurance plans.", "zh": "這本小冊子說明我們的健康保險方案。" } }
+      ],
+      "family": [
+        { "w": "brochure", "cefr": "B1+", "pos": "n.", "zh": "宣傳冊", "ipa": "/broʊˈʃʊr/", "example": { "en": "Please send me your latest product brochure.", "zh": "請寄給我你們最新的產品宣傳冊。" } },
+        { "w": "flyer", "cefr": "B1+", "pos": "n.", "zh": "傳單", "ipa": "/ˈflaɪər/", "example": { "en": "She designed the flyer for the job fair.", "zh": "她設計了就業博覽會的傳單。" } },
+        { "w": "booklet", "cefr": "B1", "pos": "n.", "zh": "小冊子", "ipa": "/ˈbʊklət/", "example": { "en": "New staff receive a booklet on company rules.", "zh": "新員工會拿到一本公司規定的小冊子。" } }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "category",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ˈkætəɡɔːri/",
+      "pos": "n.",
+      "zh": "類別、分類；（比賽、獎項的）組別",
+      "en": "a group of things that are alike in some way, or a group in a contest or award",
+      "en_zh": "因某種共通點而歸在一起的一組事物，或比賽、獎項中的一個組別",
+      "note": "多益常見於商品分類、報表欄位、網站選單，如 product category、expense category。後面常接 of 或用 in the ... category。",
+      "grammar_note": "category 是可數名詞，單數要加 a／the，複數是 categories（y 變 ies）：\n✓ Choose a category from the list.\n✗ Choose category from the list.（可數名詞單數前要有冠詞）\n\n「屬於某類別」用 in／under／fall into：\n✓ These items fall into three categories.\n✗ These items fall in three categorys.（複數要寫 categories）",
+      "forms": [
+        { "w": "categories", "label": "複數", "pos": "n.", "zh": "類別（複數）", "ipa": "/ˈkætəɡɔːriz/", "example": { "en": "We sort our expenses into five main categories.", "zh": "我們把支出分成五個主要類別。" } }
+      ],
+      "collocations": [
+        { "phrase": "product category", "cefr": "B1+", "zh": "產品類別【商業】", "example": { "en": "Which product category sold best last quarter?", "zh": "上一季哪個產品類別賣得最好？" } },
+        { "phrase": "fall into a category", "cefr": "B2", "zh": "歸入某類別【正式】", "example": { "en": "This request falls into the category of urgent issues.", "zh": "這項要求屬於緊急事項的類別。" } },
+        { "phrase": "broad category", "cefr": "B2", "zh": "大範圍的類別【正式】", "example": { "en": "Office supplies is a broad category in our budget.", "zh": "辦公用品是我們預算中範圍很廣的類別。" } },
+        { "phrase": "age category", "cefr": "B1+", "zh": "年齡組別【口語】", "example": { "en": "Please select your age category on the form.", "zh": "請在表格上選擇你的年齡組別。" } },
+        { "phrase": "category manager", "cefr": "B2", "zh": "品類經理（負責某類商品的人）【商業】", "example": { "en": "The category manager will review our new product line.", "zh": "品類經理會審查我們的新產品系列。" } },
+        { "phrase": "in a category of its own", "cefr": "B2+", "zh": "獨一無二、無可比擬【口語・非直覺：字面是「自成一類」，實際是「沒有其他東西可以相比」】", "example": { "en": "Her customer service is in a category of its own.", "zh": "她的客戶服務獨一無二、無人能比。" } }
+      ],
+      "examples": [
+        { "tag": "會計", "en": "Please list each cost under the correct category.", "zh": "請把每筆費用列在正確的類別下。" },
+        { "tag": "電子商務", "en": "You can filter the search results by category.", "zh": "你可以依類別篩選搜尋結果。" },
+        { "tag": "公司活動", "en": "She won an award in the sales category.", "zh": "她在業務組獲得了一個獎項。" },
+        { "tag": "報告", "en": "Complaints fall into three main categories this month.", "zh": "本月的客訴分為三個主要類別。" }
+      ],
+      "confusable": [
+        { "word": "catalog", "ipa": "/ˈkætəlɔːɡ/", "cefr": "B1", "diff": "catalog 是商品目錄這本冊子或清單；category 是分類的群組。兩字開頭與重音相同。", "zh": "商品目錄", "kind": ["spell", "sound"], "example": { "en": "The catalog is organized by product category.", "zh": "這本目錄依產品類別編排。" } },
+        { "word": "criteria", "ipa": "/kraɪˈtɪriə/", "cefr": "B2", "diff": "criteria 是判斷用的標準（criterion 的複數）；category 是分出來的類別。字形都以 cr-／cat- 開頭。", "zh": "標準、條件", "kind": ["spell"], "usage": "criteria 本身是複數，單數是 criterion；category 的複數才是 categories。", "example": { "en": "Our hiring criteria include two years of experience.", "zh": "我們的錄用標準包括兩年經驗。" } }
+      ],
+      "similar": [
+        { "word": "type", "ipa": "/taɪp/", "cefr": "A2", "diff": "type 是一般的「種類」，口語常用；category 是較正式、經過整理分出來的類別。", "zh": "種類", "example": { "en": "What type of payment do you prefer?", "zh": "你偏好哪種付款方式？" } },
+        { "word": "class", "ipa": "/klæs/", "cefr": "A2", "diff": "class 常指依品質或等級分出的級別；category 只是分組，不一定有高低。", "zh": "等級、類別", "example": { "en": "We booked tickets in business class.", "zh": "我們訂了商務艙的機票。" } },
+        { "word": "group", "ipa": "/ɡruːp/", "cefr": "A2", "diff": "group 是一群人或物；category 強調依共同特點歸成的類別。", "zh": "群組", "example": { "en": "Please split the files into two groups.", "zh": "請把檔案分成兩組。" } }
+      ],
+      "family": [
+        { "w": "type", "cefr": "A2", "pos": "n.", "zh": "種類", "ipa": "/taɪp/", "example": { "en": "This type of printer uses less ink.", "zh": "這種印表機用的墨水比較少。" } },
+        { "w": "section", "cefr": "B1", "pos": "n.", "zh": "部分、區塊", "ipa": "/ˈsekʃn/", "example": { "en": "The sports section is on the third floor.", "zh": "運動用品區在三樓。" } },
+        { "w": "classification", "cefr": "B2+", "pos": "n.", "zh": "分類", "ipa": "/ˌklæsəfɪˈkeɪʃn/", "example": { "en": "The classification of documents saves us time.", "zh": "文件分類讓我們節省時間。" } }
+      ],
+      "derived": [
+        { "w": "categorize", "cefr": "B2", "pos": "v.", "zh": "將…分類", "ipa": "/ˈkætəɡəraɪz/", "link": "category + -ize（使成為），把東西分到類別裡，像 organize、summarize", "example": { "en": "Please categorize these receipts by month.", "zh": "請把這些收據按月份分類。" } },
+        { "w": "categorization", "cefr": "B2+", "pos": "n.", "zh": "分類（的作法）", "ipa": "/ˌkætəɡərəˈzeɪʃn/", "link": "categorize + -ation，把「分類」變成名詞，像 organization、information", "example": { "en": "Better categorization makes the data easier to search.", "zh": "更好的分類讓資料更容易搜尋。" } },
+        { "w": "subcategory", "cefr": "B2", "pos": "n.", "zh": "子類別", "ipa": "/ˈsʌbˌkætəɡɔːri/", "link": "sub-（在下面）+ category，類別底下的小類，像 subway、subtitle", "example": { "en": "Each category has several subcategories in the menu.", "zh": "選單中每個類別都有幾個子類別。" } },
+        { "w": "uncategorized", "cefr": "C1", "pos": "adj.", "zh": "未分類的", "ipa": "/ʌnˈkætəɡəraɪzd/", "link": "un-（不）+ categorized（已分類），還沒被分類，像 unpaid、unfinished", "example": { "en": "Several uncategorized expenses remain in the report.", "zh": "報告中還留有幾筆未分類的支出。" } },
+        { "w": "categorical", "cefr": "C1", "pos": "adj.", "zh": "斷然的、絕對的", "ipa": "/ˌkætəˈɡɔːrɪkl/", "link": "category + -ical（形容詞字尾），字義由「分類明確」變成「毫不含糊」，像 logical、typical", "example": { "en": "The manager gave a categorical no to the plan.", "zh": "經理對這個計畫斷然說不。" } }
+      ],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈkætəɡɔːri/", "zh": "類別、分類", "en": "a group of people or things that share the same features", "en_zh": "具有相同特點的一群人或事物", "example": { "en": "Laptops belong to the electronics category on our site.", "zh": "筆記型電腦在我們網站上屬於電子產品類別。" } },
+        { "pos": "n.", "ipa": "/ˈkætəɡɔːri/", "zh": "（比賽、獎項的）組別", "en": "one of the groups in a contest or award", "en_zh": "比賽或獎項中的其中一組", "distinguish": "和 award、contest、winner 等字一起出現時，指組別。", "example": { "en": "Our team won first prize in the design category.", "zh": "我們的團隊在設計組獲得了第一名。" } }
+      ]
+    },
+    {
+      "text": "bring forward",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "提前（日期或時間）；提出（議題）",
+      "en": "to move an event to an earlier time, or to present an idea for people to discuss",
+      "en_zh": "把活動改到較早的時間，或提出想法供大家討論",
+      "note": "在多益商務情境中，最常用來把會議、截止日、付款日提前；另外也用在會議上提出建議或議題。語氣正式，電子郵件與公告都常見。",
+      "pattern": "bring + N + forward ／ bring forward + N",
+      "grammar_note": "bring forward 是可分開的片語動詞，受詞是名詞時，放在中間或後面都可以：\n✓ We will bring the meeting forward.\n✓ We will bring forward the meeting.\n\n受詞是代名詞（it、them）時，一定要放在中間：\n✓ We will bring it forward to Tuesday.\n✗ We will bring forward it to Tuesday.（代名詞不能放在 forward 後面）\n\n「提前到某時間」用 to，「提前多久」用 by：\n✓ bring the deadline forward to May 5\n✓ bring the deadline forward by two days",
+      "examples": [
+        { "tag": "會議", "en": "We need to bring the meeting forward to Tuesday.", "zh": "我們需要把會議提前到星期二。" },
+        { "tag": "電子郵件", "en": "Could you bring the delivery date forward by a week?", "zh": "你們可以把交貨日期提前一週嗎？" },
+        { "tag": "財務", "en": "The bank agreed to bring forward the payment.", "zh": "銀行同意把付款日期提前。" },
+        { "tag": "會議", "en": "Mr. Lee brought forward a new plan for the budget.", "zh": "李先生針對預算提出了一個新計畫。" }
+      ],
+      "similar": [
+        { "phrase": "move up", "cefr": "B1+", "diff": "move up 語氣較口語，美式英語更常用；bring forward 較正式，英式英語常見。", "zh": "提前", "example": { "en": "Can we move up the call to nine o'clock?", "zh": "我們可以把通話提前到九點嗎？" } },
+        { "word": "advance", "ipa": "/ədˈvæns/", "cefr": "B2", "diff": "advance 當動詞時也可表示「提前」，語氣更正式，常用於日期、付款，受詞直接接在後面。", "zh": "提前", "example": { "en": "The company advanced the launch date by two weeks.", "zh": "公司把上市日期提前了兩週。" } }
+      ],
+      "confusable": [
+        { "phrase": "put off", "cefr": "B1+", "diff": "put off 是延後；bring forward 是提前，兩者意思正好相反。", "zh": "延後", "kind": ["antonym"], "example": { "en": "We had to put off the meeting until Friday.", "zh": "我們不得不把會議延到星期五。" } },
+        { "phrase": "bring up", "cefr": "B1+", "diff": "bring up 是「提起話題」，沒有「提前」的意思；bring forward 在表示提出建議時較正式。", "zh": "提起（話題）", "kind": ["meaning"], "example": { "en": "She brought up the issue at the staff meeting.", "zh": "她在員工會議上提起了那個問題。" } },
+        { "phrase": "carry forward", "cefr": "B2+", "diff": "carry forward 是把金額或項目「結轉」到下期；bring forward 是把時間提前，用法不同。", "zh": "結轉", "kind": ["meaning", "spell"], "example": { "en": "We can carry forward unused leave to next year.", "zh": "未用完的假期可以結轉到明年。" } }
+      ]
+    },
+    {
+      "text": "shorthand",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈʃɔːrthænd/",
+      "pos": "n.",
+      "zh": "速記法；簡略的說法",
+      "en": "a fast way of writing that uses symbols, or a short way of saying something",
+      "en_zh": "用符號快速書寫的方法，或表達某件事的簡短說法",
+      "note": "傳統辦公室裡秘書用速記記錄會議；現代商務更常見的是「簡稱、代稱」的意思，如 X is shorthand for Y。",
+      "grammar_note": "shorthand 表示「速記」時是不可數名詞，前面不加 a，後面不加 s：\n✓ She took notes in shorthand.\n✗ She took notes in a shorthand.\n\n表示「簡稱」時常用 shorthand for + 名詞：\n✓ ASAP is shorthand for as soon as possible.\n✗ ASAP is shorthand of as soon as possible.（介系詞要用 for）",
+      "forms": [],
+      "collocations": [
+        { "phrase": "take shorthand", "cefr": "B2", "zh": "做速記【正式】", "example": { "en": "The secretary can take shorthand during long meetings.", "zh": "秘書可以在冗長的會議中做速記。" } },
+        { "phrase": "in shorthand", "cefr": "B2", "zh": "用速記（寫）【正式】", "example": { "en": "He wrote the client's request in shorthand.", "zh": "他用速記寫下客戶的要求。" } },
+        { "phrase": "shorthand for", "cefr": "B2", "zh": "是…的簡稱【口語・商業】", "example": { "en": "Q3 is shorthand for the third quarter.", "zh": "Q3 是第三季的簡稱。" } },
+        { "phrase": "a shorthand way of", "cefr": "B2", "zh": "…的簡便說法【口語】", "example": { "en": "This is a shorthand way of describing our process.", "zh": "這是描述我們流程的一種簡便說法。" } },
+        { "phrase": "shorthand typist", "cefr": "C1", "zh": "速記打字員【正式・非直覺：這是舊式職稱，現代很少用】", "example": { "en": "The firm once hired a shorthand typist for every manager.", "zh": "這家公司以前為每位經理聘請一名速記打字員。" } }
+      ],
+      "examples": [
+        { "tag": "會議", "en": "She wrote down the speaker's words in shorthand.", "zh": "她用速記寫下講者說的話。" },
+        { "tag": "電子郵件", "en": "FYI is shorthand for for your information.", "zh": "FYI 是 for your information 的簡稱。" },
+        { "tag": "團隊溝通", "en": "We use a shorthand to name our projects.", "zh": "我們用簡稱來稱呼各個專案。" }
+      ],
+      "confusable": [
+        { "word": "shortcut", "ipa": "/ˈʃɔːrtkʌt/", "cefr": "B1+", "diff": "shortcut 是省時間的捷徑；shorthand 是速記或簡稱，兩字都以 short- 開頭，中文也都有「簡」的感覺。", "zh": "捷徑", "kind": ["spell", "meaning"], "example": { "en": "Use this shortcut to open the report faster.", "zh": "用這個捷徑可以更快打開報告。" } },
+        { "word": "shorthanded", "ipa": "/ˌʃɔːrtˈhændɪd/", "cefr": "C1", "diff": "shorthanded 是形容詞，指人手不足；shorthand 是名詞，指速記。", "zh": "人手不足的", "kind": ["root", "spell"], "usage": "shorthanded 是形容詞，常放在 be 動詞後；shorthand 是名詞。", "example": { "en": "We are shorthanded this week because of illness.", "zh": "本週因為有人生病，我們人手不足。" } }
+      ],
+      "similar": [
+        { "word": "abbreviation", "ipa": "/əˌbriːviˈeɪʃn/", "cefr": "B2+", "diff": "abbreviation 是單字的縮寫形式（如 Dr.、Inc.）；shorthand 可指簡稱，也可指速記系統。", "zh": "縮寫", "example": { "en": "Inc. is an abbreviation of incorporated.", "zh": "Inc. 是 incorporated 的縮寫。" } },
+        { "word": "stenography", "ipa": "/stəˈnɑːɡrəfi/", "cefr": "C2", "diff": "stenography 是速記的正式名稱，較少用在日常；shorthand 更常見。", "zh": "速記術", "example": { "en": "She studied stenography to work in a court office.", "zh": "她為了在法院工作而學習速記術。" } }
+      ],
+      "family": [
+        { "w": "abbreviation", "cefr": "B2+", "pos": "n.", "zh": "縮寫", "ipa": "/əˌbriːviˈeɪʃn/", "example": { "en": "Please explain each abbreviation in the report.", "zh": "請在報告中說明每個縮寫。" } },
+        { "w": "acronym", "cefr": "C1", "pos": "n.", "zh": "首字母縮略詞", "ipa": "/ˈækrənɪm/", "example": { "en": "NASA is a well-known acronym.", "zh": "NASA 是一個很有名的首字母縮略詞。" } },
+        { "w": "symbol", "cefr": "B1+", "pos": "n.", "zh": "符號", "ipa": "/ˈsɪmbl/", "example": { "en": "The dollar sign is a symbol for money.", "zh": "美元符號是金錢的象徵符號。" } }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈʃɔːrthænd/", "zh": "速記法", "en": "a quick way of writing using special signs or short forms", "en_zh": "用特殊符號或簡短形式快速書寫的方法", "example": { "en": "The assistant recorded the call in shorthand.", "zh": "助理用速記記錄了這通電話。" } },
+        { "pos": "n.", "ipa": "/ˈʃɔːrthænd/", "zh": "簡略的說法", "en": "a short way of saying something that takes more words", "en_zh": "用較短的方式來說原本需要更多字的事物", "distinguish": "後面接 for 或前面有 is 時，通常指簡稱，不是速記。", "example": { "en": "We call it HQ as a shorthand for headquarters.", "zh": "我們用 HQ 當作總部的簡稱。" } }
+      ]
+    },
+    {
+      "text": "shortcut",
+      "type": "word",
+      "cefr": "B1+",
+      "ipa": "/ˈʃɔːrtkʌt/",
+      "pos": "n.",
+      "zh": "捷徑、近路；取巧的做法；（電腦的）快捷方式",
+      "en": "a shorter way to go somewhere, or a quicker way to do something, or a key or icon on a computer that opens something fast",
+      "en_zh": "到達某處的較短路線，或更快完成某事的方法，或電腦上能快速開啟東西的按鍵或圖示",
+      "note": "多益常見於電腦操作（keyboard shortcut）和工作方法兩種情境。談到工作方法時，shortcut 有時帶有「為了快而偷工減料」的負面語氣。",
+      "forms": [
+        { "w": "shortcuts", "label": "複數", "pos": "n.", "zh": "捷徑、快捷鍵（複數）", "ipa": "/ˈʃɔːrtkʌts/", "example": { "en": "This guide lists useful keyboard shortcuts for beginners.", "zh": "這份指南列出了適合初學者的實用快捷鍵。" } }
+      ],
+      "collocations": [
+        { "phrase": "take a shortcut", "cefr": "B1+", "zh": "抄近路、走捷徑【口語】", "example": { "en": "We took a shortcut to reach the client early.", "zh": "我們抄近路，好提早到達客戶那裡。" } },
+        { "phrase": "keyboard shortcut", "cefr": "B1+", "zh": "鍵盤快捷鍵【商業】", "example": { "en": "Press this keyboard shortcut to save your work.", "zh": "按這個鍵盤快捷鍵就能儲存你的檔案。" } },
+        { "phrase": "desktop shortcut", "cefr": "B1+", "zh": "桌面捷徑圖示【商業】", "example": { "en": "I made a desktop shortcut to the sales folder.", "zh": "我為業務資料夾建立了桌面捷徑。" } },
+        { "phrase": "no shortcut to success", "cefr": "B2", "zh": "成功沒有捷徑【口語】", "example": { "en": "There is no shortcut to success in this business.", "zh": "在這個行業，成功沒有捷徑。" } },
+        { "phrase": "a shortcut to", "cefr": "B1+", "zh": "通往…的捷徑【口語】", "example": { "en": "Our new tool is a shortcut to faster reports.", "zh": "我們的新工具是更快完成報告的捷徑。" } },
+        { "phrase": "cut corners", "cefr": "B2+", "zh": "偷工減料、走捷徑【口語・非直覺：corner 是「角落」，字面是「切過轉角」，實際是為省時間或錢而不做完整】", "example": { "en": "We should never cut corners on safety checks.", "zh": "我們絕不該在安全檢查上偷工減料。" } }
+      ],
+      "examples": [
+        { "tag": "出差", "en": "The driver knew a shortcut to the airport.", "zh": "司機知道一條去機場的捷徑。" },
+        { "tag": "電腦", "en": "Use this shortcut to copy data between two sheets.", "zh": "用這個快捷鍵在兩張工作表之間複製資料。" },
+        { "tag": "專案管理", "en": "Taking a shortcut now may cause bigger problems later.", "zh": "現在走捷徑，之後可能會造成更大的問題。" }
+      ],
+      "confusable": [
+        { "word": "shorthand", "ipa": "/ˈʃɔːrthænd/", "cefr": "B2", "diff": "shorthand 是速記或簡稱；shortcut 是捷徑，兩字都以 short- 開頭，中文也都跟「簡」有關。", "zh": "速記、簡稱", "kind": ["spell", "zhsame"], "example": { "en": "Our team uses shorthand when we take notes.", "zh": "我們團隊做筆記時使用速記。" } },
+        { "word": "shortage", "ipa": "/ˈʃɔːrtɪdʒ/", "cefr": "B1+", "diff": "shortage 是不足、缺乏；shortcut 是捷徑。兩字開頭與重音相同，意思無關。", "zh": "短缺", "kind": ["spell", "sound"], "example": { "en": "A shortage of parts delayed the delivery.", "zh": "零件短缺使交貨延遲了。" } }
+      ],
+      "similar": [
+        { "phrase": "quick way", "cefr": "A2", "diff": "quick way 是日常用語，指一個快速的方法；shortcut 還可指路線或電腦快捷鍵。", "zh": "快速的方法", "example": { "en": "Is there a quick way to sort these names?", "zh": "有沒有快速的方法可以排序這些名字？" } },
+        { "phrase": "cut corners", "cefr": "B2+", "diff": "cut corners 一定帶負面意思（偷工減料）；shortcut 可以是中性或正面的捷徑。", "zh": "偷工減料", "example": { "en": "The contractor was accused of cutting corners on the project.", "zh": "承包商被指控在這個案子上偷工減料。" } }
+      ],
+      "family": [
+        { "w": "route", "cefr": "B1", "pos": "n.", "zh": "路線", "ipa": "/ruːt/", "example": { "en": "Which route is fastest to the warehouse?", "zh": "到倉庫走哪條路線最快？" } },
+        { "w": "hotkey", "cefr": "B2+", "pos": "n.", "zh": "（電腦）熱鍵", "ipa": "/ˈhɑːtkiː/", "example": { "en": "You can set a hotkey to open the program.", "zh": "你可以設定一個熱鍵來開啟程式。" } },
+        { "w": "bypass", "cefr": "C1", "pos": "v.", "zh": "繞過", "ipa": "/ˈbaɪpæs/", "example": { "en": "Do not bypass the approval process.", "zh": "不要繞過核准的流程。" } }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        { "pos": "n.", "ipa": "/ˈʃɔːrtkʌt/", "zh": "捷徑、近路", "en": "a shorter way to go from one place to another", "en_zh": "從一個地方到另一個地方的較短路線", "example": { "en": "This shortcut saves us ten minutes each morning.", "zh": "這條捷徑讓我們每天早上省下十分鐘。" } },
+        { "pos": "n.", "ipa": "/ˈʃɔːrtkʌt/", "zh": "取巧的做法", "en": "a quicker way to do something, often less careful", "en_zh": "完成某件事較快的方法，常常比較不仔細", "distinguish": "和 take、success、quality 等字一起出現時，常有取巧的意思。", "example": { "en": "Skipping the test is a dangerous shortcut.", "zh": "跳過測試是一種危險的取巧做法。" } },
+        { "pos": "n.", "ipa": "/ˈʃɔːrtkʌt/", "zh": "（電腦的）快捷方式", "en": "a key or icon that opens a file or program quickly", "en_zh": "能快速開啟檔案或程式的按鍵或圖示", "distinguish": "和 keyboard、desktop、click 等字一起出現時，指電腦的快捷方式。", "example": { "en": "Click the shortcut on your desktop to start.", "zh": "點選桌面上的快捷方式即可開始。" } }
+      ]
+    },
+    {
+      "text": "mainstream",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈmeɪnstriːm/",
+      "pos": "adj.",
+      "zh": "主流的、大眾的",
+      "en": "accepted, used, or liked by most people",
+      "en_zh": "被大多數人接受、使用或喜愛的",
+      "note": "多益常見於市場與媒體報導，如 mainstream market、mainstream media，指大多數消費者接受的主流。也可當名詞，用 the mainstream 表示「主流」。",
+      "grammar_note": "當名詞時，mainstream 通常加 the，並搭配 in／into：\n✓ The product has entered the mainstream.\n✗ The product has entered mainstream.（名詞用法要加 the）\n\n當形容詞時放在名詞前，不加 the：\n✓ a mainstream brand\n✗ a brand mainstream（形容詞要放在名詞前面）",
+      "forms": [],
+      "collocations": [
+        { "phrase": "mainstream media", "cefr": "B2", "zh": "主流媒體【正式・商業】", "example": { "en": "The mainstream media covered our product launch.", "zh": "主流媒體報導了我們的產品發表。" } },
+        { "phrase": "mainstream market", "cefr": "B2", "zh": "主流市場、大眾市場【商業】", "example": { "en": "This phone is designed for the mainstream market.", "zh": "這支手機是為大眾市場設計的。" } },
+        { "phrase": "go mainstream", "cefr": "B2", "zh": "成為主流、走入大眾【口語・商業】", "example": { "en": "Electric cars are starting to go mainstream.", "zh": "電動車開始走入大眾市場。" } },
+        { "phrase": "mainstream appeal", "cefr": "B2+", "zh": "大眾吸引力【商業】", "example": { "en": "The new design has real mainstream appeal.", "zh": "這個新設計具有真正的大眾吸引力。" } },
+        { "phrase": "in the mainstream", "cefr": "B2", "zh": "在主流之中【正式】", "example": { "en": "Online banking is now firmly in the mainstream.", "zh": "網路銀行現在已穩穩成為主流。" } },
+        { "phrase": "mainstream customers", "cefr": "B2", "zh": "一般大眾客戶【商業】", "example": { "en": "Mainstream customers prefer simple, low-cost plans.", "zh": "一般大眾客戶偏好簡單、低價的方案。" } }
+      ],
+      "examples": [
+        { "tag": "行銷", "en": "We want to bring our brand to a mainstream audience.", "zh": "我們想把品牌推向主流大眾。" },
+        { "tag": "新聞", "en": "The story was ignored by mainstream newspapers at first.", "zh": "這則新聞一開始被主流報紙忽略了。" },
+        { "tag": "市場分析", "en": "Organic food has moved into the mainstream in recent years.", "zh": "有機食品近年來已進入主流。" },
+        { "tag": "產品開發", "en": "This model is cheaper and more mainstream than the old one.", "zh": "這款型號比舊款便宜，也更貼近大眾。" }
+      ],
+      "confusable": [
+        { "word": "mainstay", "ipa": "/ˈmeɪnsteɪ/", "cefr": "C1", "diff": "mainstay 是名詞，指主要支柱或最重要的部分；mainstream 指主流。兩字開頭相同、發音很像。", "zh": "主要支柱", "kind": ["spell", "sound"], "usage": "mainstay 只當名詞；mainstream 可當形容詞或名詞。", "example": { "en": "Tourism is the mainstay of the local economy.", "zh": "觀光是當地經濟的主要支柱。" } },
+        { "word": "niche", "ipa": "/niːʃ/", "cefr": "C1", "diff": "niche 指只吸引少數人的小眾市場；mainstream 指大眾市場，兩者意思相反。", "zh": "小眾的、利基的", "kind": ["antonym"], "example": { "en": "Our niche products appeal to a small group of buyers.", "zh": "我們的小眾產品吸引少數的買家。" } }
+      ],
+      "similar": [
+        { "word": "conventional", "ipa": "/kənˈvenʃənl/", "cefr": "B2+", "diff": "conventional 強調「依照傳統、一般的做法」；mainstream 強調「被大多數人接受」。", "zh": "傳統的、慣常的", "example": { "en": "We chose a conventional design for the new office.", "zh": "我們為新辦公室選了傳統的設計。" } },
+        { "word": "popular", "ipa": "/ˈpɑːpjələr/", "cefr": "A2", "diff": "popular 是受歡迎的，語氣較口語；mainstream 是主流的，帶有被大眾普遍接受的意味。", "zh": "受歡迎的", "example": { "en": "This is our most popular product this year.", "zh": "這是我們今年最受歡迎的產品。" } }
+      ],
+      "family": [
+        { "w": "popular", "cefr": "A2", "pos": "adj.", "zh": "受歡迎的", "ipa": "/ˈpɑːpjələr/", "example": { "en": "Online shopping is very popular among young people.", "zh": "網路購物在年輕人之間非常流行。" } },
+        { "w": "standard", "cefr": "B1", "pos": "adj.", "zh": "標準的、一般的", "ipa": "/ˈstændərd/", "example": { "en": "Standard delivery takes three to five days.", "zh": "標準配送需要三到五天。" } },
+        { "w": "common", "cefr": "A2", "pos": "adj.", "zh": "常見的、普遍的", "ipa": "/ˈkɑːmən/", "example": { "en": "Remote work is now common in many firms.", "zh": "遠距工作現在在許多公司很普遍。" } },
+        { "w": "conventional", "cefr": "B2+", "pos": "adj.", "zh": "傳統的", "ipa": "/kənˈvenʃənl/", "example": { "en": "Conventional methods are slower than the new system.", "zh": "傳統方法比新系統慢。" } }
+      ],
+      "derived": [],
+      "pos_uses": [
+        { "pos": "adj.", "ipa": "/ˈmeɪnstriːm/", "zh": "主流的、大眾的", "en": "accepted or used by most people", "en_zh": "被大多數人接受或使用的", "example": { "en": "Mainstream brands dominate the supermarket shelves.", "zh": "主流品牌占據了超市的貨架。" } },
+        { "pos": "n.", "ipa": "/ˈmeɪnstriːm/", "zh": "主流", "en": "the ideas or ways of doing things that most people accept", "en_zh": "大多數人接受的想法或做事方式", "example": { "en": "The company wants to move into the mainstream.", "zh": "這家公司想進入主流市場。" } }
+      ],
+      "senses": []
+    }
+  ]
+}
