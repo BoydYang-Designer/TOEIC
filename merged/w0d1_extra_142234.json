@@ -1,0 +1,25 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "differentiate",
+      "example_add": [
+        {
+          "block": "senses",
+          "pos": "v.",
+          "zh": "區別對待",
+          "examples": [
+            {
+              "en": "We should not differentiate between ideas based on job titles.",
+              "zh": "我們不應該依職稱來區別對待不同的想法。"
+            }
+          ]
+        }
+      ],
+      "ex_done": [
+        { "id": "xmxr69cccxt3z", "result": "added" }
+      ]
+    }
+  ]
+}
