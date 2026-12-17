@@ -137,6 +137,47 @@
     if (a.en) out.push({ text: a.en, label: '短文' });
     return out;
   };
+  /* 語音練習的中文翻譯：深入詳解裡成對的英中（例句、說明裡的例句、搭配、短文）。pron.js 的 prZhOf 查不到時才來這裡找 */
+  window.dpZhOf = text => {
+    const want = prNorm(text); if (!want) return '';
+    const cut = (t, re) => String(t || '').split(re).map(x => x.trim()).filter(Boolean);
+    for (const r of FILE.concat(load())) {
+      const a = r.a; if (!a) continue;
+      const pairs = (Array.isArray(a.examples) ? a.examples : []).filter(x => x && x.ok !== false).map(x => [x.en, x.zh]);
+      String(a.text || '').split('\n').forEach(l => {
+        const m = EGL.exec(l.trim()); if (m) pairs.push([m[1], m[2]]);
+        const c = parseColl(l.trim()); if (c) pairs.push(...c.items);
+      });
+      if (a.en && a.zh) {
+        pairs.push([a.en, a.zh]);
+        const es = cut(a.en, /(?<=[.!?])\s+|\n+/), zs = cut(a.zh, /(?<=[。！？][」”]?)\s*|\n+/);
+        if (es.length === zs.length) es.forEach((e, i) => pairs.push([e, zs[i]])); // 句數相同才逐句對照
+      }
+      const hit = pairs.find(([en, zh]) => zh && prNorm(en) === want);
+      if (hit) return String(hit[1]).trim();
+    }
+    return '';
+  };
+
+  /* 綜合測驗：把深入詳解附的練習題（a.quiz）轉成 quiz_items 格式。keys＝這一篇的單字（qzKey 後的 Set）；綁定的任一個字在這篇就收 */
+  window.dpPull = pull;
+  window.dpQuizItems = (aid, keys) => {
+    const all = FILE.concat(load().filter(v => !FILE.some(f => f.id === v.id)));
+    const gone = new Set(all.flatMap(v => v.replaces && v.a ? v.replaces : [])), out = [];
+    all.forEach(r => {
+      if (!r.a || gone.has(r.id) || !Array.isArray(r.a.quiz)) return;
+      const w = [r.word, ...(r.words || [])].find(v => v && keys.has(qzKey(v))); if (!w) return;
+      r.a.quiz.forEach((x, i) => {
+        if (!x || !x.q || !Array.isArray(x.options) || x.options.length < 2) return;
+        const ans = typeof x.answer === 'number' ? x.answer : 'ABCDEF'.indexOf(String(x.answer || '').trim().toUpperCase()[0]);
+        const why = String(x.why || '');
+        out.push({ id: `deep-${r.id}-${i + 1}`, a: aid, w, kind: '深入詳解', stem: String(x.q), opts: x.options, ans, why,
+          fixed: /[(（][A-F][)）]|選項\s*[A-F]/.test(why) }); // 解析有提到代號就不打亂選項
+      });
+    });
+    return out;
+  };
+
   window.dpAudioSlots = () => {
     const D = data(); if (!D) return { slots: [], used: new Set() };
     const slots = [], seen = new Set();

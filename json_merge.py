@@ -3342,6 +3342,42 @@ class Quiz(IdProfile):
         e.update(clean)
 
 
+class Explain(Quiz):
+    """綜合測驗解說：w1d1_explain.json {"explains":[{"id":題目key,"explain":…}]} → quiz_explain.json（同 id 覆蓋）。"""
+    name = 'explain'
+    title = '綜合測驗解說'
+    main_name = 'quiz_explain.json'
+    backup_prefix = 'explain'
+    empty_hint = '請把 AI 回傳的 JSON 存成 w1d1_explain.json（結尾是 _explain.json），放在這個資料夾後按「重新掃描」。'
+    done_note = '重新整理網頁，下次答完這些題就會看到解說。'
+
+    def is_candidate(self, fname):
+        return fname.lower().endswith('_explain.json') and fname.lower() != self.main_name
+
+    def get_entries(self, data):
+        if isinstance(data, dict) and isinstance(data.get('explains'), list):
+            return data['explains'], None
+        return IdProfile.get_entries(self, data)
+
+    def sort_items(self, items):
+        items.sort(key=lambda x: str(x.get('id')))
+
+    def describe(self, e):
+        return str(e.get('explain', ''))[:30] if isinstance(e, dict) else ''
+
+    def make_ctx(self, items, data):
+        return {}
+
+    def validate(self, e, ctx):
+        ok = isinstance(e, dict) and all(isinstance(e.get(k), str) and e[k].strip() for k in ('id', 'explain'))
+        return ([] if ok else ['需要非空白的 id 和 explain']), []
+
+    def finalize(self, e, old):
+        clean = {'id': e['id'], 'explain': e['explain'].strip()}
+        e.clear()
+        e.update(clean)
+
+
 # ───── vtags（單字分類；主檔 vocab_tags.json，與 daily.json 分開，多個網站共用）─────
 # 副檔：網頁「🏷 單字分類」產生的提示詞，AI 回傳的 JSON 存成 vt20260101-1530_tags.json（結尾是 _tags.json）：
 #   {"words": {"negotiate": {"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}, …}}
@@ -4168,8 +4204,8 @@ def trash_rebuild_index(root):
     return entries
 
 
-PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'vtags': VTags(), 'deep': WordDeep()}
-ORDER = ('daily', 'quiz', 'vtags', 'deep', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
+PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'explain': Explain(), 'vtags': VTags(), 'deep': WordDeep()}
+ORDER = ('daily', 'quiz', 'explain', 'vtags', 'deep', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
 
 # 合併完成後，詢問是否接著執行「補錄音檔」腳本（找不到該檔就不問）。
 # 現在 8 個題庫共用同一支 auto-speech.py，用題庫代號指定（photo＝Part 1）。
@@ -4647,6 +4683,8 @@ def kind_of(e):
         return 'deep'
     if 'word' in e and 'topic' in e and 'reg' in e:
         return 'vtags'
+    if 'explain' in e and 'id' in e:
+        return 'explain'
     if 'stem' in e and 'opts' in e:
         return 'quiz'
     if 'week' in e or 'passage' in e:
@@ -5269,7 +5307,7 @@ def run_gui(start):
 
     def manual_clicked():
         k = prof_var.get()
-        if k in ('quiz', 'vtags', 'deep'):
+        if k in ('quiz', 'explain', 'vtags', 'deep'):
             messagebox.showinfo('手動錄音清單', '%s沒有音檔，不需要錄音。' % TITLE_OF[k], parent=root)
             return
         open_manual(root, k, audio_folder(), st['merged'].get(k) or None, st)
@@ -5307,6 +5345,11 @@ def run_gui(start):
         if P().name == 'quiz' and not os.path.isfile(default):   # 第一次使用：自動建立空的 quiz_items.json
             try:
                 write_main(default, {'_spec': {'purpose': 'TOEIC Daily Coach 綜合測驗：AI 補寫的選擇題。由 json_merge.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。'}, 'items': []}, compact=True)
+            except OSError:
+                pass
+        if P().name == 'explain' and not os.path.isfile(default):
+            try:
+                write_main(default, {'items': []}, compact=True)
             except OSError:
                 pass
         if P().name == 'vtags' and not os.path.isfile(default):   # 第一次使用：自動建立空的 vocab_tags.json（附預設規格）
@@ -5632,7 +5675,7 @@ def main():
         if a in PROFILES:
             start = a
         else:
-            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|vtags|deep|unify]', file=sys.stderr)
+            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

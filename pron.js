@@ -107,7 +107,7 @@ function prZhMap() {
   });
   PR_ZH = m; PR_ZH_N = sig; return m;
 }
-function prZhOf(text) { try { return prZhMap().get(prNorm(text)) || ''; } catch (e) { return ''; } }
+function prZhOf(text) { try { return prZhMap().get(prNorm(text)) || (window.dpZhOf ? window.dpZhOf(text) : ''); } catch (e) { return ''; } }
 /* ---------- 詞性：中文翻譯旁邊顯示（n.／v.／adj. …）。從核心單字、詳解（主字、多詞性、多義、屈折、同字族、相關字、重點字詞）收集 {字: [{pos, zh}]}；
    同一個字有多個詞性時，優先挑「中文翻譯相同」的那一筆；對不到就把出現過的詞性都列出（n. / v.）。句子、超過 3 個字的片語不顯示。 */
 let PR_POS = null, PR_POS_N = -1;

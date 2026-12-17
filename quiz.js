@@ -216,18 +216,41 @@ function qzArtSent(x) { // 用原文句子出的題：原文克漏字、原文�
 const skWcQz = t => (String(t).match(/\S*[A-Za-z0-9]\S*/g) || []).length;
 
 /* ---------- AI 補寫的題目（quiz_items.json）---------- */
-let QZ_ITEMS = [];
+let QZ_ITEMS = [], QZ_EXP = new Map(); // QZ_EXP＝quiz_explain.json：題目 key → AI 針對解說
+const qzExHtml = q => { const t = QZ_EXP.get(q.key); return t ? `<div class="mt-3 rounded-lg border border-indigo-300 dark:border-indigo-800 p-3 text-sm"><p class="font-semibold mb-1">🤖 針對解說</p><p class="whitespace-pre-line leading-relaxed">${esc(t)}</p></div>` : ''; };
+/* AI 建議：勾選本回錯題 → 複製提示詞 → AI 回 JSON → json_merge.py（綜合測驗解說）合併 */
+const qzAiPlain = h => { const d = document.createElement('div'); d.innerHTML = String(h).replace(/<\/(p|div|li)>|<br\s*\/?>/g, '$&\n'); return d.textContent.replace(/\n\s*\n+/g, '\n').trim(); };
+const qzAiBad = () => QZ.res.filter(o => !o.ok);
+function qzAiOpen() {
+  dnModal(`<div class="${card} w-full max-w-lg p-4 max-h-[80vh] overflow-y-auto"><div class="flex justify-between mb-2"><h2 class="font-bold">🤖 AI 建議</h2><button onclick="dnClose()" class="cursor-pointer" aria-label="關閉">×</button></div>
+    <p class="text-xs text-slate-500 mb-3">勾選要 AI 解說的題目。AI 回傳的 JSON 存成 w1d1_explain.json，用 json_merge.py 的「綜合測驗解說」合併。</p>
+    ${qzAiBad().map((o, i) => `<label class="flex gap-2 py-2 border-b border-slate-100 dark:border-slate-800 text-sm"><input type="checkbox" class="qz-ai" value="${i}" checked><span>${esc(qzAiPlain(o.q.stem).slice(0, 90) || o.q.kind)}${QZ_EXP.has(o.q.key) ? '（已有解說，會覆蓋）' : ''}</span></label>`).join('')}
+    <button onclick="qzAiCopy()" class="${btn} ${dnPri} mt-3">複製給 AI</button></div>`);
+}
+async function qzAiCopy() {
+  const bad = qzAiBad(), pick = [...document.querySelectorAll('.qz-ai:checked')].map(el => bad[+el.value]);
+  if (!pick.length) { dnToast('請至少勾一題'); return; }
+  const body = pick.map((o, n) => `【第 ${n + 1} 題】id：${JSON.stringify(o.q.key)}\n${qzAiPlain(o.q.stem)}\n`
+    + (qzIsX(o.q) ? qzAiPlain(qzXAns(o)) : `選項：${o.q.opts.map(p => p.t).join(' / ')}\n我選：${o.q.opts[o.i].t}\n正解：${o.q.opts[o.q.ans].t}`)
+    + `\n原解析：${qzAiPlain(o.q.why)}`).join('\n\n');
+  const text = '我在多益測驗答錯了下面的題目。請逐題用繁體中文寫針對性解說（150 字內）：我為什麼可能選錯、正解的關鍵、下次怎麼判斷。解說會在答完題後顯示，選項順序每次會打亂，不要用 A／B 代號。\n只回傳 JSON（id 原樣照抄）：\n{"explains":[{"id":"…","explain":"…"}]}\n\n' + body;
+  try { await navigator.clipboard.writeText(text); dnToast(`已複製 ${pick.length} 題`); } catch (e) { dnToast('複製失敗，請再按一次'); }
+}
 async function qzLoadItems() { // 讀不到（沒有這個檔、或雙擊開啟 file://）就當作沒有，不影響其他題目
-  try { const r = await fetch('quiz_items.json', { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); QZ_ITEMS = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []); } catch (e) { QZ_ITEMS = []; }
+  try { const r = await fetch('quiz_items.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); QZ_ITEMS = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []); } } catch (e) { QZ_ITEMS = []; }
+  try { const r = await fetch('quiz_explain.json', { cache: 'no-store' }); if (r.ok) QZ_EXP = new Map(((await r.json()).items || []).map(it => [it.id, it.explain])); } catch (e) {}
+  try { if (window.dpPull) await window.dpPull(); } catch (e) {} // 深入詳解的練習題（word_deep.json）
 }
 function qzCustom(x) { // quiz_items.json 裡 a＝這一篇的題目 → 一般題目（和自動題混在同一個題池）
   const aid = idOf(x), ex = qzExtras(x), Q = [];
-  QZ_ITEMS.forEach(it => {
+  const keys = new Set([...ex.flatMap(e => [e.text, e.lemma]), ...(x.vocab || []).map(v => v && v.word)].filter(Boolean).map(qzKey));
+  const deep = window.dpQuizItems ? window.dpQuizItems(aid, keys) : [];
+  QZ_ITEMS.concat(deep).forEach(it => {
     if (!it || it.a !== aid || !it.id || !it.stem || !Array.isArray(it.opts)) return;
     const opts = it.opts.map(String), ai = Number(it.ans); if (!Number.isInteger(ai) || ai < 0 || ai >= opts.length) return;
     const e = ex.find(o => o && qzKey(o.text) === qzKey(it.w || '')); // 找到對應的詳解 → 題目的「字」跟其他題一致（lemma），文章內的範圍才抓得到
     const wk = e ? (e.type === 'sentence' ? 's' + qzH(e.text) : qzKey(e.lemma || e.text)) : qzKey(it.w || it.id);
-    const q = qzMake({ key: `${wk}|qi|${it.id}`, sec: 'vocab', kind: it.kind || '文法', w: wk, stem: qzStemCloze(String(it.stem).replace(/_{2,}|＿{2,}/g, qzBlankStr), ''), ans: opts[ai], ds: opts.filter((o, i) => i !== ai), min: Math.min(4, opts.length),
+    const q = qzMake({ key: `${wk}|qi|${it.id}`, sec: 'vocab', kind: it.kind || '文法', w: wk, stem: qzStemCloze(String(it.stem).replace(/_{2,}|＿{2,}/g, qzBlankStr), ''), ans: opts[ai], ds: opts.filter((o, i) => i !== ai), fixed: it.fixed, order: it.fixed ? opts : null, min: Math.min(4, opts.length),
       why: `<p>${esc(it.why || '')}</p>${e && e.type !== 'sentence' ? `<p class="text-xs text-slate-400 mt-1"><b>${esc(e.text)}</b>${e.pos ? ' ' + esc(e.pos) : ''}${e.zh ? ' — ' + esc(e.zh) : ''}</p>` : ''}` });
     if (q) Q.push(q);
   });
@@ -241,6 +264,7 @@ function qzMake(o) {
   const min = o.min || 4; if (ds.length + 1 < min) return null;
   let opts = [{ t: ans, c: 1 }].concat(ds.map(t => ({ t })));
   if (!o.fixed) opts = qzShuf(opts);
+  else if (o.order) opts = o.order.map(t => opts.find(p => p.t === t)).filter(Boolean);
   if (o.optAu) opts.forEach(p => { p.au = { kind: 'vplay', text: p.t, suf: '', fb: p.t }; });
   return { key: o.key, art: o.art ? 1 : 0, sec: o.sec, kind: o.kind, w: o.w || '', cap: o.cap || QZ_WORD_CAP, base: o.base || '', stem: o.stem, stemAu: o.stemAu || null, au: o.au || null, opts, ans: opts.findIndex(p => p.c), why: o.why || '', sentAu: o.sentAu || null, lis: o.lis != null ? o.lis : (o.sec === 'listen' ? 1 : 0), mode: 'mc', ansT: '' };
 }
@@ -1492,7 +1516,7 @@ function qzResult() {
   main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + `<div class="${card} p-5 mb-4 text-center"><div class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</div><div class="text-sm text-slate-500 mt-1">${ok} / ${n} 題${pass ? '・✓ 通過（≥ ' + Math.round(QZ_PASS * 100) + '%）' : '・再加油'}・用時 ${Math.max(1, Math.round((Date.now() - QZ.t0) / 60000))} 分鐘${QZ.skip ? `・跳過 ${QZ.skip} 題（不計分）` : ''}</div>
     <div class="mt-3 text-left max-w-xs mx-auto">${bySec}</div>${byB ? `<p class="text-xs text-slate-500 mt-2">${byB}</p>` : ''}
     ${QZ.cat ? `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="qzCatAgain()" class="${btn} ${dnPri}">再考一回（同題型）</button><button onclick="qzCatOpen()" class="${btn} ${dnLine}">回題型總覽</button></div><p class="text-xs text-slate-500 mt-3">這個題型最近幾回：${qzDrillList().filter(r => r.k === QZ.cat.kind).sort((p, q) => q.t - p.t).slice(0, 5).map(r => r.ok + '/' + r.n).join('・')}</p><p class="text-[0.6875rem] text-slate-400 mt-1">每題成績已同步到綜合測驗的單字測驗紀錄。</p></div>` : QZ.wo ? `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="wqAgain()" class="${btn} ${dnPri}">再考一回</button><button onclick="wqBack()" class="${btn} ${dnLine}">${QZ.wo === '*' ? '回到文章' : QZ.woL ? '回到單字列表' : '回到詳解'}</button></div><p class="text-[0.6875rem] text-slate-400 mt-2">每題成績已同步到綜合測驗的單字測驗紀錄。</p></div>` : `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="qzAgain()" class="${btn} ${dnPri}">再考一回</button><button onclick="QZ.st='setup';QZ.pool=null;render()" class="${btn} ${dnLine}">調整項目</button><button onclick="up()" class="${btn} ${dnLine}">回到文章</button></div></div>`}`
-    + (bad.length ? `<h3 class="font-bold text-sm mb-2">答錯的題目（${bad.length}）</h3><div class="space-y-3">${bad.map(o => `<div class="${card} p-4 text-sm"><div class="flex flex-wrap gap-1.5 mb-2"><span class="${dnChip}">${qzSecInfo(o.q.sec)[1]} ${esc(o.q.kind)}</span></div>${o.q.stem}${qzIsX(o.q) ? qzXAns(o) : `<p class="mt-2 text-rose-600 dark:text-rose-400">你選：${esc(o.q.opts[o.i].t)}</p><p class="text-emerald-700 dark:text-emerald-300">正解：${esc(o.q.opts[o.q.ans].t)} ${o.q.opts[o.q.ans].au ? qzSpk(o.q.ans, 'text-base align-middle', o.ri) : ''}</p>`}${o.q.au ? `<p class="mt-1">${qzSpk("'a'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放音檔</span></p>` : ''}${o.q.sentAu ? `<p class="mt-1">${qzSpk("'f'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放整句</span></p>` : ''}<div class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">${o.q.why}</div>${qzRepHtml(o.q, o.ri)}</div>`).join('')}</div>` : '<p class="text-center text-emerald-600 font-semibold">全對！🎉</p>');
+    + (bad.length ? `<button onclick="qzAiOpen()" class="${btn} ${dnPri} mb-3">🤖 AI 建議（錯題解說）</button><h3 class="font-bold text-sm mb-2">答錯的題目（${bad.length}）</h3><div class="space-y-3">${bad.map(o => `<div class="${card} p-4 text-sm"><div class="flex flex-wrap gap-1.5 mb-2"><span class="${dnChip}">${qzSecInfo(o.q.sec)[1]} ${esc(o.q.kind)}</span></div>${o.q.stem}${qzIsX(o.q) ? qzXAns(o) : `<p class="mt-2 text-rose-600 dark:text-rose-400">你選：${esc(o.q.opts[o.i].t)}</p><p class="text-emerald-700 dark:text-emerald-300">正解：${esc(o.q.opts[o.q.ans].t)} ${o.q.opts[o.q.ans].au ? qzSpk(o.q.ans, 'text-base align-middle', o.ri) : ''}</p>`}${o.q.au ? `<p class="mt-1">${qzSpk("'a'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放音檔</span></p>` : ''}${o.q.sentAu ? `<p class="mt-1">${qzSpk("'f'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放整句</span></p>` : ''}<div class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">${o.q.why}</div>${qzRepHtml(o.q, o.ri)}</div>`).join('')}</div>` : '<p class="text-center text-emerald-600 font-semibold">全對！🎉</p>');
 }
 /* ===== ⚑ 回報這題（接上 notes.js 的「⚑ 回報彙整」：S.reports，kind＝quiz，不另存一份）=====
    答完題的解析區、結果頁的錯題卡，各有一列快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤）→ 開 dnOpenReport 視窗，描述先帶入一句開頭，可改可補。
@@ -1512,7 +1536,8 @@ function qzRepGo(ri, code) { // ri＝結果頁第幾筆作答（null＝目前這
   dnOpenReport(qzRepAid(), qzRepRef(q), 'quiz');
   if (DN.rp) { DN.rp.snap = qzRepSnap(q, picked); if (!DN.rp.note) DN.rp.note = hint; dnRpModal(); }
 }
-function qzRepHtml(q, ri) {
+function qzRepHtml(q, ri) { return qzExHtml(q) + qzRepBar(q, ri); }
+function qzRepBar(q, ri) {
   if (!q || qzIsX(q) || typeof dnOpenReport !== 'function') return '';
   const open = qzRepOpen(q), c = 'text-[0.6875rem] rounded-lg px-2 py-1 border border-slate-300 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
   if (open) return `<p class="mt-3 text-xs text-slate-500">⚑ 這題已回報（${esc((typeof DRS !== 'undefined' && DRS[open.status]) || open.status)}）<button type="button" onclick="event.stopPropagation();dnEditReport('${open.id}')" class="${c} ml-1">看／編輯</button></p>`;
