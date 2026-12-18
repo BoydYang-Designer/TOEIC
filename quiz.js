@@ -266,7 +266,7 @@ function qzMake(o) {
   if (!o.fixed) opts = qzShuf(opts);
   else if (o.order) opts = o.order.map(t => opts.find(p => p.t === t)).filter(Boolean);
   if (o.optAu) opts.forEach(p => { p.au = { kind: 'vplay', text: p.t, suf: '', fb: p.t }; });
-  return { key: o.key, art: o.art ? 1 : 0, sec: o.sec, kind: o.kind, w: o.w || '', cap: o.cap || QZ_WORD_CAP, base: o.base || '', stem: o.stem, stemAu: o.stemAu || null, au: o.au || null, opts, ans: opts.findIndex(p => p.c), why: o.why || '', sentAu: o.sentAu || null, lis: o.lis != null ? o.lis : (o.sec === 'listen' ? 1 : 0), mode: 'mc', ansT: '' };
+  return { key: o.key, art: o.art ? 1 : 0, sec: o.sec, kind: o.kind, w: o.w || '', cap: o.cap || QZ_WORD_CAP, base: o.base || '', stem: o.stem, stemAu: o.stemAu || null, au: o.au || null, opts, ans: opts.findIndex(p => p.c), why: o.why || '', sentAu: o.sentAu || null, ansAu: o.ansAu || null, lis: o.lis != null ? o.lis : (o.sec === 'listen' ? 1 : 0), mode: 'mc', ansT: '' };
 }
 const qzWhyWord = e => `<p><b>${esc(e.text)}</b>${e.ipa ? ` <span class="text-slate-400">${esc(e.ipa)}</span>` : ''}${e.pos ? ' ' + esc(e.pos) : ''}${e.zh ? ' — ' + esc(e.zh) : ''}</p>${e.en ? `<p class="text-slate-500">${esc(e.en)}</p>` : ''}${e.grammar_note ? `<p class="text-xs text-slate-500 mt-1 whitespace-pre-line">💡 ${esc(e.grammar_note)}</p>` : ''}`;
 const qzStemCloze = (sent, hint) => `<p class="text-lg leading-relaxed">${esc(sent).replace(qzBlankStr, '<span class="inline-block min-w-[4rem] border-b-2 border-indigo-500 text-center text-indigo-500">？</span>')}</p>${hint ? `<p class="text-xs text-slate-400 mt-1">${hint}</p>` : ''}`;
@@ -341,7 +341,7 @@ function qzPrep(x) {
     const np = qzpNote(e.grammar_note), wk = qzKey(e.lemma || e.text);
     qzpHits(e, np).slice(0, 3).forEach(h => {
       const ds = qzpDs(h.ans, np); if (ds.length < 3) return;
-      const q = qzMake({ key: `${wk}|prep|${qzH(h.sent + '|' + h.from)}`, sec: 'vocab', kind: '介係詞', w: wk,
+      const q = qzMake({ key: `${wk}|prep|${qzH(h.sent + '|' + h.from)}`, sec: 'vocab', kind: '介係詞', w: wk, sentAu: { kind: 'tts', text: h.sent },
         stem: qzStemCloze(qzBlankAt(h.sent, h.from, h.to), h.zh ? esc(h.zh) : ''), ans: h.ans, ds,
         why: `<p><span class="text-slate-500">${esc(h.sent.slice(0, h.from))}</span><b>${esc(h.sent.slice(h.from, h.to))}</b><span class="text-slate-500">${esc(h.sent.slice(h.to))}</span></p>${h.zh ? `<p class="text-xs text-slate-400">${esc(h.zh)}</p>` : ''}<div class="mt-2">${qzWhyWord(e)}</div>` });
       if (q) Q.push(q);
@@ -408,7 +408,7 @@ function qzVocab(x) {
         const ans = toks[bi].replace(/[.,;]/g, ''), blank = toks.map((t, i) => i === bi ? qzBlankStr : t).join(' ');
         const partners = extras.flatMap(o => qzArr(o.collocations)).flatMap(o => String(o && o.phrase || '').split(/\s+/)).map(t => t.replace(/[^A-Za-z]/g, '')).filter(t => t.length >= 3 && !STOP.has(t.toLowerCase()) && !PREPS.includes(t.toLowerCase()));
         const ds = prep ? qzShuf(PREPS.filter(p => p !== ans.toLowerCase())) : qzDistract(x, ans, '', 'word', 3, qzShuf(partners.filter(t => t.toLowerCase() !== ans.toLowerCase())));
-        add({ key: id('col|' + qzH(c.phrase)), w: wk, kind: '搭配詞', sentAu: c.example && c.example.en ? { kind: 'vplay', text: T, suf: '_c' + (ci + 1), fb: c.example.en } : null, stem: `<p class="text-xs text-slate-500 mb-1">填入空格，完成常用搭配${c.zh ? '（' + esc(c.zh) + '）' : ''}：</p><p class="text-xl font-bold">${esc(blank).replace(qzBlankStr, '<span class="inline-block min-w-[3rem] border-b-2 border-indigo-500 text-center text-indigo-500">？</span>')}</p>`, ans, ds, optAu: true, why: `<p class="font-semibold">${esc(c.phrase)} <span class="font-normal text-slate-500">${esc(c.zh || '')}</span></p>${c.example ? `<p>${esc(c.example.en)}</p><p class="text-slate-500">${esc(c.example.zh || '')}</p>` : ''}` });
+        add({ key: id('col|' + qzH(c.phrase)), w: wk, kind: '搭配詞', ansAu: { kind: 'tts', text: c.phrase }, sentAu: c.example && c.example.en ? { kind: 'vplay', text: T, suf: '_c' + (ci + 1), fb: c.example.en } : null, stem: `<p class="text-xs text-slate-500 mb-1">填入空格，完成常用搭配${c.zh ? '（' + esc(c.zh) + '）' : ''}：</p><p class="text-xl font-bold">${esc(blank).replace(qzBlankStr, '<span class="inline-block min-w-[3rem] border-b-2 border-indigo-500 text-center text-indigo-500">？</span>')}</p>`, ans, ds, optAu: true, why: `<p class="font-semibold">${esc(c.phrase)} <span class="font-normal text-slate-500">${esc(c.zh || '')}</span></p>${c.example ? `<p>${esc(c.example.en)}</p><p class="text-slate-500">${esc(c.example.zh || '')}</p>` : ''}` });
       });
       /* 多義：這句的意思是？ */
       const sn = qzArr(e.senses).filter(s => s && s.zh && s.example && s.example.en);
@@ -457,7 +457,7 @@ function qzVocab(x) {
     const wk = qzKey(v.word), pos = v.pos || '', a = A.get(wk);
     if (v.zh) add({ key: `${wk}|zh`, w: wk, kind: '中文 → 英文', stem: `<p class="text-xs text-slate-500 mb-1">哪一個字的意思是：</p><p class="text-xl font-bold">${esc(v.zh)} <span class="text-sm font-normal text-slate-400">${esc(pos)}</span></p>`, ans: v.word, art: a, min: a ? 3 : 4, ds: a ? qzArtPick(A, a, 'w') : qzDistract(x, v.word, pos, 'word', 3), optAu: true, why: `<p><b>${esc(v.word)}</b> ${esc(v.ipa || '')} ${esc(pos)} — ${esc(v.zh || '')}</p>${v.col ? `<p class="text-slate-500">${esc(v.col)}</p>` : ''}` });
     const seg = String(v.col || '').split('/')[0].trim(), m = seg && qzFind(seg, v.word);
-    if (m) { const up = m.from === 0, ds = qzDistract(x, m.s, pos, 'word', 3); add({ key: `${wk}|vc`, w: wk, kind: '搭配詞', stem: qzStemCloze(qzBlankAt(seg, m.from, m.to), (v.zh ? esc(v.zh) : '')), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(v.col)}</p><p class="text-slate-500">${esc(v.word)} ${esc(pos)} ${esc(v.zh || '')}</p>` }); }
+    if (m) { const up = m.from === 0, ds = qzDistract(x, m.s, pos, 'word', 3); add({ key: `${wk}|vc`, w: wk, kind: '搭配詞', sentAu: { kind: 'tts', text: seg }, stem: qzStemCloze(qzBlankAt(seg, m.from, m.to), (v.zh ? esc(v.zh) : '')), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(v.col)}</p><p class="text-slate-500">${esc(v.word)} ${esc(pos)} ${esc(v.zh || '')}</p>` }); }
   });
   return Q.filter(Boolean);
 }
@@ -1016,7 +1016,7 @@ function qzPlay() { // 聽力題的「▶ 播放」：用詳解頁同一套 mp3�
 }
 function qzSay(which, q) { // q 省略＝目前這一題（結果頁會指定那一題）
   q = q || QZ.qs[QZ.i]; if (!q) return;
-  const sp = which === 's' ? q.stemAu : which === 'f' ? q.sentAu : which === 'a' ? q.au : (q.opts[which] && q.opts[which].au); if (!sp) return;
+  const sp = which === 's' ? q.stemAu : which === 'f' ? q.sentAu : which === 'n' ? q.ansAu : which === 'a' ? q.au : (q.opts[which] && q.opts[which].au); if (!sp) return;
   qzStopAudio();
   if (sp.kind === 'passage') return qzPlayPassage(sp);
   if (sp.kind === 'vplay' && typeof vplay === 'function') vplay(QZ.a, sp.text, sp.suf, sp.fb); else qzTts(sp.text);
@@ -1588,7 +1588,11 @@ function qzAnswer(i) {
   const q = QZ.qs[QZ.i]; if (!q || QZ.picked != null) return;
   QZ.picked = i; const ok = i === q.ans; QZ.res.push({ q, i, ok }); qzRecord(q, ok);
   qzStopAudio(); qzRun(); qzShowBar();
-  if (q.sec === 'vocab' && q.opts[q.ans] && q.opts[q.ans].au) setTimeout(() => { if (QZ.qs[QZ.i] === q) qzSay(q.ans); }, 150);
+  /* 答完自動播音：搭配詞、介係詞這類「填空補一個字」的題目，只念那一個字（in）學不到用法 → 改念整句（例句或整個搭配）；其他題型照舊念正解那個字 */
+  const phraseKind = q.kind === '搭配詞' || q.kind === '介係詞';
+  if (q.sec === 'vocab' && phraseKind && q.ansAu) setTimeout(() => { if (QZ.qs[QZ.i] === q) qzSay('n'); }, 150); // 題目是片語：念「題目＋答案」＝補好空格的整個搭配
+  else if (q.sec === 'vocab' && phraseKind && q.sentAu) setTimeout(() => { if (QZ.qs[QZ.i] === q) qzSay('f'); }, 150); // 題目是句子：念整句
+  else if (q.sec === 'vocab' && q.opts[q.ans] && q.opts[q.ans].au) setTimeout(() => { if (QZ.qs[QZ.i] === q) qzSay(q.ans); }, 150);
 }
 function qzNext() {
   qzStopAudio(); QZ.X = null;

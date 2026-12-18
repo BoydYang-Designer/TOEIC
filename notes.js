@@ -469,6 +469,8 @@ function dnRelated(text) { // 找「同一個字的另一種變化形」已入�
   for (const a of dnArts()) {
     const i = (a.vocab || []).findIndex(v => hit(v.word)); if (i >= 0) return { text: a.vocab[i].word, where: 'vocab', qid: idOf(a), i };
     const e = dnExtraOf(a).find(q => hit(q.text || q.word)); if (e) return { text: e.text || e.word, where: 'extra', qid: idOf(a) };
+    const dv = dnExtraOf(a).find(q => dnArr(q.forms).concat(dnArr(q.derived)).some(f => f && f.w && dnKey(f.w) === t)); // 衍生字／屈折變化：valid 的 derived 列了 validation → 選到 validation 也算「valid 已有詳解」
+    if (dv) return { text: dv.text || dv.word, where: 'extra', qid: idOf(a) };
   }
   const m = dnMarks().find(q => dnArt(q.qid) && hit(q.text));
   return m ? { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) } : null;
