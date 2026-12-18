@@ -303,7 +303,7 @@
       <ul>${listHtml(shown, word)}</ul>${shown.length ? '' : '<p class="text-xs text-slate-500 mt-3">這一類還沒有內容。</p>'}
       <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}</div>
       <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 文法／意思／用法／單字比較／印象短文」。</p>
-      <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}</div></div></div></details>`;
+      <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}${L.some(r => r.a) ? b('dpDl()', '⬇ 下載目前深入詳解（JSON）') : ''}</div>${L.some(r => r.a) ? '<p class="text-xs text-slate-500 mt-2">下載的 JSON 已附上給 AI 的修改指示：把它和你的修改要求一起交給 AI，AI 回傳的 JSON 再用 json_merge.py 合併。</p>' : ''}</div></div></details>`;
   }
 
   function mount() {
@@ -403,6 +403,37 @@
   };
 
   window.dpDel = id => { if (confirm('刪除這一題？')) { save(load().filter(r => r.id !== id)); refresh(); } };
+
+  /* ⬇ 下載目前深入詳解：把這個字頁面上「已經有回答」的每一題（含和別的字共用的）匯出成一個 JSON，檔案裡附給 AI 的修改指示。
+     格式沿用「整頁重寫」：每題一筆新 id＋replaces＝[舊 id]，old＝目前內容 → AI 照樣回 {"items":[…]}，json_merge.py 合併後新的取代舊的（舊的仍留在 word_deep.json），和 dpCopy 的流程一致。 */
+  window.dpDl = () => {
+    const D = data(); if (!D) return;
+    const word = D.e.text, L = mine(word).filter(r => r.a);
+    if (!L.length) return dnToast('這個字還沒有已回答的深入詳解');
+    const META = ['id', 'word', 'type', 'words', 'quote', 'q', 'replaces', 'file', 't', 'draft'];
+    const items = L.map(r => {
+      const old = {}; Object.keys(r.a).forEach(k => { if (!META.includes(k) && r.a[k] != null && r.a[k] !== '') old[k] = r.a[k]; });
+      return { id: dnId('dp'), word: r.word, type: r.type, words: r.words && r.words.length ? r.words : [r.word], quote: r.quote || '', q: r.q || '', replaces: [r.id], old };
+    });
+    const d = new Date(), stamp = [d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()].map(n => String(n).padStart(2, '0')).join('');
+    const slug = word.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'word';
+    const out = {
+      給AI的指示: [
+        `這是「${word}」目前的深入詳解（每題的 old 是現有內容）。請照我在聊天裡提的修改要求，修改後輸出新的 JSON。`,
+        '沒被要求修改的題目：old 的內容原樣照抄到新題，不要省略、不要改字（句子改一個字，🔊 音檔就要重錄）；有要求的題目才改，而且只改被要求的部分，其餘照抄。',
+        '輸出請產生可下載的純 JSON 檔（UTF-8），檔名 ' + slug + '_' + stamp + '_deep.json；同時在聊天裡用繁體中文條列「每題改了什麼」，不要貼整份 JSON。無法產生檔案時才附 json 程式碼區塊。',
+        '輸出格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"text":"","examples":[{"en":"","zh":""}],"quiz":[],"en":"","zh":""}]}。id、word、type、words、quote、q、replaces 照抄；old 不要輸出；用不到的回答欄位省略。',
+        'type：grammar 文法、usage 意思／用法、compare 單字比較、story 印象短文（story 用 en 放短文、zh 放中文翻譯，沒有 text）。',
+        '說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），同一句也要放進 examples（錯誤示範加 "ok": false）。詞性一律用縮寫 n.、v.、adj.、adv.。',
+        'text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前，段落之間空一行。compare 的 text 依序是：一、總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，下一行放一句例句）；二、判斷方法；三、常考搭配（每個字一行「- 單字：English phrase（中文）、English phrase（中文）」）；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。',
+        'quiz 陣列，每題 {"q":"含 ____ 的句子","options":[4 個選項],"answer":正確選項索引（0 起算）,"why":"一行理由"}；答案和理由只放在 quiz，不要寫進 text。',
+        '程度約 ' + (((D.x && D.x.level && D.x.level.score) || 600)) + ' 分，中文用繁體；例句 8–15 字、商務情境；我的前提如果錯了要直接指正；不是絕對規則就說明是「多半如此」。'
+      ],
+      word, 匯出時間: d.toISOString(), items
+    };
+    dnDownload(slug + '_' + stamp + '_deep_edit.json', JSON.stringify(out, null, 2), 'application/json');
+    dnToast('已下載 ' + slug + '_' + stamp + '_deep_edit.json（' + items.length + ' 題）');
+  };
 
   window.dpCopy = () => {
     const D = data(); if (!D) return;

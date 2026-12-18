@@ -732,11 +732,20 @@ async function qzSvReset() { // 收不到聲音時：把辨識、音訊、常駐
 /* 單字拼音 */
 function qzRunSp(q, X) {
   return `<button type="button" onclick="qzPlay()" class="${btn} ${dnPri} mb-3">▶ ${X.done ? '再播一次' : '播放'}</button> <span class="text-xs text-slate-400">可以重複播放</span>${q.stem}
-    <input id="qz-sp" type="text" lang="en" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="輸入英文字母" value="${esc(X.val || '')}" ${X.done ? 'disabled' : ''} oninput="QZ.X.val=this.value" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();event.stopPropagation();qzSpCheck()}" class="w-full mt-3 rounded-lg border px-4 py-3 text-xl font-mono tracking-wider bg-transparent ${X.done ? (X.ok ? QZ_OKC : QZ_NGC) : 'border-slate-300 dark:border-slate-700'}">
+    ${X.done && !X.ok && qzSpNorm(X.val) ? `<div class="w-full mt-3 rounded-lg border px-4 py-3 text-xl font-mono tracking-wider break-all ${QZ_NGC} !text-slate-800 dark:!text-slate-100" aria-label="你的答案">${qzSpDiffH(X.val, q.ansT)}</div>` : `<input id="qz-sp" type="text" lang="en" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="輸入英文字母" value="${esc(X.val || '')}" ${X.done ? 'disabled' : ''} oninput="QZ.X.val=this.value" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();event.stopPropagation();qzSpCheck()}" class="w-full mt-3 rounded-lg border px-4 py-3 text-xl font-mono tracking-wider bg-transparent ${X.done ? (X.ok ? QZ_OKC : QZ_NGC) : 'border-slate-300 dark:border-slate-700'}">`}
     ${X.msg ? `<p class="text-sm text-rose-600 dark:text-rose-400 mt-2">${esc(X.msg)}</p>` : ''}
     ${X.done ? (X.ok ? '' : `<p class="mt-2 text-emerald-700 dark:text-emerald-300">正解：<b class="font-mono text-xl tracking-wider">${esc(q.ansT)}</b></p>`) + qzXFoot(q, X.ok) : `<div class="flex gap-2 mt-4"><button onclick="qzSpCheck()" class="${btn} ${dnPri} flex-1">送出答案</button><button onclick="qzSpGiveUp()" class="${btn} ${dnLine}">不會拼，看答案</button></div>`}`;
 }
 const qzSpNorm = s => String(s || '').trim().toLowerCase().replace(/’/g, "'");
+/* 單字拼音答錯：把「拼錯／多打」的字母標紅（和正解做最長共同子序列對齊，漏字、多字、錯字都能標出來；正確的字母維持原色） */
+function qzSpDiffH(mine, ans) {
+  const m = String(mine || '').trim(), a = qzSpNorm(ans), ml = qzSpNorm(m);
+  const n = ml.length, k = a.length, dp = Array.from({ length: n + 1 }, () => new Array(k + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = k - 1; j >= 0; j--) dp[i][j] = ml[i] === a[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ok = new Array(n).fill(false);
+  for (let i = 0, j = 0; i < n && j < k;) { if (ml[i] === a[j]) { ok[i] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  return [...m].map((c, i) => ok[i] ? esc(c) : `<span class="font-bold text-rose-600 dark:text-rose-400 underline decoration-2 underline-offset-4">${esc(c)}</span>`).join('');
+}
 function qzSpFinish(q, ok) { const X = QZ.X; X.ok = ok; X.msg = ''; qzXFinish(q, ok, X.val || '（沒有作答）'); }
 function qzSpCheck() {
   const q = QZ.qs[QZ.i], X = QZ.X; if (!X || X.q !== q || X.done) return;

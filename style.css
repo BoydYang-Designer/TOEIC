@@ -133,6 +133,11 @@ body[data-view="detail"] #main li .flex.items-start{gap:.3rem}
 /* 圖示與「要念的那一行」對齊：圖示靠上，文字第一行（單字／英文句子）與圖示中心同高 */
 body[data-view="detail"] #main li .flex.items-start{align-items:flex-start}
 body[data-view="detail"] #main li .flex.items-start>:is(button.pr-mic,.pr-badge)+div{padding-top:.48rem}
+/* 詳解頁：句子（英文例句／所在句／整句標題）一律「🔊 🎙 在前、文字在後」，圖示置頂對齊第一行；只有主單字／片語標題維持圖示在後。電腦、手機相同（不換行） */
+.dn-en{display:flex;align-items:flex-start;gap:.3rem}
+.dn-en>button[onclick^="vplay("],.dn-en>button.pr-mic,.dn-en>.pr-badge{flex:none;margin-left:0}
+.dn-en>div{flex:1 1 0;min-width:0}
+.dn-en>:is(button.pr-mic,.pr-badge)+div{padding-top:.55rem}
 /* 詳解頁：🎙／🔊 圖示保留，底色由下往上填「綠色」、其餘是紅色，像電量條。
    🎙：綠色高度＝最高分（100＝滿）；🔊：綠色高度＝播放次數（5 次＝滿）。--p 由 pron.js 設定；沒練習／沒播過＝維持原本淡色底。小徽章隱藏 */
 body[data-view="detail"] #main .pr-badge{display:none}
@@ -291,4 +296,47 @@ body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[da
 #dp-box .dp-qo{font-size:1rem;line-height:1.5;padding:.7rem .75rem;min-height:2.75rem}
 #dp-box .dp-qr{font-size:.9375rem;line-height:1.7}
 #dp-box [role="tab"]{min-height:2.5rem}
+}
+
+/* ===== 選字面板（#dn-bar，詳解頁／文章選字後跳出的入庫列）=====
+   版面：標題列（已選＋狀態＋×）→ 類型切換＋跳轉 → 動作列。按鈕一律 .dnb-b；顏色：pri 主要動作／ok 已完成／ext 加到詳解延伸／nw 新單字／go 看詳解／warn 提醒／sec 次要 */
+#dn-bar .dnb-head{display:flex;align-items:center;gap:.5rem}
+#dn-bar .dnb-sel{display:flex;align-items:center;gap:.375rem;flex:1;min-width:0;margin:0;font-size:.8125rem;color:#64748b}
+#dn-bar .dnb-sel>*{flex:none}
+#dn-bar .dnb-sel .dnb-w{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.0625rem;color:#0f172a}
+.dark #dn-bar .dnb-sel .dnb-w{color:#f1f5f9}
+#dn-bar .dnb-x{flex:none;width:2rem;height:2rem;border-radius:9999px;font-size:1.25rem;line-height:1;color:#94a3b8;cursor:pointer}
+#dn-bar .dnb-x:hover{background:#f1f5f9;color:#475569}
+.dark #dn-bar .dnb-x:hover{background:#1e293b;color:#cbd5e1}
+#dn-bar .dnb-main{display:flex;flex-direction:column;gap:.5rem}
+#dn-bar .dnb-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+#dn-bar .dnb-seg{display:flex;flex:1;padding:2px;gap:2px;border-radius:.625rem;background:#f1f5f9}
+.dark #dn-bar .dnb-seg{background:#1e293b}
+#dn-bar .dnb-seg button{flex:1;min-height:2.25rem;padding:.25rem .85rem;border-radius:.5rem;font-size:.8125rem;color:#475569;cursor:pointer}
+.dark #dn-bar .dnb-seg button{color:#cbd5e1}
+#dn-bar .dnb-seg button[aria-pressed="true"]{background:#4f46e5;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.25)}
+#dn-bar .dnb-b{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;min-height:2.25rem;padding:.35rem .8rem;border-radius:.625rem;border:1px solid #cbd5e1;background:transparent;color:#334155;font-size:.8125rem;line-height:1.25;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.dark #dn-bar .dnb-b{border-color:#475569;color:#e2e8f0}
+#dn-bar .dnb-b:hover{background:#f8fafc}
+.dark #dn-bar .dnb-b:hover{background:#1e293b}
+#dn-bar .dnb-b.pri{background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:600}
+#dn-bar .dnb-b.pri:hover{background:#4338ca}
+#dn-bar .dnb-b.ok{background:#ecfdf5;border-color:#a7f3d0;color:#047857;font-weight:600}
+.dark #dn-bar .dnb-b.ok{background:rgba(16,185,129,.14);border-color:rgba(52,211,153,.4);color:#6ee7b7}
+#dn-bar .dnb-b.ext{background:#f5f3ff;border-color:#a78bfa;color:#6d28d9;font-weight:600}
+.dark #dn-bar .dnb-b.ext{background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.5);color:#c4b5fd}
+#dn-bar .dnb-b.nw{border-color:#a78bfa;color:#6d28d9}
+.dark #dn-bar .dnb-b.nw{color:#c4b5fd}
+#dn-bar .dnb-b.go{border-color:#6ee7b7;color:#047857}
+.dark #dn-bar .dnb-b.go{border-color:rgba(52,211,153,.5);color:#6ee7b7}
+#dn-bar .dnb-b.warn{border-color:#fbbf24;color:#b45309}
+.dark #dn-bar .dnb-b.warn{color:#fcd34d}
+#dn-bar .dnb-st{display:inline-flex;align-items:center;min-height:2.25rem;padding:0 .25rem;font-size:.8125rem;font-weight:600;color:#6d28d9;white-space:nowrap}
+.dark #dn-bar .dnb-st{color:#c4b5fd}
+/* 面板最後面接的其他區塊（例如 deep.js 的「加到深入詳解」）：固定排在最底、獨立一列、整列寬 */
+#dn-bar .dnb-main>:not(.dnb-head):not(.dnb-row){order:99;flex:none;width:100%;margin:0}
+@media (max-width:767px){
+  #dn-bar .dnb-act .dnb-b{flex:1 1 auto}
+  #dn-bar .dnb-type .dnb-b{flex:none}
+  #dn-bar .dnb-b,#dn-bar .dnb-seg button{min-height:2.5rem}
 }

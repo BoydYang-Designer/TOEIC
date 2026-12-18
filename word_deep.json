@@ -1274,6 +1274,411 @@
           "why": "只知道要改期、不知道要提前或延後，用沒有方向的 reschedule。"
         }
       ]
+    },
+    {
+      "id": "dpmxsehop8i5j7",
+      "word": "voucher",
+      "type": "compare",
+      "words": [
+        "voucher",
+        "coupon"
+      ],
+      "quote": "",
+      "q": "這兩個單字的差異,是否還有其他單字需要比較?",
+      "text": "有，還有 gift card 和 rebate 值得一起比較，另外 receipt 也常被搞混。你的前提沒問題，但要補一點：voucher 不一定免費，要看券上的條件。\n\n一、先看總表\n- voucher：n. 憑證、兌換券。畫面：一張可以直接換一餐或一晚住宿的券。\nThe airline gave us a meal voucher for lunch.（航空公司給我們一張午餐餐券。）\n- coupon：n. 折價券。畫面：剪下來、結帳時少付錢的小紙片。\nShow this coupon at the register to save ten percent.（在收銀台出示這張折價券可省一成。）\n- gift card：n. 禮物卡、儲值卡。畫面：像信用卡的卡片，裡面存了一筆錢。\nShe used a gift card to buy a new bag.（她用禮物卡買了一個新包包。）\n- rebate：n. 退還的款項、回饋金。畫面：先付全額，之後錢從廠商退回來。\nYou can get a fifty-dollar rebate after you buy this printer.（買這台印表機後，你可以拿到五十美元的回饋金。）\n\n二、判斷方法\n1. 看「什麼時候少付錢」：結帳時直接折掉的多半是 coupon；先付款、事後才退錢的是 rebate。\n2. 看「券上寫什麼」：寫一項具體的東西（一餐、一晚住宿）多半是 voucher；寫折扣（10% off）多半是 coupon。\n3. voucher 不一定免費：航空公司因延誤發的 meal voucher、hotel voucher 通常等於免費，但常有金額上限。\nThe airline gave stranded passengers a hotel voucher, so the room was free.（航空公司給滯留乘客住宿券，所以房間免費。）\n4. 一般商家的 voucher 可能只折抵固定金額，超過的要自己付；coupon 則幾乎都是「少付一點」，不是免費。\nThis coupon gives you twenty percent off, but you still pay the rest.（這張折價券給你八折，剩下的還是要付。）\n5. 不是絕對規則：英式英語常把 voucher 當折價券或禮券用（gift voucher 就是禮券），實際以券上的條件為準。\n\n三、常考搭配\n- voucher：meal voucher（餐券）、hotel voucher（住宿券）、redeem a voucher（兌換優待券）、gift voucher（禮券）\n- coupon：clip a coupon（剪下折價券）、use a coupon（使用折價券）、coupon code（折扣代碼）、expired coupon（過期的折價券）\n- gift card：redeem a gift card（兌換禮物卡）、give a gift card（送禮物卡）、gift card balance（禮物卡餘額）\n- rebate：mail-in rebate（郵寄申請的回饋金）、claim a rebate（申請回饋金）、tax rebate（退稅）\n\n四、最容易混的地方\n- voucher vs coupon：中文都翻成「券」。想「換一項東西」用 voucher，想「少付一點」用 coupon。\n- voucher vs gift card：gift card 存的是一筆錢，可以自由挑東西買；voucher 常限定某項服務或某家店。\n- voucher vs receipt：receipt 是付款後的收據，不能拿去換東西；voucher 是之後可以拿去換東西的憑證。\n- coupon vs rebate：coupon 是結帳前折掉，rebate 是付完錢之後再退。\n- refund 和 compensation 是退錢或補償，不是「券」。\n\n五、練習\n請選出最適合填入空格的單字。",
+      "examples": [
+        {
+          "en": "The airline gave us a meal voucher for lunch.",
+          "zh": "航空公司給我們一張午餐餐券。"
+        },
+        {
+          "en": "Show this coupon at the register to save ten percent.",
+          "zh": "在收銀台出示這張折價券可省一成。"
+        },
+        {
+          "en": "She used a gift card to buy a new bag.",
+          "zh": "她用禮物卡買了一個新包包。"
+        },
+        {
+          "en": "You can get a fifty-dollar rebate after you buy this printer.",
+          "zh": "買這台印表機後，你可以拿到五十美元的回饋金。"
+        },
+        {
+          "en": "The airline gave stranded passengers a hotel voucher, so the room was free.",
+          "zh": "航空公司給滯留乘客住宿券，所以房間免費。"
+        },
+        {
+          "en": "This coupon gives you twenty percent off, but you still pay the rest.",
+          "zh": "這張折價券給你八折，剩下的還是要付。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "The airline gave delayed passengers a ____ for one free meal.",
+          "options": [
+            "voucher",
+            "rebate",
+            "receipt",
+            "refund"
+          ],
+          "answer": 0,
+          "why": "航空公司發的、可換一餐的憑證是 voucher。"
+        },
+        {
+          "q": "Show this ____ at checkout to get 15% off your order.",
+          "options": [
+            "receipt",
+            "coupon",
+            "itinerary",
+            "refund"
+          ],
+          "answer": 1,
+          "why": "結帳時出示、少付一點錢的是 coupon。"
+        },
+        {
+          "q": "After buying the laptop, I mailed a form to get a fifty-dollar ____.",
+          "options": [
+            "coupon",
+            "receipt",
+            "rebate",
+            "itinerary"
+          ],
+          "answer": 2,
+          "why": "先付全額、事後寄表格申請退錢，是 rebate。"
+        },
+        {
+          "q": "Please keep your ____ as proof that you paid.",
+          "options": [
+            "rebate",
+            "voucher",
+            "coupon",
+            "receipt"
+          ],
+          "answer": 3,
+          "why": "付款證明是 receipt（收據），不能拿去換東西。"
+        }
+      ]
+    },
+    {
+      "id": "dpmxserlt7eogn",
+      "word": "voucher",
+      "type": "compare",
+      "words": [
+        "voucher",
+        "coupon"
+      ],
+      "quote": "",
+      "q": "單字比較\nvoucher / coupon：這兩個單字的差異,是否還有其他單字需要比較?\n✎ 重寫\n🔊\n🎙\nvoucher\n🔊\n🎙\ncoupon\n有，還有 gift card 和 rebate 值得一起比較，另外 receipt 也常被搞混。你的前提沒問題，但要補一點：voucher 不一定免費，要看券上的條件。 重寫合適內容",
+      "replaces": [
+        "dpmxsehop8i5j7"
+      ],
+      "text": "voucher 和 coupon 中文都常翻成「券」，差別在「券的用途」：voucher 是可以換一項東西或抵一筆錢的憑證，coupon 多半是讓你少付一點錢的折價券。要一起比較的字有 gift card、rebate，另外 receipt 也常被搞混。注意：voucher 不一定免費，要看券上寫的條件。\n\n一、先看總表\n- voucher：n. 憑證、兌換券；（會計）付款憑單。畫面：一張可以換一餐或一晚住宿的券。\nThe airline gave us a meal voucher for lunch.（航空公司給我們一張午餐餐券。）\n- coupon：n. 折價券、優惠券。畫面：剪下來、結帳時少付錢的小紙片。\nShow this coupon at the register to save ten percent.（在收銀台出示這張折價券可省一成。）\n- gift card：n. 禮物卡、儲值卡。畫面：像信用卡的卡片，裡面存了一筆錢。\nShe used a gift card to buy a new bag.（她用禮物卡買了一個新包包。）\n- rebate：n. 退還的款項、回饋金。畫面：先付全額，事後錢從廠商退回來。\nYou can get a fifty-dollar rebate after you buy this printer.（買這台印表機後，你可以拿到五十美元的回饋金。）\n\n二、判斷方法\n1. 看「券上寫什麼」：寫一項具體的東西（一餐、一晚住宿）多半是 voucher；寫折扣（10% off）多半是 coupon。\n2. 看「什麼時候少付錢」：結帳時直接折掉的是 coupon；先付款、事後才退錢的是 rebate。\n3. voucher 不一定免費：航空公司因延誤發的 meal voucher、hotel voucher，通常等於免費，但常有金額上限。\nThe airline gave stranded passengers a hotel voucher, so the room was free.（航空公司給滯留乘客住宿券，所以房間免費。）\n4. 一般商家的 voucher 可能只折抵固定金額，超過的部分要自己付。\nThis $20 voucher covers only part of the bill, so we paid the rest.（這張二十美元的兌換券只抵部分帳單，其餘我們自己付。）\n5. coupon 多半是「少付一點」，不是免費；但也有少數寫明「送一杯」的 coupon，一樣要看券上的條件。\nThis coupon gives you twenty percent off, but you still pay the rest.（這張折價券給你八折，剩下的還是要付。）\n6. 不是絕對規則：英式英語常把 voucher 當折價券或禮券用（gift voucher 就是禮券），實際以券上的條件為準。\n7. 商務會計裡的 voucher 是「付款憑單」，不是給顧客的券，看到 payment voucher 就是這個意思。\nThe accountant filed each payment voucher with the matching invoice.（會計把每張付款憑單和對應的發票歸檔。）\n\n三、常考搭配\n- voucher：meal voucher（餐券）、hotel voucher（住宿券）、redeem a voucher（兌換優待券）、gift voucher（禮券）\n- coupon：clip a coupon（剪下折價券）、use a coupon（使用折價券）、coupon code（折扣代碼）、expired coupon（過期的折價券）\n- gift card：redeem a gift card（兌換禮物卡）、give a gift card（送禮物卡）、gift card balance（禮物卡餘額）\n- rebate：mail-in rebate（郵寄申請的回饋金）、claim a rebate（申請回饋金）、tax rebate（退稅）\n\n四、最容易混的地方\n- voucher vs coupon：想「換一項東西」或「抵一筆固定金額」用 voucher，想「少付一點」用 coupon。\n- voucher vs gift card：gift card 存的是一筆錢，多半可以自由挑東西買；voucher 常限定某項服務或某家店。\n- voucher vs receipt：receipt 是付款後的收據，不能拿去換東西；voucher 是之後可以拿去換東西的憑證。\n- coupon vs rebate：coupon 是結帳前折掉，rebate 是付完錢之後再退。\n- refund 和 compensation 是退錢或補償，不是「券」。\n\n五、練習\n請選出最適合填入空格的單字。",
+      "examples": [
+        {
+          "en": "The airline gave us a meal voucher for lunch.",
+          "zh": "航空公司給我們一張午餐餐券。"
+        },
+        {
+          "en": "Show this coupon at the register to save ten percent.",
+          "zh": "在收銀台出示這張折價券可省一成。"
+        },
+        {
+          "en": "She used a gift card to buy a new bag.",
+          "zh": "她用禮物卡買了一個新包包。"
+        },
+        {
+          "en": "You can get a fifty-dollar rebate after you buy this printer.",
+          "zh": "買這台印表機後，你可以拿到五十美元的回饋金。"
+        },
+        {
+          "en": "The airline gave stranded passengers a hotel voucher, so the room was free.",
+          "zh": "航空公司給滯留乘客住宿券，所以房間免費。"
+        },
+        {
+          "en": "This $20 voucher covers only part of the bill, so we paid the rest.",
+          "zh": "這張二十美元的兌換券只抵部分帳單，其餘我們自己付。"
+        },
+        {
+          "en": "This coupon gives you twenty percent off, but you still pay the rest.",
+          "zh": "這張折價券給你八折，剩下的還是要付。"
+        },
+        {
+          "en": "The accountant filed each payment voucher with the matching invoice.",
+          "zh": "會計把每張付款憑單和對應的發票歸檔。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "The airline gave delayed passengers a ____ for one free meal.",
+          "options": [
+            "voucher",
+            "rebate",
+            "receipt",
+            "refund"
+          ],
+          "answer": 0,
+          "why": "可以直接換一餐的憑證是 voucher。"
+        },
+        {
+          "q": "Show this ____ at checkout to get 15% off your order.",
+          "options": [
+            "receipt",
+            "coupon",
+            "itinerary",
+            "invoice"
+          ],
+          "answer": 1,
+          "why": "結帳時出示、折掉一部分金額的是 coupon。"
+        },
+        {
+          "q": "After buying the laptop, I mailed a form to get a fifty-dollar ____.",
+          "options": [
+            "rebate",
+            "receipt",
+            "itinerary",
+            "invoice"
+          ],
+          "answer": 0,
+          "why": "先付全額，事後寄表格申請退錢，是 rebate。"
+        },
+        {
+          "q": "The balance on this ____ is still $30, so you can buy anything in the store.",
+          "options": [
+            "receipt",
+            "rebate",
+            "gift card",
+            "coupon"
+          ],
+          "answer": 2,
+          "why": "存了一筆錢、可自由購買的是 gift card。"
+        },
+        {
+          "q": "Please keep your ____ as proof that you paid for the meal.",
+          "options": [
+            "rebate",
+            "receipt",
+            "coupon",
+            "gift card"
+          ],
+          "answer": 1,
+          "why": "付款證明是 receipt（收據），不能拿去換東西。"
+        }
+      ]
+    },
+    {
+      "id": "dpmxseuu0qvy2u",
+      "word": "voucher",
+      "type": "compare",
+      "words": [
+        "voucher",
+        "coupon",
+        "rebate"
+      ],
+      "quote": "",
+      "q": "這兩個單字的差異,是否還有其他單字需要比較?",
+      "replaces": [
+        "dpmxsehop8i5j7"
+      ],
+      "text": "這三個字都和「省錢或換東西」有關，差別在「什麼時候、用什麼形式拿到好處」：coupon 在結帳時折價，voucher 是憑證，可以換一項東西或抵一筆固定金額，rebate 則是付完錢之後，廠商再退一部分錢給你。另外 gift card 和 receipt 也很容易搞混。voucher 不一定免費，要看券上寫的條件。\n\n一、先看總表\n- voucher：n. 憑證、兌換券。畫面：一張可以換一餐或一晚住宿的券。\nThe airline gave us a meal voucher for lunch.（航空公司給我們一張午餐餐券。）\n- coupon：n. 折價券。畫面：剪下來、結帳時少付錢的小紙片。\nShow this coupon at the register to save ten percent.（在收銀台出示這張折價券可省一成。）\n- rebate：n. 退還的款項、回饋金。畫面：先付全額，事後錢從廠商退回來。\nYou can get a fifty-dollar rebate after you buy this printer.（買這台印表機後，你可以拿到五十美元的回饋金。）\n\n二、判斷方法\n1. 看「好處什麼時候拿到」：付款前或付款時先拿到券，是 voucher 或 coupon；付款之後才拿回錢，是 rebate。\n2. 看「券上寫什麼」：寫一項具體的東西（一餐、一晚住宿）多半是 voucher；寫折扣（10% off）多半是 coupon。\n3. voucher 不一定免費：航空公司發的 hotel voucher 通常抵房費，但可能有金額上限，也可能不含餐點。\nThe hotel voucher covers one night, but meals are not included.（住宿券涵蓋一晚，但不含餐點。）\n4. rebate 常要自己申請：多半要填表或上網登記，過了期限就拿不到。\nCustomers must mail the form within thirty days to claim the rebate.（顧客必須在三十天內寄出表格，才能申請回饋金。）\n5. rebate 和 refund 不同：refund 是整筆退回（例如退貨），rebate 通常只退一部分。\nA refund returns all your money, but a rebate returns only part of it.（refund 退回全部的錢，rebate 只退回一部分。）\n6. 不是絕對規則：英式英語常把 voucher 當折價券或禮券用，實際以券上的條件為準。\n\n三、常考搭配\n- voucher：meal voucher（餐券）、hotel voucher（住宿券）、redeem a voucher（兌換優待券）\n- coupon：clip a coupon（剪下折價券）、use a coupon（使用折價券）、coupon code（折扣代碼）\n- rebate：mail-in rebate（郵寄申請的回饋金）、claim a rebate（申請回饋金）、tax rebate（退稅）\n\n四、最容易混的地方\n- voucher vs rebate：voucher 是先拿券、之後去換東西；rebate 是先花錢、之後才拿到退款。\n- coupon vs rebate：coupon 是結帳當下就折掉，rebate 是付完錢之後才退。\n- voucher vs coupon：想「換一項東西」或「抵一筆固定金額」用 voucher，想「少付一點」用 coupon。\n- gift card：存的是一筆錢，多半可以自由挑東西買，和限定用途的 voucher 不同。\n- receipt 是付款後的收據，不能拿去換東西。\n\n五、練習\n請選出最適合填入空格的單字。",
+      "examples": [
+        {
+          "en": "The airline gave us a meal voucher for lunch.",
+          "zh": "航空公司給我們一張午餐餐券。"
+        },
+        {
+          "en": "Show this coupon at the register to save ten percent.",
+          "zh": "在收銀台出示這張折價券可省一成。"
+        },
+        {
+          "en": "You can get a fifty-dollar rebate after you buy this printer.",
+          "zh": "買這台印表機後，你可以拿到五十美元的回饋金。"
+        },
+        {
+          "en": "The hotel voucher covers one night, but meals are not included.",
+          "zh": "住宿券涵蓋一晚，但不含餐點。"
+        },
+        {
+          "en": "Customers must mail the form within thirty days to claim the rebate.",
+          "zh": "顧客必須在三十天內寄出表格，才能申請回饋金。"
+        },
+        {
+          "en": "A refund returns all your money, but a rebate returns only part of it.",
+          "zh": "refund 退回全部的錢，rebate 只退回一部分。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Mail this form to get a fifty-dollar ____ from the manufacturer.",
+          "options": [
+            "rebate",
+            "coupon",
+            "receipt",
+            "itinerary"
+          ],
+          "answer": 0,
+          "why": "先付錢、事後寄表格申請退錢，是 rebate。"
+        },
+        {
+          "q": "The twenty-dollar meal ____ lets each guest order dinner at the hotel restaurant.",
+          "options": [
+            "voucher",
+            "rebate",
+            "refund",
+            "invoice"
+          ],
+          "answer": 0,
+          "why": "可以換一餐或抵固定金額的憑證是 voucher。"
+        },
+        {
+          "q": "The cashier scanned my ____ and took ten percent off the price.",
+          "options": [
+            "rebate",
+            "coupon",
+            "refund",
+            "receipt"
+          ],
+          "answer": 1,
+          "why": "結帳當下折掉一部分金額的是 coupon。"
+        },
+        {
+          "q": "I paid full price today, but the store will send me part of the money later as a ____.",
+          "options": [
+            "coupon",
+            "rebate",
+            "receipt",
+            "voucher"
+          ],
+          "answer": 1,
+          "why": "付款之後才退一部分錢，是 rebate。"
+        }
+      ]
+    },
+    {
+      "id": "dpmxsf1ctnj07o",
+      "word": "voucher",
+      "type": "compare",
+      "words": [
+        "voucher",
+        "coupon",
+        "rebate",
+        "cashback",
+        "reward points"
+      ],
+      "quote": "",
+      "q": "這兩個單字的差異,是否還有其他單字需要比較?",
+      "replaces": [
+        "dpmxserlt7eogn",
+        "dpmxseuu0qvy2u",
+        "dpmxsf1ctn9k7l"
+      ],
+      "text": "這幾個字都跟「省錢或換東西」有關，差別在「拿到好處的時間點和形式」：voucher 是憑證，可以換一項東西或抵一筆固定金額；coupon 多半是結帳時讓你少付一點的折價券；rebate 和 cashback 都是付完錢之後拿回一部分錢，rebate 多半針對某項產品、常要自己申請，cashback 多半按消費金額的比例、自動回到帳戶；reward points 則是累積的點數，不是錢，要先兌換才有用。另外 gift card 和 receipt 也很容易搞混，一起比較。注意：voucher 不一定免費，要看券上寫的條件。\n\n一、先看總表\n- voucher：n. 憑證、兌換券；（會計）付款憑單。畫面：一張可以換一餐或一晚住宿的券。\nThe airline gave us a meal voucher for lunch.（航空公司給我們一張午餐餐券。）\n- coupon：n. 折價券、優惠券。畫面：剪下來、結帳時少付錢的小紙片。\nShow this coupon at the register to save ten percent.（在收銀台出示這張折價券可省一成。）\n- rebate：n. 退還的款項、回饋金。畫面：先付全額，事後錢從廠商退回來。\nYou can get a fifty-dollar rebate after you buy this printer.（買這台印表機後，你可以拿到五十美元的回饋金。）\n- cashback：n. 現金回饋。畫面：每次刷卡，一小部分錢自動回到你的帳戶。\nOur company card gives two percent cashback on every purchase.（我們公司的信用卡每筆消費都有百分之二的現金回饋。）\n- reward points：n. 回饋點數、紅利點數。畫面：每次消費累積一點，之後拿去換東西。\nYou earn one reward point for every dollar you spend.（你每消費一美元，就能累積一點回饋點數。）\nReward points expire after twelve months, so please use them soon.（回饋點數十二個月後會到期，所以請盡快使用。）\n- gift card：n. 禮物卡、儲值卡。畫面：像信用卡的卡片，裡面存了一筆錢。\nShe used a gift card to buy a new bag.（她用禮物卡買了一個新包包。）\n\n二、判斷方法\n1. 看「券上寫什麼」：寫一項具體的東西（一餐、一晚住宿）多半是 voucher；寫折扣（10% off）多半是 coupon。\n2. 看「好處什麼時候拿到」：付款前或付款時先拿到券，是 voucher 或 coupon；付款之後才拿回錢，是 rebate 或 cashback。\n3. voucher 不一定免費：航空公司因延誤發的 meal voucher、hotel voucher 通常等於免費，但常有金額上限，也可能不含其他消費。\nThe airline gave stranded passengers a hotel voucher, so the room was free.（航空公司給滯留乘客住宿券，所以房間免費。）\n4. 一般商家的 voucher 可能只折抵固定金額，超過的部分要自己付；coupon 多半也是「少付一點」，不是免費，但少數寫明「送一杯」的 coupon 要看券上的條件。\nThis $20 voucher covers only part of the bill, so we paid the rest.（這張二十美元的兌換券只抵部分帳單，其餘我們自己付。）\n5. rebate 常要自己申請：多半要填表或上網登記，過了期限就拿不到。\nCustomers must mail the form within thirty days to claim the rebate.（顧客必須在三十天內寄出表格，才能申請回饋金。）\n6. rebate 和 refund 不同：refund 是整筆退回（例如退貨），rebate 通常只退一部分。\nA refund returns all your money, but a rebate returns only part of it.（refund 退回全部的錢，rebate 只退回一部分。）\n7. cashback 和 rebate 都是「事後拿回一部分錢」：cashback 多半按消費金額的百分比，自動回到信用卡或帳戶；rebate 多半針對某項產品，由廠商退一部分價款。美式英語有時會混用，所以這是「多半如此」，不是絕對規則。\n8. reward points 不是錢：它是累積的點數，要拿去兌換商品、折抵金額或里程，價值依店家規定，也常有期限，所以和 cashback 不同。\n9. 不是絕對規則：英式英語常把 voucher 當折價券或禮券用（gift voucher 就是禮券），實際以券上的條件為準。\n10. 商務會計裡的 voucher 是「付款憑單」，不是給顧客的券，看到 payment voucher 就是這個意思。\nThe accountant filed each payment voucher with the matching invoice.（會計把每張付款憑單和對應的發票歸檔。）\n\n三、常考搭配\n- voucher：meal voucher（餐券）、hotel voucher（住宿券）、redeem a voucher（兌換優待券）、gift voucher（禮券）\n- coupon：clip a coupon（剪下折價券）、use a coupon（使用折價券）、coupon code（折扣代碼）、expired coupon（過期的折價券）\n- rebate：mail-in rebate（郵寄申請的回饋金）、claim a rebate（申請回饋金）、tax rebate（退稅）\n- cashback：earn cashback（賺取現金回饋）、cashback offer（現金回饋優惠）、cashback on purchases（消費的現金回饋）\n- reward points：earn reward points（累積回饋點數）、redeem reward points（兌換回饋點數）、points balance（點數餘額）\n- gift card：redeem a gift card（兌換禮物卡）、give a gift card（送禮物卡）、gift card balance（禮物卡餘額）\n\n四、最容易混的地方\n- voucher vs coupon：想「換一項東西」或「抵一筆固定金額」用 voucher，想「少付一點」用 coupon。\n- voucher vs rebate：voucher 是先拿券、之後去換東西；rebate 是先花錢、之後才拿到退款。\n- coupon vs rebate：coupon 是結帳當下就折掉，rebate 是付完錢之後才退。\n- rebate vs cashback：rebate 多半針對某項產品、常要申請；cashback 多半按消費比例、自動回到帳戶。\n- cashback vs reward points：cashback 是真的錢；reward points 是點數，要兌換後才有價值。\n- reward points vs voucher：點數累積到一定數量，常能兌換成 voucher 或商品；voucher 本身已經是可以直接使用的憑證。\n- voucher vs gift card：gift card 存的是一筆錢，多半可以自由挑東西買；voucher 常限定某項服務或某家店。\n- voucher vs receipt：receipt 是付款後的收據，不能拿去換東西。\n- refund 和 compensation 是退錢或補償，不是「券」。\n\n五、練習\n請選出最適合填入空格的單字。",
+      "examples": [
+        {
+          "en": "The airline gave us a meal voucher for lunch.",
+          "zh": "航空公司給我們一張午餐餐券。"
+        },
+        {
+          "en": "Show this coupon at the register to save ten percent.",
+          "zh": "在收銀台出示這張折價券可省一成。"
+        },
+        {
+          "en": "You can get a fifty-dollar rebate after you buy this printer.",
+          "zh": "買這台印表機後，你可以拿到五十美元的回饋金。"
+        },
+        {
+          "en": "Our company card gives two percent cashback on every purchase.",
+          "zh": "我們公司的信用卡每筆消費都有百分之二的現金回饋。"
+        },
+        {
+          "en": "You earn one reward point for every dollar you spend.",
+          "zh": "你每消費一美元，就能累積一點回饋點數。"
+        },
+        {
+          "en": "Reward points expire after twelve months, so please use them soon.",
+          "zh": "回饋點數十二個月後會到期，所以請盡快使用。"
+        },
+        {
+          "en": "She used a gift card to buy a new bag.",
+          "zh": "她用禮物卡買了一個新包包。"
+        },
+        {
+          "en": "The airline gave stranded passengers a hotel voucher, so the room was free.",
+          "zh": "航空公司給滯留乘客住宿券，所以房間免費。"
+        },
+        {
+          "en": "This $20 voucher covers only part of the bill, so we paid the rest.",
+          "zh": "這張二十美元的兌換券只抵部分帳單，其餘我們自己付。"
+        },
+        {
+          "en": "Customers must mail the form within thirty days to claim the rebate.",
+          "zh": "顧客必須在三十天內寄出表格，才能申請回饋金。"
+        },
+        {
+          "en": "A refund returns all your money, but a rebate returns only part of it.",
+          "zh": "refund 退回全部的錢，rebate 只退回一部分。"
+        },
+        {
+          "en": "The accountant filed each payment voucher with the matching invoice.",
+          "zh": "會計把每張付款憑單和對應的發票歸檔。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "The airline gave delayed passengers a ____ for one free meal.",
+          "options": [
+            "voucher",
+            "rebate",
+            "receipt",
+            "refund"
+          ],
+          "answer": 0,
+          "why": "可以直接換一餐的憑證是 voucher。"
+        },
+        {
+          "q": "Show this ____ at checkout to get 15% off your order.",
+          "options": [
+            "receipt",
+            "coupon",
+            "itinerary",
+            "invoice"
+          ],
+          "answer": 1,
+          "why": "結帳時出示、折掉一部分金額的是 coupon。"
+        },
+        {
+          "q": "I paid full price, then mailed a form to the maker to get part of the money back as a ____.",
+          "options": [
+            "coupon",
+            "rebate",
+            "receipt",
+            "gift card"
+          ],
+          "answer": 1,
+          "why": "先付全額、事後寄表格申請退一部分錢，是 rebate。"
+        },
+        {
+          "q": "My credit card returns one percent of every purchase to my account as ____.",
+          "options": [
+            "itinerary",
+            "voucher",
+            "cashback",
+            "receipt"
+          ],
+          "answer": 2,
+          "why": "按消費比例、自動回到帳戶的錢是 cashback。"
+        },
+        {
+          "q": "I earn ____ with every flight, and I can exchange them for free tickets.",
+          "options": [
+            "reward points",
+            "receipts",
+            "invoices",
+            "refunds"
+          ],
+          "answer": 0,
+          "why": "累積後可兌換東西的點數是 reward points，不是現金。"
+        }
+      ]
     }
   ]
 }
