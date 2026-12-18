@@ -1,0 +1,203 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "enclose",
+      "type": "word",
+      "ipa": "/ɪnˈkloʊz/",
+      "pos": "v.",
+      "zh": "隨函附上、圍住",
+      "en": "to put something in the same envelope or package",
+      "note": "多益最常見於商業書信與包裹說明，如 Please find enclosed...（隨函附上…）。語氣正式，指紙本信件或包裹內附的東西。",
+      "grammar_note": "Please find enclosed 後面接附件；enclosed 當形容詞放在名詞前，如 the enclosed form。",
+      "forms": [
+        {
+          "w": "encloses",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "隨附（第三人稱單數）",
+          "ipa": "/ɪnˈkloʊzɪz/",
+          "example": {
+            "en": "The package encloses a manual and two spare batteries.",
+            "zh": "這個包裹內附一本手冊和兩顆備用電池。"
+          }
+        },
+        {
+          "w": "enclosed",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "隨附（過去式）",
+          "ipa": "/ɪnˈkloʊzd/",
+          "example": {
+            "en": "He enclosed a short note with the sample products.",
+            "zh": "他在樣品中附了一張簡短的便條。"
+          }
+        },
+        {
+          "w": "enclosed",
+          "label": "形容詞",
+          "pos": "adj.",
+          "zh": "隨附的",
+          "ipa": "/ɪnˈkloʊzd/",
+          "example": {
+            "en": "Please sign the enclosed form and return it by Friday.",
+            "zh": "請在隨附的表格上簽名，並於星期五前寄回。"
+          }
+        },
+        {
+          "w": "enclosing",
+          "label": "現在分詞／動名詞",
+          "pos": "v.",
+          "zh": "隨附中、隨附",
+          "ipa": "/ɪnˈkloʊzɪŋ/",
+          "example": {
+            "en": "Enclosing a map will help visitors find our office.",
+            "zh": "附上地圖可以幫助訪客找到我們的辦公室。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "enclose a check",
+          "zh": "附上支票",
+          "example": {
+            "en": "Please enclose a check for the full amount.",
+            "zh": "請附上全額的支票。"
+          }
+        },
+        {
+          "phrase": "enclose a copy",
+          "zh": "附上影本",
+          "example": {
+            "en": "Remember to enclose a copy of your passport.",
+            "zh": "請記得附上你的護照影本。"
+          }
+        },
+        {
+          "phrase": "please find enclosed",
+          "zh": "隨函附上",
+          "example": {
+            "en": "Please find enclosed the invoice for last month's order.",
+            "zh": "隨函附上上個月訂單的發票。"
+          }
+        }
+      ],
+      "examples": [
+        {
+          "tag": "信件",
+          "en": "I am enclosing a copy of the contract for your records.",
+          "zh": "我隨信附上合約影本供您留存。"
+        },
+        {
+          "tag": "退貨",
+          "en": "Please enclose the receipt with the item you return.",
+          "zh": "退貨時，請把收據和商品放在一起。"
+        },
+        {
+          "tag": "場地",
+          "en": "A tall fence encloses the entire factory site.",
+          "zh": "一道高高的圍欄圍住整個工廠園區。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "disclose",
+          "ipa": "/dɪˈskloʊz/",
+          "diff": "結尾相近；disclose 是「透露、公開」資訊，和附上東西無關。",
+          "zh": "透露、公開",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The company will not disclose the price of the deal.",
+            "zh": "公司不會公開這筆交易的價格。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "attach",
+          "ipa": "/əˈtætʃ/",
+          "diff": "attach 常用於電子郵件附檔；enclose 用於紙本信件或包裹內附。",
+          "zh": "附加、附上",
+          "example": {
+            "en": "Please attach the file to your email.",
+            "zh": "請把檔案附加在你的電子郵件中。"
+          }
+        },
+        {
+          "phrase": "include",
+          "ipa": "/ɪnˈkluːd/",
+          "diff": "include 泛指「包含」，不限於信件或包裹。",
+          "zh": "包含、附有",
+          "example": {
+            "en": "We include a manual with every product.",
+            "zh": "我們每件產品都附有一本手冊。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "attachment",
+          "pos": "n.",
+          "zh": "附件",
+          "ipa": "/əˈtætʃmənt/",
+          "example": {
+            "en": "Please open the attachment to see the new price list.",
+            "zh": "請打開附件查看新的價目表。"
+          }
+        },
+        {
+          "w": "envelope",
+          "pos": "n.",
+          "zh": "信封",
+          "ipa": "/ˈenvəloʊp/",
+          "example": {
+            "en": "Put the form in the envelope and seal it.",
+            "zh": "把表格放進信封並封好。"
+          }
+        }
+      ],
+      "derived": [
+        {
+          "w": "enclosure",
+          "ipa": "/ɪnˈkloʊʒɚ/",
+          "pos": "n.",
+          "zh": "附件、圍起來的區域",
+          "link": "enclose + -ure，動作的結果，像 close → closure；信末的 Enclosure 表示有附件",
+          "example": {
+            "en": "The enclosure contains a signed copy of the new contract.",
+            "zh": "附件中有一份已簽名的新合約影本。"
+          }
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/ɪnˈkloʊz/",
+          "zh": "隨函附上",
+          "en": "to put something in the same envelope or package",
+          "distinguish": "旁邊有 letter、check、copy、form 等字時，指隨信附上。",
+          "example": {
+            "en": "Please enclose your résumé with the application form.",
+            "zh": "請把履歷和申請表放在一起寄出。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/ɪnˈkloʊz/",
+          "zh": "圍住、圈起來",
+          "en": "to put a wall or fence around a place",
+          "distinguish": "旁邊有 fence、wall、garden、site 等字時，指把地方圍起來。",
+          "example": {
+            "en": "A glass wall encloses the meeting area on the second floor.",
+            "zh": "玻璃牆把二樓的會議區圍了起來。"
+          }
+        }
+      ]
+    }
+  ]
+}
