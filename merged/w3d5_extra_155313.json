@@ -1,0 +1,287 @@
+{
+  "week": 3,
+  "day": 5,
+  "extra_vocab": [
+    {
+      "text": "complimentary",
+      "type": "word",
+      "ipa": "/ˌkɑːmpləˈmentri/",
+      "pos": "adj.",
+      "zh": "免費贈送的；讚美的",
+      "en": "given to customers for free, or saying good things about someone or something",
+      "en_zh": "免費提供給顧客的，或對某人或某事說好話的",
+      "note": "w3d5｜在這篇廣告中：「…anyone signing up for a new membership on the spot will be given a complimentary carrying case.」complimentary 修飾 carrying case，指新會員當場獲贈的免費提袋，不是「讚美」的意思。語氣比 free 正式，常見於飯店、航空與廣告。",
+      "ctx_zh": "在櫃檯兌換紅利點數的會員可再享額外折抵百分之十，而當場申辦新會員的人則會獲贈一個免費的提袋。",
+      "grammar_note": "表示「讚美」時，後面用 about 或 of 接讚美的對象：\n✓ The manager was complimentary about her report.\n✓ Clients were complimentary of the new design.\n✗ The manager was complimentary for her report.（for 不能接讚美的對象）\n\n表示「免費」時多半放在名詞前面，和拼法相近的 complementary（互補的）不要寫混：\n✓ a complimentary carrying case（免費的提袋）\n✗ a complementary carrying case（變成「互補的提袋」，意思不通）",
+      "forms": [
+        {
+          "w": "compliment",
+          "label": "名詞（原形）",
+          "pos": "n.",
+          "zh": "稱讚、恭維",
+          "ipa": "/ˈkɑːmplɪmənt/",
+          "example": {
+            "en": "The manager paid the team a compliment on their quick work.",
+            "zh": "經理稱讚團隊工作迅速。"
+          }
+        },
+        {
+          "w": "compliments",
+          "label": "名詞複數",
+          "pos": "n.",
+          "zh": "稱讚（複數）",
+          "ipa": "/ˈkɑːmplɪmənts/",
+          "example": {
+            "en": "We received many compliments about the new store layout.",
+            "zh": "我們收到許多對新店面配置的稱讚。"
+          }
+        },
+        {
+          "w": "compliment",
+          "label": "動詞（原形）",
+          "pos": "v.",
+          "zh": "稱讚",
+          "ipa": "/ˈkɑːmplɪˌment/",
+          "example": {
+            "en": "I want to compliment your staff for their excellent service.",
+            "zh": "我想稱讚貴公司員工優質的服務。"
+          }
+        },
+        {
+          "w": "complimented",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "稱讚了",
+          "ipa": "/ˈkɑːmplɪˌmentɪd/",
+          "example": {
+            "en": "The client complimented our designer on the clear presentation.",
+            "zh": "客戶稱讚我們的設計師簡報清楚。"
+          }
+        },
+        {
+          "w": "compliments",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "稱讚",
+          "ipa": "/ˈkɑːmplɪˌments/",
+          "example": {
+            "en": "She always compliments her team after a successful project.",
+            "zh": "每次專案成功後，她總會稱讚她的團隊。"
+          }
+        },
+        {
+          "w": "complimenting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在稱讚",
+          "ipa": "/ˈkɑːmplɪˌmentɪŋ/",
+          "example": {
+            "en": "The director is complimenting the staff on their teamwork.",
+            "zh": "主任正在稱讚員工的團隊合作。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "complimentary breakfast",
+          "zh": "免費早餐【商業・非直覺：complimentary 字面像「讚美的」，在此是「招待、免費」】",
+          "example": {
+            "en": "The hotel offers a complimentary breakfast every morning.",
+            "zh": "這家飯店每天早上提供免費早餐。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "complimentary ticket",
+          "zh": "招待券、贈票【商業】",
+          "example": {
+            "en": "Each speaker will receive two complimentary tickets to the show.",
+            "zh": "每位講者將獲得兩張這場表演的招待券。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "complimentary gift",
+          "zh": "免費贈品【商業】",
+          "example": {
+            "en": "Customers who spend over fifty dollars get a complimentary gift.",
+            "zh": "消費超過五十美元的顧客可獲得免費贈品。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "complimentary copy",
+          "zh": "贈閱本【正式・商業】",
+          "example": {
+            "en": "We will send you a complimentary copy of the report.",
+            "zh": "我們會寄給您一份報告的贈閱本。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "飯店",
+          "en": "Guests can enjoy complimentary Wi-Fi throughout the building.",
+          "zh": "住客可在整棟建築內使用免費無線網路。"
+        },
+        {
+          "tag": "航空",
+          "en": "Passengers in first class receive complimentary drinks during the flight.",
+          "zh": "頭等艙乘客在飛行期間可享用免費飲料。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Thank you for your order. A complimentary sample is enclosed.",
+          "zh": "感謝您的訂購，隨函附上免費試用品。"
+        },
+        {
+          "tag": "評論",
+          "en": "The reviewer was very complimentary about the new design.",
+          "zh": "評論者對新設計讚譽有加。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "complementary",
+          "ipa": "/ˌkɑːmpləˈmentri/",
+          "diff": "complementary /ˌkɑːmpləˈmentri/ 是「互補的」，發音幾乎相同，只差一個字母。complimentary 是「免費的、讚美的」。",
+          "zh": "互補的",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The two products are complementary, so we sell them as a set.",
+            "zh": "這兩項產品可以互補，所以我們把它們當成一組販售。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "word": "free",
+          "ipa": "/friː/",
+          "diff": "free 是日常用語；complimentary 較正式，常指企業為了服務或表達感謝而免費提供的東西。",
+          "zh": "免費的",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "Shipping is free for all orders over fifty dollars.",
+            "zh": "訂單超過五十美元一律免運費。"
+          },
+          "cefr": "A1"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "free of charge",
+          "diff": "free of charge 是中性、通用的說法，任何免費的服務或商品都能用；complimentary 帶有「招待、贈送」的感覺。",
+          "zh": "免費",
+          "example": {
+            "en": "Parking is free of charge for all registered members.",
+            "zh": "所有登記會員停車免費。"
+          },
+          "cefr": "B1+"
+        },
+        {
+          "phrase": "on the house",
+          "diff": "on the house 較口語，多用在餐廳或酒吧，表示店家請客；complimentary 較正式，用途更廣。",
+          "zh": "店家招待、免費請客",
+          "example": {
+            "en": "Dessert is on the house for every guest tonight.",
+            "zh": "今晚每位客人的甜點由店家招待。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "family": [
+        {
+          "w": "gift",
+          "pos": "n.",
+          "zh": "禮物、贈品",
+          "ipa": "/ɡɪft/",
+          "example": {
+            "en": "Every new member will receive a small gift.",
+            "zh": "每位新會員都會收到一份小禮物。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "free",
+          "pos": "adj.",
+          "zh": "免費的",
+          "ipa": "/friː/",
+          "example": {
+            "en": "Shipping is free for orders over one hundred dollars.",
+            "zh": "訂單超過一百美元可免運費。"
+          },
+          "cefr": "A1"
+        },
+        {
+          "w": "voucher",
+          "pos": "n.",
+          "zh": "優惠券、禮券",
+          "ipa": "/ˈvaʊtʃər/",
+          "example": {
+            "en": "You can use this voucher at any of our stores.",
+            "zh": "您可以在我們任何一家分店使用這張優惠券。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "discount",
+          "pos": "n.",
+          "zh": "折扣",
+          "ipa": "/ˈdɪskaʊnt/",
+          "example": {
+            "en": "Staff members receive a discount on all products.",
+            "zh": "員工購買所有產品都可享折扣。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "derived": [
+        {
+          "w": "compliment",
+          "ipa": "/ˈkɑːmplɪmənt/",
+          "pos": "n.",
+          "zh": "稱讚、恭維",
+          "link": "最基礎的詞幹，意思是稱讚；compliment + -ary 變形容詞，像 voluntary、temporary",
+          "example": {
+            "en": "She received a compliment from the client about her clear report.",
+            "zh": "她的清楚報告獲得了客戶的稱讚。"
+          },
+          "cefr": "B1+"
+        }
+      ],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "adj.",
+          "ipa": "/ˌkɑːmpləˈmentri/",
+          "zh": "免費贈送的",
+          "en": "given to customers for free",
+          "en_zh": "免費提供給顧客的",
+          "in_passage": true,
+          "example": {
+            "en": "Guests receive a complimentary drink at the reception.",
+            "zh": "賓客在接待處可獲得一杯免費飲料。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˌkɑːmpləˈmentri/",
+          "zh": "讚美的、恭維的",
+          "en": "saying good things about someone or something",
+          "en_zh": "對某人或某事說好話的",
+          "distinguish": "主詞是人、後面接 about 時，指稱讚；接贈品或服務時才是免費。",
+          "example": {
+            "en": "The manager was very complimentary about her report.",
+            "zh": "經理對她的報告讚不絕口。"
+          }
+        }
+      ],
+      "cefr": "C1"
+    }
+  ]
+}
