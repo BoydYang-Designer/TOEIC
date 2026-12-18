@@ -422,6 +422,9 @@ function qzVocab(x) {
     qzArr(e.confusable).forEach((c, ci) => {
       const cw = c && (c.word || c.phrase), ce = c && c.example && c.example.en; if (!cw || !ce) return;
       const m = qzFind(ce, cw); if (!m) return; const up = m.from === 0;
+      /* 義近（kind 含 meaning）的易混淆字：句子裡放本字也通順（例：corrected／revised、reward points／voucher），「選本字還是它」會有兩個答案 → 不出這種克漏字。
+         例句裡本來就有本字的（如 review 的例句寫了 revise）不受影響；真的要出，在該筆易混淆加 "cloze": true。（詳解頁、其他題型照舊） */
+      if (qzArr(c.kind).includes('meaning') && c.cloze !== true && !qzFind(ce, T)) return;
       const near = qzArr(e.confusable).filter(o => o && qzArr(o.kind).includes('meaning')).map(o => o.word || o.phrase).filter(Boolean); // kind＝meaning（義近，如 review／version）放進句子也通順 → 不當干擾選項
       const ds = [T].concat(conf.filter(o => o !== cw && !near.includes(o)), qzDistract(x, cw, pos, /\s/.test(cw) ? 'phrase' : 'word', 3, [], sim.concat(fam, near)));
       add({ key: id('cf|' + qzKey(cw)), w: wk, kind: '易混淆', sentAu: { kind: 'vplay', text: T, suf: '_cf' + (ci + 1), fb: ce }, stem: qzStemCloze(qzBlankAt(ce, m.from, m.to), ''), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(ce)}</p><p class="text-slate-500">${esc(c.example.zh || '')}</p><p class="mt-1"><b>${esc(cw)}</b> vs <b>${esc(T)}</b>：${esc(c.diff || '')}</p>${c.usage ? `<p class="text-slate-500">${esc(c.usage)}</p>` : ''}` });
@@ -444,7 +447,7 @@ function qzVocab(x) {
     /* 相關字（family）：句子填空 */
     qzArr(e.family).forEach((f, fi) => {
       if (!f || !f.w || !f.example || !f.example.en) return; const m = qzFind(f.example.en, f.w); if (!m) return;
-      const up = m.from === 0, ds = qzDistract(x, f.w, f.pos, 'word', 3, [T].concat(qzArr(e.forms).map(o => o && o.w)));
+      const up = m.from === 0, ds = qzDistract(x, f.w, f.pos, 'word', 3, [], [T].concat(qzArr(e.forms).map(o => o && o.w), sim, conf)); // 本字、本字的詞形、近義字、易混淆字都和相關字語意相近，放進句子可能也通順 → 一律不當干擾（以前是「優先」當干擾，造成兩個答案）
       add({ key: id('fa|' + qzKey(f.w)), w: wk, kind: '相關字', sentAu: { kind: 'vplay', text: T, suf: '_mx' + (fi + 1), fb: f.example.en }, stem: qzStemCloze(qzBlankAt(f.example.en, m.from, m.to), ''), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(f.example.en)}</p><p class="text-slate-500">${esc(f.example.zh || '')}</p><p><b>${esc(f.w)}</b> ${esc(f.pos || '')} ${esc(f.zh || '')}</p>` });
     });
   });

@@ -1,0 +1,1613 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "incheon",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈɪntʃɑːn/",
+      "pos": "n.",
+      "zh": "仁川（南韓城市，仁川國際機場所在地）",
+      "en": "a city in South Korea with a very large international airport",
+      "en_zh": "南韓的一座城市，有一座很大的國際機場",
+      "note": "Incheon 是南韓西邊的港口城市，在多益的出差、航班廣播與轉機情境裡，通常指首爾地區的主要國際機場 Incheon International Airport。專有名詞，字首要大寫；舊的拼法是 Inchon。",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "Incheon Airport",
+          "zh": "仁川機場【口語・商業】",
+          "example": {
+            "en": "The shuttle bus runs between downtown Seoul and Incheon Airport.",
+            "zh": "接駁巴士往返首爾市中心和仁川機場。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "Incheon International Airport",
+          "zh": "仁川國際機場【正式】",
+          "example": {
+            "en": "Incheon International Airport serves millions of travelers every year.",
+            "zh": "仁川國際機場每年服務數百萬名旅客。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "fly to Incheon",
+          "zh": "飛往仁川【口語】",
+          "example": {
+            "en": "We fly to Incheon every Monday for the factory visit.",
+            "zh": "我們每週一飛往仁川參觀工廠。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "arrive in Incheon",
+          "zh": "抵達仁川【商業】",
+          "example": {
+            "en": "The delegation will arrive in Incheon on Thursday morning.",
+            "zh": "代表團將在星期四早上抵達仁川。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "transfer at Incheon",
+          "zh": "在仁川轉機【商業】",
+          "example": {
+            "en": "Please transfer at Incheon if you are going to Bangkok.",
+            "zh": "如果你要去曼谷，請在仁川轉機。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "a direct flight to Incheon",
+          "zh": "直飛仁川的班機【商業】",
+          "example": {
+            "en": "There is a direct flight to Incheon every morning.",
+            "zh": "每天早上都有直飛仁川的班機。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "機場",
+          "en": "Our flight to Incheon leaves from Gate 14 at noon.",
+          "zh": "我們飛往仁川的班機中午從十四號登機門出發。"
+        },
+        {
+          "tag": "出差",
+          "en": "I will fly to Incheon next week to meet our supplier.",
+          "zh": "我下週會飛到仁川和我們的供應商見面。"
+        },
+        {
+          "tag": "轉機",
+          "en": "Passengers can transfer to Busan flights at Incheon Airport.",
+          "zh": "旅客可以在仁川機場轉乘飛往釜山的班機。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "Inchon",
+          "ipa": "/ˈɪntʃɑːn/",
+          "cefr": "B2",
+          "diff": "Inchon 是舊的羅馬拼音，現在航空公司與官方都用 Incheon；兩個指的是同一個地方。",
+          "zh": "仁川（舊拼法）",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "Older maps may spell the city name as Inchon.",
+            "zh": "較舊的地圖可能把這個城市名拼成 Inchon。"
+          }
+        },
+        {
+          "word": "Gimpo",
+          "ipa": "/ˈɡɪmpoʊ/",
+          "cefr": "B2",
+          "diff": "Gimpo 是首爾另一座機場，離市區較近；Incheon 是主要的國際機場，離市區較遠。",
+          "zh": "金浦（首爾的機場）",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "Short flights to Tokyo usually leave from Gimpo, not Incheon.",
+            "zh": "飛東京的短程班機通常從金浦起飛，不是從仁川。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "Seoul",
+          "pos": "n.",
+          "zh": "首爾",
+          "ipa": "/soʊl/",
+          "example": {
+            "en": "Our Seoul office is about an hour from the airport.",
+            "zh": "我們的首爾辦公室離機場大約一小時。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "Busan",
+          "pos": "n.",
+          "zh": "釜山",
+          "ipa": "/ˈbuːsɑːn/",
+          "example": {
+            "en": "The sales team will visit Busan after the Seoul meeting.",
+            "zh": "業務團隊會在首爾會議後去釜山。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "terminal",
+          "pos": "n.",
+          "zh": "航廈",
+          "ipa": "/ˈtɜːrmɪnəl/",
+          "example": {
+            "en": "Our flight leaves from Terminal 2 at Incheon Airport.",
+            "zh": "我們的班機從仁川機場第二航廈出發。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "airport",
+          "pos": "n.",
+          "zh": "機場",
+          "ipa": "/ˈerpɔːrt/",
+          "example": {
+            "en": "Please arrive at the airport two hours before departure.",
+            "zh": "請在起飛前兩小時抵達機場。"
+          },
+          "cefr": "A2"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "plane",
+      "type": "word",
+      "cefr": "A2",
+      "ipa": "/pleɪn/",
+      "pos": "n.",
+      "zh": "飛機；平面；（木工）刨子",
+      "en": "a vehicle with wings that flies in the sky, or a flat surface, or a tool that makes wood smooth",
+      "en_zh": "有翅膀、在天上飛的交通工具，或指平坦的表面，或指把木頭刨平的工具",
+      "note": "在多益的出差、機場情境裡，plane 幾乎都是「飛機」，比 airplane 短、比 aircraft 口語，常搭配 by plane、board a plane。美式英語也常說 airplane，意思一樣。",
+      "forms": [
+        {
+          "w": "planes",
+          "label": "複數",
+          "pos": "n.",
+          "zh": "飛機（複數）",
+          "ipa": "/pleɪnz/",
+          "example": {
+            "en": "Two planes were delayed because of heavy fog this morning.",
+            "zh": "今天早上有兩架飛機因為濃霧而延誤。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "board a plane",
+          "zh": "登機【商業・正式】",
+          "example": {
+            "en": "Please board the plane when your row number is called.",
+            "zh": "聽到你的排號時，請登機。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "catch a plane",
+          "zh": "趕搭飛機【口語】",
+          "example": {
+            "en": "I have to catch a plane to Osaka tonight.",
+            "zh": "我今晚得趕搭飛往大阪的飛機。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "miss a plane",
+          "zh": "錯過班機【口語】",
+          "example": {
+            "en": "She missed the plane because of a traffic jam.",
+            "zh": "她因為塞車而錯過了班機。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "by plane",
+          "zh": "搭飛機【口語】",
+          "example": {
+            "en": "It is faster to travel by plane than by train.",
+            "zh": "搭飛機旅行比搭火車快。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "phrase": "a plane ticket",
+          "zh": "機票【口語】",
+          "example": {
+            "en": "The company will pay for your plane ticket and hotel.",
+            "zh": "公司會支付你的機票和飯店費用。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "phrase": "the plane takes off",
+          "zh": "飛機起飛【商業】",
+          "example": {
+            "en": "The plane takes off as soon as the fog clears.",
+            "zh": "霧一散，飛機就會起飛。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "the plane lands",
+          "zh": "飛機降落【商業】",
+          "example": {
+            "en": "The plane lands in Singapore at six in the morning.",
+            "zh": "飛機在早上六點降落新加坡。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "a private plane",
+          "zh": "私人飛機【商業】",
+          "example": {
+            "en": "The CEO flew to the meeting on a private plane.",
+            "zh": "執行長搭私人飛機去開會。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "jump on a plane",
+          "zh": "立刻搭飛機趕去【口語・非直覺：jump 在此是「很快就去」，不是「跳」】",
+          "example": {
+            "en": "If you need help, I can jump on a plane tonight.",
+            "zh": "如果你需要幫忙，我今晚就能搭飛機趕過去。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "機場",
+          "en": "Passengers must be on the plane ten minutes before departure.",
+          "zh": "旅客必須在起飛前十分鐘上飛機。"
+        },
+        {
+          "tag": "出差",
+          "en": "The team took a plane to Seoul for the trade show.",
+          "zh": "團隊搭飛機去首爾參加商展。"
+        },
+        {
+          "tag": "公司",
+          "en": "Our company owns two small planes for client visits.",
+          "zh": "我們公司有兩架小飛機，用來拜訪客戶。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "plain",
+          "ipa": "/pleɪn/",
+          "cefr": "B1",
+          "diff": "plain 和 plane 發音完全一樣，但 plain 是「樸素的、簡單的」；plane 才是「飛機」。",
+          "zh": "樸素的、簡單的",
+          "kind": [
+            "sound",
+            "spell"
+          ],
+          "usage": "plain 多半是形容詞（plain text），也可以當名詞指「平原」；plane 是名詞。",
+          "example": {
+            "en": "Please send the files in a plain text format.",
+            "zh": "請用純文字格式寄送檔案。"
+          }
+        },
+        {
+          "word": "planet",
+          "ipa": "/ˈplænɪt/",
+          "cefr": "A2",
+          "diff": "planet 是「行星」，拼法比 plane 多三個字母；plane 是「飛機」。",
+          "zh": "行星",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "The report discusses how business affects our planet.",
+            "zh": "這份報告討論企業如何影響我們的地球。"
+          }
+        },
+        {
+          "word": "flight",
+          "ipa": "/flaɪt/",
+          "cefr": "A2",
+          "diff": "plane 是飛機這個交通工具本身；flight 是飛行的班次或航程。",
+          "zh": "班機、航程",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "Flight 208 to Tokyo is delayed because of fog.",
+            "zh": "飛往東京的 208 班機因濃霧而延誤。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "airplane",
+          "ipa": "/ˈerpleɪn/",
+          "cefr": "A2",
+          "diff": "airplane 是美式、較完整的說法，意思和 plane 相同。",
+          "zh": "飛機",
+          "example": {
+            "en": "The airplane was full, so we booked a later flight.",
+            "zh": "那架飛機客滿了，所以我們訂了較晚的班機。"
+          }
+        },
+        {
+          "word": "aircraft",
+          "ipa": "/ˈerkræft/",
+          "cefr": "B2",
+          "diff": "aircraft 比較正式，可指飛機、直升機等所有航空器，單複數同形。",
+          "zh": "航空器、飛機",
+          "example": {
+            "en": "The company repairs commercial aircraft at its main factory.",
+            "zh": "這家公司在主要工廠維修商用飛機。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "flight",
+          "pos": "n.",
+          "zh": "班機",
+          "ipa": "/flaɪt/",
+          "example": {
+            "en": "Your flight departs from Gate 12 at 4:45 P.M.",
+            "zh": "您的班機下午四點四十五分從十二號登機門出發。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "w": "airline",
+          "pos": "n.",
+          "zh": "航空公司",
+          "ipa": "/ˈerlaɪn/",
+          "example": {
+            "en": "The airline will refund your ticket after the cancellation.",
+            "zh": "航空公司會在取消後退還你的機票款。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "pilot",
+          "pos": "n.",
+          "zh": "飛行員",
+          "ipa": "/ˈpaɪlət/",
+          "example": {
+            "en": "The pilot told passengers about the delay in English.",
+            "zh": "機長用英語向旅客說明延誤的情形。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "departure",
+          "pos": "n.",
+          "zh": "起飛、出發",
+          "ipa": "/dɪˈpɑːrtʃər/",
+          "example": {
+            "en": "Please check the departure time on the screen.",
+            "zh": "請在螢幕上確認起飛時間。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/pleɪn/",
+          "zh": "飛機",
+          "en": "a vehicle with wings that flies in the sky and carries people or goods",
+          "en_zh": "有翅膀、在天上飛，可以載人或貨物的交通工具",
+          "example": {
+            "en": "Our plane to Tokyo will leave on time tomorrow.",
+            "zh": "我們飛往東京的飛機明天會準時起飛。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/pleɪn/",
+          "zh": "平面",
+          "en": "a flat surface, often used in math or design",
+          "en_zh": "平坦的表面，常用在數學或設計上",
+          "distinguish": "出現在設計、數學或工程的說明裡，旁邊會有 flat、point、line 之類的字。",
+          "example": {
+            "en": "The engineer marked each point on a flat plane.",
+            "zh": "工程師把每個點都標在一個平面上。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/pleɪn/",
+          "zh": "（木工）刨子",
+          "en": "a tool that makes the surface of wood smooth",
+          "en_zh": "把木頭表面刨平的工具",
+          "distinguish": "出現在木工或工具的情境，旁邊會有 wood、carpenter。",
+          "example": {
+            "en": "The carpenter used a plane to smooth the wooden table.",
+            "zh": "木匠用刨子把木桌刨平。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "sold out",
+      "type": "phrase",
+      "cefr": "B1",
+      "zh": "賣完、售罄；（票券）全數售完",
+      "en": "no more is left to buy",
+      "en_zh": "已經沒有剩下的可以買了",
+      "note": "sold out 常用在售票、零售、訂位與行銷公告，表示商品、票券或座位已經全部賣完。多益的店家通知、客服信和廣告裡很常見，後面可以接 of 說明賣完的東西。",
+      "pattern": "N + be sold out（+ of + N）",
+      "grammar_note": "主詞是商品、票券時用 be sold out；主詞是店家時要用 be sold out of + 商品：\n✓ The tickets are sold out.\n✓ The store is sold out of tickets.\n✗ The store is sold out tickets.（店家當主詞時，商品前要加 of）\n\nsold out 是狀態（已經賣完），動作要用 sell out：\n✓ The tickets sold out in an hour.\n✓ The tickets are sold out now.",
+      "examples": [
+        {
+          "tag": "零售",
+          "en": "The new model was sold out within two hours of the launch.",
+          "zh": "新款在上市後兩小時內就賣完了。"
+        },
+        {
+          "tag": "售票",
+          "en": "Tickets for the concert are completely sold out.",
+          "zh": "這場演唱會的票已經完全售罄。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "I am sorry, but the blue printers are sold out.",
+          "zh": "很抱歉，藍色印表機已經賣完了。"
+        },
+        {
+          "tag": "訂房",
+          "en": "The hotel is sold out for the entire trade show week.",
+          "zh": "飯店在整個商展週都已客滿。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "out of stock",
+          "cefr": "B1",
+          "diff": "out of stock 是暫時沒有庫存，之後可能補貨；sold out 是已經全部賣完，有時不會再有。",
+          "zh": "缺貨",
+          "example": {
+            "en": "This item is out of stock, but we expect more next week.",
+            "zh": "這項商品目前缺貨，不過我們預計下週會補貨。"
+          }
+        },
+        {
+          "phrase": "fully booked",
+          "cefr": "B1",
+          "diff": "fully booked 用在座位、房間、行程被訂滿；sold out 多用在商品和票券。",
+          "zh": "訂滿、客滿",
+          "example": {
+            "en": "The seminar is fully booked, so please join the waiting list.",
+            "zh": "研討會已經額滿，請登記候補。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "in stock",
+          "cefr": "B1",
+          "diff": "in stock 是「有庫存」，和 sold out 意思相反。",
+          "zh": "有庫存",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "The black chairs are in stock and ready to ship.",
+            "zh": "黑色椅子有庫存，可以立刻出貨。"
+          }
+        },
+        {
+          "phrase": "sold off",
+          "cefr": "B2",
+          "diff": "sold off 是把東西賣掉，常指減價清倉；sold out 是「賣完了」。",
+          "zh": "（減價）賣掉、清倉",
+          "kind": [
+            "spell",
+            "meaning"
+          ],
+          "example": {
+            "en": "The company sold off its old equipment at a low price.",
+            "zh": "公司用低價把舊設備賣掉了。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "june",
+      "type": "word",
+      "cefr": "A1",
+      "ipa": "/dʒuːn/",
+      "pos": "n.",
+      "zh": "六月",
+      "en": "the sixth month of the year",
+      "en_zh": "一年中的第六個月",
+      "note": "June 是月份名稱，英文的月份字首一律大寫。在多益裡常出現在日期、截止日與行程中，例如 in June、on June 5、by the end of June。",
+      "grammar_note": "月份、日期用的介系詞不同：\n✓ The meeting is in June.（只有月份用 in）\n✓ The meeting is on June 5.（有日期用 on）\n✗ The meeting is at June.（月份不能用 at）\n\n日期可以是 June 5 或 5 June，念的時候是 June fifth 或 the fifth of June。",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "in June",
+          "zh": "在六月【口語】",
+          "example": {
+            "en": "Our new store in Taipei will open in June.",
+            "zh": "我們在台北的新店會在六月開幕。"
+          },
+          "cefr": "A1"
+        },
+        {
+          "phrase": "on June 5",
+          "zh": "在六月五日【口語】",
+          "example": {
+            "en": "The service contract with our supplier expires on June 5.",
+            "zh": "我們和供應商的服務合約在六月五日到期。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "phrase": "early June",
+          "zh": "六月初【口語】",
+          "example": {
+            "en": "Please send the final report to the client by early June.",
+            "zh": "請在六月初之前把最終報告寄給客戶。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "phrase": "mid-June",
+          "ipa": "/ˌmɪdˈdʒuːn/",
+          "zh": "六月中旬【口語】",
+          "example": {
+            "en": "The training for new employees will start in mid-June.",
+            "zh": "新進員工的訓練會在六月中旬開始。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "phrase": "late June",
+          "zh": "六月下旬【口語】",
+          "example": {
+            "en": "We plan to launch the product in late June.",
+            "zh": "我們打算在六月下旬推出產品。"
+          },
+          "cefr": "A2"
+        },
+        {
+          "phrase": "by the end of June",
+          "zh": "在六月底之前【商業】",
+          "example": {
+            "en": "All forms must be submitted by the end of June.",
+            "zh": "所有表格都必須在六月底前繳交。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "The annual sales meeting is scheduled for June.",
+          "zh": "年度業務會議排定在六月。"
+        },
+        {
+          "tag": "財務",
+          "en": "Our fiscal year for the Asia office ends on June 30.",
+          "zh": "我們亞洲辦公室的會計年度在六月三十日結束。"
+        },
+        {
+          "tag": "出差",
+          "en": "The conference in June will be held in Singapore.",
+          "zh": "六月的研討會將在新加坡舉行。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "July",
+          "ipa": "/dʒuˈlaɪ/",
+          "cefr": "A1",
+          "diff": "July 是七月，開頭發音和 June 相近，重音位置不同：June 重音在前，July 在後。",
+          "zh": "七月",
+          "kind": [
+            "sound",
+            "spell"
+          ],
+          "example": {
+            "en": "The new office will open in July, not June.",
+            "zh": "新辦公室會在七月開幕，不是六月。"
+          }
+        },
+        {
+          "word": "junior",
+          "ipa": "/ˈdʒuːnjər/",
+          "cefr": "B1",
+          "diff": "junior 是「資淺的、較年輕的」，開頭拼法和發音都很像 June，意思無關。",
+          "zh": "資淺的、初級的",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "A junior engineer will join the team in June.",
+            "zh": "一位資淺工程師將在六月加入團隊。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "July",
+          "pos": "n.",
+          "zh": "七月",
+          "ipa": "/dʒuˈlaɪ/",
+          "example": {
+            "en": "The price list for all products will change in July.",
+            "zh": "所有產品的價目表會在七月更新。"
+          },
+          "cefr": "A1"
+        },
+        {
+          "w": "month",
+          "pos": "n.",
+          "zh": "月、月份",
+          "ipa": "/mʌnθ/",
+          "example": {
+            "en": "We hold a team meeting once a month.",
+            "zh": "我們每個月開一次團隊會議。"
+          },
+          "cefr": "A1"
+        },
+        {
+          "w": "quarter",
+          "pos": "n.",
+          "zh": "一季（三個月）",
+          "ipa": "/ˈkwɔːrtər/",
+          "example": {
+            "en": "June is the last month of the second quarter.",
+            "zh": "六月是第二季的最後一個月。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "deadline",
+          "pos": "n.",
+          "zh": "截止日期",
+          "ipa": "/ˈdedlaɪn/",
+          "example": {
+            "en": "The deadline for the application is June 15.",
+            "zh": "申請的截止日期是六月十五日。"
+          },
+          "cefr": "B1"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": []
+    },
+    {
+      "text": "paralyzed",
+      "type": "word",
+      "lemma": "paralyze",
+      "cefr": "C1",
+      "ipa": "/ˈpærəlaɪzd/",
+      "pos": "adj.",
+      "zh": "癱瘓的；停擺的；嚇得動彈不得的",
+      "en": "not able to move or work normally, because of an injury, fear, or a big problem",
+      "en_zh": "因為受傷、恐懼或重大問題而無法正常活動或運作",
+      "note": "paralyzed 本來指身體癱瘓，商務新聞裡更常比喻「被罷工、大雪或系統故障搞到完全停擺」，常用被動 be paralyzed by + 原因。英式拼法是 paralysed。",
+      "grammar_note": "原因要用 by 或 with，不用 from：\n✓ The city was paralyzed by a transport strike.\n✓ He was paralyzed with fear.\n✗ The city was paralyzed from a strike.（說明原因用 by；情緒用 with）\n\n身體部位才用 from：\n✓ She is paralyzed from the waist down.（腰部以下癱瘓）",
+      "forms": [
+        {
+          "w": "paralyzes",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "使癱瘓、使停擺",
+          "ipa": "/ˈpærəlaɪzɪz/",
+          "example": {
+            "en": "A single bug often paralyzes the whole payment system.",
+            "zh": "一個程式錯誤常常就讓整個付款系統停擺。"
+          }
+        },
+        {
+          "w": "paralyzing",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "使癱瘓中",
+          "ipa": "/ˈpærəlaɪzɪŋ/",
+          "example": {
+            "en": "The storm is paralyzing traffic across the whole region.",
+            "zh": "暴風雨正讓整個地區的交通陷入癱瘓。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "paralyzed by a strike",
+          "zh": "被罷工癱瘓【商業・正式】",
+          "example": {
+            "en": "Port operations were paralyzed by a strike last week.",
+            "zh": "港口作業上週被罷工搞到癱瘓。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "paralyzed by fear",
+          "zh": "嚇得動彈不得【口語】",
+          "example": {
+            "en": "She was paralyzed by fear before the interview.",
+            "zh": "她在面試前嚇得動彈不得。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "paralyzed with indecision",
+          "zh": "因猶豫不決而無法行動【正式】",
+          "example": {
+            "en": "The board was paralyzed with indecision over the budget.",
+            "zh": "董事會因預算問題猶豫不決，什麼都做不了。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "completely paralyzed",
+          "zh": "完全癱瘓、完全停擺【商業】",
+          "example": {
+            "en": "The network was completely paralyzed for several hours.",
+            "zh": "網路完全癱瘓了好幾個小時。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "paralyzed from the waist down",
+          "zh": "腰部以下癱瘓【正式】",
+          "example": {
+            "en": "The accident left him paralyzed from the waist down.",
+            "zh": "那場意外讓他腰部以下癱瘓。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "新聞",
+          "en": "The snowstorm left the whole transport network paralyzed.",
+          "zh": "暴風雪讓整個交通網路陷入癱瘓。"
+        },
+        {
+          "tag": "工廠",
+          "en": "Production was paralyzed for three days by the strike.",
+          "zh": "生產因為罷工停擺了三天。"
+        },
+        {
+          "tag": "系統",
+          "en": "Our email system was paralyzed after the server failed.",
+          "zh": "伺服器故障後，我們的電子郵件系統就癱瘓了。"
+        },
+        {
+          "tag": "簡報",
+          "en": "He felt paralyzed with fear before the big presentation.",
+          "zh": "他在重要簡報前嚇得動彈不得。"
+        },
+        {
+          "tag": "健康",
+          "en": "The old injury left his left arm partly paralyzed.",
+          "zh": "舊傷讓他的左手臂有一部分癱瘓。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "paralysed",
+          "ipa": "/ˈpærəlaɪzd/",
+          "cefr": "C1",
+          "diff": "paralysed 是英式拼法，paralyzed 是美式拼法，意思完全相同。",
+          "zh": "癱瘓的（英式拼法）",
+          "kind": [
+            "spell"
+          ],
+          "example": {
+            "en": "The strike left the British rail system paralysed for days.",
+            "zh": "罷工讓英國鐵路系統癱瘓了好幾天。"
+          }
+        },
+        {
+          "word": "analyzed",
+          "ipa": "/ˈænəlaɪzd/",
+          "cefr": "B1",
+          "diff": "analyzed 是 analyze（分析）的過去式，字尾 -lyzed 和 paralyzed 拼法、發音都很像，但意思不同。",
+          "zh": "分析了",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The team analyzed the sales data before the meeting.",
+            "zh": "團隊在會議前分析了銷售資料。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "crippled",
+          "ipa": "/ˈkrɪpəld/",
+          "cefr": "C1",
+          "diff": "crippled 也能指嚴重受損而無法運作，多用在經濟、公司或設備；paralyzed 強調完全停下來。",
+          "zh": "嚴重受損的",
+          "example": {
+            "en": "The factory was crippled by the loss of its main supplier.",
+            "zh": "工廠因為失去主要供應商而嚴重受創。"
+          }
+        },
+        {
+          "phrase": "at a standstill",
+          "cefr": "B2",
+          "diff": "at a standstill 是「完全停住」，常搭配交通、談判、生產；語氣比 paralyzed 平實。",
+          "zh": "完全停頓",
+          "example": {
+            "en": "Traffic was at a standstill because of the heavy snow.",
+            "zh": "因為大雪，交通完全停擺。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "strike",
+          "pos": "n.",
+          "zh": "罷工",
+          "ipa": "/straɪk/",
+          "example": {
+            "en": "A bus strike caused long delays for commuters.",
+            "zh": "公車罷工讓通勤者延誤了很久。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "shutdown",
+          "pos": "n.",
+          "zh": "停工、停擺",
+          "ipa": "/ˈʃʌtdaʊn/",
+          "example": {
+            "en": "The shutdown of the plant cost the company a lot of money.",
+            "zh": "工廠停工讓公司損失了許多錢。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "disruption",
+          "pos": "n.",
+          "zh": "中斷、混亂",
+          "ipa": "/dɪsˈrʌpʃən/",
+          "example": {
+            "en": "Bad weather caused major disruption to flight schedules.",
+            "zh": "壞天氣嚴重打亂了航班時刻表。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "outage",
+          "pos": "n.",
+          "zh": "（電力、網路的）中斷",
+          "ipa": "/ˈaʊtɪdʒ/",
+          "example": {
+            "en": "The power outage lasted for almost five hours.",
+            "zh": "停電持續了將近五個小時。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "derived": [
+        {
+          "w": "paralysis",
+          "pos": "n.",
+          "zh": "癱瘓；停擺",
+          "ipa": "/pəˈræləsɪs/",
+          "link": "paralyze 的名詞形，-ize 變 -ysis，像 analyze → analysis",
+          "example": {
+            "en": "The strike caused a complete paralysis of the rail network.",
+            "zh": "罷工讓整個鐵路網完全癱瘓。"
+          },
+          "cefr": "C1"
+        }
+      ],
+      "pos_uses": [
+        {
+          "w": "paralyzed",
+          "pos": "adj.",
+          "ipa": "/ˈpærəlaɪzd/",
+          "zh": "癱瘓的、停擺的",
+          "en": "not able to move or work normally",
+          "en_zh": "無法正常活動或運作",
+          "example": {
+            "en": "The paralyzed machine stopped the whole assembly line.",
+            "zh": "那台故障的機器讓整條生產線停了下來。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/ˈpærəlaɪz/",
+          "zh": "使癱瘓、使停擺",
+          "en": "to stop a person, system, or place from moving or working",
+          "en_zh": "讓人、系統或地方無法活動或運作",
+          "example": {
+            "en": "A power failure can paralyze the entire office.",
+            "zh": "停電可能讓整間辦公室完全無法運作。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adj.",
+          "ipa": "/ˈpærəlaɪzd/",
+          "zh": "癱瘓的",
+          "en": "not able to move part of the body, because of an injury or illness",
+          "en_zh": "因為受傷或疾病，身體某部位無法活動",
+          "distinguish": "旁邊出現 arm、leg、injury 等身體或受傷的字。",
+          "example": {
+            "en": "The old injury left his left arm partly paralyzed.",
+            "zh": "舊傷讓他的左手臂有一部分癱瘓。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˈpærəlaɪzd/",
+          "zh": "停擺的",
+          "en": "not able to work, because of a big problem",
+          "en_zh": "因為重大問題而無法運作",
+          "distinguish": "主詞是城市、系統、工廠、交通；原因常是罷工、大雪、故障。",
+          "example": {
+            "en": "Production was paralyzed for three days by the strike.",
+            "zh": "生產因為罷工停擺了三天。"
+          }
+        },
+        {
+          "pos": "adj.",
+          "ipa": "/ˈpærəlaɪzd/",
+          "zh": "嚇得動彈不得的",
+          "en": "so afraid or worried that you cannot act",
+          "en_zh": "太害怕或太擔心，以至於無法行動",
+          "distinguish": "後面常接 with fear、with doubt 等情緒字。",
+          "example": {
+            "en": "He felt paralyzed with fear before the big presentation.",
+            "zh": "他在重要簡報前嚇得動彈不得。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "cashback",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/ˈkæʃbæk/",
+      "pos": "n.",
+      "zh": "現金回饋；（結帳時）提領的現金",
+      "en": "money that you get back after you buy something or pay by card, or cash that you take out when you pay in a shop",
+      "en_zh": "購物或刷卡之後拿回來的錢，或在店裡結帳時額外領出的現金",
+      "note": "在信用卡、行動支付和零售促銷的廣告與通知裡很常見，意思是消費後按比例拿回一部分錢。它是真的錢，和需要兌換的點數（reward points）不同。也可以寫成 cash back 或 cash-back。",
+      "grammar_note": "cashback 多半是不可數名詞，前面不加 a，也不加 -s：\n✓ The card offers five percent cashback.\n✗ The card offers a five percent cashback.（多半不加 a）\n\n當形容詞用時放在名詞前面：\n✓ a cashback offer、a cashback rate",
+      "forms": [],
+      "collocations": [
+        {
+          "phrase": "earn cashback",
+          "zh": "賺取現金回饋【商業】",
+          "example": {
+            "en": "Frequent travelers earn cashback every time they book a flight.",
+            "zh": "常出差的人每次訂機票都能賺到現金回饋。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "get cashback on",
+          "zh": "在…上拿到現金回饋【口語】",
+          "example": {
+            "en": "You can get cashback on every purchase with this app.",
+            "zh": "用這個應用程式，每筆消費都能拿到現金回饋。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "a cashback offer",
+          "zh": "現金回饋優惠【商業】",
+          "example": {
+            "en": "Read the terms of the cashback offer before you sign up.",
+            "zh": "註冊前請先閱讀現金回饋優惠的條款。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "the cashback rate",
+          "zh": "現金回饋率【商業・正式】",
+          "example": {
+            "en": "The cashback rate drops to one percent after the first year.",
+            "zh": "第一年後，現金回饋率會降到百分之一。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "claim cashback",
+          "zh": "申請現金回饋【正式・商業】",
+          "example": {
+            "en": "Please claim your cashback before the offer ends on Friday.",
+            "zh": "請在優惠於星期五結束前申請現金回饋。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "credit card cashback",
+          "zh": "信用卡現金回饋【商業】",
+          "example": {
+            "en": "Credit card cashback can reduce your monthly travel costs.",
+            "zh": "信用卡現金回饋可以降低你每月的差旅費用。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "信用卡",
+          "en": "This credit card gives you three percent cashback on all dining.",
+          "zh": "這張信用卡讓你在所有餐飲消費上拿到百分之三的現金回饋。"
+        },
+        {
+          "tag": "行銷",
+          "en": "The store is running a cashback offer on all printers this month.",
+          "zh": "這家店這個月所有印表機都有現金回饋活動。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Your cashback will appear in your account within thirty days.",
+          "zh": "你的現金回饋會在三十天內出現在帳戶裡。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "rebate",
+          "ipa": "/ˈriːbeɪt/",
+          "cefr": "B2",
+          "diff": "rebate 多半是廠商針對某項產品退你一部分價款，常要自己申請；cashback 多半按消費比例、自動回到帳戶。",
+          "zh": "回饋金、退款",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "You must mail a form to receive the rebate on this laptop.",
+            "zh": "你必須寄出表格，才能拿到這台筆電的回饋金。"
+          }
+        },
+        {
+          "word": "voucher",
+          "ipa": "/ˈvaʊtʃər/",
+          "cefr": "B2",
+          "diff": "voucher 是可以換東西或抵固定金額的憑證，不是現金；cashback 是真的錢。",
+          "zh": "兌換券、優待券",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "The airline gave us a meal voucher instead of cashback.",
+            "zh": "航空公司給我們一張餐券，而不是現金回饋。"
+          }
+        },
+        {
+          "word": "refund",
+          "ipa": "/ˈriːfʌnd/",
+          "cefr": "B2",
+          "diff": "refund 是退貨或取消後把付的錢退回來；cashback 是消費後額外拿回一部分。",
+          "zh": "退款",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "You will receive a full refund if you cancel today.",
+            "zh": "如果你今天取消，會拿到全額退款。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "money back",
+          "cefr": "B1",
+          "diff": "money back 比較口語，常指退款或保證退錢；cashback 專指消費後的現金回饋。",
+          "zh": "退錢、拿回的錢",
+          "example": {
+            "en": "This card promises money back on every grocery bill.",
+            "zh": "這張卡承諾每筆雜貨帳單都能拿回一些錢。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "reward",
+          "pos": "n.",
+          "zh": "獎勵、回饋",
+          "ipa": "/rɪˈwɔːrd/",
+          "example": {
+            "en": "Members earn a reward for every purchase they make.",
+            "zh": "會員每筆消費都能獲得回饋。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "discount",
+          "pos": "n.",
+          "zh": "折扣",
+          "ipa": "/ˈdɪskaʊnt/",
+          "example": {
+            "en": "We offer a ten percent discount to all new customers.",
+            "zh": "我們提供所有新客戶九折優惠。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "bonus",
+          "pos": "n.",
+          "zh": "額外的好處、獎金",
+          "ipa": "/ˈboʊnəs/",
+          "example": {
+            "en": "New members receive a bonus gift with their first order.",
+            "zh": "新會員首次訂購可獲得一份額外贈品。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "incentive",
+          "pos": "n.",
+          "zh": "誘因、獎勵措施",
+          "ipa": "/ɪnˈsentɪv/",
+          "example": {
+            "en": "Cashback is a strong incentive for customers to use the card.",
+            "zh": "現金回饋是讓顧客使用這張卡的強力誘因。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {
+          "pos": "n.",
+          "ipa": "/ˈkæʃbæk/",
+          "zh": "現金回饋",
+          "en": "money that you get back after you buy something or pay by card",
+          "en_zh": "購物或刷卡之後拿回來的錢",
+          "example": {
+            "en": "Our company card offers two percent cashback on travel expenses.",
+            "zh": "我們公司的信用卡在差旅支出上有百分之二的現金回饋。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈkæʃbæk/",
+          "zh": "（結帳時）提領的現金",
+          "en": "cash that you take out from your own account when you pay in a shop",
+          "en_zh": "在店裡結帳時，從自己帳戶額外領出的現金",
+          "distinguish": "出現在櫃檯、刷卡結帳的情境（多半是英式用法）；前一個意思則出現在信用卡、促銷廣告。",
+          "example": {
+            "en": "Many supermarkets offer cashback at the till when you pay by card.",
+            "zh": "許多超市在你刷卡結帳時，可以讓你在櫃檯領現金。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "reject",
+      "type": "word",
+      "cefr": "B2",
+      "ipa": "/rɪˈdʒekt/",
+      "pos": "v.",
+      "zh": "拒絕、駁回；退回（不合格的產品）；拒絕錄用（求職者）",
+      "en": "to say no to an offer, idea, or request, or to send back something that is not good enough, or to not choose a person for a job",
+      "en_zh": "對提議、想法或要求說不，或把不夠好的東西退回去，或不選用某個求職者",
+      "note": "reject 在商務裡是比較直接、正式的「拒絕」：駁回提案、拒絕報價、退回不合格的貨品或不錄用求職者。語氣比 decline（客氣地婉拒）強，常用被動 be rejected。",
+      "grammar_note": "reject 後面接名詞或 V-ing，不接 to V（refuse 才接 to V）：\n✓ The board rejected the plan.\n✓ She refused to sign the contract.\n✗ She rejected to sign the contract.（reject 不接 to V）\n\n被拒絕的人或東西當主詞時用被動，施動者用 by：\n✓ The proposal was rejected by the committee.",
+      "forms": [
+        {
+          "w": "rejects",
+          "label": "第三人稱單數",
+          "pos": "v.",
+          "zh": "拒絕",
+          "ipa": "/rɪˈdʒekts/",
+          "example": {
+            "en": "Our manager rejects any plan that has no clear budget.",
+            "zh": "我們的經理會駁回任何沒有明確預算的計畫。"
+          }
+        },
+        {
+          "w": "rejected",
+          "label": "過去式／過去分詞",
+          "pos": "v.",
+          "zh": "拒絕了、被拒絕",
+          "ipa": "/rɪˈdʒektɪd/",
+          "example": {
+            "en": "The client rejected our first design and asked for changes.",
+            "zh": "客戶拒絕了我們的第一版設計，並要求修改。"
+          }
+        },
+        {
+          "w": "rejecting",
+          "label": "現在分詞",
+          "pos": "v.",
+          "zh": "正在拒絕",
+          "ipa": "/rɪˈdʒektɪŋ/",
+          "example": {
+            "en": "They are rejecting every offer that is below the asking price.",
+            "zh": "他們拒絕了所有低於開價的報價。"
+          }
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "reject a proposal",
+          "zh": "駁回提案【商業・正式】",
+          "example": {
+            "en": "The committee rejected the proposal because it cost too much.",
+            "zh": "委員會因為成本太高而駁回了提案。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "reject an offer",
+          "zh": "拒絕報價或提議【商業】",
+          "example": {
+            "en": "She rejected the offer and asked for a higher salary.",
+            "zh": "她拒絕了這個提議，並要求更高的薪水。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "reject an application",
+          "zh": "駁回申請【正式】",
+          "example": {
+            "en": "The bank rejected his application for a business loan.",
+            "zh": "銀行駁回了他的企業貸款申請。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "reject a claim",
+          "zh": "拒絕理賠或主張【商業・正式】",
+          "example": {
+            "en": "The insurance company rejected the claim for water damage.",
+            "zh": "保險公司拒絕了水災損失的理賠申請。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "phrase": "flatly reject",
+          "zh": "斷然拒絕【正式】",
+          "example": {
+            "en": "The union flatly rejected the company's final offer.",
+            "zh": "工會斷然拒絕了公司的最後提案。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "reject out of hand",
+          "zh": "一口回絕【正式・非直覺：out of hand 字面是「離開手」，實際是「不加思考就」】",
+          "example": {
+            "en": "Management rejected the idea out of hand without any discussion.",
+            "zh": "管理階層沒有討論就一口回絕了這個想法。"
+          },
+          "cefr": "C1"
+        },
+        {
+          "phrase": "be rejected by",
+          "zh": "被…拒絕【口語】",
+          "example": {
+            "en": "Our request was rejected by the finance department.",
+            "zh": "我們的申請被財務部拒絕了。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "examples": [
+        {
+          "tag": "會議",
+          "en": "The board rejected the budget because the costs were too high.",
+          "zh": "董事會因為成本太高而駁回了預算。"
+        },
+        {
+          "tag": "採購",
+          "en": "We rejected the shipment because several boxes were damaged.",
+          "zh": "因為有幾個箱子受損，我們退回了這批貨。"
+        },
+        {
+          "tag": "人資",
+          "en": "The company rejected her application without an interview.",
+          "zh": "公司沒有面試就拒絕了她的申請。"
+        },
+        {
+          "tag": "電子郵件",
+          "en": "Our supplier rejected the new price and asked for a meeting.",
+          "zh": "我們的供應商拒絕了新價格，並要求開會。"
+        }
+      ],
+      "confusable": [
+        {
+          "word": "refuse",
+          "ipa": "/rɪˈfjuːz/",
+          "cefr": "B1",
+          "diff": "refuse 是「拒絕做某事」，後面接 to V；reject 是「拒絕某個東西」，後面接名詞。",
+          "zh": "拒絕（做某事）",
+          "kind": [
+            "meaning"
+          ],
+          "usage": "refuse + to V；reject + 名詞（或 V-ing）。",
+          "example": {
+            "en": "The supplier refused to lower the price of the parts.",
+            "zh": "供應商拒絕降低零件的價格。"
+          }
+        },
+        {
+          "word": "accept",
+          "ipa": "/əkˈsept/",
+          "cefr": "B1",
+          "diff": "accept 是「接受」，和 reject 意思相反，也常成對出現。",
+          "zh": "接受",
+          "kind": [
+            "antonym"
+          ],
+          "example": {
+            "en": "The client accepted our offer and signed the contract.",
+            "zh": "客戶接受了我們的提案並簽了合約。"
+          }
+        },
+        {
+          "word": "reflect",
+          "ipa": "/rɪˈflekt/",
+          "cefr": "B2",
+          "diff": "reflect 是「反映、反射」，開頭和重音位置都和 reject 很像，但意思無關。",
+          "zh": "反映、反射",
+          "kind": [
+            "spell",
+            "sound"
+          ],
+          "example": {
+            "en": "The report should reflect the latest sales figures.",
+            "zh": "這份報告應該反映最新的銷售數字。"
+          }
+        }
+      ],
+      "similar": [
+        {
+          "word": "decline",
+          "ipa": "/dɪˈklaɪn/",
+          "cefr": "B2",
+          "diff": "decline 比較客氣、委婉，常用在婉拒邀請或提議；reject 語氣較直接強硬。",
+          "zh": "婉拒",
+          "example": {
+            "en": "We must decline your invitation because of a schedule conflict.",
+            "zh": "因為行程衝突，我們必須婉拒你的邀請。"
+          }
+        },
+        {
+          "phrase": "turn down",
+          "cefr": "B1",
+          "diff": "turn down 是口語說法，意思和 reject 差不多，後面直接接名詞。",
+          "zh": "拒絕",
+          "example": {
+            "en": "She turned down the job offer from the other company.",
+            "zh": "她拒絕了另一家公司的工作邀約。"
+          }
+        }
+      ],
+      "family": [
+        {
+          "w": "approve",
+          "pos": "v.",
+          "zh": "核准、批准",
+          "ipa": "/əˈpruːv/",
+          "example": {
+            "en": "The manager will approve the plan after the review.",
+            "zh": "經理在審查後會核准這個計畫。"
+          },
+          "cefr": "B1"
+        },
+        {
+          "w": "deny",
+          "pos": "v.",
+          "zh": "否認、拒絕給予",
+          "ipa": "/dɪˈnaɪ/",
+          "example": {
+            "en": "The bank denied our request for more time.",
+            "zh": "銀行拒絕了我們延長時間的要求。"
+          },
+          "cefr": "B2"
+        },
+        {
+          "w": "dismiss",
+          "pos": "v.",
+          "zh": "駁回、解雇",
+          "ipa": "/dɪsˈmɪs/",
+          "example": {
+            "en": "The court dismissed the case against the company last week.",
+            "zh": "法院上週駁回了針對該公司的案件。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "derived": [
+        {
+          "w": "rejection",
+          "pos": "n.",
+          "zh": "拒絕、退件",
+          "ipa": "/rɪˈdʒekʃən/",
+          "link": "reject + -ion，把動作變成名詞，像 collect → collection、select → selection",
+          "example": {
+            "en": "We received a rejection letter from the bank this morning.",
+            "zh": "我們今天早上收到銀行寄來的拒絕信。"
+          },
+          "cefr": "B2"
+        }
+      ],
+      "pos_uses": [
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈdʒekt/",
+          "zh": "拒絕、駁回",
+          "en": "to say no to an offer, idea, or request",
+          "en_zh": "對提議、想法或要求說不",
+          "example": {
+            "en": "The client rejected our first design and asked for changes.",
+            "zh": "客戶拒絕了我們的第一版設計，並要求修改。"
+          }
+        },
+        {
+          "pos": "n.",
+          "ipa": "/ˈriːdʒekt/",
+          "zh": "不合格品",
+          "en": "a product that is not good enough to sell",
+          "en_zh": "不夠好、不能賣的產品",
+          "example": {
+            "en": "Each reject is marked and sent back to the production line.",
+            "zh": "每件不合格品都會被標記，並送回生產線。"
+          }
+        }
+      ],
+      "senses": [
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈdʒekt/",
+          "zh": "拒絕、駁回",
+          "en": "to say no to an offer, idea, or request",
+          "en_zh": "對提議、想法或要求說不",
+          "example": {
+            "en": "The board rejected the proposal because it cost too much.",
+            "zh": "董事會因為成本太高而駁回了提案。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈdʒekt/",
+          "zh": "退回（不合格的產品）",
+          "en": "to send back something that is not good enough",
+          "en_zh": "把不夠好的東西退回去",
+          "distinguish": "受詞是貨品、零件、批次，旁邊常有 inspector、quality、damaged。",
+          "example": {
+            "en": "Inspectors rejected every part that failed the safety test.",
+            "zh": "檢驗員退回了每個沒通過安全測試的零件。"
+          }
+        },
+        {
+          "pos": "v.",
+          "ipa": "/rɪˈdʒekt/",
+          "zh": "拒絕錄用（求職者）",
+          "en": "to decide not to choose a person for a job",
+          "en_zh": "決定不選用某個人當員工",
+          "distinguish": "受詞是 candidate、applicant，出現在人資或面試的情境。",
+          "example": {
+            "en": "The firm rejected three candidates after the final interview.",
+            "zh": "公司在最後一次面試後沒有錄用三位候選人。"
+          }
+        }
+      ]
+    },
+    {
+      "text": "in force",
+      "type": "phrase",
+      "cefr": "B2",
+      "zh": "（法規、規定）有效施行中；大批地、大規模地",
+      "en": "if a rule or law is in force, it is active and must be followed, or if people come in force, they come in large numbers",
+      "en_zh": "規定或法律「in force」就是正在生效、必須遵守；人「in force」則是大批出現",
+      "note": "in force 最常用來說法規、規定、合約或政策「正在生效、仍然有效」，常見於公告、合約與新聞。另一個較少見的用法是「大批地」，例如 come out in force。",
+      "pattern": "N + be in force（+ until / since + 時間）",
+      "grammar_note": "force 前面沒有冠詞，不能寫成 in the force：\n✓ The rule is in force until December.\n✗ The rule is in the force until December.\n\nbe in force 是狀態（正在有效），come into force 是動作（開始生效）：\n✓ The new law comes into force on June 1.\n✗ The new law is into force on June 1.（into 要和 come、enter 連用）",
+      "examples": [
+        {
+          "tag": "法規",
+          "en": "The new safety rules have been in force since January.",
+          "zh": "新的安全規定從一月起就已經生效。"
+        },
+        {
+          "tag": "合約",
+          "en": "The contract remains in force until the end of next year.",
+          "zh": "這份合約到明年年底前都有效。"
+        },
+        {
+          "tag": "行銷",
+          "en": "The discount policy is no longer in force.",
+          "zh": "這項折扣政策已經不再有效。"
+        },
+        {
+          "tag": "活動",
+          "en": "Fans came out in force to see the new product launch.",
+          "zh": "粉絲大批出動，來看新產品發表。"
+        }
+      ],
+      "similar": [
+        {
+          "phrase": "in effect",
+          "cefr": "B2",
+          "diff": "in effect 也是「正在生效」，常用在規定、政策；它另有「實際上」的意思，in force 沒有。",
+          "zh": "生效中；實際上",
+          "example": {
+            "en": "The new tax policy is already in effect.",
+            "zh": "新的稅務政策已經生效了。"
+          }
+        },
+        {
+          "word": "valid",
+          "ipa": "/ˈvælɪd/",
+          "cefr": "B2",
+          "diff": "valid 是形容詞，常形容票券、證件、合約「有效」；in force 多用在法律、規定。",
+          "zh": "有效的",
+          "example": {
+            "en": "Your ticket is valid for three months from today.",
+            "zh": "你的票從今天起三個月內有效。"
+          }
+        },
+        {
+          "phrase": "take effect",
+          "cefr": "B2",
+          "diff": "take effect 是「開始生效」的動作，in force 是「已經在生效」的狀態。",
+          "zh": "開始生效",
+          "example": {
+            "en": "The new rule will take effect on the first of July.",
+            "zh": "新規定會在七月一日開始生效。"
+          }
+        }
+      ],
+      "confusable": [
+        {
+          "phrase": "into force",
+          "cefr": "B2",
+          "diff": "into force 要和 come、enter 連用，表示「開始生效」；in force 是「正在生效」的狀態。",
+          "zh": "開始生效（come into force）",
+          "kind": [
+            "spell",
+            "meaning"
+          ],
+          "usage": "come／enter into force 是動作；be in force 是狀態，兩者不能互換。",
+          "example": {
+            "en": "The new law will come into force next month.",
+            "zh": "新法律將在下個月開始生效。"
+          }
+        },
+        {
+          "phrase": "in place",
+          "cefr": "B1",
+          "diff": "in place 是「已經準備好、已經設置好」，常指制度、措施已到位；in force 強調規定正在生效。",
+          "zh": "到位、已設置好",
+          "kind": [
+            "meaning"
+          ],
+          "example": {
+            "en": "A new security system is now in place at every branch.",
+            "zh": "每間分行現在都設置好了新的保全系統。"
+          }
+        }
+      ]
+    }
+  ]
+}
