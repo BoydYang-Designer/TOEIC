@@ -12,32 +12,39 @@ const DAI = { open: false, tab: 'files', chk: {}, note: '', blobs: {}, pre: fals
 const DAI_ART = '@article'; // 特殊項目：只含目前這一篇的 JSON（檔名依目前文章，如 w1d1.json）
 const DAI_FILES = [
   [DAI_ART, '只有「目前這一篇」的資料（含 _spec 規格），檔名會是這篇的編號，例如 w1d1.json。改這篇的詳解、翻譯、題目時給這個就夠，比整份 daily.json 小很多。'],
-  ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁）。改頁面流程或資料結構時給。很大。'],
-  ['notes.js', '回報、入庫、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
+  ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁；文章頁「📄 本篇文章／🔗 詳解延伸」的入庫分類在 dyLibItems）。改頁面流程或資料結構時給。很大。'],
+  ['notes.js', '回報、入庫、選字面板（圈選後跳出的入庫列 dnBar）、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
   ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps.py 一致）。'],
   ['audio.js', '音檔載入與 auCopy 複製（audio/index.json）。'],
   ['speak.js', '語音練習（一句一句）。'],
+  ['speechmatch.js', '語音辨識結果與目標句的比對（依檔名推測，用途請自行確認）。'],
+  ['homophones.js', '同音字資料（依檔名推測，用途請自行確認）。'],
   ['pron.js', '🎙 發音練習視窗、分數與播放次數、快捷鍵。'],
   ['hetero.js', '同字不同音（名詞／動詞念法不同）：偵測與專屬音檔。'],
   ['newwords.js', '🆕 新單字與補充詳解流程。'],
   ['quiz.js', '🧪 綜合測驗。'],
   ['quizart.js', '綜合測驗的出題與顯示（quiz.js 的輔助）。'],
   ['groups.js', '詳解頁的分組功能（gpBar）。'],
+  ['deep.js', '深入詳解：選字面板的「加到深入詳解」與深入詳解頁。'],
+  ['vocabtags.js', '單字標籤（依檔名推測，用途請自行確認）。'],
   ['tsl.js', 'TSL 字庫與單字卡。'],
-  ['style.css', '共用樣式（按鈕大小、顏色條、行距）。'],
-  ['daily.html', 'Daily 頁的外殼（載入哪些腳本）。'],
-  ['auto-speech.py', '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音）。'],
+  ['style.css', '共用樣式（按鈕大小、顏色條、行距、選字面板 #dn-bar 的版面與配色）。'],
+  ['daily.html', 'Daily 頁的外殼（載入哪些腳本、各檔的版本參數 ?v=）。'],
+  ['cloud-sync.js', '雲端同步：localStorage 鍵名以 toeic 開頭的資料會自動同步。'],
+  ['tw-check.js', '（依檔名推測，用途請自行確認）。'],
+  ['daily-auto-speech.py', '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音）。'],
+  ['Scan總表與音檔.py', '掃描音檔與詳解狀態，產生 audio/index.json、vocab_index.json（index.html 總覽頁的資料來源）。若網頁讀不到，請從電腦資料夾自己給。'],
   ['json_merge.py', '合併補丁進 daily.json 的程式與驗證規則。若網頁讀不到，請從電腦資料夾自己給。'],
   ['daily.json', '完整題庫（含 _spec 規格、所有文章與詳解）。非常大，只在需要整份資料時才給。']
 ];
 /* 常用組合：一鍵勾好要給的檔案 */
 const DAI_SETS = [
   ['改文章頁畫面', ['daily.js', 'notes.js', 'style.css', 'daily.html']],
-  ['改語音／發音', ['speak.js', 'pron.js', 'audio.js', 'timing.js']],
-  ['改詳解／入庫', ['notes.js', 'newwords.js', 'groups.js', 'json_merge.py']],
+  ['改語音／發音', ['speak.js', 'pron.js', 'speechmatch.js', 'homophones.js', 'audio.js', 'timing.js']],
+  ['改詳解／入庫', ['notes.js', 'newwords.js', 'daily.js', 'style.css', 'groups.js', 'deep.js', 'json_merge.py']],
   ['改這篇的資料', [DAI_ART, 'notes.js', 'json_merge.py']],
   ['改綜合測驗', ['quiz.js', 'quizart.js', 'daily.js', 'notes.js']],
-  ['改音檔／合併', ['auto-speech.py', 'json_merge.py', 'audio.js']]
+  ['改音檔／合併', ['daily-auto-speech.py', 'Scan總表與音檔.py', 'json_merge.py', 'audio.js']]
 ];
 const DAI_BIG = { 'daily.json': 1, [DAI_ART]: 1 }; // 不預先讀取（太大），按下載時才讀
 const daiKB = n => n >= 1024 * 1024 ? (n / 1048576).toFixed(1) + ' MB' : n >= 10240 ? Math.round(n / 1024) + ' KB' : (n / 1024).toFixed(1) + ' KB';
@@ -163,13 +170,13 @@ function daiChk(el) { DAI.chk[el.dataset.k] = el.checked; daiRepaint(); }
 function daiSet(i) { DAI.chk = {}; DAI_SETS[i][1].forEach(n => { DAI.chk[n] = true; }); daiRepaint(); }
 function daiClr() { DAI.chk = {}; daiRepaint(); }
 
-/* ---------- 掛進 Daily 文章頁：接在 notes.js 的 dnAfterDay 後面，把面板插到標題下方 ---------- */
+/* ---------- 掛進 Daily 文章頁：接在 notes.js 的 dnAfterDay 後面，把面板放到頁面最下方 ---------- */
 function daiMount() {
   if (cur.view !== 'day') return;
   const x = find(cur.w, cur.d), m = document.getElementById('main'); if (!x || !m) return;
   const old = document.getElementById('dai-sec'); if (old) old.remove();
-  const first = m.querySelector('section'); if (!first) return;
-  const w = document.createElement('div'); w.innerHTML = daiHtml(x); first.parentNode.insertBefore(w.firstElementChild, first);
+  if (!m.firstElementChild) return;
+  const w = document.createElement('div'); w.innerHTML = daiHtml(x); m.appendChild(w.firstElementChild); // 放在文章頁最下方
   if (DAI.open) daiPrefetch();
 }
 (function () { const o = dnAfterDay; dnAfterDay = function () { o.apply(this, arguments); try { daiMount(); } catch (e) { console.error(e); } }; })();

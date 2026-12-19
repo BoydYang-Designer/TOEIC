@@ -267,7 +267,8 @@
         + (Array.isArray(a.examples) && a.examples.length ? `<div class="dp-exs"><p class="dp-exs-t">例句</p>${a.examples.map(x => `<div class="dp-ex${x.ok === false ? ' dp-bad' : ''}">${x.ok === false ? '<span class="dp-x" title="錯誤示範" aria-label="錯誤示範">✗</span>' : spk(x.en || '')}<div><p class="dp-en">${hi(x.en || '')}</p><p class="dp-zh-s">${esc(x.zh || '')}</p></div></div>`).join('')}</div>` : '');
     }
     const words = [...new Set((r.words && r.words.length ? r.words : [r.word]).filter(Boolean))];
-    body = `<div class="dp-words">${words.map(w => `<span class="dp-word">${spk(w, true)}<b>${esc(w)}</b></span>`).join('')}</div>` + body;
+    const ipaMap = (r.a && r.a.ipa && typeof r.a.ipa === 'object') ? r.a.ipa : {}, ipaOf = w => { const k = Object.keys(ipaMap).find(x => kk(x) === kk(w)); return k ? String(ipaMap[k]) : ''; }; // 選填：a.ipa = { 單字: '/音標/' }，顯示在單字膠囊裡
+    body = `<div class="dp-words">${words.map(w => `<span class="dp-word">${spk(w, true)}<b>${esc(w)}</b>${ipaOf(w) ? `<span class="dp-ipa" style="font-weight:400;font-size:0.8rem;opacity:.75;margin-left:.1rem">${esc(ipaOf(w))}</span>` : ''}</span>`).join('')}</div>` + body;
     return `<li class="dp-item dp-t-${r.type}"><div class="dp-head"><span class="dp-chip">${TYPE[r.type]}</span><h4 class="dp-q">${esc(head)}</h4>${r.file ? `<button onclick="dpRw('${esc(r.id)}')" class="dp-act">✎ 重寫</button>` : `<button onclick="dpDel('${esc(r.id)}')" class="dp-act" aria-label="刪除">×</button>`}</div>${showQuote ? `<blockquote class="dp-quote">${esc(r.quote)}</blockquote>` : ''}${kk(r.word) !== kk(word) ? `<p class="dp-meta dp-shared">與「${esc(r.word)}」頁共用同一份深入詳解</p>` : ''}${r.type !== 'compare' && (r.words || []).length > 1 ? `<p class="dp-meta">綁定單字：${esc(r.words.join(' / '))}</p>` : ''}${body}</li>`;
   }
 
