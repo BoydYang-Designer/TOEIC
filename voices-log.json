@@ -59213,6 +59213,15 @@
    "engine": "azure",
    "date": "2026-11-19 10:03"
   },
+  "audio/daily/vocab/day-to-day_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:28",
+   "text": "Managers watch the big picture, while staff handle day-to-day tasks.",
+   "size": 39744
+  },
   "audio/daily/vocab/day-to-day_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -318589,6 +318598,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-30 23:34"
+  },
+  "audio/daily/words/the-big-picture.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:28",
+   "text": "the big picture",
+   "size": 14784
   },
   "audio/daily/words/the-british-capital.mp3": {
    "voice": "af_heart",
