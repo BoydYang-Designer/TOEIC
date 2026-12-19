@@ -333,6 +333,30 @@ body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[da
 .dark #dn-bar .dnb-b.warn{color:#fcd34d}
 #dn-bar .dnb-st{display:inline-flex;align-items:center;min-height:2.25rem;padding:0 .25rem;font-size:.8125rem;font-weight:600;color:#6d28d9;white-space:nowrap}
 .dark #dn-bar .dnb-st{color:#c4b5fd}
+/* 版面（二）：「看詳解」獨立一列、整列最大最明顯（綠色實心）；其餘動作在下面兩欄排列，「加到詳解延伸」（.wide）佔滿一列 */
+/* 第一行：看詳解（琥珀）＋ 原形延伸（淺紫）並排；第二行：這個字自己的「延伸（補）」「新單字（補）」（淺紫再深一階）。只有一顆時佔滿整列 */
+#dn-bar .dnb-see{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#dn-bar .dnb-see .dnb-b{min-height:2.75rem;white-space:normal;text-align:center;min-width:0}
+#dn-bar .dnb-see .dnb-b:only-child{grid-column:1/-1}
+#dn-bar .dnb-b.see{font-size:.9375rem;font-weight:700;background:#fbbf24;border-color:#f59e0b;color:#451a03;box-shadow:0 1px 2px rgba(180,83,9,.3)}
+#dn-bar .dnb-b.see:hover{background:#f59e0b}
+#dn-bar .dnb-b.lav2{background:#ede9fe;border-color:#8b5cf6;color:#5b21b6;font-weight:600}
+#dn-bar .dnb-b.lav2:hover{background:#ddd6fe}
+.dark #dn-bar .dnb-b.lav2{background:rgba(139,92,246,.28);border-color:rgba(167,139,250,.7);color:#ddd6fe}
+#dn-bar .dnb-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#dn-bar .dnb-act .dnb-b{white-space:normal;text-align:center;min-width:0}
+#dn-bar .dnb-act .dnb-b.wide,#dn-bar .dnb-act .dnb-st{grid-column:1/-1}
+#dn-bar .dnb-act .dnb-b.pri:only-child{grid-column:1/-1}
+/* 類型小標籤（標題列右側，點一下才展開單字／片語／句子切換）、按鈕裡的「待補／沿用詳解」小標籤 */
+#dn-bar .dnb-tp{flex:none;min-height:1.75rem;padding:0 .6rem;border-radius:9999px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:.75rem;font-weight:600;cursor:pointer}
+.dark #dn-bar .dnb-tp{background:#1e293b;border-color:#475569;color:#cbd5e1}
+#dn-bar .dnb-tp[aria-expanded="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+#dn-bar .dnb-tag{display:inline-block;margin-left:.25rem;padding:0 .35rem;border-radius:.25rem;font-size:.6875rem;font-weight:700;line-height:1.3}
+#dn-bar .dnb-tag.wait{background:#fef3c7;color:#b45309}
+#dn-bar .dnb-tag.use{background:#d1fae5;color:#047857}
+#dn-bar .dnb-b.pri .dnb-tag.wait{background:rgba(255,255,255,.9);color:#b45309}
+.dark #dn-bar .dnb-tag.wait{background:rgba(251,191,36,.2);color:#fcd34d}
+.dark #dn-bar .dnb-tag.use{background:rgba(16,185,129,.2);color:#6ee7b7}
 /* 面板最後面接的其他區塊（例如 deep.js 的「加到深入詳解」）：固定排在最底、獨立一列、整列寬 */
 #dn-bar .dnb-main>:not(.dnb-head):not(.dnb-row){order:99;flex:none;width:100%;margin:0}
 @media (max-width:767px){

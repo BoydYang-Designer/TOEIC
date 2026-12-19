@@ -493,11 +493,11 @@ function dnBar() {
   const el2 = det ? null : dnElsewhere(S_.qid, S_.text);
   const ownM = det ? null : dnMarks().find(m => m.own && m.qid === S_.qid && dnKey(m.text) === dnKey(S_.text)), two = !det && !dup && !!(el2 && el2.merged) && S_.type !== 'sentence', upg = !!(ownM && el2 && el2.merged && S_.type !== 'sentence'); // two＝別篇已有詳解：讓使用者選「補充詳解」或「本篇入庫（複習）」
   const xs0 = det ? (bk && bk.where === 'extra' ? dnArt(bk.qid) : null) : dnExtraSrc(dnArt(S_.qid) || {}, S_.text), xq = xs0 ? idOf(xs0) : ''; // 這個字已有詳解（本篇或別篇）→ 顯示「看詳解」
-  const chip = bk ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${bk.where === 'vocab' ? '已是核心單字' : bk.where === 'extra' ? '已有詳解' : '已在入庫清單'}</span>` : el2 ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 ${el2.merged ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}">已在 ${el2.label} 入庫${el2.merged ? '，沿用詳解' : '（詳解待補）'}</span>` : vh ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${vh.own ? '已是核心單字' : '核心單字（' + dnLabel(vh.a) + '）'}</span>` : '';
+  const chip = bk ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${bk.where === 'vocab' ? '已是核心單字' : bk.where === 'extra' ? '已有詳解' : (bk.where === 'mark' && !dnArts().some(a => dnFindExtra(a, S_.text)) ? '已入庫・待補詳解' : '已在入庫清單')}</span>` : el2 ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 ${el2.merged ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}">已在 ${el2.label} 入庫${el2.merged ? '，沿用詳解' : '（詳解待補）'}</span>` : vh ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${vh.own ? '已是核心單字' : '核心單字（' + dnLabel(vh.a) + '）'}</span>` : '';
   const rel = (!bk && !el2 && !vh && !xq && !dup) ? dnRelated(S_.text) : null; // 變化形已在庫
   const relChip = rel ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${esc(rel.text)} ${dnRelWhere(rel)}</span>` : '';
-  const relBtn = rel && rel.where === 'vocab' ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-i="${rel.i}" class="dnb-b warn">📖 看 ${esc(rel.text)}</button>`
-    : rel && (rel.where === 'extra' || rel.merged) ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-t="${esc(rel.text)}" class="dnb-b warn">📖 看 ${esc(rel.text)}</button>` : '';
+  const relBtn = rel && rel.where === 'vocab' ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-i="${rel.i}" class="dnb-b see">📖 看 ${esc(rel.text)}</button>`
+    : rel && (rel.where === 'extra' || rel.merged) ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-t="${esc(rel.text)}" class="dnb-b see">📖 看 ${esc(rel.text)}</button>` : '';
   el.style.display = '';
   el.className = 'fixed inset-x-2 bottom-[4.5rem] md:inset-x-auto md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:w-[30rem] z-50 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-2.5';
   { // 手機：Tailwind 動態 class（bottom-[4.5rem]、z-50）有時沒生效，入庫列會掉到頁面最底 → 位置、層級、底色改用行內樣式，不依賴 Tailwind
@@ -508,22 +508,27 @@ function dnBar() {
   }
   const mb = (cls, on, label, extra) => `<button onmousedown="event.preventDefault()" onclick="${on}" class="dnb-b ${cls}"${extra || ''}>${label}</button>`; // 面板按鈕：樣式在 style.css（.dnb-b）
   const tb = t => `<button onmousedown="event.preventDefault()" onclick="dnSetType('${t}')" aria-pressed="${S_.type === t}">${DNT[t]}</button>`;
+  const relInExt = !!(rel && det && dnMarks().some(m => m.qid === S_.qid && m.src === 'detail' && dnKey(m.text) === dnKey(rel.text))); // 原形（如 strand）已經在本篇詳解延伸
+  const relSolo = rel && det && S_.type !== 'sentence' ? (relInExt ? `<span class="dnb-st">✓ ${esc(rel.text)} 已在本篇詳解延伸</span>` : mb('ext', 'dnAddRelSolo()', `＋ ${esc(rel.text)} 延伸${rel.where === 'mark' && !rel.merged ? '（補）' : ''}`, ` title="選到的是 ${esc(S_.text)}，但原形 ${esc(rel.text)} 已經在庫：把 ${esc(rel.text)} 放進本篇的「🔗 詳解延伸」（複習用，沿用原本的詳解，所在句用這一句）；${esc(S_.text)} 本身仍可另按「新單字」或「入庫」"`)) : ''; // 變化形（stranded）被選到、原形（strand）已入庫：多一個「讓原形加入延伸詳解」的選項
   const nwOk = det && S_.type !== 'sentence' && !dup && typeof nwList === 'function'; // 詳解頁選到字／片語：可選「入庫到這一篇」或「加入新單字（不綁週次）」
   const inNw = det && S_.type !== 'sentence' && typeof nwList === 'function' && nwList().some(n => dnKey(n.text) === dnKey(S_.text)); // 已經在新單字清單裡
-  const nwBtnD = inNw ? '<span class="dnb-st">✓ 已在新單字</span>' : nwOk ? mb('nw', 'dnAddNw()', '＋ 新單字') : '';
+  const nwBtnD = inNw ? '<span class="dnb-st">✓ 已在新單字</span>' : nwOk ? mb('lav2', 'dnAddNw()', `＋ ${esc(S_.text)} 新單字（補）`, ' title="加入「新單字」，之後新文章優先帶入、或到新單字頁請 AI 補詳解"') : '';
   const inExt = det && S_.type !== 'sentence' && dnMarks().some(m => m.qid === S_.qid && m.src === 'detail' && dnKey(m.text) === dnKey(S_.text)); // 本篇「詳解延伸」已經有這一筆
   const soloBtn = inExt ? '<span class="dnb-st">✓ 已在本篇詳解延伸</span>' : det && S_.type !== 'sentence' && bk ? mb('ext', "dnAddMark('solo')", '＋ 加到詳解延伸', ' title="這個字已因為詳解／核心單字而算在庫；按這裡把它自己單獨放進本篇的「🔗 詳解延伸」入庫清單（複習用，沿用原本的詳解）；字已經在別篇入庫、或已有詳解／核心單字，都可以加"') : ''; // 只要本篇詳解延伸還沒有這個字，不管它是不是已經在別處入庫，都能加到本篇詳解延伸
-  const seeB = xq ? mb('go', 'dnGoExtra(this)', '📖 看詳解', ` data-q="${esc(xq)}" data-t="${esc(S_.text)}"`)
-    : vh ? mb('go', 'dnGoExtra(this)', '📖 看詳解', ` data-q="${esc(idOf(vh.a))}" data-i="${vh.i}"`)
-    : (det && bk && dnStudyTarget(S_.text)) ? mb('go', 'dnStudyGo(this.dataset.t)', `📖 看詳解${bk.where === 'mark' ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
+  const seeB = xq ? mb('see', 'dnGoExtra(this)', '📖 看詳解', ` data-q="${esc(xq)}" data-t="${esc(S_.text)}"`)
+    : vh ? mb('see', 'dnGoExtra(this)', '📖 看詳解', ` data-q="${esc(idOf(vh.a))}" data-i="${vh.i}"`)
+    : (det && bk && dnStudyTarget(S_.text)) ? mb('see', 'dnStudyGo(this.dataset.t)', `📖 看詳解${bk.where === 'mark' ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
   const mainB = dup ? mb('ok', 'dnAddMark()', '✓ ' + (ownM ? '已入庫（本篇複習）' : '已入庫'), ' title="按一下進入這個字的學習頁"')
-    : mb('pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ 入庫到 ${esc(String(dnArtLabel(S_.qid)).split(' ')[0])}` : '＋ 入庫'));
-  const acts = two ? `${seeB}${relBtn}${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}`
-    : `${seeB}${relBtn}${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
+    : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
+  if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
+  const myB = det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句');
+  const seeRow = `${seeB}${relBtn}${relSolo}`; // 「看詳解」獨立一列、放最大最明顯
+  const acts = two ? `${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}${myB}`
+    : `${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}${myB}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
   /* 版面：整個面板包在「第一個 div」（.dnb-main）裡，由上到下：標題列（已選＋狀態＋×）→ 第 1 列 單字／片語／句子 → 第 2 列 看詳解／入庫／加到詳解延伸 → 最下面接 deep.js 的「加到深入詳解」（它接在第一個 div 的最後面，所以會落在最底） */
-  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
-    <div class="dnb-row dnb-type"><div class="dnb-seg" role="group" aria-label="類型">${tb('word')}${tb('phrase')}${tb('sentence')}</div>${det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句')}</div>
-    <div class="dnb-row dnb-act">${acts}</div></div>`;
+  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p><button onmousedown="event.preventDefault()" onclick="dnToggleType()" class="dnb-tp" aria-expanded="${!!DN.typeOpen}" title="類型猜錯時，點這裡切換單字／片語／句子">${DNT[S_.type]} ▾</button><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
+    ${DN.typeOpen ? `<div class="dnb-row dnb-type"><div class="dnb-seg" role="group" aria-label="類型">${tb('word')}${tb('phrase')}${tb('sentence')}</div></div>` : ''}
+    ${seeRow ? `<div class="dnb-row dnb-see">${seeRow}</div>` : ''}<div class="dnb-row dnb-act">${acts}</div></div>`;
 }
 function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Listening 標籤共用）
   cur.mk = !cur.mk;
@@ -739,9 +744,10 @@ function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i�
   if (el.dataset.i != null && el.dataset.i !== '') { const a = dnArt(el.dataset.q); if (!a) return; cur.w = a.week; cur.d = a.day; dnOpenVocab(+el.dataset.i); return; }
   dnOpenExtra(el.dataset.q, el.dataset.t);
 } // 入庫列的「看詳解」：直接跳到該字的詳解頁
-function dnSetType(t) { if (DN.sel) { DN.sel.type = t; dnBar(); } }
+function dnSetType(t) { if (DN.sel) { DN.sel.type = t; DN.typeOpen = false; dnBar(); } }
+function dnToggleType() { DN.typeOpen = !DN.typeOpen; dnBar(); }
 function myphAddSel() { const s = DN.sel; if (!s || s.src === 'detail') return; myphAdd(s.qid, s.from, s.to); dnSelClear(); }
-function dnSelClear() { DN.sel = null; try { window.getSelection().removeAllRanges(); } catch (e) {} dnBar(); }
+function dnSelClear() { DN.sel = null; DN.typeOpen = false; try { window.getSelection().removeAllRanges(); } catch (e) {} dnBar(); }
 function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單字」（不綁週次、不掛在任何一篇底下）
   const s = DN.sel; if (!s || s.src !== 'detail') return;
   if (typeof nwList !== 'function') { dnToast('新單字模組沒載入'); return; }
@@ -752,6 +758,15 @@ function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); dnSelClear(); dnToast('已加入新單字（不綁週次）'); render();
+}
+function dnAddRelSolo() { // 詳解頁選到變化形（stranded）、原形（strand）已在庫：把「原形」加到本篇詳解延伸（own＝複習用，沿用原本詳解；所在句＝選到的這一句）
+  const s = DN.sel; if (!s || s.src !== 'detail' || s.type === 'sentence') return;
+  const r = dnRelated(s.text); if (!r) { dnToast('找不到已入庫的原形'); return; }
+  const t = String(r.text || '').trim(); if (!t) return;
+  if (dnMarks().some(m => m.qid === s.qid && m.src === 'detail' && dnKey(m.text) === dnKey(t))) { dnToast(`「${t}」已經在本篇詳解延伸了`); return; }
+  const now = Date.now();
+  dnMarks().push({ id: dnId('m'), qid: s.qid, text: t, type: /\s/.test(t) ? 'phrase' : 'word', ctx: s.ctx || s.text, from: 0, to: 0, src: 'detail', head: s.head || '', note: '', own: true, created: now, updated: now });
+  save(); dnSelClear(); dnToast(`已把「${t}」加到本篇詳解延伸（沿用原本詳解）`); render();
 }
 function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補詳解）、'sup'＝入庫並補充詳解、省略＝照舊
   const s = DN.sel; if (!s) return;
@@ -1688,6 +1703,25 @@ function dnReviseCopy() {
   const t = dnRevisePrompt(note); if (!t) return;
   auCopy(t); dnToast('已複製重整提示詞（含現有詳解），貼給 AI');
 }
+/* ④ 新單字備註／「＋新增易混淆字」待補充：這個字已有詳解、但備註還沒被 AI 處理 → 在回報視窗就能直接複製只含這個字的 AI 提示詞（和「入庫彙整」的「🆕 新單字補充」同一份，不用再跑過去）。
+   備註全都來自「＋新增易混淆字」時，提示詞自動走「只追加」模式（AI 只回新增的易混淆字）。 */
+function dnWordNwGroup(C) {
+  if (typeof nwSupGroups !== 'function' || typeof nwSupItems !== 'function') return null;
+  const qid = idOf(C.s), k = dnKey(C.text), g = nwSupGroups().find(q => q.qid === qid), it = g && g.ents.get(k);
+  return it ? { g, k, it } : null;
+}
+function dnWordNwCopy() {
+  const C = dnReviseCtx(); if (!C) return;
+  const G = dnWordNwGroup(C); if (!G) { dnToast('這個字沒有待補充的新單字備註'); return; }
+  const its = nwSupItems({ a: G.g.a, qid: G.g.qid, ents: new Map([[G.k, G.it]]) }), t = dnPrompt(G.g.qid, new Set(), false, its); if (!t) return;
+  auCopy(t); dnToast(G.it.ns.every(n => n.cf) ? '已複製「新增易混淆字」提示詞（只追加），貼給 AI' : '已複製這個字的新單字補充提示詞，貼給 AI');
+}
+function dnWordNwRow(C, b) {
+  const G = dnWordNwGroup(C), box = body => `<div class="mt-3 pt-3 border-t border-indigo-200 dark:border-indigo-900"><p class="text-xs font-semibold text-slate-600 dark:text-slate-300">④ 新增易混淆字／新單字備註（這個字待補充的）</p>${body}</div>`;
+  if (!G) return box('<p class="mt-1 text-xs text-slate-500 leading-relaxed">目前沒有待補充。在易混淆區新增單字、或把這個字加進「新單字」並寫備註後，這裡就能直接複製提示詞。</p>');
+  const ns = G.it.ns, cf = ns.every(n => n.cf);
+  return box(`<ul class="mt-1 space-y-0.5 text-xs text-slate-600 dark:text-slate-300">${ns.map(n => `<li>・${n.cf ? '<span class="' + dnChip + ' mr-1">易混淆</span>' : ''}${esc(String(n.note || '').trim().replace(/\s+/g, ' ').slice(0, 80))}</li>`).join('')}</ul><p class="mt-1 text-xs text-slate-500 leading-relaxed">待處理 ${ns.length} 則，提示詞只包含這個字${cf ? '（只追加：AI 只回新增的易混淆字）' : ''}。</p><div class="mt-2"><button onclick="dnWordNwCopy()" class="${b} ${dnPri} cursor-pointer">複製 AI 提示詞（${ns.length} 則）</button></div>`);
+}
 function dnWordMaintRows(C, b) { // ② 補齊缺漏　③ 例句／搭配追加（只複製這個字的）
   const gaps = dnWordGaps(C), g = dnWordExGroup(C), nEx = g ? g.ents.get(dnKey(C.text)).recs.length : 0;
   const row = (t, body) => `<div class="mt-3 pt-3 border-t border-indigo-200 dark:border-indigo-900"><p class="text-xs font-semibold text-slate-600 dark:text-slate-300">${t}</p>${body}</div>`;
@@ -1696,7 +1730,8 @@ function dnWordMaintRows(C, b) { // ② 補齊缺漏　③ 例句／搭配追加
       : `<p class="mt-1 text-xs text-emerald-700 dark:text-emerald-400">✔ 這個字沒有缺漏的內容</p>`)
     + row('③ 例句／搭配追加（詳解頁「＋ 例句」「＋ 搭配」的待辦）', nEx
       ? `<p class="mt-1 text-xs text-slate-500 leading-relaxed">待處理 ${nEx} 筆，提示詞只包含這個字。</p><div class="mt-2"><button onclick="dnWordExCopy()" class="${b} ${dnPri} cursor-pointer">複製追加提示詞（${nEx} 筆）</button></div>`
-      : `<p class="mt-1 text-xs text-slate-500 leading-relaxed">目前沒有待辦。在詳解頁各用法後面按「＋ 例句」、常用搭配按「＋ 搭配」加入後，這裡就能複製。</p>`);
+      : `<p class="mt-1 text-xs text-slate-500 leading-relaxed">目前沒有待辦。在詳解頁各用法後面按「＋ 例句」、常用搭配按「＋ 搭配」加入後，這裡就能複製。</p>`)
+    + dnWordNwRow(C, b);
 }
 /* 詳解頁最下面：這個字的回報清單（測驗題的回報 kind＝quiz，加上位置填這個字的「單字／片語／句子詳解」回報）；可直接改狀態、編輯，不用跑去回報彙整 */
 function dnWordReports(x, e) {
