@@ -521,12 +521,14 @@ function dnBar() {
   const mainB = dup ? mb('ok', 'dnAddMark()', '✓ ' + (ownM ? '已入庫（本篇複習）' : '已入庫'), ' title="按一下進入這個字的學習頁"')
     : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
+  const auS = dnSelAudio(S_.text, S_.type); // 圈選的這段有 mp3 才出現「複製檔名」
+  const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="複製音檔檔名：${esc(auS.name)}（${esc(auS.dir)}）">🔊 複製檔名</button>` : '';
   const myB = det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句');
   const seeRow = `${seeB}${relBtn}${relSolo}`; // 「看詳解」獨立一列、放最大最明顯
   const acts = two ? `${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}${myB}`
     : `${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}${myB}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
   /* 版面：整個面板包在「第一個 div」（.dnb-main）裡，由上到下：標題列（已選＋狀態＋×）→ 第 1 列 單字／片語／句子 → 第 2 列 看詳解／入庫／加到詳解延伸 → 最下面接 deep.js 的「加到深入詳解」（它接在第一個 div 的最後面，所以會落在最底） */
-  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p><button onmousedown="event.preventDefault()" onclick="dnToggleType()" class="dnb-tp" aria-expanded="${!!DN.typeOpen}" title="類型猜錯時，點這裡切換單字／片語／句子">${DNT[S_.type]} ▾</button><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
+  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p>${auB}<button onmousedown="event.preventDefault()" onclick="dnToggleType()" class="dnb-tp" aria-expanded="${!!DN.typeOpen}" title="類型猜錯時，點這裡切換單字／片語／句子">${DNT[S_.type]} ▾</button><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
     ${DN.typeOpen ? `<div class="dnb-row dnb-type"><div class="dnb-seg" role="group" aria-label="類型">${tb('word')}${tb('phrase')}${tb('sentence')}</div></div>` : ''}
     ${seeRow ? `<div class="dnb-row dnb-see">${seeRow}</div>` : ''}<div class="dnb-row dnb-act">${acts}</div></div>`;
 }
@@ -745,6 +747,11 @@ function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i�
   dnOpenExtra(el.dataset.q, el.dataset.t);
 } // 入庫列的「看詳解」：直接跳到該字的詳解頁
 function dnSetType(t) { if (DN.sel) { DN.sel.type = t; DN.typeOpen = false; dnBar(); } }
+function dnSelAudio(t, type) { // 圈選的字／片語 → 共用單字庫 words/；句子 → vocab/（檔名規則與 vplay 相同：dnSlug(文字).mp3）；沒有這個檔回 null
+  const k = dnSlug(t) + '.mp3', w = VW.files && VW.files.has(k) ? { dir: 'audio/daily/words/', name: k } : null, v = VA.files && VA.files.has(k) ? { dir: 'audio/daily/vocab/', name: k } : null;
+  return type === 'sentence' ? (v || w) : (w || v);
+}
+function dnCopyAuName() { const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a) { dnToast('這段沒有 mp3'); return; } auCopy(a.name); dnToast('已複製檔名：' + a.name + '（' + a.dir + '）'); }
 function dnToggleType() { DN.typeOpen = !DN.typeOpen; dnBar(); }
 function myphAddSel() { const s = DN.sel; if (!s || s.src === 'detail') return; myphAdd(s.qid, s.from, s.to); dnSelClear(); }
 function dnSelClear() { DN.sel = null; DN.typeOpen = false; try { window.getSelection().removeAllRanges(); } catch (e) {} dnBar(); }
