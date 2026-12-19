@@ -134834,6 +134834,114 @@
    "engine": "azure",
    "date": "2026-10-29 13:59"
   },
+  "audio/daily/vocab/no-show_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "Most guests showed up on time for the product launch.",
+   "size": 30336
+  },
+  "audio/daily/vocab/no-show_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "A late cancellation costs less than a no show at this hotel.",
+   "size": 36864
+  },
+  "audio/daily/vocab/no-show_cf3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "We gave the empty table to a walk-in after the no-show.",
+   "size": 32448
+  },
+  "audio/daily/vocab/no-show_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:19",
+   "text": "Three clients were no-shows, so we moved the meeting to Friday.",
+   "size": 35904
+  },
+  "audio/daily/vocab/no-show_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:19",
+   "text": "The hotel charges a fee for every no-show reservation.",
+   "size": 34560
+  },
+  "audio/daily/vocab/no-show_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:19",
+   "text": "Please call us early, or you will be marked as a no show.",
+   "size": 32064
+  },
+  "audio/daily/vocab/no-show_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:19",
+   "text": "Our no-show rate for the free workshop was almost thirty percent.",
+   "size": 36672
+  },
+  "audio/daily/vocab/no-show_e5.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "The airline sold extra seats because it expected several no-shows.",
+   "size": 40512
+  },
+  "audio/daily/vocab/no-show_e6.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "The candidate was a no-show, so the interviewer left early.",
+   "size": 33792
+  },
+  "audio/daily/vocab/no-show_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "a person who has booked or promised to come but does not arrive, or the act of not arriving",
+   "size": 51840
+  },
+  "audio/daily/vocab/no-show_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "Two suppliers failed to show up for the contract meeting.",
+   "size": 31680
+  },
+  "audio/daily/vocab/no-show_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "The buyer stood us up, and we waited an hour.",
+   "size": 26304
+  },
   "audio/daily/vocab/noisy_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -264193,6 +264301,15 @@
    "text": "fail to meet",
    "size": 14400
   },
+  "audio/daily/words/fail-to-show-up.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "fail to show up",
+   "size": 15360
+  },
   "audio/daily/words/fail-to.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -287803,6 +287920,15 @@
    "text": "no shortcut to success",
    "size": 18048
   },
+  "audio/daily/words/no-show.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:19",
+   "text": "no show",
+   "size": 13440
+  },
   "audio/daily/words/noise-cancelling-headphones.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -309856,6 +309982,15 @@
    "text": "show the strain",
    "size": 15360
   },
+  "audio/daily/words/show-up.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "show up",
+   "size": 12096
+  },
   "audio/daily/words/show-willingness.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -312463,6 +312598,15 @@
    "date": "2026-12-04 13:33",
    "text": "stand out",
    "size": 13632
+  },
+  "audio/daily/words/stand-someone-up.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-19 18:20",
+   "text": "stand someone up",
+   "size": 14016
   },
   "audio/daily/words/stand-up-for-yourself.mp3": {
    "voice": "af_heart",
