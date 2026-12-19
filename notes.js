@@ -748,6 +748,12 @@ function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i�
 } // 入庫列的「看詳解」：直接跳到該字的詳解頁
 function dnSetType(t) { if (DN.sel) { DN.sel.type = t; DN.typeOpen = false; dnBar(); } }
 function dnSelAudio(t, type) { // 圈選的字／片語 → 共用單字庫 words/；句子 → vocab/（檔名規則與 vplay 相同：dnSlug(文字).mp3）；沒有這個檔回 null
+  if (cur.view === 'detail' && typeof dnAuSlots === 'function') { // 詳解頁：例句是「單字＋後綴」命名（delegation_e1.mp3），先對照畫面上每個 🔊 的實際檔案
+    try {
+      const q = dnAuKey(t), hit = dnAuSlots().find(r => r.has && (dnAuKey(r.text) === q || dnAuKey(r.base) === q));
+      if (hit) return { dir: hit.dir, name: hit.name };
+    } catch (e) {}
+  }
   const k = dnSlug(t) + '.mp3', w = VW.files && VW.files.has(k) ? { dir: 'audio/daily/words/', name: k } : null, v = VA.files && VA.files.has(k) ? { dir: 'audio/daily/vocab/', name: k } : null;
   return type === 'sentence' ? (v || w) : (w || v);
 }
