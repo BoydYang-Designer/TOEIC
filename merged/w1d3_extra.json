@@ -1,0 +1,24 @@
+{
+  "week": 1,
+  "day": 3,
+  "extra_vocab": [
+    {
+      "text": "loan",
+      "confusable_add": [
+        {
+          "word": "long",
+          "ipa": "/lɔːŋ/",
+          "cefr": "A1",
+          "diff": "long 是形容詞「長的」，和 loan 的母音與結尾鼻音相近，常一起出現在 long-term loan。",
+          "zh": "長的、長期的",
+          "kind": ["sound", "spell"],
+          "usage": "loan 是名詞（也可當動詞「借出」），long 主要是形容詞（也可當副詞）；long-term loan 是「長期貸款」。",
+          "example": { "en": "The loan has a long repayment period of five years.", "zh": "這筆貸款的還款期很長，有五年。" }
+        }
+      ],
+      "nw_done": [
+        { "id": "nmxtx4a5m8a7m", "result": "added" }
+      ]
+    }
+  ]
+}
