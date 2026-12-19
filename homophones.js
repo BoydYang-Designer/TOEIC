@@ -16,6 +16,8 @@
    ・不是「完全同音」的不要放（accept／except、affect／effect 母音不同，念錯就該判錯）。
    ・數字詞要寫阿拉伯數字（'2'、'4'、'1'、'8'）：評分前 one／two／four／eight 會先被轉成數字。
    ・縮寫（it's／its、you're／your、they're／their、who's／whose）不用放，speechmatch.js 另外處理。
+   ・美式／英式拼法（canceled／cancelled、color／colour）是同一個字的兩種寫法、念法相同，辨識引擎可能回傳任一種，所以也放在這裡（見最後一區）。
+     變化形要各自成一組（cancel 不用放，因為兩種拼法一樣；canceled／cancelled、canceling／cancelling 要分開放）。
    ・另外還有一條自動的路：vocab／extra_vocab 裡音標（IPA）完全相同、而且只有一種音標的單字，會自動互認，不必手動加；
      這份清單是補「其中一個字不在你的字庫裡」的情況。 */
 const SK_HOMO_GROUPS = [
@@ -69,4 +71,26 @@ const SK_HOMO_GROUPS = [
   ['pedal', 'peddle'], ['capital', 'capitol'], ['carat', 'carrot'], ['cereal', 'serial'],
   ['chili', 'chilly', 'chile'], ['colonel', 'kernel'], ['storey', 'story'], ['sundae', 'sunday'],
   ['licence', 'license'],
+  /* ---- 美式／英式拼法（同一個字、念法相同；辨識引擎可能回傳任一種） ---- */
+  /* 雙寫 l：美式單 l、英式雙 l（過去式、現在分詞各自成組） */
+  ['canceled', 'cancelled'], ['canceling', 'cancelling'], ['traveled', 'travelled'], ['traveling', 'travelling'],
+  ['traveler', 'traveller'], ['travelers', 'travellers'], ['labeled', 'labelled'], ['labeling', 'labelling'],
+  ['modeled', 'modelled'], ['modeling', 'modelling'], ['fueled', 'fuelled'], ['fueling', 'fuelling'],
+  ['counselor', 'counsellor'], ['jewelry', 'jewellery'], ['enrollment', 'enrolment'], ['fulfill', 'fulfil'],
+  /* -or／-our */
+  ['color', 'colour'], ['colors', 'colours'], ['favorite', 'favourite'], ['favorites', 'favourites'],
+  ['neighbor', 'neighbour'], ['neighbors', 'neighbours'], ['behavior', 'behaviour'], ['honor', 'honour'],
+  ['labor', 'labour'], ['harbor', 'harbour'], ['flavor', 'flavour'], ['humor', 'humour'],
+  /* -er／-re */
+  ['center', 'centre'], ['centers', 'centres'], ['theater', 'theatre'], ['meter', 'metre'],
+  ['fiber', 'fibre'], ['liter', 'litre'],
+  /* -ize／-ise */
+  ['organize', 'organise'], ['organized', 'organised'], ['organization', 'organisation'], ['recognize', 'recognise'],
+  ['realize', 'realise'], ['apologize', 'apologise'], ['authorize', 'authorise'], ['customize', 'customise'],
+  ['finalize', 'finalise'], ['maximize', 'maximise'], ['minimize', 'minimise'], ['specialize', 'specialise'],
+  /* 其他 */
+  ['program', 'programme'], ['check', 'cheque'], ['gray', 'grey'], ['catalog', 'catalogue'],
+  ['dialog', 'dialogue'], ['defense', 'defence'], ['offense', 'offence'], ['pretense', 'pretence'],
+  ['plow', 'plough'], ['tire', 'tyre'], ['curb', 'kerb'], ['aluminum', 'aluminium'],
+  ['analyze', 'analyse'], ['pajamas', 'pyjamas'], ['mold', 'mould'], ['skeptical', 'sceptical'],
 ];
