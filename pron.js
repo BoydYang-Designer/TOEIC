@@ -831,6 +831,7 @@ function prRender() {
   let res = '';
   if (r) {
     if (r.none) res = '<p class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</p>';
+    else if (r.az) res = prAzResH(r);
     else res = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}</div>${prConfH(r)}
       <p class="leading-relaxed">${skWordsH(r.words)}</p>${r.pct >= 100 ? '' : skDiffH({ heard: r.heard, diff: r.diff })}`; // 100 分不顯示「你說的」對照與紅字／括號說明，有錯才出現
   }
@@ -839,7 +840,7 @@ function prRender() {
   const reset = hot
     ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${PR.dead ? 'iPhone 的麥克風被系統卡住了（錄到的是全靜音），這個狀態在這個頁面裡救不回來。' : PR.fail >= 2 ? '連續 ' + PR.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(PR.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<p>請按「重新載入頁面」；還是不行，請把 App 從多工畫面上滑關掉再開。</p><button onclick="location.reload()" class="${skCtl} mt-2">🔄 重新載入頁面</button></div>`
     : '';
-  const mrRow = '';
+  const mrRow = prAzRowH();
   const dbg = PR.dbg
     ? `<div class="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 p-3"><div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="skLogCopy()" class="${skCtl}">📋 複製</button><button onclick="skLogClear()" class="${skCtl}">清除</button><button onclick="prDbg()" class="${skCtl}">收起</button></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">常駐麥克風</span><button onclick="prKeepSet(1)" class="${skSeg(prKeepOn())} !py-1">開</button><button onclick="prKeepSet(0)" class="${skSeg(!prKeepOn())} !py-1">關</button><span class="text-slate-400">開＝和語音練習一樣，整頁只開一次麥克風</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">錄音檔</span><button onclick="prRecSet(1)" class="${skSeg(prRecOn())} !py-1">開</button><button onclick="prRecSet(0)" class="${skSeg(!prRecOn())} !py-1">關</button><span class="text-slate-400">關＝只用語音辨識、不開 getUserMedia（沒有回放，對照測試用）</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">評分</span><button onclick="prStrictSet(0)" class="${skSeg(!prStrictOn())} !py-1">寬鬆</button><button onclick="prStrictSet(1)" class="${skSeg(prStrictOn())} !py-1">嚴格</button><span class="text-slate-400">寬鬆＝5 個候選取最高分；嚴格＝只看引擎第 1 候選</span></div><pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-60 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre></div>`
     : `<div class="mt-3 text-center"><button onclick="prDbg()" class="text-xs text-slate-400 underline underline-offset-2 cursor-pointer">🎙 麥克風測試紀錄</button></div>`;
@@ -879,6 +880,8 @@ function prToggle() {
   if (PR.st === 'rec') { prStop(); return; }
   if (PR.st !== 'idle') return;
   if (PR.ex !== '' || prPlaying() || SK.mineRel) { try { dnToast('請先按 ⏹ 停止播放，等音檔關閉後再錄音'); } catch (e) {} return; } // 播放（含關閉中）時不接著錄音
+  if (prAzOn()) { prAzStart(); return; } // Azure 發音評分（電腦預設）
+  PR.az = false;
   const SRc = skSR();
   if (!SRc) { PR.err = '此瀏覽器不支援語音辨識。'; prRender(); return; }
   prKeepLog('錄音前'); prKeepTouch();
@@ -1035,6 +1038,7 @@ function prMicDead() { // 串流是 live 但全是 0：這個狀態在同一頁�
 }
 function prStop() {
   if (PR.st !== 'rec') return;
+  if (PR.az) { prAzStop(); return; }
   skLog('PR 停止錄音');
   PR.st = 'proc'; PR.stopping = true; clearTimeout(PR.timer); clearTimeout(PR.wd); clearTimeout(PR.mt);
   const tk = PR.tk, ws = [];
@@ -1044,6 +1048,7 @@ function prStop() {
   prRender();
 }
 function prCancel(keepBlob) {
+  try { prAzAbort(); } catch (e) {}
   const had = !!(PR.sr || PR.mr || PR.stream); if (had) SK.lastEnd = Date.now();
   PR.tk++; clearTimeout(PR.timer); clearTimeout(PR.wd); clearTimeout(PR.mt); PR.stopping = true;
   const r = PR.sr; PR.sr = null;
@@ -1089,6 +1094,132 @@ function prScore(record) {
   const cf = PR.candCf || [];
   PR.res = { heard: best.h, pct: best.c.pct, words: best.c.sents[0].words, diff: best.c.diff, conf: cf[best.i], alt: best.i, top: PR.cands[0], topConf: cf[0], strict: prStrictOn(), lenient: strict ? all.c.pct : 0 }; // conf＝採用那個候選的辨識信心；alt＞0＝分數取的不是引擎第一選
   if (record) { PR.nb = prRecord(PR.key, best.c.pct); prRefreshBadges(); if (PR.nb) { try { dnToast('🏆 新的最高分 ' + best.c.pct + '%'); } catch (e) {} } }
+}
+
+/* ================= Azure 發音評分（電腦預設；手機預設仍用瀏覽器辨識） =================
+   流程：Cloudflare Worker 用金鑰換短效 token（金鑰不放在網頁）→ Azure Speech SDK 用 token 直接收麥克風 → 回傳「準確度／流暢度／完整度／總分」＋每個字、每個音的分數。
+   總分（pronunciationScore）當作這一次的分數，沿用 prRecord／最高分徽章／詳解總分。
+   用量：只記「錄音秒數」（Azure 免費層每月 300 分鐘）存在 S.prAzUse＝{ m：月份, sec：秒數, n：次數 }；這是估算，實際用量以 Azure 入口網站為準。
+   開關：S.prAz＝1 強制用 Azure、0 強制用瀏覽器、未設定＝電腦用 Azure／手機用瀏覽器。視窗下方有切換鈕。
+   沒有韻律評分（prosody，Azure 另外計費）。Azure 模式不錄「聽我的錄音」。 */
+const PR_AZ = {
+  worker: 'https://icy-glitter-1619.youngboy7326.workers.dev/',
+  sdk: 'https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.40.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js',
+  free: 300,            // 免費層每月分鐘數（F0）
+  tok: null, tokT: 0, loading: null, rec: null, t0: 0, segs: []
+};
+const prAzMonth = () => new Date().toISOString().slice(0, 7);
+function prAzUse() { const u = S.prAzUse; return (u && u.m === prAzMonth()) ? u : { m: prAzMonth(), sec: 0, n: 0 }; }
+function prAzAdd(sec) { const u = prAzUse(); u.sec += Math.max(0, Math.round(sec)); u.n++; S.prAzUse = u; save(); }
+const prAzLeft = () => Math.max(0, PR_AZ.free * 60 - prAzUse().sec);
+const prAzWanted = () => S.prAz === 1 || (S.prAz === undefined && !(typeof SK_MOB !== 'undefined' && SK_MOB));
+const prAzOn = () => !!(prAzWanted() && navigator.onLine && window.isSecureContext && prAzLeft() > 0);
+function prAzSet(v) { S.prAz = v; save(); try { skLog('PR 設定 評分引擎=' + (v ? 'Azure' : '瀏覽器')); } catch (e) {} prRender(); }
+function prAzLoadSdk() {
+  if (window.SpeechSDK) return Promise.resolve();
+  return PR_AZ.loading || (PR_AZ.loading = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = PR_AZ.sdk; s.onload = () => res();
+    s.onerror = () => { PR_AZ.loading = null; rej(new Error('Azure SDK 載入失敗（網路或擋廣告外掛）')); };
+    document.head.appendChild(s);
+  }));
+}
+async function prAzToken() { // token 10 分鐘有效，快取 8 分鐘
+  if (PR_AZ.tok && Date.now() - PR_AZ.tokT < 8 * 60 * 1000) return PR_AZ.tok;
+  const r = await fetch(PR_AZ.worker, { cache: 'no-store' });
+  if (!r.ok) throw new Error('取得 Azure token 失敗（HTTP ' + r.status + '）');
+  const j = await r.json(); if (!j || !j.token) throw new Error('Azure token 格式不對');
+  PR_AZ.tok = j; PR_AZ.tokT = Date.now(); return j;
+}
+const prAzErr = e => {
+  const d = String((e && (e.errorDetails || e.message)) || e || '');
+  if (/401|403|Authentication/i.test(d)) { PR_AZ.tok = null; return 'Azure 驗證失敗，請再試一次；還是不行請檢查 Worker 的金鑰設定。'; }
+  if (/429|quota|Too many/i.test(d)) return 'Azure 本月免費額度可能已用完，請改用瀏覽器評分。';
+  if (/1006|ConnectionFailure|WebSocket|network/i.test(d)) return '連不上 Azure，請檢查網路後再試。';
+  if (/NotAllowed|Permission|denied/i.test(d)) return '麥克風權限被拒絕：請點網址列左邊的圖示 → 麥克風 → 允許，然後重新整理頁面。';
+  return 'Azure 辨識錯誤：' + d.slice(0, 120);
+};
+async function prAzStart() {
+  prCancel(false); // 清掉上一次（tk++）；也停掉任何還在跑的 Azure 辨識
+  const tk = PR.tk;
+  Object.assign(PR, { err: '', dead: false, final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, res: null, nb: false, stopping: false, blob: null, st: 'prep', az: true });
+  PR_AZ.segs = []; PR_AZ.t0 = 0;
+  prRender();
+  try {
+    await prAzLoadSdk(); const t = await prAzToken(); if (tk !== PR.tk) return;
+    const sdk = window.SpeechSDK, few = prWc(PR.text) <= 3;
+    const cfg = sdk.SpeechConfig.fromAuthorizationToken(t.token, t.region);
+    cfg.speechRecognitionLanguage = 'en-US';
+    const pa = new sdk.PronunciationAssessmentConfig(PR.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
+    pa.phonemeAlphabet = 'IPA'; // 音素用 IPA（和畫面上的音標同一套）
+    const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromDefaultMicrophoneInput());
+    pa.applyTo(rec); PR_AZ.rec = rec;
+    rec.recognizing = (s, e) => { if (tk !== PR.tk) return; PR.interim = (e.result && e.result.text) || ''; const el = document.getElementById('pr-heard'); if (el) el.textContent = (PR.final + ' ' + PR.interim).trim() || '…'; };
+    rec.recognized = (s, e) => {
+      if (tk !== PR.tk || !e.result || e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
+      PR_AZ.segs.push(e.result); PR.final = (PR.final + ' ' + e.result.text).trim(); PR.interim = '';
+      const el = document.getElementById('pr-heard'); if (el) el.textContent = PR.final;
+      if (few) prAzStop(); // 單字／短詞：辨識到一句就自動結束
+    };
+    rec.canceled = (s, e) => { if (tk !== PR.tk) return; if (e.reason === sdk.CancellationReason.Error) PR.err = prAzErr(e); prAzStop(); };
+    rec.startContinuousRecognitionAsync(() => {
+      if (tk !== PR.tk) return;
+      PR.st = 'rec'; PR_AZ.t0 = Date.now();
+      clearTimeout(PR.timer); PR.timer = setTimeout(() => { if (PR.st === 'rec' && tk === PR.tk) prAzStop(); }, few ? 12000 : 60000);
+      prRender();
+    }, err => { if (tk !== PR.tk) return; PR.err = prAzErr(err); prAzAbort(); PR.st = 'idle'; prRender(); });
+  } catch (e) { if (tk !== PR.tk) return; PR.err = prAzErr(e); prAzAbort(); PR.st = 'idle'; prRender(); }
+}
+function prAzAbort() { // 取消／出錯：關掉辨識；已經錄了的秒數照樣計入用量
+  const r = PR_AZ.rec; PR_AZ.rec = null; PR_AZ.segs = [];
+  if (PR_AZ.t0) { prAzAdd((Date.now() - PR_AZ.t0) / 1000); PR_AZ.t0 = 0; }
+  if (r) { try { r.recognizing = r.recognized = r.canceled = null; r.close(); } catch (e) {} }
+}
+function prAzStop() {
+  if (!PR_AZ.rec || PR.st !== 'rec') return;
+  const tk = PR.tk, rec = PR_AZ.rec;
+  PR.st = 'proc'; clearTimeout(PR.timer);
+  if (PR_AZ.t0) { prAzAdd((Date.now() - PR_AZ.t0) / 1000); PR_AZ.t0 = 0; }
+  prRender();
+  const fin = () => setTimeout(() => prAzFinish(tk), 400); // 停止後稍等一下，讓最後一段辨識結果進來
+  try { rec.stopContinuousRecognitionAsync(fin, fin); } catch (e) { fin(); }
+}
+function prAzFinish(tk) {
+  if (tk !== PR.tk || PR.st !== 'proc') return;
+  const rec = PR_AZ.rec, segs = PR_AZ.segs; PR_AZ.rec = null; PR_AZ.segs = [];
+  if (rec) { try { rec.recognizing = rec.recognized = rec.canceled = null; rec.close(); } catch (e) {} }
+  PR.st = 'idle'; SK.lastEnd = Date.now();
+  if (!segs.length) { PR.fail++; PR.res = PR.err ? null : { none: true }; prRender(); return; }
+  try {
+    const sdk = window.SpeechSDK, W = []; let wn = 0, pron = 0, acc = 0, flu = 0, com = 0;
+    segs.forEach(r => {
+      const p = sdk.PronunciationAssessmentResult.fromResult(r), d = p.detailResult || {}, ws = d.Words || d.words || [], n = Math.max(1, ws.length);
+      wn += n; pron += (p.pronunciationScore || 0) * n; acc += (p.accuracyScore || 0) * n; flu += (p.fluencyScore || 0) * n; com += (p.completenessScore || 0) * n;
+      ws.forEach(w => W.push(w));
+    });
+    const words = W.map(w => { const a = w.PronunciationAssessment || {}; return { w: w.Word || w.word || '', s: Math.round(a.AccuracyScore || 0), e: a.ErrorType || 'None', ph: (w.Phonemes || []).map(p => ({ p: p.Phoneme || '', s: Math.round((p.PronunciationAssessment || {}).AccuracyScore || 0) })) }; });
+    const pct = Math.round(pron / wn);
+    PR.fail = 0;
+    PR.res = { az: { acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3 }, pct, heard: PR.final };
+    PR.nb = prRecord(PR.key, pct); prRefreshBadges();
+    if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
+  } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
+  prRender();
+}
+function prAzResH(r) { // 結果畫面：總分、三項分數、每個字（依分數上色）、念得不準的字的逐音分數
+  const a = r.az, col = s => s >= 80 ? '#16a34a' : s >= 60 ? '#d97706' : '#e11d48';
+  const chip = (n, v) => `<span class="inline-flex items-center gap-1 text-xs"><span class="text-slate-500">${n}</span><b class="rounded px-1.5 py-0.5 ${skPctCls(v)}">${v}</b></span>`;
+  const head = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}<span class="text-[0.6875rem] text-slate-400">☁ Azure 評分</span></div>`;
+  const chips = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">${chip('準確度', a.acc)}${a.few ? '' : chip('流暢度', a.flu)}${chip('完整度', a.com)}</div>`;
+  const ws = a.words.map(w => w.e === 'Omission' ? `<span style="color:#94a3b8;text-decoration:line-through" title="漏念">${esc(w.w)}</span>` : w.e === 'Insertion' ? `<span style="color:#94a3b8" title="多念的字">+${esc(w.w)}</span>` : `<span style="color:${col(w.s)}" title="${w.s}">${esc(w.w)}<sub style="font-size:10px;opacity:.7">${w.s}</sub></span>`).join(' ');
+  const weak = a.words.filter(w => w.ph && w.ph.length && w.e !== 'Omission' && w.e !== 'Insertion' && w.s < 80);
+  const det = weak.length ? `<div class="mt-2 text-xs space-y-1">${weak.map(w => `<p><b>${esc(w.w)}</b> <span class="text-slate-400">${w.s}</span>　${w.ph.map(p => `<span style="color:${col(p.s)}">${esc(p.p)}${p.s < 80 ? `<sub style="font-size:10px">${p.s}</sub>` : ''}</span>`).join(' ')}</p>`).join('')}<p class="text-slate-400">顏色：綠＝準，橘＝普通，紅＝可能念錯；小數字是分數。</p></div>` : '';
+  const heard = (a.heard && r.pct < 100) ? `<p class="mt-2 text-xs text-slate-500">Azure 聽到：${esc(a.heard)}</p>` : '';
+  const note = a.few ? '<p class="mt-1 text-[0.6875rem] text-slate-400">單字／短詞：流暢度參考價值低，不顯示。</p>' : '';
+  return head + chips + `<p class="leading-relaxed text-lg">${ws}</p>` + det + heard + note;
+}
+function prAzRowH() { // 視窗下方：目前用哪種評分、切換、本月用量
+  const u = prAzUse(), min = Math.round(u.sec / 6) / 10, cap = PR_AZ.free, on = prAzOn(), out = prAzLeft() <= 0, hot = u.sec >= cap * 60 * 0.9, want = prAzWanted();
+  return `<p class="text-[0.6875rem] text-slate-400 text-center">${on ? '☁ Azure 發音評分' : '🌐 瀏覽器辨識評分'} · <button onclick="prAzSet(${want ? 0 : 1})" class="underline underline-offset-2 cursor-pointer">${want ? '改用瀏覽器' : '改用 Azure'}</button> · 本月 Azure 約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘${out ? '（免費額度已用完，已自動改用瀏覽器）' : ''}</p>`;
 }
 
 /* ---------- 快捷鍵（視窗開著時） ----------

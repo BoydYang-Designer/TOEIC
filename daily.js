@@ -1235,12 +1235,11 @@ function mtItems() { // 單字維護：入庫彙整／新單字／單字分類�
   let gapN = null; // 詳解待補齊：已有詳解、但欄位不完整（和入庫彙整「未完整詳解」頁籤同一算法）
   try { gapN = dnMarks().filter(m => dnMerged(m) && dnGapsOf(m).length).length + dnCoreN(dnCoreGaps('gap')); } catch (e) {}
   return [
-    { on: "dnNav('marks')", on_: v === 'marks' && DN.mf !== 'gap', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
-    { on: "DN.mf='gap';dnNav('marks')", on_: v === 'marks' && DN.mf === 'gap', t: '🧩 詳解待補齊', sub: gapN == null ? '' : '待 AI 補齊 ' + gapN, cls: gapN ? amber : '' },
+    { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
     { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
     { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts !== 'function' ? '' : VT.loaded ? '未分類 ' + vtCounts().todo : '未讀到分類檔', cls: typeof vtCounts === 'function' && VT.loaded && vtCounts().todo ? amber : '' },
     { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
-    { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 詳解回報', sub: '待處理 ' + dnOpenRpN(), cls: dnOpenRpN() ? 'text-rose-600 dark:text-rose-400' : '' }
+    { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 詳解回報', sub: '待處理 ' + dnOpenRpN() + (gapN == null ? '' : '・待補齊 ' + gapN), cls: dnOpenRpN() ? 'text-rose-600 dark:text-rose-400' : (gapN ? amber : '') }
   ];
 }
 const mtTile = o => `<button onclick="${o.on}" class="${btn} ${card} !px-3 !py-2.5 text-left leading-snug ${o.on_ ? 'ring-2 ring-indigo-400 bg-indigo-50 dark:bg-indigo-950' : 'hover:ring-1 hover:ring-indigo-300'}"><span class="block text-sm font-semibold">${o.t}</span><span class="block text-xs mt-0.5 ${o.cls || 'text-slate-500'}">${o.sub}</span></button>`;
@@ -1248,7 +1247,7 @@ function mtSide(v) { // 桌機側欄：放在最下面，可收合
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
 }
 function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
-  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・詳解待補齊・新單字・單字分類・深入詳解・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・新單字・單字分類・深入詳解・詳解回報（含待補齊）</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 

@@ -5298,6 +5298,7 @@ def run_gui(start):
     root.minsize(760, 600)
 
     st = {'prof': PROFILES[start], 'main': None, 'rows': {}, 'infos': {}, 'merged': {}, 'same': []}
+    show_hidden_var = tk.BooleanVar(value=False)   # 預設隱藏：不是題庫的 json、內容與主檔相同的副檔
     move_var = tk.BooleanVar(value=True)
     del_same_var = tk.BooleanVar(value=True)   # 內容與主檔相同、不需合併的副檔：直接刪除（不移到 merged）
     main_var = tk.StringVar()
@@ -5330,6 +5331,7 @@ def run_gui(start):
     mid.pack(fill='x')
     ttk.Label(mid, text='副檔（可多選：Ctrl / Shift）', font=(None, 10, 'bold')).pack(side='left')
     ttk.Button(mid, text='重新掃描', command=lambda: refresh()).pack(side='right')
+    ttk.Checkbutton(mid, text='顯示不相關／內容相同的檔案', variable=show_hidden_var, command=lambda: refresh()).pack(side='right', padx=(0, 12))
     ttk.Button(mid, text='刪除內容相同的副檔', command=lambda: delete_same()).pack(side='right', padx=(0, 8))
 
     # 清單
@@ -5448,11 +5450,16 @@ def run_gui(start):
         tree.delete(*tree.get_children())
         st['rows'], st['infos'], st['same'] = {}, {}, []
         auto = []
+        hidden_unrelated, hidden_same = 0, 0
         for i, p in enumerate(list_candidates(p_, BASE, st['main'])):
             info = analyze(p_, p, ctx_base, items)
             st['infos'][p] = info
             iid = str(i)
-            st['rows'][iid] = p
+            fatal_ = info['fatal'] or ''
+            unrelated = fatal_.startswith('不是題庫資料') or fatal_ == '檔案內沒有任何題目'
+            if unrelated and not show_hidden_var.get():
+                hidden_unrelated += 1
+                continue
             if info['fatal']:
                 content, status = '', '✖ ' + info['fatal']
             else:
@@ -5471,6 +5478,9 @@ def run_gui(start):
                 elif ok_e and same == len(ok_e) and not bad:
                     status = '＝ 內容與主檔相同，不需合併'
                     st['same'].append(p)
+                    if not show_hidden_var.get():
+                        hidden_same += 1
+                        continue
                 else:
                     parts = ['✔ 可合併' if not bad else '✔ 部分可合併（%d 筆有誤）' % bad]
                     if new:
@@ -5482,6 +5492,7 @@ def run_gui(start):
                     if warn:
                         parts.append('⚠ 有提醒')
                     status = '，'.join(parts)
+            st['rows'][iid] = p
             tree.insert('', 'end', iid=iid, values=(os.path.basename(p), content, status))
             good = not info['fatal'] and any(
                 not er and not (p_.key(e) in existing and p_.same_content(existing[p_.key(e)], e))
@@ -5494,7 +5505,15 @@ def run_gui(start):
         if err and st['main']:
             set_detail('主檔讀取失敗：%s' % err)
         elif not st['rows']:
-            set_detail(p_.empty_hint)
+            hid = []
+            if hidden_unrelated:
+                hid.append('%d 個不是此題庫的 json' % hidden_unrelated)
+            if hidden_same:
+                hid.append('%d 個內容與主檔相同的副檔' % hidden_same)
+            if hid:
+                set_detail('沒有需要合併的副檔。\n（已隱藏：%s；勾選上方「顯示不相關／內容相同的檔案」可顯示）' % '、'.join(hid))
+            else:
+                set_detail(p_.empty_hint)
 
     def on_select(_=None):
         p_ = P()
