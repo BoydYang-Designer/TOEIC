@@ -1267,6 +1267,7 @@ function prAzFinish(tk) {
     PR.res = { az: { acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3, notes: PR_AZ.notes || [] }, pct, heard: PR.final };
     PR.nb = prRecord(PR.key, pct); prRefreshBadges();
     if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
+    try { if (typeof pwRecord === 'function') pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
   } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
   prRender();
 }
@@ -1303,7 +1304,7 @@ function prAzResH(r) { // 結果畫面：總分、三項分數、每個字依分
 }
 function prAzRowH() { // 視窗下方：目前用哪種評分、切換、本月用量
   const u = prAzUse(), min = Math.round(u.sec / 6) / 10, cap = PR_AZ.free, on = prAzOn(), out = prAzLeft() <= 0, hot = u.sec >= cap * 60 * 0.9, want = prAzWanted();
-  return `<p class="text-[0.6875rem] text-slate-400 text-center">${on ? '☁ Azure 發音評分' : '🌐 瀏覽器辨識評分'} · <button onclick="prAzSet(${want ? 0 : 1})" class="underline underline-offset-2 cursor-pointer">${want ? '改用瀏覽器' : '改用 Azure'}</button> · 本月 Azure 約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘${out ? '（免費額度已用完，已自動改用瀏覽器）' : ''}</p>`;
+  return `<p class="text-[0.6875rem] text-slate-400 text-center">${on ? '☁ Azure 發音評分' : '🌐 瀏覽器辨識評分'} · <button onclick="prAzSet(${want ? 0 : 1})" class="underline underline-offset-2 cursor-pointer">${want ? '改用瀏覽器' : '改用 Azure'}</button> · 本月 Azure 約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘${out ? '（免費額度已用完，已自動改用瀏覽器）' : ''}< · <button onclick="pwOpen()" class="underline underline-offset-2 cursor-pointer">📉 發音弱點</button></p>`;
 }
 
 /* ---------- 快捷鍵（視窗開著時） ----------
