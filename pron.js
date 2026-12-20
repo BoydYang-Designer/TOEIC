@@ -1138,6 +1138,40 @@ const prAzErr = e => {
   if (/NotAllowed|Permission|denied/i.test(d)) return '麥克風權限被拒絕：請點網址列左邊的圖示 → 麥克風 → 允許，然後重新整理頁面。';
   return 'Azure 辨識錯誤：' + d.slice(0, 120);
 };
+/* ---------- 標準答案轉成「念法」：Azure 拿參考文字逐字比對你念的英文，句子裡的 9:00、10:30、2026、$25、3rd、20% 等寫法對不上，會被當成漏念或低分。
+   送出前先轉成英文念法（只影響送去比對的文字，畫面上的句子不變）。轉換前後的對照會記在 notes，結果畫面會列出來。 */
+const PR_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const PR_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function prNumW(n) { // 0～999,999,999 → 英文念法（二十五念成 twenty five，不用連字號，才會對成兩個字）
+  if (n < 20) return PR_ONES[n];
+  if (n < 100) return PR_TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + PR_ONES[n % 10] : '');
+  if (n < 1000) return PR_ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + prNumW(n % 100) : '');
+  if (n < 1e6) return prNumW(Math.floor(n / 1000)) + ' thousand' + (n % 1000 ? ' ' + prNumW(n % 1000) : '');
+  if (n < 1e9) return prNumW(Math.floor(n / 1e6)) + ' million' + (n % 1e6 ? ' ' + prNumW(n % 1e6) : '');
+  return String(n);
+}
+const prYearW = y => { const a = Math.floor(y / 100), b = y % 100; if (y >= 2000 && y < 2010) return b ? 'two thousand ' + prNumW(b) : 'two thousand'; return prNumW(a) + ' ' + (b === 0 ? 'hundred' : b < 10 ? 'oh ' + prNumW(b) : prNumW(b)); };
+function prOrdW(n) {
+  const w = prNumW(n).split(' '); let l = w.pop();
+  const map = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+  l = map[l] || (/y$/.test(l) ? l.replace(/y$/, 'ieth') : l + 'th');
+  return w.concat(l).join(' ');
+}
+function prAzRef(text) { // → { text：送給 Azure 的念法, notes：[[原寫法, 念法], …] }
+  const notes = [], rec = (a, b) => { if (a !== b && !notes.some(n => n[0] === a)) notes.push([a.trim(), b.trim()]); return b; };
+  let t = String(text || '');
+  t = t.replace(/\b(\d{1,2}):(\d{2})\b(\s*[AaPp]\.?\s?[Mm]\.?)?/g, (m, h, mi, ap) => { // 時間：9:00 A.M. → nine A.M.；9:00 → nine o'clock；10:30 → ten thirty；9:05 → nine oh five
+    h = +h; mi = +mi; if (h > 24 || mi > 59) return m;
+    const sp = mi === 0 ? (ap ? prNumW(h) : prNumW(h) + " o'clock") : prNumW(h) + ' ' + (mi < 10 ? 'oh ' : '') + prNumW(mi);
+    return rec(m, sp + (ap || ''));
+  });
+  t = t.replace(/\$\s?(\d[\d,]*)(?:\.(\d{1,2}))?/g, (m, d, c) => { const n = +d.replace(/,/g, ''); if (!isFinite(n) || n >= 1e9) return m; return rec(m, prNumW(n) + (n === 1 ? ' dollar' : ' dollars') + (c ? ' and ' + prNumW(+(c.length === 1 ? c + '0' : c)) + ' cents' : '')); });
+  t = t.replace(/(\d+(?:\.\d+)?)\s*%/g, (m, d) => rec(m, (d.includes('.') ? d.replace(/^(\d+)\.(\d+)$/, (x, a, b) => prNumW(+a) + ' point ' + b.split('').map(c => PR_ONES[+c]).join(' ')) : prNumW(+d)) + ' percent'));
+  t = t.replace(/\b(\d{1,3})(st|nd|rd|th)\b/gi, (m, d) => rec(m, prOrdW(+d)));
+  t = t.replace(/\b(\d+)\.(\d+)\b/g, (m, a, b) => rec(m, prNumW(+a) + ' point ' + b.split('').map(c => PR_ONES[+c]).join(' ')));
+  t = t.replace(/\b\d{1,3}(?:,\d{3})+\b|\b\d+\b/g, m => { const n = +m.replace(/,/g, ''); if (!isFinite(n) || n >= 1e9) return m; return rec(m, (!m.includes(',') && m.length === 4 && n >= 1900 && n <= 2099) ? prYearW(n) : prNumW(n)); });
+  return { text: t, notes };
+}
 async function prAzStart() {
   prCancel(false); // 清掉上一次（tk++）；也停掉任何還在跑的 Azure 辨識
   const tk = PR.tk;
@@ -1149,7 +1183,8 @@ async function prAzStart() {
     const sdk = window.SpeechSDK, few = prWc(PR.text) <= 3;
     const cfg = sdk.SpeechConfig.fromAuthorizationToken(t.token, t.region);
     cfg.speechRecognitionLanguage = 'en-US';
-    const pa = new sdk.PronunciationAssessmentConfig(PR.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
+    const ref = prAzRef(PR.text); PR_AZ.notes = ref.notes;
+    const pa = new sdk.PronunciationAssessmentConfig(ref.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
     pa.phonemeAlphabet = 'IPA'; // 音素用 IPA（和畫面上的音標同一套）
     const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromDefaultMicrophoneInput());
     pa.applyTo(rec); PR_AZ.rec = rec;
@@ -1199,23 +1234,41 @@ function prAzFinish(tk) {
     const words = W.map(w => { const a = w.PronunciationAssessment || {}; return { w: w.Word || w.word || '', s: Math.round(a.AccuracyScore || 0), e: a.ErrorType || 'None', ph: (w.Phonemes || []).map(p => ({ p: p.Phoneme || '', s: Math.round((p.PronunciationAssessment || {}).AccuracyScore || 0) })) }; });
     const pct = Math.round(pron / wn);
     PR.fail = 0;
-    PR.res = { az: { acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3 }, pct, heard: PR.final };
+    PR.res = { az: { acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3, notes: PR_AZ.notes || [] }, pct, heard: PR.final };
     PR.nb = prRecord(PR.key, pct); prRefreshBadges();
     if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
   } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
   prRender();
 }
-function prAzResH(r) { // 結果畫面：總分、三項分數、每個字（依分數上色）、念得不準的字的逐音分數
-  const a = r.az, col = s => s >= 80 ? '#16a34a' : s >= 60 ? '#d97706' : '#e11d48';
+function prAzResH(r) { // 結果畫面：總分、三項分數、每個字依分數上色、「需要加強的地方」（每個字拆成一個個音的方塊）
+  const a = r.az, tint = s => s >= 80 ? ['#16a34a', 'rgba(22,163,74,.12)'] : s >= 60 ? ['#d97706', 'rgba(217,119,6,.14)'] : ['#e11d48', 'rgba(225,29,72,.12)'];
+  const col = s => tint(s)[0];
   const chip = (n, v) => `<span class="inline-flex items-center gap-1 text-xs"><span class="text-slate-500">${n}</span><b class="rounded px-1.5 py-0.5 ${skPctCls(v)}">${v}</b></span>`;
+  const badge = s => { const [c, bg] = tint(s); return `<span style="display:inline-block;min-width:1.75rem;text-align:center;padding:1px 6px;border-radius:999px;font-size:12px;font-weight:700;color:${c};background:${bg}">${s}</span>`; };
+  const tag = (t, c) => `<span style="font-size:11px;padding:1px 6px;border-radius:4px;color:${c};border:1px solid ${c}">${t}</span>`;
   const head = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}<span class="text-[0.6875rem] text-slate-400">☁ Azure 評分</span></div>`;
   const chips = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">${chip('準確度', a.acc)}${a.few ? '' : chip('流暢度', a.flu)}${chip('完整度', a.com)}</div>`;
   const ws = a.words.map(w => w.e === 'Omission' ? `<span style="color:#94a3b8;text-decoration:line-through" title="漏念">${esc(w.w)}</span>` : w.e === 'Insertion' ? `<span style="color:#94a3b8" title="多念的字">+${esc(w.w)}</span>` : `<span style="color:${col(w.s)}" title="${w.s}">${esc(w.w)}<sub style="font-size:10px;opacity:.7">${w.s}</sub></span>`).join(' ');
-  const weak = a.words.filter(w => w.ph && w.ph.length && w.e !== 'Omission' && w.e !== 'Insertion' && w.s < 80);
-  const det = weak.length ? `<div class="mt-2 text-xs space-y-1">${weak.map(w => `<p><b>${esc(w.w)}</b> <span class="text-slate-400">${w.s}</span>　${w.ph.map(p => `<span style="color:${col(p.s)}">${esc(p.p)}${p.s < 80 ? `<sub style="font-size:10px">${p.s}</sub>` : ''}</span>`).join(' ')}</p>`).join('')}<p class="text-slate-400">顏色：綠＝準，橘＝普通，紅＝可能念錯；小數字是分數。</p></div>` : '';
+  // 需要加強的地方：漏念、多念、分數低於 80 的字（由弱到強，最多 8 個）
+  const miss = a.words.filter(w => w.e === 'Omission'), extra = a.words.filter(w => w.e === 'Insertion');
+  const weak = a.words.filter(w => w.e !== 'Omission' && w.e !== 'Insertion' && w.s < 80).sort((x, y) => x.s - y.s).slice(0, 8);
+  const phChip = p => { const [c, bg] = tint(p.s), bad = p.s < 80; return `<span style="display:inline-flex;flex-direction:column;align-items:center;min-width:2.1rem;padding:2px 6px;border-radius:8px;border:${bad ? 2 : 1}px solid ${c};background:${bg}"><span style="font-size:16px;line-height:1.3;color:${c}">${esc(p.p)}</span><span style="font-size:10px;color:${c};font-weight:700">${p.s}</span></span>`; };
+  const row = w => {
+    const lowest = (w.ph || []).reduce((m, p) => (!m || p.s < m.s) ? p : m, null), why = w.e === 'Mispronunciation' ? tag('念錯', '#e11d48') : '';
+    return `<div style="border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 10px"><div class="flex flex-wrap items-center gap-2"><b class="text-base">${esc(w.w)}</b>${badge(w.s)}${why}</div>${w.ph && w.ph.length ? `<div class="mt-1.5 flex flex-wrap gap-1.5">${w.ph.map(phChip).join('')}</div>` : ''}${lowest && lowest.s < 80 ? `<p class="mt-1.5 text-xs text-slate-500">最需要加強的音：<b style="color:${col(lowest.s)}">${esc(lowest.p)}</b>（${lowest.s} 分）</p>` : ''}</div>`;
+  };
+  let fix = '';
+  if (miss.length || extra.length || weak.length) {
+    fix = `<p class="mt-4 mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">需要加強的地方</p><div class="space-y-2">`
+      + (miss.length ? `<p class="text-xs">${tag('漏念', '#64748b')} <span class="text-slate-500">這些字沒念到：</span><b>${miss.map(w => esc(w.w)).join('、')}</b></p>` : '')
+      + (extra.length ? `<p class="text-xs">${tag('多念', '#64748b')} <span class="text-slate-500">多念了：</span><b>${extra.map(w => esc(w.w)).join('、')}</b></p>` : '')
+      + weak.map(row).join('') + `</div>`
+      + `<p class="mt-2 text-[0.6875rem] text-slate-400">每個方塊＝一個音（上面是音標、下面是分數）。<span style="color:#16a34a">● 80 以上準</span>　<span style="color:#d97706">● 60～79 普通</span>　<span style="color:#e11d48">● 低於 60 可能念錯</span></p>`;
+  } else fix = `<p class="mt-3 text-sm" style="color:#16a34a">✔ 每個字都念得很準，沒有需要加強的地方。</p>`;
+  const notes = (a.notes && a.notes.length) ? `<p class="mt-2 text-xs text-slate-500">念法對照（時間、數字已轉成念法再比對）：${a.notes.map(n => `<b>${esc(n[0])}</b> → ${esc(n[1])}`).join('　')}</p>` : '';
   const heard = (a.heard && r.pct < 100) ? `<p class="mt-2 text-xs text-slate-500">Azure 聽到：${esc(a.heard)}</p>` : '';
   const note = a.few ? '<p class="mt-1 text-[0.6875rem] text-slate-400">單字／短詞：流暢度參考價值低，不顯示。</p>' : '';
-  return head + chips + `<p class="leading-relaxed text-lg">${ws}</p>` + det + heard + note;
+  return head + chips + `<p class="leading-relaxed text-lg">${ws}</p>` + fix + notes + heard + note;
 }
 function prAzRowH() { // 視窗下方：目前用哪種評分、切換、本月用量
   const u = prAzUse(), min = Math.round(u.sec / 6) / 10, cap = PR_AZ.free, on = prAzOn(), out = prAzLeft() <= 0, hot = u.sec >= cap * 60 * 0.9, want = prAzWanted();
