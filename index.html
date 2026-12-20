@@ -38,7 +38,15 @@
     </div>
   </details>
 
-  <a id="vk" href="daily.html#nw" class="mt-4 rounded-xl border border-indigo-400 bg-white dark:bg-slate-900 ring-1 ring-indigo-300 dark:ring-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 transition p-3 md:p-4 flex items-center gap-3"><span class="font-bold text-base md:text-lg">📝 單字紀錄 <span id="vkn" class="text-sm font-normal text-slate-500 dark:text-slate-400"></span></span><span class="text-xs text-slate-500 dark:text-slate-400">＝ Daily 的「🆕 新單字」</span><span class="ml-auto text-indigo-600 dark:text-indigo-400 text-xl shrink-0">→</span></a>
+  <section id="vk" class="mt-4 rounded-xl border border-indigo-400 bg-white dark:bg-slate-900 ring-1 ring-indigo-300 dark:ring-indigo-800">
+    <button id="vkb" type="button" aria-expanded="false" class="w-full p-3 md:p-4 flex items-center gap-3 text-left cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950 rounded-xl transition"><span class="font-bold text-base md:text-lg">📝 單字紀錄 <span id="vkn" class="text-sm font-normal text-slate-500 dark:text-slate-400"></span></span><span class="text-xs text-slate-500 dark:text-slate-400">搜尋單字・加入新單字</span><span id="vka" class="ml-auto text-indigo-600 dark:text-indigo-400 text-xl shrink-0">▾</span></button>
+    <div id="vkp" class="hidden px-3 pb-3 md:px-4 md:pb-4 space-y-2">
+      <input id="vks" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文單字或片語（也可搜中文意思）" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm">
+      <div id="vkm" class="text-xs text-slate-500 dark:text-slate-400 min-h-[1rem]"></div>
+      <div id="vkr" class="space-y-1.5"></div>
+      <p class="text-xs text-slate-400"><a href="daily.html#nw" class="underline">開啟完整的「🆕 新單字」清單 →</a></p>
+    </div>
+  </section>
 </div>
 
 <script src="cloud-sync.js"></script>
@@ -164,6 +172,113 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
   const pend = rd('toeicVocabV1').filter(o => o && !done.includes(o.id) && !ids.has('nv_' + o.id)).length;
   const n = ids.size + pend, el = document.getElementById('vkn');
   if (el) el.textContent = n ? '（' + n + '）' : '';
+})();
+
+/* ===== 單字紀錄搜尋框：點開才載入 daily.json（只讀一次）；已有的字連到詳解、沒有的字可直接加入新單字（toeicNewWordsV1，格式同 newwords.js） ===== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const NWK = 'toeicNewWordsV1', CK = 'toeicCoachV2', QK = 'idxWordQ';
+  const STOP = new Set(['news', 'series', 'species', 'this', 'does', 'has', 'was', 'yes', 'its', 'plus', 'thus', 'means', 'always', 'perhaps', 'sometimes', 'whereas', 'physics', 'economics', 'analytics', 'logistics', 'headquarters', 'goods']);
+  const sg = w => { // 同 notes.js 的 dnSg：去掉複數 s
+    if (w.length < 4 || STOP.has(w) || !/^[a-z]+$/.test(w)) return w;
+    if (/[^aeiou]ies$/.test(w) && w.length > 4) return w.slice(0, -3) + 'y';
+    if (/(sses|shes|ches|xes)$/.test(w)) return w.slice(0, -2);
+    if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1);
+    return w;
+  };
+  const key = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[a-z]+/g, sg); // 同 notes.js 的 dnKey
+  const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || ''); return v == null ? d : v; } catch (e) { return d; } };
+  const cjk = /[\u4e00-\u9fff]/;
+  let IDX = null, BASE = [], loading = null;
+
+  const put = (m, text, o) => { const k = key(text); if (!k) return; const a = m.get(k) || []; if (!a.some(x => x.go === o.go && x.kind === o.kind)) a.push(o); m.set(k, a); };
+  async function load() {
+    if (IDX) return IDX;
+    if (loading) return loading;
+    $('vkm').textContent = '載入單字資料中…（第一次比較久）';
+    loading = (async () => {
+      const r = await fetch('daily.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json(), items = Array.isArray(j) ? j : (j && j.items) || [];
+      const m = new Map(); BASE = [];
+      items.forEach(x => {
+        if (!x.library) BASE.push('w' + x.week + 'd' + (x.day >= 8 ? '8-' + (x.day - 7) : x.day));
+        (x.vocab || []).forEach(v => { if (v && v.word) put(m, v.word, { w: v.word, go: v.word, kind: '核心單字', pos: v.pos || '', zh: v.zh || '' }); });
+        (x.extra_vocab || []).forEach(e => {
+          const t = e.text || e.word; if (!t) return;
+          const zh = e.zh || e.meaning || '';
+          put(m, t, { w: t, go: t, kind: '已有詳解', pos: e.pos || '', zh });
+          [e.lemma].concat((e.forms || []).map(f => f && f.w), (e.derived || []).map(f => f && f.w)).forEach(f => { if (f && key(f) !== key(t)) put(m, f, { w: f, go: t, kind: '收在「' + t + '」詳解裡', pos: '', zh }); });
+        });
+      });
+      IDX = m; return m;
+    })();
+    try { return await loading; } finally { loading = null; }
+  }
+  const marks = () => (rd(CK, {}).marks || []).filter(x => x && x.text);
+  const newWords = () => { const a = rd(NWK, []); return Array.isArray(a) ? a : []; };
+
+  function find(q) {
+    const kq = key(q), zq = q.trim().toLowerCase(), out = [], seen = new Set();
+    const push = (o, rank) => { const id = o.kind + '|' + o.w; if (seen.has(id)) return; seen.add(id); out.push({ ...o, rank }); };
+    if (!kq) return { out, exact: false };
+    IDX.forEach((arr, k) => {
+      const rank = k === kq ? 0 : k.startsWith(kq) ? 1 : k.includes(kq) ? 2 : (cjk.test(zq) && arr.some(o => (o.zh || '').includes(zq))) ? 3 : -1;
+      if (rank >= 0) arr.forEach(o => push(o, rank));
+    });
+    marks().forEach(m => { const k = key(m.text), rank = k === kq ? 0 : k.startsWith(kq) ? 1 : k.includes(kq) ? 2 : -1; if (rank >= 0) push({ w: m.text, go: m.text, kind: '入庫（待補詳解）', pos: '', zh: '' }, rank); });
+    out.sort((a, b) => a.rank - b.rank || a.w.length - b.w.length);
+    const exactNew = newWords().filter(n => key(n.text) === kq);
+    return { out: out.slice(0, 40), exact: out.some(o => o.rank === 0), exactNew };
+  }
+  const say = (t, cls) => { const e = $('vkm'); e.className = 'text-xs min-h-[1rem] ' + (cls || 'text-slate-500 dark:text-slate-400'); e.textContent = t || ''; };
+
+  function paintRes() {
+    const q = $('vks').value.trim(), box = $('vkr');
+    try { sessionStorage.setItem(QK, JSON.stringify({ q, t: Date.now() })); } catch (e) {}
+    if (!q || !IDX) { box.innerHTML = ''; if (IDX) say(''); return; }
+    const f = find(q), canAdd = /[A-Za-z]/.test(q) && !cjk.test(q) && q.length <= 80;
+    say(f.out.length ? '找到 ' + f.out.length + (f.out.length >= 40 ? '+' : '') + ' 筆，點一下看詳解' : '詳解庫裡沒有這個字');
+    let html = f.out.map(o => `<button type="button" data-go="${esc(o.go)}" class="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-950 cursor-pointer flex items-start gap-2"><span class="flex-1 min-w-0"><span class="font-semibold text-sm">${esc(o.w)}</span>${o.pos ? ` <span class="text-xs italic text-slate-500">${esc(o.pos)}</span>` : ''} <span class="text-xs rounded-full px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc(o.kind)}</span>${o.zh ? `<span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">${esc(o.zh)}</span>` : ''}</span><span class="text-indigo-600 dark:text-indigo-400 shrink-0">→</span></button>`).join('');
+    if (f.exactNew && f.exactNew.length) html += `<p class="text-xs text-amber-600 dark:text-amber-400 pt-1">🆕 「${esc(q)}」已經在新單字清單裡（等待採用／補詳解）。</p>`;
+    else if (canAdd && !f.exact) html += `<div class="rounded-lg border border-dashed border-indigo-400 p-3 space-y-2"><div class="text-sm">這是新單字：<b>${esc(q)}</b></div><label class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400"><input id="vkpn" type="checkbox"> 🌏 專有名詞（地名、人名、公司名：保留大小寫）</label><button id="vkadd" type="button" class="rounded-lg px-4 py-2 text-sm font-medium bg-indigo-600 text-white cursor-pointer">＋ 加入新單字</button></div>`;
+    box.innerHTML = html;
+  }
+  function add() {
+    const raw = $('vks').value, proper = !!($('vkpn') && $('vkpn').checked);
+    const clean = String(raw || '').trim().replace(/\s+/g, ' ');
+    const t = proper ? clean : (/^[A-Z][a-z'’-]+$/.test(clean) ? clean.toLowerCase() : clean); // 同 newwords.js 的 nwNormText／nwCleanText
+    if (!t || !/[A-Za-z]/.test(t) || cjk.test(t)) { say('請輸入英文單字或片語', 'text-rose-600'); return; }
+    const L = newWords();
+    if (L.some(n => key(n.text) === key(t))) { say('這個字已經在新單字清單裡', 'text-amber-600'); return; }
+    const now = Date.now(), id = 'n' + now.toString(36) + Math.random().toString(36).slice(2, 6);
+    L.push({ id, text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(proper ? { proper: 1 } : {}), created: now, updated: now, t: now, base: BASE.slice() });
+    try { localStorage.setItem(NWK, JSON.stringify(L)); } catch (e) { say('儲存失敗（瀏覽器空間不足或無痕模式）', 'text-rose-600'); return; }
+    updCount(); paintRes(); say('✔ 已加入新單字：' + t, 'text-emerald-600 dark:text-emerald-400');
+  }
+  function updCount() { const ids = new Set(newWords().map(n => n && n.id)); let done = []; try { done = JSON.parse(localStorage.getItem('nwMigratedV1') || '[]'); } catch (e) {} const pend = rd('toeicVocabV1', []).filter(o => o && !done.includes(o.id) && !ids.has('nv_' + o.id)).length, n = ids.size + pend; $('vkn').textContent = n ? '（' + n + '）' : ''; }
+
+  let open = false;
+  async function setOpen(v, q) {
+    open = v; $('vkp').classList.toggle('hidden', !v); $('vkb').setAttribute('aria-expanded', v); $('vka').textContent = v ? '▴' : '▾';
+    if (!v) { try { sessionStorage.removeItem(QK); } catch (e) {} return; }
+    if (q != null) $('vks').value = q;
+    setTimeout(() => { try { $('vks').focus({ preventScroll: true }); } catch (e) {} }, 0);
+    try { await load(); say(''); paintRes(); } catch (e) { say('讀不到 daily.json（' + e.message + '）。仍可直接加入新單字。', 'text-rose-600'); IDX = IDX || new Map(); paintRes(); }
+  }
+  $('vkb').onclick = () => setOpen(!open);
+  $('vks').addEventListener('input', () => { if (IDX) paintRes(); });
+  $('vks').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('vkr').querySelector('[data-go]'); if (f) f.click(); else if ($('vkadd')) add(); } });
+  $('vkr').addEventListener('click', e => {
+    if (e.target.closest('#vkadd')) { add(); return; }
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    try { sessionStorage.setItem('vocabFromV1', 'index.html'); sessionStorage.setItem(QK, JSON.stringify({ q: $('vks').value.trim(), t: Date.now() })); } catch (e2) {}
+    location.href = 'daily.html#vocab=' + encodeURIComponent(b.dataset.go);
+  });
+  /* 從詳解頁返回（含瀏覽器上一頁）：自動展開並帶回剛才搜尋的字 */
+  function restore() { try { const o = JSON.parse(sessionStorage.getItem(QK) || 'null'); if (o && Date.now() - o.t < 30 * 60 * 1000 && !open) setOpen(true, o.q || ''); } catch (e) {} }
+  restore();
+  addEventListener('pageshow', e => { if (e.persisted) { updCount(); restore(); } });
 })();
 paint();
 </script>

@@ -2247,7 +2247,7 @@ function pickJson(input) {
 function vbPage() { // 來源頁：practice.html 點連結前會在 sessionStorage 留下 vocabFromV1，這裡讀一次就清掉（沒有就是 vocab.html）
   let f = ''; try { f = sessionStorage.getItem('vocabFromV1') || ''; sessionStorage.removeItem('vocabFromV1'); } catch (e) {}
   if (!f && /\/practice\.html(\?|#|$)/.test(document.referrer || '')) f = 'practice.html';
-  return f === 'practice.html' ? 'practice.html' : 'vocab.html';
+  return f === 'practice.html' ? 'practice.html' : f === 'index.html' ? 'index.html' : 'vocab.html'; // index.html＝從首頁「單字紀錄」搜尋框進來
 }
 function openVocabByHash() {
   const m = location.hash.match(/^#vocab=(.+)$/); if (!m) return false;
