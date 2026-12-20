@@ -171,11 +171,71 @@ function dnRpCard(r) {
     <div class="flex flex-wrap gap-1.5 mt-2.5">${Object.keys(DRS).map(k => `<button onclick="dnSetRs('${r.id}','${k}')" class="text-xs rounded-lg px-2.5 py-1 cursor-pointer ${r.status === k ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${DRS[k]}</button>`).join('')}
     ${openBtn}<button onclick="dnEditReport('${r.id}')" class="${dnSm}${openBtn ? '' : ' ml-auto'}">✎ 編輯</button><button onclick="dnDelReport('${r.id}')" class="text-xs rounded-lg px-2.5 py-1 text-rose-500 hover:underline cursor-pointer">刪除</button></div></div>`;
 }
+/* ---------- 🧩 詳解待 AI 維護（回報彙整頁最上面）----------
+   已有詳解、但欄位不完整的字（和入庫彙整「未完整詳解」、單字維護區「詳解待補齊」同一份名單）。
+   可「依文章」（W1·D1…）或「A–Z」分類，展開後每個字各有「複製」＝只含這個字的補齊提示詞；也能整篇／整個字母一次複製（依「每批最多」分批）。不用進詳解頁。 */
+DN.gm = DN.gm || 'art'; DN.gmOpen = DN.gmOpen || {}; DN.gmLet = DN.gmLet || '';
+function dnGapWords() {
+  const out = [];
+  dnMarks().forEach(m => { if (!dnMerged(m)) return; const g = dnGapsOf(m); if (g.length) out.push({ q: m.qid, t: m.text, type: m.type, ctx: m.ctx || '', gaps: g }); });
+  dnCoreGaps('gap').forEach(o => o.list.forEach(it => { if (it.gaps.length) out.push({ q: o.id, t: it.t, type: /\s/.test(it.t) ? 'phrase' : 'word', ctx: '', gaps: it.gaps }); }));
+  return out;
+}
+function dnGapItem(w) { // → { sid: 詳解所在那一篇, it: { m, fill } }；沒有詳解或已完整 → null
+  const x = dnArt(w.q); if (!x) return null;
+  const src = dnExtraSrc(x, w.t), e = dnFindExtraAny(x, w.t); if (!src || !e) return null;
+  const text = String(e.text || e.word || w.t).trim(), type = e.type || w.type || (/\s/.test(text) ? 'phrase' : 'word');
+  let ctx = w.ctx || '';
+  if (!ctx && type !== 'sentence' && !isLib(src)) { const p = String(src.passage || ''), i = p.toLowerCase().indexOf(text.toLowerCase()); if (i >= 0) ctx = dnCtxOf(p, i, i + text.length, text); }
+  const m = dnWordMark({ s: src, text, type, ctx }), fill = dnGapsOf(m, true);
+  return fill.length ? { sid: idOf(src), it: { m, fill } } : null;
+}
+function dnGapCopy(ws, key) { // key＝分批用的識別（省略＝不分批）
+  const its = ws.map(dnGapItem).filter(Boolean);
+  if (!its.length) { dnToast('這些字目前沒有缺漏的內容'); return; }
+  const b = key ? dnBatchPick('gapw:' + key, its.map(o => o.sid + ':' + o.it.m.text).join(','), its.length) : { i: 0, nb: 1, lo: 0, hi: its.length }, pick = its.slice(b.lo, b.hi), by = [];
+  pick.forEach(o => { let g = by.find(q => q.sid === o.sid); if (!g) by.push(g = { sid: o.sid, its: [] }); g.its.push(o.it); });
+  const ps = by.map(g => dnPrompt(g.sid, new Set(), false, g.its)).filter(Boolean); if (!ps.length) return;
+  auCopy(ps.length === 1 ? ps[0] : `以下共 ${ps.length} 份獨立的任務（各對應一篇文章）。請依序處理，每一份各自產生一個獨立的 JSON 檔案，檔名以各份「輸出格式」所寫為準，不要合併成同一個檔案。\n\n` + ps.map((t, i) => `==================== 第 ${i + 1}／${ps.length} 份 ====================\n` + t).join('\n\n'));
+  dnToast(b.nb > 1 ? dnBatchMsg(b, pick.length) : `已複製 ${pick.length} 個字的補齊提示詞，貼給 AI`);
+}
+const dnGapWd = el => ({ q: el.dataset.q, t: el.dataset.t });
+function dnGapOne(el) { dnGapCopy([dnGapWd(el)]); }
+function dnGapView(el) { const w = dnGapWd(el), x = dnArt(w.q), src = x && dnExtraSrc(x, w.t); if (src) dnOpenExtra(idOf(src), w.t); }
+function dnGapGrp(q) { dnGapCopy(dnGapWords().filter(w => w.q === q), 'g:' + q); }
+const dnGapL = w => { const c = (dnKey(w.t).replace(/[^a-z]/g, '')[0] || '#').toUpperCase(); return c; };
+function dnGapLetCopy(L) { dnGapCopy(dnGapWords().filter(w => dnGapL(w) === L), 'l:' + L); }
+function dnGapTog(q) { DN.gmOpen[q] = !DN.gmOpen[q]; render(); }
+function dnGapLet(L) { DN.gmLet = DN.gmLet === L ? '' : L; render(); }
+function dnGapMode(m) { DN.gm = m; render(); }
+function dnGapSec() {
+  const ws = dnGapWords(), hd = n => `<h3 class="font-bold text-sm">🧩 詳解待 AI 維護 <span class="text-xs font-normal text-slate-400">${n}</span></h3>`;
+  if (!ws.length) return `<section class="${card} p-4 mb-4">${hd(0)}<p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">✔ 所有詳解都完整，沒有需要補齊的字。</p></section>`;
+  const gl = k => k.map(x => dnFillKeys[x] || x).join('、'), mb = (m, t) => `<button onclick="dnGapMode('${m}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.gm === m ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
+  const row = w => `<div class="py-2 flex items-start gap-2 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><b class="text-sm break-words">${esc(w.t)}</b><span class="${dnChip} ml-1.5">${(typeof DNT !== 'undefined' && DNT[w.type]) || w.type}</span><p class="text-xs text-slate-500 mt-0.5 leading-relaxed">缺：${esc(gl(w.gaps))}</p></div><button onclick="dnGapView(this)" data-q="${esc(w.q)}" data-t="${esc(w.t)}" class="${dnSm} shrink-0" title="看詳解">📖</button><button onclick="dnGapOne(this)" data-q="${esc(w.q)}" data-t="${esc(w.t)}" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製</button></div>`;
+  let body = '';
+  if (DN.gm === 'abc') {
+    const by = {}; ws.forEach(w => (by[dnGapL(w)] = by[dnGapL(w)] || []).push(w));
+    const Ls = Object.keys(by).sort();
+    body = `<div class="flex flex-wrap gap-1.5 mt-3">${Ls.map(L => `<button onclick="dnGapLet('${L}')" class="${btn} !py-1 !px-2.5 text-xs ${DN.gmLet === L ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${L} <span class="opacity-70">${by[L].length}</span></button>`).join('')}</div>`;
+    const L = DN.gmLet, l = L && by[L];
+    if (l) body += `<div class="mt-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><b class="text-sm">${L}　<span class="text-xs font-normal text-slate-400">${l.length}</span></b><button onclick="dnGapLetCopy('${L}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">複製這個字母的提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${l.slice().sort((a, b) => dnKey(a.t).localeCompare(dnKey(b.t))).map(row).join('')}</div>`;
+    else body += '<p class="text-xs text-slate-400 mt-3">點上面的字母，展開那個字母的字。</p>';
+  } else {
+    const by = new Map(); ws.forEach(w => { if (!by.has(w.q)) by.set(w.q, []); by.get(w.q).push(w); });
+    const gs = Array.from(by.entries()).sort((a, b) => { const A = dnArt(a[0]), B = dnArt(b[0]); return A && B ? (A.week - B.week) || (A.day - B.day) : 0; });
+    body = gs.map(([q, l]) => `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnGapTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${DN.gmOpen[q] ? '▾' : '▸'} ${esc(dnArtLabel(q))} <span class="text-xs font-normal text-slate-400">${l.length}</span></button><button onclick="dnGapGrp('${q}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${DN.gmOpen[q] ? `<div class="mt-1">${l.map(row).join('')}</div>` : ''}</div>`).join('');
+  }
+  return `<section class="${card} p-4 mb-4">${hd(ws.length)}
+    <p class="text-xs text-slate-500 mt-1 leading-relaxed">這些字已經有詳解、但欄位不完整（缺的項目寫在字下面）。分類後展開，按字旁的「複製」就是只含這個字的補齊提示詞，不用進詳解頁；也能整篇／整個字母一次複製。AI 回傳 <code>w?d?_extra.json</code> → json_merge.py 合併 → 重新整理。</p>
+    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', 'A–Z')}<span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
+}
 function dnRenderReports() {
   const all = dnReports().slice().sort((a, b) => b.created - a.created);
   const list = all.filter(r => (!DN.rf || r.status === DN.rf) && (!DN.rkf || r.kind === DN.rkf));
   const fb = (k, v, label, n) => `<button onclick="dnSetF('${k}','${v}')" class="${btn} !py-1.5 !px-3 text-xs ${DN[k] === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
   main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">⚑ 回報彙整</h2>${dnBackBtn()}</header>
+    ${dnGapSec()}
     <div class="${card} p-4 mb-4"><div class="flex flex-wrap gap-2">${Object.keys(DRS).map(k => fb('rf', k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
     <div class="flex flex-wrap gap-2 mt-2">${Object.keys(DRK).map(k => fb('rkf', k, DRK[k], all.filter(r => r.kind === k).length)).join('')}</div>
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnRpPrompt(true)" ${dnOpenRpN() ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN() ? '' : ' opacity-40'}" title="含這個字的詳解 JSON、題目原文、出題程式碼；AI 判斷要改 JSON（你合併）還是改 JS">🛠 複製修復提示詞（${dnOpenRpN()}）</button><button onclick="dnRpExportJs()" ${dnOpenRpN() ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN() ? '' : ' opacity-40'}" title="把待處理回報會用到的 quiz.js 程式碼（出題段落＋共用函式）存成檔案，AI 要看更多程式碼時給它">📄 匯出所需 JS</button><button onclick="dnExportReports('json')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 JSON</button><button onclick="dnExportReports('csv')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 CSV（Excel）</button>
