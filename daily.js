@@ -1186,7 +1186,7 @@ function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
   const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 入庫總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'reports' ? '⚑ 回報彙整' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
-  const dk = `<button onclick="fontCycle()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="調整字級">Aa</button><button onclick="toggleDark()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
+  const dk = `<button onclick="toggleDark()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
   let h = `<div class="md:hidden">` + (root
@@ -1205,14 +1205,14 @@ function renderSide() {
   // ===== 桌機：完整側欄 =====
   const tab = (s, t) => `<button onclick="enterSec('${s}')" class="${btn} ${SEC === s ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
   h += `<div class="hidden md:block">
-  <div class="flex items-center justify-between mb-4 gap-2"><h1 class="text-lg font-bold">TOEIC Daily</h1>
-    <a href="index.html" class="${btn} ${line}" aria-label="回到首頁">⌂ 首頁</a>
-    <button onclick="fontCycle()" class="${btn} ${line}" aria-label="調整字級">Aa</button>
-    <button onclick="toggleDark()" class="${btn} ${line}">${S.dark ? '☀ 淺色' : '☾ 深色'}</button></div>
-  <div class="cs-slot flex justify-end -mt-2 mb-3 empty:hidden" data-bp="md"></div>
-  <div class="${WM ? 'hidden' : 'grid'} grid-cols-3 gap-1 mb-4"><button onclick="showLaunch()" class="${btn} ${v === 'launch' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}" title="回到選單">☰</button>${tab('learn', '📖 學習')}${tab('maint', '🛠 維護')}</div>` + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
+  <a href="index.html" class="${btn} ${line} w-full block text-center mb-3" aria-label="回到首頁">⌂ 首頁</a>
+  <div class="flex items-start justify-between gap-2 mb-4 px-1">
+    <div class="min-w-0"><h1 class="text-lg font-bold leading-tight">TOEIC Daily</h1>
+      <div class="cs-slot flex justify-start mt-1 empty:hidden" data-bp="md"></div></div>
+    <button onclick="toggleDark()" class="${btn} ${line} !px-2.5 !py-1.5 shrink-0" aria-label="切換深淺色" title="${S.dark ? '切換為淺色' : '切換為深色'}">${S.dark ? '☀' : '☾'}</button></div>
+  <div class="${WM ? 'hidden' : 'grid'} grid-cols-2 gap-2 mb-4">${tab('learn', '📖 學習')}${tab('maint', '🛠 維護')}</div>` + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
   if (SEC === 'learn') {
-    h += `<button onclick="openMatrix()" class="${btn} w-full mb-3 ${line} ${v === 'home' || v === 'topics' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">▦ 總表（進度／題材）</button>` + dayNav(nw, false) + `<button onclick="openBook()" class="${btn} w-full mt-4 ${line} ${v === 'book' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">★ 生詞本／錯題本（${n}）</button>` + dnBankBtn() + nwBtn() + prBtn() + (typeof wsBox === 'function' ? wsBox() : '');
+    h += dayNav(nw, false) + `<button onclick="openBook()" class="${btn} w-full mt-4 ${line} ${v === 'book' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">★ 生詞本／錯題本（${n}）</button>` + dnBankBtn() + nwBtn() + `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">` + pwSideBtn() + prBtn() + `</div>` + (typeof wsBox === 'function' ? wsBox() : '');
   } else if (SEC === 'maint' && WM) {
     h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${v === 'maint' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🔧 單字維護區</button>` + mtSide(v);
   } else if (SEC === 'maint') {
@@ -2280,6 +2280,7 @@ function openVocabByHash() {
    去：goPractice() 把「現在的畫面」（SEC、cur＝哪一篇／哪一頁／詳解／返回堆疊，加上捲動位置）存進 sessionStorage 'dailyReturn'（只在這個分頁有效），再跳到 practice.html。
    回：practice.html 頂端的「← 返回 Daily」連到 daily.html#back；瀏覽器的「上一頁」（back_forward）也會還原。boot() 開頭用 prPick() 決定要不要還原。
    從別的頁面重新進來 daily（沒有 hash、一般導覽）就把舊記錄清掉，避免之後莫名跳回很久以前的位置。 */
+function pwSideBtn() { return `<button id="pw-side" type="button" onclick="pwOpen()" class="${btn} w-full border border-slate-300 dark:border-slate-700">📉 發音弱點</button>`; }
 function prBtn() { return `<button onclick="goPractice()" class="${btn} w-full mt-2 border border-slate-300 dark:border-slate-700">🧠 單字練習 →</button>`; }
 function goPractice() {
   try { spStop(); skStopAll(); } catch (e) {}

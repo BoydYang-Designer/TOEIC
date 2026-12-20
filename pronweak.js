@@ -143,14 +143,4 @@ function pwRender() {
   </div></div>`;
 }
 
-/* 側欄入口：側欄每次重畫都會清掉，所以用 MutationObserver 補回 */
-(function () {
-  const put = () => {
-    const s = document.getElementById('side'); if (!s || s.querySelector('#pw-side')) return;
-    const b = document.createElement('button'); b.id = 'pw-side'; b.type = 'button'; b.textContent = '📉 發音弱點';
-    b.className = 'w-full mt-2 rounded-lg px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
-    b.onclick = pwOpen; s.appendChild(b);
-  };
-  const start = () => { const s = document.getElementById('side'); if (!s) return; new MutationObserver(put).observe(s, { childList: true }); put(); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})();
+/* 側欄入口已移到 daily.js 的 pwSideBtn()（放在「單字練習」上方） */
