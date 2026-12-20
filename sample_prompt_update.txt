@@ -1,0 +1,544 @@
+你是 TOEIC 英語教材編輯。請替單字／片語「extend」更新它的 AI 題庫（增量更新：能保留的舊題原封不動，只處理有變動的部分）。這些題目會存進 quiz_items.json，和程式自動題、深入詳解的練習題混在同一個題庫。
+
+【出題品質規則】
+1. 只出「答案唯一、沒有爭議」的選擇題；題目必須符合實際英文用法，題幹和選項要自然、合理。不要為了增加題數而出品質不佳的題。
+2. 如果有兩個選項都可能成立、或答案有爭議，不得勉強出題，改放進 skipped（寫 w、reason，說明跳過原因）。
+3. 每題 4 個選項、只有 1 個正確；干擾選項要在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字或另一種合理寫法。選項順序網頁會自動打亂，ans 是正解在 opts 裡的位置（從 0 算）。
+4. 題幹是自然的多益風格英文句子（商務或日常情境），要考的地方用 ______ 挖空；不要直接抄文章原句或詳解例句。句型類（sentence）可以出理解題，題幹不需要空格。
+5. 題目要涵蓋：單字詳解、常見搭配、文法、情境用法，以及深入詳解中的重要知識；考的是用法與規則，不是單字的中文意思（單字意思程式已經會考）。
+6. why：繁體中文，1–2 句，說明規則，以及其他選項為什麼錯。
+
+【考點標記 cov 的規則】
+・下面的「考點清單」是程式從詳解產生的，每一項有一個固定的考點 ID。每題的 cov 填這一題「實際考到」的考點 ID（1 個或多個），只能從清單裡原樣複製，不可以自己新增、改寫或翻譯 ID。
+・不能標沒有真正考到的考點。一題只考一個規則就只標一個。
+・每題都必須有 cov；沒有適合的清單考點就不要出這一題。
+
+【id 規則】
+・id 格式：w0d1-extend-<碼>-<編號>，碼由這一題考詳解的哪一段（src）決定：grammar_note→g、pattern→p、sentence→s、note→n；src 只能是 grammar_note／pattern／sentence／note 其中之一，kind 用 文法／片語句型／句型／重點。
+・新題的編號從下面開始，依序往上（不可以和現有題目重複）：g→4　p→1　s→1　n→1。
+・w 一律填 "extend"（含大小寫與標點），a 一律填 "w0d1"。
+
+【這個字完整的詳解 JSON（最新）】
+```json
+{
+  "text": "extend",
+  "type": "word",
+  "cefr": "B1+",
+  "ipa": "/ɪkˈstend/",
+  "pos": "v.",
+  "zh": "延長；延伸；提供（邀請、協助等）",
+  "en": "to make something longer or bigger",
+  "en_zh": "讓某樣東西變得更長或更大",
+  "note": "商務情境最常見的是延長期限、合約、保固或營業時間；書信與致詞中也常用 extend an invitation／thanks 表達正式的邀請與謝意。名詞 extension 還可指電話分機。",
+  "grammar_note": "延長「多久」用 by，延到「哪個時間點」用 to 或 until：\n✓ extend the deadline by two days\n✓ extend the deadline to Friday\n✗ extend the deadline by Friday（by Friday 是「在週五以前」，不是「延到週五」）\n\n提供邀請、協助給某人，用 extend ... to + 人：\n✓ extend an invitation to all staff\n✗ extend all staff an invitation to（extend 不用雙受詞句型，要加 to）",
+  "forms": [
+    {
+      "w": "extends",
+      "label": "第三人稱單數",
+      "pos": "v.",
+      "zh": "延長",
+      "ipa": "/ɪkˈstendz/",
+      "example": {
+        "en": "The hotel extends its checkout time on weekends.",
+        "zh": "這間飯店在週末會延後退房時間。"
+      }
+    },
+    {
+      "w": "extended",
+      "label": "過去式／過去分詞",
+      "pos": "v.",
+      "zh": "延長（過去式）",
+      "ipa": "/ɪkˈstendɪd/",
+      "example": {
+        "en": "The manager extended the deadline by two days.",
+        "zh": "經理把截止日期延長了兩天。"
+      }
+    },
+    {
+      "w": "extending",
+      "label": "現在分詞／動名詞",
+      "pos": "v.",
+      "zh": "正在延長",
+      "ipa": "/ɪkˈstendɪŋ/",
+      "example": {
+        "en": "We are extending our business hours during the sale.",
+        "zh": "特賣期間我們正在延長營業時間。"
+      }
+    },
+    {
+      "w": "extended",
+      "label": "形容詞",
+      "pos": "adj.",
+      "zh": "延長的；長期的",
+      "ipa": "/ɪkˈstendɪd/",
+      "example": {
+        "en": "Customers can buy an extended warranty for three years.",
+        "zh": "顧客可以購買為期三年的延長保固。"
+      }
+    }
+  ],
+  "collocations": [
+    {
+      "phrase": "extend a deadline",
+      "cefr": "B1+",
+      "zh": "延長截止日期【商業】",
+      "example": {
+        "en": "Can you extend the deadline until next Monday?",
+        "zh": "你可以把截止日期延到下週一嗎？"
+      }
+    },
+    {
+      "phrase": "extend a contract",
+      "cefr": "B2",
+      "zh": "延長合約【正式・商業】",
+      "example": {
+        "en": "The client wants to extend the contract for another year.",
+        "zh": "客戶想把合約再延長一年。"
+      }
+    },
+    {
+      "phrase": "extend a warranty",
+      "cefr": "B2",
+      "zh": "延長保固【商業】",
+      "example": {
+        "en": "You can extend the warranty for a small fee.",
+        "zh": "你可以付一小筆費用來延長保固。"
+      }
+    },
+    {
+      "phrase": "extend your stay",
+      "cefr": "B2",
+      "zh": "延長停留時間【正式・商業】",
+      "example": {
+        "en": "Guests may extend your stay by calling the front desk.",
+        "zh": "房客可致電櫃檯，延長您的住宿時間。"
+      }
+    },
+    {
+      "phrase": "extend an invitation",
+      "cefr": "B2+",
+      "zh": "提出邀請【正式】",
+      "example": {
+        "en": "We would like to extend an invitation to your team.",
+        "zh": "我們想邀請您的團隊參加。"
+      }
+    },
+    {
+      "phrase": "extend a warm welcome",
+      "cefr": "B2+",
+      "zh": "熱烈歡迎【正式】",
+      "example": {
+        "en": "Let me extend a warm welcome to our new staff.",
+        "zh": "讓我熱烈歡迎我們的新同事。"
+      }
+    },
+    {
+      "phrase": "extend our thanks",
+      "cefr": "B2+",
+      "zh": "表達謝意【正式・商業】",
+      "example": {
+        "en": "I want to extend our thanks to everyone on the team.",
+        "zh": "我想向團隊中的每一位表達我們的謝意。"
+      }
+    },
+    {
+      "phrase": "extend credit",
+      "cefr": "C1",
+      "zh": "給予賒帳或信用額度【正式・商業・非直覺：extend 在此是「給予」，不是「延長」】",
+      "example": {
+        "en": "The bank may extend credit to small businesses.",
+        "zh": "銀行可能會提供信用額度給小型企業。"
+      }
+    },
+    {
+      "phrase": "extend a helping hand",
+      "cefr": "B2+",
+      "zh": "伸出援手【口語・非直覺：字面是「伸出一隻幫忙的手」，實際是主動幫助別人】",
+      "example": {
+        "en": "Our company will extend a helping hand to small suppliers.",
+        "zh": "我們公司會對小型供應商伸出援手。"
+      }
+    },
+    {
+      "phrase": "extend an olive branch",
+      "cefr": "C1",
+      "zh": "釋出善意、主動求和【正式・非直覺：字面是「遞出橄欖枝」，實際是想化解衝突、示好】",
+      "example": {
+        "en": "It is time to extend an olive branch to our rival.",
+        "zh": "是時候對我們的競爭對手釋出善意了。"
+      }
+    },
+    {
+      "phrase": "extend to",
+      "cefr": "B2",
+      "zh": "擴及、涵蓋到【正式】",
+      "example": {
+        "en": "The discount does not extend to online orders.",
+        "zh": "這個折扣不適用於線上訂單。"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "tag": "專案時程",
+      "en": "Could we extend the project deadline by one week?",
+      "zh": "我們可以把專案截止日期延長一週嗎？"
+    },
+    {
+      "tag": "合約",
+      "en": "The supplier agreed to extend our contract until December.",
+      "zh": "供應商同意把我們的合約延長到十二月。"
+    },
+    {
+      "tag": "營業時間",
+      "en": "The store will extend its hours during the holiday season.",
+      "zh": "商店在假期期間會延長營業時間。"
+    },
+    {
+      "tag": "出差",
+      "en": "Please extend my hotel booking by one night.",
+      "zh": "請把我的飯店訂房延長一晚。"
+    },
+    {
+      "tag": "電子郵件",
+      "en": "Could you extend the free trial for another two weeks?",
+      "zh": "你們可以把免費試用再延長兩週嗎？"
+    },
+    {
+      "tag": "交通",
+      "en": "The new subway line will extend to the airport.",
+      "zh": "新的地鐵線將延伸到機場。"
+    }
+  ],
+  "confusable": [
+    {
+      "word": "expand",
+      "ipa": "/ɪkˈspænd/",
+      "cefr": "B1+",
+      "diff": "expand 是「擴大規模、範圍」；extend 偏重「延長時間或距離」。",
+      "zh": "擴大；擴張",
+      "kind": [
+        "meaning"
+      ],
+      "example": {
+        "en": "We plan to expand our business into Southeast Asia.",
+        "zh": "我們計畫把業務擴展到東南亞。"
+      }
+    },
+    {
+      "word": "extent",
+      "ipa": "/ɪkˈstent/",
+      "cefr": "B2+",
+      "diff": "拼法與發音只差最後一個字母；extent 是名詞，意思是「程度、範圍」。",
+      "zh": "程度；範圍",
+      "kind": [
+        "spell",
+        "sound",
+        "root"
+      ],
+      "usage": "extend 是動詞，extent 是名詞，常見說法 to some extent（在某種程度上）。",
+      "example": {
+        "en": "The report shows the full extent of the damage.",
+        "zh": "報告顯示了損害的整體範圍。"
+      }
+    },
+    {
+      "word": "attend",
+      "ipa": "/əˈtend/",
+      "cefr": "B1",
+      "diff": "字尾 -tend 發音相同；attend 是「出席、參加」。",
+      "zh": "出席；參加",
+      "kind": [
+        "sound"
+      ],
+      "example": {
+        "en": "All managers must attend the meeting on Friday.",
+        "zh": "所有經理都必須出席週五的會議。"
+      }
+    },
+    {
+      "word": "shorten",
+      "ipa": "/ˈʃɔːrtn/",
+      "cefr": "B2",
+      "diff": "意思相反：shorten 是縮短時間或長度。",
+      "zh": "縮短",
+      "kind": [
+        "antonym"
+      ],
+      "example": {
+        "en": "We need to shorten the meeting to thirty minutes.",
+        "zh": "我們需要把會議縮短到三十分鐘。"
+      }
+    }
+  ],
+  "similar": [
+    {
+      "word": "prolong",
+      "ipa": "/prəˈlɔːŋ/",
+      "cefr": "C1",
+      "diff": "較正式，常帶有「拖長、不必要地延長」的語氣。",
+      "zh": "拖長；延長",
+      "example": {
+        "en": "Long debates only prolong the meeting without a result.",
+        "zh": "冗長的辯論只會拖長會議，卻沒有結果。"
+      }
+    },
+    {
+      "word": "lengthen",
+      "ipa": "/ˈleŋkθən/",
+      "cefr": "B2",
+      "diff": "只說「使變長」，可用於實體長度或時間，不用於合約、邀請等。",
+      "zh": "使變長",
+      "example": {
+        "en": "The company will lengthen the training period to six weeks.",
+        "zh": "公司將把培訓期延長到六週。"
+      }
+    },
+    {
+      "word": "renew",
+      "ipa": "/rɪˈnuː/",
+      "cefr": "B2",
+      "diff": "renew 是「續約、更新」，通常以相同條件再來一期；extend 是延長原本的期限。",
+      "zh": "續約；更新",
+      "example": {
+        "en": "Please renew your membership before the end of March.",
+        "zh": "請在三月底前續辦您的會員資格。"
+      }
+    }
+  ],
+  "family": [
+    {
+      "w": "deadline",
+      "cefr": "B1",
+      "pos": "n.",
+      "zh": "截止日期",
+      "ipa": "/ˈdedlaɪn/",
+      "example": {
+        "en": "The deadline for the report is next Thursday.",
+        "zh": "報告的截止日期是下週四。"
+      }
+    },
+    {
+      "w": "postpone",
+      "cefr": "B2",
+      "pos": "v.",
+      "zh": "延期；延後",
+      "ipa": "/poʊstˈpoʊn/",
+      "example": {
+        "en": "We had to postpone the meeting until tomorrow.",
+        "zh": "我們不得不把會議延到明天。"
+      }
+    },
+    {
+      "w": "delay",
+      "cefr": "B1",
+      "pos": "v.",
+      "zh": "延遲；耽擱",
+      "ipa": "/dɪˈleɪ/",
+      "example": {
+        "en": "Bad weather may delay the delivery of your order.",
+        "zh": "壞天氣可能會延遲您訂單的送達。"
+      }
+    },
+    {
+      "w": "contract",
+      "cefr": "B1+",
+      "pos": "n.",
+      "zh": "合約",
+      "ipa": "/ˈkɑːntrækt/",
+      "example": {
+        "en": "Please sign the contract and return it today.",
+        "zh": "請簽署合約並於今天寄回。"
+      }
+    }
+  ],
+  "derived": [
+    {
+      "w": "extension",
+      "cefr": "B2",
+      "pos": "n.",
+      "zh": "延長；延期；分機",
+      "ipa": "/ɪkˈstenʃən/",
+      "link": "extend 的 d 變成 s，加 -ion 變名詞，像 decide → decision、expand → expansion",
+      "example": {
+        "en": "The manager gave us a one-week extension on the project.",
+        "zh": "經理讓我們的專案延期一週。"
+      }
+    },
+    {
+      "w": "extensive",
+      "cefr": "B2+",
+      "pos": "adj.",
+      "zh": "廣泛的；大規模的",
+      "ipa": "/ɪkˈstensɪv/",
+      "link": "extension 去掉 -ion 加 -ive，變成形容詞，像 active、expensive",
+      "example": {
+        "en": "The firm has extensive experience in the shipping industry.",
+        "zh": "這家公司在航運業有豐富的經驗。"
+      }
+    },
+    {
+      "w": "extensively",
+      "cefr": "C1",
+      "pos": "adv.",
+      "zh": "廣泛地；大量地",
+      "ipa": "/ɪkˈstensɪvli/",
+      "link": "extensive + -ly，變成副詞，像 quickly、carefully",
+      "example": {
+        "en": "Our engineers have tested the new system extensively.",
+        "zh": "我們的工程師已廣泛測試過這套新系統。"
+      }
+    },
+    {
+      "w": "extendable",
+      "cefr": "C1",
+      "pos": "adj.",
+      "zh": "可延長的；可延伸的",
+      "ipa": "/ɪkˈstendəbəl/",
+      "link": "extend + -able，可以被延長的，像 workable、readable",
+      "example": {
+        "en": "This rental contract is extendable for up to two years.",
+        "zh": "這份租約最多可以延長兩年。"
+      }
+    }
+  ],
+  "pos_uses": [],
+  "senses": [
+    {
+      "pos": "v.",
+      "ipa": "/ɪkˈstend/",
+      "zh": "延長",
+      "en": "to make something last longer",
+      "en_zh": "讓某件事持續更久",
+      "distinguish": "受詞通常是 deadline、contract、stay、hours 等和時間有關的名詞。",
+      "example": {
+        "en": "The company extended its sales event for three more days.",
+        "zh": "公司把促銷活動再延長了三天。"
+      }
+    },
+    {
+      "pos": "v.",
+      "ipa": "/ɪkˈstend/",
+      "zh": "延伸；擴及",
+      "en": "to reach a place or cover a larger area",
+      "en_zh": "到達某個地方，或涵蓋更大的範圍",
+      "distinguish": "主詞常是道路、建築、規定或服務，後面常接 to、into 或 beyond。",
+      "example": {
+        "en": "The parking lot extends behind the main office building.",
+        "zh": "停車場一直延伸到主辦公大樓的後方。"
+      }
+    },
+    {
+      "pos": "v.",
+      "ipa": "/ɪkˈstend/",
+      "zh": "提供；給予（正式）",
+      "en": "to offer or give something like help, thanks or an invitation",
+      "en_zh": "提供或給予協助、感謝或邀請等",
+      "distinguish": "受詞多半是 invitation、offer、thanks、welcome 等抽象名詞，語氣正式。",
+      "example": {
+        "en": "The firm extended an offer to three final candidates.",
+        "zh": "公司向三位最終候選人提出了錄取邀約。"
+      }
+    }
+  ]
+}
+```
+
+【所在文章全文】
+（這個字是 TSL 字庫的通用詳解，沒有所屬文章；請只依詳解內容出題。）
+
+【這個字的深入詳解】
+（目前沒有。）
+
+【考點清單（共 28 項；cov 只能用這些 ID）】
+- col:extend a deadline｜搭配：extend a deadline｜已涵蓋
+- col:extend a contract｜搭配：extend a contract｜尚未出題
+- col:extend a warranty｜搭配：extend a warranty｜尚未出題
+- col:extend your stay｜搭配：extend your stay｜尚未出題
+- col:extend an invitation｜搭配：extend an invitation｜尚未出題
+- col:extend a warm welcome｜搭配：extend a warm welcome｜尚未出題
+- col:extend our thanks｜搭配：extend our thanks｜尚未出題
+- col:extend credit｜搭配：extend credit｜尚未出題
+- col:extend a helping hand｜搭配：extend a helping hand｜尚未出題
+- col:extend an olive branch｜搭配：extend an olive branch｜尚未出題
+- col:extend to｜搭配：extend to｜尚未出題
+- cf:expand｜易混淆：expand｜尚未出題
+- cf:extent｜易混淆：extent｜尚未出題
+- cf:attend｜易混淆：attend｜尚未出題
+- cf:shorten｜易混淆：shorten｜尚未出題
+- sim:prolong｜近義：prolong｜尚未出題
+- sim:lengthen｜近義：lengthen｜尚未出題
+- sim:renew｜近義：renew｜尚未出題
+- der:extension｜衍生字：extension｜尚未出題
+- der:extensive｜衍生字：extensive｜尚未出題
+- der:extensively｜衍生字：extensively｜尚未出題
+- der:extendable｜衍生字：extendable｜尚未出題
+- sn:v:延長｜多義：v. 延長｜尚未出題
+- sn:v:延伸 擴及｜多義：v. 延伸；擴及｜尚未出題
+- sn:v:提供 給予 正式｜多義：v. 提供；給予（正式）｜尚未出題
+- gn:extend the deadline by two days｜文法：延長「多久」用 by，延到「哪個時間點」用 to 或 unt…｜已涵蓋
+- gn:extend an invitation to all staff｜文法：提供邀請、協助給某人，用 extend ... to + 人…｜尚未出題
+- note:main｜重點說明｜尚未出題
+
+【現有 AI 題（2 題）】
+```json
+[
+  {
+    "id": "w0d1-extend-g-1",
+    "src": "grammar_note",
+    "kind": "文法",
+    "stem": "s",
+    "opts": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "ans": 0,
+    "why": "w",
+    "cov": [
+      "gn:extend the deadline by two days",
+      "col:extend a deadline",
+      "col:gone phrase"
+    ]
+  },
+  {
+    "id": "w0d1-extend-g-2",
+    "src": "grammar_note",
+    "kind": "文法",
+    "stem": "s2",
+    "opts": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "ans": 0,
+    "why": "w",
+    "cov": null
+  }
+]
+```
+
+【沒有 cov 的舊題（1 題）】
+w0d1-extend-g-2
+請逐題判斷它實際考到清單裡的哪些考點，用「同一個 id、其他欄位原樣」輸出並補上 cov（只補 cov 不算改題）；如果這一題對不到任何清單考點，就依下面規則處理。
+
+【失效的考點碼（1 個）】
+col:gone phrase
+這些 ID 已經不在最新的考點清單裡（詳解改過）。用到它們的題目請對照最新清單重新標 cov（只改 cov 不換 id）；如果那一題考的內容已經不存在或不再正確，依下面規則淘汰。
+
+【更新規則（增量更新，不要整批重寫）】
+・舊題仍然正確、cov 也有、詳解沒有影響它 → 不要輸出（保留）。
+・舊題只缺 cov、或只是文字潤飾而考點與正確答案都沒變 → 用「同一個 id」輸出新版本（會覆蓋舊題）。
+・舊題的正確答案或考的規則實質改變了 → 建立「新 id」輸出新題（編號接續上面的起始編號），同時把舊題「原樣抄回並加上 "retired": true」輸出（同一個 id，網頁就不再出這題，但作答紀錄會保留）。
+・舊題已經不符合最新詳解（內容被刪除或改成相反）→ 同上：原樣抄回並加 "retired": true。
+・最新詳解有新增內容、對應考點目前「尚未出題」→ 補新題。優先補尚未出題的考點，已涵蓋的考點不需要再出題。
+・有爭議、或有兩個合理答案 → 放進 skipped 並說明原因。
+・不可以隨意更換仍然有效的舊題 id（id 是作答紀錄的鍵）。
+
+【輸出】
+・只輸出 JSON，放在單一 json 程式碼區塊內，區塊外不加任何說明文字。不要輸出 lv 或難度欄位。
+・格式：{"a":"w0d1","quiz_items":[{"id":"…","a":"w0d1","w":"extend","src":"grammar_note","kind":"文法","stem":"…","opts":["…","…","…","…"],"ans":0,"why":"…","cov":["…"]}],"skipped":[{"w":"extend","reason":"…"}]}；淘汰的舊題多一個欄位 "retired": true
+・沒有 skipped 就給空陣列；不要輸出整份資料。
+・存成 w0d1_quiz.json，放在 daily.json 同資料夾，再用 json_merge.py（選「綜合測驗題」）合併。

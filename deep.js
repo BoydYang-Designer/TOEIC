@@ -161,6 +161,8 @@
 
   /* 綜合測驗：把深入詳解附的練習題（a.quiz）轉成 quiz_items 格式。keys＝這一篇的單字（qzKey 後的 Set）；綁定的任一個字在這篇就收 */
   window.dpPull = pull;
+  window.dpWordRecs = word => mine(word).filter(r => r.a).map(r => ({ id: r.id, type: r.type, q: r.q, words: [r.word, ...(r.words || [])].filter(Boolean), text: String(r.a.text || ''), examples: Array.isArray(r.a.examples) ? r.a.examples : [], quiz: Array.isArray(r.a.quiz) ? r.a.quiz : [] })); // 提示詞用：這個字的深入詳解（已被取代的不列）
+  window.dpSig = () => FILE.length + ':' + FILE.reduce((n, v) => n + (v.a && Array.isArray(v.a.quiz) ? v.a.quiz.length : 0), 0) + ':' + load().length; // 小測驗題池快取的簽章（深入詳解的題數變了就重建）
   window.dpQuizItems = (aid, keys) => {
     const all = FILE.concat(load().filter(v => !FILE.some(f => f.id === v.id)));
     const gone = new Set(all.flatMap(v => v.replaces && v.a ? v.replaces : [])), out = [];
@@ -171,7 +173,7 @@
         if (!x || !x.q || !Array.isArray(x.options) || x.options.length < 2) return;
         const ans = typeof x.answer === 'number' ? x.answer : 'ABCDEF'.indexOf(String(x.answer || '').trim().toUpperCase()[0]);
         const why = String(x.why || '');
-        out.push({ id: `deep-${r.id}-${i + 1}`, a: aid, w, kind: '深入詳解', stem: String(x.q), opts: x.options, ans, why,
+        out.push({ id: `deep-${r.id}-${i + 1}`, org: 'deep', a: aid, w, kind: '深入詳解', stem: String(x.q), opts: x.options, ans, why,
           fixed: /[(（][A-F][)）]|選項\s*[A-F]/.test(why) }); // 解析有提到代號就不打亂選項
       });
     });

@@ -58,8 +58,11 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      鍵：derived、family 用 w，confusable 用 word 或 phrase，similar 用 phrase 或 word，collocations 用 phrase），在該項寫入 cefr。沒有延伸字要標時 level_set 寫 []。
      cefr 值只能是 A1／A2／A2+／B1／B1+／B2／B2+／C1／C2；找不到對應項目會擋下。不影響音檔。完整詳解（整筆取代）也可以直接帶 cefr 欄位，缺的會提醒。
   3g. 綜合測驗題（方案 B）：選上方「綜合測驗題（quiz_items.json）」。副檔 w1d1_quiz.json（網頁綜合測驗「📋 資料（給 AI）」的提示詞，AI 回傳）：
-     {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算),"why"}],"skipped":[…給人看，不合併]}
+     {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算),"why","cov":[考點 ID…],"retired":true（只有淘汰舊題才加）}],"skipped":[…給人看，不合併]}
      合併進獨立的主檔 quiz_items.json（第一次會自動建立）；不會動 daily.json。以 id 為鍵：同 id 覆蓋（作答紀錄也以 id 為鍵，所以不要隨便改 id）。
+     a 也可以是字庫 w0d1（TSL 字庫的通用詳解）。src 是「這題考詳解的哪一段」（grammar_note／pattern／sentence／note），不是題目來源；題目來源（電腦題／AI 題／深入詳解題）由網頁在載入時標記，檔案裡不放。
+     cov＝這題實際考到的詳解考點 ID（只能用網頁提示詞給的清單，格式「類型:鍵」，類型：col／cf／sim／sn／pos／gn／pat／der／note／deep）。
+     retired:true＝淘汰這一題（原樣抄回舊題再加這個欄位，同 id 覆蓋）：網頁不再出這題，但作答紀錄保留。答案或考點實質改變時，請用新 id，舊題標 retired。
   3i. 單字分類：選上方「單字分類（vocab_tags.json）」。副檔 vt20260101-1530_tags.json（網頁「🏷 單字分類」的提示詞，AI 回傳；檔名結尾 _tags.json）：
      {"words":{"negotiate":{"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}}}
      合併進獨立的主檔 vocab_tags.json（第一次會自動建立）；不會動 daily.json，也不影響音檔。以 word（小寫）為鍵：同一個字覆蓋。
@@ -3229,7 +3232,7 @@ def quiz_articles():
         data, err = read_json(p)
         items, _ = split_main(data) if not err else (None, err)
         for x in items or []:
-            if isinstance(x, dict) and not x.get('library') and isinstance(x.get('week'), int) and isinstance(x.get('day'), int):
+            if isinstance(x, dict) and isinstance(x.get('week'), int) and isinstance(x.get('day'), int):   # 字庫（library，w0d1）也收：它的 extra_vocab 就是通用詳解字
                 arts['w%dd%d' % (x['week'], x['day'])] = {_nz(ev.get('text')) for ev in (x.get('extra_vocab') or [])
                                                           if isinstance(ev, dict) and ev.get('text')}
     except Exception:
@@ -3248,7 +3251,8 @@ class Quiz(IdProfile):
     SRCS = ('grammar_note', 'pattern', 'sentence', 'note')
     ID_OK = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.\-]*$')
     A_OK = re.compile(r'^w(\d+)d(\d+)$')
-    FIELDS = ('id', 'a', 'w', 'src', 'kind', 'stem', 'opts', 'ans', 'why')
+    FIELDS = ('id', 'a', 'w', 'src', 'kind', 'stem', 'opts', 'ans', 'why', 'cov', 'retired')
+    COV_OK = re.compile(r'^(col|cf|sim|sn|pos|gn|pat|der|note|deep):\S.*$')
     empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 w1d1_quiz.json 這類檔名（結尾是 _quiz.json），'
                   '放在這個資料夾後按「重新掃描」。')
     done_note = '重新整理網頁，新題目就會進題池。之後要改同一題，請用同一個 id 覆蓋（作答紀錄以 id 為鍵）。'
@@ -3340,9 +3344,26 @@ class Quiz(IdProfile):
             er.append('ans=%d 超出選項範圍（0～%d）' % (ans, len(opts) - 1))
         if not s('why'):
             wa.append('沒有 why（解析是空的）')
+        cov = e.get('cov')
+        if cov is None:
+            wa.append('沒有 cov（考點標記）：網頁的「尚未出題」統計會把這題當成「無法判斷」')
+        elif not isinstance(cov, list) or not cov:
+            er.append('cov 必須是考點 ID 的陣列（至少 1 個）：%r' % (cov,))
+        else:
+            bad = [c for c in cov if not isinstance(c, str) or not self.COV_OK.match(c.strip())]
+            if bad:
+                er.append('cov 的考點 ID 格式要像 col:make a bid（類型：col／cf／sim／sn／pos／gn／pat／der／note／deep）：%s' % '、'.join(repr(c) for c in bad[:3]))
+            elif len({c.strip() for c in cov}) != len(cov):
+                er.append('cov 有重複的考點 ID')
+        if 'retired' in e and not isinstance(e.get('retired'), bool):
+            er.append('retired 必須是 true 或 false：%r' % (e.get('retired'),))
         old = ctx.get('ids', {}).get(qid)
         if old and _nz(old.get('w')) != _nz(w):
             wa.append('id「%s」已存在而且對應不同的字（舊：%s）；合併會覆蓋它' % (qid, old.get('w')))
+        elif old and isinstance(old.get('opts'), list) and isinstance(old.get('ans'), int) and 0 <= old['ans'] < len(old['opts']) \
+                and isinstance(opts, list) and isinstance(ans, int) and not isinstance(ans, bool) and 0 <= ans < len(opts) \
+                and _nz(old['opts'][old['ans']]) != _nz(opts[ans]) and not e.get('retired'):
+            wa.append('id「%s」的正解改變了（舊：%s → 新：%s）：作答紀錄以 id 為鍵，建議改用新 id，並把舊題加上 retired:true' % (qid, str(old['opts'][old['ans']])[:30], str(opts[ans])[:30]))
         extra = [k for k in e if k not in self.FIELDS]
         if extra:
             wa.append('含多的欄位（網頁不使用）：%s' % '、'.join(extra))
@@ -3355,8 +3376,36 @@ class Quiz(IdProfile):
             if isinstance(clean.get(k), str):
                 clean[k] = clean[k].strip()
         clean['opts'] = [str(o).strip() for o in clean.get('opts', [])]
+        if isinstance(clean.get('cov'), list):
+            clean['cov'] = [c.strip() for c in clean['cov'] if isinstance(c, str)]
+        if clean.get('retired') is False:
+            clean.pop('retired', None)   # false 等於沒有，不寫進檔案
         e.clear()
         e.update(clean)
+
+
+# quiz_items.json 的 _spec（第一次建立時寫入；給 AI 看的欄位說明。舊檔想更新，把這一段貼到檔案最上面的 _spec 即可）
+QUIZ_SPEC = {
+    'purpose': 'TOEIC Daily Coach 綜合測驗／單字小測驗：AI 補寫的選擇題。由 json_merge.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。這個檔案裡的題一律是「AI 題」；電腦題由程式自動產生，深入詳解題在 word_deep.json。題目來源由網頁載入時標記，檔案裡不放來源欄位。',
+    'fields': {
+        'id': '題目 id（作答紀錄以它為鍵，有效的舊題不可隨意改）。格式：文章-字-碼-編號，例如 w1d1-attendance-g-1；碼 g／p／s／n 對應 src',
+        'a': '詳解所在的文章，例如 w1d1；TSL 字庫的字用 w0d1',
+        'w': '詳解字（和詳解的 text 完全一致）',
+        'src': '這題考詳解的哪一段：grammar_note／pattern／sentence／note（不是題目來源）',
+        'kind': '題型標籤：文法／片語句型／句型／重點',
+        'stem': '題幹（要考的地方用 ______ 挖空）',
+        'opts': '3~4 個選項',
+        'ans': '正解在 opts 的位置（從 0 算）',
+        'why': '繁體中文解析，說明規則與其他選項為什麼錯',
+        'cov': '這題實際考到的詳解考點 ID 陣列。ID 由網頁從詳解產生（col／cf／sim／sn／pos／gn／pat／der／note／deep，格式「類型:鍵」），AI 只能從提示詞的考點清單原樣複製，不可自創。沒有 cov 的舊題，網頁顯示「無法判斷」',
+        'retired': '淘汰舊題時加 true（原樣抄回舊題再加）：網頁不再出這題，作答紀錄保留',
+    },
+    'rules': [
+        '只出答案唯一、沒有爭議的題；有爭議的放 skipped，不合併',
+        '舊題只有文字潤飾、答案與考點不變 → 沿用原 id；正確答案或考點實質改變 → 新 id，舊題標 retired',
+        '不使用 lv 或難度欄位',
+    ],
+}
 
 
 class Explain(Quiz):
@@ -5361,7 +5410,7 @@ def run_gui(start):
         default = os.path.join(BASE, P().main_name)
         if P().name == 'quiz' and not os.path.isfile(default):   # 第一次使用：自動建立空的 quiz_items.json
             try:
-                write_main(default, {'_spec': {'purpose': 'TOEIC Daily Coach 綜合測驗：AI 補寫的選擇題。由 json_merge.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。'}, 'items': []}, compact=True)
+                write_main(default, {'_spec': QUIZ_SPEC, 'items': []}, compact=True)
             except OSError:
                 pass
         if P().name == 'explain' and not os.path.isfile(default):

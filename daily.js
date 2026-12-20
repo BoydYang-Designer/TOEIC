@@ -45,7 +45,7 @@ function d8Key(s) { const m = D8_RE.exec(s); return m ? 'w1d8-' + m[1] + s.slice
   } catch (e) {}
 })();
 
-let cur = { w: 1, d: 1, view: 'launch', showTranscript: false };
+let cur = { w: 1, d: 1, view: 'launch', showTranscript: false }; /* cur.hl：文章裡的單字標示，預設開（只有 === false 才是關），每次換頁、重設 cur 都不受影響 */
 /* D8＝專案：每一週的 D8 是一個專案（W1＝第 1 個專案、W2＝第 2 個…）。專案內第 1、2、3 篇存成 day 8、9、10…，id 是 w{週}d8-1、w{週}d8-2…（資料仍是整數 week/day，其他 js 不用改） */
 const d8n = x => x.day >= 8 ? x.day - 7 : 0;
 const dShow = x => d8n(x) ? '8-' + d8n(x) : x.day; // 顯示用的「天」：專案文章 8-1、8-2…，其他 1–7
@@ -478,9 +478,10 @@ function openBook() { cur.view = 'book'; push(); render(); window.scrollTo({ top
    cur.view：launch 選單｜home 手機週次表｜day 內文｜speak 語音練習｜book 生詞本｜bank 入庫總覽
             maint 維護總覽｜mitem 單篇維護｜gen 新增文章｜audio 音檔／Timing 清單 */
 let SEC = null; // null＝選單；'learn'＝學習；'maint'＝維護
+let WM = false; // true＝單字維護區（daily.html#wmaint）：維護頁只顯示 4 個單字維護方塊，返回回 index.html
 const inMaint = () => SEC === 'maint';
 const push = () => { if (isMobile()) try { history.pushState({ v: 1 }, ''); } catch (e) {} }; // 手機：每往下一層就記一筆，返回鍵才能一層一層退
-function showLaunch() { SEC = null; cur = Object.assign({}, cur, { view: 'launch' }); render(); window.scrollTo({ top: 0 }); }
+function showLaunch() { SEC = null; WM = false; cur = Object.assign({}, cur, { view: 'launch' }); render(); window.scrollTo({ top: 0 }); }
 /* 從 vocab.html（TSL 單字總表）點進來：記住進入的那一天，之後「返回」就回到總表（總表會自動還原篩選與捲動位置） */
 let VBACK = null;
 const vFrom = () => !!VBACK && VBACK.w == cur.w && VBACK.d == cur.d;
@@ -492,6 +493,7 @@ function up() { // 往上一層
   if ((v === 'day' || v === 'mitem') && tFrom()) return backToMatrix();
   if (v === 'day' && vFrom()) return backToVocab();
   if (v === 'speak') { cur.view = 'day'; render(); return; }
+  if (v === 'maint' && WM) { location.href = 'index.html'; return; } // 單字維護區：返回＝回首頁
   if (SEC === 'maint') { if (v === 'maint') return showLaunch(); cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); return; }
   if (v === 'home' || (v === 'day' && !m)) return showLaunch();
   cur.view = m ? 'home' : 'day'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 });
@@ -503,7 +505,7 @@ function enterSec(s) {
   const from = cur.view, keep = { w: cur.w, d: cur.d };
   if (s === 'learn' && from === 'mitem' && find(keep.w, keep.d)) return go(keep.w, keep.d); // 維護某篇 → 立刻變成該篇的學習
   if (s === 'maint' && from === 'day' && find(keep.w, keep.d)) return openItem(keep.w, keep.d); // 學習某篇 → 立刻變成該篇的維護
-  SEC = s;
+  SEC = s; if (s !== 'maint') WM = false;
   if (s === 'maint') cur = Object.assign(keep, { nw: keep.w, view: 'maint' });
   else { const l = S.last && find(S.last.w, S.last.d) ? S.last : keep; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 進學習區一律先看「▦ 總表（進度）」（手機、電腦相同）
   if (from === 'launch') push();
@@ -1188,15 +1190,15 @@ function renderSide() {
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
   let h = `<div class="md:hidden">` + (root
-    ? `<div class="flex items-center justify-between gap-2"><h1 class="text-base font-bold">${v === 'launch' ? 'TOEIC Daily' : v === 'maint' ? '🛠 維護' : '📖 學習'}</h1>
+    ? `<div class="flex items-center justify-between gap-2"><h1 class="text-base font-bold">${v === 'launch' ? 'TOEIC Daily' : v === 'maint' ? (WM ? '🔧 單字維護區' : '🛠 維護') : '📖 學習'}</h1>
         <div class="flex gap-2">
-          ${v === 'launch' ? `<a href="index.html" class="${btn} ${line} !py-1.5" aria-label="回到首頁">⌂ 首頁</a>` : `<button onclick="showLaunch()" class="${btn} ${line} !py-1.5">☰ 選單</button>`}
-          ${v === 'maint' ? `<button onclick="openTopics()" class="${btn} ${line} !py-1.5" aria-label="題材總覽">🗂</button>` : ''}
+          ${v === 'launch' || (v === 'maint' && WM) ? `<a href="index.html" class="${btn} ${line} !py-1.5" aria-label="回到首頁">⌂ 首頁</a>` : `<button onclick="showLaunch()" class="${btn} ${line} !py-1.5">☰ 選單</button>`}
+          ${v === 'maint' && !WM ? `<button onclick="openTopics()" class="${btn} ${line} !py-1.5" aria-label="題材總覽">🗂</button>` : ''}
           ${v === 'home' ? `<button onclick="openBook()" class="${btn} ${line} !py-1.5" aria-label="生詞本／錯題本">★ ${n}</button>` : ''}
           ${v === 'home' ? `<button onclick="dnNav('bank')" class="${btn} ${line} !py-1.5" aria-label="入庫總覽">📚</button>` : ''}
-          ${v === 'maint' ? `<button onclick="openAudio()" class="${btn} ${line} !py-1.5" aria-label="音檔／Timing 清單">🎧${AU.idx ? DATA.filter(x => !itemOk(x)).length : ''}</button>` : ''}
-          ${v === 'maint' ? trMobBtn() + dfMobBtn() + skRecsMobBtn() : ''}
-          ${v === 'home' || v === 'maint' ? nwMobBtn() : ''}
+          ${v === 'maint' && !WM ? `<button onclick="openAudio()" class="${btn} ${line} !py-1.5" aria-label="音檔／Timing 清單">🎧${AU.idx ? DATA.filter(x => !itemOk(x)).length : ''}</button>` : ''}
+          ${v === 'maint' && !WM ? trMobBtn() + dfMobBtn() + skRecsMobBtn() : ''}
+          ${v === 'home' || (v === 'maint' && !WM) ? nwMobBtn() : ''}
           ${dk}</div></div>`
     : `<div class="flex items-center gap-2"><button onclick="backHome()" class="${btn} ${line} !py-1.5 shrink-0">← 返回</button><span class="flex-1 min-w-0 truncate text-sm font-semibold">${label}</span>${dk}</div>`) + `<div class="cs-slot flex justify-end mt-1.5 empty:hidden" data-bp="sm"></div></div>`; // cs-slot：雲端同步按鈕放在「Aa」下方靠右（cloud-sync.js 的 csPlace 會放進來）
   h += typeof dnTrailMob === 'function' ? dnTrailMob() : ''; // 學習軌跡（手機）
@@ -1208,9 +1210,11 @@ function renderSide() {
     <button onclick="fontCycle()" class="${btn} ${line}" aria-label="調整字級">Aa</button>
     <button onclick="toggleDark()" class="${btn} ${line}">${S.dark ? '☀ 淺色' : '☾ 深色'}</button></div>
   <div class="cs-slot flex justify-end -mt-2 mb-3 empty:hidden" data-bp="md"></div>
-  <div class="grid grid-cols-3 gap-1 mb-4"><button onclick="showLaunch()" class="${btn} ${v === 'launch' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}" title="回到選單">☰</button>${tab('learn', '📖 學習')}${tab('maint', '🛠 維護')}</div>` + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
+  <div class="${WM ? 'hidden' : 'grid'} grid-cols-3 gap-1 mb-4"><button onclick="showLaunch()" class="${btn} ${v === 'launch' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}" title="回到選單">☰</button>${tab('learn', '📖 學習')}${tab('maint', '🛠 維護')}</div>` + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
   if (SEC === 'learn') {
     h += `<button onclick="openMatrix()" class="${btn} w-full mb-3 ${line} ${v === 'home' || v === 'topics' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">▦ 總表（進度／題材）</button>` + dayNav(nw, false) + `<button onclick="openBook()" class="${btn} w-full mt-4 ${line} ${v === 'book' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">★ 生詞本／錯題本（${n}）</button>` + dnBankBtn() + nwBtn() + prBtn() + (typeof wsBox === 'function' ? wsBox() : '');
+  } else if (SEC === 'maint' && WM) {
+    h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${v === 'maint' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🔧 單字維護區</button>` + mtSide(v);
   } else if (SEC === 'maint') {
     const act = (c) => c ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : '';
     h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${act(v === 'maint')}">📋 維護總覽</button>`
@@ -1223,28 +1227,28 @@ function renderSide() {
 /* ===== 維護工具小方塊（側欄與維護總覽共用）：順序＝入庫彙整／新單字／音檔／回報／Trash／草稿／語音錄音管理／題材總覽；整組可收合，狀態記在這台裝置 ===== */
 let MTOPEN = (() => { try { return localStorage.getItem('maintTools') !== '0'; } catch (e) { return true; } })();
 function toggleMTools() { MTOPEN = !MTOPEN; try { localStorage.setItem('maintTools', MTOPEN ? '1' : '0'); } catch (e) {} renderSide(); if (cur.view === 'maint') render(); }
-function mtItems() {
-  const v = cur.view, warn = 'text-rose-600 dark:text-rose-400', amber = 'text-amber-600 dark:text-amber-400';
+function mtItems() { // 單字維護：入庫彙整／新單字／單字分類／深入詳解／詳解回報（其餘維護方塊已移除）
+  const v = cur.view, amber = 'text-amber-600 dark:text-amber-400';
   const nwN = typeof nwCounts === 'function' ? nwCounts().todo : null; // 待補充詳解
   let mkN = null; // 入庫彙整「待補詳解」：和該頁籤同一算法（未寫回的字＋核心單字缺詳解）
   try { mkN = dnMarks().filter(dnIsPrimary).filter(m => !dnMerged(m)).length + dnCoreN(dnCoreGaps('none')); } catch (e) {}
-  const aud = AU.idx ? DATA.filter(x => !itemOk(x)).length : null;
+  let gapN = null; // 詳解待補齊：已有詳解、但欄位不完整（和入庫彙整「未完整詳解」頁籤同一算法）
+  try { gapN = dnMarks().filter(m => dnMerged(m) && dnGapsOf(m).length).length + dnCoreN(dnCoreGaps('gap')); } catch (e) {}
   return [
-    { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
+    { on: "dnNav('marks')", on_: v === 'marks' && DN.mf !== 'gap', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
+    { on: "DN.mf='gap';dnNav('marks')", on_: v === 'marks' && DN.mf === 'gap', t: '🧩 詳解待補齊', sub: gapN == null ? '' : '待 AI 補齊 ' + gapN, cls: gapN ? amber : '' },
     { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
-    { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
     { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts !== 'function' ? '' : VT.loaded ? '未分類 ' + vtCounts().todo : '未讀到分類檔', cls: typeof vtCounts === 'function' && VT.loaded && vtCounts().todo ? amber : '' },
-    { on: 'openAudio()', on_: v === 'audio', t: '🎧 音檔／Timing', sub: aud == null ? '未讀到 mp3 清單' : '未完成 ' + aud, cls: aud ? amber : '' },
-    { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 回報彙整', sub: '待處理 ' + dnOpenRpN(), cls: dnOpenRpN() ? warn : '' },
-    { on: 'openTrash()', on_: v === 'trash', t: '🗑 Trash', sub: trItems().length + ' 筆' },
-    { on: 'openDrafts()', on_: v === 'drafts', t: '📝 草稿彙整', sub: dfAll().length + ' 份' + (dfPendingN() ? '，待更新 ' + dfPendingN() : ''), cls: dfPendingN() ? amber : '' },
-    { on: 'openRecs()', on_: v === 'recs', t: '🎙 語音錄音管理', sub: '這台裝置的錄音' },
-    { on: 'openTopics()', on_: v === 'topics', t: '🗂 題材總覽', sub: topicCover().replace('已涵蓋 ', '') }
+    { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
+    { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 詳解回報', sub: '待處理 ' + dnOpenRpN(), cls: dnOpenRpN() ? 'text-rose-600 dark:text-rose-400' : '' }
   ];
 }
 const mtTile = o => `<button onclick="${o.on}" class="${btn} ${card} !px-3 !py-2.5 text-left leading-snug ${o.on_ ? 'ring-2 ring-indigo-400 bg-indigo-50 dark:bg-indigo-950' : 'hover:ring-1 hover:ring-indigo-300'}"><span class="block text-sm font-semibold">${o.t}</span><span class="block text-xs mt-0.5 ${o.cls || 'text-slate-500'}">${o.sub}</span></button>`;
 function mtSide(v) { // 桌機側欄：放在最下面，可收合
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
+}
+function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・詳解待補齊・新單字・單字分類・深入詳解・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 
@@ -1386,8 +1390,7 @@ function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
 function dyToggleZone(k) { cur['z' + k] = cur['z' + k] !== true; render(); }
 function dyLibSec(x) { // 兩個並列區塊：本篇文章（文章裡的字句）／詳解延伸（在詳解頁看到後才入庫的）
   const { art, ext } = dyLibItems(x);
-  const tools = `<div class="flex gap-2 flex-wrap"><button onclick="toggleHl()" class="${btn} ${cur.hl ? 'bg-amber-100 text-slate-900 dark:bg-amber-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.hl ? '取消標示單字' : '🔍 標示核心單字'}</button>
-    <button onclick="dnToggleMhl()" class="${btn} ${cur.mhl ? 'bg-sky-100 text-slate-900 dark:bg-sky-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.mhl ? '取消標示入庫' : '🔍 標示入庫'}</button></div>`;
+  const tools = `<div class="flex gap-2 flex-wrap"><button onclick="toggleHl()" class="${btn} ${cur.hl !== false ? 'bg-amber-100 text-slate-900 dark:bg-amber-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.hl !== false ? '取消標示單字' : '🔍 標示單字'}</button></div>`;
   return dyZone(x, 'art', '📄 本篇文章', '這篇文章還沒有核心單字、句型或選字入庫的項目。', art, tools)
     + dyZone(x, 'ext', '🔗 詳解延伸', '在詳解頁選取英文字、片語或句子按「＋ 入庫」，會出現在這裡。', ext);
 }
@@ -1618,7 +1621,7 @@ function speakPhrase(i) { // 句型發音：優先播 mp3（audio/daily/vocab/{�
   if (typeof vplay === 'function') vplay(idOf(x), t, '', t); else speak(t);
 }
 function toggleSec(k) { cur[k + 'Open'] = !cur[k + 'Open']; render(); } // k = 'vocab' | 'phrases' | 'quiz' | 'my'
-function toggleHl() { cur.hl = !cur.hl; cur.hlAuto = false; if (cur.hl) { const m = textModeOf(find(cur.w, cur.d)).raw; if (m === '' || m === 'zh') { cur.enOpen = true; cur.zhOpen = false; cur.pair = false; } } render(); } // 標示單字要看得到英文：對照／英文本來就有英文，收合或純中文則切到英文
+function toggleHl() { cur.hl = cur.hl === false; cur.hlAuto = false; if (cur.hl) { const m = textModeOf(find(cur.w, cur.d)).raw; if (m === '' || m === 'zh') { cur.enOpen = true; cur.zhOpen = false; cur.pair = false; } } render(); } // 標示單字要看得到英文：對照／英文本來就有英文，收合或純中文則切到英文
 const tmOk = x => { const s = tmInfo(x).state; return s === 'ok' || s === 'partial'; }; // timing 異常（含與目前文稿的切句不符）時一律當作沒有 timing：不高亮、不報錯
 (function () { const st = document.createElement('style'); st.textContent = '.zhead{font-weight:600}#zh-text .zsent,#pair-text .zsent{cursor:pointer;border-radius:3px}#zh-text .zsent.active,#pair-text .zsent.active{background:rgba(250,204,21,.35)}#pair-text.annot .zsent{cursor:default;-webkit-user-select:none;user-select:none}'; document.head.appendChild(st); })();
 function zhAlign(A, B) { /* 句子對齊（Gale–Church 作法 ＋ 錨點）：A＝英文每句 {len 字數, tok 英文詞集合, lab 是否以「Name:」講者標籤開頭, q 是否以問號結尾}、B＝中文每句 {len, tok 中文裡出現的英數詞, lab, q}
@@ -1705,16 +1708,36 @@ function zhHtml(x) { // 中文翻譯：播放時中英文同一句一起亮，�
   P.toks.forEach(t => { if (/\S/.test(t)) { out += `<span class="zsent${P.head[j] ? ' zhead' : ''}" data-z="${P.map[j]}" data-z2="${P.map2[j]}" onclick="spSeek('${id}',${P.map[j]})">${esc(t)}</span>`; j++; } else out += esc(t); });
   return out;
 }
-function passageChunker(x) { // 英文文字 → HTML（逃逸＋依「標示單字」開關標出核心單字）
-  let re = null; const idx = new Map(); // idx：標示字（小寫字幹）→ 核心單字的序號，點標示字時用來開詳解
-  if (cur.hl) {
+function passageChunker(x) { // 英文文字 → HTML（逃逸＋依「標示單字」開關標出本篇的核心單字、新增詳解的單字／片語、入庫的單字／片語）
+  let re = null; const idx = new Map(), ex = new Map(); // idx：標示字（小寫字幹）→ 核心單字序號；ex：標示字 → 本篇新增字詞原文（點了開它的詳解）
+  if (cur.hl !== false) {
+    const esc_ = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), stemOf = w => /\s/.test(w) ? w.replace(/\s+/g, ' ') : w.replace(/e$/i, '');
     const ents = x.vocab.map((v, i) => ({ w: String(v.word || '').trim(), i })).filter(o => o.w)
-      .map(o => { const st = /\s/.test(o.w) ? o.w : o.w.replace(/e$/i, ''); return { e: st.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), k: st.toLowerCase(), i: o.i }; })
-      .sort((a, b) => b.e.length - a.e.length);
+      .map(o => { const st = stemOf(o.w); return { e: esc_(st).replace(/ /g, '\\s+'), k: st.toLowerCase(), i: o.i }; });
     ents.forEach(o => { if (!idx.has(o.k)) idx.set(o.k, o.i); });
+    /* 本篇新增的單字／片語：詳解延伸（extra_vocab）＋ 在這篇入庫的單字／片語（句子不標，句子有「標示入庫」）；核心單字已經有的就不重複 */
+    const adds = [];
+    if (typeof dnExtraOf === 'function') dnExtraOf(x).forEach(e => { if (e && e.type !== 'sentence') adds.push(e.text || e.word, e.lemma); });
+    if (typeof dnMarksOf === 'function') dnMarksOf(idOf(x)).forEach(m => { if (m && m.type !== 'sentence') adds.push(m.text); });
+    if (Array.isArray(x.presentation_phrases)) x.presentation_phrases.forEach(p => { const t = String((p && p.phrase) || '').trim(); if (/^[A-Za-z' -]+$/.test(t)) adds.push(t); }); // 常用句型：只收純英文的（含 + … ／ 的句型樣板比對不到，略過）
+    if (typeof nwList === 'function') nwList().forEach(n => { if (n && n.type !== 'sentence') adds.push(n.text); }); // 🆕 新單字清單：文章裡有出現就標
+    adds.map(w => String(w || '').trim()).filter(w => w && w.length <= 60 && w.split(/\s+/).length <= 6 && /[a-z]/i.test(w)).forEach(w => {
+      const st = stemOf(w), k = st.toLowerCase(); if (idx.has(k) || ex.has(k)) return;
+      ex.set(k, w); ents.push({ e: esc_(st).replace(/ /g, '\\s+'), k, i: null });
+    });
+    ents.sort((a, b) => b.e.length - a.e.length);
     if (ents.length) re = new RegExp('\\b(' + ents.map(o => o.e).join('|') + ')[a-z]*', 'gi');
   }
-  return str => { const t = esc(str); return re ? t.replace(re, (m, g) => { const i = idx.get(String(g).toLowerCase()); return i == null ? `<mark class="hl">${m}</mark>` : `<mark class="hl" data-vi="${i}" style="cursor:pointer" title="點一下看詳解" onclick="hlOpen(event,${i})">${m}</mark>`; }) : t; };
+  return str => { const t = esc(str); return re ? t.replace(re, (m, g) => {
+    const k = String(g).toLowerCase().replace(/\s+/g, ' '), i = idx.get(k);
+    if (i != null) return `<mark class="hl" data-vi="${i}" style="cursor:pointer" title="點一下看詳解" onclick="hlOpen(event,${i})">${m}</mark>`;
+    const w = ex.get(k); if (w == null) return `<mark class="hl">${m}</mark>`;
+    return `<mark class="hl" data-vx="${esc(w)}" style="cursor:pointer" title="點一下看詳解" onclick="hlOpenX(event,this.dataset.vx)">${m}</mark>`; }) : t; };
+}
+function hlOpenX(ev, w) { // 本篇新增（詳解延伸／入庫）的字詞：點一下開它的詳解
+  const sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
+  if (ev) ev.stopPropagation();
+  const x = find(cur.w, cur.d); if (x && typeof dnOpenExtra === 'function') dnOpenExtra(idOf(x), w);
 }
 function hlOpen(ev, i) { // 文章裡標示的核心單字：點一下開詳解（播放／標註模式都可以；有選取文字時不開，才不會干擾選字入庫）
   const sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
@@ -2031,7 +2054,7 @@ function render() {
   document.documentElement.classList.toggle('dark', S.dark);
   document.body.dataset.view = cur.view; // 供 CSS 依頁面調整（例如詳解頁的 🔊／🎙 加大）
   renderSide();
-  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: renderMatrix, topics: renderMatrix, mitem: renderMaintItem, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
+  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
   (V[cur.view] || renderDay)();
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
@@ -2317,12 +2340,12 @@ async function boot() {
   } catch (e) { return bootFail(e); }
   try {
     try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
-    const ld = /^#(tsl|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
+    const ld = /^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
     const pr = prPick(); // 從單字練習回來？（要在第一次 render 之前決定）
-    if (/^#(tsl|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
+    if (/^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     render(); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
-    if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
+    if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
     else if (pr) { try { prRestore(pr); } catch (e) { console.error(e); } }
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }

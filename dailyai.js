@@ -22,10 +22,10 @@ const DAI_FILES = [
   ['pron.js', '🎙 發音練習視窗、分數與播放次數、快捷鍵。'],
   ['hetero.js', '同字不同音（名詞／動詞念法不同）：偵測與專屬音檔。'],
   ['newwords.js', '🆕 新單字與補充詳解流程。'],
-  ['quiz.js', '🧪 綜合測驗。'],
+  ['quiz.js', '🧪 綜合測驗＋單字小測驗：題目來源標記（q.org：電腦題／AI 題／深入詳解題）、小測驗題庫來源（wqPick／wqWordPool／wqArtPlan）、詳解考點 cov（qzCovPoints／qzCovStat）、給 AI 的出題提示詞（qzWordBankPrompt）。'],
   ['quizart.js', '綜合測驗的出題與顯示（quiz.js 的輔助）。'],
   ['groups.js', '詳解頁的分組功能（gpBar）。'],
-  ['deep.js', '深入詳解：選字面板的「加到深入詳解」與深入詳解頁。'],
+  ['deep.js', '深入詳解：選字面板的「加到深入詳解」與深入詳解頁；也提供深入詳解的練習題（dpQuizItems，來源＝深入詳解題）和給出題提示詞用的 dpWordRecs。資料在 word_deep.json。'],
   ['vocabtags.js', '單字標籤（依檔名推測，用途請自行確認）。'],
   ['tsl.js', 'TSL 字庫與單字卡。'],
   ['style.css', '共用樣式（按鈕大小、顏色條、行距、選字面板 #dn-bar 的版面與配色）。'],
@@ -34,7 +34,9 @@ const DAI_FILES = [
   ['tw-check.js', '（依檔名推測，用途請自行確認）。'],
   ['daily-auto-speech.py', '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音）。'],
   ['Scan總表與音檔.py', '掃描音檔與詳解狀態，產生 audio/index.json、vocab_index.json（index.html 總覽頁的資料來源）。若網頁讀不到，請從電腦資料夾自己給。'],
-  ['json_merge.py', '合併補丁進 daily.json 的程式與驗證規則。若網頁讀不到，請從電腦資料夾自己給。'],
+  ['json_merge.py', '合併補丁進 daily.json 的程式與驗證規則（含「綜合測驗題」合併 quiz_items.json：cov 考點驗證、retired 淘汰題、字庫 w0d1）。若網頁讀不到，請從電腦資料夾自己給。'],
+  ['quiz_items.json', 'AI 題庫（AI 補寫的選擇題；欄位含 cov 考點、retired 淘汰標記；這裡的題一律是 AI 題）。改 AI 題或更新題庫時給；題目會越來越多，檔案會變大。'],
+  ['word_deep.json', '深入詳解資料（文法、用法、比較、短文，和它自己附的練習題）。出題或更新 AI 題庫時，AI 要對照它。'],
   ['daily.json', '完整題庫（含 _spec 規格、所有文章與詳解）。非常大，只在需要整份資料時才給。']
 ];
 /* 常用組合：一鍵勾好要給的檔案 */
@@ -43,7 +45,8 @@ const DAI_SETS = [
   ['改語音／發音', ['speak.js', 'pron.js', 'speechmatch.js', 'homophones.js', 'audio.js', 'timing.js']],
   ['改詳解／入庫', ['notes.js', 'newwords.js', 'daily.js', 'style.css', 'groups.js', 'deep.js', 'json_merge.py']],
   ['改這篇的資料', [DAI_ART, 'notes.js', 'json_merge.py']],
-  ['改綜合測驗', ['quiz.js', 'quizart.js', 'daily.js', 'notes.js']],
+  ['改綜合測驗', ['quiz.js', 'quizart.js', 'daily.js', 'notes.js', 'deep.js', 'json_merge.py']],
+  ['改 AI 題庫／考點', [DAI_ART, 'quiz.js', 'deep.js', 'notes.js', 'json_merge.py', 'quiz_items.json', 'word_deep.json']],
   ['改音檔／合併', ['daily-auto-speech.py', 'Scan總表與音檔.py', 'json_merge.py', 'audio.js']]
 ];
 const DAI_BIG = { 'daily.json': 1, [DAI_ART]: 1 }; // 不預先讀取（太大），按下載時才讀

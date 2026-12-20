@@ -364,12 +364,29 @@ async function prFAudio() { // 這個詳解每一個 🔊：念的文字、檔�
   const zh = { ok: '正常', changed: '文字已更新，mp3 是舊的', replaced: '已手動覆蓋', norec: '沒有文字紀錄', miss: '沒有 mp3' };
   return prFJson('ref_' + prFSlug(D) + '_audio.json', { _說明: '「' + D.e.text + '」詳解頁的音檔清單。', slots: slots.map(r => ({ 位置: r.label, 現在文字: r.text, 錄音時文字: r.old, 檔案: r.dir + r.name, 狀態: zh[r.state] })), 孤兒檔: orph.map(o => ({ 檔案: 'audio/daily/vocab/' + o.name, 理由: o.why })) });
 }
+const prFQCtx = () => { const C = typeof dnReviseCtx === 'function' ? dnReviseCtx() : null; if (!C || typeof qzWordQuizData !== 'function') throw new Error('找不到這個項目（需要新版 quiz.js 與 notes.js）'); return C; };
+function prFQuiz() { const C = prFQCtx(); return prFJson('ref_' + dnSlug(C.text) + '_quiz.json', qzWordQuizData(C)); }
+function prFCov() { const C = prFQCtx(); return prFJson('ref_' + dnSlug(C.text) + '_cov.json', qzWordCovData(C)); }
+function prFDeep() { // 這個字的深入詳解（文法、用法、比較、短文）全文，含它自己附的練習題
+  const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
+  const recs = window.dpWordRecs ? window.dpWordRecs(D.e.text) : [];
+  if (!recs.length) throw new Error('這個字還沒有深入詳解');
+  return prFJson('ref_' + prFSlug(D) + '_deep.json', { _說明: '「' + D.e.text + '」的深入詳解（來自 word_deep.json；已被取代的舊版不列）。quiz＝這筆深入詳解自己附的練習題。', records: recs });
+}
+function prFBankPrompt(mode) { const C = prFQCtx(); return prFOut('ref_' + dnSlug(C.text) + (mode === 'update' ? '_bank_update_prompt.txt' : '_bank_new_prompt.txt'), qzWordBankPrompt(C, mode)); }
+async function prFQuizSpec() { const r = await fetch('quiz_items.json', { cache: 'no-store' }); if (!r.ok) throw new Error('quiz_items.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('quiz_items.json 裡沒有 _spec'); return prFJson('ref_quiz_items_spec.json', j._spec); }
 const PR_FILES = [
   { g: '資料（改這個字的內容）', id: 'word', nm: () => '📝 這個字的資料', ds: '所在文章的文稿／核心單字＋這個字的詳解。改單字詳解、音標、例句時必給。', get: async () => prFWord() },
   { id: 'rules', nm: () => '🔧 詳解修改規則（重整提示詞）', ds: 'extra_vocab 的欄位規則、輸出格式、現有詳解與「陣列順序不可變動（音檔依第幾筆命名）」。請 AI 修改詳解內容時必給。', get: async () => prFRules() },
   { id: 'audio', nm: () => '🔊 這個字的音檔清單', ds: '每個 🔊 的現在文字、錄音時文字、檔名與狀態。處理音檔念錯、缺檔、孤兒檔時給。', get: prFAudio },
   { id: 'same', nm: () => '🔁 同字的所有資料', ds: '所有文章裡同一個字的條目（含詞形變化）。處理「同字不同發音／詞性／詞義」時給，AI 才看得到全部用法。', get: async () => prFSame() },
   { id: 'spec', nm: () => '📐 daily.json 的 _spec', ds: '文章與題目（items）的欄位格式與生成規則。改文稿、單字表、題目時給；詳解欄位規則請給上面的「詳解修改規則」。', get: prFSpec },
+  { g: '資料（改這個字的 AI 題庫）', id: 'qz', nm: () => '🧪 這個字的 AI 題庫', ds: '這個字現有的 AI 題（含 cov 考點）、已淘汰的舊題、深入詳解自己的練習題、待處理的題目回報。修題、刪題、檢查品質時給；請連同上面的「這個字的資料」一起給。', get: async () => prFQuiz() },
+  { id: 'cov', nm: () => '📋 這個字的考點清單', ds: '程式從詳解產生的考點 ID，每項標「已涵蓋／尚未出題」，加上失效的考點碼與沒有 cov 的舊題。補題、補舊題的 cov 時給。', get: async () => prFCov() },
+  { id: 'deep', nm: () => '📘 這個字的深入詳解', ds: '文法、用法、比較與短文全文，和它自己附的練習題。出題要對照深入詳解時給。', get: async () => prFDeep() },
+  { id: 'bankNew', nm: () => '📝 AI 題庫「出新題」提示詞', ds: '和詳解頁回報視窗「⑤ 請 AI 出這個字的題庫」同一份提示詞（只新增、不動舊題）。想用附件而不是貼上文字時給。', get: async () => prFBankPrompt('new') },
+  { id: 'bankUpd', nm: () => '🔄 AI 題庫「增量更新」提示詞', ds: '和回報視窗「⑥ 更新 AI 題庫」同一份提示詞。詳解改過後，舊題保留、答案或考點變了才換新 id 並淘汰。', get: async () => prFBankPrompt('update') },
+  { id: 'qspec', nm: () => '📐 quiz_items.json 的 _spec', ds: 'AI 題庫的欄位說明（id、src、kind、cov、retired 的規則）。第一次請 AI 處理題庫時給。', get: prFQuizSpec },
   { g: '程式（改詳解畫面／功能）', id: 'notes', nm: () => 'notes.js', ds: '詳解頁的畫面與資料處理（顯示哪些區塊、🔊 播放 vplay、🔧 音檔修復、重整提示詞、入庫）。', get: () => prFFetch('notes.js') },
   { id: 'speechmatch', nm: () => 'speechmatch.js', ds: '語音評分的唯一入口（逐字比對、同音字／所有格／縮寫／數字／整點時間的放寬、多候選取最高分）。改評分規則時給；文章練習、測驗口說、單字念讀、單字練習頁都共用它。', get: () => prFFetch('speechmatch.js') },
   { id: 'homophones', nm: () => 'homophones.js', ds: '同音不同字清單（念出來一樣就判對）。新增同音字只改這個檔案。', get: () => prFFetch('homophones.js') },
@@ -378,6 +395,10 @@ const PR_FILES = [
   { id: 'css', nm: () => 'style.css', ds: '詳解頁樣式（按鈕大小、顏色條、行距）。', get: () => prFFetch('style.css') },
   { id: 'aspeech', nm: () => 'auto-speech.py', ds: '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音、voices-log.json 的文字紀錄）。改音檔相關時給。', get: () => prFFetch('auto-speech.py') },
   { id: 'daily', nm: () => 'daily.js', ds: '主程式（存檔 S、頁面切換、讀取 daily.json）。改到頁面流程或資料結構時給。', get: () => prFFetch('daily.js') },
+  { g: '程式（改測驗／AI 題庫）', id: 'quizjs', nm: () => 'quiz.js', ds: '綜合測驗＋單字小測驗：題目來源（電腦題／AI 題／深入詳解題）、題庫來源選擇、考點 cov 計算、給 AI 的出題提示詞。', get: () => prFFetch('quiz.js') },
+  { id: 'quizart', nm: () => 'quizart.js', ds: '綜合測驗的出題與顯示（quiz.js 的輔助）。', get: () => prFFetch('quizart.js') },
+  { id: 'deepjs', nm: () => 'deep.js', ds: '深入詳解頁與資料（word_deep.json）；提供深入詳解練習題給題庫使用。', get: () => prFFetch('deep.js') },
+  { id: 'jsonmerge', nm: () => 'json_merge.py', ds: '合併 AI 回傳的檔案：「綜合測驗題」會驗證 cov、retired、字庫 w0d1。改驗證規則時給。', get: () => prFFetch('json_merge.py') },
 ];
 async function prFilesDl(id, btn) {
   const F = PR_FILES.find(f => f.id === id); if (!F) return;
@@ -404,7 +425,7 @@ function prFilesPanel() { // 詳解頁底部補上「📦 資料」面板（整�
   el.innerHTML = `<details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><summary class="cursor-pointer select-none list-none px-4 py-3 text-sm font-bold">📦 資料 <span class="font-normal text-slate-500">· 要修改「${esc(D.e.text)}」的詳解，要給 AI 哪些檔案</span></summary><div class="px-4 pb-4">
     <p class="text-xs text-slate-500 leading-relaxed">依要改的東西挑著下載，當附件給 AI（可一次附多個）。<b>完整的 daily.json 太大，不用整份給</b>，用上面的「這個字的資料」；字有多種發音／詞性時加上「同字的所有資料」。</p>
     ${rows}
-    <p class="text-xs text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">AI 回傳的 JSON 存成 w{週}d{天}_extra.json，用電腦上的 json_merge.py 合併進 daily.json，再執行 Scan總表與音檔.py 並重新上傳（這兩支在電腦資料夾裡，網頁讀不到，需要時自己從資料夾給）。</p></div></details>`;
+    <p class="text-xs text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">AI 回傳的 JSON 存成 w{週}d{天}_extra.json，用電腦上的 json_merge.py 合併進 daily.json，再執行 Scan總表與音檔.py 並重新上傳（這兩支在電腦資料夾裡，網頁讀不到，需要時自己從資料夾給）。AI 題庫則是存成 w{週}d{天}_quiz.json，用 json_merge.py 選「綜合測驗題」合併。</p></div></details>`;
   main.appendChild(el);
 }
 (function () {
