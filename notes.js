@@ -2529,10 +2529,10 @@ function exDone(r) {
 const exPending = (text, blk, key) => exList().filter(r => r.block === blk && dnKey(r.text) === dnKey(text) && exSame(r.key, key) && !exDone(r));
 
 /* ---------- 詳解頁：用法底下的追加句、待辦提示、「＋ 例句」 ---------- */
-const exRecTxt = r => r.mode === 'manual' ? `手動「${esc(String(r.en).slice(0, 40))}」` : `AI 新增 ${r.n} ${r.block === 'newcol' ? '個搭配' : '句'}`;
+const exRecTxt = r => r.mode === 'manual' ? `手動「${esc(String(r.en).slice(0, 40))}」` : `AI 新增 ${r.n} ${r.block === 'newcol' ? '個搭配' : '句'}${r.note ? '（' + esc(String(r.note).slice(0, 30)) + '）' : ''}`;
 function exPendHtml(text, blk, key, ml) {
   const rs = exPending(text, blk, key); if (!rs.length) return '';
-  return `<div class="mt-1 text-[0.6875rem] text-amber-700 dark:text-amber-300${ml ? ' ' + ml : ''}">⏳ 待處理（到維護區複製提示詞給 AI）：${rs.map(r => `${exRecTxt(r)}<button onclick="exDel('${r.id}')" class="ml-1 text-slate-400 hover:text-rose-600" title="取消這一筆">✕</button>`).join('、')}</div>`;
+  return `<div class="mt-1 text-[0.6875rem] text-amber-700 dark:text-amber-300${ml ? ' ' + ml : ''}">⏳ 待處理（到維護區複製提示詞給 AI；不要的可以按「刪除」）：${rs.map(r => `<div class="flex items-start gap-1.5 mt-0.5"><span class="break-words">• ${exRecTxt(r)}</span><button onclick="exDel('${r.id}')" class="shrink-0 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600 text-[0.6875rem] text-slate-500 hover:text-rose-600 hover:border-rose-400" title="刪除這一筆待辦">🗑 刪除</button></div>`).join('')}</div>`;
 }
 const exPlusHtml = (blk, i, ml) => `<div class="mt-1${ml ? ' ' + ml : ''}"><button onclick="exOpen('${blk}',${i == null ? 'null' : i})" class="${dnSm} !px-2 !py-0.5" title="新增例句：手動輸入一句，或請 AI 新增">＋ 例句</button></div>`;
 function exRows(xs, e, blk, i, o) { // 只顯示用法底下已追加的句子（沒有「＋」）：常用搭配的「＋」統一放在例句區塊最後面
@@ -2564,6 +2564,7 @@ function exOpen(blk, i) {
     <textarea id="ex-in" rows="${NC ? 1 : 2}" class="${dnInp} mt-1" placeholder="${NC ? '例如：apply a surcharge' : '例如：The surcharge applies to all late orders.'}"></textarea>
     <button onclick="exAddManual()" class="${btn} ${dnPri} w-full mt-2">${NC ? '加入待辦（由 AI 檢查、補中文與例句）' : '加入待辦（由 AI 檢查並補中文）'}</button>
     <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><label class="block text-sm font-semibold" for="ex-n">或請 AI 新增</label>
+      <textarea id="ex-note" rows="2" maxlength="300" class="${dnInp} mt-1" placeholder="${esc(NC ? '（選填）用中文告訴 AI 想要什麼樣的搭配，例如：和採購、報價有關的搭配' : '（選填）用中文告訴 AI 你想要什麼，例如：請寫一句可以取代 ' + (key.w || key.phrase || DN.exDraft.text) + ' 的同義說法的例句')}"></textarea>
       <div class="flex items-center gap-2 mt-1"><select id="ex-n" class="${dnInp} !w-auto">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option value="${n}">${n} ${NC ? '個' : '句'}</option>`).join('')}</select><button onclick="exAddAI()" class="${btn} ${dnLine} flex-1">請 AI 新增 → 加入待辦</button></div></div>
     <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">這些只會先放進維護區（📌 入庫彙整／🆕 新單字）的「➕ 例句追加」待辦。複製提示詞給 AI、把回傳的 JSON 用 json_merge.py 合併後，${NC ? '新搭配才會顯示（含中文與例句）。' : '句子才會顯示（含中文翻譯）。'}</p></div>`);
   setTimeout(() => { const t = document.getElementById('ex-in'); if (t) t.focus(); }, 60);
@@ -2587,9 +2588,10 @@ function exAddManual() {
 function exAddAI() {
   if (!DN.exDraft) return;
   const n = Math.max(1, Math.min(20, parseInt((document.getElementById('ex-n') || {}).value) || 1));
-  exPush({ mode: 'ai', n }); dnToast(`已加入待辦：請 AI 新增 ${n} ${DN.exDraft.block === 'newcol' ? '個搭配' : '句'}`);
+  const note = String((document.getElementById('ex-note') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  exPush(note ? { mode: 'ai', n, note } : { mode: 'ai', n }); dnToast(`已加入待辦：請 AI 新增 ${n} ${DN.exDraft.block === 'newcol' ? '個搭配' : '句'}`);
 }
-function exDel(id) { EXL = exList().filter(r => r.id !== id); exSave(); render(); }
+function exDel(id) { EXL = exList().filter(r => r.id !== id); exSave(); dnToast('已刪除這一筆待辦'); render(); }
 function exClearDone() { const n = exList().filter(exDone).length; if (!n) return; EXL = exList().filter(r => !exDone(r)); exSave(); dnToast(`已移除 ${n} 筆已完成`); render(); }
 
 /* ---------- 維護區：待辦分組（依詳解所在那一篇）與提示詞 ---------- */
@@ -2621,10 +2623,10 @@ function exPrompt(g, rng) {
     return `${i + 1}. text="${it.text}"｜type=${e.type || (/\s/.test(it.text) ? 'phrase' : 'word')}${head ? `｜本字：${head}` : ''}\n` + it.us.map(u => {
       const cfg = EX_BLK[u.blk], kj = JSON.stringify(Object.assign({ block: u.blk }, u.key));
       if (cfg.add) { // 新增搭配：AI 要補 phrase／zh／（單字才要）ipa／例句
-        const ml = u.recs.map(r => r.mode === 'manual' ? `      【手動輸入搭配】[id=${r.id}]："${r.en}"` : `      【請 AI 新增 ${r.n} 個搭配】[id=${r.id}]`), nA = u.recs.filter(r => r.mode === 'ai').reduce((s, r) => s + (r.n || 0), 0);
+        const ml = u.recs.map(r => r.mode === 'manual' ? `      【手動輸入搭配】[id=${r.id}]："${r.en}"` : `      【請 AI 新增 ${r.n} 個搭配】[id=${r.id}]${r.note ? `｜使用者的要求：「${r.note}」` : ''}`), nA = u.recs.filter(r => r.mode === 'ai').reduce((s, r) => s + (r.n || 0), 0);
         return `   ▸ 常用搭配（新增，block 固定為 "newcol"）\n      現有搭配（不要重複）：${u.ens.length ? u.ens.join(' ／ ') : '（無）'}\n${ml.join('\n')}${nA ? `\n      → AI 新增合計 ${nA} 個搭配` : ''}`;
       }
-      const lines = u.recs.map(r => r.mode === 'manual' ? `      【手動輸入】[id=${r.id}]："${r.en}"` : `      【請 AI 新增 ${r.n} 句】[id=${r.id}]`);
+      const lines = u.recs.map(r => r.mode === 'manual' ? `      【手動輸入】[id=${r.id}]："${r.en}"` : `      【請 AI 新增 ${r.n} 句】[id=${r.id}]${r.note ? `｜使用者的要求：「${r.note}」` : ''}`);
       const nAi = u.recs.filter(r => r.mode === 'ai').reduce((s, r) => s + (r.n || 0), 0);
       return `   ▸ ${cfg.name}${cfg.direct ? '區塊（新句子直接接在這個區塊最後面）' : '用法'}：${kj}\n      現有句子（不要重複）：${u.ens.length ? u.ens.join(' ／ ') : '（無）'}\n${lines.join('\n')}${nAi ? `\n      → AI 新增合計 ${nAi} 句` : ''}`;
     }).join('\n');
@@ -2640,6 +2642,7 @@ function exPrompt(g, rng) {
     '- 每句例句必須「真的用到那個用法」：詞性例句要用該詞性、多義例句要用該意思、搭配例句要用該搭配、屈折變化／相關字／近義片語的例句要用該字或片語本身。',
     '- 【手動輸入】是使用者自己打的句子（可能是語音輸入，會有錯字）。請檢查英文：拼字、文法、自然度、是否真的用到該用法。大致正確就保留原句（不要為了風格改寫）；有錯就改成正確的一句放進 examples；完全不通或與該用法無關，就不要放進 examples，ex_done 填 unclear。每一句都要補上繁體中文翻譯 zh。',
     '- 【請 AI 新增 N 句】：寫剛好 N 句新的例句，彼此情境不同（會議、郵件、出差、訂單…），不要和「現有句子」或這次其他句子重複。沒有數量上限，使用者要幾句就寫幾句。',
+    '- 【使用者的要求：「…」】是使用者用中文寫的額外要求，請照它來寫那一筆的句子或搭配，優先於上面「一定要用到該用法」的規則。例如要求「寫一句可以取代 X 的同義說法的例句」，就用意思相同的其他字或說法造句（不是再用 X），並讓句意清楚對應 X 的意思；要求某個情境、語氣或句型，就照做。數量仍是 N 句（個）；要求看不懂或做不到時，ex_done 填 unclear。',
     '- 同一個用法同時有手動輸入與 AI 新增時，全部放進同一個 example_add 物件的 examples 陣列（手動輸入的在前）。',
     '- 英文句子重複的，程式合併時會自動略過；請盡量不要重複。',
     '- 【手動輸入搭配】是使用者自己打的搭配（可能有錯字）：檢查拼字與是否是自然、多益常見的搭配；大致正確就保留原樣，有錯就改成正確的說法；完全不是搭配或不通，就不要放進 collocation_add，ex_done 填 unclear。【請 AI 新增 N 個搭配】：寫剛好 N 個多益常見、商務情境的新搭配，不要和「現有搭配」重複，也不要自己湊數（真的沒有合適的就少寫，ex_done 填 covered）。',
@@ -2673,7 +2676,7 @@ function exDownload(qid) {
 function exSec() { // 掛在「入庫彙整」頁與「新單字」頁
   const gs = exGroups(), lost = exLost(), done = exList().filter(exDone), n = exList().length - done.length - lost.length;
   if (!gs.length && !lost.length && !done.length) return '';
-  const recHtml = r => `<div class="flex items-start gap-1.5 text-xs"><span class="shrink-0">${r.mode === 'manual' ? '✍' : '🤖'}</span><span class="break-words">${r.mode === 'manual' ? `手動輸入：${esc(r.en)}` : `請 AI 新增 ${r.n} ${r.block === 'newcol' ? '個搭配' : '句'}`}</span><button onclick="exDel('${r.id}')" class="text-slate-400 hover:text-rose-600 shrink-0" title="取消這一筆">✕</button></div>`;
+  const recHtml = r => `<div class="flex items-start gap-1.5 text-xs"><span class="shrink-0">${r.mode === 'manual' ? '✍' : '🤖'}</span><span class="break-words">${r.mode === 'manual' ? `手動輸入：${esc(r.en)}` : `請 AI 新增 ${r.n} ${r.block === 'newcol' ? '個搭配' : '句'}${r.note ? '：' + esc(r.note) : ''}`}</span><button onclick="exDel('${r.id}')" class="shrink-0 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600 text-[0.6875rem] text-slate-500 hover:text-rose-600 hover:border-rose-400" title="刪除這一筆待辦">🗑 刪除</button></div>`;
   let h = `<section class="${card} p-4 mb-4"><h3 class="font-bold text-sm">➕ 例句追加 <span class="text-xs font-normal text-slate-400">${n}</span></h3>
     <p class="text-xs text-slate-500 mt-1 leading-relaxed">在詳解頁各用法後面按「＋ 例句」加進來的待辦（手動輸入的句子與「請 AI 新增 N 句」）。複製或下載提示詞給 AI：手動輸入的句子由 AI 檢查並補中文翻譯，AI 回傳只追加的 JSON（存成 <code>w?d?_extra.json</code>），用 json_merge.py 合併後，句子就會顯示在該用法底下；英文重複的會自動略過。</p><div class="mt-2">${dnCapCtl()}</div>`;
   gs.forEach(g => {

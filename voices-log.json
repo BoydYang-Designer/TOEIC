@@ -47398,6 +47398,15 @@
    "engine": "azure",
    "date": "2026-11-09 12:53"
   },
+  "audio/daily/vocab/compensate_dx1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "The airline offered us compensation for the canceled flight.",
+   "size": 31872
+  },
   "audio/daily/vocab/compensate_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -47501,6 +47510,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 12:53"
+  },
+  "audio/daily/vocab/compensate_sx2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "The company will reimburse you for your hotel expenses.",
+   "size": 31488
   },
   "audio/daily/vocab/compensation_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -135182,6 +135200,96 @@
    "engine": "azure",
    "date": "2026-11-21 22:02"
   },
+  "audio/daily/vocab/make-up-for_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "Women make up half of the staff in our office.",
+   "size": 26496
+  },
+  "audio/daily/vocab/make-up-for_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "He made up with his coworker after the long argument.",
+   "size": 30528
+  },
+  "audio/daily/vocab/make-up-for_e1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "We worked late to make up for the lost time.",
+   "size": 25536
+  },
+  "audio/daily/vocab/make-up-for_e2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "The store offered a discount to make up for the delay.",
+   "size": 28800
+  },
+  "audio/daily/vocab/make-up-for_e3.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "Strong online sales made up for weak sales in our stores.",
+   "size": 33216
+  },
+  "audio/daily/vocab/make-up-for_e4.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "Her hard work makes up for her lack of experience.",
+   "size": 28224
+  },
+  "audio/daily/vocab/make-up-for_e5.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "We hired two temporary workers to make up for the shortage.",
+   "size": 32832
+  },
+  "audio/daily/vocab/make-up-for_en.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "to do something good to balance something bad, lost or missing",
+   "size": 37824
+  },
+  "audio/daily/vocab/make-up-for_sx1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "The bonus will compensate for the extra hours you worked.",
+   "size": 31488
+  },
+  "audio/daily/vocab/make-up-for_sx2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "Higher prices helped offset the rise in shipping costs.",
+   "size": 32064
+  },
   "audio/daily/vocab/make-your-presence-felt_cf1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -180351,13 +180459,10 @@
    "size": 57408
   },
   "audio/daily/vocab/refund_dx2x2.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-21 13:09",
    "text": "Vendors must pay a nonrefundable booth deposit to reserve space at the trade show.",
-   "size": 50880
+   "size": 94259,
+   "engine": "manual",
+   "date": "2026-12-21 14:42"
   },
   "audio/daily/vocab/refund_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -207513,6 +207618,15 @@
    "text": "The elevator problem trapped several visitors for twenty minutes.",
    "size": 34368
   },
+  "audio/daily/vocab/strand_sx1x1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "The hotel offered free meals to trapped guests during the snowstorm.",
+   "size": 35904
+  },
   "audio/daily/vocab/strand_sx2.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -217774,10 +217888,14 @@
    "size": 38208
   },
   "audio/daily/vocab/the-company-will-absorb-the-daily-fee-ch-1add60.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "mark": 1797835408860,
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 17:35"
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "The company will absorb the daily fee charged at that lot, although employees who park elsewhere will not be reimbursed.",
+   "size": 58368
   },
   "audio/daily/vocab/the-company-will-expand-its-sales-team.mp3": {
    "voice": "af_heart",
@@ -253514,6 +253632,16 @@
    "engine": "azure",
    "date": "2026-11-06 21:44"
   },
+  "audio/daily/words/balance.mp3": {
+   "voice": "af_kore",
+   "want": "af_jessica",
+   "mark": 1797835208901,
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "balance",
+   "size": 11136
+  },
   "audio/daily/words/balconies.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -270392,6 +270520,16 @@
    "date": "2026-12-21 09:05",
    "text": "deployment",
    "size": 13632
+  },
+  "audio/daily/words/deposit.mp3": {
+   "voice": "af_kore",
+   "want": "af_jessica",
+   "mark": 1797835254195,
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "deposit",
+   "size": 12480
   },
   "audio/daily/words/deposited.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -294014,6 +294152,16 @@
    "engine": "azure",
    "date": "2026-11-25 16:35"
   },
+  "audio/daily/words/installment.mp3": {
+   "voice": "af_alloy",
+   "want": "af_sky",
+   "mark": 1797835196588,
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "installment",
+   "size": 16704
+  },
   "audio/daily/words/installments.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -300799,6 +300947,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 12:53"
+  },
+  "audio/daily/words/make-up-with.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "make up with",
+   "size": 12480
+  },
+  "audio/daily/words/make-up.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 15:27",
+   "text": "make up",
+   "size": 9792
   },
   "audio/daily/words/make-your-presence-felt.mp3": {
    "voice": "af_heart",

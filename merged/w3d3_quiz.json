@@ -1,0 +1,199 @@
+{
+  "a": "w3d3",
+  "quiz_items": [
+    {
+      "id": "w3d3-panel-p-1",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "All three members of the interview ______ asked Mr. Ruiz about his sales experience.",
+      "opts": [
+        "pane",
+        "panel",
+        "parcel",
+        "pedal"
+      ],
+      "ans": 1,
+      "why": "interview panel 是「面試小組」。pane 是窗玻璃、parcel 是包裹、pedal 是踏板，都不合句意。",
+      "cov": [
+        "col:interview panel"
+      ]
+    },
+    {
+      "id": "w3d3-panel-p-2",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The city has hired a ______ of experts to assess the safety of the old bridge.",
+      "opts": [
+        "panel",
+        "pane",
+        "piece",
+        "sheet"
+      ],
+      "ans": 0,
+      "why": "a panel of experts 是「專家小組」。pane、piece、sheet 用來指物品的片、塊或張，不能用來指一群專家。",
+      "cov": [
+        "col:panel of experts"
+      ]
+    },
+    {
+      "id": "w3d3-panel-p-3",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "After lunch, there will be a panel ______ on remote work, followed by questions from the audience.",
+      "opts": [
+        "quarrel",
+        "gossip",
+        "discussion",
+        "chatter"
+      ],
+      "ans": 2,
+      "why": "panel discussion 是「座談會」。quarrel（爭吵）、gossip（八卦）、chatter（閒聊）不會和 panel 組成會議活動的名稱。",
+      "cov": [
+        "col:panel discussion"
+      ]
+    },
+    {
+      "id": "w3d3-panel-p-4",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "A warning light on the control ______ shows that the copier is overheating.",
+      "opts": [
+        "committee",
+        "panelist",
+        "council",
+        "panel"
+      ],
+      "ans": 3,
+      "why": "control panel 是機器上的「控制面板」。committee、council 是委員會或議會，panelist 是小組成員，都不是機器的部位。",
+      "cov": [
+        "col:control panel"
+      ]
+    },
+    {
+      "id": "w3d3-panel-n-1",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "note",
+      "kind": "重點",
+      "stem": "A ______ of five specialists will review all the grant applications this month.",
+      "opts": [
+        "panel",
+        "committee",
+        "pane",
+        "commitment"
+      ],
+      "ans": [
+        0,
+        1
+      ],
+      "why": "panel 常指為特定任務組成的小組，committee 是較正式、通常較長期的委員會，本句兩者都成立。pane 是窗玻璃，commitment 是承諾，不能指一群人。",
+      "cov": [
+        "sim:committee"
+      ]
+    },
+    {
+      "id": "w3d3-panel-n-2",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "note",
+      "kind": "重點",
+      "stem": "One ______ was delayed at the airport, so the moderator began with the other three speakers.",
+      "opts": [
+        "paneling",
+        "panelist",
+        "panel",
+        "paneled"
+      ],
+      "ans": 1,
+      "why": "這裡指一位座談來賓，要用表示人的名詞 panelist。panel 是整個小組，paneling 是鑲板，paneled 是形容詞。",
+      "cov": [
+        "der:panelist"
+      ]
+    },
+    {
+      "id": "w3d3-panel-n-3",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The ______ took two hours to agree on which design should receive the award.",
+      "opts": [
+        "pane",
+        "paneling",
+        "panel",
+        "panelist"
+      ],
+      "ans": 2,
+      "why": "要一起達成共識的是「評審團」panel。pane、paneling 是物品，單數的 panelist 只是一個人，不會和自己達成共識。",
+      "cov": [
+        "sn:n:小組 評審團"
+      ]
+    },
+    {
+      "id": "w3d3-panel-n-4",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Technicians will replace the cracked solar ______ on the warehouse roof tomorrow.",
+      "opts": [
+        "panelist",
+        "committee",
+        "jury",
+        "panel"
+      ],
+      "ans": 3,
+      "why": "solar panel 是「太陽能板」，此處 panel 指板片。panelist、committee、jury 都是指人或團體。",
+      "cov": [
+        "sn:n:面板 板片"
+      ]
+    },
+    {
+      "id": "w3d3-panel-n-5",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Your second interview will be with ______, so be prepared for questions from several managers at once.",
+      "opts": [
+        "a panel",
+        "a panelist",
+        "a control panel",
+        "a solar panel"
+      ],
+      "ans": 0,
+      "why": "面試通知中的 a panel 指多人組成的面試小組。a panelist 只是一位成員，control panel 和 solar panel 是物品。",
+      "cov": [
+        "note:main"
+      ]
+    },
+    {
+      "id": "w3d3-panel-g-1",
+      "a": "w3d3",
+      "w": "panel",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "Each finalist will be interviewed by a panel of ______.",
+      "opts": [
+        "department head",
+        "a department head",
+        "department heads",
+        "every department head"
+      ],
+      "ans": 2,
+      "why": "a panel of 後面接複數名詞，所以用 department heads；其他選項都是單數。",
+      "cov": [
+        "gn:a panel of"
+      ]
+    }
+  ],
+  "skipped": []
+}
