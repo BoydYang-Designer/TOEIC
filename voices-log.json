@@ -179302,6 +179302,24 @@
    "engine": "azure",
    "date": "2026-10-12 20:17"
   },
+  "audio/daily/vocab/refund_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:38",
+   "text": "Please check whether the booking fee is refundable.",
+   "size": 28032
+  },
+  "audio/daily/vocab/refund_dx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:38",
+   "text": "The nonrefundable ticket cannot be changed after purchase.",
+   "size": 35520
+  },
   "audio/daily/vocab/refund_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -179381,6 +179399,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 20:17"
+  },
+  "audio/daily/vocab/refund_pe1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:38",
+   "text": "money that is paid back to a customer",
+   "size": 23040
+  },
+  "audio/daily/vocab/refund_pe2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:38",
+   "text": "to pay money back to someone",
+   "size": 18048
   },
   "audio/daily/vocab/refund_sx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
