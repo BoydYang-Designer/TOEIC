@@ -89,9 +89,9 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 ID_RE = re.compile(r'^d([1-7])-(\d{3})-([emh])$')
 # 單字分類副檔：vt…_tags.json，也接受 vt…_tags(1).json、_tags (1).json、_tags_2.json、_tags-2.json、_tags.json(1)、_tags.json_2
 TAGS_RE = re.compile(r'_tags(?:[\s_-]*\(?\d+\)?)?\.json(?:[\s_-]*\(?\d+\)?)?$', re.I)
-# 副檔結尾：_quiz／_deep／_explain 後面可以接瀏覽器重複下載時自動加的 (1)、 (2)、-1、_2（例如 w1d1_quiz (1).json），規則同 TAGS_RE
+# 副檔結尾：_quiz／_deep／_explain 後面可以接任意備註：瀏覽器重複下載加的 (1)、-1、_2，或自己加的字（例如 w1d1_quiz (1).json、w1d1_quiz_revolutionary.json）；_quizzes.json 這種不算
 def _suffix_re(kind):
-    return re.compile(r'_' + kind + r'(?:[\s_-]*\(?\d+\)?)?\.json(?:[\s_-]*\(?\d+\)?)?$', re.I)
+    return re.compile(r'_' + kind + r'(?:[\s_\-(][^\\/]*?)?\.json$', re.I)
 QUIZ_RE, DEEP_RE, EXPLAIN_RE = _suffix_re('quiz'), _suffix_re('deep'), _suffix_re('explain')
 
 
