@@ -135,10 +135,13 @@
    "date": "2026-12-03 08:51"
   },
   "audio/daily/vocab/a-paper-map-may-prove-handy-if-your-navi-c59639.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 17:36"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "A paper map may prove handy if your navigation app loses its signal.",
+   "size": 42624
   },
   "audio/daily/vocab/a-refund-returns-all-your-money-but-a-re-af0fc1.mp3": {
    "voice": "af_heart",
@@ -154,6 +157,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-30 11:04"
+  },
+  "audio/daily/vocab/a-vacancy-is-now-available-in-our-intern-3ee9fd.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "A vacancy is now available in our international sales department.",
+   "size": 41088
   },
   "audio/daily/vocab/a-visiting-repairperson-must-always-have-8d7824.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -8697,17 +8709,59 @@
    "engine": "azure",
    "date": "2026-11-09 11:01"
   },
-  "audio/daily/vocab/allocate_cf1.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+  "audio/daily/vocab/allocate_c1.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 14:56"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "The board agreed to allocate funds for a new training center.",
+   "size": 32064
+  },
+  "audio/daily/vocab/allocate_c2.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "We need to allocate resources more carefully this quarter.",
+   "size": 32256
+  },
+  "audio/daily/vocab/allocate_c3.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "Please allocate time each week to update the project report.",
+   "size": 34368
+  },
+  "audio/daily/vocab/allocate_c4.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "Part of the budget was allocated to marketing.",
+   "size": 26688
+  },
+  "audio/daily/vocab/allocate_cf1.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "The manager will assign two engineers to the new project.",
+   "size": 31104
   },
   "audio/daily/vocab/allocate_cf2.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 14:56"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "Staff will distribute the brochures to visitors at the entrance.",
+   "size": 33792
   },
   "audio/daily/vocab/allocate_cf3.mp3": {
    "voice": "af_heart",
@@ -8736,41 +8790,131 @@
    "text": "We may need to reallocate some funds to the marketing team.",
    "size": 31680
   },
-  "audio/daily/vocab/allocate_en.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+  "audio/daily/vocab/allocate_e1.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 15:22"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "The finance department will allocate money to each team.",
+   "size": 35904
+  },
+  "audio/daily/vocab/allocate_e2.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "How should we allocate the remaining budget this year?",
+   "size": 31488
+  },
+  "audio/daily/vocab/allocate_e3.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "Each new employee is allocated a desk and a laptop.",
+   "size": 36480
+  },
+  "audio/daily/vocab/allocate_e4.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "The company allocated extra space in the warehouse for the new stock.",
+   "size": 40320
+  },
+  "audio/daily/vocab/allocate_en.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "to give a part of money, time, or resources to a certain person or use",
+   "size": 40320
   },
   "audio/daily/vocab/allocate_fx1.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-15 11:38"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "The finance team allocates a fixed amount to each department monthly.",
+   "size": 38592
   },
   "audio/daily/vocab/allocate_fx2.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-15 11:38"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "We allocated three engineers to the portal project last week.",
+   "size": 35712
   },
   "audio/daily/vocab/allocate_fx3.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-15 11:38"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "Allocating enough time for testing will prevent delays later.",
+   "size": 34752
   },
   "audio/daily/vocab/allocate_fx4.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-15 11:38"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "The allocation of seats for the workshop will be announced Monday.",
+   "size": 33792
   },
   "audio/daily/vocab/allocate_fx5.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-15 11:38"
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "Department heads must submit their budget allocations before the end of October.",
+   "size": 44928
+  },
+  "audio/daily/vocab/allocate_mx1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "The allocation of funds will be decided on Friday.",
+   "size": 30720
+  },
+  "audio/daily/vocab/allocate_mx2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "Our budget for advertising is quite limited this year.",
+   "size": 30720
+  },
+  "audio/daily/vocab/allocate_mx3.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "Staff time is our most valuable resource.",
+   "size": 26688
+  },
+  "audio/daily/vocab/allocate_mx4.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:11",
+   "text": "The manager assigned two engineers to the new project.",
+   "size": 30144
   },
   "audio/daily/vocab/allowance_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -248316,6 +248460,60 @@
    "engine": "azure",
    "date": "2026-11-19 21:52"
   },
+  "audio/daily/words/allocate-funds.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "allocate funds",
+   "size": 13632
+  },
+  "audio/daily/words/allocate-resources.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "allocate resources",
+   "size": 16128
+  },
+  "audio/daily/words/allocate-time.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "allocate time",
+   "size": 17088
+  },
+  "audio/daily/words/allocate.mp3": {
+   "voice": "af_bella",
+   "want": "af_bella",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "allocate",
+   "size": 13440
+  },
+  "audio/daily/words/allocated.mp3": {
+   "voice": "af_bella",
+   "want": "af_bella",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "allocated",
+   "size": 14208
+  },
+  "audio/daily/words/allocates.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "allocates",
+   "size": 11712
+  },
   "audio/daily/words/allow.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -253977,6 +254175,15 @@
    "date": "2026-12-08 14:35",
    "text": "be all about",
    "size": 14016
+  },
+  "audio/daily/words/be-allocated-to.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 14:10",
+   "text": "be allocated to",
+   "size": 19584
   },
   "audio/daily/words/be-amazed-at.mp3": {
    "voice": "af_heart",
