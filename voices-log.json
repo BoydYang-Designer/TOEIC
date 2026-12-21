@@ -6734,6 +6734,42 @@
    "engine": "azure",
    "date": "2026-11-09 11:03"
   },
+  "audio/daily/vocab/against_c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:00",
+   "text": "Please check the invoice against the delivery note.",
+   "size": 28032
+  },
+  "audio/daily/vocab/against_c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:00",
+   "text": "We compare our sales against last year's results.",
+   "size": 28416
+  },
+  "audio/daily/vocab/against_c3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:00",
+   "text": "The new system protects against unauthorized access.",
+   "size": 33024
+  },
+  "audio/daily/vocab/against_c4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:00",
+   "text": "Sharing your password is against company policy.",
+   "size": 30144
+  },
   "audio/daily/vocab/against_c5.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -6742,28 +6778,139 @@
    "date": "2026-11-26 10:55"
   },
   "audio/daily/vocab/against_cf1.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "af_heart",
+   "want": "af_heart",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 14:53"
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Most managers voted for the new budget, but two voted against it.",
+   "size": 39360
   },
   "audio/daily/vocab/against_cf2.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "af_heart",
+   "want": "af_heart",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 14:53"
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "We compared our prices with those of two other suppliers.",
+   "size": 33216
   },
   "audio/daily/vocab/against_cf3.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "af_heart",
+   "want": "af_heart",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 14:53"
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "The chart shows this year's costs versus last year's budget.",
+   "size": 35136
+  },
+  "audio/daily/vocab/against_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "The staff weighed each box against the amount on the order.",
+   "size": 30144
+  },
+  "audio/daily/vocab/against_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Two managers voted against the plan to move the office.",
+   "size": 34368
+  },
+  "audio/daily/vocab/against_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Please measure your results against the goals we set.",
+   "size": 28800
+  },
+  "audio/daily/vocab/against_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Please do not lean the boxes against the wall.",
+   "size": 26880
   },
   "audio/daily/vocab/against_en.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "af_heart",
+   "want": "af_heart",
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-12 15:22"
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "next to something to compare it, or not in agreement with it",
+   "size": 32448
+  },
+  "audio/daily/vocab/against_mx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Please check the numbers before you send the report.",
+   "size": 28416
+  },
+  "audio/daily/vocab/against_mx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "We compared prices from three different suppliers.",
+   "size": 28992
+  },
+  "audio/daily/vocab/against_mx3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "This cover will protect the machine from dust.",
+   "size": 25536
+  },
+  "audio/daily/vocab/against_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "The auditor compared each entry against the bank statement.",
+   "size": 32832
+  },
+  "audio/daily/vocab/against_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Most staff were against the plan to cut lunch breaks.",
+   "size": 29568
+  },
+  "audio/daily/vocab/against_s3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Using personal e-mail for client data is against our security rules.",
+   "size": 42816
+  },
+  "audio/daily/vocab/against_s4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 12:02",
+   "text": "Employees should insure the equipment against theft and fire.",
+   "size": 33408
   },
   "audio/daily/vocab/against_se1.mp3": {
    "voice": "af_heart",
