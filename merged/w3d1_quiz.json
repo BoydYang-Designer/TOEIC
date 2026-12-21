@@ -1,0 +1,182 @@
+{
+  "a": "w3d1",
+  "quiz_items": [
+    {
+      "id": "w3d1-faulty-p-1",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Safety inspectors instructed the warehouse crew to label and isolate all ______ equipment until technicians arrive.",
+      "opts": [
+        "faulty",
+        "mistaken",
+        "guilty",
+        "unaware"
+      ],
+      "ans": 0,
+      "why": "表示「有問題／故障的設備」的固定搭配是 faulty equipment；mistaken、guilty 與 unaware 皆用來形容人或其判斷，不能修飾設備。",
+      "cov": [
+        "col:faulty equipment"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-p-2",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The electrician determined that the flickering lights in the storage area were caused by faulty ______.",
+      "opts": [
+        "wiring",
+        "staffing",
+        "pricing",
+        "seating"
+      ],
+      "ans": 0,
+      "why": "faulty wiring 是固定搭配，指「有問題的電線配置」，符合電工檢查燈光閃爍的情境；staffing（人員配置）、pricing（定價）與 seating（座位安排）皆不符句意。",
+      "cov": [
+        "col:faulty wiring"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-p-3",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Because the scanner is still under warranty, the service center will install a replacement for the ______ part free of charge.",
+      "opts": [
+        "faulty",
+        "false",
+        "faint",
+        "fond"
+      ],
+      "ans": 0,
+      "why": "faulty part 為固定搭配，表示「有缺陷／故障的零件」；false 指「虛假的」，faint 指「微弱的」，fond 指「喜愛的」，皆無法與 part 構成此語意。",
+      "cov": [
+        "col:faulty part"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-p-4",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Under our store policy, shoppers must present their original receipt when bringing back a ______ product.",
+      "opts": [
+        "faulty",
+        "vacant",
+        "fluent",
+        "narrow"
+      ],
+      "ans": 0,
+      "why": "faulty product 是常見商業搭配，指「有瑕疵的產品」；vacant（空缺的）、fluent（流利的）與 narrow（狹窄的）皆不符合退貨情境與搭配用法。",
+      "cov": [
+        "col:faulty product"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-n-1",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Facilities staff closed the side entrance after a delivery cart hit the door frame and left a ______ glass panel.",
+      "opts": [
+        "broken",
+        "faulty",
+        "defective",
+        "flawless"
+      ],
+      "ans": 0,
+      "why": "被推車撞擊而破損的玻璃應使用 broken（破掉的、壞掉的）；faulty 與 defective 強調設備或產品本身有故障或製造缺陷，flawless 則是「完美無瑕的」，與句意相反。",
+      "cov": [
+        "cf:broken"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-n-2",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The quality assurance team praised the supplier because every unit in the test batch was ______ and passed all safety checks.",
+      "opts": [
+        "flawless",
+        "faulty",
+        "defective",
+        "broken"
+      ],
+      "ans": 0,
+      "why": "句意指出品保團隊稱讚供應商且每台產品都通過安全檢查，故選與 faulty 相反的 flawless（完美無瑕的）；faulty、defective 與 broken 皆表有缺陷或損壞，與語意矛盾。",
+      "cov": [
+        "cf:flawless"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-n-3",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "note",
+      "kind": "重點",
+      "stem": "After reviewing the shipping logs, the logistics manager admitted that the missed delivery deadline was the carrier's ______.",
+      "opts": [
+        "fault",
+        "faulty",
+        "faultless",
+        "faultier"
+      ],
+      "ans": 0,
+      "why": "所有格 the carrier's 後方必須接名詞，表示「貨運公司的過失」，故選 fault；faulty、faultless 與 faultier 皆為形容詞，不符合此處文法結構。",
+      "cov": [
+        "der:fault"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-n-4",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Despite the tight schedule, the catering team delivered ______ service throughout the three-day conference, earning top ratings from guests.",
+      "opts": [
+        "faultless",
+        "fault",
+        "faulty",
+        "faults"
+      ],
+      "ans": 0,
+      "why": "空格位於名詞 service 前方，需要正向形容詞修飾「毫無缺點的服務」以呼應高評價，故選 faultless；fault 與 faults 為名詞，faulty 則為負面意思「有故障的」。",
+      "cov": [
+        "der:faultless"
+      ]
+    },
+    {
+      "id": "w3d1-faulty-n-5",
+      "a": "w3d1",
+      "w": "faulty",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The engineer had to shut down the heating unit temporarily after discovering a ______ valve that failed to regulate water flow.",
+      "opts": [
+        "faulty",
+        "careless",
+        "reluctant",
+        "qualified"
+      ],
+      "ans": 0,
+      "why": "faulty 多修飾設備、零件、線路或感應器等硬體，強調本身有缺陷而無法正常運作；careless、reluctant 與 qualified 皆用來形容人（或人的行為），不可修飾閥門。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "w": "faulty",
+      "reason": "考點 cf:defective 跳過：faulty 與 defective 在多益商務、設備與產品情境中高度可互換，難以設計出只容許其中一字且另一字確實錯誤的無爭議選擇題。"
+    }
+  ]
+}
