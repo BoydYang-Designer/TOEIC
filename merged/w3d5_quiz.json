@@ -1,0 +1,138 @@
+{
+  "a": "w3d5",
+  "quiz_items": [
+    {
+      "id": "w3d5-complimentary-p-1",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The hotel provides a ______ breakfast for all registered guests every morning.",
+      "opts": ["complimentary", "complementary", "valuable", "available"],
+      "ans": 0,
+      "why": "「complimentary breakfast」是飯店常見搭配，指「免費早餐」。complementary 是「互補的」，valuable 是「有價值的」，available 是「可取得的」，皆不符此固定用法。",
+      "cov": ["col:complimentary breakfast"]
+    },
+    {
+      "id": "w3d5-complimentary-p-2",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Each guest speaker will receive two ______ tickets to the evening performance.",
+      "opts": ["complimentary", "complementary", "official", "valuable"],
+      "ans": 0,
+      "why": "「complimentary ticket」指「招待券、贈票」。complementary 是互補的，official 是官方的，valuable 是有價值的，皆無法構成此商業常見搭配。",
+      "cov": ["col:complimentary ticket"]
+    },
+    {
+      "id": "w3d5-complimentary-p-3",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Customers who spend over one hundred dollars will receive a ______ gift at the checkout.",
+      "opts": ["complimentary", "complementary", "available", "legitimate"],
+      "ans": 0,
+      "why": "「complimentary gift」指「免費贈品」。complementary 是互補的，available 是可取得的，legitimate 是合法的，皆不符此搭配。",
+      "cov": ["col:complimentary gift"]
+    },
+    {
+      "id": "w3d5-complimentary-p-4",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "We will send every registered participant a ______ copy of the final research report.",
+      "opts": ["complimentary", "complementary", "official", "valuable"],
+      "ans": 0,
+      "why": "「complimentary copy」指「贈閱本」。complementary 是互補的，official 是正式的，valuable 是有價值的，皆非此正式商業搭配。",
+      "cov": ["col:complimentary copy"]
+    },
+    {
+      "id": "w3d5-complimentary-n-1",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Anyone who signs up for a new membership today will receive a ______ carrying case.",
+      "opts": ["complimentary", "complementary", "available", "valuable"],
+      "ans": 0,
+      "why": "此處指「免費贈送的」提袋，應用 complimentary。complementary 拼法極近但意思是「互補的」，放進句子語意不通；available 與 valuable 亦不符「免費贈品」用法。",
+      "cov": ["cf:complementary", "gn:a complimentary carrying case", "sn:adj:免費贈送的", "note:main"]
+    },
+    {
+      "id": "w3d5-complimentary-n-2",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The first-class passengers were offered ______ drinks during the flight.",
+      "opts": ["complimentary", "free", "complementary", "valuable"],
+      "ans": 0,
+      "why": "在航空與飯店等正式場合，常用較正式的 complimentary 表示「免費招待」。free 雖意思接近，但語氣較日常；此題考正式用法差異，且 complementary 意思錯誤。",
+      "cov": ["cf:free"]
+    },
+    {
+      "id": "w3d5-complimentary-n-3",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Parking is ______ for all registered conference attendees.",
+      "opts": ["free of charge", "complimentary", "on the house", "complementary"],
+      "ans": 0,
+      "why": "「free of charge」是中性通用說法，適用任何免費服務。complimentary 帶「招待、贈送」語氣，較常用於飯店或活動贈品；on the house 偏口語餐廳用法；complementary 意思錯誤。",
+      "cov": ["sim:free of charge"]
+    },
+    {
+      "id": "w3d5-complimentary-n-4",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Dessert is ______ for every guest at the restaurant tonight.",
+      "opts": ["on the house", "complimentary", "free of charge", "complementary"],
+      "ans": 0,
+      "why": "「on the house」是較口語的說法，多用在餐廳或酒吧表示「店家請客」。complimentary 較正式且用途更廣；此句情境適合口語用法，答案唯一。",
+      "cov": ["sim:on the house"]
+    },
+    {
+      "id": "w3d5-complimentary-n-5",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The client paid the design team a high ______ on their creative presentation.",
+      "opts": ["compliment", "complimentary", "complements", "complementary"],
+      "ans": 0,
+      "why": "空格需要名詞「稱讚」，故用 compliment。complimentary 是形容詞，complements 是動詞或名詞複數但語意不符，complementary 是「互補的」。",
+      "cov": ["der:compliment"]
+    },
+    {
+      "id": "w3d5-complimentary-n-6",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The product reviewer was highly ______ about the new smartphone’s battery life.",
+      "opts": ["complimentary", "complementary", "available", "valuable"],
+      "ans": 0,
+      "why": "主詞是人、後接 about 時，complimentary 表示「讚美的、恭維的」。complementary 是互補的，available 與 valuable 語意皆不符。",
+      "cov": ["sn:adj:讚美的 恭維的"]
+    },
+    {
+      "id": "w3d5-complimentary-g-1",
+      "a": "w3d5",
+      "w": "complimentary",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "Several clients were ______ the clear and professional layout of the proposal.",
+      "opts": ["complimentary about", "complimentary for", "complimentary to", "complimentary with"],
+      "ans": 0,
+      "why": "表示「讚美」時，後面用 about 或 of 接對象。complimentary for / to / with 皆非正確介系詞搭配。",
+      "cov": ["gn:the manager was complimentary about her"]
+    }
+  ],
+  "skipped": []
+}
