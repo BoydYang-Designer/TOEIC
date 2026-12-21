@@ -553,7 +553,8 @@ const qzMk = o => Object.assign({ art: 0, cap: QZ_WORD_CAP, w: '', base: '', ste
 const QZ_PAL = ['bg-indigo-100 border-indigo-500 dark:bg-indigo-950/60', 'bg-amber-100 border-amber-500 dark:bg-amber-950/60', 'bg-emerald-100 border-emerald-500 dark:bg-emerald-950/60', 'bg-rose-100 border-rose-500 dark:bg-rose-950/60', 'bg-sky-100 border-sky-500 dark:bg-sky-950/60'];
 const QZ_OKC = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200', QZ_NGC = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200', QZ_CHIP = 'rounded-lg border px-3 py-2 text-base';
 const qzIsX = q => !!(q && q.mode && q.mode !== 'mc');
-const qzSrcChip = q => q && q.srcA ? `<span class="${dnChip}">來自 ${esc(q.srcA)}</span>` : ''; // 題型總覽：這篇題目不夠、從別篇補的題
+const qzSrcChip = q => (q && qzOrgOf(q) === 'ai' ? `<span class="${dnChip}">🤖 AI 題</span>` : '')
+  + (q && q.srcA ? `<span class="${dnChip}">來自 ${esc(q.srcA)}</span>` : ''); // AI 補寫題標籤；srcA＝題型總覽：這篇題目不夠、從別篇補的題
 const qzNeedMic = () => typeof cur !== 'undefined' && cur.view === 'quiz' && QZ.part === 'word' && QZ.st === 'run' && !!QZ.qs[QZ.i] && ['sv', 'rp'].includes(QZ.qs[QZ.i].mode); // quizart.js 的 qaNeedMic 會問這個：口說題進行中，speak.js 不要把常駐麥克風放掉
 
 function qzSentSrc(e) { // 這筆詳解的所有例句 → [{ en, zh, suf, tg }]；suf＝詳解頁同一套 mp3 後綴，tg＝這句要練的字／片語（提示字用）
