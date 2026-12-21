@@ -1,0 +1,44 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-revolutionary-n-7",
+      "a": "w1d1",
+      "w": "revolutionary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The CEO called the plan ______ because it improved old ideas in a clever way, though it was not completely new.",
+      "opts": [
+        "innovative",
+        "revolutionary",
+        "groundbreaking",
+        "outdated"
+      ],
+      "ans": 0,
+      "why": "改良舊想法、不是全新的，用語氣較溫和的 innovative。revolutionary 和 groundbreaking 都強調全新、徹底，outdated 是「過時的」，與句意不合。",
+      "cov": [
+        "sim:innovative"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionary-n-8",
+      "a": "w1d1",
+      "w": "revolutionary",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The journal published a ______ study that was the first to prove how color affects sales.",
+      "opts": [
+        "groundbreaking",
+        "ordinary",
+        "outdated",
+        "unfinished"
+      ],
+      "ans": 0,
+      "why": "第一個證明某件事的研究，用 groundbreaking（開創性的）形容。ordinary 是普通的、outdated 是過時的、unfinished 是未完成的，與句意矛盾。",
+      "cov": [
+        "sim:groundbreaking"
+      ]
+    }
+  ],
+  "skipped": []
+}

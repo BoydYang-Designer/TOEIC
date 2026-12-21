@@ -1,0 +1,158 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-purchase-order-n-1",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "note",
+      "kind": "重點",
+      "stem": "After the goods arrived, the supplier sent us its ______ asking for payment within 30 days.",
+      "opts": [
+        "invoice",
+        "purchase order",
+        "receipt",
+        "quotation"
+      ],
+      "ans": 0,
+      "why": "賣方寄來請款用 invoice（請款單）。purchase order 是買方寄給賣方；receipt 是付款後的收據；quotation 是下單前的報價單。",
+      "cov": [
+        "cf:invoice"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-n-2",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "note",
+      "kind": "重點",
+      "stem": "After you pay at the counter, you will get a ______ as proof of payment.",
+      "opts": [
+        "receipt",
+        "purchase order",
+        "quotation",
+        "order form"
+      ],
+      "ans": 0,
+      "why": "付款後拿到的證明是 receipt（收據）。purchase order、quotation、order form 都是下單前的文件。",
+      "cov": [
+        "cf:receipt"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-n-3",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Before we decide, please send us a ______ that lists the price for 200 chairs.",
+      "opts": [
+        "quotation",
+        "receipt",
+        "invoice",
+        "purchase order"
+      ],
+      "ans": 0,
+      "why": "還沒決定購買、先要價格，用賣方提供的 quotation（報價單）。receipt 和 invoice 是之後才有的文件；purchase order 是買方決定後才開立。",
+      "cov": [
+        "cf:quotation"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-n-4",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Individual customers at our shop only complete a simple ______; formal numbered documents are for company buyers.",
+      "opts": [
+        "order form",
+        "purchase order",
+        "invoice",
+        "receipt"
+      ],
+      "ans": 0,
+      "why": "一般顧客填的簡單表格是 order form。purchase order 是公司之間有編號的正式文件；invoice 和 receipt 不是由顧客填寫。",
+      "cov": [
+        "sim:order form"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-n-5",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Before buying new laptops, staff must send an internal ______ to their manager for approval.",
+      "opts": [
+        "purchase request",
+        "purchase order",
+        "invoice",
+        "receipt"
+      ],
+      "ans": 0,
+      "why": "公司內部向主管申請購買，用 purchase request。purchase order 是核准後寄給供應商；invoice 和 receipt 不是申請文件。",
+      "cov": [
+        "sim:purchase request"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-g-1",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "Please send ______ to the supplier today.",
+      "opts": [
+        "a PO",
+        "an PO",
+        "a purchase orders",
+        "purchase order"
+      ],
+      "ans": 0,
+      "why": "PO 念成 /piː oʊ/，開頭是子音，所以用 a PO。an PO 冠詞錯；a purchase orders 單複數不一致；purchase order 缺少冠詞。",
+      "cov": [
+        "gn:purchase order"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-p-1",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Please ______ a purchase order to the supplier before the end of the month.",
+      "opts": [
+        "issue",
+        "borrow",
+        "attend",
+        "join"
+      ],
+      "ans": 0,
+      "why": "issue a purchase order 是「開立採購單」。borrow、attend、join 都不能接 a purchase order。",
+      "cov": [
+        "pat:send issue revise a purchase order"
+      ]
+    },
+    {
+      "id": "w1d1-purchase-order-n-6",
+      "a": "w1d1",
+      "w": "purchase order",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Which document should be revised when a buyer wants to change the delivery date and quantity of an order already sent to the supplier?",
+      "opts": [
+        "the purchase order",
+        "the receipt",
+        "the meeting agenda",
+        "the visitor badge"
+      ],
+      "ans": 0,
+      "why": "要改已寄給供應商的訂單內容，就是修改 purchase order。receipt、meeting agenda、visitor badge 都和訂單內容無關。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": []
+}

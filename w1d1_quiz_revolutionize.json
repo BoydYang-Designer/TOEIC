@@ -1,0 +1,196 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-revolutionize-p-1",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Experts say that electric trucks will revolutionize the ______ within ten years.",
+      "opts": [
+        "industry",
+        "industrial",
+        "industrious",
+        "industrially"
+      ],
+      "ans": 0,
+      "why": "revolutionize the industry（徹底改變產業）中，the 後面要接名詞 industry。industrial 和 industrious 是形容詞，industrially 是副詞，都不能當 revolutionize 的受詞。",
+      "cov": [
+        "col:revolutionize the industry"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-p-2",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Video tools have revolutionized the way we ______ with overseas partners.",
+      "opts": [
+        "work",
+        "works",
+        "working",
+        "to work"
+      ],
+      "ans": 0,
+      "why": "the way we work 是固定說法，we 後面接原形動詞 work。works、working、to work 都不符合 the way + 主詞 + 動詞 的結構。",
+      "cov": [
+        "col:revolutionize the way we work"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-1",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Our payment system will ______ over the next few years as customer habits slowly change.",
+      "opts": [
+        "evolve",
+        "revolutionize",
+        "revolve",
+        "revolution"
+      ],
+      "ans": 0,
+      "why": "後面沒有受詞，要用不及物動詞 evolve（逐漸演變）。revolutionize 是及物動詞，需要受詞；revolve 是「繞轉」；revolution 是名詞。",
+      "cov": [
+        "cf:evolve"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-2",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Most of the team's discussion will ______ around the new safety rules.",
+      "opts": [
+        "revolve",
+        "revolutionize",
+        "evolve",
+        "revolution"
+      ],
+      "ans": 0,
+      "why": "revolve around 是「圍繞著…」。revolutionize、evolve 都不能接 around 表示以…為中心；revolution 是名詞。",
+      "cov": [
+        "cf:revolve"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-3",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The new manager wants to ______ our small shop into a national brand.",
+      "opts": [
+        "transform",
+        "revolutionize",
+        "evolve",
+        "revolve"
+      ],
+      "ans": 0,
+      "why": "transform A into B 是「把 A 改造成 B」。revolutionize 後面直接接受詞，不接 into；evolve 是不及物動詞；revolve 是繞轉。",
+      "cov": [
+        "sim:transform"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-4",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The consultant recommended a complete ______ of the old filing system.",
+      "opts": [
+        "overhaul",
+        "revolutionize",
+        "evolve",
+        "revolve"
+      ],
+      "ans": 0,
+      "why": "a complete 後面要接名詞，overhaul 當名詞是「全面整頓」。revolutionize、evolve、revolve 都是動詞，不能放在 a complete 後面。",
+      "cov": [
+        "sim:overhaul"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-5",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The invention of the printing press was a ______ in how people share information.",
+      "opts": [
+        "revolution",
+        "revolutionize",
+        "revolutionary",
+        "revolutionizing"
+      ],
+      "ans": 0,
+      "why": "a 後面要接名詞，revolution 是「重大變革」。revolutionize 是動詞，revolutionary 是形容詞，revolutionizing 是動詞的 -ing 形，都不能直接接在 a 後面。",
+      "cov": [
+        "der:revolution"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-6",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The ______ new scanner reads a whole document in one second.",
+      "opts": [
+        "revolutionary",
+        "revolution",
+        "revolutionize",
+        "revolutionizes"
+      ],
+      "ans": 0,
+      "why": "new scanner 前面要放形容詞，revolutionary 是「革命性的」。revolution 是名詞，revolutionize 和 revolutionizes 是動詞，不能修飾名詞。",
+      "cov": [
+        "der:revolutionary"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-g-1",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "The new app will revolutionize ______.",
+      "opts": [
+        "how we order lunch",
+        "in how we order lunch",
+        "to how we order lunch",
+        "on how we order lunch"
+      ],
+      "ans": 0,
+      "why": "revolutionize 是及物動詞，後面直接接受詞，不加 in、to、on。",
+      "cov": [
+        "gn:revolutionize"
+      ]
+    },
+    {
+      "id": "w1d1-revolutionize-n-7",
+      "a": "w1d1",
+      "w": "revolutionize",
+      "src": "note",
+      "kind": "重點",
+      "stem": "A marketing writer would use \"revolutionize\" to say that a new product will ______.",
+      "opts": [
+        "change the whole industry completely",
+        "lower the price slightly",
+        "stay exactly the same",
+        "arrive a little late"
+      ],
+      "ans": 0,
+      "why": "revolutionize 用在新技術、新產品徹底改變整個產業或做法，語氣積極。其他三個選項都不是徹底的改變。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": []
+}

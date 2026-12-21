@@ -1,0 +1,277 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-revolution-p-1",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Steam engines powered many factories during the ______ revolution in the 1800s.",
+      "opts": [
+        "industrial",
+        "industry",
+        "industrious",
+        "industrially"
+      ],
+      "ans": 0,
+      "why": "industrial revolution（工業革命）是固定搭配，要用形容詞 industrial。industry 是名詞、industrious 是「勤勞的」、industrially 是副詞，都不能這樣搭配。",
+      "cov": [
+        "col:industrial revolution"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-p-2",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The ______ revolution has moved most banking services from branches to smartphone apps.",
+      "opts": [
+        "digital",
+        "digit",
+        "digitally",
+        "digitize"
+      ],
+      "ans": 0,
+      "why": "digital revolution（數位革命）要用形容詞 digital 修飾 revolution。digit 是名詞、digitally 是副詞、digitize 是動詞，詞性都不對。",
+      "cov": [
+        "col:digital revolution"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-p-3",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "A new type of battery could ______ a revolution across the car industry.",
+      "opts": [
+        "start",
+        "borrow",
+        "repair",
+        "attend"
+      ],
+      "ans": 0,
+      "why": "start a revolution 是「引發一場變革」的常見搭配。borrow、repair、attend 都不能接 a revolution 當受詞。",
+      "cov": [
+        "col:start a revolution"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-p-4",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "To stay competitive, banks must keep up with the ______ revolution that is changing customer habits.",
+      "opts": [
+        "technological",
+        "technologically",
+        "technologist",
+        "technologies"
+      ],
+      "ans": 0,
+      "why": "technological revolution（科技革命）需要形容詞 technological。technologically 是副詞、technologist 是人、technologies 是複數名詞，都不能放在 revolution 前面修飾它。",
+      "cov": [
+        "col:technological revolution"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-1",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The hotel will close in March for the complete ______ of its lobby and guest rooms.",
+      "opts": [
+        "renovation",
+        "revolution",
+        "evolution",
+        "evaluation"
+      ],
+      "ans": 0,
+      "why": "整修房間、大廳用 renovation。revolution 是重大變革、evolution 是逐步演變、evaluation 是評估，都不能用來指整修建築。",
+      "cov": [
+        "cf:renovation"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-2",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Online shopping did not develop slowly; it caused a sudden and complete ______ in retail.",
+      "opts": [
+        "revolution",
+        "evolution",
+        "renovation",
+        "evaluation"
+      ],
+      "ans": 0,
+      "why": "sudden and complete（突然而徹底）對應 revolution。evolution 是慢慢演變，與 sudden 矛盾；renovation 是整修，evaluation 是評估，意思都不符。",
+      "cov": [
+        "cf:evolution"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-3",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The company's latest ______ is a self-folding box that saves packing time.",
+      "opts": [
+        "innovation",
+        "renovation",
+        "evaluation",
+        "relocation"
+      ],
+      "ans": 0,
+      "why": "a self-folding box 是一項新發明或新做法，要用 innovation（創新）。renovation 是整修、evaluation 是評估、relocation 是搬遷，意思都不合。",
+      "cov": [
+        "cf:innovation"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-4",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "After months of failed talks, the two companies finally reached a ______ and signed the deal.",
+      "opts": [
+        "breakthrough",
+        "revolution",
+        "evolution",
+        "renovation"
+      ],
+      "ans": 0,
+      "why": "談判卡關後終於有進展，用 breakthrough（突破）。revolution、evolution、renovation 都不能和 reach a 搭配來表示談判有進展。",
+      "cov": [
+        "sim:breakthrough"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-5",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The company's ______ new software has made paper forms unnecessary.",
+      "opts": [
+        "revolutionary",
+        "revolution",
+        "revolutionize",
+        "revolutionarily"
+      ],
+      "ans": 0,
+      "why": "new software 前面要放形容詞，revolutionary 是「革命性的」。revolution 是名詞、revolutionize 是動詞、revolutionarily 是副詞，不能修飾名詞。",
+      "cov": [
+        "der:revolutionary"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-6",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Experts say that artificial intelligence will ______ the way banks check loan applications.",
+      "opts": [
+        "revolutionize",
+        "revolution",
+        "revolutionary",
+        "revolutionarily"
+      ],
+      "ans": 0,
+      "why": "will 後面要接原形動詞，revolutionize 是動詞「徹底改革」。其他三個分別是名詞、形容詞、副詞，不能接在 will 後面。",
+      "cov": [
+        "der:revolutionize"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-7",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Which sentence uses \"revolution\" for people trying to change a government by force?",
+      "opts": [
+        "Students read about the French Revolution, when people removed the king by force.",
+        "Digital cameras caused a revolution in the photography business.",
+        "Cloud tools brought a revolution to how offices save their files.",
+        "Mobile apps started a revolution in the banking industry."
+      ],
+      "ans": 0,
+      "why": "只有第一句談政治歷史，revolution 是「革命」。其他三句談相機、雲端工具、手機應用程式，revolution 是「重大變革」。",
+      "cov": [
+        "sn:n:革命"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-8",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Which sentence uses \"revolution\" for a very big change in the way people do something?",
+      "opts": [
+        "Online shopping created a revolution in the way people buy clothes.",
+        "The soldiers joined the revolution against the king.",
+        "The revolution ended after the king left the country.",
+        "Many families left the city during the revolution of 1789."
+      ],
+      "ans": 0,
+      "why": "只有第一句談購物方式的重大變革。其他三句談國王、士兵、1789 年的歷史事件，revolution 是政治上的「革命」。",
+      "cov": [
+        "sn:n:重大變革 徹底改變"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-g-1",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "There has been a revolution ______ how companies hire new workers.",
+      "opts": [
+        "in",
+        "of",
+        "by",
+        "with"
+      ],
+      "ans": 0,
+      "why": "「某領域的重大變革」要用 a revolution in + 名詞，介系詞用 in。of、by、with 都不是這個說法的固定介系詞。",
+      "cov": [
+        "gn:a revolution in"
+      ]
+    },
+    {
+      "id": "w1d1-revolution-n-9",
+      "a": "w1d1",
+      "w": "revolution",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Which topic is the most natural for the phrase \"digital revolution\"?",
+      "opts": [
+        "how technology changed everyday business",
+        "how an old office was repaired",
+        "how a team moved to new desks",
+        "how a bill was paid late"
+      ],
+      "ans": 0,
+      "why": "在商務情境，revolution 多半指科技或產業的重大變革，如 digital revolution。其他三個選項都不是變革，而是整修、搬位子、遲付款。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "w": "revolution",
+      "reason": "major change：與 revolution 在多數句子裡都能互換，語氣差異無法讓答案唯一，所以不出題。"
+    }
+  ]
+}

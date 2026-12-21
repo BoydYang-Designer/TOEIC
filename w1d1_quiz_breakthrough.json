@@ -1,0 +1,234 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-breakthrough-p-1",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The new drug is considered a ______ breakthrough in treating headaches.",
+      "opts": [
+        "major",
+        "majorly",
+        "majority",
+        "majors"
+      ],
+      "ans": 0,
+      "why": "major breakthrough（重大突破）要用形容詞 major。majorly 是副詞、majority 是名詞、majors 是複數名詞，都不能修飾 breakthrough。",
+      "cov": [
+        "col:major breakthrough"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-p-2",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "A ______ breakthrough cut the cost of making batteries by half.",
+      "opts": [
+        "technological",
+        "technologist",
+        "technologically",
+        "technique"
+      ],
+      "ans": 0,
+      "why": "technological breakthrough（科技突破）要用形容詞 technological。technologist 是人、technologically 是副詞、technique 是名詞，都不能這樣修飾。",
+      "cov": [
+        "col:technological breakthrough"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-p-3",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "After two years of tests, the engineers finally ______ a breakthrough.",
+      "opts": [
+        "made",
+        "did",
+        "took",
+        "held"
+      ],
+      "ans": 0,
+      "why": "make a breakthrough 是「取得突破」。did、took、held 都不能和 a breakthrough 搭配。",
+      "cov": [
+        "col:make a breakthrough"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-p-4",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The lab announced a breakthrough ______ solar energy storage.",
+      "opts": [
+        "in",
+        "at",
+        "by",
+        "as"
+      ],
+      "ans": 0,
+      "why": "「在…方面的突破」用 a breakthrough in + 名詞。at、by、as 都不是這個搭配的介系詞。",
+      "cov": [
+        "col:a breakthrough in"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-1",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Our sales team must ______ the old limits and reach new customers.",
+      "opts": [
+        "break through",
+        "breakthrough",
+        "breakdown",
+        "setback"
+      ],
+      "ans": 0,
+      "why": "must 後面要接原形動詞，break through 是兩個字的動詞片語「突破」。breakthrough、breakdown、setback 都是一個字的名詞。",
+      "cov": [
+        "cf:break through"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-2",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The factory fire was a serious ______ for our delivery plan, and we lost two weeks.",
+      "opts": [
+        "setback",
+        "breakthrough",
+        "discovery",
+        "major step forward"
+      ],
+      "ans": 0,
+      "why": "火災造成損失是壞事，要用 setback（挫折）。breakthrough、discovery、major step forward 都是正面的進展，與句意相反。",
+      "cov": [
+        "cf:setback"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-3",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "A ______ in the talks forced both sides to leave the room without a deal.",
+      "opts": [
+        "breakdown",
+        "breakthrough",
+        "discovery",
+        "major step forward"
+      ],
+      "ans": 0,
+      "why": "沒有達成協議就離開，是談判破裂 breakdown。breakthrough、discovery、major step forward 都是好的進展，與句意相反。",
+      "cov": [
+        "cf:breakdown"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-4",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Our team's ______ of a cheaper supplier helped us lower costs.",
+      "opts": [
+        "discovery",
+        "breakthrough",
+        "setback",
+        "breakdown"
+      ],
+      "ans": 0,
+      "why": "發現新的供應商，用 discovery（發現）。breakthrough 指重大突破，後面不接 of 加供應商；setback 和 breakdown 是壞事，與句意不合。",
+      "cov": [
+        "sim:discovery"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-5",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Signing the first contract with a big retailer was a ______ for our small company.",
+      "opts": [
+        "major step forward",
+        "major step backward",
+        "minor setback",
+        "major breakdown"
+      ],
+      "ans": 0,
+      "why": "簽到大客戶是好事，major step forward 是「向前邁進的一大步」。其他三個選項都是負面或倒退的意思，與句意相反。",
+      "cov": [
+        "sim:major step forward"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-6",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Scientists have made a ______ in cancer research, which doctors say could save thousands of lives.",
+      "opts": [
+        "breakthrough",
+        "setback",
+        "breakdown",
+        "shortage"
+      ],
+      "ans": 0,
+      "why": "made a breakthrough in research 是研究上的「重大突破」。make a setback、make a breakdown 不是自然的說法，也與「救人」的正面語意相反；shortage 是短缺。",
+      "cov": [
+        "sn:n:重大突破 重大發現"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-7",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "After six weeks without progress, the union and the company reached a ______ in the pay talks last night.",
+      "opts": [
+        "breakthrough",
+        "breakdown",
+        "setback",
+        "discovery"
+      ],
+      "ans": 0,
+      "why": "僵持之後終於有進展，用 breakthrough。breakdown、setback 是壞消息，discovery 是發現新事物，與句意不符。",
+      "cov": [
+        "sn:n:談判 僵局的 突破"
+      ]
+    },
+    {
+      "id": "w1d1-breakthrough-n-8",
+      "a": "w1d1",
+      "w": "breakthrough",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The word \"breakthrough\" is usually used for ______.",
+      "opts": [
+        "an important success after a lot of work",
+        "a machine that stops working",
+        "a small mistake in a report",
+        "a late delivery"
+      ],
+      "ans": 0,
+      "why": "breakthrough 指努力之後的重大進展，語氣正面。其他三個選項都是壞事或小事。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": []
+}

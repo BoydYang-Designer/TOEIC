@@ -51,10 +51,10 @@ function dnNav(view, prevDet) { // 往下一層：記住目前頁面與捲動位
   cur.stk = cur.stk || []; cur.stk.push({ v: cur.view, y: window.scrollY, w: o.w, d: o.d, ...(cur.view === 'detail' && (prevDet || cur.det) ? { det: prevDet || cur.det } : {}) }); // 從詳解頁再開另一個詳解：記住是從哪一筆詳解出發，返回才回得去
   cur.view = view; push(); render(); window.scrollTo({ top: 0 });
 }
-const dnSideBtns = () => `<button onclick="dnNav('marks')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'marks' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">📌 入庫彙整（${dnMarks().length}）</button><button onclick="dnNav('reports')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'reports' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">⚑ 回報彙整（待處理 ${dnOpenRpN()}）</button>${typeof nwBtn === 'function' ? nwBtn() : ''}`;
+const dnSideBtns = () => `<button onclick="dnNav('marks')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'marks' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">📌 入庫彙整（${dnMarks().length}）</button><button onclick="dnNav('reports')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'reports' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">⚑ 詳解回報（待處理 ${dnOpenRpN(0, 'nq')}）</button><button onclick="dnNav('qrep')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'qrep' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🧪 測驗回報（待處理 ${dnOpenRpN(0, 'quiz')}）</button>${typeof nwBtn === 'function' ? nwBtn() : ''}`;
 function dnFromLaunch(view) { SEC = 'learn'; cur.stk = [{ v: 'launch', y: 0 }]; cur.view = view; push(); render(); window.scrollTo({ top: 0 }); }
 function dnUp() { // 供 daily.js 的 up() 呼叫；回傳 true 表示已處理
-  const v = cur.view; if (v !== 'marks' && v !== 'reports' && v !== 'detail' && v !== 'bank' && v !== 'nw' && v !== 'groups' && v !== 'vtags' && v !== 'quiz' && v !== 'qbank') return false;
+  const v = cur.view; if (v !== 'marks' && v !== 'reports' && v !== 'detail' && v !== 'bank' && v !== 'nw' && v !== 'groups' && v !== 'vtags' && v !== 'quiz' && v !== 'qbank' && v !== 'qrep') return false;
   const p = cur.stk && cur.stk.pop();
   if (p && p.det) cur.det = p.det; // 返回到上一筆詳解（例如句子詳解 → arrange 詳解 → 返回＝回到句子）
   if (p && p.w != null && find(p.w, p.d)) { cur.w = p.w; cur.d = p.d; } // 返回時連「是哪一篇」一起還原（從別篇的詳解返回才不會跑到別篇）
@@ -74,7 +74,8 @@ function dnRpDk(qid, ref, kind) { // 詳解頁的回報以「這個字」為單�
   if (cur.view === 'detail' && kind === 'vocab') { try { const D = dnDetailData(); if (D && D.e && D.e.text) return 'v|' + qid + '|' + dnKey(D.e.text); } catch (e) {} }
   return qid + '|' + (kind || 'other') + '|' + (ref || '');
 }
-const dnOpenRpN = qid => dnReports().filter(r => (r.status === 'open' || r.status === 'fixing') && (!qid || r.qid === qid)).length;
+const dnRpSel = (r, sel) => !sel || (sel === 'quiz' ? r.kind === 'quiz' : sel === 'nq' ? r.kind !== 'quiz' : Array.isArray(sel) ? sel.includes(r.id) : true); // sel：'quiz'＝只測驗類、'nq'＝只非測驗類（詳解／文稿／音檔…）、陣列＝指定回報編號
+const dnOpenRpN = (qid, sel) => dnReports().filter(r => (r.status === 'open' || r.status === 'fixing') && (!qid || r.qid === qid) && dnRpSel(r, sel)).length;
 /* 詳解頁「⚑ 回報」按鈕：這個字有可請 AI 維護的內容（② 補齊缺漏／③ 例句搭配追加／④ 新增易混淆字或新單字備註）→ 按鈕旁顯示「🔧 項數」，滑過（長按）看明細。
    ⑤ 出題／⑥ 更新題庫不算（幾乎每個字都有，會讓標示失去意義）。 */
 function dnMaintN() {
@@ -158,7 +159,7 @@ function dnReReport(id) { // 詳解頁：已修正／不處理的回報，還有
 function dnDelReport(id) { if (!confirm('確定刪除這筆回報？')) return; S.reports = dnReports().filter(r => r.id !== id); save(); render(); }
 function dnSetF(k, v) { DN[k] = DN[k] === v ? null : v; render(); }
 function dnGoArt(qid) { const x = dnArt(qid); if (!x) return; if (isLib(x)) { dnToast('TSL 字庫沒有文章內文'); return; } cur.stk = []; if (inMaint()) openItem(x.week, x.day); else go(x.week, x.day); }
-function dnRpCard(r) {
+function dnRpCard(r, extra) {
   const x = dnArt(r.qid), sn = r.snap;
   const rw = r.kind === 'quiz' ? String((sn && sn.w) || '') : r.kind === 'vocab' ? String(r.ref || '') : '', rsrc = rw && x ? dnExtraSrc(x, rw) : null; // 題目／詳解回報：找得到這個字的詳解就給入口（到詳解頁按「重整」，提示詞會自動附上這些回報）
   const openBtn = rsrc ? `<button onclick="dnOpenExtra('${idOf(rsrc)}', this.dataset.t)" data-t="${esc(rw)}" class="${dnSm} ml-auto" title="到這個字的詳解頁；那裡的「重整」提示詞會附上這個字還沒處理的回報">📖 開「${esc(rw)}」詳解</button>` : '';
@@ -169,7 +170,7 @@ function dnRpCard(r) {
     ${r.adminNote ? `<p class="text-xs mt-1.5 rounded bg-slate-100 dark:bg-slate-800 px-2 py-1 whitespace-pre-wrap break-words"><b>管理員：</b>${esc(r.adminNote)}</p>` : ''}
     ${sn ? `<details class="text-xs text-slate-500 mt-1.5"><summary class="cursor-pointer">當時的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${L[i]}. ${esc(o)}${sn.ans === i ? ' ✓' : ''}${sn.sel === i ? ' ←使用者選' : ''}</li>`).join('')}</ul></details>` : ''}</div>
     <div class="flex flex-wrap gap-1.5 mt-2.5">${Object.keys(DRS).map(k => `<button onclick="dnSetRs('${r.id}','${k}')" class="text-xs rounded-lg px-2.5 py-1 cursor-pointer ${r.status === k ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${DRS[k]}</button>`).join('')}
-    ${openBtn}<button onclick="dnEditReport('${r.id}')" class="${dnSm}${openBtn ? '' : ' ml-auto'}">✎ 編輯</button><button onclick="dnDelReport('${r.id}')" class="text-xs rounded-lg px-2.5 py-1 text-rose-500 hover:underline cursor-pointer">刪除</button></div></div>`;
+    ${extra || ''}${openBtn}<button onclick="dnEditReport('${r.id}')" class="${dnSm}${openBtn || extra ? '' : ' ml-auto'}">✎ 編輯</button><button onclick="dnDelReport('${r.id}')" class="text-xs rounded-lg px-2.5 py-1 text-rose-500 hover:underline cursor-pointer">刪除</button></div></div>`;
 }
 /* ---------- 🧩 詳解待 AI 維護（回報彙整頁最上面）----------
    已有詳解、但欄位不完整的字（和入庫彙整「未完整詳解」、單字維護區「詳解待補齊」同一份名單）。
@@ -307,18 +308,63 @@ function dnQbSec() {
 function dnRenderQbank() {
   main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🎯 AI 考題維護</h2>${dnBackBtn()}</header>` + dnQbSec();
 }
+/* ---------- 🧪 測驗回報（獨立一區；單字維護區的方塊進來）----------
+   只放 kind＝quiz 的回報（作答時按「⚑ 回報」記下的題目問題）。詳解／文稿／音檔等回報留在「⚑ 詳解回報」頁。
+   可「依文章（W·D）」或「依字（A–Z）」分類；每一筆、每個字、每篇文章都能單獨「複製修復提示詞」（只含那幾筆待處理回報），不用進詳解頁。
+   提示詞沿用 dnRpPrompt(true, 回報編號陣列)；AI 回的 reports-ai-….json 用這裡的「匯入合併 JSON」，{文章}_quiz.json／w?d?_extra.json 用 json_merge.py。 */
+DN.qr = DN.qr || { mode: 'art', open: {}, f: '' };
+const dnQrAll = () => dnReports().filter(r => r.kind === 'quiz').sort((a, b) => b.created - a.created);
+const dnQrWord = r => String((r.snap && r.snap.w) || r.ref || '').trim() || '（未標示）';
+const dnQrTodo = rs => rs.filter(r => r.status === 'open' || r.status === 'fixing');
+function dnQrCopy(rs, key) { // rs：要複製的回報；key＝分批識別（省略＝不分批，例如單筆）
+  const td = dnQrTodo(rs).sort((a, b) => a.created - b.created); if (!td.length) { dnToast('這裡沒有待處理的回報'); return; }
+  const b = key ? dnBatchPick('qr:' + key, td.map(r => r.id + r.status).join(','), td.length) : { i: 0, nb: 1, lo: 0, hi: td.length }, pick = td.slice(b.lo, b.hi);
+  dnRpPrompt(true, pick.map(r => r.id));
+  if (b.nb > 1) setTimeout(() => dnToast(dnBatchMsg(b, pick.length).replace('個字', '筆回報')), 50);
+}
+const dnQrById = id => dnReports().find(r => r.id === id);
+function dnQrOne(id) { const r = dnQrById(id); if (r) dnQrCopy([r]); }
+function dnQrGrp(k) { dnQrCopy(dnQrAll().filter(r => (DN.qr.mode === 'art' ? r.qid : dnKey(dnQrWord(r))) === k), 'g:' + DN.qr.mode + ':' + k); }
+function dnQrTog(k) { DN.qr.open[k] = !DN.qr.open[k]; render(); }
+function dnQrMode(m) { DN.qr.mode = m; render(); }
+function dnQrF(v) { DN.qr.f = DN.qr.f === v ? '' : v; render(); }
+function dnQrSec() {
+  const all = dnQrAll(), todo = dnQrTodo(all), list = all.filter(r => !DN.qr.f || r.status === DN.qr.f);
+  const fb = (v, label, n) => `<button onclick="dnQrF('${v}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.qr.f === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
+  const mb = (m, t) => `<button onclick="dnQrMode('${m}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.qr.mode === m ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
+  const one = r => dnQrTodo([r]).length ? `<button onclick="dnQrOne('${r.id}')" class="${dnSm} ml-auto" title="只複製這一筆回報的修復提示詞">🛠 複製這筆提示詞</button>` : '';
+  const by = new Map(); list.forEach(r => { const k = DN.qr.mode === 'art' ? r.qid : dnKey(dnQrWord(r)); if (!by.has(k)) by.set(k, []); by.get(k).push(r); });
+  const gs = Array.from(by.entries()).sort((a, b) => {
+    if (DN.qr.mode === 'art') { const A = dnArt(a[0]), B = dnArt(b[0]); return A && B ? (A.week - B.week) || (A.day - B.day) : String(a[0]).localeCompare(String(b[0])); }
+    return String(a[0]).localeCompare(String(b[0]));
+  });
+  const body = gs.map(([k, l]) => {
+    const t = dnQrTodo(l).length, name = DN.qr.mode === 'art' ? dnArtLabel(k) : dnQrWord(l[0]), open = !!DN.qr.open[DN.qr.mode + k];
+    return `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnQrTog(this.dataset.k)" data-k="${esc(DN.qr.mode + k)}" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer break-words">${open ? '▾' : '▸'} ${esc(name)} <span class="text-xs font-normal ${t ? 'text-amber-700 dark:text-amber-400' : 'text-slate-400'}">${l.length} 筆${t ? '・待處理 ' + t : ''}</span></button>${t ? `<button onclick="dnQrGrp(this.dataset.k)" data-k="${esc(k)}" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${t}${dnCapTag(t)}）</button>` : ''}</div>${open ? `<div class="mt-2">${l.map(r => dnRpCard(r, one(r))).join('')}</div>` : ''}</div>`;
+  }).join('');
+  return `<section class="${card} p-4 mb-4"><h3 class="font-bold text-sm">🧪 測驗回報 <span class="text-xs font-normal text-slate-400">共 ${all.length} 筆・待處理 ${todo.length}</span></h3>
+    <p class="text-xs text-slate-500 mt-1 leading-relaxed">只放「題目／答案／解析」類的回報。按「複製提示詞」貼給 AI（只含那幾筆待處理的回報，附題目快照、這個字的詳解、出題程式碼），AI 會判斷要改詳解 JSON、AI 題庫或 JS。</p>
+    <div class="flex flex-wrap gap-2 mt-3">${Object.keys(DRS).map(k => fb(k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
+    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', '依字（A–Z）')}<span class="ml-auto">${dnCapCtl()}</span></div>
+    <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnQrCopy(dnQrAll(), 'all')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="全部待處理的測驗回報（太多會分批）">🛠 複製全部待處理（${todo.length}${dnCapTag(todo.length)}）</button><button onclick="dnRpExportJs('quiz')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="把待處理測驗回報會用到的 quiz.js 程式碼（出題段落＋共用函式）存成檔案，AI 要看更多程式碼時給它">📄 匯出所需 JS</button><label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
+    <p class="text-xs text-slate-400 mt-2 leading-relaxed">🛠 流程：複製提示詞貼給 AI → AI 產生 reports-ai-….json（每筆回報的狀態＋管理員回覆，這裡「匯入合併 JSON」）；要改內容時另有 {文章}_quiz.json（AI 題庫）或 w?d?_extra.json（詳解），存檔後用 json_merge.py 合併；要改 JS 的，AI 會給修改片段。改完自己標「已修正」。回報只存在這個瀏覽器，手機的回報請先在「⚑ 詳解回報」頁「匯出 JSON」，再到這裡匯入合併。</p></section>
+    ${all.length ? (list.length ? body : '<p class="text-sm text-slate-400 text-center py-6">沒有符合篩選的回報。</p>') : '<p class="text-sm text-slate-400 text-center py-10">目前沒有測驗回報。作答時按題目旁的「⚑ 回報」即可記錄。</p>'}`;
+}
+function dnRenderQrep() {
+  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🧪 測驗回報</h2>${dnBackBtn()}</header>` + dnQrSec();
+}
 function dnRenderReports() {
-  const all = dnReports().slice().sort((a, b) => b.created - a.created);
+  const all = dnReports().filter(r => r.kind !== 'quiz').slice().sort((a, b) => b.created - a.created); // 測驗類回報另放「🧪 測驗回報」頁
   const list = all.filter(r => (!DN.rf || r.status === DN.rf) && (!DN.rkf || r.kind === DN.rkf));
   const fb = (k, v, label, n) => `<button onclick="dnSetF('${k}','${v}')" class="${btn} !py-1.5 !px-3 text-xs ${DN[k] === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">⚑ 回報彙整</h2>${dnBackBtn()}</header>
+  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">⚑ 詳解回報</h2>${dnBackBtn()}</header>
     ${dnGapSec()}
     <div class="${card} p-4 mb-4"><div class="flex flex-wrap gap-2">${Object.keys(DRS).map(k => fb('rf', k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
-    <div class="flex flex-wrap gap-2 mt-2">${Object.keys(DRK).map(k => fb('rkf', k, DRK[k], all.filter(r => r.kind === k).length)).join('')}</div>
-    <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnRpPrompt(true)" ${dnOpenRpN() ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN() ? '' : ' opacity-40'}" title="含這個字的詳解 JSON、題目原文、出題程式碼；AI 判斷要改 JSON（你合併）還是改 JS">🛠 複製修復提示詞（${dnOpenRpN()}）</button><button onclick="dnRpExportJs()" ${dnOpenRpN() ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN() ? '' : ' opacity-40'}" title="把待處理回報會用到的 quiz.js 程式碼（出題段落＋共用函式）存成檔案，AI 要看更多程式碼時給它">📄 匯出所需 JS</button><button onclick="dnExportReports('json')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 JSON</button><button onclick="dnExportReports('csv')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 CSV（Excel）</button>
+    <div class="flex flex-wrap gap-2 mt-2">${Object.keys(DRK).filter(k => k !== 'quiz').map(k => fb('rkf', k, DRK[k], all.filter(r => r.kind === k).length)).join('')}</div>
+    <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnRpPrompt(true, 'nq')" ${dnOpenRpN(0, 'nq') ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN(0, 'nq') ? '' : ' opacity-40'}" title="含這個字的詳解 JSON、題目原文、出題程式碼；AI 判斷要改 JSON（你合併）還是改 JS">🛠 複製修復提示詞（${dnOpenRpN(0, 'nq')}）</button><button onclick="dnExportReports('json')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 JSON</button><button onclick="dnExportReports('csv')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 CSV（Excel）</button>
     <label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
     <p class="text-xs text-slate-400 mt-2">回報只存在這個瀏覽器的 localStorage。要彙整時，從手機「匯出 JSON」傳到電腦，再在這裡「匯入合併」（以編號去重，較新的版本優先）。</p>
-    <p class="text-xs text-slate-400 mt-1">🛠 流程：按「複製修復提示詞」貼給 AI（AI 要看更多程式碼時，按「匯出所需 JS」把檔案給它）→ AI 判斷改 JSON（存檔後用 json_merge.py 合併）還是改 JS（給你修改片段），並產生 JSON（每筆回報的狀態＋管理員回覆）→ 這裡「匯入合併 JSON」。改完自己標「已修正」。</p></div>
+    <p class="text-xs text-slate-400 mt-1">🛠 流程：按「複製修復提示詞」貼給 AI（測驗題的回報請到「🧪 測驗回報」處理）→ AI 判斷改 JSON（存檔後用 json_merge.py 合併）還是改 JS（給你修改片段），並產生 JSON（每筆回報的狀態＋管理員回覆）→ 這裡「匯入合併 JSON」。改完自己標「已修正」。</p></div>
     ${list.length ? `<p class="text-xs text-slate-500 mb-2">共 ${list.length} 筆</p>` + list.map(dnRpCard).join('') : `<p class="text-sm text-slate-400 text-center py-10">${all.length ? '沒有符合篩選的回報。' : '目前沒有回報。閱讀或作答時按「⚑ 回報」即可記錄。'}</p>`}`;
 }
 /* 🤖 回報 → AI 提示詞：只收「待處理／處理中」的回報，每筆附上當時的內容與相關資料（題目快照、這個字目前的詳解、文章原文）。
@@ -338,8 +384,8 @@ function dnRpCodeFor(js, ref) { // 自動題的題目鍵（文章|字|題型代�
   const a = Math.max(0, i - 6), b = Math.min(L.length, i + 3), t = L.slice(a, b).join('\n');
   return { from: a + 1, to: b, text: t.length > 4500 ? t.slice(0, 4500) + '…（後面略）' : t };
 }
-async function dnRpPrompt(fix) {
-  const rs = dnReports().filter(r => r.status === 'open' || r.status === 'fixing').sort((a, b) => a.created - b.created);
+async function dnRpPrompt(fix, sel) { // sel：'quiz'／'nq'／回報編號陣列；省略＝全部待處理
+  const rs = dnReports().filter(r => (r.status === 'open' || r.status === 'fixing') && dnRpSel(r, sel)).sort((a, b) => a.created - b.created);
   if (!rs.length) { dnToast('沒有待處理的回報'); return; }
   const now = Date.now(), seen = new Set(), CAP = 60000; let used = 0;
   const QJS = fix && rs.some(r => r.kind === 'quiz') ? await dnRpQuizJs() : '';
@@ -426,7 +472,7 @@ ${blocks.join('\n\n')}${qHead ? '\n\n【quiz.js 開頭的說明註解（出題�
 【輸出】請產生可下載的純 JSON 檔案，檔名 reports-ai-${stamp}.json（UTF-8、不要包 markdown 程式碼框）。聊天裡用繁體中文一行一筆列出結論（回報編號＋判斷），不要貼整份 JSON。無法產生檔案時才改成只輸出一個 json 程式碼區塊。
 每一筆回報都要有一筆；id、qid 照抄；updated 一律填 ${now}；只放這五個欄位，不要改其他欄位。格式：
 {"app":"toeic-daily-reports","v":1,"reports":[{"id":"","qid":"","status":"fixing","adminNote":"","updated":${now}}]}
-（我會用回報彙整頁的「匯入合併 JSON」套用，只會更新狀態與管理員備註。要改詳解或題目內容的部分，我之後另外處理，這次不用輸出 extra_vocab 或 quiz_items。）
+（我會用回報頁的「匯入合併 JSON」套用，只會更新狀態與管理員備註。要改詳解或題目內容的部分，我之後另外處理，這次不用輸出 extra_vocab 或 quiz_items。）
 
 【待處理的回報】
 ${blocks.join('\n\n')}`);
@@ -434,13 +480,13 @@ ${blocks.join('\n\n')}`);
 }
 /* 📄 匯出所需 JS：待處理的「題目」回報會用到的 quiz.js 程式碼，存成一個文字檔給 AI。
    內容＝出題規則總覽（開頭註解）＋每筆自動題對應的出題段落（含前後）＋共用的干擾選項函式（字池、不能互當干擾、qzDistract）＋AI 補寫題原文。 */
-async function dnRpExportJs() {
-  const rs = dnReports().filter(r => (r.status === 'open' || r.status === 'fixing') && r.kind === 'quiz');
+async function dnRpExportJs(sel) {
+  const rs = dnReports().filter(r => (r.status === 'open' || r.status === 'fixing') && r.kind === 'quiz' && dnRpSel(r, sel));
   if (!rs.length) { dnToast('待處理的回報裡沒有「題目」類，不需要匯出程式碼'); return; }
   const js = await dnRpQuizJs(); if (!js) { dnToast('讀不到 quiz.js（要用 http://127.0.0.1 開啟，不能用 file://）'); return; }
   const L = js.split('\n'), O = [], done = new Set();
   const cut = (a, b) => L.slice(Math.max(0, a), Math.min(L.length, b)).join('\n');
-  O.push('/* 由「回報彙整 → 匯出所需 JS」產生；以下是 quiz.js 的片段（行號為 quiz.js 的行號）。 */', '', '/* ===== quiz.js 開頭說明（出題規則總覽）===== */', js.slice(0, Math.max(0, js.indexOf('*/')) + 2));
+  O.push('/* 由「測驗回報 → 匯出所需 JS」產生；以下是 quiz.js 的片段（行號為 quiz.js 的行號）。 */', '', '/* ===== quiz.js 開頭說明（出題規則總覽）===== */', js.slice(0, Math.max(0, js.indexOf('*/')) + 2));
   rs.forEach((r, i) => {
     const ai = typeof QZ_ITEMS !== 'undefined' ? QZ_ITEMS.find(it => it && it.id === r.ref) : null;
     O.push('', `/* ===== 回報 ${i + 1}：${r.ref || ''}｜${String(r.note || '').replace(/\s+/g, ' ').trim()} ===== */`);
@@ -2295,7 +2341,7 @@ function dnTrailSave() { try { sessionStorage.setItem(DN_TRAIL_KEY, JSON.stringi
 function dnTrailLabel(c) {
   const x = find(c.w, c.d), wd = `W${c.w}·D${typeof dShow === 'function' ? dShow({ week: c.w, day: c.d }) : c.d}`, v = c.view;
   if (v === 'detail') { const d = c.det || {}, t = d.kind === 'vocab' ? (x && x.vocab && x.vocab[d.i] ? x.vocab[d.i].word : '') : d.text; return '📖 ' + (t || '詳解'); }
-  const N = { marks: '📌 入庫彙整', reports: '⚑ 回報彙整', nw: '🆕 新單字', bank: '📚 入庫總覽', book: '★ 生詞本／錯題本', speak: '🎙 語音練習 ' + wd, home: '▦ 總表', launch: '☰ 選單', maint: '🛠 維護', mitem: '🛠 ' + wd };
+  const N = { marks: '📌 入庫彙整', reports: '⚑ 詳解回報', qrep: '🧪 測驗回報', qbank: '🎯 AI 考題維護', nw: '🆕 新單字', bank: '📚 入庫總覽', book: '★ 生詞本／錯題本', speak: '🎙 語音練習 ' + wd, home: '▦ 總表', launch: '☰ 選單', maint: '🛠 維護', mitem: '🛠 ' + wd };
   return N[v] || ('📄 ' + wd + (x && x.tag ? ' ' + x.tag : ''));
 }
 function dnTrailPush() { // 記下「目前這一頁」，之後可以回來

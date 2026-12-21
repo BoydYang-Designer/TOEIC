@@ -1,0 +1,315 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-innovation-p-1",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "______ innovation helps small companies compete with larger ones.",
+      "opts": [
+        "Technological",
+        "Technologically",
+        "Technologist",
+        "Technique"
+      ],
+      "ans": 0,
+      "why": "innovation 前面要放形容詞，technological innovation 是「科技創新」。Technologically 是副詞、Technologist 是人、Technique 是名詞，都不能修飾 innovation。",
+      "cov": [
+        "col:technological innovation"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-p-2",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "We spend ten percent of our budget on product ______.",
+      "opts": [
+        "innovation",
+        "innovative",
+        "innovate",
+        "innovatively"
+      ],
+      "ans": 0,
+      "why": "product innovation（產品創新）是搭配，on 後面要接名詞 innovation。innovative 是形容詞，innovate 是動詞，innovatively 是副詞。",
+      "cov": [
+        "col:product innovation"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-p-3",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Strong competition can ______ innovation across the whole industry.",
+      "opts": [
+        "drive",
+        "borrow",
+        "repair",
+        "attend"
+      ],
+      "ans": 0,
+      "why": "drive innovation 是「推動創新」。borrow、repair、attend 都不能接 innovation 當受詞。",
+      "cov": [
+        "col:drive innovation"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-p-4",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Managers can ______ innovation by listening to every new idea.",
+      "opts": [
+        "encourage",
+        "prevent",
+        "delay",
+        "refuse"
+      ],
+      "ans": 0,
+      "why": "傾聽每個新點子是在鼓勵創新，用 encourage innovation。prevent、delay、refuse 都表示阻止或拒絕，與 by listening 的方式矛盾。",
+      "cov": [
+        "col:encourage innovation"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-1",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The hotel closed for a three-month ______ of its guest rooms.",
+      "opts": [
+        "renovation",
+        "invention",
+        "tradition",
+        "evaluation"
+      ],
+      "ans": 0,
+      "why": "整修客房要用 renovation。invention 是發明、tradition 是傳統、evaluation 是評估，都不是整修。",
+      "cov": [
+        "cf:renovation"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-2",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Bell filed a patent for his ______ of the telephone, a device that never existed before.",
+      "opts": [
+        "invention",
+        "renovation",
+        "tradition",
+        "evaluation"
+      ],
+      "ans": 0,
+      "why": "第一次做出前所未有的東西，用 invention（發明）。renovation 是整修、tradition 是傳統、evaluation 是評估，都不合。",
+      "cov": [
+        "cf:invention"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-3",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The firm respects ______, so employees still wear the same uniforms their grandparents wore.",
+      "opts": [
+        "tradition",
+        "innovation",
+        "renovation",
+        "invention"
+      ],
+      "ans": 0,
+      "why": "穿同樣的制服表示尊重傳統，用 tradition。innovation 是創新，與「穿同樣制服」矛盾；renovation 和 invention 意思也不符。",
+      "cov": [
+        "cf:tradition"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-4",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The advertising job needs strong ______, because you must think of fresh ideas every day.",
+      "opts": [
+        "creativity",
+        "renovation",
+        "tradition",
+        "evolution"
+      ],
+      "ans": 0,
+      "why": "每天想出新點子需要的是 creativity（創造力）。renovation、tradition、evolution 都不能和 strong 搭配表示能力。",
+      "cov": [
+        "sim:creativity"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-5",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The new battery is more than a small change; it is a real ______ that will shape the next decade.",
+      "opts": [
+        "breakthrough",
+        "tradition",
+        "renovation",
+        "creativity"
+      ],
+      "ans": 0,
+      "why": "不只是小改變、而是重大進展，用 breakthrough。tradition、renovation、creativity 都不能表示重大的技術進展。",
+      "cov": [
+        "sim:breakthrough"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-6",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Companies must ______ to survive in a fast-changing market.",
+      "opts": [
+        "innovate",
+        "innovation",
+        "innovative",
+        "innovator"
+      ],
+      "ans": 0,
+      "why": "must 後面要接原形動詞，innovate 是「創新」。其他三個分別是名詞、形容詞、名詞，不能接在 must 後面。",
+      "cov": [
+        "der:innovate"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-7",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The team came up with a very ______ way to save energy.",
+      "opts": [
+        "innovative",
+        "innovation",
+        "innovate",
+        "innovator"
+      ],
+      "ans": 0,
+      "why": "a very ___ way 中要放形容詞，innovative 是「創新的」。innovation 和 innovator 是名詞，innovate 是動詞，不能修飾 way。",
+      "cov": [
+        "der:innovative"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-8",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "She is known as an ______ in the fashion industry, having launched many new styles.",
+      "opts": [
+        "innovator",
+        "innovation",
+        "innovative",
+        "innovate"
+      ],
+      "ans": 0,
+      "why": "known as an ___ 要接表示人的名詞，innovator 是「創新者」。innovation 是事物，innovative 是形容詞，innovate 是動詞。",
+      "cov": [
+        "der:innovator"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-9",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Which sentence uses \"innovation\" for the act of creating new things, with no \"a\" or \"an\"?",
+      "opts": [
+        "Innovation is important for companies in this industry.",
+        "The touch screen was an innovation that changed phones.",
+        "This innovation saved us two hours every day.",
+        "Each innovation on the list was tested last week."
+      ],
+      "ans": 0,
+      "why": "只有第一句把 innovation 當不可數名詞，指「創新這件事」。其他三句都指某一項具體的新發明或新做法。",
+      "cov": [
+        "sn:n:創新 這件事"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-10",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Which sentence uses \"innovation\" for one specific new method or product?",
+      "opts": [
+        "The self-folding box is an innovation that saves us packing time.",
+        "Innovation is the key to our long-term growth.",
+        "We spend more on innovation every year.",
+        "Innovation helps companies stay ahead of competitors."
+      ],
+      "ans": 0,
+      "why": "只有第一句有 an，指一項具體的新做法或新產品。其他三句都是泛指創新這件事，是不可數名詞。",
+      "cov": [
+        "sn:n:新發明 新做法"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-g-1",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "Two years ago, the company released ______ that cut energy use by half.",
+      "opts": [
+        "an innovation",
+        "innovation",
+        "a innovation",
+        "an innovations"
+      ],
+      "ans": 0,
+      "why": "指一項具體的新發明時是可數名詞，要加 an。innovation 缺冠詞，a innovation 的冠詞錯（innovation 開頭是母音音），an innovations 單複數不一致。",
+      "cov": [
+        "gn:innovation is important"
+      ]
+    },
+    {
+      "id": "w1d1-innovation-n-11",
+      "a": "w1d1",
+      "w": "innovation",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The word \"innovation\" often appears in ______.",
+      "opts": [
+        "company profiles and annual reports about new products and methods",
+        "recipes for baking bread",
+        "weather reports",
+        "train timetables"
+      ],
+      "ans": 0,
+      "why": "innovation 在公司介紹、年報、行銷文案很常出現。食譜、天氣預報、火車時刻表通常不談創新。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "w": "innovation",
+      "reason": "new idea：和 innovation 在多數句子中可以互換，只是語氣口語或正式的差異，答案無法唯一，所以不出題。"
+    }
+  ]
+}
