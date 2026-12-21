@@ -4,7 +4,7 @@
 auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾選要補錄的項目，產生缺少的 mp3
 
 用法：把這支檔案放在「有 part1.json…part7.json、daily.json 的資料夾」（或 audio 資料夾裡），直接雙擊執行。
-  ・雙擊：先跳出「選擇題庫」視窗（會顯示各題庫還缺幾個檔），選一個進入
+  ・雙擊：直接進 Daily；要做 Part 1～7 按「切換題庫」（沒有 daily.json 時才先跳出選擇視窗）
   ・指定題庫：python auto-speech.py part3        （也可寫 3、p3、photo、daily）
   ・json_merge.py 合併完成後，會自動用這個方式啟動對應的題庫
 
@@ -102,7 +102,8 @@ VOICES = [
 LETTER_VOICE = "en-US-Ava:DragonHDLatestNeural"
 LETTERS = "ABCDE"             # 選項字母檔：audio/A.mp3 ~ audio/E.mp3（缺才補；Part 1／2 共用）
 MAKE_LETTERS = True
-DEFAULT_ENGINE = "azure"      # 預設引擎："azure"（用點數）、"edge-tts"（免費，目前常 403）或 "kokoro"（本機離線免費）
+AZURE_ENABLED = False         # Azure 功能開關：False＝停用（選單不顯示、--azure 無效）；要恢復改成 True
+DEFAULT_ENGINE = "kokoro"     # 預設引擎："kokoro"（本機離線免費）、"edge-tts" 或 "azure"（需 AZURE_ENABLED = True）
 AZURE_CREDIT_USD = 200.0      # 免費帳戶點數總額
 AZURE_CREDIT_END = "2026-11-09"   # 點數到期日 "YYYY-MM-DD"（入口網站：成本管理 + 帳單 → 點數 可查；通常是註冊日 + 30 天）
 USAGE_NAME = "azure-usage.json"   # 本腳本累計的 Azure 字元用量（放在題庫 json 同一層，不含金鑰）
@@ -878,6 +879,32 @@ def collect_entries(root, items):
     return out
 
 
+DAILY_CATS = ("單字", "解釋", "例句", "片語", "其他")   # Daily 詳解分類，Kokoro 每類可選 1～4 個聲音輪流
+DAILY_MAX = 4
+
+
+def daily_cat(path, text):
+    """依檔案位置與檔名後綴分類。words/＝單字（含空格的是片語）；vocab/ 沒有後綴的整句、所在句與同義改寫 _pr＝其他。"""
+    p = Path(path)
+    if p.parent.name == "words":
+        return "片語" if " " in str(text).strip() else "單字"
+    m = re.search(r"_(pw|sw|hp|hs|hf|pe|se|en|pr|cf|fx|mx|dx|sx|e|c|p|s)\d*(?:x\d+)?$", p.stem)
+    k = m.group(1) if m else ""
+    if k in ("pw", "sw", "hp", "hs", "hf"):
+        return "單字"
+    if k in ("pe", "se", "en"):
+        return "解釋"
+    return "例句" if k and k != "pr" else "其他"
+
+
+def daily_voice(path, text, cat=None):
+    """Kokoro：依分類的輪流清單，按檔名固定挑一個（重跑結果相同）；其他引擎：固定用 VOCAB_VOICE。"""
+    if ENGINE != "kokoro" or not KSEL:
+        return VOCAB_VOICE
+    pool = KSEL["daily"][cat or daily_cat(path, text)]
+    return pool[zlib.crc32(Path(path).name.encode("utf-8")) % len(pool)]
+
+
 def deep_jobs(root: Path, items, vdir, wdir, seen):
     """深入詳解（word_deep.json）缺的音檔：單字 → words/{單字slug}.mp3；例句與短文 → vocab/{句子slug}.mp3（與網頁 deep.js 一致）。
     詳解裡本來就有的句子不重錄（網頁會直接播原本的檔）；標 ok:false 的錯誤示範不錄。"""
@@ -939,11 +966,12 @@ def deep_jobs(root: Path, items, vdir, wdir, seen):
                 made[p.name] = dict(text=t, words=words)
         jobs = []
         for p, t in want:
-            state = need(p, VOCAB_VOICE, VOCAB_RATE, t)
+            voice = daily_voice(p, t, "例句" if p.parent == vdir else None)
+            state = need(p, voice, VOCAB_RATE, t)
             if not state or p in seen:
                 continue
             seen.add(p)
-            jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(state == "redo")))
+            jobs.append(dict(name=p.name, text=t, voice=voice, rate=VOCAB_RATE, path=p, redo=(state == "redo")))
         if jobs:
             word = str(r.get("word") or words[0])
             groups.append(dict(key=f"深入詳解:{word}:{r.get('id')}", kind="深入", total=len(want), voice=VOCAB_VOICE, jobs=jobs, word=word, lemma=""))
@@ -1188,17 +1216,19 @@ def plan_daily(root: Path):
             for n, t in want:
                 if n.startswith("@"):   # 單字類：共用庫；已存在、或這次已排進別的項目就不重複
                     p = wdir / n[1:]
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE, t)
+                    voice = daily_voice(p, t)
+                    r = need(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
                 else:                   # 例句、所在句、句子：放 vocab/；同一句（所在句／整句／兩個字同一句）只排一次
                     p = vdir / n
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE, t)
+                    voice = daily_voice(p, t)
+                    r = need(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
-                jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
+                jobs.append(dict(name=p.name, text=t, voice=voice, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
             if jobs:
                 kind = "專名" if e.get("proper") else {"word": "單字", "phrase": "片語", "sentence": "句子"}.get(e["type"], "單字")
                 groups.append(dict(key=f"{e['qid']}:{e['text']}", kind=kind, total=len(want), voice=VOCAB_VOICE, jobs=jobs,
@@ -1215,11 +1245,12 @@ def plan_daily(root: Path):
                     if not s:
                         continue
                     p = vdir / f"{slug(s)}.mp3"
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE, s)
+                    voice = daily_voice(p, s, "其他")
+                    r = need(p, voice, VOCAB_RATE, s)
                     if not r or p in seen:
                         continue
                     seen.add(p)
-                    jobs.append(dict(name=p.name, text=s, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
+                    jobs.append(dict(name=p.name, text=s, voice=voice, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
                 if jobs:
                     groups.append(dict(key=f"{art_id(x)}:核心單字所在句", kind="句子", total=len(jobs), voice=VOCAB_VOICE, jobs=jobs))
         if MAKE_PHRASES:   # 簡報常用句型：每篇一組，整句 mp3 放 vocab/，檔名＝句型內容的 slug（同一句只錄一次）
@@ -1232,15 +1263,18 @@ def plan_daily(root: Path):
                     t = speak_text(ph)
                     t = re.sub(r"\s+", " ", t)
                     p = vdir / f"{slug(t)}.mp3"
-                    r = need(p, VOCAB_VOICE, VOCAB_RATE, t)
+                    voice = daily_voice(p, t, "片語")
+                    r = need(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
-                    jobs.append(dict(name=p.name, text=t, voice=VOCAB_VOICE, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
+                    jobs.append(dict(name=p.name, text=t, voice=voice, rate=VOCAB_RATE, path=p, redo=(r == "redo")))
                 if jobs:
                     groups.append(dict(key=f"{art_id(x)}:簡報句型", kind="句型", total=len(pps), voice=VOCAB_VOICE, jobs=jobs))
         if MAKE_DEEP:   # 深入詳解的單字與例句
             groups += deep_jobs(root, items, vdir, wdir, seen)
+    for g in groups:     # 清單上顯示這一組實際會用的聲音
+        g["voice"] = " / ".join(dict.fromkeys(j["voice"] for j in g["jobs"]))
     if STATE["dirty"]:   # 手動覆蓋的檔、--stamp 的基準：寫回 voices-log.json
         save_log()
     return groups
@@ -1332,6 +1366,7 @@ def resolve_part(name):
 
 def build_plan(part, root: Path):
     """給 json_merge.py 的手動錄製清單使用：part 可以是 part1…part7、daily（photo 也行）。"""
+    sync_voices(Path(root))   # 被 json_merge.py 匯入使用時，也要套用 Kokoro 的聲音選擇
     return SPECS[resolve_part(part)].plan(Path(root))
 
 
@@ -1644,7 +1679,7 @@ def check_kokoro():
     text = "Good morning. The meeting has been rescheduled to Thursday afternoon at three o'clock."
     print(f"試聽檔會存到：{out}\n（第一次執行會從 Hugging Face 下載模型與聲音，約 300MB，需要網路）")
     bad = 0
-    for v in dict.fromkeys(VOICES + [LETTER_VOICE, VOCAB_VOICE]):
+    for v in dict.fromkeys(VOICES + PASSAGE_VOICES + [LETTER_VOICE] + [n for vs in KSEL.get("daily", {}).values() for n in vs]):
         kv, _ = kokoro_voice(v)
         try:
             t0 = time.time()
@@ -1683,7 +1718,8 @@ def kokoro_defaults():
     m = KOKORO_VOICE_MAP
     return dict(pool_f=[m[k] for k in ("en-US-Ava", "en-US-Emma", "en-GB-Sonia", "en-AU-Natasha")],
                 pool_m=[m[k] for k in ("en-US-Andrew", "en-US-Brian", "en-GB-Ryan", "en-AU-William")],
-                letter=m["en-US-Ava"], vocab=m["en-US-Ava"], text=KOKORO_PREVIEW_TEXT)
+                letter=m["en-US-Ava"], vocab=m["en-US-Ava"], text=KOKORO_PREVIEW_TEXT,
+                daily_f=None, daily_m=None, daily={})      # None／空＝沿用舊設定（load_ksel 補上）
 
 
 def load_ksel(root):
@@ -1701,10 +1737,19 @@ def load_ksel(root):
         for k in ("letter", "vocab"):
             if j.get(k) in valid:
                 d[k] = j[k]
+        for key, g in (("daily_f", "f"), ("daily_m", "m")):
+            d[key] = [n for n in j.get(key) or [] if n in valid and n[1] == g] or None
+        for c, v in (j.get("daily") or {}).items():
+            vs = [n for n in ([v] if isinstance(v, str) else v) if n in valid][:DAILY_MAX]   # 舊格式是單一字串
+            if c in DAILY_CATS and vs:
+                d["daily"][c] = vs
         if isinstance(j.get("text"), str) and j["text"].strip():
             d["text"] = j["text"]
     except (OSError, ValueError, AttributeError, TypeError):
         pass
+    d["daily_f"] = d["daily_f"] or list(d["pool_f"])   # 舊的設定檔沒有 Daily 欄位：沿用原本的，聲音不會變
+    d["daily_m"] = d["daily_m"] or list(d["pool_m"])
+    d["daily"] = {c: d["daily"].get(c) or [d["vocab"]] for c in DAILY_CATS}
     KSEL.clear()
     KSEL.update(d)
     return KSEL
@@ -1725,14 +1770,16 @@ def build_voices(f, m):
 
 def sync_voices(root=None):
     """依目前的 ENGINE 設定全域聲音：kokoro＝用 kokoro-voices.json 的選擇；其他＝還原設定區原本的聲音。"""
-    global LETTER_VOICE, VOCAB_VOICE
+    global LETTER_VOICE, VOCAB_VOICE, PASSAGE_VOICES
     if ENGINE == "kokoro":
         sel = load_ksel(root or find_root() or HERE)
         VOICES[:] = build_voices(sel["pool_f"], sel["pool_m"])   # 就地修改：PASSAGE_VOICES 和 VOICES 是同一個 list
-        LETTER_VOICE, VOCAB_VOICE = sel["letter"], sel["vocab"]
+        PASSAGE_VOICES = build_voices(sel["daily_f"], sel["daily_m"])   # Daily 文章自己的輪流清單
+        LETTER_VOICE, VOCAB_VOICE = sel["letter"], sel["daily"]["單字"][0]
     else:
         VOICES[:] = _AZ_VOICES
         LETTER_VOICE, VOCAB_VOICE = _AZ_LETTER, _AZ_VOCAB
+        PASSAGE_VOICES = VOICES
 
 
 def preview_wav(voice, text, rate):
@@ -1777,23 +1824,26 @@ def stop_wav():
         pass
 
 
-def open_kokoro_dialog(parent, root, on_done):
+def open_kokoro_dialog(parent, root, on_done, daily=False):
     """Kokoro 聲音設定視窗：▶ 試聽每個聲音；「輪流」複選（女聲、男聲各自輪流）；字母／詳解各單選。按「套用」才生效並存檔。"""
     import tkinter as tk
     from tkinter import ttk, messagebox
 
     dlg = tk.Toplevel(parent)
-    dlg.title("Kokoro 聲音：試聽／選擇／輪流")
+    dlg.title("Kokoro 聲音：" + ("Daily" if daily else "Part 1～7"))
     dlg.geometry("780x700")
     dlg.transient(parent)
     sel = load_ksel(root)
     pq = queue.Queue()
     busy = dict(v=False)
 
+    help_text = ("Daily 專用設定。「文章輪流」可複選（至少一女一男）；單字／解釋／例句／片語／其他各勾 1～4 個聲音輪流念。"
+                 "其他＝所在句、整句、同義改寫。" if daily else
+                 "Part 1～7 專用設定。「輪流」可複選（至少一女一男），同一題固定同一個聲音；選項字母 A～E 單選一個。")
     ttk.Label(dlg, justify="left", foreground="#555", wraplength=740,
-              text="▶ 試聽　｜　「輪流」＝勾選的聲音會輪流使用（女聲、男聲各自輪；同一題固定同一個聲音，每次重跑結果都一樣）。"
-                   "題庫（Part 1～7、文章）用「輪流」；選項字母 A～E 與 Daily 詳解單字各自單選一個。"
-                   "至少要各勾一個女聲和一個男聲。按「套用並儲存」才會生效。").pack(anchor="w", padx=10, pady=(8, 4))
+              text="▶ 試聽　｜　" + help_text + "按「套用並儲存」才會生效。").pack(anchor="w", padx=10, pady=(8, 4))
+    fkey, mkey = ("daily_f", "daily_m") if daily else ("pool_f", "pool_m")
+    singles = DAILY_CATS if daily else ("字母 A～E",)
 
     top = ttk.Frame(dlg)
     top.pack(fill="x", padx=10)
@@ -1818,10 +1868,11 @@ def open_kokoro_dialog(parent, root, on_done):
     cv.bind("<Enter>", lambda e: cv.bind_all("<MouseWheel>", lambda ev: cv.yview_scroll(int(-ev.delta / 120), "units")))
     cv.bind("<Leave>", lambda e: cv.unbind_all("<MouseWheel>"))
 
-    chosen = set(sel["pool_f"]) | set(sel["pool_m"])
+    chosen = set(sel[fkey]) | set(sel[mkey])
     pool = {n: tk.BooleanVar(value=n in chosen) for n, _, _ in KOKORO_ALL}
     letter_var = tk.StringVar(value=sel["letter"])
-    vocab_var = tk.StringVar(value=sel["vocab"])
+    picks = {c: {n: tk.BooleanVar(value=n in sel["daily"][c]) for n, _, _ in KOKORO_ALL}
+             for c in DAILY_CATS} if daily else {}
     count = tk.StringVar()
 
     def update_count(*_):
@@ -1834,7 +1885,7 @@ def open_kokoro_dialog(parent, root, on_done):
             warn = "　（只選 1 個時，同性別的多位說話者會用同一個聲音）"
         count.set(f"輪流：女聲 {nf} 個、男聲 {nm} 個{warn}")
 
-    for c, h in enumerate(("試聽", "聲音", "性別", "口音", "輪流", "字母 A～E", "詳解單字")):
+    for c, h in enumerate(("試聽", "聲音", "性別", "口音", "文章輪流" if daily else "輪流") + singles):
         ttk.Label(inner, text=h, font=("TkDefaultFont", 9, "bold")).grid(row=0, column=c, padx=8, pady=(2, 4), sticky="w")
     for r, (n, g, acc) in enumerate(KOKORO_ALL, 1):
         ttk.Button(inner, text="▶", width=3, command=lambda n=n: preview(n)).grid(row=r, column=0, padx=8, pady=1)
@@ -1842,13 +1893,22 @@ def open_kokoro_dialog(parent, root, on_done):
         ttk.Label(inner, text="女" if g == "F" else "男").grid(row=r, column=2, padx=8)
         ttk.Label(inner, text=acc).grid(row=r, column=3, padx=8)
         ttk.Checkbutton(inner, variable=pool[n]).grid(row=r, column=4, padx=8)
-        ttk.Radiobutton(inner, variable=letter_var, value=n).grid(row=r, column=5, padx=8)
-        ttk.Radiobutton(inner, variable=vocab_var, value=n).grid(row=r, column=6, padx=8)
+        for c, name in enumerate(singles, 5):
+            if daily:
+                ttk.Checkbutton(inner, variable=picks[name][n],
+                                command=lambda name=name, n=n: limit(name, n)).grid(row=r, column=c, padx=8)
+            else:
+                ttk.Radiobutton(inner, variable=letter_var, value=n).grid(row=r, column=c, padx=8)
     for v in pool.values():
         v.trace_add("write", update_count)
     update_count()
 
     ttk.Label(dlg, textvariable=count).pack(anchor="w", padx=10, pady=(6, 0))
+
+    def limit(cat, name):
+        if sum(v.get() for v in picks[cat].values()) > DAILY_MAX:
+            picks[cat][name].set(False)
+            status.set(f"「{cat}」最多選 {DAILY_MAX} 個，要換人請先取消一個。")
 
     def preview(name):
         if busy["v"]:
@@ -1889,13 +1949,27 @@ def open_kokoro_dialog(parent, root, on_done):
         dlg.destroy()
 
     def apply():
-        f = [n for n, g, _ in KOKORO_ALL if g == "F" and pool[n].get()]
-        m = [n for n, g, _ in KOKORO_ALL if g == "M" and pool[n].get()]
+        def keep(gg, key):   # 原本已選的維持原順序、新勾的排後面，避免什麼都沒改卻打亂分配
+            old = [n for n in sel[key] if pool[n].get()]
+            return old + [n for n, g, _ in KOKORO_ALL if g == gg and pool[n].get() and n not in old]
+
+        f, m = keep("F", fkey), keep("M", mkey)
         if not f or not m:
             messagebox.showwarning("還不能套用", "女聲、男聲各至少要勾選一個「輪流」。", parent=dlg)
             return
-        KSEL.update(pool_f=f, pool_m=m, letter=letter_var.get(), vocab=vocab_var.get(),
-                    text=text_var.get().strip() or KOKORO_PREVIEW_TEXT)
+        chosen_by_cat = {}
+        for c, vs in picks.items():
+            old = [n for n in sel["daily"][c] if vs[n].get()]
+            chosen_by_cat[c] = old + [n for n, v in vs.items() if v.get() and n not in old]
+            if not chosen_by_cat[c]:
+                messagebox.showwarning("還不能套用", f"「{c}」至少要選一個聲音。", parent=dlg)
+                return
+        KSEL.update({fkey: f, mkey: m}, text=text_var.get().strip() or KOKORO_PREVIEW_TEXT)
+        if daily:
+            KSEL["daily"] = chosen_by_cat
+            KSEL["vocab"] = chosen_by_cat["單字"][0]
+        else:
+            KSEL["letter"] = letter_var.get()
         try:
             save_ksel(root)
         except OSError as e:
@@ -1909,9 +1983,17 @@ def open_kokoro_dialog(parent, root, on_done):
     btns.pack(fill="x", padx=10, pady=8)
     ttk.Button(btns, text="套用並儲存", command=apply).pack(side="right")
     ttk.Button(btns, text="取消", command=close).pack(side="right", padx=6)
-    ttk.Button(btns, text="恢復預設", command=lambda: (
-        [pool[n].set(n in set(kokoro_defaults()["pool_f"] + kokoro_defaults()["pool_m"])) for n in pool],
-        letter_var.set(kokoro_defaults()["letter"]), vocab_var.set(kokoro_defaults()["vocab"]))).pack(side="left")
+    def reset():
+        base = kokoro_defaults()
+        on = set(base["pool_f"] + base["pool_m"])
+        for n in pool:
+            pool[n].set(n in on)
+        letter_var.set(base["letter"])
+        for vs in picks.values():
+            for n, v in vs.items():
+                v.set(n == base["vocab"])
+
+    ttk.Button(btns, text="恢復預設", command=reset).pack(side="left")
     dlg.protocol("WM_DELETE_WINDOW", close)
     poll()
 
@@ -2183,6 +2265,9 @@ def generate(jobs, spec, log, progress, stop, root=None):
         log(m)
         progress(st["ok"] + st["bad"], total)
 
+    if ENGINE == "azure" and not AZURE_ENABLED:
+        log("✗ Azure 功能目前停用（AZURE_ENABLED = False）。")
+        return 0, len(jobs), 0
     region = ""
     VSTAT.clear()
     STATS.clear()
@@ -2639,7 +2724,11 @@ def run_gui(root: Path, spec: Spec):
         if ENGINE == "kokoro":
             if not KSEL:
                 load_ksel(root)
-            k_info.set(f"輪流：女聲 {len(KSEL['pool_f'])} 個、男聲 {len(KSEL['pool_m'])} 個　字母：{KSEL['letter']}　詳解：{KSEL['vocab']}")
+            if spec.daily:
+                k_info.set(f"文章輪流 {len(KSEL['daily_f'])} 女 {len(KSEL['daily_m'])} 男　"
+                           + "　".join(f"{c}：{'+'.join(KSEL['daily'][c])}" for c in DAILY_CATS))
+            else:
+                k_info.set(f"輪流 {len(KSEL['pool_f'])} 女 {len(KSEL['pool_m'])} 男　字母：{KSEL['letter']}")
             bar_k.pack(fill="x", padx=10, pady=(0, 4), after=bar2)
         else:
             bar_k.pack_forget()
@@ -2653,13 +2742,15 @@ def run_gui(root: Path, spec: Spec):
         if S["running"]:
             messagebox.showinfo("正在產生中", "產生中不能改聲音，請等這一批做完或先按停止。")
             return
-        open_kokoro_dialog(win, root, kokoro_changed)
+        open_kokoro_dialog(win, root, kokoro_changed, daily=spec.daily)
 
     ttk.Button(bar_k, text="🎙 Kokoro 聲音：試聽／選擇／輪流…", command=open_k).pack(side="left")
     ttk.Label(bar_k, textvariable=k_info, foreground="#555").pack(side="left", padx=8)
 
     ENG_CHOICES = ["Azure Speech（動用點數）", "edge-tts（免費，目前常 403）", "Kokoro（本機離線免費）"]
     ENG_KEYS = ["azure", "edge-tts", "kokoro"]
+    if not AZURE_ENABLED:
+        del ENG_CHOICES[0], ENG_KEYS[0]
     eng_var = tk.StringVar(value=ENG_CHOICES[ENG_KEYS.index(ENGINE)])
     ttk.Label(bar2, text="　引擎：").pack(side="left")
     eng_cb = ttk.Combobox(bar2, textvariable=eng_var, values=ENG_CHOICES, state="readonly", width=30)
@@ -2848,8 +2939,12 @@ def main():
         ENGINE = "edge-tts"
     elif "--kokoro" in flags:
         ENGINE = "kokoro"
-    elif "--azure" in flags:
+    elif "--azure" in flags and AZURE_ENABLED:
         ENGINE = "azure"
+    if not AZURE_ENABLED and flags & {"--azure", "--check-azure", "--usage"}:
+        print("Azure 功能目前停用（AZURE_ENABLED = False）。")
+        if flags & {"--check-azure", "--usage"}:
+            return
     sync_voices()                        # Kokoro：套用 kokoro-voices.json 的聲音選擇；其他引擎：還原設定區的聲音
     if "--check-kokoro" in flags:
         sys.exit(check_kokoro())
@@ -2908,6 +3003,8 @@ def main():
                 pass
         return
 
+    if not spec and find_root(SPECS["daily"]):   # 沒指定題庫：直接進 Daily；要做 Part 1～7 按「切換題庫」
+        spec = SPECS["daily"]
     while True:
         spec = spec or pick_part_gui(root)
         if not spec:
