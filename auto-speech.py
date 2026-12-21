@@ -62,6 +62,8 @@ Azure 設定：金鑰與區域只從 Windows 環境變數讀取（絕不寫進�
 
 文字紀錄：voices-log.json 也記每個 mp3 念的文字與檔案大小。文稿改過的檔會自動列入補錄清單（↻）；手動覆蓋的檔下次執行時自動更新紀錄。
   舊檔沒有文字紀錄：確定現有 mp3 都正確時執行一次 python auto-speech.py daily --stamp --dry 建立基準（要在下一次 json_merge.py 之前）。
+標記重錄：網頁詳解圈選後按「🚩 標記」，再到「🔧 音檔修復」下載 audio-redo.json 放到 daily.json 旁邊；
+  視窗按「🚩 重錄已標記」，或執行 python auto-speech.py --marked。
 版本紀錄：每個產生成功的 mp3 會記到 voices-log.json（放在題庫 json 同一層：聲音、語速、引擎、日期）。
   --redo      除了缺檔，也把「紀錄的聲音／語速和目前設定不同」的檔列入重錄
   --redo-all  再加上「沒有紀錄的舊檔」（這支程式加入紀錄功能之前做的檔）
@@ -144,6 +146,8 @@ KOKORO_VOICE_MAP = {
     "_F": "af_heart",
     "_M": "am_michael",
 }
+MARK_GLOB = "audio-redo*.json"  # 網頁「🚩 標記」下載的重錄清單（和 daily.json 放同一層；下載多次的 audio-redo (1).json 也會一起讀）
+MARK_SWAP_VOICE = True        # 標記重錄的檔換一個聲音（Kokoro 同聲音同文字會念得一模一樣）；False＝維持原聲音
 LOG_NAME = "voices-log.json"  # 版本紀錄檔（和題庫 json 放同一層）：記每個 mp3 用過的聲音／語速／日期
 
 # 各題庫：file＝題庫 json；sub＝audio 底下的資料夾；rate＝語速（"-10%" 更慢、"+0%" 正常）；
@@ -234,6 +238,53 @@ def begin(root):
     except (OSError, ValueError):
         STATE["log"] = {}
     STATE["dirty"] = 0
+    STATE["marks"] = load_marks(root)
+
+
+def load_marks(root):
+    """→ {相對路徑: 標記時間(ms)}；多個檔合併，同一路徑取最新。"""
+    out = {}
+    for f in sorted(Path(root).glob(MARK_GLOB)):
+        try:
+            for k, t in json.loads(f.read_text(encoding="utf-8-sig"))["files"].items():
+                out[k] = max(out.get(k, 0), int(t))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as ex:
+            print(f"⚠ {f.name} 讀取失敗，略過：{ex}")
+    return out
+
+
+def clear_done_marks(root, log):
+    """清單裡的檔全部重錄完才刪掉那份 audio-redo*.json；還有沒做完的就保留。"""
+    for f in sorted(Path(root).glob(MARK_GLOB)):
+        try:
+            files = json.loads(f.read_text(encoding="utf-8-sig"))["files"]
+            left = sum(1 for k, t in files.items() if ((STATE["log"].get(k) or {}).get("mark") or 0) < int(t))
+            if left:
+                log(f"{f.name} 還有 {left} 個未重錄，先保留。")
+            else:
+                f.unlink()
+                log(f"標記的檔都重錄完了，已刪除 {f.name}")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as ex:
+            log(f"⚠ 無法處理 {f.name}：{ex}")
+
+
+def is_marked(path):
+    """網頁標記過、而且標記之後還沒重錄。"""
+    key = rel_key(path)
+    t = STATE.get("marks", {}).get(key, 0)
+    return t > ((STATE["log"].get(key) or {}).get("mark") or 0)
+
+
+def swap_voice(job):
+    """同性別、同口音換下一個 Kokoro 聲音（優先用你勾選過的聲音）。"""
+    rec = STATE["log"].get(rel_key(job["path"])) or {}
+    now = kokoro_voice(rec.get("voice") or job["voice"])[0]
+    mine = [n for k in ("pool_f", "pool_m", "daily_f", "daily_m") for n in KSEL.get(k) or []]
+    mine += [n for vs in KSEL.get("daily", {}).values() for n in vs]
+    pool = [n for n in dict.fromkeys(mine) if n[:2] == now[:2]]
+    if not [n for n in pool if n != now]:
+        pool = [n for n, _, _ in KOKORO_ALL if n[:2] == now[:2]]
+    return pool[(pool.index(now) + 1 if now in pool else 0) % len(pool)]
 
 
 def rel_key(path):
@@ -264,7 +315,7 @@ def check_text(path, text):
             STATE["dirty"] += 1
         return False
     if rec.get("size") and rec["size"] != size:
-        STATE["log"][key] = dict(text=text, size=size, engine="manual",
+        STATE["log"][key] = dict(text=text, size=size, engine="manual", **({"mark": rec["mark"]} if rec.get("mark") else {}),
                                  date=datetime.fromtimestamp(Path(path).stat().st_mtime).strftime("%Y-%m-%d %H:%M"))
         STATE["dirty"] += 1
         return False
@@ -278,6 +329,8 @@ def need(path, sig, rate, text=None):
         STATE["wanted"].add(Path(path))
     if not ok_file(path):
         return "new"
+    if is_marked(path):
+        return "redo"
     if text is not None and check_text(path, text):
         return "redo"
     if STATE["redo"] <= 0:
@@ -287,14 +340,16 @@ def need(path, sig, rate, text=None):
         return "redo" if STATE["redo"] >= 2 else None
     # 想用的聲音（want）要和現在設定相同；實際用的聲音只要「同一個人、等級不比設定差」就算新（Omni 成功＝比設定好，不重錄；降到中／低＝重錄）
     want = rec.get("want", rec.get("voice"))
-    same = (rec.get("engine") == ENGINE and want == sig and sig_ok(rec.get("voice") or "", sig)
+    same = (rec.get("engine") == ENGINE and want == sig and (rec.get("mark") or sig_ok(rec.get("voice") or "", sig))
             and (rec.get("rate") or "") == (rate or ""))
     return None if same else "redo"
 
 
 def record(path, sig, rate, want=None, text=""):
     """sig＝實際用的聲音；want＝設定想用的聲音（沒傳＝同 sig）。"""
-    STATE["log"][rel_key(path)] = dict(voice=sig, want=want or sig, rate=rate or "", engine=ENGINE,
+    key = rel_key(path)
+    mark = STATE.get("marks", {}).get(key) or (STATE["log"].get(key) or {}).get("mark")
+    STATE["log"][key] = dict(voice=sig, want=want or sig, **({"mark": mark} if mark else {}), rate=rate or "", engine=ENGINE,
                                        date=datetime.now().strftime("%Y-%m-%d %H:%M"),
                                        text=text, size=Path(path).stat().st_size)
     STATE["dirty"] += 1
@@ -1275,6 +1330,23 @@ def plan_daily(root: Path):
             groups += deep_jobs(root, items, vdir, wdir, seen)
     for g in groups:     # 清單上顯示這一組實際會用的聲音
         g["voice"] = " / ".join(dict.fromkeys(j["voice"] for j in g["jobs"]))
+    queued = {j["path"] for g in groups for j in g["jobs"]}
+    for key in STATE.get("marks", {}):   # 標記的檔不在上面的清單（例如待補詳解的字）：照版本紀錄的文字重錄
+        p = root / key
+        if p in queued or p.parent not in (root / VOCAB_SUB, root / WORDS_SUB) or not is_marked(p):
+            continue
+        t = (STATE["log"].get(key) or {}).get("text")
+        if not t and p.parent == root / WORDS_SUB and len(p.stem) < 40:
+            t = p.stem.replace("-", " ")
+        if not t:
+            print(f"⚠ 標記的 {key} 沒有文字紀錄，無法重錄")
+            continue
+        voice = daily_voice(p, t)
+        groups.append(dict(key=f"標記:{p.name}", kind="標記", total=1, voice=voice, word=t, lemma="",
+                           jobs=[dict(name=p.name, text=t, voice=voice, rate=VOCAB_RATE, path=p, redo=True)]))
+    for g in groups:
+        for j in g["jobs"]:
+            j["marked"] = is_marked(j["path"])
     if STATE["dirty"]:   # 手動覆蓋的檔、--stamp 的基準：寫回 voices-log.json
         save_log()
     return groups
@@ -1648,7 +1720,7 @@ async def synth_kokoro(job, spec, sem, st, log):
                 tmp.write_bytes(data)
                 tmp.replace(job["path"])
                 st["ok"] += 1
-                record(job["path"], sig, rate, text=job_text(job))
+                record(job["path"], sig, rate, job.get("want"), text=job_text(job))
                 if STATE["dirty"] >= 20:
                     save_log()
                 kvs = "+".join(dict.fromkeys(kokoro_voice(v)[0] for _, v in parts))
@@ -2290,6 +2362,11 @@ def generate(jobs, spec, log, progress, stop, root=None):
     elif ENGINE == "kokoro":
         if not ensure_kokoro(log):
             return 0, len(jobs), 0
+        if MARK_SWAP_VOICE:
+            for j in jobs:
+                if j.get("marked") and not j.get("parts"):
+                    j["want"] = j.get("want") or j["voice"]
+                    j["voice"] = swap_voice(j)
         chars = sum(len(plain_text(t)) for j in jobs for t, _ in (j.get("parts") or [(j["text"], j["voice"])]))
         log(f"引擎：Kokoro（本機離線、免費）。本次 {total} 個檔、約 {chars:,} 字元。第一次使用會先下載模型，之後不用網路。")
 
@@ -2318,6 +2395,8 @@ def generate(jobs, spec, log, progress, stop, root=None):
                 save_log()
             except OSError as e:
                 log(f"✗ 無法寫入版本紀錄 {LOG_NAME}：{e}")
+        if STATE["root"] and not STATE["dirty"]:   # 版本紀錄有存成功才清清單
+            clear_done_marks(STATE["root"], log)
         if ENGINE == "azure" and STATE["root"]:
             try:
                 save_usage(STATE["root"])
@@ -2421,6 +2500,7 @@ def run_gui(root: Path, spec: Spec):
     S = dict(groups=[], checked=set(), running=False, stop=threading.Event(), result=None)
     q = queue.Queue()
     unit = spec.unit
+    mark_btn = []
     kind_btns = {}   # Daily 的「文章／詳解」切換鈕：{True: 文章鈕, False: 詳解鈕}
 
     ttk.Label(win, text=spec.folder_note(root), foreground="#555").pack(anchor="w", padx=10, pady=(8, 2))
@@ -2483,6 +2563,9 @@ def run_gui(root: Path, spec: Spec):
         summary.config(text=f"已勾選 {len(g)} {unit}，共 {n} 個檔" + (f"（其中 {rn} 個重錄）" if rn else "")
                        + f"，預估約 {spec.est_minutes(n) if n else 0} 分鐘　（全部 {total} 個檔" + (f"，含重錄 {rt} 個" if rt else "") + "）")
         start_btn.config(state="normal" if (n and not S["running"]) else "disabled")
+        if mark_btn:
+            m = sum(1 for x in S["groups"] for j in x["jobs"] if j.get("marked"))
+            mark_btn[0].config(text=f"🚩 重錄已標記（{m} 個檔）", state="normal" if (m and not S["running"]) else "disabled")
         refresh_kind_btns()
 
     def row_values(i, g):
@@ -2502,6 +2585,11 @@ def run_gui(root: Path, spec: Spec):
     def reload_plan():
         S["groups"] = spec.plan(root)
         S["checked"] = set()
+        if spec.daily:
+            files = [f.name for f in sorted(root.glob(MARK_GLOB))]
+            todo = sum(1 for g in S["groups"] for j in g["jobs"] if j.get("marked"))
+            log(f"標記清單：{'、'.join(files)}，共 {len(STATE['marks'])} 筆，待重錄 {todo} 個" if files
+                else f"標記清單：在 {root} 找不到 audio-redo.json")
         repaint()
         detail.delete("1.0", "end")
 
@@ -2625,13 +2713,20 @@ def run_gui(root: Path, spec: Spec):
         ttk.Button(bar3, text="勾選並開始", command=lambda: by_word(True)).pack(side="left", padx=4)
         ttk.Label(bar3, text="例：submit　或　submit, invoice　或貼檔名 surcharge_p1.mp3, bill.mp3（只會列出「缺檔」的詳解；完全相同優先，找不到才找包含）", foreground="#555").pack(side="left", padx=6)
 
-    def start():
-        jobs = [j for i in sorted(S["checked"], key=int) for j in S["groups"][int(i)]["jobs"]]
+    def start(marked=False):
+        if S["running"]:
+            return
+        if marked:
+            jobs = [j for g in S["groups"] for j in g["jobs"] if j.get("marked")]
+        else:
+            jobs = [j for i in sorted(S["checked"], key=int) for j in S["groups"][int(i)]["jobs"]]
         if not jobs:
             return
         S["running"] = True
         S["stop"].clear()
         start_btn.config(state="disabled")
+        if mark_btn:
+            mark_btn[0].config(state="disabled")
         stop_btn.config(state="normal")
         switch_btn.config(state="disabled")
         redo_cb.config(state="disabled")
@@ -2690,6 +2785,9 @@ def run_gui(root: Path, spec: Spec):
 
     start_btn = ttk.Button(act, text="▶ 開始產生勾選的", command=start, state="disabled")
     start_btn.pack(side="left")
+    if spec.daily:
+        mark_btn.append(ttk.Button(act, text="🚩 重錄已標記", command=lambda: start(True), state="disabled"))
+        mark_btn[0].pack(side="left", padx=(6, 0))
     stop_btn = ttk.Button(act, text="■ 停止（做完手上的就停）", command=lambda: (S["stop"].set(), log("要求停止…")), state="disabled")
     stop_btn.pack(side="left", padx=6)
     ttk.Button(act, text="重新掃描", command=lambda: None if S["running"] else reload_plan()).pack(side="left")
@@ -2847,6 +2945,9 @@ def parse_selection(ans, groups):
 
 def run_cli(root: Path, spec: Spec, dry: bool):
     groups = spec.plan(root)
+    if "--marked" in sys.argv:   # 只做網頁標記的檔
+        groups = [dict(g, jobs=[j for j in g["jobs"] if j.get("marked")]) for g in groups]
+        groups = [g for g in groups if g["jobs"]]
     if not groups:
         print("✔ 所有音檔都齊了，沒有需要產生的檔案。")
         if spec.daily:
@@ -2983,7 +3084,9 @@ def main():
         clean_orphans(root, lambda m: input(m + " (y/N) ").strip().lower() == "y")
         return
 
-    want_cli = "--cli" in flags or "--dry" in flags
+    want_cli = bool(flags & {"--cli", "--dry", "--marked"})
+    if "--marked" in flags:
+        spec = SPECS["daily"]
     if not want_cli:
         try:
             import tkinter  # noqa: F401

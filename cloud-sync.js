@@ -38,7 +38,7 @@
     try {
       const A = JSON.parse(a), B = JSON.parse(b);
       if (!Array.isArray(A) || !Array.isArray(B) || ![...A, ...B].every(x => x && x.id)) return null;
-      const m = new Map(); [...B, ...A].forEach(x => m.set(x.id, x));
+      const m = new Map(); [...B, ...A].forEach(x => { const o = m.get(x.id); if (!(o && x.au && (o.t || 0) > (x.t || 0))) m.set(x.id, x); }); // au＝音檔重錄標記：同一筆取時間較新的
       return JSON.stringify([...m.values()].sort((x, y) => (y.t || 0) - (x.t || 0)));
     } catch (e) { return null; }
   }

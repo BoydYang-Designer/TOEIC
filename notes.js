@@ -723,12 +723,14 @@ function dnBar() {
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
   const auS = dnSelAudio(S_.text, S_.type); // 圈選的這段有 mp3 才出現「複製檔名」
   const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="複製音檔檔名：${esc(auS.name)}（${esc(auS.dir)}）">🔊 複製檔名</button>` : '';
+  const auM = !!(auS && dnAuMarks()[auS.dir + auS.name]);
+  const mkB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 已標記' : '🚩 標記'}</button>` : '';
   const myB = det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句');
   const seeRow = `${seeB}${relBtn}${relSolo}`; // 「看詳解」獨立一列、放最大最明顯
   const acts = two ? `${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}${myB}`
     : `${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}${myB}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
   /* 版面：整個面板包在「第一個 div」（.dnb-main）裡，由上到下：標題列（已選＋狀態＋×）→ 第 1 列 單字／片語／句子 → 第 2 列 看詳解／入庫／加到詳解延伸 → 最下面接 deep.js 的「加到深入詳解」（它接在第一個 div 的最後面，所以會落在最底） */
-  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p>${auB}<button onmousedown="event.preventDefault()" onclick="dnToggleType()" class="dnb-tp" aria-expanded="${!!DN.typeOpen}" title="類型猜錯時，點這裡切換單字／片語／句子">${DNT[S_.type]} ▾</button><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
+  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p>${mkB}${auB}<button onmousedown="event.preventDefault()" onclick="dnToggleType()" class="dnb-tp" aria-expanded="${!!DN.typeOpen}" title="類型猜錯時，點這裡切換單字／片語／句子">${DNT[S_.type]} ▾</button><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
     ${DN.typeOpen ? `<div class="dnb-row dnb-type"><div class="dnb-seg" role="group" aria-label="類型">${tb('word')}${tb('phrase')}${tb('sentence')}</div></div>` : ''}
     ${seeRow ? `<div class="dnb-row dnb-see">${seeRow}</div>` : ''}<div class="dnb-row dnb-act">${acts}</div></div>`;
 }
@@ -899,6 +901,7 @@ function dnAuRender() {
     <div class="flex flex-wrap items-center gap-2 mb-2">${fb('', '全部（' + (A.slots.length + A.deep.length) + '）')}${fb('changed', '文字已更新（' + n('changed') + '）')}${fb('replaced', '已手動覆蓋（' + n('replaced') + '）')}${fb('miss', '沒有 mp3（' + n('miss') + '）')}${fb('norec', '無文字紀錄（' + n('norec') + '）')}
       <button onclick="dnAuPlayAll()" class="${dnSm}">▶ 依序播放</button><button onclick="dnAuStop()" class="${dnSm}">■ 停止</button><span class="text-xs text-slate-500">孤兒 ${A.orph.length}</span></div>
     <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-400 text-left"><th class="p-1.5">位置</th><th class="p-1.5">念的文字</th><th class="p-1.5"></th><th class="p-1.5">實際播放的檔案</th><th class="p-1.5">錄音</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="p-3 text-xs text-slate-400">這一類沒有項目。</td></tr>'}</tbody></table></div>
+    ${dnAuMarkHtml()}
     <h3 class="text-xs font-bold text-slate-400 mt-4 mb-1">孤兒檔（在 vocab/ 裡、名字屬於這個字，但目前詳解沒有任何 🔊 用到它）</h3>
     ${orows ? `<ul class="space-y-1">${orows}</ul>` : '<p class="text-xs text-slate-400">沒有。</p>'}
     <h3 class="text-sm font-bold mt-5 mb-1">深入詳解（${A.deep.length}）</h3>
@@ -958,6 +961,55 @@ function dnSelAudio(t, type) { // 圈選的字／片語 → 共用單字庫 word
   return type === 'sentence' ? (v || w) : (w || v);
 }
 function dnCopyAuName() { const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a) { dnToast('這段沒有 mp3'); return; } auCopy(a.name); dnToast('已複製檔名：' + a.name + '（' + a.dir + '）'); }
+/* ---------- 🚩 標記要重錄的音檔 ----------
+   獨立存在 localStorage 'toeicAuRedo'（toeic 開頭 → cloud-sync 會同步）：[{ id:'audio/daily/vocab/xxx.mp3', t:時間(ms), au:1, off?:1 }]，
+   手機與電腦的清單依 id 自動合併；取消用 off 記下，才不會被另一台的舊資料帶回來。
+   下載成 audio-redo.json 放到 daily.json 旁邊，auto-speech.py 依此重錄；重錄後 voices-log.json 會記 mark，網頁讀到就自動拿掉標記。 */
+const DN_AUKEY = 'toeicAuRedo';
+function dnAuList() { try { const a = JSON.parse(localStorage.getItem(DN_AUKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function dnAuMarks() { const m = {}; dnAuList().forEach(x => { if (!x.off) m[x.id] = x.t; }); return m; } // { 路徑: 標記時間 }
+function dnAuSet(keys, on, t) {
+  if (!keys.length) return;
+  const m = new Map(dnAuList().map(x => [x.id, x]));
+  keys.forEach(id => m.set(id, Object.assign({ id, t: t || Date.now(), au: 1 }, on ? {} : { off: 1 })));
+  try { localStorage.setItem(DN_AUKEY, JSON.stringify([...m.values()])); } catch (e) { dnToast('標記儲存失敗'); }
+}
+function dnAuMigrate() { // 上一版標記放在主存檔 S.auRedo：搬到獨立清單
+  try {
+    if (!S.auRedo) return;
+    const have = new Set(dnAuList().map(x => x.id));
+    Object.entries(S.auRedo).forEach(([k, t]) => { if (!have.has(k)) dnAuSet([k], true, t); });
+    delete S.auRedo; save();
+  } catch (e) {}
+}
+function dnToggleAuMark() {
+  const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a) { dnToast('這段沒有 mp3'); return; }
+  const k = a.dir + a.name, on = !dnAuMarks()[k];
+  dnAuSet([k], on);
+  dnToast(on ? '已標記重錄：' + a.name + '（共 ' + Object.keys(dnAuMarks()).length + ' 個）' : '已取消標記：' + a.name);
+  dnBar();
+}
+async function dnAuMarkPrune() { // 拿掉已經重錄完成的標記
+  try {
+    const m = dnAuMarks(); if (!Object.keys(m).length) return;
+    const log = await dnAuLoadLog(); if (!log) return;
+    const done = Object.keys(m).filter(k => log[k] && log[k].mark >= m[k]);
+    if (done.length) { dnAuSet(done, false); dnBar(); }
+  } catch (e) {}
+}
+setTimeout(() => { dnAuMigrate(); dnAuMarkPrune(); }, 1500);
+function dnAuMarkDownload() {
+  const m = dnAuMarks(), n = Object.keys(m).length; if (!n) { dnToast('目前沒有標記'); return; }
+  dnDownload('audio-redo.json', JSON.stringify({ files: m }, null, 1), 'application/json');
+  dnToast('已下載 audio-redo.json（' + n + ' 個檔）');
+}
+function dnAuMarkRemove(b) { dnAuSet([b.dataset.k], false); dnBar(); dnAuRender(); }
+function dnAuMarkClear() { if (!confirm('清除全部重錄標記？')) return; dnAuSet(Object.keys(dnAuMarks()), false); dnBar(); dnAuRender(); }
+function dnAuMarkHtml() {
+  const ks = Object.keys(dnAuMarks());
+  const li = ks.map(k => `<li class="flex flex-wrap items-center gap-2"><code class="text-xs break-all">${esc(k)}</code><button onclick="dnAuPlayFile('${esc(k)}')" class="${dnSm}">▶</button><button data-k="${esc(k)}" onclick="dnAuMarkRemove(this)" class="${dnSm}">取消</button></li>`).join('');
+  return `<h3 class="text-sm font-bold mt-4 mb-1">🚩 已標記重錄（全部詳解共 ${ks.length} 個）</h3>${ks.length ? `<ul class="space-y-1">${li}</ul><div class="flex gap-2 mt-2"><button onclick="dnAuMarkDownload()" class="${dnSm}">⬇ 下載 audio-redo.json</button><button onclick="dnAuMarkClear()" class="${dnSm}">全部清除</button></div>` : '<p class="text-xs text-slate-400">沒有。</p>'}`;
+}
 function dnToggleType() { DN.typeOpen = !DN.typeOpen; dnBar(); }
 function myphAddSel() { const s = DN.sel; if (!s || s.src === 'detail') return; myphAdd(s.qid, s.from, s.to); dnSelClear(); }
 function dnSelClear() { DN.sel = null; DN.typeOpen = false; try { window.getSelection().removeAllRanges(); } catch (e) {} dnBar(); }
