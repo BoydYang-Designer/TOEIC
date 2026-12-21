@@ -1340,18 +1340,25 @@ function prAzRowH() { // 視窗下方：目前用哪種評分、切換、本月�
 /* ---------- 快捷鍵（視窗開著時） ----------
    P＝錄音／停止　O＝聽我的錄音（再按一次停止）　Enter＝聽範例（播放中再按＝從頭播）
    ↑／↓＝上一句／下一句　←＝顯示／隱藏英文　→＝顯示／隱藏中文翻譯　Esc＝關閉
+   A＝改用 Azure 評分　S＝改用瀏覽器辨識（用 e.code 判斷實體按鍵）
    空白鍵不再有功能（只擋掉預設行為，避免焦點還在按鈕上時被當成再點一次按鈕）。 */
 document.addEventListener('keydown', e => {
   if (!document.getElementById('pron-ov') || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   if (e.key === 'Escape') { e.preventDefault(); prClose(); }
   else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); } // 空白鍵不再有功能，只擋掉捲動／誤觸焦點按鈕
-  else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); if (e.repeat) return; if (PR.blob) prPlayMine(); else { try { dnToast('還沒有錄音，先按 P 錄一次再聽'); } catch (x) {} } } // O＝聽我的錄音（再按一次停止）
+  else if (e.code === 'KeyO') { e.preventDefault(); if (e.repeat) return; if (PR.blob) prPlayMine(); else { try { dnToast('還沒有錄音，先按 P 錄一次再聽'); } catch (x) {} } } // O＝聽我的錄音（再按一次停止）
   else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); prNav(e.key === 'ArrowUp' ? -1 : 1); } // ↑ 上一句／↓ 下一句（長按可連續切換）
   else if (e.key === 'ArrowLeft') { e.preventDefault(); if (e.repeat) return; prEnToggle(); } // ←＝顯示／隱藏英文
   else if (e.key === 'ArrowRight') { e.preventDefault(); if (e.repeat) return; if (PR.zh || prZhOf(PR.text)) prZhToggle(); else { try { dnToast('這一句沒有中文翻譯'); } catch (x) {} } } // →＝顯示／隱藏中文翻譯
   else if (e.key === 'Enter') { e.preventDefault(); if (prReplayOn() && e.repeat) return; prListen(prReplayOn()); }
-  else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); if (e.repeat) return; prToggle(); } // P＝錄音／停止
+  else if (e.code === 'KeyP') { e.preventDefault(); if (e.repeat) return; prToggle(); } // P＝錄音／停止
+  else if (e.code === 'KeyA' || e.code === 'KeyS') { // A＝Azure 評分　S＝瀏覽器辨識
+    e.preventDefault(); if (e.repeat) return;
+    if (PR.st !== 'idle') { try { dnToast('錄音／辨識中，結束後再切換'); } catch (x) {} return; }
+    prAzSet(e.code === 'KeyA' ? 1 : 0);
+    try { dnToast(prAzOn() ? '☁ Azure 評分' : e.code === 'KeyA' ? 'Azure 目前無法使用，暫用瀏覽器辨識' : '🌐 瀏覽器辨識'); } catch (x) {}
+  }
 }, true);
 document.addEventListener('keyup', e => { if (document.getElementById('pron-ov') && (e.key === ' ' || e.key === 'Spacebar')) e.preventDefault(); }, true);
 /* ---------- 在練習視窗裡選取英文字／片語／句子 → 入庫 ----------
