@@ -1185,7 +1185,7 @@ function dayNav(nw, M) {
 function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 入庫總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'reports' ? '⚑ 回報彙整' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
+  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 入庫總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'reports' ? '⚑ 回報彙整' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
   const dk = `<button onclick="toggleDark()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
@@ -1227,18 +1227,21 @@ function renderSide() {
 /* ===== 維護工具小方塊（側欄與維護總覽共用）：順序＝入庫彙整／新單字／音檔／回報／Trash／草稿／語音錄音管理／題材總覽；整組可收合，狀態記在這台裝置 ===== */
 let MTOPEN = (() => { try { return localStorage.getItem('maintTools') !== '0'; } catch (e) { return true; } })();
 function toggleMTools() { MTOPEN = !MTOPEN; try { localStorage.setItem('maintTools', MTOPEN ? '1' : '0'); } catch (e) {} renderSide(); if (cur.view === 'maint') render(); }
-function mtItems() { // 單字維護：入庫彙整／新單字／單字分類／深入詳解／詳解回報（其餘維護方塊已移除）
+function mtItems() { // 單字維護：入庫彙整／新單字／單字分類／深入詳解／AI 考題維護／詳解回報（其餘維護方塊已移除）
   const v = cur.view, amber = 'text-amber-600 dark:text-amber-400';
   const nwN = typeof nwCounts === 'function' ? nwCounts().todo : null; // 待補充詳解
   let mkN = null; // 入庫彙整「待補詳解」：和該頁籤同一算法（未寫回的字＋核心單字缺詳解）
   try { mkN = dnMarks().filter(dnIsPrimary).filter(m => !dnMerged(m)).length + dnCoreN(dnCoreGaps('none')); } catch (e) {}
   let gapN = null; // 詳解待補齊：已有詳解、但欄位不完整（和入庫彙整「未完整詳解」頁籤同一算法）
   try { gapN = dnMarks().filter(m => dnMerged(m) && dnGapsOf(m).length).length + dnCoreN(dnCoreGaps('gap')); } catch (e) {}
+  let qbN = null; // AI 考題維護：考點還沒全部有 AI 題涵蓋的字數
+  try { if (typeof dnQbList === 'function' && typeof dnQbOk === 'function' && dnQbOk()) qbN = dnQbList().length; } catch (e) {}
   return [
     { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
     { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
     { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts !== 'function' ? '' : VT.loaded ? '未分類 ' + vtCounts().todo : '未讀到分類檔', cls: typeof vtCounts === 'function' && VT.loaded && vtCounts().todo ? amber : '' },
     { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
+    { on: "dnNav('qbank')", on_: v === 'qbank', t: '🎯 AI 考題維護', sub: qbN == null ? '' : '待出題／更新 ' + qbN + ' 字', cls: qbN ? amber : '' },
     { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 詳解回報', sub: '待處理 ' + dnOpenRpN() + (gapN == null ? '' : '・待補齊 ' + gapN), cls: dnOpenRpN() ? 'text-rose-600 dark:text-rose-400' : (gapN ? amber : '') }
   ];
 }
@@ -1247,7 +1250,7 @@ function mtSide(v) { // 桌機側欄：放在最下面，可收合
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
 }
 function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
-  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・新單字・單字分類・深入詳解・詳解回報（含待補齊）</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・新單字・單字分類・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 
@@ -2053,7 +2056,7 @@ function render() {
   document.documentElement.classList.toggle('dark', S.dark);
   document.body.dataset.view = cur.view; // 供 CSS 依頁面調整（例如詳解頁的 🔊／🎙 加大）
   renderSide();
-  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
+  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
   (V[cur.view] || renderDay)();
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
