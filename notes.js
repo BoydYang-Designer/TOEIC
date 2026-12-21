@@ -91,6 +91,9 @@ function dnRpBtn(qid, ref, kind) {
   const tip = [dr ? '有暫存的回報內容' : '', hasM ? '可請 AI 維護：' + [mt.g ? '補齊缺漏 ' + mt.g : '', mt.e ? '例句／搭配追加 ' + mt.e : '', mt.w ? '新單字備註 ' + mt.w : ''].filter(Boolean).join('、') + '（開啟回報視窗，往下看「維護這個字的詳解」）' : ''].filter(Boolean).join('；');
   return `<button onclick="dnOpenReport('${qid}','${ref || ''}','${kind || 'other'}')" class="${dnSm}"${tip ? ` title="${esc(tip)}"` : ''}>⚑ 回報${n ? ` (${n})` : ''}${dr ? ' ✎' : ''}${hasM ? ` <span class="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 px-1.5 text-[0.6875rem] font-semibold">🔧 ${mt.n}</span>` : ''}</button>`;
 }
+/* 回報快照的 ans／sel：單選是一個位置，複選題是陣列 */
+const dnHasAns = (a, i) => [].concat(a).includes(i);
+const dnAbc = a => a == null ? '' : [].concat(a).map(i => 'ABCD'[i] || '').join('、');
 function dnSnapOf(qid, ref) {
   const x = dnArt(qid), m = /^Q(\d+)$/.exec(ref || ''); if (!x || !m) return null;
   const qi = +m[1] - 1, q = x.questions[qi]; if (!q) return null;
@@ -117,7 +120,7 @@ function dnRpModal() {
     <label class="block text-xs text-slate-500 mb-1">回報人（選填）</label><input id="dn-r" value="${esc(p.reporter)}" class="${dnInp} mb-3" maxlength="30">
     ${edit ? `<label class="block text-xs text-slate-500 mb-1">處理狀態</label><select id="dn-s" class="${dnInp} mb-3">${opt(DRS, p.status)}</select>
     <label class="block text-xs text-slate-500 mb-1">管理員備註（例如：已改 daily.json）</label><textarea id="dn-a" rows="2" class="${dnInp} mb-3">${esc(p.adminNote || '')}</textarea>` : ''}
-    ${sn ? `<details class="text-xs text-slate-500 mb-3"><summary class="cursor-pointer">回報當下的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${L[i]}. ${esc(o)}${sn.ans === i ? ' <b class="text-emerald-600">✓ 正解</b>' : ''}${sn.sel === i ? ' <span class="text-rose-500">（使用者選）</span>' : ''}</li>`).join('')}</ul></details>` : ''}
+    ${sn ? `<details class="text-xs text-slate-500 mb-3"><summary class="cursor-pointer">回報當下的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${L[i]}. ${esc(o)}${dnHasAns(sn.ans, i) ? ' <b class="text-emerald-600">✓ 正解</b>' : ''}${dnHasAns(sn.sel, i) ? ' <span class="text-rose-500">（使用者選）</span>' : ''}</li>`).join('')}</ul></details>` : ''}
     ${p.rv && !edit ? dnReviseBox() : ''}
     <div class="flex gap-2 justify-end"><button onclick="dnClose()" class="${btn} ${dnLine}">取消</button>${edit ? '' : `<button onclick="dnDraftReport()" class="${btn} ${dnLine}" title="先存起來，不送出；下次按 ⚑ 回報會自動帶回">暫存目前回報內容</button>`}<button onclick="dnSaveReport()" class="${btn} ${dnPri}">${edit ? '儲存變更' : '送出回報'}</button></div></div>`);
   if (p.picks && p.picks.length) p.picks.forEach(k => { const c = document.querySelector('input.dn-fix[value="' + k + '"]'); if (c) c.checked = true; }); // 帶回暫存時勾選的欄位
@@ -168,7 +171,7 @@ function dnRpCard(r, extra) {
     <p class="text-sm mt-1.5 whitespace-pre-wrap break-words">${esc(r.note)}</p>
     <p class="text-xs text-slate-400 mt-1">${esc(r.reporter || '匿名')} · ${dnTime(r.created)}${r.updated > r.created ? ' · 更新 ' + dnTime(r.updated) : ''}</p>
     ${r.adminNote ? `<p class="text-xs mt-1.5 rounded bg-slate-100 dark:bg-slate-800 px-2 py-1 whitespace-pre-wrap break-words"><b>管理員：</b>${esc(r.adminNote)}</p>` : ''}
-    ${sn ? `<details class="text-xs text-slate-500 mt-1.5"><summary class="cursor-pointer">當時的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${L[i]}. ${esc(o)}${sn.ans === i ? ' ✓' : ''}${sn.sel === i ? ' ←使用者選' : ''}</li>`).join('')}</ul></details>` : ''}</div>
+    ${sn ? `<details class="text-xs text-slate-500 mt-1.5"><summary class="cursor-pointer">當時的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${L[i]}. ${esc(o)}${dnHasAns(sn.ans, i) ? ' ✓' : ''}${dnHasAns(sn.sel, i) ? ' ←使用者選' : ''}</li>`).join('')}</ul></details>` : ''}</div>
     <div class="flex flex-wrap gap-1.5 mt-2.5">${Object.keys(DRS).map(k => `<button onclick="dnSetRs('${r.id}','${k}')" class="text-xs rounded-lg px-2.5 py-1 cursor-pointer ${r.status === k ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${DRS[k]}</button>`).join('')}
     ${extra || ''}${openBtn}<button onclick="dnEditReport('${r.id}')" class="${dnSm}${openBtn || extra ? '' : ' ml-auto'}">✎ 編輯</button><button onclick="dnDelReport('${r.id}')" class="text-xs rounded-lg px-2.5 py-1 text-rose-500 hover:underline cursor-pointer">刪除</button></div></div>`;
 }
@@ -398,7 +401,7 @@ async function dnRpPrompt(fix, sel) { // sel：'quiz'／'nq'／回報編號陣�
     O.push('回報內容：' + String(r.note || '').replace(/\s+/g, ' ').trim());
     if (r.adminNote) O.push('先前的管理員備註：' + String(r.adminNote).replace(/\s+/g, ' ').trim());
     if (sn && sn.q) {
-      O.push('題目（回報當時）：' + sn.q, '選項：' + (sn.opts || []).map((t, j) => 'ABCD'[j] + '. ' + t + (sn.ans === j ? '（正解）' : '') + (sn.sel === j && sn.sel !== sn.ans ? '（回報人選）' : '')).join('　'));
+      O.push('題目（回報當時）：' + sn.q, '選項：' + (sn.opts || []).map((t, j) => 'ABCD'[j] + '. ' + t + (dnHasAns(sn.ans, j) ? '（正解）' : '') + (dnHasAns(sn.sel, j) && !dnHasAns(sn.ans, j) ? '（回報人選）' : '')).join('　'));
       const why = [].concat(sn.why || []).filter(Boolean).join(' '); if (why) O.push('原解析：' + why);
       if (sn.src || sn.kind) O.push('題目來源：' + (sn.org === 'deep' ? '深入詳解題' : sn.org === 'computer' ? '電腦題' : sn.org === 'ai' || sn.src === 'ai' ? 'AI 補寫題' : sn.src === 'auto' ? '程式自動題' : String(sn.src || '')) + (sn.kind ? '（' + sn.kind + '）' : ''));
     }
@@ -449,7 +452,7 @@ async function dnRpPrompt(fix, sel) { // sel：'quiz'／'nq'／回報編號陣�
 A. 一定要有：reports-ai-${stamp}.json（UTF-8、純 JSON、不要包 markdown 程式碼框）。每筆回報一筆；id、qid 照抄；updated 一律填 ${now}；只放這五個欄位：
 {"app":"toeic-daily-reports","v":1,"reports":[{"id":"","qid":"","status":"fixing","adminNote":"","updated":${now}}]}
 B. 改 JSON 時：w{週}d{天}_extra.json＝{ "week": 週, "day": 天, "extra_vocab": [ 完整的一筆 ] }（week／day 用上面各回報標示的位置）。每筆都是「完整的詳解」，會整筆取代舊的：沒問題的欄位逐字照抄，只改有問題的欄位；新增的項目要照該筆裡既有項目的格式寫齊（ipa 用美式、每筆有 cefr、zh、example）。
-C. 改題庫時：{文章}_quiz.json＝{"a":"文章代號","quiz_items":[{"id":"","a":"","w":"","src":"","kind":"","stem":"","opts":["","","",""],"ans":0,"why":""}],"skipped":[]}（id 沿用要覆蓋的舊題）。
+C. 改題庫時：{文章}_quiz.json＝{"a":"文章代號","quiz_items":[{"id":"","a":"","w":"","src":"","kind":"","stem":"","opts":["","","",""],"ans":0,"why":""}],"skipped":[]}（id 沿用要覆蓋的舊題）。ans：單選寫整數；有 2 個以上明確正解且值得一起學時寫陣列（複選題，至少留 1 個錯的選項）。
 D. 改 JS 時：不要輸出整個檔案，在聊天裡用程式碼區塊，每個修改一組：檔名、「原文」（從我附的程式碼逐字複製，要夠長、在檔案裡唯一）、「改成」、一句話說明。需要看別的程式碼才能改，就直接說要哪個檔案的哪個函式（我可以再給你 qzDistract 等共用函式，或整份 quiz.js），不要憑空猜。
 聊天裡用繁體中文一行一筆列出結論（回報編號＋判斷＋改哪裡）。檔案都無法產生時，才改成輸出 json 程式碼區塊。
 
@@ -508,7 +511,7 @@ function dnExportReports(fmt) {
   const head = ['回報編號', '文章', '位置', '類型', '狀態', '描述', '回報人', '建立時間', '更新時間', '管理員備註', '題目', 'A', 'B', 'C', 'D', '正解', '使用者選'];
   const rows = rs.slice().sort((a, b) => a.created - b.created).map(r => { const s = r.snap;
     return [r.id, r.qid, r.ref || '', DRK[r.kind] || r.kind, DRS[r.status] || r.status, r.note, r.reporter, dnTime(r.created), dnTime(r.updated), r.adminNote, s ? s.q : '',
-      ...[0, 1, 2, 3].map(i => s && s.opts[i] != null ? s.opts[i] : ''), s ? L[s.ans] || '' : '', s && s.sel != null ? L[s.sel] : ''].map(cell).join(','); });
+      ...[0, 1, 2, 3].map(i => s && s.opts[i] != null ? s.opts[i] : ''), s ? dnAbc(s.ans) : '', s ? dnAbc(s.sel) : ''].map(cell).join(','); });
   dnDownload(`daily-reports-${st}.csv`, '\ufeff' + [head.map(cell).join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
 }
 function dnImportReports(input) {
@@ -2007,7 +2010,7 @@ function dnWordReports(x, e) {
   const sb = (r, k) => `<button onclick="dnSetRs('${r.id}','${k}')" class="text-xs rounded-lg px-2 py-1 cursor-pointer ${r.status === k ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${DRS[k]}</button>`;
   const card1 = r => { const sn = r.snap; return `<div class="rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 mb-2 text-sm"><div class="flex flex-wrap items-center gap-1.5"><span class="${dnChip}">${esc(DRK[r.kind] || r.kind)}</span>${sn && sn.kind ? `<span class="${dnChip}">${esc(sn.kind)}</span>` : ''}${sn && (sn.org || sn.src) ? `<span class="${dnChip}">${sn.org === 'deep' ? '深入詳解題' : sn.org === 'computer' ? '電腦題' : (sn.org === 'ai' || sn.src === 'ai') ? 'AI 補寫題' : '程式自動題'}</span>` : ''}<span class="${dnChip} ${DRSC[r.status] || ''}">${esc(DRS[r.status] || r.status)}</span><span class="text-xs text-slate-400 ml-auto">${dnTime(r.created)}</span></div>
     <p class="mt-1.5 whitespace-pre-wrap break-words">${esc(r.note)}</p>${r.adminNote ? `<p class="text-xs mt-1 rounded bg-slate-100 dark:bg-slate-800 px-2 py-1 whitespace-pre-wrap break-words"><b>管理員：</b>${esc(r.adminNote)}</p>` : ''}
-    ${sn && Array.isArray(sn.opts) ? `<details class="text-xs text-slate-500 mt-1"><summary class="cursor-pointer">當時的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${'ABCD'[i]}. ${esc(o)}${sn.ans === i ? ' ✓ 正解' : ''}${sn.sel === i ? ' ←回報人選' : ''}</li>`).join('')}</ul></details>` : ''}
+    ${sn && Array.isArray(sn.opts) ? `<details class="text-xs text-slate-500 mt-1"><summary class="cursor-pointer">當時的題目內容</summary><p class="mt-1">${esc(sn.q)}</p><ul class="mt-1 space-y-0.5">${sn.opts.map((o, i) => `<li>${'ABCD'[i]}. ${esc(o)}${dnHasAns(sn.ans, i) ? ' ✓ 正解' : ''}${dnHasAns(sn.sel, i) ? ' ←回報人選' : ''}</li>`).join('')}</ul></details>` : ''}
     <div class="flex flex-wrap gap-1.5 mt-2">${['open', 'fixing', 'fixed', 'wontfix'].map(k => sb(r, k)).join('')}${r.status === 'fixed' || r.status === 'wontfix' ? `<button onclick="dnReReport('${r.id}')" class="${dnSm} text-amber-700 dark:text-amber-300" title="處理過了、但還有地方需要更新：補一句說明，狀態回到待處理">↻ 再回報</button>` : ''}<button onclick="dnEditReport('${r.id}')" class="${dnSm} ml-auto">✎ 編輯</button></div></div>`; };
   return `<details class="mt-4 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 p-3" ${act ? 'open' : ''}><summary class="cursor-pointer select-none text-sm font-semibold text-amber-800 dark:text-amber-300">⚑ 這個字的回報（${rs.length}${act ? `，待處理 ${act}` : '，都已處理'}）</summary><div class="mt-2">${rs.map(card1).join('')}<p class="text-[0.6875rem] text-slate-400">狀態改成「已修正」後，就不會再附進給 AI 的資料；改完還有要更新的，按「↻ 再回報」。完整清單在「⚑ 回報彙整」。</p></div></details>`;
 }

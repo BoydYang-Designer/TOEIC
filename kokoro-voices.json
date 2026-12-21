@@ -24,7 +24,7 @@
   "am_santa"
  ],
  "letter": "af_aoede",
- "vocab": "af_bella",
+ "vocab": "af_sarah",
  "text": "Good morning. The meeting has been moved to Thursday at three o'clock, so please update your calendar.",
  "daily_f": [
   "af_aoede",
@@ -37,20 +37,20 @@
  ],
  "daily_m": [
   "am_echo",
-  "am_fenrir",
-  "am_onyx",
   "am_puck"
  ],
  "daily": {
   "單字": [
-   "af_bella",
    "af_sarah",
-   "am_puck"
+   "af_jessica",
+   "af_sky",
+   "am_echo"
   ],
   "解釋": [
    "af_sky",
-   "am_fenrir",
-   "am_puck"
+   "af_aoede",
+   "af_jessica",
+   "am_echo"
   ],
   "例句": [
    "af_heart",
@@ -61,10 +61,14 @@
   "片語": [
    "af_aoede",
    "am_echo",
-   "am_puck"
+   "af_jessica",
+   "af_sarah"
   ],
   "其他": [
-   "am_puck"
+   "af_aoede",
+   "af_bella",
+   "af_jessica",
+   "am_echo"
   ]
  }
 }

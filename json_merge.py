@@ -58,7 +58,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      鍵：derived、family 用 w，confusable 用 word 或 phrase，similar 用 phrase 或 word，collocations 用 phrase），在該項寫入 cefr。沒有延伸字要標時 level_set 寫 []。
      cefr 值只能是 A1／A2／A2+／B1／B1+／B2／B2+／C1／C2；找不到對應項目會擋下。不影響音檔。完整詳解（整筆取代）也可以直接帶 cefr 欄位，缺的會提醒。
   3g. 綜合測驗題（方案 B）：選上方「綜合測驗題（quiz_items.json）」。副檔 w1d1_quiz.json（網頁綜合測驗「📋 資料（給 AI）」的提示詞，AI 回傳）：
-     {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算),"why","cov":[考點 ID…],"retired":true（只有淘汰舊題才加）}],"skipped":[…給人看，不合併]}
+     {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算；複選寫陣列，如 [0,2]),"why","cov":[考點 ID…],"retired":true（只有淘汰舊題才加）}],"skipped":[…給人看，不合併]}
      合併進獨立的主檔 quiz_items.json（第一次會自動建立）；不會動 daily.json。以 id 為鍵：同 id 覆蓋（作答紀錄也以 id 為鍵，所以不要隨便改 id）。
      a 也可以是字庫 w0d1（TSL 字庫的通用詳解）。src 是「這題考詳解的哪一段」（grammar_note／pattern／sentence／note），不是題目來源；題目來源（電腦題／AI 題／深入詳解題）由網頁在載入時標記，檔案裡不放。
      cov＝這題實際考到的詳解考點 ID（只能用網頁提示詞給的清單，格式「類型:鍵」，類型：col／cf／sim／sn／pos／gn／pat／der／note／deep）。
@@ -68,7 +68,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      合併進獨立的主檔 vocab_tags.json（第一次會自動建立）；不會動 daily.json，也不影響音檔。以 word（小寫）為鍵：同一個字覆蓋。
      主題／情境／語域的代碼表以主檔 _spec 為準；代碼不在表內、缺 topic 或 reg 會擋下；word 不在詳解或 TSL 清單、AL 沒有 cross、UC 沒標 review 會提醒。
      檢查：id 格式與不重複、a 是 daily.json 裡有的文章、選項 3~4 個且不重複、ans 在範圍內、題幹與解析不為空；w 不在該篇詳解裡或 id 與不同的字撞名只給提醒。
-     只能檢查格式，檢查不了「答案是否唯一」，合併前請自己抽看幾題。
+     只能檢查格式，檢查不了「正解是否正確、有沒有漏掉」，合併前請自己抽看幾題。
 """
 import copy
 import difflib
@@ -3298,6 +3298,23 @@ class Quiz(IdProfile):
     def make_ctx(self, items, data):
         return {'arts': quiz_articles(), 'ids': {x.get('id'): x for x in items if isinstance(x, dict)}}
 
+    @staticmethod
+    def ans_list(ans):
+        """ans → 正解位置清單；格式不對回傳 None。陣列只接受 2 個以上（單選請寫整數）。"""
+        xs = ans if isinstance(ans, list) else [ans]
+        if not all(isinstance(i, int) and not isinstance(i, bool) for i in xs):
+            return None
+        if isinstance(ans, list) and (len(xs) < 2 or len(set(xs)) != len(xs)):
+            return None
+        return xs
+
+    def ans_texts(self, e):
+        """這題的正解文字；資料不完整回傳 None。"""
+        opts, idx = e.get('opts'), self.ans_list(e.get('ans'))
+        if not isinstance(opts, list) or idx is None or not all(0 <= i < len(opts) for i in idx):
+            return None
+        return [str(opts[i]) for i in idx]
+
     def validate(self, e, ctx):
         er, wa = [], []
         if not isinstance(e, dict):
@@ -3341,11 +3358,17 @@ class Quiz(IdProfile):
                 wa.append('只有 3 個選項（一般是 4 個）')
             if len({_nz(o) for o in opts}) != len(opts):
                 er.append('選項有重複（忽略大小寫與空白後相同）')
-        ans = e.get('ans')
-        if isinstance(ans, bool) or not isinstance(ans, int):
-            er.append('ans 必須是整數（正解在 opts 的位置，從 0 算）：%r' % (ans,))
-        elif isinstance(opts, list) and not 0 <= ans < len(opts):
-            er.append('ans=%d 超出選項範圍（0～%d）' % (ans, len(opts) - 1))
+        ans = e.get('ans')   # 單選＝整數；複選＝整數陣列（2 個以上、不重複、至少留一個錯的選項）
+        idx = self.ans_list(ans)
+        if idx is None:
+            er.append('ans 必須是整數（單選），或 2 個以上不重複整數的陣列（複選）；位置從 0 算：%r' % (ans,))
+        elif isinstance(opts, list):
+            if not all(0 <= i < len(opts) for i in idx):
+                er.append('ans=%r 超出選項範圍（0～%d）' % (ans, len(opts) - 1))
+            elif len(idx) > 1 and len(idx) >= len(opts):
+                er.append('複選題至少要留 1 個錯的選項（目前全部都是正解）')
+            elif len(idx) > 1:
+                wa.append('複選題（正解 %d 個）：請確認每個正解都明確成立' % len(idx))
         if not s('why'):
             wa.append('沒有 why（解析是空的）')
         cov = e.get('cov')
@@ -3364,10 +3387,10 @@ class Quiz(IdProfile):
         old = ctx.get('ids', {}).get(qid)
         if old and _nz(old.get('w')) != _nz(w):
             wa.append('id「%s」已存在而且對應不同的字（舊：%s）；合併會覆蓋它' % (qid, old.get('w')))
-        elif old and isinstance(old.get('opts'), list) and isinstance(old.get('ans'), int) and 0 <= old['ans'] < len(old['opts']) \
-                and isinstance(opts, list) and isinstance(ans, int) and not isinstance(ans, bool) and 0 <= ans < len(opts) \
-                and _nz(old['opts'][old['ans']]) != _nz(opts[ans]) and not e.get('retired'):
-            wa.append('id「%s」的正解改變了（舊：%s → 新：%s）：作答紀錄以 id 為鍵，建議改用新 id，並把舊題加上 retired:true' % (qid, str(old['opts'][old['ans']])[:30], str(opts[ans])[:30]))
+        elif old and not e.get('retired'):
+            before, after = self.ans_texts(old), self.ans_texts(e)
+            if before and after and {_nz(t) for t in before} != {_nz(t) for t in after}:
+                wa.append('id「%s」的正解改變了（舊：%s → 新：%s）：作答紀錄以 id 為鍵，建議改用新 id，並把舊題加上 retired:true' % (qid, ' / '.join(before)[:60], ' / '.join(after)[:60]))
         extra = [k for k in e if k not in self.FIELDS]
         if extra:
             wa.append('含多的欄位（網頁不使用）：%s' % '、'.join(extra))
@@ -3399,13 +3422,13 @@ QUIZ_SPEC = {
         'kind': '題型標籤：文法／片語句型／句型／重點',
         'stem': '題幹（要考的地方用 ______ 挖空）',
         'opts': '3~4 個選項',
-        'ans': '正解在 opts 的位置（從 0 算）',
+        'ans': '正解在 opts 的位置（從 0 算）；單選＝整數，複選＝2 個以上的整數陣列（至少留 1 個錯的選項）',
         'why': '繁體中文解析，說明規則與其他選項為什麼錯',
         'cov': '這題實際考到的詳解考點 ID 陣列。ID 由網頁從詳解產生（col／cf／sim／sn／pos／gn／pat／der／note／deep，格式「類型:鍵」），AI 只能從提示詞的考點清單原樣複製，不可自創。沒有 cov 的舊題，網頁顯示「無法判斷」',
         'retired': '淘汰舊題時加 true（原樣抄回舊題再加）：網頁不再出這題，作答紀錄保留',
     },
     'rules': [
-        '只出答案唯一、沒有爭議的題；有爭議的放 skipped，不合併',
+        '只出正解明確、沒有爭議的題（預設單選；兩個以上都明確正確且值得一起學才出複選）；有爭議的放 skipped，不合併',
         '舊題只有文字潤飾、答案與考點不變 → 沿用原 id；正確答案或考點實質改變 → 新 id，舊題標 retired',
         '不使用 lv 或難度欄位',
     ],
