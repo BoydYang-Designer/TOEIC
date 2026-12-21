@@ -1,0 +1,91 @@
+{
+  "a": "w0d1",
+  "quiz_items": [
+    {
+      "id": "w0d1-cash-in-n-1",
+      "a": "w0d1",
+      "w": "cash in",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Many loyalty members prefer to ______ their points for gift cards before the year ends.",
+      "opts": [
+        "cash in",
+        "cash out",
+        "cash up",
+        "cash off"
+      ],
+      "ans": 0,
+      "why": "「cash in」指把點數或憑證兌換成現金或好處。cash out 多指結束投資、把資產全部換成現金，語境不符；cash up、cash off 不是正確片語。",
+      "cov": ["cf:cash out"]
+    },
+    {
+      "id": "w0d1-cash-in-n-2",
+      "a": "w0d1",
+      "w": "cash in",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Customers often ______ their unused coupons for store credit before the promotion ends.",
+      "opts": [
+        "cash in",
+        "exchange",
+        "return",
+        "refund"
+      ],
+      "ans": 0,
+      "why": "此處是把優惠券換成店內儲值金，應用 cash in。exchange 是一般換貨，return 是退回，refund 是退款，皆不符合「兌換憑證」的語境。",
+      "cov": ["sim:exchange"]
+    },
+    {
+      "id": "w0d1-cash-in-n-3",
+      "a": "w0d1",
+      "w": "cash in",
+      "src": "note",
+      "kind": "重點",
+      "stem": "In casual conversation, members often say they will ______ their points rather than use the more formal term.",
+      "opts": [
+        "cash in",
+        "redeem",
+        "refund",
+        "replace"
+      ],
+      "ans": 0,
+      "why": "題幹強調較口語的說法，cash in 比 redeem 更口語，符合「casual conversation」。redeem 較正式，refund 與 replace 語意不符。",
+      "cov": ["sim:redeem", "note:main"]
+    },
+    {
+      "id": "w0d1-cash-in-p-1",
+      "a": "w0d1",
+      "w": "cash in",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "You can cash in the voucher ______ a free night at the hotel.",
+      "opts": [
+        "for",
+        "with",
+        "by",
+        "on"
+      ],
+      "ans": 0,
+      "why": "常用句型是 cash in + 憑證 + for + 現金或好處。with、by、on 無法構成正確搭配。",
+      "cov": ["pat:cash in 點數 憑證 for 現金或好處"]
+    },
+    {
+      "id": "w0d1-cash-in-n-4",
+      "a": "w0d1",
+      "w": "cash in",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Loyalty program members usually ______ their accumulated points at the end of the year for cash rewards.",
+      "opts": [
+        "cash in",
+        "cash out",
+        "pay in",
+        "check in"
+      ],
+      "ans": 0,
+      "why": "根據詳解，cash in 常用於會員把累積點數換成現金或好處。cash out 語境不同，pay in 與 check in 語意完全不符。",
+      "cov": ["note:main"]
+    }
+  ],
+  "skipped": []
+}

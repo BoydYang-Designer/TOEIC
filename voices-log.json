@@ -36270,6 +36270,78 @@
    "engine": "azure",
    "date": "2026-10-12 19:19"
   },
+  "audio/daily/vocab/cash-in_cf1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "She decided to cash out her shares last week.",
+   "size": 26496
+  },
+  "audio/daily/vocab/cash-in_e1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "Many members cash in their points at year end.",
+   "size": 26304
+  },
+  "audio/daily/vocab/cash-in_e2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "You can cash in the voucher for store credit.",
+   "size": 24768
+  },
+  "audio/daily/vocab/cash-in_e3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "Customers often cash in rewards before the deadline.",
+   "size": 32256
+  },
+  "audio/daily/vocab/cash-in_e4.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "Please cash in your unused coupons this month.",
+   "size": 27840
+  },
+  "audio/daily/vocab/cash-in_en.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "to exchange points, vouchers, or something of value for money or a benefit",
+   "size": 42816
+  },
+  "audio/daily/vocab/cash-in_sx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "You can redeem points for a free gift.",
+   "size": 22464
+  },
+  "audio/daily/vocab/cash-in_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "You may exchange the item within 30 days.",
+   "size": 27072
+  },
   "audio/daily/vocab/cashback_c1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -258212,6 +258284,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:32"
+  },
+  "audio/daily/words/cash-out.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-21 11:11",
+   "text": "cash out",
+   "size": 13440
   },
   "audio/daily/words/cash-withdrawal.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
