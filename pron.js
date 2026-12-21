@@ -524,6 +524,8 @@ function prKeepSet(v) { S.prKeep = v; save(); try { skKeepFree(); } catch (e) {}
 function prRecSet(v) { S.prRec = v; save(); try { skKeepFree(); } catch (e) {} skLog('PR 設定 錄音檔=' + (v ? '開' : '關')); prRender(); }
 const prStrictOn = () => S.prStrict !== 0; // 預設嚴格：只有明確切到「寬鬆」（S.prStrict＝0）才用 5 個候選取最高分
 function prStrictSet(v) { S.prStrict = v ? 1 : 0; save(); skLog('PR 設定 評分=' + (v ? '嚴格（只看第 1 候選）' : '寬鬆（取最高分）')); if (PR.st === 'idle' && PR.cands && PR.cands.length) { PR.nb = false; prScore(false); } prRender(); } // 切換時，如果畫面上已有這次錄音的結果，就用同一批候選重新計分（不記錄、不增加練習次數、不動最高分） // S.prStrict＝1：只用引擎第 1 候選評分；0／未設定＝5 個候選取最高分（原本的做法）
+const prReplayOn = () => S.prReplay !== 0; // 直接重播（Enter 與頁面 🔊）：預設開；S.prReplay = 0＝原本的做法（Enter＝停止，關閉完才能再播）
+function prReplaySet(v) { S.prReplay = v; save(); skLog('PR 設定 直接重播=' + (v ? '開' : '關')); prRender(); }
 function prKeepBrief() { try { const k = SK.keepSt, t = k && k.getAudioTracks()[0]; return t ? '麥克風 ' + t.readyState + (t.muted ? ' muted' : '') + (t.enabled ? '' : ' 暫時靜音') : '麥克風 無'; } catch (e) { return ''; } }
 function prKeepLog(w) { // 除錯：常駐麥克風那條串流現在的狀態
   try { const k = SK.keepSt, t = k && k.getAudioTracks()[0]; skLog('PR ' + w + ' 常駐麥克風=' + (t ? 'readyState=' + t.readyState + ' muted=' + t.muted + ' enabled=' + t.enabled : '無') + ' ex=' + (PR.ex || '-') + ' mineRel=' + !!SK.mineRel); } catch (e) {}
@@ -598,7 +600,7 @@ function prGateCaught(g, el, src) {
   prExPlayWeb(src, g.tk);
 }
 function prGateTimeout(g) { // 1.5 秒內 vplay 既沒呼叫 play()、也沒用語音合成：沒有東西會播放
-  if (g.mode !== 'play' || PR.ex !== 'play' || PR.exTk !== g.tk || PR.exCtx || PR.exTts) return;
+  if (g.mode !== 'play' || PR.ex !== 'play' || PR.exTk !== g.tk || PR.exNode || PR.exTts) return;
   skLog('PR 1.5 秒內沒有攔到播放（沒有音檔？）');
   prExFinish(true);
 }
@@ -625,7 +627,7 @@ function prExFetch(src) {
 }
 async function prExPlayWeb(src, tk, seg) {
   const AC = window.AudioContext || window.webkitAudioContext;
-  let ctx; try { ctx = new AC(); try { ctx.resume(); } catch (e) {} } catch (e) { skLog('PR 範例 AudioContext 建立失敗，改用語音合成'); prExTts(tk); return; }
+  let ctx; try { ctx = PR.exCtx || new AC(); try { ctx.resume(); } catch (e) {} } catch (e) { skLog('PR 範例 AudioContext 建立失敗，改用語音合成'); prExTts(tk); return; }
   PR.exCtx = ctx;
   skLog('PR 範例播放 開始（Web Audio）' + prShort(src));
   try {
@@ -669,7 +671,7 @@ function prExFinish(silent) { // 播完／按停止／被打斷：停掉聲音 �
   skLog('PR 範例播放結束，等待 AudioContext 關閉');
   let fin = false;
   const done = () => {
-    if (fin) return; fin = true; clearTimeout(PR.exT);
+    if (fin || tk !== PR.exTk) return; fin = true; clearTimeout(PR.exT); // 已經開始下一次播放：舊的關閉回呼不可清掉新的保險計時器
     PR.exT = setTimeout(() => {
       if (tk !== PR.exTk) return;
       if (!SK.playing) skAudioSession('play-and-record');
@@ -682,8 +684,35 @@ function prExFinish(silent) { // 播完／按停止／被打斷：停掉聲音 �
   else done();
   if (!silent && document.getElementById('pron-ov')) prRender();
 }
-function prListen() { // 視窗裡的「🔊 聽範例」
-  if (PR.ex === 'play') { prExFinish(); return; } // 再按一次＝停止
+function prExReplay() { // 播放中按 Enter：中斷、從頭播。沿用同一個 AudioContext（不關閉），所以不用等
+  const old = PR.exNode, c = PR.exCtx, tk = PR.exTk;
+  if (old && c) {
+    old.onended = null; try { old.stop(); } catch (e) {} try { old.disconnect(); } catch (e) {}
+    const s = c.createBufferSource(), seg = PR.seg; s.buffer = old.buffer; s.connect(c.destination);
+    s.onended = () => { if (tk === PR.exTk && PR.exNode === s) prExFinish(); };
+    PR.exNode = s;
+    const dur = seg ? Math.max(0.2, Math.min(seg.e, s.buffer.duration) - seg.s) : s.buffer.duration;
+    if (seg) s.start(0, seg.s, dur); else s.start(0);
+    clearTimeout(PR.exT); PR.exT = setTimeout(() => { if (tk === PR.exTk) prExFinish(); }, (dur + 3) * 1000);
+    prPlayCount(PR.key);
+  } else if (PR.exTts) { // 語音合成：取消後重念
+    PR.exTk++; clearTimeout(PR.exT); PR.exTts = false; PR.ex = '';
+    try { speechSynthesis.cancel(); } catch (e) {}
+    prPlayCount(PR.key); prExBegin(true);
+  } // 其他情況＝音檔還在載入，本來就會從頭播
+}
+function prExAbort() { // 直接重播開著時：中斷目前的播放（或取消關閉等待），下一次馬上開始；播放中的 AudioContext 留著沿用
+  const n = PR.exNode, el = PR.exEl, tts = PR.exTts;
+  PR.exTk++; clearTimeout(PR.exT); prGateOff();
+  PR.exNode = PR.exEl = null; PR.exTts = false; PR.pendBtn = null;
+  if (n) { n.onended = null; try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }
+  if (tts) { try { speechSynthesis.cancel(); } catch (e) {} }
+  prElDone(el);
+  PR.ex = '';
+}
+function prListen(restart) { // 視窗裡的「🔊 聽範例」；restart＝Enter 鍵
+  if (PR.ex === 'play') { if (restart) prExReplay(); else prExFinish(); return; } // 按鈕＝停止，Enter＝從頭播
+  if (restart && PR.ex === 'settle' && PR.st === 'idle') { PR.exTk++; clearTimeout(PR.exT); PR.ex = ''; } // 剛播完還在關閉：直接播下一次（只有錄音需要等）
   if (!prCanPlay()) { try { dnToast('請先等音檔關閉（或按 ⏹ 停止），再播範例'); } catch (e) {} return; }
   if (S.prGate === 0) { // 整套關掉＝原本的 <audio> 播放（對照測試用）
     if (PR.src && PR.src.isConnected) { PR.gateSkip = true; try { PR.src.click(); } finally { PR.gateSkip = false; } } else { try { speak(PR.text); } catch (e) {} }
@@ -697,6 +726,7 @@ document.addEventListener('click', e => { // capture：在 vplay／speakPhrase �
   const b = e.target && e.target.closest && e.target.closest('button[onclick^="vplay("],button[onclick^="speakPhrase("]');
   if (!b || (b.closest && b.closest('#pron-ov'))) return;
   if (typeof cur !== 'undefined' && cur.view === 'speak') return; // 語音練習頁有自己的播放流程
+  if (prReplayOn() && PR.st === 'idle' && PR.ex !== '') prExAbort(); // 直接重播：同一顆＝從頭播，別顆＝馬上換播
   if (PR.ex === 'play') { // 播放中：按同一顆＝停止；按別顆＝停掉目前的，關閉完成後自動播你新點的那一個
     const same = b === PR.exBtn; prExFinish(); prGateArm(0, 'swallow');
     if (!same) { PR.pendBtn = b; PR.pendAt = Date.now(); }
@@ -842,7 +872,7 @@ function prRender() {
     : '';
   const mrRow = prAzRowH();
   const dbg = PR.dbg
-    ? `<div class="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 p-3"><div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="skLogCopy()" class="${skCtl}">📋 複製</button><button onclick="skLogClear()" class="${skCtl}">清除</button><button onclick="prDbg()" class="${skCtl}">收起</button></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">常駐麥克風</span><button onclick="prKeepSet(1)" class="${skSeg(prKeepOn())} !py-1">開</button><button onclick="prKeepSet(0)" class="${skSeg(!prKeepOn())} !py-1">關</button><span class="text-slate-400">開＝和語音練習一樣，整頁只開一次麥克風</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">錄音檔</span><button onclick="prRecSet(1)" class="${skSeg(prRecOn())} !py-1">開</button><button onclick="prRecSet(0)" class="${skSeg(!prRecOn())} !py-1">關</button><span class="text-slate-400">關＝只用語音辨識、不開 getUserMedia（沒有回放，對照測試用）</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">評分</span><button onclick="prStrictSet(0)" class="${skSeg(!prStrictOn())} !py-1">寬鬆</button><button onclick="prStrictSet(1)" class="${skSeg(prStrictOn())} !py-1">嚴格</button><span class="text-slate-400">寬鬆＝5 個候選取最高分；嚴格＝只看引擎第 1 候選</span></div><pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-60 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre></div>`
+    ? `<div class="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 p-3"><div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="skLogCopy()" class="${skCtl}">📋 複製</button><button onclick="skLogClear()" class="${skCtl}">清除</button><button onclick="prDbg()" class="${skCtl}">收起</button></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">常駐麥克風</span><button onclick="prKeepSet(1)" class="${skSeg(prKeepOn())} !py-1">開</button><button onclick="prKeepSet(0)" class="${skSeg(!prKeepOn())} !py-1">關</button><span class="text-slate-400">開＝和語音練習一樣，整頁只開一次麥克風</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">錄音檔</span><button onclick="prRecSet(1)" class="${skSeg(prRecOn())} !py-1">開</button><button onclick="prRecSet(0)" class="${skSeg(!prRecOn())} !py-1">關</button><span class="text-slate-400">關＝只用語音辨識、不開 getUserMedia（沒有回放，對照測試用）</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">評分</span><button onclick="prStrictSet(0)" class="${skSeg(!prStrictOn())} !py-1">寬鬆</button><button onclick="prStrictSet(1)" class="${skSeg(prStrictOn())} !py-1">嚴格</button><span class="text-slate-400">寬鬆＝5 個候選取最高分；嚴格＝只看引擎第 1 候選</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">直接重播</span><button onclick="prReplaySet(1)" class="${skSeg(prReplayOn())} !py-1">開</button><button onclick="prReplaySet(0)" class="${skSeg(!prReplayOn())} !py-1">關</button><span class="text-slate-400">開＝播放中按 Enter 或頁面的 🔊 立刻從頭播；關＝原本做法（按一下停止，關閉完才能再播）</span></div><pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-60 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre></div>`
     : `<div class="mt-3 text-center"><button onclick="prDbg()" class="text-xs text-slate-400 underline underline-offset-2 cursor-pointer">🎙 麥克風測試紀錄</button></div>`;
   ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)prClose()">
     <div class="w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
@@ -860,7 +890,7 @@ function prRender() {
       <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
       ${dbg}
-      <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
+      <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例${prReplayOn() ? '（播放中再按＝從頭播）' : ''}，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
     </div></div>`;
 }
 function prZhToggle() { S.prZh = !S.prZh; save(); prRender(); }
@@ -1308,7 +1338,7 @@ function prAzRowH() { // 視窗下方：目前用哪種評分、切換、本月�
 }
 
 /* ---------- 快捷鍵（視窗開著時） ----------
-   P＝錄音／停止　O＝聽我的錄音（再按一次停止）　Enter＝聽範例
+   P＝錄音／停止　O＝聽我的錄音（再按一次停止）　Enter＝聽範例（播放中再按＝從頭播）
    ↑／↓＝上一句／下一句　←＝顯示／隱藏英文　→＝顯示／隱藏中文翻譯　Esc＝關閉
    空白鍵不再有功能（只擋掉預設行為，避免焦點還在按鈕上時被當成再點一次按鈕）。 */
 document.addEventListener('keydown', e => {
@@ -1320,7 +1350,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); prNav(e.key === 'ArrowUp' ? -1 : 1); } // ↑ 上一句／↓ 下一句（長按可連續切換）
   else if (e.key === 'ArrowLeft') { e.preventDefault(); if (e.repeat) return; prEnToggle(); } // ←＝顯示／隱藏英文
   else if (e.key === 'ArrowRight') { e.preventDefault(); if (e.repeat) return; if (PR.zh || prZhOf(PR.text)) prZhToggle(); else { try { dnToast('這一句沒有中文翻譯'); } catch (x) {} } } // →＝顯示／隱藏中文翻譯
-  else if (e.key === 'Enter') { e.preventDefault(); prListen(); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (prReplayOn() && e.repeat) return; prListen(prReplayOn()); }
   else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); if (e.repeat) return; prToggle(); } // P＝錄音／停止
 }, true);
 document.addEventListener('keyup', e => { if (document.getElementById('pron-ov') && (e.key === ' ' || e.key === 'Spacebar')) e.preventDefault(); }, true);
