@@ -89,6 +89,10 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 ID_RE = re.compile(r'^d([1-7])-(\d{3})-([emh])$')
 # 單字分類副檔：vt…_tags.json，也接受 vt…_tags(1).json、_tags (1).json、_tags_2.json、_tags-2.json、_tags.json(1)、_tags.json_2
 TAGS_RE = re.compile(r'_tags(?:[\s_-]*\(?\d+\)?)?\.json(?:[\s_-]*\(?\d+\)?)?$', re.I)
+# 副檔結尾：_quiz／_deep／_explain 後面可以接瀏覽器重複下載時自動加的 (1)、 (2)、-1、_2（例如 w1d1_quiz (1).json），規則同 TAGS_RE
+def _suffix_re(kind):
+    return re.compile(r'_' + kind + r'(?:[\s_-]*\(?\d+\)?)?\.json(?:[\s_-]*\(?\d+\)?)?$', re.I)
+QUIZ_RE, DEEP_RE, EXPLAIN_RE = _suffix_re('quiz'), _suffix_re('deep'), _suffix_re('explain')
 
 
 # ---------- 詳解音檔位置檢查（與 auto-speech.py 的 plan_daily／網頁 notes.js 的檔名規則一致）----------
@@ -973,10 +977,10 @@ class Daily(Profile):
 
     def is_candidate(self, fname):
         stem = os.path.splitext(fname)[0]
-        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not fname.lower().endswith(('_quiz.json', '_deep.json')) and not TAGS_RE.search(fname)
+        return not ID_RE.match(stem) and not fname.lower().startswith('p2_') and not QUIZ_RE.search(fname) and not DEEP_RE.search(fname) and not TAGS_RE.search(fname)
 
     def is_auto(self, fname):
-        return bool(self.name_re.match(fname)) and not fname.lower().endswith(('_quiz.json', '_deep.json')) and not TAGS_RE.search(fname)
+        return bool(self.name_re.match(fname)) and not QUIZ_RE.search(fname) and not DEEP_RE.search(fname) and not TAGS_RE.search(fname)
 
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
@@ -3253,12 +3257,12 @@ class Quiz(IdProfile):
     A_OK = re.compile(r'^w(\d+)d(\d+)$')
     FIELDS = ('id', 'a', 'w', 'src', 'kind', 'stem', 'opts', 'ans', 'why', 'cov', 'retired')
     COV_OK = re.compile(r'^(col|cf|sim|sn|pos|gn|pat|der|note|deep):\S.*$')
-    empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 w1d1_quiz.json 這類檔名（結尾是 _quiz.json），'
+    empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 w1d1_quiz.json 這類檔名（結尾是 _quiz.json；瀏覽器重複下載加的 (1)、(2) 也可以），'
                   '放在這個資料夾後按「重新掃描」。')
     done_note = '重新整理網頁，新題目就會進題池。之後要改同一題，請用同一個 id 覆蓋（作答紀錄以 id 為鍵）。'
 
     def is_candidate(self, fname):
-        return fname.lower().endswith('_quiz.json')
+        return bool(QUIZ_RE.search(fname))
 
     def is_auto(self, fname):
         return self.is_candidate(fname)
@@ -3418,7 +3422,7 @@ class Explain(Quiz):
     done_note = '重新整理網頁，下次答完這些題就會看到解說。'
 
     def is_candidate(self, fname):
-        return fname.lower().endswith('_explain.json') and fname.lower() != self.main_name
+        return bool(EXPLAIN_RE.search(fname)) and fname.lower() != self.main_name
 
     def get_entries(self, data):
         if isinstance(data, dict) and isinstance(data.get('explains'), list):
@@ -3893,7 +3897,7 @@ class WordDeep(Profile):
     done_note = '重新打開網頁上那個字的詳解頁，「深入詳解」區就會顯示答案。'
 
     def is_candidate(self, fname):
-        return fname.lower().endswith('_deep.json')
+        return bool(DEEP_RE.search(fname))
 
     def is_auto(self, fname):
         return self.is_candidate(fname)
