@@ -1,0 +1,1241 @@
+{
+ "week": 7,
+ "day": 8,
+ "extra_vocab": [
+  {
+   "text": "caught up",
+   "type": "phrase",
+   "zh": "被捲入、深陷其中（get caught up in）；趕上進度、了解最新狀況（be caught up on）；追上（caught up with）",
+   "en": "to become so involved in something that it is hard to stop or think about other things",
+   "note": "文章用 get caught up in an endless cycle of responsibilities，指被工作與期待一直推著走、身不由己地深陷其中，帶有「不知不覺被捲進去」的語感。單獨說 I'm all caught up 則是另一個意思：進度已經跟上了。",
+   "pattern": "get / be caught up in + N（或 V-ing）；be (all) caught up on / with + N",
+   "grammar_note": "get／be caught up in（被捲入）的介系詞固定用 in，後接名詞或 V-ing；get 強調「變成被捲入」的過程，be 強調目前的狀態。若是「趕上進度」的 caught up，才搭配 on 或 with（caught up on emails）；追上對手用 caught up with；get + 人 + caught up on 是「讓某人了解最新狀況」。",
+   "examples": [
+    {
+     "tag": "工作",
+     "en": "I was caught up in a long meeting and missed your call.",
+     "zh": "我被一場很長的會議絆住，沒接到你的電話。"
+    },
+    {
+     "tag": "新聞",
+     "en": "Many small firms got caught up in the price war.",
+     "zh": "許多小公司被捲入了價格戰。"
+    },
+    {
+     "tag": "專案",
+     "en": "Try not to get caught up in small details during planning.",
+     "zh": "規劃階段請盡量不要陷在小細節裡。"
+    },
+    {
+     "tag": "進度",
+     "en": "Give me an hour, and I will be all caught up.",
+     "zh": "給我一個小時，我的進度就會全部跟上。"
+    },
+    {
+     "tag": "會議",
+     "en": "Let me get you caught up on yesterday's meeting.",
+     "zh": "我來讓你了解昨天會議的最新狀況。"
+    },
+    {
+     "tag": "市場",
+     "en": "Our rivals have caught up with us in market share.",
+     "zh": "我們的對手在市占率上已經追上我們了。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "tied up",
+     "diff": "tied up 是忙得抽不開身，多指時間被占住；caught up in 強調被捲入、深陷其中。",
+     "example": {
+      "en": "Mr. Park is tied up in a client meeting until noon.",
+      "zh": "朴先生在客戶會議中忙到中午才有空。"
+     },
+     "zh": "忙得抽不開身",
+     "cefr": "B2"
+    },
+    {
+     "phrase": "absorbed in",
+     "diff": "absorbed in 是專注投入、多為正面；caught up in 帶有身不由己的被捲入感。",
+     "example": {
+      "en": "She was so absorbed in the data that she forgot lunch.",
+      "zh": "她太專注在數據上，連午餐都忘了。"
+     },
+     "zh": "全神貫注於",
+     "cefr": "B2"
+    },
+    {
+     "phrase": "up to date",
+     "diff": "up to date 只表示資訊或進度是最新的，對應 caught up on 的意思，沒有「被捲入」的意思。",
+     "example": {
+      "en": "Please keep me up to date on the shipping schedule.",
+      "zh": "請隨時讓我了解出貨時程的最新狀況。"
+     },
+     "zh": "最新的、掌握最新情況的",
+     "cefr": "B1+"
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "catch up on",
+     "diff": "拼法相近，catch up on 是主動「補上落後的進度」；caught up in 是被動「被捲進去」。",
+     "kind": [
+      "spell"
+     ],
+     "usage": "catch up on + 事情（補上進度）是主動動作；get caught up in 是被動，表示被捲入。",
+     "example": {
+      "en": "I need to catch up on my emails after the business trip.",
+      "zh": "出差回來後，我需要補看積壓的電子郵件。"
+     },
+     "zh": "補上（落後的進度）",
+     "cefr": "B1+"
+    },
+    {
+     "phrase": "catch on",
+     "diff": "catch on 是「流行起來」或「搞懂」，不是「趕上進度」；拼法只差一個介系詞。",
+     "kind": [
+      "spell"
+     ],
+     "example": {
+      "en": "The new app caught on quickly among young customers.",
+      "zh": "這款新應用程式很快在年輕客戶間流行起來。"
+     },
+     "zh": "流行起來；搞懂",
+     "cefr": "B2+"
+    }
+   ],
+   "en2": "It can also mean to be up to date on work or news, or to reach the same level as someone.",
+   "cefr": "B2",
+   "en_zh": "太深入參與某件事，以致很難停下來或想到別的事",
+   "ctx_zh": "在日常生活中，我們很容易陷入責任與期望的無盡循環。"
+  },
+  {
+   "text": "grateful",
+   "type": "word",
+   "ipa": "/ˈɡreɪtfəl/",
+   "pos": "adj.",
+   "zh": "感激的、感謝的",
+   "en": "feeling thankful for something that someone did or gave",
+   "note": "文章用 Let's be more grateful 呼籲大家對身邊的人事物心存感恩。商務上最常見於感謝信與請託信，如 I would be grateful if you could...，語氣正式又有禮貌。",
+   "grammar_note": "對象是人用 to、對象是事用 for：be grateful to + 人 for + 事（I'm grateful to you for your help）；也可接 that 子句。",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "grateful to ... for ...",
+     "zh": "為了某事感謝某人",
+     "example": {
+      "en": "We are grateful to our clients for their patience.",
+      "zh": "我們感謝客戶的耐心。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "grateful for",
+     "zh": "對…心存感激",
+     "example": {
+      "en": "She was grateful for the extra time to finish the report.",
+      "zh": "她很感激有額外的時間完成報告。"
+     },
+     "cefr": "B1+"
+    },
+    {
+     "phrase": "would be grateful if",
+     "zh": "若能…我會很感激",
+     "example": {
+      "en": "I would be grateful if you could reply by Friday.",
+      "zh": "若您能在週五前回覆，我會非常感激。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "deeply grateful",
+     "zh": "由衷感激",
+     "example": {
+      "en": "The team is deeply grateful for your support this year.",
+      "zh": "團隊由衷感謝您今年的支持。"
+     },
+     "cefr": "B2+"
+    }
+   ],
+   "examples": [
+    {
+     "tag": "電子郵件",
+     "en": "I am grateful that you could join us on short notice.",
+     "zh": "感謝您在臨時通知下仍能加入我們。"
+    },
+    {
+     "tag": "演講",
+     "en": "The CEO said she was grateful to every employee.",
+     "zh": "執行長說她感謝每一位員工。"
+    },
+    {
+     "tag": "面試",
+     "en": "I'm grateful for the chance to work on this project.",
+     "zh": "我很感激有機會參與這個專案。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "graceful",
+     "ipa": "/ˈɡreɪsfəl/",
+     "diff": "拼法與發音都很接近，但 graceful 是「優雅的」，和感謝無關。",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The host gave a graceful speech at the opening dinner.",
+      "zh": "主持人在開幕晚宴上發表了優雅的演說。"
+     },
+     "zh": "優雅的",
+     "cefr": "B2"
+    }
+   ],
+   "similar": [
+    {
+     "word": "thankful",
+     "ipa": "/ˈθæŋkfəl/",
+     "diff": "thankful 偏重心裡慶幸、感恩的感受；grateful 更常用在對特定的人表示謝意，也較正式。",
+     "example": {
+      "en": "We are thankful that nobody was hurt in the accident.",
+      "zh": "我們很慶幸這次意外沒有人受傷。"
+     },
+     "zh": "感恩的、慶幸的",
+     "cefr": "B1"
+    },
+    {
+     "word": "appreciative",
+     "ipa": "/əˈpriːʃətɪv/",
+     "diff": "appreciative 強調懂得欣賞、肯定對方的付出，語氣正式。",
+     "example": {
+      "en": "The manager was appreciative of the team's hard work.",
+      "zh": "經理很肯定團隊的辛勞。"
+     },
+     "zh": "感謝的、欣賞的",
+     "cefr": "C1"
+    }
+   ],
+   "family": [
+    {
+     "w": "appreciate",
+     "ipa": "/əˈpriːʃieɪt/",
+     "pos": "v.",
+     "zh": "感激、欣賞",
+     "example": {
+      "en": "We appreciate your quick response to our request.",
+      "zh": "我們感謝您迅速回覆我們的請求。"
+     },
+     "cefr": "B1+"
+    }
+   ],
+   "derived": [
+    {
+     "w": "gratitude",
+     "ipa": "/ˈɡrætɪtuːd/",
+     "pos": "n.",
+     "zh": "感激、感謝",
+     "link": "詞幹 grat- 表示「感謝」，加 -itude 變名詞，像 attitude。",
+     "cefr": "B2",
+     "example": {
+      "en": "We gave each volunteer a small gift to show our gratitude.",
+      "zh": "我們送給每位志工一份小禮物以表達感謝。"
+     }
+    },
+    {
+     "w": "gratefully",
+     "ipa": "/ˈɡreɪtfəli/",
+     "pos": "adv.",
+     "zh": "感激地",
+     "link": "grateful + -ly 變副詞，像 carefully、helpfully。",
+     "cefr": "C1",
+     "example": {
+      "en": "The client gratefully accepted our offer of a free repair.",
+      "zh": "客戶感激地接受了我們免費維修的提議。"
+     }
+    },
+    {
+     "w": "ungrateful",
+     "ipa": "/ʌnˈɡreɪtfəl/",
+     "pos": "adj.",
+     "zh": "忘恩負義的",
+     "link": "un- 表示否定，像 unhappy、unfair。",
+     "cefr": "B2+",
+     "example": {
+      "en": "I do not want to seem ungrateful for your kind offer.",
+      "zh": "我不想讓人覺得我對您的好意不知感激。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [],
+   "cefr": "B1+",
+   "en_zh": "對別人做的或給的事物心懷感謝",
+   "ctx_zh": "讓我們更懂得感恩。"
+  },
+  {
+   "text": "caught",
+   "type": "word",
+   "lemma": "catch",
+   "ipa": "/kɔːt/",
+   "pos": "v.",
+   "zh": "catch 的過去式、過去分詞（同形）：抓住、趕上、染上、聽懂；get caught up in＝被捲入、深陷",
+   "en": "the past form of catch (also used with have or be); in \"get caught up in\", it means to become so involved that it is hard to stop",
+   "note": "caught 同時是 catch 的過去式與過去分詞（拼法相同）。文章的 get caught up in 裡，caught 是過去分詞（get + 過去分詞，表示被動），單字本身是「被抓住」的意思；加上 up in 才形成「被日常責任拖著走、深陷其中」的片語義。完整片語用法請看 caught up 的詳解。",
+   "grammar_note": "caught 不是原形，原形是 catch；過去式與過去分詞同形，都是 caught（catch–caught–caught），不是 catched。get／be caught up in 是被動語態，in 後面接名詞或 V-ing。",
+   "forms": [
+    {
+     "w": "catch",
+     "label": "原形",
+     "pos": "v.",
+     "zh": "趕上、抓住（原形）",
+     "ipa": "/kætʃ/",
+     "example": {
+      "en": "We usually catch the shuttle bus to the airport at six.",
+      "zh": "我們通常在六點搭接駁車去機場。"
+     }
+    },
+    {
+     "w": "catches",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "趕上、抓住",
+     "ipa": "/ˈkætʃɪz/",
+     "example": {
+      "en": "She catches the 7:30 train to the Taipei office every morning.",
+      "zh": "她每天早上搭 7:30 的火車去台北辦公室。"
+     }
+    },
+    {
+     "w": "caught",
+     "label": "過去式",
+     "pos": "v.",
+     "zh": "趕上、抓住（過去式）",
+     "ipa": "/kɔːt/",
+     "example": {
+      "en": "The clerk caught the pricing error during the morning check.",
+      "zh": "店員在早上的檢查中發現了價格錯誤。"
+     }
+    },
+    {
+     "w": "caught",
+     "label": "過去分詞",
+     "pos": "v.",
+     "zh": "趕上、抓住（過去分詞）",
+     "ipa": "/kɔːt/",
+     "example": {
+      "en": "I had already caught the bus when you called me.",
+      "zh": "你打給我的時候，我已經趕上公車了。"
+     }
+    },
+    {
+     "w": "catching",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "趕上、抓住",
+     "ipa": "/ˈkætʃɪŋ/",
+     "example": {
+      "en": "We are catching a flight to Tokyo for the sales meeting.",
+      "zh": "我們要搭飛機去東京參加業務會議。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "catch up with",
+     "zh": "趕上、追上（人或進度）",
+     "example": {
+      "en": "Please wait here while I catch up with the sales team.",
+      "zh": "我去追上業務團隊，請在這裡等一下。"
+     },
+     "cefr": "B1+"
+    },
+    {
+     "phrase": "catch up on",
+     "zh": "補做、處理積壓的事",
+     "example": {
+      "en": "I need two hours to catch up on unread emails.",
+      "zh": "我需要兩小時處理未讀的電子郵件。"
+     },
+     "cefr": "B1+"
+    },
+    {
+     "phrase": "catch someone's attention",
+     "zh": "引起某人注意",
+     "example": {
+      "en": "The new logo caught the customers' attention right away.",
+      "zh": "新標誌立刻吸引了顧客的注意。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "catch a flight",
+     "zh": "趕搭班機",
+     "example": {
+      "en": "We must leave early to catch the 6 a.m. flight.",
+      "zh": "我們得早點出發才趕得上早上六點的班機。"
+     },
+     "cefr": "A2+"
+    },
+    {
+     "phrase": "be caught in traffic",
+     "zh": "遇上塞車",
+     "example": {
+      "en": "We were caught in traffic and arrived ten minutes late.",
+      "zh": "我們遇上塞車，遲到了十分鐘。"
+     },
+     "cefr": "B1+"
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "Many managers get caught up in daily tasks and forget long-term plans.",
+     "zh": "許多主管被日常工作纏住，忘了長期計畫。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Sorry for the late reply. I was caught up in a client meeting.",
+     "zh": "抱歉這麼晚回覆，我剛被客戶會議絆住了。"
+    },
+    {
+     "tag": "出差",
+     "en": "The team was caught in the rain on the way to the factory.",
+     "zh": "團隊在前往工廠的路上遇到下雨。"
+    },
+    {
+     "tag": "進度",
+     "en": "After the holiday, it took us a week to get caught up.",
+     "zh": "假期後，我們花了一週才趕上進度。"
+    },
+    {
+     "tag": "過去式",
+     "en": "He caught the last flight to Tokyo after the meeting ended.",
+     "zh": "會議結束後，他趕上了飛往東京的最後一班飛機。"
+    },
+    {
+     "tag": "過去分詞（完成式）",
+     "en": "We have caught most of the errors before the final review.",
+     "zh": "在最後審查前，我們已經抓出大部分的錯誤。"
+    },
+    {
+     "tag": "過去分詞（被動）",
+     "en": "Our shipment was caught in customs for three days.",
+     "zh": "我們的貨物被海關扣留了三天。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "taught",
+     "ipa": "/tɔːt/",
+     "diff": "taught 是 teach（教）的過去式；caught 是 catch 的過去式，兩個字拼法和發音都很像。",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "Our manager taught us how to handle difficult customers.",
+      "zh": "我們的經理教我們如何應付難搞的客戶。"
+     },
+     "zh": "教了（teach 的過去式）",
+     "cefr": "A2"
+    },
+    {
+     "word": "court",
+     "ipa": "/kɔːrt/",
+     "diff": "court 是名詞，指法院；caught 是動詞，發音相近但意思完全不同。",
+     "kind": [
+      "sound"
+     ],
+     "example": {
+      "en": "The company will take the case to court next month.",
+      "zh": "公司下個月會把這個案子告上法院。"
+     },
+     "zh": "法院",
+     "cefr": "B1"
+    }
+   ],
+   "family": [
+    {
+     "w": "grab",
+     "ipa": "/ɡræb/",
+     "pos": "v.",
+     "zh": "抓取、快速拿",
+     "example": {
+      "en": "Please grab a seat and wait for the manager.",
+      "zh": "請找個位子坐下，等經理過來。"
+     },
+     "cefr": "B1+"
+    },
+    {
+     "w": "capture",
+     "ipa": "/ˈkæptʃər/",
+     "pos": "v.",
+     "zh": "捕捉、吸引",
+     "example": {
+      "en": "The ad captured the attention of many young buyers.",
+      "zh": "這則廣告吸引了許多年輕買家的注意。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "w": "trap",
+     "ipa": "/træp/",
+     "pos": "v.",
+     "zh": "困住",
+     "example": {
+      "en": "Heavy rain trapped dozens of travelers at the airport.",
+      "zh": "大雨把數十位旅客困在機場。"
+     },
+     "cefr": "B1+"
+    }
+   ],
+   "derived": [
+    {
+     "w": "catchy",
+     "ipa": "/ˈkætʃi/",
+     "pos": "adj.",
+     "zh": "好記的、琅琅上口的",
+     "link": "catch + -y，像 sunny、rainy 變成形容詞；容易「抓住」人耳朵的",
+     "cefr": "B2",
+     "example": {
+      "en": "The marketing team wrote a catchy slogan for the new drink.",
+      "zh": "行銷團隊為新飲料寫了一句好記的標語。"
+     }
+    }
+   ],
+   "pos_uses": [
+    {
+     "pos": "v.",
+     "ipa": "/kætʃ/",
+     "zh": "抓住、趕上、被捲入",
+     "in_passage": true,
+     "example": {
+      "en": "It is easy to get caught up in deadlines and forget to rest.",
+      "zh": "人很容易被截止日期綁住，忘了休息。"
+     },
+     "en": "to get hold of someone or something",
+     "en_zh": "抓住某人或某物"
+    },
+    {
+     "pos": "n.",
+     "ipa": "/kætʃ/",
+     "zh": "隱藏的缺點、陷阱",
+     "example": {
+      "en": "The price looks low, but there is a catch.",
+      "zh": "價格看起來很低，但其中有陷阱。"
+     },
+     "en": "a hidden problem in something that seems good",
+     "en_zh": "看似很好的事物中隱藏的問題"
+    }
+   ],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/kætʃ/",
+     "zh": "被抓住、被捲入（caught up in）",
+     "en": "to become so involved in something that you cannot easily stop",
+     "in_passage": true,
+     "example": {
+      "en": "The team got caught up in a long argument about the budget.",
+      "zh": "團隊陷入一場關於預算的長時間爭論。"
+     },
+     "en_zh": "太深入某件事，以致無法輕易停下來"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/kætʃ/",
+     "zh": "趕上、搭上",
+     "en": "to get on a bus, train or flight in time",
+     "distinguish": "受詞是交通工具或班次時，就是趕搭的意思。",
+     "example": {
+      "en": "We have to hurry to catch the last train home.",
+      "zh": "我們得趕緊搭上回家的最後一班火車。"
+     },
+     "en_zh": "及時搭上公車、火車或班機"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/kætʃ/",
+     "zh": "染上（疾病）",
+     "en": "to get an illness",
+     "distinguish": "受詞是 a cold、the flu 等疾病時用這個意思。",
+     "example": {
+      "en": "He caught a cold during the business trip.",
+      "zh": "他在出差期間感冒了。"
+     },
+     "en_zh": "得到某種疾病"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/kætʃ/",
+     "zh": "聽清楚、聽懂",
+     "en": "to hear or understand what someone says",
+     "distinguish": "受詞是別人說的話或名字時用這個意思。",
+     "example": {
+      "en": "Sorry, I didn't catch your name. Could you repeat it?",
+      "zh": "抱歉，我沒聽清楚你的名字，可以再說一次嗎？"
+     },
+     "en_zh": "聽到或聽懂某人說的話"
+    }
+   ],
+   "cefr": "B1",
+   "en_zh": "catch 的過去式；在 get caught up in 中，指太深入某事而很難停下來",
+   "ctx_zh": "深陷其中"
+  },
+  {
+   "text": "price war",
+   "type": "phrase",
+   "zh": "價格戰",
+   "en": "a fight between companies to sell at lower and lower prices",
+   "note": "例句的 got caught up in 是「被捲入」的意思；price war 帶負面語氣，因為各家公司降價後都賺得更少。",
+   "pattern": "start／join／avoid + a price war",
+   "grammar_note": "price war 是可數名詞，常說 a price war、in a price war；「被捲入」用 get caught up in，不是 get caught on。",
+   "examples": [
+    {
+     "tag": "市場",
+     "en": "The two airlines started a price war on short flights.",
+     "zh": "兩家航空公司在短程航線上展開價格戰。"
+    },
+    {
+     "tag": "會議",
+     "en": "We should avoid a price war and focus on service quality.",
+     "zh": "我們應該避免價格戰，把重點放在服務品質。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "A price war could cut our profit by half this year.",
+     "zh": "價格戰可能讓我們今年的利潤減半。"
+    },
+    {
+     "tag": "消費",
+     "en": "Shoppers benefit when two supermarkets begin a price war.",
+     "zh": "兩家超市開打價格戰時，購物者就受惠了。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "price competition",
+     "diff": "price competition 較中性，只是比價格；price war 強調激烈對抗，降價到影響獲利。",
+     "example": {
+      "en": "Price competition in this market is getting stronger every year.",
+      "zh": "這個市場的價格競爭一年比一年激烈。"
+     },
+     "zh": "價格競爭",
+     "cefr": "B1+"
+    },
+    {
+     "phrase": "price cutting",
+     "diff": "price cutting 是降價這個動作，可以是單方面；price war 是雙方互相降價。",
+     "example": {
+      "en": "Heavy price cutting hurt the profits of the whole industry.",
+      "zh": "大幅降價傷害了整個產業的利潤。"
+     },
+     "zh": "削價",
+     "cefr": "B2"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "trade war",
+     "diff": "trade war 是國家之間用關稅等手段互相打擊；price war 是公司之間比誰賣得便宜。",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The trade war raised the cost of imported steel.",
+      "zh": "貿易戰推高了進口鋼鐵的成本。"
+     },
+     "zh": "貿易戰",
+     "cefr": "B2"
+    },
+    {
+     "word": "bidding war",
+     "diff": "bidding war 是買家互相搶著出高價；price war 是賣家互相降價。",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "Three buyers started a bidding war for the old factory.",
+      "zh": "三位買家為了那間舊工廠展開搶標戰。"
+     },
+     "zh": "競標戰、搶標",
+     "cefr": "C1"
+    }
+   ],
+   "cefr": "B2",
+   "en_zh": "公司之間為了賣得更便宜而不斷降價的競爭",
+   "ctx_zh": "許多小公司都被捲入了這場價格戰。"
+  },
+  {
+   "text": "absorbed in",
+   "type": "phrase",
+   "zh": "全神貫注於、沉浸於",
+   "en": "giving all your attention to something",
+   "note": "和文章的 caught up in 意思接近，都有「投入其中」的感覺；absorbed in 偏正面，指全神貫注、忘了周圍，caught up in 常有被事情拖著走的感覺。",
+   "pattern": "be absorbed in + N／V-ing",
+   "grammar_note": "absorbed in 的 in 是介系詞，後面接名詞或 V-ing；主詞通常是人，常用 be／get／become absorbed in。原形 absorb 要用反身形式 absorb oneself in（如 absorb himself in work），但較少見，日常多用 absorbed in。",
+   "examples": [
+    {
+     "tag": "工作",
+     "en": "She was so absorbed in the data that she missed lunch.",
+     "zh": "她太專心看數據，連午餐都錯過了。"
+    },
+    {
+     "tag": "會議",
+     "en": "Everyone was absorbed in the presentation for an hour.",
+     "zh": "大家專心聽簡報聽了一個小時。"
+    },
+    {
+     "tag": "學習",
+     "en": "He gets absorbed in his English practice every evening.",
+     "zh": "他每天晚上都全神貫注地練習英文。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "immersed in",
+     "diff": "immersed in 強調整個人泡在某個環境或活動裡，程度更深。",
+     "example": {
+      "en": "The new staff are immersed in training this week.",
+      "zh": "新進員工這週完全投入訓練。"
+     },
+     "zh": "沉浸於",
+     "cefr": "C1"
+    },
+    {
+     "phrase": "focused on",
+     "diff": "focused on 強調把注意力放在目標上，不一定忘了周圍。",
+     "example": {
+      "en": "We stay focused on customer needs during every project.",
+      "zh": "每個專案中，我們都專注於客戶需求。"
+     },
+     "zh": "專注於",
+     "cefr": "B1"
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "absorbed into",
+     "diff": "absorbed into 是被併入、被吸收進某個團體；absorbed in 是專注於某件事。",
+     "kind": [
+      "spell"
+     ],
+     "usage": "be absorbed in 的主詞是人，表示專心；be absorbed into 的主詞多是公司或部門，表示被併入。",
+     "example": {
+      "en": "The small shop was absorbed into a larger retail group.",
+      "zh": "那家小店被併入一個較大的零售集團。"
+     },
+     "zh": "被併入、被吸收",
+     "cefr": "B2+"
+    }
+   ],
+   "cefr": "B2",
+   "en_zh": "把全部注意力放在某件事上",
+   "ctx_zh": "全神貫注於"
+  },
+  {
+   "text": "constantly",
+   "type": "word",
+   "ipa": "/ˈkɑːnstəntli/",
+   "pos": "adv.",
+   "zh": "不斷地、經常地",
+   "en": "all the time, or again and again",
+   "note": "文章中的 constantly strive 表示人們不停地努力追求更多，帶有停不下來、有點疲憊的語氣。",
+   "grammar_note": "constantly 常放在動詞前（constantly changing）或 be 動詞之後；搭配進行式時有「一直在…」的抱怨語氣，如 He is constantly late。",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "constantly changing",
+     "zh": "不斷變化",
+     "example": {
+      "en": "The market is constantly changing, so we update prices weekly.",
+      "zh": "市場不斷變化，所以我們每週更新價格。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "constantly update",
+     "zh": "不斷更新",
+     "example": {
+      "en": "We constantly update the product list on our website.",
+      "zh": "我們不斷更新網站上的產品清單。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "constantly improve",
+     "zh": "不斷改善",
+     "example": {
+      "en": "Our goal is to constantly improve our delivery time.",
+      "zh": "我們的目標是不斷縮短送貨時間。"
+     },
+     "cefr": "B2"
+    }
+   ],
+   "examples": [
+    {
+     "tag": "市場",
+     "en": "Our competitors constantly lower their prices to win more customers.",
+     "zh": "我們的競爭對手不斷降價來爭取更多客戶。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Sorry for the delay. The server has been constantly crashing today.",
+     "zh": "抱歉延誤，伺服器今天一直當機。"
+    },
+    {
+     "tag": "人事",
+     "en": "He constantly arrives late, so his manager spoke to him.",
+     "zh": "他經常遲到，所以經理找他談過。"
+    },
+    {
+     "tag": "出差",
+     "en": "Flight schedules constantly change during the busy holiday season.",
+     "zh": "旺季假期期間，航班時間經常變動。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "consistently",
+     "ipa": "/kənˈsɪstəntli/",
+     "diff": "consistently 是「一貫地、穩定地」，強調每次都一樣；constantly 是「不斷地」，強調頻率高。",
+     "kind": [
+      "meaning",
+      "sound"
+     ],
+     "example": {
+      "en": "She consistently meets her sales targets every quarter.",
+      "zh": "她每一季都穩定達成銷售目標。"
+     },
+     "zh": "一貫地、穩定地",
+     "cefr": "B2"
+    },
+    {
+     "word": "continuously",
+     "ipa": "/kənˈtɪnjuəsli/",
+     "diff": "continuously 是中間完全不中斷地持續；constantly 可以是一再重複發生。",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The machine ran continuously for twelve hours without a break.",
+      "zh": "這台機器連續運轉十二小時沒有休息。"
+     },
+     "zh": "連續不斷地",
+     "cefr": "B2"
+    },
+    {
+     "word": "instantly",
+     "ipa": "/ˈɪnstəntli/",
+     "diff": "instantly 是「立刻、馬上」，constantly 是「不斷地」，字尾相似但意思不同。",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The software instantly sends a receipt to the customer.",
+      "zh": "這個軟體會立刻寄收據給客戶。"
+     },
+     "zh": "立刻、馬上",
+     "cefr": "B2"
+    },
+    {
+     "word": "occasionally",
+     "ipa": "/əˈkeɪʒnəli/",
+     "diff": "occasionally 是「偶爾」，頻率很低，和 constantly 意思相反。",
+     "zh": "偶爾",
+     "kind": [
+      "antonym"
+     ],
+     "cefr": "B1",
+     "example": {
+      "en": "We occasionally work late, but most days we leave at six.",
+      "zh": "我們偶爾加班，但大多數日子六點就下班。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "all the time",
+     "diff": "all the time 較口語，通常放在句尾；constantly 較正式，放在動詞前。",
+     "example": {
+      "en": "The printer breaks down all the time in our office.",
+      "zh": "我們辦公室的印表機老是壞掉。"
+     },
+     "zh": "一直、老是",
+     "cefr": "A2+"
+    },
+    {
+     "word": "always",
+     "ipa": "/ˈɔːlweɪz/",
+     "diff": "always 多用在習慣，語氣中性；constantly 常帶「一直重複、有點煩」的感覺。",
+     "example": {
+      "en": "She always checks the numbers before sending the report.",
+      "zh": "她寄報告前一定會檢查數字。"
+     },
+     "zh": "總是",
+     "cefr": "A1"
+    }
+   ],
+   "family": [
+    {
+     "w": "frequently",
+     "ipa": "/ˈfriːkwəntli/",
+     "pos": "adv.",
+     "zh": "經常",
+     "example": {
+      "en": "Customers frequently ask about our return policy by email.",
+      "zh": "顧客經常用電子郵件詢問我們的退貨政策。"
+     },
+     "cefr": "B1+"
+    },
+    {
+     "w": "regularly",
+     "ipa": "/ˈreɡjələrli/",
+     "pos": "adv.",
+     "zh": "定期地",
+     "example": {
+      "en": "We regularly hold training sessions for new staff.",
+      "zh": "我們定期為新員工舉辦訓練。"
+     },
+     "cefr": "B1"
+    },
+    {
+     "w": "repeatedly",
+     "ipa": "/rɪˈpiːtɪdli/",
+     "pos": "adv.",
+     "zh": "反覆地",
+     "example": {
+      "en": "I repeatedly asked for the invoice, but nobody replied.",
+      "zh": "我一再要求發票，但沒有人回覆。"
+     },
+     "cefr": "B2"
+    }
+   ],
+   "derived": [
+    {
+     "w": "constant",
+     "ipa": "/ˈkɑːnstənt/",
+     "pos": "adj.",
+     "zh": "不斷的、固定的",
+     "link": "詞幹；constant + -ly 變成副詞，像 quick → quickly、slow → slowly",
+     "cefr": "B2",
+     "example": {
+      "en": "The constant noise from the factory made it hard to concentrate.",
+      "zh": "工廠持續不斷的噪音讓人很難專心。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [],
+   "cefr": "B1+",
+   "en_zh": "一直不停地，或一再地",
+   "ctx_zh": "我們努力工作、追求目標、擔心未來，並不斷力求達成更多。"
+  },
+  {
+   "text": "pursue",
+   "type": "word",
+   "ipa": "/pərˈsuː/",
+   "pos": "v.",
+   "zh": "追求；從事",
+   "en": "to try to reach a goal or do something over a long time",
+   "note": "文章中的 pursue our goals 指努力追求自己的目標，是忙碌日常生活的一部分，語氣中性。",
+   "grammar_note": "pursue 是及物動詞，後面直接接目標，不加 for（✗ pursue for a goal）；名詞 pursuit 才搭配 in pursuit of。",
+   "forms": [
+    {
+     "w": "pursues",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "追求",
+     "ipa": "/pərˈsuːz/",
+     "example": {
+      "en": "She pursues new clients through phone calls and emails.",
+      "zh": "她透過電話和電子郵件開發新客戶。"
+     }
+    },
+    {
+     "w": "pursued",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "追求（過去）",
+     "ipa": "/pərˈsuːd/",
+     "example": {
+      "en": "He pursued a master's degree while working full time.",
+      "zh": "他一邊全職工作，一邊攻讀碩士學位。"
+     }
+    },
+    {
+     "w": "pursuing",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在追求",
+     "ipa": "/pərˈsuːɪŋ/",
+     "example": {
+      "en": "We are pursuing a partnership with a Japanese supplier.",
+      "zh": "我們正在爭取與一家日本供應商合作。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "pursue a goal",
+     "zh": "追求目標",
+     "example": {
+      "en": "It is easier to pursue a goal when everyone supports you.",
+      "zh": "有大家支持，追求目標會比較容易。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "pursue a career",
+     "zh": "從事某種職業",
+     "example": {
+      "en": "Many graduates want to pursue a career in marketing.",
+      "zh": "許多畢業生想從事行銷工作。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "pursue a degree",
+     "zh": "攻讀學位",
+     "example": {
+      "en": "She decided to pursue a degree in finance at night.",
+      "zh": "她決定在夜間攻讀財務學位。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "phrase": "pursue an opportunity",
+     "zh": "爭取機會",
+     "example": {
+      "en": "Our team will pursue this opportunity as soon as possible.",
+      "zh": "我們團隊會盡快爭取這個機會。"
+     },
+     "cefr": "B2+"
+    }
+   ],
+   "examples": [
+    {
+     "tag": "策略",
+     "en": "The board decided to pursue a new strategy in Asia.",
+     "zh": "董事會決定在亞洲採取新策略。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Thank you for your complaint. We will pursue this matter right away.",
+     "zh": "謝謝您的投訴，我們會立刻跟進處理此事。"
+    },
+    {
+     "tag": "人事",
+     "en": "He left his job to pursue his dream of opening a café.",
+     "zh": "他辭掉工作去追求開咖啡店的夢想。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "persuade",
+     "ipa": "/pərˈsweɪd/",
+     "diff": "persuade 是「說服」，pursue 是「追求」，兩字拼法和開頭發音很像。",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "persuade 常用 persuade + 人 + to V；pursue 後面直接接目標或事情。",
+     "example": {
+      "en": "She persuaded the manager to approve the budget.",
+      "zh": "她說服經理核准了預算。"
+     },
+     "zh": "說服",
+     "cefr": "B1+"
+    }
+   ],
+   "similar": [
+    {
+     "word": "seek",
+     "ipa": "/siːk/",
+     "diff": "seek 較正式，常接 help、advice、approval；pursue 強調持續努力去達成。",
+     "example": {
+      "en": "We seek advice from legal experts before signing contracts.",
+      "zh": "簽約前，我們會先向法律專家尋求意見。"
+     },
+     "zh": "尋求",
+     "cefr": "B2"
+    },
+    {
+     "phrase": "go after",
+     "diff": "go after 較口語，常用在主動去爭取客戶或機會。",
+     "example": {
+      "en": "Our sales team will go after the biggest clients first.",
+      "zh": "我們的業務團隊會先去爭取最大的客戶。"
+     },
+     "zh": "爭取、追求",
+     "cefr": "B2"
+    }
+   ],
+   "family": [
+    {
+     "w": "achieve",
+     "ipa": "/əˈtʃiːv/",
+     "pos": "v.",
+     "zh": "達成",
+     "example": {
+      "en": "We achieved our sales goal two weeks early.",
+      "zh": "我們提前兩週達成了銷售目標。"
+     },
+     "cefr": "B1"
+    },
+    {
+     "w": "accomplish",
+     "ipa": "/əˈkɑːmplɪʃ/",
+     "pos": "v.",
+     "zh": "完成",
+     "example": {
+      "en": "The team accomplished a lot in just three months.",
+      "zh": "這個團隊在短短三個月內完成了很多事。"
+     },
+     "cefr": "B2"
+    },
+    {
+     "w": "target",
+     "ipa": "/ˈtɑːrɡɪt/",
+     "pos": "n.",
+     "zh": "目標",
+     "example": {
+      "en": "Our sales target for this quarter is very high.",
+      "zh": "我們這一季的銷售目標非常高。"
+     },
+     "cefr": "B1+"
+    }
+   ],
+   "derived": [
+    {
+     "w": "pursuit",
+     "ipa": "/pərˈsuːt/",
+     "pos": "n.",
+     "zh": "追求、追求的事",
+     "link": "pursue 的結尾改成 -uit 變名詞，指「追求」這件事，常見於 in pursuit of（為了追求）",
+     "cefr": "C1",
+     "example": {
+      "en": "The company moved abroad in pursuit of new business opportunities.",
+      "zh": "公司為了尋求新商機而前往海外。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/pərˈsuː/",
+     "zh": "追求（目標、夢想）",
+     "en": "to work for a goal over a long time",
+     "in_passage": true,
+     "example": {
+      "en": "We pursue higher sales by offering better service.",
+      "zh": "我們藉由提供更好的服務來追求更高的銷售額。"
+     },
+     "en_zh": "長期為某個目標努力"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/pərˈsuː/",
+     "zh": "從事、攻讀",
+     "en": "to study or work in a certain field",
+     "distinguish": "受詞是職業、學位、研究時用這個意思。",
+     "example": {
+      "en": "Many nurses pursue further study while working at the hospital.",
+      "zh": "許多護理師一邊在醫院工作，一邊進修。"
+     },
+     "en_zh": "在某個領域學習或工作"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/pərˈsuː/",
+     "zh": "持續處理、跟進",
+     "en": "to continue to deal with a problem or case",
+     "distinguish": "受詞是投訴、案件、問題時用這個意思。",
+     "example": {
+      "en": "If the shop doesn't reply, the customer may pursue the complaint.",
+      "zh": "如果商店不回覆，顧客可能會繼續追究這項投訴。"
+     },
+     "en_zh": "持續處理某個問題或案件"
+    }
+   ],
+   "cefr": "B2",
+   "en_zh": "長期努力達成目標或從事某件事",
+   "ctx_zh": "我們努力工作、追求目標、擔心未來，並不斷力求達成更多。"
+  },
+  {
+   "text": "put it in perspective",
+   "type": "phrase",
+   "zh": "客觀地看待、從整體比例來看",
+   "en": "to think about how important something really is when you compare it with other things",
+   "note": "例句中表示「放在整體裡比較，這個問題其實不大」，語氣是安慰與提醒；也呼應文章中 from the wrong perspective（看事情的角度）。",
+   "pattern": "put + N／it + in perspective",
+   "grammar_note": "受詞要放在 put 和 in perspective 中間（put it in perspective），不要說 put in perspective it；也常說 put things in perspective。",
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "Let's put this delay in perspective before we change the whole plan.",
+     "zh": "在更改整個計畫之前，我們先客觀看待這次延誤。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "To put it in perspective, our costs rose only two percent.",
+     "zh": "客觀來看，我們的成本只上升了百分之二。"
+    },
+    {
+     "tag": "人事",
+     "en": "Her manager helped her put the mistake in perspective.",
+     "zh": "她的經理幫助她客觀看待那個錯誤。"
+    },
+    {
+     "tag": "出差",
+     "en": "Lost luggage is annoying, but let's put it in perspective.",
+     "zh": "行李遺失很煩人，但我們還是客觀看待吧。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "keep things in perspective",
+     "diff": "keep things in perspective 是持續保持客觀的狀態；put it in perspective 是把某件事拿來比較。",
+     "example": {
+      "en": "It is important to keep things in perspective during a busy season.",
+      "zh": "旺季期間，保持客觀的看法很重要。"
+     },
+     "zh": "保持客觀看待事情",
+     "cefr": "C1"
+    },
+    {
+     "phrase": "look at the big picture",
+     "diff": "look at the big picture 強調看整體、不被細節困住。",
+     "example": {
+      "en": "Let's look at the big picture before we cut the budget.",
+      "zh": "削減預算之前，我們先看整體狀況。"
+     },
+     "zh": "看整體大局",
+     "cefr": "B2+"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "prospective",
+     "ipa": "/prəˈspektɪv/",
+     "diff": "prospective 是形容詞，指「未來可能的、潛在的」；perspective 是名詞，指看事情的角度。",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "perspective 是名詞；prospective 是形容詞，放在名詞前，如 prospective clients。",
+     "example": {
+      "en": "We sent a brochure to every prospective client in Seoul.",
+      "zh": "我們寄了手冊給首爾每一位潛在客戶。"
+     },
+     "zh": "潛在的、未來可能的",
+     "cefr": "C1"
+    }
+   ],
+   "cefr": "C1",
+   "en_zh": "把某件事和其他事比較，思考它實際上有多重要",
+   "ctx_zh": "客觀來看，一批貨延遲只是個小問題。"
+  }
+ ]
+}
