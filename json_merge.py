@@ -3237,7 +3237,7 @@ def quiz_articles():
         items, _ = split_main(data) if not err else (None, err)
         for x in items or []:
             if isinstance(x, dict) and isinstance(x.get('week'), int) and isinstance(x.get('day'), int):   # 字庫（library，w0d1）也收：它的 extra_vocab 就是通用詳解字
-                arts['w%dd%d' % (x['week'], x['day'])] = {_nz(ev.get('text')) for ev in (x.get('extra_vocab') or [])
+                arts[did(x['week'], x['day'])] = {_nz(ev.get('text')) for ev in (x.get('extra_vocab') or [])
                                                           if isinstance(ev, dict) and ev.get('text')}
     except Exception:
         arts = {}
@@ -3254,7 +3254,7 @@ class Quiz(IdProfile):
     KINDS = ('文法', '片語句型', '句型', '重點')
     SRCS = ('grammar_note', 'pattern', 'sentence', 'note')
     ID_OK = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.\-]*$')
-    A_OK = re.compile(r'^w(\d+)d(\d+)$')
+    A_OK = re.compile(r'^w(\d+)d(\d+)(?:-(\d+))?$')
     FIELDS = ('id', 'a', 'w', 'src', 'kind', 'stem', 'opts', 'ans', 'why', 'cov', 'retired')
     COV_OK = re.compile(r'^(col|cf|sim|sn|pos|gn|pat|der|note|deep):\S.*$')
     empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 w1d1_quiz.json 這類檔名（結尾是 _quiz.json；瀏覽器重複下載加的 (1)、(2) 也可以），'
@@ -3287,7 +3287,7 @@ class Quiz(IdProfile):
     @staticmethod
     def _a_sort(a):
         m = Quiz.A_OK.match(str(a or ''))
-        return (int(m.group(1)), int(m.group(2))) if m else (999, 0)
+        return (int(m.group(1)), int(m.group(2)) + (7 + int(m.group(3)) - int(m.group(2)) if m.group(3) else 0)) if m else (999, 0)
 
     def sort_items(self, items):
         items.sort(key=lambda x: (self._a_sort(x.get('a')) if isinstance(x, dict) else (999, 0), str(x.get('id')) if isinstance(x, dict) else ''))
@@ -3981,6 +3981,57 @@ class WordDeep(Profile):
         items.sort(key=lambda x: str(x.get('word', '')).lower() if isinstance(x, dict) else '')
 
 
+# ───── reports（回報回覆；主檔 reports_ai.json）─────
+# 副檔：AI 回傳的 reports-ai-….json。以回報 id 為鍵；網頁打開回報頁時讀 reports_ai.json，自動套用到這個瀏覽器裡同 id 的回報。
+class ReportsAI(Profile):
+    name = 'reports'
+    title = '回報回覆'
+    main_name = 'reports_ai.json'
+    backup_prefix = 'reports'
+    empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 reports-ai-….json 放在這個資料夾後按「重新掃描」。'
+    done_note = '把 reports_ai.json 放到網站後，打開「測驗回報」或「詳解回報」頁就會自動套用。'
+
+    def is_candidate(self, fname):
+        return bool(re.match(r'reports-ai[^\\/]*\.json$', fname, re.I))
+
+    def is_auto(self, fname):
+        return self.is_candidate(fname)
+
+    def get_entries(self, data):
+        if isinstance(data, dict):
+            for k in ('items', 'reports'):   # 主檔用 items，AI 的副檔用 reports
+                if isinstance(data.get(k), list):
+                    return data[k], None
+        return None, '不是回報回覆資料（需為 {"reports": [...]}）'
+
+    def key(self, e):
+        return str(e.get('id')) if isinstance(e, dict) and e.get('id') else None
+
+    def label_of(self, e):
+        return str(e.get('qid') or '（無 qid）') + ' ' + str(e.get('id') or '') if isinstance(e, dict) else '（內容不是物件）'
+
+    def describe(self, e):
+        return '%s／%s' % (e.get('status', ''), e.get('adminNote', '')) if isinstance(e, dict) else ''
+
+    def make_ctx(self, items, data):
+        return {'old': {self.key(x): x for x in items if isinstance(x, dict)}}
+
+    def validate(self, e, ctx):
+        if not isinstance(e, dict):
+            return ['內容不是物件'], []
+        er = ['缺少 %s' % k for k in ('id', 'qid') if not str(e.get(k) or '').strip()]
+        if e.get('status') not in ('open', 'fixing', 'fixed', 'wontfix'):
+            er.append('status 必須是 open／fixing／fixed／wontfix')
+        up = e.get('updated')
+        if not isinstance(up, int) or isinstance(up, bool):
+            er.append('updated 必須是整數（毫秒）')
+        else:
+            old = ctx.get('old', {}).get(self.key(e))
+            if old and isinstance(old.get('updated'), int) and old['updated'] > up:
+                er.append('主檔裡這筆回覆比較新，不覆蓋')
+        return er, []
+
+
 # ───────────────────────── 詳解（extra_vocab）全題庫同一個字只留一筆 ─────────────────────────
 # 規則：同一個字（text 忽略大小寫與多餘空白）不管在哪幾篇入庫，全題庫只有一筆詳解，放在「最早（週、天）有這個字」的那一篇。
 # 網頁端本來就是這樣找（本篇沒有就找最早有的那篇）；這裡讓資料也維持同樣的唯一性。
@@ -4297,8 +4348,8 @@ def trash_rebuild_index(root):
     return entries
 
 
-PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'explain': Explain(), 'vtags': VTags(), 'deep': WordDeep()}
-ORDER = ('daily', 'quiz', 'explain', 'vtags', 'deep', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
+PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3(), 'part4': Part4(), 'part5': Part5(), 'part6': Part6(), 'part7': Part7(), 'quiz': Quiz(), 'explain': Explain(), 'vtags': VTags(), 'deep': WordDeep(), 'reports': ReportsAI()}
+ORDER = ('daily', 'quiz', 'explain', 'vtags', 'deep', 'reports', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
 
 # 合併完成後，詢問是否接著執行「補錄音檔」腳本（找不到該檔就不問）。
 # 現在 8 個題庫共用同一支 auto-speech.py，用題庫代號指定（photo＝Part 1）。
@@ -4772,6 +4823,8 @@ def kind_of(e):
     """依欄位判斷這筆題目屬於哪個題庫；看不出來回傳 None。"""
     if not isinstance(e, dict):
         return None
+    if 'qid' in e and 'status' in e:
+        return 'reports'
     if 'word' in e and 'q' in e and 'type' in e:
         return 'deep'
     if 'word' in e and 'topic' in e and 'reg' in e:
@@ -5457,6 +5510,11 @@ def run_gui(start):
                 write_main(default, {'items': []}, compact=False)
             except OSError:
                 pass
+        if P().name == 'reports' and not os.path.isfile(default):   # 第一次使用：自動建立空的 reports_ai.json
+            try:
+                write_main(default, {'items': []}, compact=False)
+            except OSError:
+                pass
         if os.path.isfile(default):
             set_main(default)
         else:
@@ -5787,7 +5845,7 @@ def main():
         if a in PROFILES:
             start = a
         else:
-            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|unify]', file=sys.stderr)
+            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|reports|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

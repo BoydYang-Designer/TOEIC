@@ -1381,6 +1381,165 @@
       ]
     },
     {
+      "id": "dpmxyg0qz6kk58",
+      "type": "grammar",
+      "words": [
+        "validate",
+        "valid",
+        "validation",
+        "validity",
+        "invalid"
+      ],
+      "q": "空格該填哪個詞性？",
+      "text": "一、先給結論\n看空格在句子裡的位置：要動作用 validate，要形容狀態用 valid 或 invalid，要名詞用 validation 或 validity。\n\n- validate：v. 驗證、使生效。放在 will、must、to 後面。\n- valid：adj. 有效的、合理的。放在 be 後面或名詞前面。\n- invalid：adj. 無效的。是 valid 的相反。\n- validation：n. 驗證的動作或程序。\n- validity：n. 有效性、效力。指「有沒有效」這個性質。\n\n二、判斷方法\n1. 空格在 will、must、to 後面，後面接受詞：多半是 validate。\nThe manager will validate the sales figures on Friday.（經理星期五會核實銷售數字。）\n\n2. 空格在 be 動詞後面，或修飾名詞：用 valid 或 invalid。\nThis discount coupon is valid until the end of June.（這張折價券的有效期限到六月底。）\n\n3. 指「做驗證這件事」：用 validation。\nThe system requires email validation before you can log in.（登入前，系統要求先完成電子郵件驗證。）\n\n4. 指「是否有效」，常見 the validity of：用 validity。\nThe lawyer questioned the validity of the old contract.（律師質疑那份舊合約的效力。）\n\n三、練習\n選出最適合空格的字。",
+      "examples": [
+        {
+          "en": "The manager will validate the sales figures on Friday.",
+          "zh": "經理星期五會核實銷售數字。"
+        },
+        {
+          "en": "This discount coupon is valid until the end of June.",
+          "zh": "這張折價券的有效期限到六月底。"
+        },
+        {
+          "en": "The system requires email validation before you can log in.",
+          "zh": "登入前，系統要求先完成電子郵件驗證。"
+        },
+        {
+          "en": "The lawyer questioned the validity of the old contract.",
+          "zh": "律師質疑那份舊合約的效力。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "The gift voucher is ____ until the end of March.",
+          "options": [
+            "valid",
+            "validate",
+            "validation",
+            "validity"
+          ],
+          "answer": 0,
+          "why": "be 動詞後面描述狀態，用 adj. valid。"
+        },
+        {
+          "q": "The finance team will ____ the figures before the meeting.",
+          "options": [
+            "valid",
+            "validate",
+            "validity",
+            "invalid"
+          ],
+          "answer": 1,
+          "why": "will 後面接原形動詞 validate。"
+        },
+        {
+          "q": "Several customers asked about the ____ of the warranty.",
+          "options": [
+            "valid",
+            "validate",
+            "validity",
+            "invalid"
+          ],
+          "answer": 2,
+          "why": "the ____ of 中間要名詞，指效力用 validity。"
+        },
+        {
+          "q": "A ticket without an official stamp is considered ____.",
+          "options": [
+            "validate",
+            "validation",
+            "validity",
+            "invalid"
+          ],
+          "answer": 3,
+          "why": "consider 的補語描述狀態，沒蓋章是 invalid。"
+        }
+      ],
+      "word": "validate",
+      "quote": "",
+      "replaces": []
+    },
+    {
+      "id": "dpmxyg0qz6u4ha",
+      "type": "compare",
+      "words": [
+        "validate",
+        "verify",
+        "confirm",
+        "certify"
+      ],
+      "q": "「確認、驗證、認證」差在哪？",
+      "text": "一、先看總表\n- validate：v. 使生效、驗證合格。畫面：票券蓋上章，可以用了。\nPlease validate your parking ticket at the front desk.（請到櫃台為停車券蓋章驗證。）\n- verify：v. 查證、核對。畫面：拿資料一項一項比對。\nWe need to verify your address before shipping the order.（出貨前我們需要核對您的地址。）\n- confirm：v. 確認、敲定。畫面：回覆一句「沒錯，就是這樣」。\nCould you confirm your reservation by five o'clock today?（能請您在今天五點前確認訂位嗎？）\n- certify：v. 認證、證明。畫面：機構發出一張證書。\nAn independent agency will certify that the product is safe.（獨立機構會認證這項產品是安全的。）\n\n二、判斷方法\n1. 要讓票券、資料或系統「通過、可以使用」：多半用 validate。\n2. 要查「是不是真的、正不正確」：多半用 verify。\n3. 要敲定訂位、出席、收件等安排：多半用 confirm。\n4. 由有資格的單位出具正式證明：多半用 certify。\n\n三、常考搭配\n- validate：validate a parking ticket（驗證停車券）、validate the data（驗證資料）\n- verify：verify your identity（核對身分）、verify the information（查證資訊）\n- confirm：confirm a reservation（確認訂位）、confirm receipt（確認收到）\n- certify：a certified accountant（合格會計師）、certify the results（正式認證結果）\n\n四、最容易混的地方\nverify 和 confirm 有時可以互換，例如確認身分兩者都行。差別多半在重點：verify 強調查證過程，confirm 強調結果敲定。\n\nvalidate 和 verify 在資料處理上也很接近。validate 多半指「符不符合規定」，verify 多半指「和事實一不一致」。\n\n五、練習\n依情境選出最適合的字。",
+      "examples": [
+        {
+          "en": "Please validate your parking ticket at the front desk.",
+          "zh": "請到櫃台為停車券蓋章驗證。"
+        },
+        {
+          "en": "We need to verify your address before shipping the order.",
+          "zh": "出貨前我們需要核對您的地址。"
+        },
+        {
+          "en": "Could you confirm your reservation by five o'clock today?",
+          "zh": "能請您在今天五點前確認訂位嗎？"
+        },
+        {
+          "en": "An independent agency will certify that the product is safe.",
+          "zh": "獨立機構會認證這項產品是安全的。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Please ____ your attendance at the workshop by Friday.",
+          "options": [
+            "certify",
+            "confirm",
+            "validate",
+            "invalidate"
+          ],
+          "answer": 1,
+          "why": "回覆是否出席，多半用 confirm。"
+        },
+        {
+          "q": "Remember to ____ your parking ticket to get two free hours.",
+          "options": [
+            "validate",
+            "certify",
+            "confirm",
+            "invalidate"
+          ],
+          "answer": 0,
+          "why": "停車券蓋章讓優惠生效，用 validate。"
+        },
+        {
+          "q": "The bank must ____ your identity before resetting your password.",
+          "options": [
+            "certify",
+            "invalidate",
+            "verify",
+            "expire"
+          ],
+          "answer": 2,
+          "why": "查證身分是否屬實，用 verify。"
+        },
+        {
+          "q": "This laboratory is officially ____ to test food for export.",
+          "options": [
+            "confirmed",
+            "verified",
+            "validated",
+            "certified"
+          ],
+          "answer": 3,
+          "why": "取得官方資格認證，用 certified。"
+        }
+      ],
+      "word": "validate",
+      "quote": "",
+      "replaces": []
+    },
+    {
       "id": "dpmxsehop8i5j7",
       "word": "voucher",
       "type": "compare",

@@ -304,7 +304,7 @@
     const add = filter === 'all' ? b("dpAsk('usage')", '＋ 提問') + b("dpAsk('story')", '＋ 印象短文') : b(`dpAsk('${filter}')`, '＋ ' + TYPE[filter]);
     return `<details ${opened ? 'open' : ''} ontoggle="dpToggle(this.open)"><summary class="dp-sum"><span class="dp-ico" aria-hidden="true"></span><span class="dp-sum-main"><span class="dp-sum-t">深入詳解</span><span class="dp-sum-s">這個字的文法、用法、比較與短文</span></span>${L.length ? `<span class="dp-count">${L.length}</span>` : ''}${wait ? `<span class="dp-wait">待回答 ${wait}</span>` : ''}<span class="dp-chev" aria-hidden="true"></span></summary><div class="dp-inner"><div class="flex flex-wrap gap-2 mt-3" role="tablist">${tabs}</div>
       <ul>${listHtml(shown, word)}</ul>${shown.length ? '' : '<p class="text-xs text-slate-500 mt-3">這一類還沒有內容。</p>'}
-      <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}</div>
+      <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}${b('dpSuggest()', '✨ 請 AI 建議（複製提示詞）')}</div>
       <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 文法／意思／用法／單字比較／印象短文」。</p>
       <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}${L.some(r => r.a) ? b('dpDl()', '⬇ 下載目前深入詳解（JSON）') : ''}</div>${L.some(r => r.a) ? '<p class="text-xs text-slate-500 mt-2">下載的 JSON 已附上給 AI 的修改指示：把它和你的修改要求一起交給 AI，AI 回傳的 JSON 再用 json_merge.py 合併。</p>' : ''}</div></div></details>`;
   }
@@ -438,6 +438,47 @@
     dnToast('已下載 ' + slug + '_' + stamp + '_deep_edit.json（' + items.length + ' 題）');
   };
 
+  // 回答的排版規則：「複製提示詞」和「請 AI 建議」共用
+  const RULES = `- 練習題：type 是 compare 時請附 3–5 題，其他類型適合時才加。quiz 陣列，每題 {"q":"含 ____ 的句子","options":[4 個選項],"answer":正確選項的索引（0 起算）,"why":"一行理由"}。答案和理由只放在 quiz，不要寫進 text；text 最後一段可以是「練習」小標題，題目會顯示在它後面，讓我選答案看對錯。
+- 說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），這一行會自動加上發音鈕；同一句也要放進 examples，才不會重複錄音檔。
+- type 是 compare 時，text 依序寫：一、先看總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，例如「- extend：v. 延長、延伸。畫面：一條線被拉長。」，下一行放一句例句）；二、判斷方法；三、常考搭配（每個字一行「- 單字：English phrase（中文）、English phrase（中文）」，英文搭配寫在全形括號前，每個搭配會變成可點擊發音的字塊）；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。
+- 詞性一律用縮寫 n.、v.、adj.、adv.（例如「- extend：v. 延長」），不要寫「名詞」「動詞」「形容詞」「副詞」。
+- text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前（例如「- addition：…」），段落之間空一行。修正了 old 哪些地方只在聊天回覆說明，不要寫進 text。`;
+
+  /* ✨ 請 AI 建議：還沒想到要比較什麼時用。AI 先列候選，我回覆編號後才產生 JSON（格式同 dpCopy，json_merge.py 照常合併）。 */
+  window.dpSuggest = () => {
+    const D = data(); if (!D) return;
+    const word = D.e.text, score = (D.x && D.x.level && D.x.level.score) || 600;
+    const have = mine(word).map(r => ({ type: r.type, words: r.words && r.words.length ? r.words : [r.word], q: r.q || '' })); // 已有的（含待回答、草稿），避免重複
+    const ids = Array.from({ length: 6 }, () => dnId('dp'));
+    const d = new Date(), stamp = [d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()].map(n => String(n).padStart(2, '0')).join('');
+    const file = (word.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'word') + '_' + stamp + '_deep.json';
+    auCopy(`你是 TOEIC 英語老師。程度約 ${score} 分，中文用繁體。我正在學「${word}」，但想不到可以深入學什麼，請幫我規劃。
+
+【第一步：只列建議，先不要產生 JSON】
+列出最多 6 個值得做的深入詳解，依 TOEIC 實用度排序，每個一行：編號、類型、單字、要解決的疑問、為什麼值得學。
+- compare（單字比較）：找和「${word}」意思相近、拼字或發音容易混、或考試常放在同一組選項的字，每組 2–5 個字。
+- usage（意思／用法）、grammar（文法）：只挑這個字常考或容易用錯的點。
+- story（印象短文）：有幫助時才建議。
+- 下面「已經有的」不要重複。沒有值得做的就少列，不要湊數。
+列完後停下來，等我回覆要做哪幾個（例如「1、3」）。
+
+已經有的：
+${JSON.stringify(have, null, 2)}
+
+【第二步：我回覆編號後，才照下面的規則產生內容】
+- 每個選中的建議是一題。id 依序從這裡取用，不要自己編：${ids.join('、')}
+- word 一律填「${word}」；words 是這一題綁定的單字，第一個是「${word}」，每個字都要講到。
+- type 是 grammar、usage、compare、story。q 寫這一題的疑問；story 的 q 只寫風格（故事／演講／對話）。quote 填空字串，replaces 填空陣列。
+- grammar、usage、compare：text 先直接回答，再說判斷方法；examples 給 2–4 句（8–15 字、商務情境），錯誤示範加 "ok": false。不是絕對規則就說明是「多半如此」。
+- story：en 寫 80–120 字，「${word}」出現 3–4 次，words 裡其他字至少各 1 次，只挑 2–3 個常見用法；zh 放中文翻譯。
+${RULES}
+【輸出】請產生可下載的 JSON 檔案，檔名 ${file}（UTF-8、純 JSON）。同時在聊天裡用繁體中文條列主要內容（每題結論與重點例句，不要貼出整份 JSON）。無法產生檔案時才附 json 程式碼區塊。
+格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"text":"","examples":[{"en":"","zh":""}],"quiz":[],"en":"","zh":""}]}
+用不到的回答欄位省略。`);
+    dnToast('已複製，貼給 AI 後回覆要做的編號');
+  };
+
   window.dpCopy = () => {
     const D = data(); if (!D) return;
     const score = (D.x && D.x.level && D.x.level.score) || 600;
@@ -448,11 +489,7 @@
 - type 是 story（q 是風格）：en 寫 80–120 字，word 出現 3–4 次，只挑 2–3 個常見用法；zh 放中文翻譯。
 - 題目有 replaces 時是「整頁重寫」：q 是我希望的說明方式。參考 old，但從頭寫成一篇完整、有條理的新說明（words 裡每個字都要講到，修正 old 的錯誤），examples 可給 4–8 句。replaces 照抄，old 不要輸出。
 - words 是這一題綁定的單字（第一個是主字），這些字的詳解頁也會顯示這一題；請讓 words 裡每個字都有被講到（grammar／usage 只講和這題有關的部分；story 的 en 讓每個字至少出現 1 次，主字 3–4 次）。各題互不相干，不要把別題的內容寫進來。
-- 練習題：type 是 compare 時請附 3–5 題，其他類型適合時才加。quiz 陣列，每題 {"q":"含 ____ 的句子","options":[4 個選項],"answer":正確選項的索引（0 起算）,"why":"一行理由"}。答案和理由只放在 quiz，不要寫進 text；text 最後一段可以是「練習」小標題，題目會顯示在它後面，讓我選答案看對錯。
-- 說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），這一行會自動加上發音鈕；同一句也要放進 examples，才不會重複錄音檔。
-- type 是 compare 時，text 依序寫：一、先看總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，例如「- extend：v. 延長、延伸。畫面：一條線被拉長。」，下一行放一句例句）；二、判斷方法；三、常考搭配（每個字一行「- 單字：English phrase（中文）、English phrase（中文）」，英文搭配寫在全形括號前，每個搭配會變成可點擊發音的字塊）；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。
-- 詞性一律用縮寫 n.、v.、adj.、adv.（例如「- extend：v. 延長」），不要寫「名詞」「動詞」「形容詞」「副詞」。
-- text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前（例如「- addition：…」），段落之間空一行。修正了 old 哪些地方只在聊天回覆說明，不要寫進 text。
+${RULES}
 【輸出】請產生可下載的 JSON 檔案，檔名 ${D.e.text.replace(/[^A-Za-z0-9]+/g, '_')}_${stamp}_deep.json（UTF-8、純 JSON）。同時在聊天裡用繁體中文條列主要內容（每題結論與重點例句，不要貼出整份 JSON）。無法產生檔案時才附 json 程式碼區塊。
 格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"text":"","examples":[{"en":"","zh":""}],"quiz":[],"en":"","zh":""}]}
 id、word、type、words、quote、q 照抄下面的題目；用不到的回答欄位省略。

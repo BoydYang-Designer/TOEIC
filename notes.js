@@ -331,7 +331,24 @@ function dnQrGrp(k) { dnQrCopy(dnQrAll().filter(r => (DN.qr.mode === 'art' ? r.q
 function dnQrTog(k) { DN.qr.open[k] = !DN.qr.open[k]; render(); }
 function dnQrMode(m) { DN.qr.mode = m; render(); }
 function dnQrF(v) { DN.qr.f = DN.qr.f === v ? '' : v; render(); }
+/* 回報回覆檔 reports_ai.json（json_merge.py 合併 reports-ai-….json 產生）：打開回報頁時自動套用，不用手動匯入。
+   只更新這個瀏覽器裡已有的回報（同 id），只改狀態與管理員備註；本機的更新時間較新（例如自己標了「已修正」）就不動。 */
+let dnPullAt = 0;
+async function dnPullReports() {
+  if (Date.now() - dnPullAt < 10000) return; dnPullAt = Date.now();
+  try {
+    const res = await fetch('reports_ai.json', { cache: 'no-store' }); if (!res.ok) return;
+    const j = await res.json(); let n = 0;
+    (Array.isArray(j.items) ? j.items : []).forEach(r => {
+      const o = r && dnReports().find(q => q.id === r.id);
+      if (!o || !DRS[r.status] || !(+r.updated > o.updated)) return;
+      Object.assign(o, { status: r.status, adminNote: String(r.adminNote || ''), updated: +r.updated }); n++;
+    });
+    if (n) { save(); dnToast('已套用 ' + n + ' 筆回報回覆'); render(); }
+  } catch (e) {} // 還沒有檔案
+}
 function dnQrSec() {
+  dnPullReports();
   const all = dnQrAll(), todo = dnQrTodo(all), list = all.filter(r => !DN.qr.f || r.status === DN.qr.f);
   const fb = (v, label, n) => `<button onclick="dnQrF('${v}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.qr.f === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
   const mb = (m, t) => `<button onclick="dnQrMode('${m}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.qr.mode === m ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
@@ -357,6 +374,7 @@ function dnRenderQrep() {
   main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🧪 測驗回報</h2>${dnBackBtn()}</header>` + dnQrSec();
 }
 function dnRenderReports() {
+  dnPullReports();
   const all = dnReports().filter(r => r.kind !== 'quiz').slice().sort((a, b) => b.created - a.created); // 測驗類回報另放「🧪 測驗回報」頁
   const list = all.filter(r => (!DN.rf || r.status === DN.rf) && (!DN.rkf || r.kind === DN.rkf));
   const fb = (k, v, label, n) => `<button onclick="dnSetF('${k}','${v}')" class="${btn} !py-1.5 !px-3 text-xs ${DN[k] === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
@@ -699,8 +717,8 @@ function dnBar() {
   const chip = bk ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${bk.where === 'vocab' ? '已是核心單字' : bk.where === 'extra' ? '已有詳解' : (bk.where === 'mark' && !dnArts().some(a => dnFindExtra(a, S_.text)) ? '已入庫・待補詳解' : '已在入庫清單')}</span>` : el2 ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 ${el2.merged ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}">已在 ${el2.label} 入庫${el2.merged ? '，沿用詳解' : '（詳解待補）'}</span>` : vh ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${vh.own ? '已是核心單字' : '核心單字（' + dnLabel(vh.a) + '）'}</span>` : '';
   const rel = (!bk && !el2 && !vh && !xq && !dup) ? dnRelated(S_.text) : null; // 變化形已在庫
   const relChip = rel ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${esc(rel.text)} ${dnRelWhere(rel)}</span>` : '';
-  const relBtn = rel && rel.where === 'vocab' ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-i="${rel.i}" class="dnb-b see">📖 看 ${esc(rel.text)}</button>`
-    : rel && (rel.where === 'extra' || rel.merged) ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-t="${esc(rel.text)}" class="dnb-b see">📖 看 ${esc(rel.text)}</button>` : '';
+  const relBtn = rel && rel.where === 'vocab' ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-i="${rel.i}" class="dnb-b see">📖 ${esc(rel.text)}</button>`
+    : rel && (rel.where === 'extra' || rel.merged) ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-t="${esc(rel.text)}" class="dnb-b see">📖 ${esc(rel.text)}</button>` : '';
   el.style.display = '';
   el.className = 'fixed inset-x-2 bottom-[4.5rem] md:inset-x-auto md:bottom-4 md:left-1/2 md:-translate-x-1/2 md:w-[30rem] z-50 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-2.5';
   { // 手機：Tailwind 動態 class（bottom-[4.5rem]、z-50）有時沒生效，入庫列會掉到頁面最底 → 位置、層級、底色改用行內樣式，不依賴 Tailwind
@@ -718,9 +736,9 @@ function dnBar() {
   const nwBtnD = inNw ? '<span class="dnb-st">✓ 已在新單字</span>' : nwOk ? mb('lav2', 'dnAddNw()', `＋ ${esc(S_.text)} 新單字（補）`, ' title="加入「新單字」，之後新文章優先帶入、或到新單字頁請 AI 補詳解"') : '';
   const inExt = det && S_.type !== 'sentence' && dnMarks().some(m => m.qid === S_.qid && m.src === 'detail' && dnKey(m.text) === dnKey(S_.text)); // 本篇「詳解延伸」已經有這一筆
   const soloBtn = inExt ? '<span class="dnb-st">✓ 已在本篇詳解延伸</span>' : det && S_.type !== 'sentence' && bk ? mb('ext', "dnAddMark('solo')", '＋ 加到詳解延伸', ' title="這個字已因為詳解／核心單字而算在庫；按這裡把它自己單獨放進本篇的「🔗 詳解延伸」入庫清單（複習用，沿用原本的詳解）；字已經在別篇入庫、或已有詳解／核心單字，都可以加"') : ''; // 只要本篇詳解延伸還沒有這個字，不管它是不是已經在別處入庫，都能加到本篇詳解延伸
-  const seeB = xq ? mb('see', 'dnGoExtra(this)', '📖', ` data-q="${esc(xq)}" data-t="${esc(S_.text)}"`)
-    : vh ? mb('see', 'dnGoExtra(this)', '📖', ` data-q="${esc(idOf(vh.a))}" data-i="${vh.i}"`)
-    : (det && bk && dnStudyTarget(S_.text)) ? mb('see', 'dnStudyGo(this.dataset.t)', `📖${bk.where === 'mark' ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
+  const seeB = xq ? mb('see', 'dnGoExtra(this)', `📖 ${esc(S_.text)}`, ` data-q="${esc(xq)}" data-t="${esc(S_.text)}"`)
+    : vh ? mb('see', 'dnGoExtra(this)', `📖 ${esc(S_.text)}`, ` data-q="${esc(idOf(vh.a))}" data-i="${vh.i}"`)
+    : (det && bk && dnStudyTarget(S_.text)) ? mb('see', 'dnStudyGo(this.dataset.t)', `📖 ${esc(S_.text)}${bk.where === 'mark' ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
   const mainB = dup ? mb('ok', 'dnAddMark()', '✓ ' + (ownM ? '已入庫（本篇複習）' : '已入庫'), ' title="按一下進入這個字的學習頁"')
     : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
