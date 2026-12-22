@@ -77,6 +77,7 @@ const SK_HOMO_GROUPS = [
   ['traveler', 'traveller'], ['travelers', 'travellers'], ['labeled', 'labelled'], ['labeling', 'labelling'],
   ['modeled', 'modelled'], ['modeling', 'modelling'], ['fueled', 'fuelled'], ['fueling', 'fuelling'],
   ['counselor', 'counsellor'], ['jewelry', 'jewellery'], ['enrollment', 'enrolment'], ['fulfill', 'fulfil'],
+  ['cancellation', 'cancelation'], ['cancellations', 'cancelations'],
   /* -or／-our */
   ['color', 'colour'], ['colors', 'colours'], ['favorite', 'favourite'], ['favorites', 'favourites'],
   ['neighbor', 'neighbour'], ['neighbors', 'neighbours'], ['behavior', 'behaviour'], ['honor', 'honour'],

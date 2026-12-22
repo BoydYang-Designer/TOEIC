@@ -1172,6 +1172,10 @@ const prAzLeft = () => Math.max(0, PR_AZ.free * 60 - prAzUse().sec);
 const prAzWanted = () => S.prAz === 1 || (S.prAz === undefined && !(typeof SK_MOB !== 'undefined' && SK_MOB));
 const prAzOn = () => !!(prAzWanted() && navigator.onLine && window.isSecureContext && prAzLeft() > 0);
 function prAzSet(v) { S.prAz = v; save(); try { skLog('PR 設定 評分引擎=' + (v ? 'Azure' : '瀏覽器')); } catch (e) {} prRender(); }
+/* 盲測（預設開；S.prBlind = 0 關閉）：不把標準答案送給 Azure，讓它只憑聲音判讀，再由程式用 skScoreCands 拿「聽到的字」比對目標。
+   分數＝Azure 發音分數 × 文字符合比例（聽成別的字就扣分，單字聽錯＝0 分）。 */
+const prBlindOn = () => S.prBlind !== 0;
+function prBlindSet(v) { S.prBlind = v; save(); try { skLog('PR 設定 盲測=' + (v ? '開' : '關')); } catch (e) {} prRender(); }
 function prAzLoadSdk() {
   if (window.SpeechSDK) return Promise.resolve();
   return PR_AZ.loading || (PR_AZ.loading = new Promise((res, rej) => {
@@ -1240,8 +1244,8 @@ async function prAzStart() {
     const sdk = window.SpeechSDK, few = prWc(PR.text) <= 3;
     const cfg = sdk.SpeechConfig.fromAuthorizationToken(t.token, t.region);
     cfg.speechRecognitionLanguage = 'en-US';
-    const ref = prAzRef(PR.text); PR_AZ.notes = ref.notes;
-    const pa = new sdk.PronunciationAssessmentConfig(ref.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
+    const blind = PR_AZ.blind = prBlindOn(), ref = blind ? { text: '', notes: [] } : prAzRef(PR.text); PR_AZ.notes = ref.notes;
+    const pa = new sdk.PronunciationAssessmentConfig(ref.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, !blind); // 盲測沒有參考文字，無法判漏念／多念
     pa.phonemeAlphabet = 'IPA'; // 音素用 IPA（和畫面上的音標同一套）
     const rec = new sdk.SpeechRecognizer(cfg, sdk.AudioConfig.fromDefaultMicrophoneInput());
     pa.applyTo(rec); PR_AZ.rec = rec;
@@ -1292,12 +1296,17 @@ function prAzFinish(tk) {
       ws.forEach(w => W.push(w));
     });
     const words = W.map(w => { const a = w.PronunciationAssessment || {}; return { w: w.Word || w.word || '', s: Math.round(a.AccuracyScore || 0), e: a.ErrorType || 'None', ph: (w.Phonemes || []).map(p => ({ p: p.Phoneme || '', s: Math.round((p.PronunciationAssessment || {}).AccuracyScore || 0) })) }; });
-    const pct = Math.round(pron / wn);
+    let pct = Math.round(pron / wn), m = null;
+    if (PR_AZ.blind) { // 用聽到的字比對目標（同音字、時間、數字的放寬都在 speechmatch.js）
+      const b = skScoreCands([{ t: PR.text }], [PR.final]);
+      m = { match: b.c.pct, say: pct, words: b.c.sents[0].words, diff: b.c.diff, heard: b.h };
+      pct = Math.round(pct * m.match / 100);
+    }
     PR.fail = 0;
-    PR.res = { az: { acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3, notes: PR_AZ.notes || [] }, pct, heard: PR.final };
+    PR.res = { az: { acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3, notes: PR_AZ.notes || [], blind: m }, pct, heard: PR.final };
     PR.nb = prRecord(PR.key, pct); prRefreshBadges();
     if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
-    try { if (typeof pwRecord === 'function') pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
+    try { if (typeof pwRecord === 'function' && (!m || m.match >= 100)) pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
   } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
   prRender();
 }
@@ -1307,8 +1316,10 @@ function prAzResH(r) { // 結果畫面：總分、三項分數、每個字依分
   const chip = (n, v) => `<span class="inline-flex items-center gap-1 text-xs"><span class="text-slate-500">${n}</span><b class="rounded px-1.5 py-0.5 ${skPctCls(v)}">${v}</b></span>`;
   const badge = s => { const [c, bg] = tint(s); return `<span style="display:inline-block;min-width:1.75rem;text-align:center;padding:1px 6px;border-radius:999px;font-size:12px;font-weight:700;color:${c};background:${bg}">${s}</span>`; };
   const tag = (t, c) => `<span style="font-size:11px;padding:1px 6px;border-radius:4px;color:${c};border:1px solid ${c}">${t}</span>`;
-  const head = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}<span class="text-[0.6875rem] text-slate-400">☁ Azure 評分</span></div>`;
-  const chips = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">${chip('準確度', a.acc)}${a.few ? '' : chip('流暢度', a.flu)}${chip('完整度', a.com)}</div>`;
+  const head = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>${PR.nb ? '<span class="text-sm font-bold text-amber-600 dark:text-amber-400">🏆 新的最高分！</span>' : ''}<span class="text-[0.6875rem] text-slate-400">☁ Azure 評分${a.blind ? '（盲測）' : ''}</span></div>`;
+  const b = a.blind, ok = !b || b.match >= 100;
+  const verdict = !b ? '' : `<div class="mb-2"><p class="text-sm font-bold" style="color:${ok ? '#16a34a' : '#e11d48'}">${ok ? '✔ 沒看答案也聽對了' : '✘ 聽到的和目標不一樣（符合 ' + b.match + '%）'}</p><p class="text-xs text-slate-500">發音分數 ${b.say}（是針對它聽到的字打的）</p>${ok ? `<p class="text-lg leading-relaxed mt-1">${esc(a.heard)}</p>` : `<style>.pr-cmp,.pr-cmp *{font-size:1.125rem!important;line-height:1.75!important}</style><div class="pr-cmp mt-2"><p class="mb-2">${skWordsH(b.words)}</p>${skDiffH({ heard: b.heard, diff: b.diff })}</div>`}</div>`;
+  const chips = `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">${chip('準確度', a.acc)}${a.few ? '' : chip('流暢度', a.flu)}${b ? '' : chip('完整度', a.com)}</div>`;
   const ws = a.words.map((w, wi) => w.e === 'Omission' ? `<span style="color:#94a3b8;text-decoration:line-through" title="漏念">${esc(w.w)}</span>` : w.e === 'Insertion' ? `<span style="color:#94a3b8" title="多念的字">+${esc(w.w)}</span>` : `<span style="color:${col(w.s)};cursor:pointer" title="${w.s} 分｜點一下聽這個字的發音" onclick="prSayWord(${wi})">${esc(w.w)}<sub style="font-size:10px;opacity:.7">${w.s}</sub></span>`).join(' ');
   // 需要加強的地方：漏念、多念、分數低於 80 的字（由弱到強，最多 8 個）
   const miss = a.words.map((w, i) => Object.assign({}, w, { i })).filter(w => w.e === 'Omission'), extra = a.words.filter(w => w.e === 'Insertion');
@@ -1326,15 +1337,15 @@ function prAzResH(r) { // 結果畫面：總分、三項分數、每個字依分
       + (extra.length ? `<p class="text-xs">${tag('多念', '#64748b')} <span class="text-slate-500">多念了：</span><b>${extra.map(w => esc(w.w)).join('、')}</b></p>` : '')
       + weak.map(row).join('') + `</div>`
       + `<p class="mt-2 text-[0.6875rem] text-slate-400">每個方塊＝一個音（上面是音標、下面是分數）。<span style="color:#16a34a">● 80 以上準</span>　<span style="color:#d97706">● 60～79 普通</span>　<span style="color:#e11d48">● 低於 60 可能念錯</span></p>`;
-  } else fix = `<p class="mt-3 text-sm" style="color:#16a34a">✔ 每個字都念得很準，沒有需要加強的地方。</p>`;
+  } else if (ok) fix = `<p class="mt-3 text-sm" style="color:#16a34a">✔ 每個字都念得很準，沒有需要加強的地方。</p>`;
   const notes = (a.notes && a.notes.length) ? `<p class="mt-2 text-xs text-slate-500">念法對照（時間、數字已轉成念法再比對）：${a.notes.map(n => `<b>${esc(n[0])}</b> → ${esc(n[1])}`).join('　')}</p>` : '';
-  const heard = (a.heard && r.pct < 100) ? `<p class="mt-2 text-xs text-slate-500">Azure 聽到：${esc(a.heard)}</p>` : '';
+  const heard = (!b && a.heard && r.pct < 100) ? `<p class="mt-2 text-xs text-slate-500">Azure 聽到：${esc(a.heard)}</p>` : '';
   const note = a.few ? '<p class="mt-1 text-[0.6875rem] text-slate-400">單字／短詞：流暢度參考價值低，不顯示。</p>' : '';
-  return head + chips + `<p class="leading-relaxed text-lg">${ws}</p>` + fix + notes + heard + note;
+  return head + verdict + chips + `<p class="leading-relaxed text-lg">${ws}</p>` + fix + notes + heard + note;
 }
 function prAzRowH() { // 視窗下方：目前用哪種評分、切換、本月用量
   const u = prAzUse(), min = Math.round(u.sec / 6) / 10, cap = PR_AZ.free, on = prAzOn(), out = prAzLeft() <= 0, hot = u.sec >= cap * 60 * 0.9, want = prAzWanted();
-  return `<p class="text-[0.6875rem] text-slate-400 text-center">${on ? '☁ Azure 發音評分' : '🌐 瀏覽器辨識評分'} · <button onclick="prAzSet(${want ? 0 : 1})" class="underline underline-offset-2 cursor-pointer">${want ? '改用瀏覽器' : '改用 Azure'}</button> · 本月 Azure 約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘${out ? '（免費額度已用完，已自動改用瀏覽器）' : ''}< · <button onclick="pwOpen()" class="underline underline-offset-2 cursor-pointer">📉 發音弱點</button></p>`;
+  return `<p class="text-[0.6875rem] text-slate-400 text-center">${on ? '☁ Azure 發音評分' : '🌐 瀏覽器辨識評分'} · <button onclick="prAzSet(${want ? 0 : 1})" class="underline underline-offset-2 cursor-pointer">${want ? '改用瀏覽器' : '改用 Azure'}</button> · 本月 Azure 約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘${out ? '（免費額度已用完，已自動改用瀏覽器）' : ''}${on ? ` · <button onclick="prBlindSet(${prBlindOn() ? 0 : 1})" class="underline underline-offset-2 cursor-pointer">盲測：${prBlindOn() ? '開' : '關'}</button>` : ''} · <button onclick="pwOpen()" class="underline underline-offset-2 cursor-pointer">📉 發音弱點</button></p>`;
 }
 
 /* ---------- 快捷鍵（視窗開著時） ----------
