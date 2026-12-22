@@ -1,0 +1,291 @@
+{
+ "a": "w1d3",
+ "quiz_items": [
+  {
+   "id": "w1d3-eligible-p-1",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "Staff who have worked here for a full year are eligible ______ a low-interest housing loan.",
+   "opts": [
+    "for",
+    "of",
+    "at",
+    "with"
+   ],
+   "ans": 0,
+   "why": "be eligible for + 名詞表示「有資格獲得…」；of、at、with 都不能這樣搭配。",
+   "cov": [
+    "col:be eligible for"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-p-2",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "Only ______ employees may apply for the company's tuition refund.",
+   "opts": [
+    "eligible",
+    "legible",
+    "illegible",
+    "elect"
+   ],
+   "ans": 0,
+   "why": "eligible employees 是「符合資格的員工」；legible／illegible 指字跡，elect 是動詞。",
+   "cov": [
+    "col:eligible employees"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-p-3",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "Applicants must meet all of the eligibility ______ to receive the research grant.",
+   "opts": [
+    "requirements",
+    "receipts",
+    "refunds",
+    "reservations"
+   ],
+   "ans": 0,
+   "why": "eligibility requirements 是「資格條件」，可用 meet 表示符合；收據、退款、預訂都不能被「符合」。",
+   "cov": [
+    "col:eligibility requirements"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-1",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "With an advanced accounting certificate and ten years in auditing, Ms. Ortiz is highly ______ to lead the finance team.",
+   "opts": [
+    "qualified",
+    "legible",
+    "criteria",
+    "elegant"
+   ],
+   "ans": 0,
+   "why": "憑能力與資歷勝任用 qualified（eligible 則偏重符合規定）；其他選項意思或詞性不符。",
+   "cov": [
+    "cf:qualified"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-2",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Please print your account number clearly so that it is ______ to our data-entry staff.",
+   "opts": [
+    "legible",
+    "eligible",
+    "liable",
+    "elect"
+   ],
+   "ans": 0,
+   "why": "legible 指字跡清楚易讀；eligible 是有資格，liable 是有責任或很可能，elect 是動詞。",
+   "cov": [
+    "cf:legible"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-3",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Rain had made the address on the package ______, so the courier could not deliver it.",
+   "opts": [
+    "illegible",
+    "legible",
+    "eligible",
+    "elegant"
+   ],
+   "ans": 0,
+   "why": "因為無法投遞，地址應是「無法辨認」的 illegible；legible 意思相反，其他兩字與字跡無關。",
+   "cov": [
+    "cf:illegible"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-4",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The hotel lobby was redesigned to give guests a more ______ first impression.",
+   "opts": [
+    "elegant",
+    "eligible",
+    "legible",
+    "elect"
+   ],
+   "ans": 0,
+   "why": "elegant 是「高雅的」，符合裝潢情境；eligible 指資格，legible 指字跡，elect 是動詞。",
+   "cov": [
+    "cf:elegant"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-5",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "At the annual meeting, shareholders will ______ two new board members.",
+   "opts": [
+    "elect",
+    "eligible",
+    "elegant",
+    "credible"
+   ],
+   "ans": 0,
+   "why": "will 後面接原形動詞，elect 是「選出」；其他三字都是形容詞。",
+   "cov": [
+    "cf:elect"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-6",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The carrier is ______ for any damage caused during transit and must pay the repair costs.",
+   "opts": [
+    "liable",
+    "eligible",
+    "legible",
+    "credible"
+   ],
+   "ans": 0,
+   "why": "be liable for 表示「對…負法律責任」；eligible for 是有資格獲得，用在損害賠償上不通。",
+   "cov": [
+    "cf:liable"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-7",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The auditor confirmed that the hotel charge was a ______ business expense, not a personal one.",
+   "opts": [
+    "legitimate",
+    "liable",
+    "elect",
+    "criteria"
+   ],
+   "ans": 0,
+   "why": "legitimate 是「合法、正當的」，可修飾 expense；其他選項意思或詞性不符。",
+   "cov": [
+    "cf:legitimate"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-8",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Three ______ are used to decide which vendors receive a contract.",
+   "opts": [
+    "criteria",
+    "criterion",
+    "eligible",
+    "eligibility"
+   ],
+   "ans": 0,
+   "why": "Three 後面接複數名詞 criteria；criterion 是單數，eligible 是形容詞，eligibility 不可這樣計數。",
+   "cov": [
+    "cf:criteria"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-9",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The board will not act until the consultant provides ______ data to support the claim.",
+   "opts": [
+    "credible",
+    "illegible",
+    "liable",
+    "elect"
+   ],
+   "ans": 0,
+   "why": "支持主張需要「可信的」credible data；其他選項意思或詞性不符。",
+   "cov": [
+    "cf:credible"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-10",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Please confirm your ______ for the pension plan before completing the form.",
+   "opts": [
+    "eligibility",
+    "eligible",
+    "ineligible",
+    "eligibly"
+   ],
+   "ans": 0,
+   "why": "所有格 your 後面接名詞 eligibility；其他是形容詞或副詞。",
+   "cov": [
+    "der:eligibility"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-11",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Because he joined only last week, Mr. Cho is currently ______ for paid vacation.",
+   "opts": [
+    "ineligible",
+    "ineligibility",
+    "eligibility",
+    "illegible"
+   ],
+   "ans": 0,
+   "why": "be 動詞後需形容詞表示「沒有資格」，用 ineligible；illegible 是字跡無法辨認。",
+   "cov": [
+    "der:ineligible"
+   ]
+  },
+  {
+   "id": "w1d3-eligible-n-12",
+   "a": "w1d3",
+   "w": "eligible",
+   "src": "note",
+   "kind": "重點",
+   "stem": "All full-time staff are eligible ______ part in the wellness challenge.",
+   "opts": [
+    "to take",
+    "taking",
+    "for take",
+    "take"
+   ],
+   "ans": 0,
+   "why": "eligible 後接動詞時用 to + V；接名詞時才用 for。",
+   "cov": [
+    "note:main"
+   ]
+  }
+ ],
+ "skipped": []
+}
