@@ -1,3 +1,25 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "rmxrj5wie5c7j",
+      "qid": "w1d1",
+      "status": "fixing",
+      "adminNote": "【改JS】你選 revised 是對的：The revised invoice fixes the wrong address on the first one. 是自然的英文（更正後的請款單），和 corrected 在這句都通順，題目本身有問題，不是你錯。原因是出題程式（quiz.js 易混淆克漏字）固定把本字當干擾選項，但 corrected／revise 義近，會變成兩個答案。已改程式：義近的易混淆字，若例句裡沒有本字就不再出這種克漏字。詳解內容不用改。",
+      "updated": 1797571593630
+    },
+    {
+      "id": "rmxsjdg9zg6rm",
+      "qid": "w1d2",
+      "status": "fixing",
+      "adminNote": "【改JS】可以。You can redeem your vouchers for a free hotel night. 也說得通（你可以用兌換券換一晚住宿），reward points 與 voucher 本來就義近，題目有問題。根因和回報 1 相同：程式固定把本字 voucher 放進干擾選項。已改 quiz.js，義近的易混淆字不再出這種克漏字；詳解的 diff 說明仍在詳解頁。",
+      "updated": 1797571593630
+    },
+    {
+      "id": "rmxsjewv3ixl2",
+      "qid": "w1d2",
+      "status": "fixing",
+      "adminNote": "【改JS】可以。The airline offered vouchers for the long delay.（航空公司提供兌換券）很自然，而且 voucher 詳解裡就有航空公司發住宿券的例句，所以 vouchers 也對，題目有問題。原因是相關字題把本字和它的詞形（voucher、vouchers）列為「優先干擾」，但相關字本來就語意相近。已改 quiz.js：本字、詞形、近義字、易混淆字一律不當干擾選項。",
+      "updated": 1797571593630
+    }
+  ]
 }
