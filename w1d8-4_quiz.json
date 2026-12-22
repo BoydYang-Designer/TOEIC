@@ -1,0 +1,275 @@
+{
+  "a": "w1d8-4",
+  "quiz_items": [
+    {
+      "id": "w1d8-4-valid-p-1",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The software license is valid ______ a period of two years.",
+      "opts": [
+        "for",
+        "until",
+        "in",
+        "since"
+      ],
+      "ans": 0,
+      "why": "valid for 後面接一段期間。until 後面接截止時間點，since 接起始時間點，valid in 不能表示有效期限。",
+      "cov": [
+        "col:valid for",
+        "gn:valid for"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-g-1",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "This temporary visitor pass is valid ______ March 31.",
+      "opts": [
+        "until",
+        "for",
+        "during",
+        "in"
+      ],
+      "ans": 0,
+      "why": "表示有效到某個日期，用 valid until + 日期。for 要接一段期間，during 和 in 不能這樣接截止日。",
+      "cov": [
+        "gn:valid for"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-p-2",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Staff who miss the safety training must give their manager a ______ reason.",
+      "opts": [
+        "valid",
+        "valued",
+        "validity",
+        "validate"
+      ],
+      "ans": 0,
+      "why": "valid reason 是「正當理由」。valued 是「受重視的」，validity 是名詞，validate 是動詞。",
+      "cov": [
+        "col:valid reason"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-p-3",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "To sell food at the city fair, each vendor must show a ______ license.",
+      "opts": [
+        "valid",
+        "available",
+        "valuable",
+        "validity"
+      ],
+      "ans": 0,
+      "why": "valid license 是「有效的許可證」。available 是「可取得的」，valuable 是「貴重的」，validity 是名詞，不能這樣修飾 license。",
+      "cov": [
+        "col:valid license",
+        "cf:available",
+        "cf:valuable"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-1",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Ms. Wu raised a ______ point about shipping costs, so we revised the budget.",
+      "opts": [
+        "valid",
+        "vacant",
+        "expired",
+        "eligible"
+      ],
+      "ans": 0,
+      "why": "a valid point 指「有道理的論點」。vacant 是空缺的，expired 是過期的，eligible 是有資格的。",
+      "cov": [
+        "sn:adj:理由 意見 合理的 有根據的"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-2",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Travelers’ passports must remain ______ for at least six months after arrival.",
+      "opts": [
+        "valid",
+        "valuable",
+        "validity",
+        "validate"
+      ],
+      "ans": 0,
+      "why": "此處指證件「有效的」，remain 後面接形容詞 valid。valuable 是「貴重的」，validity 是名詞，validate 是動詞。",
+      "cov": [
+        "sn:adj:法律 證件 票券 有效的"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-3",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The online advertisement was highly ______ and increased sales by 20 percent.",
+      "opts": [
+        "effective",
+        "valid",
+        "available",
+        "invalid"
+      ],
+      "ans": 0,
+      "why": "廣告帶來成效要用 effective（有成效的）。valid 和 invalid 指是否有效力，available 是「可取得的」。",
+      "cov": [
+        "cf:effective"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-4",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The bank checked whether the firm was a ______ business before approving the loan.",
+      "opts": [
+        "legitimate",
+        "legible",
+        "literal",
+        "lengthy"
+      ],
+      "ans": 0,
+      "why": "a legitimate business 指「合法正當的企業」。legible 是字跡清楚的，literal 是字面上的，lengthy 是冗長的。",
+      "cov": [
+        "sim:legitimate"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-5",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The new workplace safety regulations have been ______ since July.",
+      "opts": [
+        "in force",
+        "in person",
+        "in advance",
+        "in stock"
+      ],
+      "ans": 0,
+      "why": "in force 指法規「生效中」。in person 是親自，in advance 是事先，in stock 是有庫存。",
+      "cov": [
+        "sim:in force"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-6",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The system shows an error message when a customer enters an ______ card number.",
+      "opts": [
+        "invalid",
+        "invalidate",
+        "invalidity",
+        "invalidly"
+      ],
+      "ans": 0,
+      "why": "修飾名詞 card number 要用形容詞 invalid（無效的）。invalidate 是動詞，invalidity 是名詞，invalidly 是副詞。",
+      "cov": [
+        "der:invalid"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-7",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Our lawyers are reviewing the ______ of the competitor’s patent.",
+      "opts": [
+        "validity",
+        "valid",
+        "validate",
+        "validly"
+      ],
+      "ans": 0,
+      "why": "the 後面、of 前面要用名詞 validity（有效性）。valid 是形容詞，validate 是動詞，validly 是副詞。",
+      "cov": [
+        "der:validity"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-8",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Please ______ your parking ticket at the front desk before you leave.",
+      "opts": [
+        "validate",
+        "valid",
+        "validity",
+        "validation"
+      ],
+      "ans": 0,
+      "why": "Please 後面接原形動詞，validate a parking ticket 指替停車票蓋章認證。其他選項是形容詞或名詞。",
+      "cov": [
+        "der:validate"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-9",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "New users must complete email ______ before they can access their accounts.",
+      "opts": [
+        "validation",
+        "validate",
+        "valid",
+        "validly"
+      ],
+      "ans": 0,
+      "why": "complete 的受詞要用名詞，email validation 是「電子郵件驗證」。validate 是動詞，valid 是形容詞，validly 是副詞。",
+      "cov": [
+        "der:validation"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-10",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Before changing our design, we must confirm that the rival’s patent is still ______.",
+      "opts": [
+        "valid",
+        "validity",
+        "validate",
+        "validly"
+      ],
+      "ans": 0,
+      "why": "be still 後面接形容詞，patent is still valid 指專利仍然有效。validity 是名詞，validate 是動詞，validly 是副詞。",
+      "cov": [
+        "note:main"
+      ]
+    }
+  ],
+  "skipped": []
+}
