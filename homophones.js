@@ -61,7 +61,7 @@ const SK_HOMO_GROUPS = [
   ['leased', 'least'], ['foul', 'fowl'], ['fir', 'fur'], ['flea', 'flee'],
   ['gait', 'gate'], ['genes', 'jeans'],
   /* ---- 多益常見（商務、旅遊、辦公室情境） ---- */
-  ['complement', 'compliment'], ['complements', 'compliments'], ['principal', 'principle'], ['principals', 'principles'],
+  ['complement', 'compliment'], ['complements', 'compliments'], ['complementary', 'complimentary'], ['principal', 'principle'], ['principals', 'principles'],
   ['stationary', 'stationery'], ['council', 'counsel'], ['overdue', 'overdo'], ['waive', 'wave'],
   ['lessor', 'lesser'], ['forward', 'foreword'], ['discreet', 'discrete'], ['cue', 'queue'],
   ['aisle', 'isle'], ['altar', 'alter'], ['bazaar', 'bizarre'], ['dual', 'duel'],
