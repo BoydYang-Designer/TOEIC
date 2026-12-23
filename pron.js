@@ -473,7 +473,9 @@ function prOpen(text, src, seg) {
   PR.pos = hi.pos; if (!PR.zh) PR.zh = hi.zh;
   let ov = document.getElementById('pron-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'pron-ov'; document.body.appendChild(ov); }
+  PR.saved = []; PR.playId = 0;
   prRender();
+  prSavedLoad();
 }
 function prClose() {
   try { if (typeof dnSelClear === 'function') dnSelClear(); } catch (e) {} // 關視窗：一併收掉入庫列
@@ -776,6 +778,109 @@ document.addEventListener('click', e => { // capture：在 vplay／speakPhrase �
   } catch (e) {}
 })();
 
+/* ================= 我的錄音存檔 =================
+   存在這台裝置瀏覽器的 IndexedDB（不上傳、不跨裝置同步）。meta＝列表資料，audio＝聲音本體，兩者共用同一個 id。
+   S.prAutoSave = 1：每次錄完自動存；預設關，按「💾 存檔」才存。 */
+const PR_DB = { p: null };
+function prDb() {
+  return PR_DB.p || (PR_DB.p = new Promise((res, rej) => {
+    const q = indexedDB.open('pron-rec', 1);
+    q.onupgradeneeded = () => { q.result.createObjectStore('meta', { keyPath: 'id', autoIncrement: true }).createIndex('key', 'key'); q.result.createObjectStore('audio'); };
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => { PR_DB.p = null; rej(q.error); };
+  }));
+}
+async function prTx(mode, fn) { // fn(meta, audio) 回傳一個「取結果」的函式；交易完成後才算成功
+  const db = await prDb();
+  return new Promise((res, rej) => {
+    const t = db.transaction(['meta', 'audio'], mode); let get;
+    t.oncomplete = () => res(get && get());
+    t.onerror = t.onabort = () => rej(t.error);
+    get = fn(t.objectStore('meta'), t.objectStore('audio'));
+  });
+}
+async function prSavedLoad() { // 讀出目前要顯示的清單（本句或全部），新的排前面
+  const key = PR.key, all = !!PR.savedAll, seq = PR.savedSeq = (PR.savedSeq || 0) + 1;
+  try {
+    const list = await prTx('readonly', m => { const q = all ? m.getAll() : m.index('key').getAll(key); return () => q.result; });
+    list.sort((a, b) => b.t - a.t);
+    if (!all) await prTx('readonly', (m, au) => { list.forEach(o => { const q = au.get(o.id); q.onsuccess = () => { if (q.result) o.blob = new Blob([q.result], { type: o.type }); }; }); }); // 本句的聲音先讀好：iPhone 要在點擊當下就能播
+    if (seq !== PR.savedSeq || key !== PR.key) return;
+    PR.saved = list;
+    if (document.getElementById('pron-ov')) prRender();
+  } catch (e) { skLog('PR 讀取存檔失敗 ' + (e && e.name)); }
+}
+async function prSaveRec() {
+  const b = PR.blob; if (!b || b._saved) return;
+  b._saved = 'busy';
+  const o = { key: PR.key, text: PR.text, t: Date.now(), pct: PR.res && !PR.res.none ? PR.res.pct : null, size: b.size, type: b.type };
+  try {
+    const data = await b.arrayBuffer();
+    await prTx('readwrite', (m, au) => { const q = m.add(o); q.onsuccess = () => au.put(data, q.result); });
+    b._saved = 'ok';
+    try { navigator.storage.persist(); } catch (e) {} // 請瀏覽器盡量不要自動清掉
+    try { dnToast('已存檔'); } catch (e) {}
+    prSavedLoad();
+  } catch (e) {
+    b._saved = '';
+    skLog('PR 存檔失敗 ' + (e && e.name));
+    try { dnToast('存檔失敗（儲存空間不足或瀏覽器不允許）'); } catch (x) {}
+  }
+  if (document.getElementById('pron-ov')) prRender();
+}
+function prAutoSave() { if (S.prAutoSave === 1 && PR.blob) prSaveRec(); }
+function prAutoSet(v) { S.prAutoSave = v ? 1 : 0; save(); prRender(); }
+async function prDelRec(id) {
+  if (!confirm('刪除這筆錄音？刪除後無法復原。')) return;
+  if (PR.playId === id) prMineStop();
+  try {
+    await prTx('readwrite', (m, au) => { m.delete(id); au.delete(id); });
+    if (PR.blob) PR.blob._saved = ''; // 可能刪的是剛存的那筆：讓「存檔」鈕可以再按
+    PR.saved = (PR.saved || []).filter(o => o.id !== id); prRender();
+  } catch (e) { try { dnToast('刪除失敗'); } catch (x) {} }
+}
+async function prDelMany() { // 刪掉目前清單列出的全部（本句或全部）
+  const ids = (PR.saved || []).map(o => o.id); if (!ids.length) return;
+  if (!confirm(`刪除${PR.savedAll ? '所有句子' : '這一句'}的 ${ids.length} 筆錄音？刪除後無法復原。`)) return;
+  prMineStop();
+  try {
+    await prTx('readwrite', (m, au) => { ids.forEach(id => { m.delete(id); au.delete(id); }); });
+    if (PR.blob) PR.blob._saved = '';
+    PR.saved = []; prRender();
+  } catch (e) { try { dnToast('刪除失敗'); } catch (x) {} }
+}
+function prPlaySaved(id) {
+  const o = (PR.saved || []).find(q => q.id === id); if (!o || !o.blob) return;
+  if (prPlaying() && PR.playId === id) { prMineStop(); prRender(); return; }
+  if (prPlaying()) { try { dnToast('請先停止目前的回放'); } catch (e) {} return; }
+  prPlayBlob(o.blob, id);
+}
+async function prDlRec(id) {
+  const o = (PR.saved || []).find(q => q.id === id); if (!o) return;
+  try {
+    const data = await prTx('readonly', (m, au) => { const q = au.get(id); return () => q.result; });
+    const ext = /wav/.test(o.type) ? 'wav' : /mp4/.test(o.type) ? 'm4a' : 'webm';
+    const d = new Date(o.t), p = n => String(n).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: o.type }));
+    a.download = `${o.key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'rec'}_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.${ext}`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } catch (e) { try { dnToast('下載失敗'); } catch (x) {} }
+}
+function prSavedScope() { PR.savedAll = !PR.savedAll; PR.saved = []; prMineStop(); prRender(); prSavedLoad(); }
+function prSavedOpen(id) { const o = (PR.saved || []).find(q => q.id === id); if (!o) return; PR.savedAll = false; prOpen(o.text, null); }
+function prSavedH() {
+  const L = PR.saved || [], all = !!PR.savedAll, btn = `${skCtl} !px-2.5 !py-1 text-xs`;
+  const mb = (L.reduce((n, o) => n + (o.size || 0), 0) / 1048576).toFixed(1);
+  const p = n => String(n).padStart(2, '0');
+  const rows = L.map(o => {
+    const d = new Date(o.t), when = `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`, on = prPlaying() && PR.playId === o.id;
+    return `<div class="py-1.5 border-t border-slate-100 dark:border-slate-800">${all ? `<p class="text-sm break-words">${esc(o.text)}</p>` : ''}<div class="flex flex-wrap items-center gap-2 text-xs"><span class="text-slate-500">${when}</span>${o.pct != null ? `<b class="rounded px-1.5 py-0.5 ${skPctCls(o.pct)}">${o.pct}%</b>` : ''}<span class="ml-auto flex gap-1.5">${all ? `<button onclick="prSavedOpen(${o.id})" class="${btn}">🎯 開啟這句</button>` : `<button onclick="prPlaySaved(${o.id})" class="${btn}">${on ? '⏹ 停止' : '▶ 播放'}</button>`}<button onclick="prDlRec(${o.id})" class="${btn}" aria-label="下載">⬇</button><button onclick="prDelRec(${o.id})" class="${btn}" aria-label="刪除">🗑</button></span></div></div>`;
+  }).join('');
+  return `<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><div class="flex flex-wrap items-center gap-2 mb-2"><b class="text-sm">💾 ${all ? '全部' : '本句'}存檔（${L.length}${L.length ? `・${mb} MB` : ''}）</b><span class="ml-auto flex flex-wrap gap-1.5"><button onclick="prSavedScope()" class="${btn}">${all ? '只看本句' : '看全部'}</button>${L.length ? `<button onclick="prDelMany()" class="${btn}">全部刪除</button>` : ''}</span></div><label class="flex items-center gap-2 text-xs text-slate-500 mb-1"><input type="checkbox" ${S.prAutoSave === 1 ? 'checked' : ''} onchange="prAutoSet(this.checked)">每次錄完自動存檔</label>${rows ? `<div class="max-h-48 overflow-y-auto">${rows}</div>` : ''}<p class="text-[0.6875rem] text-slate-400 mt-1">只存在這台裝置的瀏覽器；清除網站資料會一併刪掉，重要的請按 ⬇ 下載。</p></div>`;
+}
+
 /* ================= 回放自己的錄音 =================
    直接用 speak.js 的那一套（skPlayBlob／skStopPlay／skMineFree／SK.mineRel）：播放、關閉 AudioContext、等 350ms、切回 play-and-record 都由 speak.js 負責。
    用 SK.playing==='mine'＋SK.pm==='pr' 表示「詳解視窗正在回放」。實測：這條路徑播完之後再錄音是正常的。 */
@@ -787,8 +892,13 @@ function prMineStop() { // 停止回放（沒在回放就什麼都不做）
 }
 function prMineDrop() { prMineStop(); PR.blob = null; } // 停止回放並刪掉錄音（記憶體即釋放）
 function prPlayMine() {
-  if (!PR.blob || SK.mineRel || PR.ex !== '' || PR.st !== 'idle') return;
+  if (!PR.blob) return;
   if (prPlaying()) { prMineStop(); prRender(); return; }
+  prPlayBlob(PR.blob, 0);
+}
+function prPlayBlob(blob, id) { // id＝0：剛錄的這一次；其他＝存檔的那一筆
+  if (SK.mineRel || PR.ex !== '' || PR.st !== 'idle') return;
+  PR.playId = id;
   prRelease();
   skStopPlay();
   prAudioForPlay();
@@ -797,7 +907,7 @@ function prPlayMine() {
   const end = () => { if (tk === SK.tk) { prMineStop(); prRender(); } };
   const fail = () => { if (tk !== SK.tk) return; skLog('PR 播放我的錄音 無法解碼'); try { dnToast('這支錄音無法播放，請重新錄一次'); } catch (e) {} end(); };
   skLog('PR 播放我的錄音 開始（Web Audio）');
-  skPlayBlob(PR.blob, tk, () => { skLog('PR 播放我的錄音 播完'); end(); }, fail);
+  skPlayBlob(blob, tk, () => { skLog('PR 播放我的錄音 播完'); end(); }, fail);
   prRender();
 }
 
@@ -866,7 +976,7 @@ function prRender() {
     else if (r.az) res = prAzResH(r);
     else res = prBrResH(r);
   }
-  if (PR.blob) res += `<div class="flex flex-wrap items-center gap-2 mt-3"><button onclick="prPlayMine()" title="鍵盤 O" ${SK.mineRel ? 'disabled' : ''} class="${skCtl} ${SK.mineRel ? 'opacity-50' : ''}">${SK.mineRel ? '⏳ 關閉中…' : prPlaying() ? '⏹ 停止回放' : '▶ 聽我的錄音'}</button><span class="text-[0.6875rem] text-slate-400">錄音只暫存在這個視窗，關閉就刪除</span></div>`;
+  if (PR.blob) res += `<div class="flex flex-wrap items-center gap-2 mt-3"><button onclick="prPlayMine()" title="鍵盤 O" ${SK.mineRel ? 'disabled' : ''} class="${skCtl} ${SK.mineRel ? 'opacity-50' : ''}">${SK.mineRel ? '⏳ 關閉中…' : prPlaying() && !PR.playId ? '⏹ 停止回放' : '▶ 聽我的錄音'}</button><button onclick="prSaveRec()" ${PR.blob._saved ? 'disabled' : ''} class="${skCtl} ${PR.blob._saved ? 'opacity-50' : ''}">${PR.blob._saved === 'ok' ? '✓ 已存檔' : PR.blob._saved ? '⏳ 存檔中…' : '💾 存檔'}</button><span class="text-[0.6875rem] text-slate-400">沒存檔的錄音，關閉視窗就刪除</span></div>`;
   const hot = PR.dead || PR.fail >= 2 || !!PR.err; // 平常是不顯眼的小字；麥克風全靜音、連續沒收到聲音或出錯時變成明顯的橘色提示
   const reset = hot
     ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${PR.dead ? 'iPhone 的麥克風被系統卡住了（錄到的是全靜音），這個狀態在這個頁面裡救不回來。' : PR.fail >= 2 ? '連續 ' + PR.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(PR.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<p>請按「重新載入頁面」；還是不行，請把 App 從多工畫面上滑關掉再開。</p><button onclick="location.reload()" class="${skCtl} mt-2">🔄 重新載入頁面</button></div>`
@@ -890,6 +1000,7 @@ function prRender() {
           <p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p></div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div></section>
       <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
+      ${prSavedH()}
       ${dbg}
       <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例${prReplayOn() ? '（播放中再按＝從頭播）' : ''}，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
     </div></div>`;
@@ -1040,7 +1151,7 @@ async function prMediaStart(tk) {
       if (tk === PR.tk) PR.blob = PR.chunks.length ? new Blob(PR.chunks, { type: PR.mime }) : null;
       PR.chunks = []; PR.mr = null;
       if (PR.mrDone) PR.mrDone();
-      if (tk === PR.tk && PR.st === 'idle' && PR.res) prRender(); // 辨識先結束、錄音檔稍後才好 → 補上回放鈕
+      if (tk === PR.tk && PR.st === 'idle' && PR.res) { prAutoSave(); prRender(); } // 辨識先結束、錄音檔稍後才好 → 補上回放鈕
     };
     PR.pk = 0; PR.blk = 0; // 量測這條串流有沒有真的收到聲音（包在 SkPcmRec 的處理函式外面，不改 speak.js）
     if (mr.proc && mr.proc.onaudioprocess) {
@@ -1108,7 +1219,7 @@ function prFinish() {
   const cp = c.map((s, i) => [String(s).trim(), cf[i]]).filter(p => p[0]);
   PR.cands = cp.map(p => p[0]); PR.candCf = cp.map(p => p[1]);
   if (!PR.cands.length && PR.err) { PR.res = null; prRender(); return; } // 出錯就只顯示錯誤，不要再多一行「沒辨識到聲音」
-  prScore(true); prRender();
+  prScore(true); prAutoSave(); prRender();
 }
 /* 整點時間（ten o'clock ↔ 10:00）的還原、同音字等放寬規則：都在 speechmatch.js（skFixHeard／skEq），這裡不另寫。 */
 function prConfH(r) { // 辨識信心（瀏覽器語音辨識給的 confidence）：只顯示，不影響分數與最高分紀錄
@@ -1289,7 +1400,7 @@ function prAzFinish(tk) {
   const rec = PR_AZ.rec, segs = PR_AZ.segs; PR_AZ.rec = null; PR_AZ.segs = [];
   if (rec) { try { rec.recognizing = rec.recognized = rec.canceled = null; rec.close(); } catch (e) {} }
   PR.st = 'idle'; SK.lastEnd = Date.now();
-  if (!segs.length) { PR.fail++; PR.res = PR.err ? null : { none: true }; prRender(); return; }
+  if (!segs.length) { PR.fail++; PR.res = PR.err ? null : { none: true }; prAutoSave(); prRender(); return; }
   try {
     const sdk = window.SpeechSDK, W = []; let pros = 0, pn = 0, wn = 0, pron = 0, acc = 0, flu = 0, com = 0;
     segs.forEach(r => {
@@ -1311,6 +1422,7 @@ function prAzFinish(tk) {
     if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
     try { if (typeof pwRecord === 'function' && (!m || m.match >= 100)) pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
   } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
+  prAutoSave();
   prRender();
 }
 /* ---------- 結果畫面共用（Azure 與瀏覽器辨識）---------- */
