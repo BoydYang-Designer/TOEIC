@@ -1,0 +1,196 @@
+{
+ "a": "w0d1",
+ "quiz_items": [
+  {
+   "id": "w0d1-anew-p-1",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "After losing all the data, the team had to ______ anew.",
+   "opts": [
+    "start",
+    "seem",
+    "remain",
+    "belong"
+   ],
+   "ans": 0,
+   "why": "start anew 是「重新開始」。seem、remain、belong 都不能和 anew 表示重新做起。",
+   "cov": [
+    "col:start anew"
+   ]
+  },
+  {
+   "id": "w0d1-anew-p-2",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "The committee rejected both designs, so the selection process will ______ anew.",
+   "opts": [
+    "begin",
+    "belong",
+    "become",
+    "behave"
+   ],
+   "ans": 0,
+   "why": "begin anew 是「重新展開」。become 需要補語，belong、behave 語意不通。",
+   "cov": [
+    "col:begin anew"
+   ]
+  },
+  {
+   "id": "w0d1-anew-p-3",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "The damaged footbridge was torn down so that engineers could ______ it anew.",
+   "opts": [
+    "build",
+    "happen",
+    "arrive",
+    "exist"
+   ],
+   "ans": 0,
+   "why": "build anew 是「重新建造」。happen、arrive、exist 是不及物動詞，不能接受詞 it。",
+   "cov": [
+    "col:build anew"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-1",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "After the computer crashed, Nina had to type the whole report ______.",
+   "opts": [
+    "anew",
+    "a new",
+    "new",
+    "newness"
+   ],
+   "ans": 0,
+   "why": "修飾動詞 type 用副詞 anew。a new 後面一定要接名詞。",
+   "cov": [
+    "cf:a new"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-2",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Sorry, could you say that ______? The phone line is not very clear.",
+   "opts": [
+    "again",
+    "against",
+    "a gain",
+    "renew"
+   ],
+   "ans": 0,
+   "why": "單純「再說一次」用最常見的 again；anew 較正式，強調以新的方式重新開始。其他選項語意不通。",
+   "cov": [
+    "sim:again"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-3",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "We could not reuse any old material, so we wrote the manual from ______.",
+   "opts": [
+    "scratch",
+    "scrape",
+    "scar",
+    "sketching out"
+   ],
+   "ans": 0,
+   "why": "from scratch 是「從零開始」的固定說法。其他字不能替換。",
+   "cov": [
+    "sim:from scratch"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-4",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The company will move into its ______ office next spring.",
+   "opts": [
+    "new",
+    "anew",
+    "newly",
+    "renew"
+   ],
+   "ans": 0,
+   "why": "名詞 office 前用形容詞 new。anew、newly 是副詞，renew 是動詞。",
+   "cov": [
+    "der:new"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-5",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The ______ hired staff will attend an orientation on Monday.",
+   "opts": [
+    "newly",
+    "new",
+    "newness",
+    "renew"
+   ],
+   "ans": 0,
+   "why": "修飾過去分詞 hired 用副詞 newly（新近地）。",
+   "cov": [
+    "der:newly"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-6",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Please ______ your parking permit before it expires at the end of June.",
+   "opts": [
+    "renew",
+    "anew",
+    "newly",
+    "new"
+   ],
+   "ans": 0,
+   "why": "renew a permit 是「更新許可證」。其他選項不是動詞。",
+   "cov": [
+    "der:renew"
+   ]
+  },
+  {
+   "id": "w0d1-anew-n-7",
+   "a": "w0d1",
+   "w": "anew",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The formal announcement says that, after the restructuring, the firm will set out ______.",
+   "opts": [
+    "anew",
+    "a new",
+    "newness",
+    "renews"
+   ],
+   "ans": 0,
+   "why": "anew 是正式的副詞，常放句尾，表示公司重整後重新出發。其他詞形不能放在 set out 後表示「重新」。",
+   "cov": [
+    "note:main"
+   ]
+  }
+ ],
+ "skipped": []
+}

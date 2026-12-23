@@ -1,0 +1,234 @@
+{
+ "a": "w0d1",
+ "quiz_items": [
+  {
+   "id": "w0d1-admission-p-1",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "The admission ______ for the career fair is waived for students.",
+   "opts": [
+    "fee",
+    "fare",
+    "fine",
+    "wage"
+   ],
+   "ans": 0,
+   "why": "入場費是 admission fee。fare 是車資、票價（交通），fine 是罰款，wage 是工資。",
+   "cov": [
+    "col:admission fee"
+   ]
+  },
+  {
+   "id": "w0d1-admission-p-2",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "Local residents enjoy ______ admission to the gallery on the first Sunday of each month.",
+   "opts": [
+    "free",
+    "freely",
+    "freedom",
+    "freeing"
+   ],
+   "ans": 0,
+   "why": "free admission 是「免費入場」，名詞前用形容詞 free。",
+   "cov": [
+    "col:free admission"
+   ]
+  },
+  {
+   "id": "w0d1-admission-p-3",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "Keep your admission ______, as you will need it to re-enter the exhibition.",
+   "opts": [
+    "ticket",
+    "bill",
+    "menu",
+    "fare"
+   ],
+   "ans": 0,
+   "why": "入場券是 admission ticket。bill 是帳單，menu 是菜單，fare 是車資。",
+   "cov": [
+    "col:admission ticket"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-1",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The price of ______ to the water park goes up on weekends.",
+   "opts": [
+    "admission",
+    "permission",
+    "commission",
+    "mission"
+   ],
+   "ans": 0,
+   "why": "入場費用 the price of admission。permission 是「做某事的許可」，commission 是佣金，mission 是任務。",
+   "cov": [
+    "cf:permission"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-2",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "A sign on the gate says that no ______ is allowed during the fire drill.",
+   "opts": [
+    "entry",
+    "enter",
+    "entered",
+    "enters"
+   ],
+   "ans": 0,
+   "why": "no entry 指不得進入，這裡需要名詞 entry。其他都是動詞形式。",
+   "cov": [
+    "sim:entry"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-3",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The security guard will not ______ anyone without a name badge.",
+   "opts": [
+    "admit",
+    "admission",
+    "admittance",
+    "admissible"
+   ],
+   "ans": 0,
+   "why": "will not 後面接原形動詞 admit（准許進入）。其他是名詞或形容詞。",
+   "cov": [
+    "der:admit"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-4",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The sign on the laboratory door reads, “No ______ without authorization.”",
+   "opts": [
+    "admittance",
+    "admit",
+    "admits",
+    "admitted"
+   ],
+   "ans": 0,
+   "why": "No 後面需要名詞，admittance 指「進入許可」。其他是動詞形式。",
+   "cov": [
+    "der:admittance"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-5",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "______ to the art fair is ten dollars per person.",
+   "opts": [
+    "Admission",
+    "Admitting",
+    "Admit",
+    "Permission"
+   ],
+   "ans": 0,
+   "why": "這裡指入場費，用 Admission。Permission 是做某事的許可，不能表示票價。",
+   "cov": [
+    "sn:n:入場許可 入場費"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-6",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The deadline to apply for ______ to the evening business program is May 1.",
+   "opts": [
+    "admission",
+    "confession",
+    "omission",
+    "emission"
+   ],
+   "ans": 0,
+   "why": "apply for admission to 是「申請入學」。confession 是自白，omission 是遺漏，emission 是排放。",
+   "cov": [
+    "sn:n:入學 入會許可"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-7",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The company’s public ______ of its mistake surprised many investors.",
+   "opts": [
+    "admission",
+    "admittance",
+    "admit",
+    "admissible"
+   ],
+   "ans": 0,
+   "why": "表示「承認」用 admission of + 錯誤。admittance 只指准許進入，另兩者詞性不符。",
+   "cov": [
+    "sn:n:承認"
+   ]
+  },
+  {
+   "id": "w0d1-admission-g-1",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "grammar_note",
+   "kind": "文法",
+   "stem": "Your membership card gives you free admission ______ the city museum.",
+   "opts": [
+    "to",
+    "of",
+    "by",
+    "with"
+   ],
+   "ans": 0,
+   "why": "表示進入某地用 admission to。admission of 用於承認錯誤或事實。",
+   "cov": [
+    "gn:admission to"
+   ]
+  },
+  {
+   "id": "w0d1-admission-n-8",
+   "a": "w0d1",
+   "w": "admission",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The invitation states, “______ to tonight’s product launch is for invited guests only.”",
+   "opts": [
+    "Admission",
+    "Admit",
+    "Admitted",
+    "Admissible"
+   ],
+   "ans": 0,
+   "why": "活動公告中用名詞 Admission 表示「入場」。其他詞形不能當這句的主詞。",
+   "cov": [
+    "note:main"
+   ]
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,139 @@
+{
+ "a": "w0d1",
+ "quiz_items": [
+  {
+   "id": "w0d1-adjacent-p-1",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "The visitor center is adjacent ______ the main entrance of the factory.",
+   "opts": [
+    "to",
+    "with",
+    "of",
+    "at"
+   ],
+   "ans": 0,
+   "why": "「鄰近…」固定用 adjacent to。with、of、at 都不能和 adjacent 搭配。",
+   "cov": [
+    "col:adjacent to"
+   ]
+  },
+  {
+   "id": "w0d1-adjacent-p-2",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "pattern",
+   "kind": "片語句型",
+   "stem": "The cafeteria is full, so lunch will also be served in the ______ building.",
+   "opts": [
+    "adjacent",
+    "adjacently",
+    "adjacency",
+    "adjoin"
+   ],
+   "ans": 0,
+   "why": "名詞 building 前用形容詞 adjacent。其他是副詞、名詞和動詞。",
+   "cov": [
+    "col:adjacent building"
+   ]
+  },
+  {
+   "id": "w0d1-adjacent-n-1",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The two interview candidates waited in ______ rooms.",
+   "opts": [
+    "adjacent",
+    "adjust",
+    "adjustment",
+    "adjusts"
+   ],
+   "ans": 0,
+   "why": "「相鄰的房間」用形容詞 adjacent。adjust 是動詞「調整」，adjustment 是名詞。",
+   "cov": [
+    "cf:adjust"
+   ]
+  },
+  {
+   "id": "w0d1-adjacent-n-2",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The coffee shop is right ______ to our office, so we go there every morning.",
+   "opts": [
+    "next",
+    "nearby",
+    "besides",
+    "along"
+   ],
+   "ans": 0,
+   "why": "next to 是「在…旁邊」，比 adjacent to 口語。nearby 不接 to，besides 是「除…之外」。",
+   "cov": [
+    "sim:next to"
+   ]
+  },
+  {
+   "id": "w0d1-adjacent-n-3",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "note",
+   "kind": "重點",
+   "stem": "Is there a ______ pharmacy where I can buy some cold medicine?",
+   "opts": [
+    "nearby",
+    "nearly",
+    "next",
+    "closely"
+   ],
+   "ans": 0,
+   "why": "nearby 可放在名詞前表示「附近的」，不一定緊鄰。nearly 是「幾乎」，closely 是副詞，a next 不成立。",
+   "cov": [
+    "sim:nearby"
+   ]
+  },
+  {
+   "id": "w0d1-adjacent-g-1",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "grammar_note",
+   "kind": "文法",
+   "stem": "The new parking garage will be ______ the convention center.",
+   "opts": [
+    "adjacent to",
+    "adjacent with",
+    "adjacent",
+    "adjacent of"
+   ],
+   "ans": 0,
+   "why": "adjacent 要先接 to 再接地點。不能直接接名詞，也不用 with 或 of。",
+   "cov": [
+    "gn:adjacent"
+   ]
+  },
+  {
+   "id": "w0d1-adjacent-n-4",
+   "a": "w0d1",
+   "w": "adjacent",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The property advertisement describes a warehouse ______ to the harbor, with direct access from one to the other.",
+   "opts": [
+    "adjacent",
+    "additional",
+    "advanced",
+    "adequate"
+   ],
+   "ans": 0,
+   "why": "房地產說明常用正式的 adjacent to 表示緊鄰。additional（額外的）、advanced（先進的）、adequate（足夠的）語意不通。",
+   "cov": [
+    "note:main"
+   ]
+  }
+ ],
+ "skipped": []
+}
