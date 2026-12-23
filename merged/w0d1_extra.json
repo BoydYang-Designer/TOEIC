@@ -1,0 +1,1761 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "state",
+   "type": "word",
+   "cefr": "B1",
+   "ipa": "/steɪt/",
+   "pos": "n.",
+   "zh": "狀態、狀況；（美國的）州；國家、政府",
+   "en": "the condition of something, a part of a country such as in the US, or a country and its government",
+   "en_zh": "某事物的狀況、像美國那樣國家中的一個州，或是國家及其政府",
+   "note": "商務上名詞常指狀況（the current state of）或美國的州；動詞指正式、清楚地寫明或說出，合約、信件和公告很常見。",
+   "grammar_note": "動詞 state 後面直接接 that 子句或名詞，不加 to 再接聽者：\n✓ The letter states that the fee has changed.\n✗ The letter states to us that the fee has changed.（要指明對象時改用 tell us）\n\n表示「如…所述」常用 as stated in：\n✓ as stated in the contract\n✗ as stating in the contract（合約內容是「被寫明」，用過去分詞）",
+   "forms": [
+    {
+     "w": "states",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "州；狀態（複數）",
+     "ipa": "/steɪts/",
+     "example": {
+      "en": "Our company now has stores in twelve states.",
+      "zh": "我們公司現在在十二個州設有門市。"
+     }
+    },
+    {
+     "w": "states",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "寫明、陳述",
+     "ipa": "/steɪts/",
+     "example": {
+      "en": "The notice states that the office will close early.",
+      "zh": "公告寫明辦公室將提早關閉。"
+     }
+    },
+    {
+     "w": "stated",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "寫明了、陳述了",
+     "ipa": "/ˈsteɪtɪd/",
+     "example": {
+      "en": "The manager stated that the budget would not change.",
+      "zh": "經理表示預算不會更動。"
+     }
+    },
+    {
+     "w": "stating",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在說明",
+     "ipa": "/ˈsteɪtɪŋ/",
+     "example": {
+      "en": "We received an email stating the new delivery date.",
+      "zh": "我們收到一封說明新交貨日期的電子郵件。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "the current state of",
+     "cefr": "B2",
+     "zh": "…的現況【正式・商業】",
+     "example": {
+      "en": "The report explains the current state of the market.",
+      "zh": "這份報告說明市場的現況。"
+     }
+    },
+    {
+     "phrase": "state of affairs",
+     "cefr": "C1",
+     "zh": "事情的現狀、局面【正式・非直覺：affairs 在此指「事務」，不是「戀情」】",
+     "example": {
+      "en": "The director is unhappy with the current state of affairs.",
+      "zh": "主任對目前的局面感到不滿。"
+     }
+    },
+    {
+     "phrase": "state of the art",
+     "cefr": "C1",
+     "zh": "最先進的技術水準【商業・非直覺：art 指技術，不是藝術】",
+     "example": {
+      "en": "Our new factory uses state of the art equipment.",
+      "zh": "我們的新工廠使用最先進的設備。"
+     }
+    },
+    {
+     "phrase": "state clearly",
+     "cefr": "B1",
+     "zh": "清楚寫明【正式・商業】",
+     "example": {
+      "en": "Please state clearly which size you want to order.",
+      "zh": "請清楚註明您想訂購的尺寸。"
+     }
+    },
+    {
+     "phrase": "as stated in",
+     "cefr": "B1+",
+     "zh": "如…所述【正式・商業】",
+     "example": {
+      "en": "Payment is due in 30 days, as stated in the contract.",
+      "zh": "如合約所述，款項須在三十天內支付。"
+     }
+    },
+    {
+     "phrase": "state a reason",
+     "cefr": "B1+",
+     "zh": "說明理由【正式】",
+     "example": {
+      "en": "Employees must state a reason when asking for leave.",
+      "zh": "員工請假時必須說明理由。"
+     }
+    },
+    {
+     "phrase": "in a state of",
+     "cefr": "B2",
+     "zh": "處於…的狀態【正式】",
+     "example": {
+      "en": "The office was in a state of confusion after the move.",
+      "zh": "搬遷後辦公室陷入一片混亂。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "合約",
+     "en": "The contract states that either side may cancel with notice.",
+     "zh": "合約載明任一方經通知後可解約。"
+    },
+    {
+     "tag": "表格",
+     "en": "Please state your name and job title on the form.",
+     "zh": "請在表格上寫明您的姓名和職稱。"
+    },
+    {
+     "tag": "出差",
+     "en": "Sales tax is different from one state to another.",
+     "zh": "各州的銷售稅不盡相同。"
+    },
+    {
+     "tag": "會議",
+     "en": "We discussed the state of the project at today's meeting.",
+     "zh": "我們在今天的會議上討論了專案的狀況。"
+    },
+    {
+     "tag": "政府",
+     "en": "The museum receives money from the state every year.",
+     "zh": "這間博物館每年獲得政府撥款。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "estate",
+     "cefr": "B2",
+     "ipa": "/ɪˈsteɪt/",
+     "diff": "estate 多指地產或遺產，開頭多一個 e。",
+     "zh": "地產、遺產",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "She works as a real estate agent in Boston.",
+      "zh": "她在波士頓擔任房地產仲介。"
+     }
+    },
+    {
+     "word": "status",
+     "cefr": "B1+",
+     "ipa": "/ˈstætəs/",
+     "diff": "status 指進度或身分地位，state 較偏整體狀況。",
+     "zh": "進度、地位",
+     "kind": [
+      "spell",
+      "meaning"
+     ],
+     "example": {
+      "en": "You can check the status of your order online.",
+      "zh": "您可以在線上查詢訂單進度。"
+     }
+    },
+    {
+     "word": "static",
+     "cefr": "C1",
+     "ipa": "/ˈstætɪk/",
+     "diff": "static 是形容詞，表示停滯不變。",
+     "zh": "靜止的",
+     "kind": [
+      "spell"
+     ],
+     "example": {
+      "en": "Sales have remained static for the past three months.",
+      "zh": "過去三個月銷售額持平沒有變化。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "condition",
+     "cefr": "B1",
+     "ipa": "/kənˈdɪʃən/",
+     "diff": "condition 常指物品好壞或健康狀況，比 state 具體。",
+     "zh": "狀況、條件",
+     "example": {
+      "en": "The used printer is still in excellent condition.",
+      "zh": "這台二手印表機狀況仍然極佳。"
+     }
+    },
+    {
+     "word": "declare",
+     "cefr": "B2",
+     "ipa": "/dɪˈkler/",
+     "diff": "declare 比 state 更鄭重，常用於公開宣布或申報。",
+     "zh": "宣布、申報",
+     "example": {
+      "en": "Travelers must declare these goods at the airport.",
+      "zh": "旅客必須在機場申報這些物品。"
+     }
+    },
+    {
+     "word": "mention",
+     "cefr": "B1",
+     "ipa": "/ˈmenʃən/",
+     "diff": "mention 是順帶提到，state 是正式寫明。",
+     "zh": "提到",
+     "example": {
+      "en": "He did not mention the price during our call.",
+      "zh": "他在通話中沒有提到價格。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "country",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "國家",
+     "ipa": "/ˈkʌntri/",
+     "example": {
+      "en": "The company sells its products in every Asian country.",
+      "zh": "這家公司在每個亞洲國家銷售產品。"
+     }
+    },
+    {
+     "w": "government",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "政府",
+     "ipa": "/ˈɡʌvərnmənt/",
+     "example": {
+      "en": "The government announced a new tax plan yesterday.",
+      "zh": "政府昨天宣布了一項新的稅務方案。"
+     }
+    },
+    {
+     "w": "situation",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "情況",
+     "ipa": "/ˌsɪtʃuˈeɪʃən/",
+     "example": {
+      "en": "We must explain the situation to our customers.",
+      "zh": "我們必須向顧客說明情況。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "statement",
+     "cefr": "B1",
+     "ipa": "/ˈsteɪtmənt/",
+     "pos": "n.",
+     "zh": "聲明；對帳單",
+     "link": "state + -ment，把「陳述」變成名詞，像 payment、agreement",
+     "example": {
+      "en": "Your bank statement will arrive by email every month.",
+      "zh": "您的銀行對帳單每月會以電子郵件寄送。"
+     }
+    },
+    {
+     "w": "restate",
+     "cefr": "C1",
+     "ipa": "/ˌriːˈsteɪt/",
+     "pos": "v.",
+     "zh": "重申、重述",
+     "link": "re-（再一次）+ state，再說一次，像 return、review",
+     "example": {
+      "en": "Let me restate the main goal of this project.",
+      "zh": "讓我重申這個專案的主要目標。"
+     }
+    },
+    {
+     "w": "overstate",
+     "cefr": "C1",
+     "ipa": "/ˌoʊvərˈsteɪt/",
+     "pos": "v.",
+     "zh": "誇大",
+     "link": "over-（過度）+ state，說得太過頭，像 overtime",
+     "example": {
+      "en": "The ad may overstate the benefits of the product.",
+      "zh": "這則廣告可能誇大了產品的好處。"
+     }
+    },
+    {
+     "w": "understate",
+     "cefr": "C1",
+     "ipa": "/ˌʌndərˈsteɪt/",
+     "pos": "v.",
+     "zh": "輕描淡寫、少報",
+     "link": "under-（不足）+ state，說得比實際少",
+     "example": {
+      "en": "The report seems to understate the total cost.",
+      "zh": "這份報告似乎低估了總成本。"
+     }
+    },
+    {
+     "w": "interstate",
+     "cefr": "C1",
+     "ipa": "/ˈɪntərˌsteɪt/",
+     "pos": "adj.",
+     "zh": "州與州之間的",
+     "link": "inter-（之間）+ state，像 international",
+     "example": {
+      "en": "The firm handles interstate deliveries of office furniture.",
+      "zh": "這家公司承辦辦公家具的跨州運送。"
+     }
+    }
+   ],
+   "pos_uses": [
+    {
+     "pos": "n.",
+     "ipa": "/steɪt/",
+     "zh": "狀況；州",
+     "en": "the condition of something, or one part of a country",
+     "en_zh": "某事物的狀況，或國家中的一個州",
+     "example": {
+      "en": "The roads are in a poor state after the storm.",
+      "zh": "暴風雨過後道路狀況很差。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/steɪt/",
+     "zh": "陳述、寫明",
+     "en": "to say or write something clearly and formally",
+     "en_zh": "清楚而正式地說出或寫下某事",
+     "example": {
+      "en": "The policy states that all visitors must sign in.",
+      "zh": "規定載明所有訪客都必須簽到。"
+     }
+    }
+   ],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/steɪt/",
+     "zh": "狀態、狀況",
+     "en": "the condition that something is in at a certain time",
+     "en_zh": "某事物在某個時間所處的狀況",
+     "example": {
+      "en": "Investors are worried about the state of the economy.",
+      "zh": "投資人擔心經濟狀況。"
+     },
+     "distinguish": "常接 of + 事物，或用 in a ... state。"
+    },
+    {
+     "pos": "n.",
+     "ipa": "/steɪt/",
+     "zh": "（美國的）州",
+     "en": "one of the areas that make up a country such as the US",
+     "en_zh": "組成美國這類國家的其中一個區域",
+     "example": {
+      "en": "Which state will the new branch be located in?",
+      "zh": "新分公司會設在哪一州？"
+     },
+     "distinguish": "和地名、法律、稅率一起出現，可數。"
+    },
+    {
+     "pos": "n.",
+     "ipa": "/steɪt/",
+     "zh": "國家、政府",
+     "en": "a country or its government",
+     "en_zh": "一個國家或其政府",
+     "example": {
+      "en": "The state provides low-interest loans for new small businesses.",
+      "zh": "政府提供新成立的小型企業低利貸款。"
+     },
+     "distinguish": "常寫 the state，和經費、法規有關。"
+    }
+   ]
+  },
+  {
+   "text": "enter",
+   "type": "word",
+   "cefr": "A2+",
+   "ipa": "/ˈentər/",
+   "pos": "v.",
+   "zh": "進入；輸入（資料）；參加（比賽、活動）",
+   "en": "to go into a place, to type information into a computer, or to join a contest",
+   "en_zh": "進到某個地方、把資料打進電腦，或參加比賽",
+   "note": "多益常見於進入建築物或市場、在系統輸入資料，以及參加抽獎或比賽；enter into 常用在簽訂合約。",
+   "grammar_note": "表示「進入某地」時是及物動詞，不加 into：\n✓ Please enter the room quietly.\n✗ Please enter into the room quietly.\n\n表示「締結協議、展開談判」時才用 enter into：\n✓ The two firms entered into an agreement.",
+   "forms": [
+    {
+     "w": "enters",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "進入、輸入",
+     "ipa": "/ˈentərz/",
+     "example": {
+      "en": "The clerk enters each new order into the system.",
+      "zh": "職員把每筆新訂單輸入系統。"
+     }
+    },
+    {
+     "w": "entered",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "進入了、輸入了",
+     "ipa": "/ˈentərd/",
+     "example": {
+      "en": "I entered the wrong date on my expense form.",
+      "zh": "我在費用申請表上輸入了錯誤的日期。"
+     }
+    },
+    {
+     "w": "entering",
+     "label": "現在分詞／動名詞",
+     "pos": "v.",
+     "zh": "正在進入",
+     "ipa": "/ˈentərɪŋ/",
+     "example": {
+      "en": "All staff must show a badge when entering the lab.",
+      "zh": "所有員工進入實驗室時必須出示識別證。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "enter a password",
+     "cefr": "A2+",
+     "zh": "輸入密碼【商業】",
+     "example": {
+      "en": "You need to enter a password to open the file.",
+      "zh": "你需要輸入密碼才能開啟檔案。"
+     }
+    },
+    {
+     "phrase": "enter data",
+     "cefr": "B1",
+     "zh": "輸入資料【商業】",
+     "example": {
+      "en": "Two new workers were hired to enter data this month.",
+      "zh": "本月聘了兩名新員工來輸入資料。"
+     }
+    },
+    {
+     "phrase": "enter the market",
+     "cefr": "B1+",
+     "zh": "打入市場【商業】",
+     "example": {
+      "en": "The brand plans to enter the market next spring.",
+      "zh": "該品牌計畫明年春天進入市場。"
+     }
+    },
+    {
+     "phrase": "enter into a contract",
+     "cefr": "B2",
+     "zh": "簽訂合約【正式・商業】",
+     "example": {
+      "en": "We will enter into a contract with a new supplier.",
+      "zh": "我們將與一家新供應商簽約。"
+     }
+    },
+    {
+     "phrase": "enter a contest",
+     "cefr": "B1",
+     "zh": "參加比賽【口語】",
+     "example": {
+      "en": "Customers can enter a contest by filling out a card.",
+      "zh": "顧客填寫卡片即可參加比賽。"
+     }
+    },
+    {
+     "phrase": "enter service",
+     "cefr": "C1",
+     "zh": "開始啟用、服役【正式・非直覺：service 指營運使用，不是服務人員】",
+     "example": {
+      "en": "The new buses will enter service in early June.",
+      "zh": "新公車將於六月初啟用。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "門禁",
+     "en": "Visitors may not enter the factory without a guide.",
+     "zh": "訪客沒有嚮導陪同不得進入工廠。"
+    },
+    {
+     "tag": "電腦",
+     "en": "Please enter your employee number and then click Save.",
+     "zh": "請輸入您的員工編號，再按儲存。"
+    },
+    {
+     "tag": "購物",
+     "en": "Enter this code at checkout to get a discount.",
+     "zh": "結帳時輸入此代碼即可獲得折扣。"
+    },
+    {
+     "tag": "活動",
+     "en": "Over two hundred people entered the drawing at the trade show.",
+     "zh": "超過兩百人參加了商展的抽獎。"
+    },
+    {
+     "tag": "產業",
+     "en": "The industry is about to enter a period of rapid change.",
+     "zh": "這個產業即將進入快速變動期。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "exit",
+     "cefr": "A2+",
+     "ipa": "/ˈeksɪt/",
+     "diff": "exit 是離開或出口，和 enter 相反。",
+     "zh": "離開、出口",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "Please exit the building through the back door.",
+      "zh": "請從後門離開大樓。"
+     }
+    },
+    {
+     "word": "entertain",
+     "cefr": "B1+",
+     "ipa": "/ˌentərˈteɪn/",
+     "diff": "entertain 拼法開頭相同，但意思是娛樂或招待。",
+     "zh": "娛樂、招待",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "We often entertain clients at a nearby restaurant.",
+      "zh": "我們常在附近餐廳招待客戶。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "access",
+     "cefr": "B1",
+     "ipa": "/ˈækses/",
+     "diff": "access 強調有權限進入或使用，enter 只是進去或輸入。",
+     "zh": "進入、存取",
+     "example": {
+      "en": "Only senior managers can access the company's salary records.",
+      "zh": "只有資深主管可以查閱公司薪資紀錄。"
+     }
+    },
+    {
+     "word": "input",
+     "cefr": "B2",
+     "ipa": "/ˈɪnˌpʊt/",
+     "diff": "input 只用於把資料輸入電腦，較偏技術用語。",
+     "zh": "輸入",
+     "example": {
+      "en": "The team will input the survey results tomorrow.",
+      "zh": "團隊明天將輸入問卷結果。"
+     }
+    },
+    {
+     "word": "join",
+     "cefr": "A2",
+     "ipa": "/dʒɔɪn/",
+     "diff": "join 是加入團體成為一員，enter 多指參賽。",
+     "zh": "加入",
+     "example": {
+      "en": "She will join our sales team next Monday.",
+      "zh": "她下週一將加入我們的業務團隊。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "door",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "門",
+     "ipa": "/dɔːr/",
+     "example": {
+      "en": "Please keep the front door closed after office hours.",
+      "zh": "下班後請讓前門保持關閉。"
+     }
+    },
+    {
+     "w": "register",
+     "cefr": "B1",
+     "pos": "v.",
+     "zh": "註冊、報名",
+     "ipa": "/ˈredʒɪstər/",
+     "example": {
+      "en": "You must register before the workshop on Friday.",
+      "zh": "你必須在週五的工作坊前報名。"
+     }
+    },
+    {
+     "w": "type",
+     "cefr": "A2",
+     "pos": "v.",
+     "zh": "打字",
+     "ipa": "/taɪp/",
+     "example": {
+      "en": "He can type very fast without looking at the keys.",
+      "zh": "他不看鍵盤也能打字很快。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "entry",
+     "cefr": "B1+",
+     "ipa": "/ˈentri/",
+     "pos": "n.",
+     "zh": "進入；輸入的資料；參賽作品",
+     "link": "enter 去掉 e 加 -y，變成名詞，像 delivery",
+     "example": {
+      "en": "Please check each entry in the sales record.",
+      "zh": "請檢查銷售紀錄中的每一筆資料。"
+     }
+    },
+    {
+     "w": "entrance",
+     "cefr": "A2+",
+     "ipa": "/ˈentrəns/",
+     "pos": "n.",
+     "zh": "入口",
+     "link": "entr- + -ance，名詞字尾，像 importance；多指入口",
+     "example": {
+      "en": "The main entrance will be closed for repairs.",
+      "zh": "正門將因整修而關閉。"
+     }
+    },
+    {
+     "w": "entrant",
+     "cefr": "C1",
+     "ipa": "/ˈentrənt/",
+     "pos": "n.",
+     "zh": "參賽者、新加入者",
+     "link": "entr- + -ant，做這件事的人，像 assistant、applicant",
+     "example": {
+      "en": "Each entrant will receive a free gift bag.",
+      "zh": "每位參賽者都會收到一份免費贈品袋。"
+     }
+    },
+    {
+     "w": "reenter",
+     "cefr": "B2",
+     "ipa": "/ˌriːˈentər/",
+     "pos": "v.",
+     "zh": "重新進入、重新輸入",
+     "link": "re-（再一次）+ enter，像 restart",
+     "example": {
+      "en": "The system asked me to reenter my password.",
+      "zh": "系統要求我重新輸入密碼。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/ˈentər/",
+     "zh": "進入",
+     "en": "to go or come into a place",
+     "en_zh": "走進或來到某個地方",
+     "example": {
+      "en": "Please knock before you enter the manager's office.",
+      "zh": "進入經理辦公室前請先敲門。"
+     },
+     "distinguish": "受詞是地點、市場或階段。"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈentər/",
+     "zh": "輸入（資料）",
+     "en": "to type information into a computer or write it on a form",
+     "en_zh": "把資料打進電腦或填在表格上",
+     "example": {
+      "en": "Enter the total amount in the box below.",
+      "zh": "請在下方欄位輸入總金額。"
+     },
+     "distinguish": "受詞是密碼、資料、號碼等。"
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈentər/",
+     "zh": "參加（比賽、活動）",
+     "en": "to say that you will take part in a contest",
+     "en_zh": "報名參加比賽",
+     "example": {
+      "en": "Our bakery decided to enter the local food contest.",
+      "zh": "我們的烘焙坊決定參加當地美食比賽。"
+     },
+     "distinguish": "受詞是 contest、race、drawing 等。"
+    }
+   ]
+  },
+  {
+   "text": "consist",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/kənˈsɪst/",
+   "pos": "v.",
+   "zh": "由…組成、包含（consist of）",
+   "en": "to be made up of certain people or things",
+   "en_zh": "由某些人或事物所構成",
+   "note": "幾乎都用 consist of，用來說明團隊、套裝、課程或流程包含哪些部分，語氣偏正式。",
+   "grammar_note": "consist of 不用被動語態：\n✓ The team consists of five people.\n✗ The team is consisted of five people.\n\n通常不用進行式：\n✓ The set consists of three items.\n✗ The set is consisting of three items.\n\n主詞是「整體」，of 後面接「部分」：\n✓ The course consists of six lessons.\n✗ Six lessons consist of the course.（要改用 make up）",
+   "forms": [
+    {
+     "w": "consists",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "由…組成",
+     "ipa": "/kənˈsɪsts/",
+     "example": {
+      "en": "The lunch set consists of a sandwich and a drink.",
+      "zh": "午間套餐包含一份三明治和一杯飲料。"
+     }
+    },
+    {
+     "w": "consisted",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "（曾）由…組成",
+     "ipa": "/kənˈsɪstɪd/",
+     "example": {
+      "en": "The first office consisted of only two small rooms.",
+      "zh": "第一間辦公室只有兩個小房間。"
+     }
+    },
+    {
+     "w": "consisting",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "由…組成的",
+     "ipa": "/kənˈsɪstɪŋ/",
+     "example": {
+      "en": "We formed a group consisting of engineers and designers.",
+      "zh": "我們組成一個由工程師和設計師構成的小組。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "consist of",
+     "cefr": "B2",
+     "zh": "由…組成【正式・商業】",
+     "example": {
+      "en": "The board will consist of nine members next year.",
+      "zh": "明年董事會將由九名成員組成。"
+     }
+    },
+    {
+     "phrase": "consist mainly of",
+     "cefr": "B2",
+     "zh": "主要由…組成【正式】",
+     "example": {
+      "en": "Our customers consist mainly of small business owners.",
+      "zh": "我們的顧客主要是小型企業主。"
+     }
+    },
+    {
+     "phrase": "consist mostly of",
+     "cefr": "B2",
+     "zh": "大部分由…組成【中性】",
+     "example": {
+      "en": "My morning tasks consist mostly of answering emails.",
+      "zh": "我早上的工作多半是回覆電子郵件。"
+     }
+    },
+    {
+     "phrase": "consist entirely of",
+     "cefr": "C1",
+     "zh": "完全由…組成【正式】",
+     "example": {
+      "en": "The new committee will consist entirely of volunteers.",
+      "zh": "新委員會將完全由志願者組成。"
+     }
+    },
+    {
+     "phrase": "consist in",
+     "cefr": "C2",
+     "zh": "在於【正式・非直覺：和 consist of 不同，指「本質在於」】",
+     "example": {
+      "en": "The value of the plan may consist in its simple design.",
+      "zh": "這個方案的價值或許在於它設計簡單。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "團隊",
+     "en": "Our marketing department consists of three small teams.",
+     "zh": "我們的行銷部門由三個小組組成。"
+    },
+    {
+     "tag": "培訓",
+     "en": "The training program consists of lectures and group exercises.",
+     "zh": "培訓課程包含講課和分組練習。"
+    },
+    {
+     "tag": "訂購",
+     "en": "Each order kit consists of a manual and two cables.",
+     "zh": "每組訂購套件包含一本手冊和兩條線。"
+    },
+    {
+     "tag": "面試",
+     "en": "The hiring process consists of a test and an interview.",
+     "zh": "招募流程包含一場測驗和一次面試。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "insist",
+     "cefr": "B1+",
+     "ipa": "/ɪnˈsɪst/",
+     "diff": "insist 是堅持，常接 on 或 that 子句。",
+     "zh": "堅持",
+     "kind": [
+      "spell",
+      "sound",
+      "root"
+     ],
+     "example": {
+      "en": "The client may insist on a lower price.",
+      "zh": "客戶可能堅持要更低的價格。"
+     }
+    },
+    {
+     "word": "assist",
+     "cefr": "B1+",
+     "ipa": "/əˈsɪst/",
+     "diff": "assist 是協助，字根相同但意思不同。",
+     "zh": "協助",
+     "kind": [
+      "spell",
+      "sound",
+      "root"
+     ],
+     "example": {
+      "en": "A staff member will assist you with the form.",
+      "zh": "會有一名員工協助您填表。"
+     }
+    },
+    {
+     "word": "persist",
+     "cefr": "C1",
+     "ipa": "/pərˈsɪst/",
+     "diff": "persist 指持續存在或堅持不懈。",
+     "zh": "持續",
+     "kind": [
+      "spell",
+      "sound",
+      "root"
+     ],
+     "example": {
+      "en": "If the problem continues to persist, call our help desk.",
+      "zh": "如果問題持續存在，請致電服務台。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "comprise",
+     "cefr": "C1",
+     "ipa": "/kəmˈpraɪz/",
+     "diff": "comprise 更正式，直接接受詞，不加 of。",
+     "zh": "包含、由…組成",
+     "example": {
+      "en": "The package will comprise flights and hotel rooms.",
+      "zh": "此套裝行程將包含機票和飯店住宿。"
+     }
+    },
+    {
+     "word": "include",
+     "cefr": "A2",
+     "ipa": "/ɪnˈkluːd/",
+     "diff": "include 可以只列出一部分，consist of 通常指全部組成。",
+     "zh": "包括",
+     "example": {
+      "en": "The room price will include a free breakfast.",
+      "zh": "房價包含免費早餐。"
+     }
+    },
+    {
+     "word": "contain",
+     "cefr": "B1",
+     "ipa": "/kənˈteɪn/",
+     "diff": "contain 指裡面裝有某物，常用於容器或文件。",
+     "zh": "裝有、含有",
+     "example": {
+      "en": "These boxes contain samples for the trade show.",
+      "zh": "這些箱子裝有商展用的樣品。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "member",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "成員",
+     "ipa": "/ˈmembər/",
+     "example": {
+      "en": "Every member of the team received a copy.",
+      "zh": "每位團隊成員都收到一份副本。"
+     }
+    },
+    {
+     "w": "component",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "零件、組成部分",
+     "ipa": "/kəmˈpoʊnənt/",
+     "example": {
+      "en": "One component of the machine needs to be replaced.",
+      "zh": "這台機器有一個零件需要更換。"
+     }
+    },
+    {
+     "w": "item",
+     "cefr": "A2+",
+     "pos": "n.",
+     "zh": "項目、品項",
+     "ipa": "/ˈaɪtəm/",
+     "example": {
+      "en": "Please check every item on the delivery list.",
+      "zh": "請核對送貨單上的每個品項。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "consistent",
+     "cefr": "B2",
+     "ipa": "/kənˈsɪstənt/",
+     "pos": "adj.",
+     "zh": "一貫的、穩定的",
+     "link": "consist + -ent 變形容詞；字義轉為「站得穩、前後一致」",
+     "example": {
+      "en": "The store is known for its consistent service.",
+      "zh": "這家店以服務品質穩定聞名。"
+     }
+    },
+    {
+     "w": "consistently",
+     "cefr": "B2",
+     "ipa": "/kənˈsɪstəntli/",
+     "pos": "adv.",
+     "zh": "一貫地、持續地",
+     "link": "consistent + -ly 變副詞，像 recently",
+     "example": {
+      "en": "Our branch has consistently met its sales goals.",
+      "zh": "我們分公司一直都達成銷售目標。"
+     }
+    },
+    {
+     "w": "consistency",
+     "cefr": "C1",
+     "ipa": "/kənˈsɪstənsi/",
+     "pos": "n.",
+     "zh": "一致性、穩定性",
+     "link": "consist + -ency 變名詞，像 emergency",
+     "example": {
+      "en": "The chef checks every dish to ensure consistency.",
+      "zh": "主廚檢查每道菜以確保品質一致。"
+     }
+    },
+    {
+     "w": "inconsistent",
+     "cefr": "C1",
+     "ipa": "/ˌɪnkənˈsɪstənt/",
+     "pos": "adj.",
+     "zh": "不一致的、不穩定的",
+     "link": "in-（不）+ consistent，像 incorrect",
+     "example": {
+      "en": "The figures in the two reports are inconsistent.",
+      "zh": "兩份報告中的數字不一致。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "selfie",
+   "type": "word",
+   "cefr": "A2",
+   "ipa": "/ˈselfi/",
+   "pos": "n.",
+   "zh": "自拍照",
+   "en": "a photo that you take of yourself, usually with a phone",
+   "en_zh": "自己拿手機等拍自己的照片",
+   "note": "多益情境多見於行銷活動、社群貼文、公司聚會或觀光宣傳，語氣輕鬆。",
+   "forms": [
+    {
+     "w": "selfies",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "自拍照（複數）",
+     "ipa": "/ˈselfiz/",
+     "example": {
+      "en": "Guests shared many selfies from the opening event online.",
+      "zh": "來賓在網路上分享了許多開幕活動的自拍。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "take a selfie",
+     "cefr": "A2",
+     "zh": "拍自拍【口語】",
+     "example": {
+      "en": "The new staff stopped to take a selfie together.",
+      "zh": "新進員工停下來一起自拍。"
+     }
+    },
+    {
+     "phrase": "post a selfie",
+     "cefr": "B1",
+     "zh": "上傳自拍【口語】",
+     "example": {
+      "en": "Customers who post a selfie can get a free coffee.",
+      "zh": "上傳自拍的顧客可獲得一杯免費咖啡。"
+     }
+    },
+    {
+     "phrase": "selfie stick",
+     "cefr": "B1",
+     "zh": "自拍棒【口語】",
+     "example": {
+      "en": "The museum does not allow visitors to use a selfie stick.",
+      "zh": "博物館不允許遊客使用自拍棒。"
+     }
+    },
+    {
+     "phrase": "group selfie",
+     "cefr": "B1",
+     "zh": "團體自拍【口語】",
+     "example": {
+      "en": "Our manager took a group selfie after the meeting.",
+      "zh": "會議後經理拍了一張團體自拍。"
+     }
+    },
+    {
+     "phrase": "selfie spot",
+     "cefr": "B2",
+     "zh": "自拍打卡點【非正式・商業】",
+     "example": {
+      "en": "The mall created a selfie spot to attract shoppers.",
+      "zh": "購物中心設置了自拍打卡點來吸引顧客。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "行銷",
+     "en": "Send us a selfie with our product to win a prize.",
+     "zh": "傳一張您和本產品的自拍即可參加抽獎。"
+    },
+    {
+     "tag": "出差",
+     "en": "She sent a selfie from the airport to her team.",
+     "zh": "她從機場傳了一張自拍給團隊。"
+    },
+    {
+     "tag": "公司活動",
+     "en": "Please ask before you include coworkers in your selfie.",
+     "zh": "自拍要拍到同事前請先徵詢同意。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "selfish",
+     "cefr": "B1",
+     "ipa": "/ˈselfɪʃ/",
+     "diff": "selfish 是形容詞，指自私的。",
+     "zh": "自私的",
+     "kind": [
+      "spell",
+      "sound",
+      "root"
+     ],
+     "example": {
+      "en": "It is selfish to leave all the work to others.",
+      "zh": "把工作全丟給別人是自私的。"
+     },
+     "usage": "selfie 是名詞，selfish 是形容詞。"
+    }
+   ],
+   "similar": [
+    {
+     "word": "photo",
+     "cefr": "A1",
+     "ipa": "/ˈfoʊtoʊ/",
+     "diff": "photo 泛指照片，不一定是自己拍自己。",
+     "zh": "照片",
+     "example": {
+      "en": "Please attach a recent photo to your application.",
+      "zh": "請在申請表上附一張近照。"
+     }
+    },
+    {
+     "word": "self-portrait",
+     "cefr": "B2",
+     "ipa": "/ˌselfˈpɔːrtrət/",
+     "diff": "self-portrait 多指自畫像或藝術性的自拍作品，較正式。",
+     "zh": "自畫像",
+     "example": {
+      "en": "The artist's self-portrait hangs in the hotel lobby.",
+      "zh": "這位藝術家的自畫像掛在飯店大廳。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "camera",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "相機",
+     "ipa": "/ˈkæmərə/",
+     "example": {
+      "en": "The front camera on this phone is very clear.",
+      "zh": "這支手機的前鏡頭非常清晰。"
+     }
+    },
+    {
+     "w": "smartphone",
+     "cefr": "A2+",
+     "pos": "n.",
+     "zh": "智慧型手機",
+     "ipa": "/ˈsmɑːrtˌfoʊn/",
+     "example": {
+      "en": "Each sales worker is given a company smartphone.",
+      "zh": "每位業務員都配有一支公司手機。"
+     }
+    },
+    {
+     "w": "upload",
+     "cefr": "B1",
+     "pos": "v.",
+     "zh": "上傳",
+     "ipa": "/ˌʌpˈloʊd/",
+     "example": {
+      "en": "You can upload your pictures to the event website.",
+      "zh": "您可以將照片上傳到活動網站。"
+     }
+    }
+   ],
+   "derived": [],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "lenient",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ˈliːniənt/",
+   "pos": "adj.",
+   "zh": "寬容的、寬鬆的",
+   "en": "not as strict as expected when someone breaks a rule",
+   "en_zh": "有人違反規定時，不像預期那麼嚴格",
+   "note": "常用來形容主管、政策或規定很寬鬆，例如退貨期限、出勤和遲交的處理。",
+   "grammar_note": "對「人」寬容用 with 或 toward；對「事情」寬鬆常用 about：\n✓ lenient with new employees\n✓ lenient about the dress code\n✗ lenient to the dress code",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "lenient policy",
+     "cefr": "C1",
+     "zh": "寬鬆的政策【正式・商業】",
+     "example": {
+      "en": "The store's lenient policy allows returns within ninety days.",
+      "zh": "該店政策寬鬆，九十天內都可退貨。"
+     }
+    },
+    {
+     "phrase": "lenient with",
+     "cefr": "C1",
+     "zh": "對（人）寬容【中性】",
+     "example": {
+      "en": "Our supervisor is lenient with workers who are new.",
+      "zh": "我們主管對新人很寬容。"
+     }
+    },
+    {
+     "phrase": "lenient about",
+     "cefr": "C1",
+     "zh": "對（事）不嚴格【中性】",
+     "example": {
+      "en": "The office is fairly lenient about start times.",
+      "zh": "公司對上班時間相當寬鬆。"
+     }
+    },
+    {
+     "phrase": "too lenient",
+     "cefr": "C1",
+     "zh": "太寬鬆【中性】",
+     "example": {
+      "en": "Some managers think the current rules are too lenient.",
+      "zh": "部分主管認為現行規定太寬鬆。"
+     }
+    },
+    {
+     "phrase": "take a lenient view",
+     "cefr": "C2",
+     "zh": "從寬看待【正式】",
+     "example": {
+      "en": "The bank may take a lenient view of one late payment.",
+      "zh": "銀行對一次遲繳可能從寬看待。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "出勤",
+     "en": "The manager is lenient when trains cause people to be late.",
+     "zh": "火車誤點造成遲到時，經理會通融。"
+    },
+    {
+     "tag": "期限",
+     "en": "The editor was lenient and gave us two more days.",
+     "zh": "編輯很寬容，多給了我們兩天。"
+    },
+    {
+     "tag": "法規",
+     "en": "The city has more lenient rules for small food stands.",
+     "zh": "該市對小型食品攤的規定較寬鬆。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "strict",
+     "cefr": "B1",
+     "ipa": "/strɪkt/",
+     "diff": "strict 是嚴格的，和 lenient 相反。",
+     "zh": "嚴格的",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "The factory has strict rules about wearing helmets.",
+      "zh": "工廠對配戴安全帽有嚴格規定。"
+     }
+    },
+    {
+     "word": "lean",
+     "cefr": "B2",
+     "ipa": "/liːn/",
+     "diff": "lean 指精簡或瘦的，只是開頭音相近。",
+     "zh": "精簡的",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The company runs a lean team to save money.",
+      "zh": "公司用精簡團隊來節省開支。"
+     }
+    },
+    {
+     "word": "convenient",
+     "cefr": "A2+",
+     "ipa": "/kənˈviːniənt/",
+     "diff": "convenient 是方便的，字尾發音相似。",
+     "zh": "方便的",
+     "kind": [
+      "sound"
+     ],
+     "example": {
+      "en": "Online payment is convenient for most of our customers.",
+      "zh": "線上付款對多數顧客很方便。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "tolerant",
+     "cefr": "C1",
+     "ipa": "/ˈtɑːlərənt/",
+     "diff": "tolerant 指能包容不同意見或行為，不限於處罰。",
+     "zh": "包容的",
+     "example": {
+      "en": "A good leader is tolerant of different opinions.",
+      "zh": "好的領導者能包容不同意見。"
+     }
+    },
+    {
+     "word": "flexible",
+     "cefr": "B1",
+     "ipa": "/ˈfleksəbəl/",
+     "diff": "flexible 指可彈性調整，語氣較正面。",
+     "zh": "有彈性的",
+     "example": {
+      "en": "We offer flexible working hours to all staff.",
+      "zh": "我們提供全體員工彈性工時。"
+     }
+    },
+    {
+     "word": "generous",
+     "cefr": "B1",
+     "ipa": "/ˈdʒenərəs/",
+     "diff": "generous 強調大方給予，不是不追究過錯。",
+     "zh": "大方的、優厚的",
+     "example": {
+      "en": "The firm gives a generous bonus every December.",
+      "zh": "公司每年十二月發放優厚獎金。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "penalty",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "罰則、罰款",
+     "ipa": "/ˈpenəlti/",
+     "example": {
+      "en": "There is a penalty for paying the bill late.",
+      "zh": "帳單逾期繳納會有罰款。"
+     }
+    },
+    {
+     "w": "forgive",
+     "cefr": "B1",
+     "pos": "v.",
+     "zh": "原諒",
+     "ipa": "/fərˈɡɪv/",
+     "example": {
+      "en": "Please forgive me for the delay in replying.",
+      "zh": "回覆延遲，敬請見諒。"
+     }
+    },
+    {
+     "w": "rule",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "規定",
+     "ipa": "/ruːl/",
+     "example": {
+      "en": "Every new worker must read the safety rule book.",
+      "zh": "每位新進員工都必須閱讀安全規定手冊。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "leniency",
+     "cefr": "C2",
+     "ipa": "/ˈliːniənsi/",
+     "pos": "n.",
+     "zh": "寬容、從寬處理",
+     "link": "lenient 的 -t 改成 -cy，變名詞，像 urgent → urgency",
+     "example": {
+      "en": "He asked for leniency because it was his first mistake.",
+      "zh": "因為是初犯，他請求從寬處理。"
+     }
+    },
+    {
+     "w": "leniently",
+     "cefr": "C2",
+     "ipa": "/ˈliːniəntli/",
+     "pos": "adv.",
+     "zh": "寬容地",
+     "link": "lenient + -ly 變副詞，像 quickly",
+     "example": {
+      "en": "Late reports were treated leniently during the busy season.",
+      "zh": "旺季期間遲交的報告從寬處理。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "daycare",
+   "type": "word",
+   "cefr": "B1",
+   "ipa": "/ˈdeɪˌker/",
+   "pos": "n.",
+   "zh": "日間托育（中心）、托兒服務",
+   "en": "care for young children during the day, or a place that gives this care",
+   "en_zh": "白天照顧幼童的服務，或提供這種服務的地方",
+   "note": "多益常見於員工福利、上下班接送和請假情境；也可指長者或寵物的日間照顧，寫作 day care 也很常見。",
+   "grammar_note": "指「托育服務」時不可數，不加 a：\n✓ The company helps pay for daycare.\n✗ The company helps pay for a daycare.（指服務費用時）\n\n指「一間托育中心」時可數：\n✓ A new daycare opened near our office.\n✗ New daycare opened near our office.（單數可數名詞前要有 a）",
+   "forms": [
+    {
+     "w": "daycares",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "托育中心（複數）",
+     "ipa": "/ˈdeɪˌkerz/",
+     "example": {
+      "en": "There are three daycares within walking distance of the office.",
+      "zh": "辦公室步行範圍內有三間托育中心。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "daycare center",
+     "cefr": "B1",
+     "zh": "托育中心【商業】",
+     "example": {
+      "en": "The company will open a daycare center next year.",
+      "zh": "公司明年將開設托育中心。"
+     }
+    },
+    {
+     "phrase": "daycare service",
+     "cefr": "B1+",
+     "zh": "托育服務【正式・商業】",
+     "example": {
+      "en": "Free daycare service is offered during the conference.",
+      "zh": "會議期間提供免費托育服務。"
+     }
+    },
+    {
+     "phrase": "daycare drop-off",
+     "cefr": "B2",
+     "zh": "送孩子到托育中心【口語】",
+     "example": {
+      "en": "Morning daycare drop-off sometimes makes him late for work.",
+      "zh": "早上送托有時讓他上班遲到。"
+     }
+    },
+    {
+     "phrase": "daycare pickup",
+     "cefr": "B2",
+     "zh": "到托育中心接孩子【口語】",
+     "example": {
+      "en": "She leaves at five because of daycare pickup.",
+      "zh": "她因為要去接托育的孩子，五點離開。"
+     }
+    },
+    {
+     "phrase": "daycare costs",
+     "cefr": "B1+",
+     "zh": "托育費用【商業】",
+     "example": {
+      "en": "Rising daycare costs are a concern for many parents.",
+      "zh": "托育費用上漲讓許多家長擔心。"
+     }
+    },
+    {
+     "phrase": "on-site daycare",
+     "cefr": "B2",
+     "zh": "公司內附設托育【商業】",
+     "example": {
+      "en": "Workers value the on-site daycare more than free snacks.",
+      "zh": "員工看重公司附設托育勝過免費點心。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "員工福利",
+     "en": "Our benefits package includes help with daycare fees.",
+     "zh": "我們的福利方案包含托育費補助。"
+    },
+    {
+     "tag": "請假",
+     "en": "His daughter's daycare is closed today, so he works from home.",
+     "zh": "他女兒的托育中心今天休息，所以他在家工作。"
+    },
+    {
+     "tag": "寵物",
+     "en": "The dog spends weekdays at a daycare for pets.",
+     "zh": "這隻狗平日都待在寵物安親中心。"
+    }
+   ],
+   "similar": [
+    {
+     "word": "childcare",
+     "cefr": "B1+",
+     "ipa": "/ˈtʃaɪldˌker/",
+     "diff": "childcare 泛指各種照顧兒童的服務，不限白天或機構。",
+     "zh": "兒童照顧",
+     "example": {
+      "en": "Many working parents cannot find childcare at a fair price.",
+      "zh": "許多上班族家長找不到價格合理的育兒服務。"
+     }
+    },
+    {
+     "word": "nursery",
+     "cefr": "B2",
+     "ipa": "/ˈnɜːrsəri/",
+     "diff": "nursery 多指嬰幼兒的托兒所，英式用法較常見。",
+     "zh": "托兒所",
+     "example": {
+      "en": "The hospital has a small nursery for staff members.",
+      "zh": "醫院為員工設有小型托兒所。"
+     }
+    },
+    {
+     "word": "preschool",
+     "cefr": "B1+",
+     "ipa": "/ˈpriːˌskuːl/",
+     "diff": "preschool 偏重入學前的學習，daycare 偏重照顧。",
+     "zh": "幼兒園",
+     "example": {
+      "en": "Their son will start attending preschool near the office in September.",
+      "zh": "他們的兒子九月開始就讀公司附近的幼兒園。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "parent",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "家長",
+     "ipa": "/ˈperənt/",
+     "example": {
+      "en": "Each parent must sign the form at the front desk.",
+      "zh": "每位家長都必須在櫃台簽表。"
+     }
+    },
+    {
+     "w": "babysitter",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "臨時保母",
+     "ipa": "/ˈbeɪbiˌsɪtər/",
+     "example": {
+      "en": "We hired a babysitter for the evening company dinner.",
+      "zh": "公司晚宴那天我們請了臨時保母。"
+     }
+    },
+    {
+     "w": "kindergarten",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "幼稚園",
+     "ipa": "/ˈkɪndərˌɡɑːrtən/",
+     "example": {
+      "en": "The kindergarten near the station accepts new students.",
+      "zh": "車站附近的幼稚園正在招收新生。"
+     }
+    }
+   ],
+   "derived": [],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "sewage",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ˈsuːɪdʒ/",
+   "pos": "n.",
+   "zh": "（下水道的）污水",
+   "en": "dirty water and waste from homes and buildings that is carried away in pipes",
+   "en_zh": "住家和建築物排出、經管線運走的髒水和廢物",
+   "note": "多見於公共工程、環保、建築維修和政府公告，是不可數名詞。",
+   "grammar_note": "sewage 是不可數名詞，不加 a，也沒有複數：\n✓ The plant treats sewage.\n✗ The plant treats sewages.\n\n要計量時用 amount 等字：\n✓ a large amount of sewage\n✗ a large number of sewage",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "sewage system",
+     "cefr": "C1",
+     "zh": "污水下水道系統【正式】",
+     "example": {
+      "en": "The city will repair the old sewage system this summer.",
+      "zh": "市政府今年夏天將整修老舊的污水系統。"
+     }
+    },
+    {
+     "phrase": "sewage treatment",
+     "cefr": "C1",
+     "zh": "污水處理【正式・商業】",
+     "example": {
+      "en": "Sewage treatment costs have risen over the past year.",
+      "zh": "過去一年污水處理費用上漲。"
+     }
+    },
+    {
+     "phrase": "sewage treatment plant",
+     "cefr": "C1",
+     "zh": "污水處理廠【正式】",
+     "example": {
+      "en": "Engineers visited the sewage treatment plant last week.",
+      "zh": "工程師上週參訪了污水處理廠。"
+     }
+    },
+    {
+     "phrase": "raw sewage",
+     "cefr": "C2",
+     "zh": "未處理的污水【正式・非直覺：raw 指「未經處理」，不是「生的食物」】",
+     "example": {
+      "en": "The factory was fined for releasing raw sewage.",
+      "zh": "該工廠因排放未處理污水而受罰。"
+     }
+    },
+    {
+     "phrase": "sewage pipe",
+     "cefr": "C1",
+     "zh": "污水管【中性】",
+     "example": {
+      "en": "A broken sewage pipe caused a bad smell downstairs.",
+      "zh": "一條破裂的污水管讓樓下傳出惡臭。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "公告",
+     "en": "Water service will stop while crews fix the sewage lines.",
+     "zh": "工班修理污水管線期間將停水。"
+    },
+    {
+     "tag": "環保",
+     "en": "The new law limits how much sewage can enter rivers.",
+     "zh": "新法限制可排入河川的污水量。"
+    },
+    {
+     "tag": "建築",
+     "en": "The building plan must show how sewage will be removed.",
+     "zh": "建築計畫必須說明污水如何排除。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "sewer",
+     "cefr": "C1",
+     "ipa": "/ˈsuːər/",
+     "diff": "sewer 是下水道管線，sewage 是裡面流的污水。",
+     "zh": "下水道",
+     "kind": [
+      "spell",
+      "sound",
+      "root",
+      "meaning"
+     ],
+     "example": {
+      "en": "Workers are cleaning the sewer under Main Street.",
+      "zh": "工人正在清理大街下方的下水道。"
+     }
+    },
+    {
+     "word": "sewing",
+     "cefr": "B1",
+     "ipa": "/ˈsoʊɪŋ/",
+     "diff": "sewing 是縫紉，拼法像但發音不同。",
+     "zh": "縫紉",
+     "kind": [
+      "spell"
+     ],
+     "example": {
+      "en": "The shop sells sewing machines and colorful cloth.",
+      "zh": "這家店販售縫紉機和彩色布料。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "wastewater",
+     "cefr": "C1",
+     "ipa": "/ˈweɪstˌwɔːtər/",
+     "diff": "wastewater 範圍較廣，也包含工業用過的水。",
+     "zh": "廢水",
+     "example": {
+      "en": "The factory now recycles most of the wastewater it produces.",
+      "zh": "這間工廠回收大部分的廢水。"
+     }
+    },
+    {
+     "word": "waste",
+     "cefr": "B1",
+     "ipa": "/weɪst/",
+     "diff": "waste 泛指廢棄物，不一定是液體。",
+     "zh": "廢棄物",
+     "example": {
+      "en": "Please put food waste in the green bin.",
+      "zh": "請將廚餘放入綠色桶子。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "drain",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "排水管",
+     "ipa": "/dreɪn/",
+     "example": {
+      "en": "The kitchen drain is blocked and needs cleaning.",
+      "zh": "廚房排水管堵住了，需要清理。"
+     }
+    },
+    {
+     "w": "plumber",
+     "cefr": "B1+",
+     "pos": "n.",
+     "zh": "水管工",
+     "ipa": "/ˈplʌmər/",
+     "example": {
+      "en": "We called a plumber to fix the leaking toilet.",
+      "zh": "我們請水管工來修漏水的馬桶。"
+     }
+    },
+    {
+     "w": "pollution",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "污染",
+     "ipa": "/pəˈluːʃən/",
+     "example": {
+      "en": "The report studies water pollution near the industrial park.",
+      "zh": "這份報告研究工業區附近的水污染。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "sewer",
+     "cefr": "C1",
+     "ipa": "/ˈsuːər/",
+     "pos": "n.",
+     "zh": "下水道",
+     "link": "和 sewage 同詞幹 sew-（排水）；-er 是管道，-age 是裡面的東西",
+     "example": {
+      "en": "Heavy rain can fill the sewer very quickly.",
+      "zh": "大雨會讓下水道很快滿溢。"
+     }
+    },
+    {
+     "w": "sewerage",
+     "cefr": "C2",
+     "ipa": "/ˈsuːərɪdʒ/",
+     "pos": "n.",
+     "zh": "排污系統",
+     "link": "sewer + -age，整套下水道設施",
+     "example": {
+      "en": "The town needs money to improve its sewerage.",
+      "zh": "該鎮需要經費改善排污系統。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  }
+ ]
+}
