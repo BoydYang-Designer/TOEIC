@@ -468,7 +468,7 @@ function prOpen(text, src, seg) {
   prCancel(); prMineDrop();
   if (PR.ex === 'play') prExFinish(true);
   try { spStop(); } catch (e) {} try { skStopAll(); } catch (e) {}
-  Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, ipa: '', back: null, st: 'idle', final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false });
+  Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, ipa: '', back: null, st: 'idle', final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false, refUrl: '', refSeg: null, refKey: '', ref: null, refErr: '' });
   const hi = src && src.dataset && src.dataset.het ? prHetInfo(text) : { pos: '', zh: '' };
   PR.pos = hi.pos; if (!PR.zh) PR.zh = hi.zh;
   let ov = document.getElementById('pron-ov');
@@ -634,6 +634,7 @@ async function prExPlayWeb(src, tk, seg, txt) {
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx; try { ctx = PR.exCtx || new AC(); try { ctx.resume(); } catch (e) {} } catch (e) { skLog('PR 範例 AudioContext 建立失敗，改用語音合成'); prExTts(tk, txt); return; }
   PR.exCtx = ctx;
+  if (txt == null && document.getElementById('pron-ov')) Object.assign(PR, { refUrl: src, refSeg: seg || null, refKey: PR.key }); // 給「☁ 評範例」用（單字按鈕念別的字時不記）
   skLog('PR 範例播放 開始（Web Audio）' + prShort(src));
   try {
     const ab = await prExFetch(src);
@@ -648,6 +649,7 @@ async function prExPlayWeb(src, tk, seg, txt) {
     prRender();
   } catch (e) {
     skLog('PR 範例 Web Audio 失敗 ' + (e && (e.message || e.name)) + '，改用語音合成');
+    if (PR.refUrl === src) PR.refUrl = ''; // 這個 mp3 放不出來，不提供評範例
     if (tk === PR.exTk && PR.ex === 'play') prExTts(tk, txt);
   }
 }
@@ -1036,7 +1038,7 @@ function prRender() {
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
       ${PR.back ? `<p class="mb-2"><button onclick="prBackSent()" class="${skCtl} !py-1 text-xs">← 回到原句：${esc(PR.back.text.length > 38 ? PR.back.text.slice(0, 38) + '…' : PR.back.text)}</button></p>` : ''}${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text) || PR.ipa; return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
-      <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>
+      <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>${PR.refUrl && PR.refKey === PR.key && PR.st === 'idle' && PR.ex === '' && navigator.onLine && window.isSecureContext && prAzLeft() > 0 ? `<button onclick="prRefEval()" class="${skCtl}">☁ 評範例</button>` : ''}
         <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
       <section class="sticky top-0 z-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md px-3 py-2 mb-2"><div class="flex items-center gap-3">
         <button onclick="prToggle()" ${busy ? 'disabled' : ''} class="h-12 w-12 shrink-0 rounded-full text-xl shadow ${micCls}" aria-label="錄音">${rec ? '⏹' : '🎙'}</button>
@@ -1044,6 +1046,7 @@ function prRender() {
           <p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p></div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div></section>
       <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
+      ${prRefH()}
       ${dbg}
       <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例${prReplayOn() ? '（播放中再按＝從頭播）' : ''}，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
     </div></div>`;
@@ -1387,6 +1390,19 @@ function prAzRef(text) { // → { text：送給 Azure 的念法, notes：[[原�
   t = t.replace(/\b\d{1,3}(?:,\d{3})+\b|\b\d+\b/g, m => { const n = +m.replace(/,/g, ''); if (!isFinite(n) || n >= 1e9) return m; return rec(m, (!m.includes(',') && m.length === 4 && n >= 1900 && n <= 2099) ? prYearW(n) : prNumW(n)); });
   return { text: t, notes };
 }
+function prAzSetup(sdk, t, input) { // 建立辨識器＋發音評分設定
+  const few = prWc(PR.text) <= 3;
+  const cfg = sdk.SpeechConfig.fromAuthorizationToken(t.token, t.region);
+  cfg.speechRecognitionLanguage = 'en-US';
+  const blind = prBlindOn(), ref = blind ? { text: '', notes: [] } : prAzRef(PR.text);
+  const pa = new sdk.PronunciationAssessmentConfig(ref.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, !blind); // 盲測沒有參考文字，無法判漏念／多念
+  pa.nbestPhonemeCount = 5; // 每個音回傳「最像哪幾個音」
+  if (prProsOn() && !few) pa.enableProsodyAssessment = true;
+  pa.phonemeAlphabet = 'IPA'; // 音素用 IPA（和畫面上的音標同一套）
+  const rec = new sdk.SpeechRecognizer(cfg, input);
+  pa.applyTo(rec);
+  return { rec, blind, notes: ref.notes };
+}
 async function prAzStart(file) { // file＝拿剛錄好的聲音重評（不開麥克風）；不給＝現場錄音
   const prev = file ? { res: PR.res, blob: PR.blob } : null;
   prMineStop();
@@ -1401,15 +1417,8 @@ async function prAzStart(file) { // file＝拿剛錄好的聲音重評（不開�
     if (file) { wav = await prToWav(file); if (wav === file) throw new Error('這段錄音無法轉檔'); }
     await prAzLoadSdk(); const t = await prAzToken(); if (tk !== PR.tk) return;
     const sdk = window.SpeechSDK, few = prWc(PR.text) <= 3;
-    const cfg = sdk.SpeechConfig.fromAuthorizationToken(t.token, t.region);
-    cfg.speechRecognitionLanguage = 'en-US';
-    const blind = PR_AZ.blind = prBlindOn(), ref = blind ? { text: '', notes: [] } : prAzRef(PR.text); PR_AZ.notes = ref.notes;
-    const pa = new sdk.PronunciationAssessmentConfig(ref.text, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, !blind); // 盲測沒有參考文字，無法判漏念／多念
-    pa.nbestPhonemeCount = 5; // 每個音回傳「最像哪幾個音」
-    if (prProsOn() && !few) pa.enableProsodyAssessment = true;
-    pa.phonemeAlphabet = 'IPA'; // 音素用 IPA（和畫面上的音標同一套）
-    const rec = new sdk.SpeechRecognizer(cfg, file ? sdk.AudioConfig.fromWavFileInput(new File([wav], 'rec.wav', { type: 'audio/wav' })) : sdk.AudioConfig.fromDefaultMicrophoneInput());
-    pa.applyTo(rec); PR_AZ.rec = rec;
+    const { rec, notes, blind } = prAzSetup(sdk, t, file ? sdk.AudioConfig.fromWavFileInput(new File([wav], 'rec.wav', { type: 'audio/wav' })) : sdk.AudioConfig.fromDefaultMicrophoneInput());
+    PR_AZ.blind = blind; PR_AZ.notes = notes; PR_AZ.pros = prProsOn(); PR_AZ.rec = rec;
     rec.recognizing = (s, e) => { if (tk !== PR.tk) return; PR.interim = (e.result && e.result.text) || ''; const el = document.getElementById('pr-heard'); if (el) el.textContent = (PR.final + ' ' + PR.interim).trim() || '…'; };
     rec.recognized = (s, e) => {
       if (tk !== PR.tk || !e.result || e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
@@ -1455,13 +1464,7 @@ function prAzStop() {
   if (PR.mr && PR.mr.state !== 'inactive') ws.push(new Promise(res => { PR.mrDone = res; try { PR.mr.stop(); } catch (e) { res(); } }));
   Promise.race([Promise.all(ws), new Promise(r => setTimeout(r, 2500))]).then(fin);
 }
-function prAzFinish(tk) {
-  if (tk !== PR.tk || PR.st !== 'proc') return;
-  const rec = PR_AZ.rec, segs = PR_AZ.segs; PR_AZ.rec = null; PR_AZ.segs = [];
-  if (rec) { try { rec.recognizing = rec.recognized = rec.canceled = null; rec.close(); } catch (e) {} }
-  PR.st = 'idle'; SK.lastEnd = Date.now();
-  if (!segs.length) { PR.fail++; PR.res = PR.err ? null : { none: true }; prRender(); return; }
-  try {
+function prAzParse(segs, blind, notes, heard) { // Azure 回傳 → { az, pct }（不寫任何紀錄）
     const sdk = window.SpeechSDK, W = []; let pros = 0, pn = 0, wn = 0, pron = 0, acc = 0, flu = 0, com = 0;
     segs.forEach(r => {
       const p = sdk.PronunciationAssessmentResult.fromResult(r), d = p.detailResult || {}, ws = d.Words || d.words || [], n = Math.max(1, ws.length);
@@ -1471,19 +1474,130 @@ function prAzFinish(tk) {
     });
     const words = W.map(w => { const a = w.PronunciationAssessment || {}; return { w: w.Word || w.word || '', s: Math.round(a.AccuracyScore || 0), e: a.ErrorType || 'None', ph: (w.Phonemes || []).map(p => { const pp = p.PronunciationAssessment || {}; return { p: p.Phoneme || '', s: Math.round(pp.AccuracyScore || 0), nb: (pp.NBestPhonemes || []).slice(0, 3).map(n => ({ p: n.Phoneme || '', s: Math.round(n.Score || 0) })) }; }), br: ((((a.Feedback || {}).Prosody || {}).Break || {}).ErrorTypes || []), it: ((((a.Feedback || {}).Prosody || {}).Intonation || {}).ErrorTypes || []) }; });
     let pct = Math.round(pron / wn), m = null;
-    if (PR_AZ.blind) { // 用聽到的字比對目標（同音字、時間、數字的放寬都在 speechmatch.js）
-      const b = skScoreCands([{ t: PR.text }], [PR.final]);
+    if (blind) { // 用聽到的字比對目標（同音字、時間、數字的放寬都在 speechmatch.js）
+      const b = skScoreCands([{ t: PR.text }], [heard]);
       m = { match: b.c.pct, say: pct, words: b.c.sents[0].words, diff: b.c.diff, heard: b.h };
       pct = Math.round(pct * m.match / 100);
     }
+    return { az: { pros: pn ? Math.round(pros / pn) : null, acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard, few: prWc(PR.text) <= 3, notes: notes || [], blind: m }, pct };
+}
+function prAzFinish(tk) {
+  if (tk !== PR.tk || PR.st !== 'proc') return;
+  const rec = PR_AZ.rec, segs = PR_AZ.segs; PR_AZ.rec = null; PR_AZ.segs = [];
+  if (rec) { try { rec.recognizing = rec.recognized = rec.canceled = null; rec.close(); } catch (e) {} }
+  PR.st = 'idle'; SK.lastEnd = Date.now();
+  if (!segs.length) { PR.fail++; PR.res = PR.err ? null : { none: true }; prRender(); return; }
+  try {
+    const { az, pct } = prAzParse(segs, PR_AZ.blind, PR_AZ.notes, PR.final);
+    az.set = prAzSetKey(PR_AZ.blind, PR_AZ.pros);
     PR.fail = 0;
-    PR.res = { az: { pros: pn ? Math.round(pros / pn) : null, acc: Math.round(acc / wn), flu: Math.round(flu / wn), com: Math.round(com / wn), words, heard: PR.final, few: prWc(PR.text) <= 3, notes: PR_AZ.notes || [], blind: m }, pct, heard: PR.final };
+    PR.res = { az, pct, heard: PR.final };
     PR.nb = prRecord(PR.key, pct); prRefreshBadges();
     if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
     try { if (typeof pwRecord === 'function' && (!m || m.match >= 100)) pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
   } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
   prRender();
 }
+/* ---------- ☁ 評範例：把剛聽過的範例 mp3 送 Azure，只做對照 ----------
+   不寫最高分、練習次數、弱點紀錄，也不動你的結果與錄音。同一音檔＋同樣設定只評一次（記在記憶體，重新整理就清掉）。 */
+const PR_REF = new Map();
+const prAzSetKey = (blind, pros) => (blind ? 'B' : 'b') + (pros ? 'P' : 'p');
+function prWavCut(buf, s, e) { // 常用句只取原 mp3 的那一段（prToWav 的輸出：16kHz 16bit 單聲道、44 bytes 檔頭）
+  const at = t => Math.min(buf.byteLength, 44 + Math.floor(t * 16000) * 2), body = buf.slice(at(s), at(e));
+  const out = new Uint8Array(44 + body.byteLength); out.set(new Uint8Array(buf, 0, 44)); out.set(new Uint8Array(body), 44);
+  const v = new DataView(out.buffer); v.setUint32(4, 36 + body.byteLength, true); v.setUint32(40, body.byteLength, true);
+  return out.buffer;
+}
+async function prRefEval() {
+  if (PR.st !== 'idle' || PR.ex !== '' || !PR.refUrl || PR.refKey !== PR.key) return;
+  prMineStop();
+  const url = PR.refUrl, seg = PR.refSeg, set = prAzSetKey(prBlindOn(), prProsOn());
+  const id = [url, seg ? seg.s + '-' + seg.e : '', PR.text, set].join('|');
+  PR.refErr = '';
+  const hit = PR_REF.get(id);
+  if (hit) { PR.ref = hit; prRender(); return; }
+  const tk = ++PR.tk;
+  let rec = null, sent = false;
+  const stop = msg => { // 結束（成功或失敗）
+    if (tk !== PR.tk) return;
+    clearTimeout(PR.timer); PR_AZ.rec = null; PR.st = 'idle';
+    if (rec) { try { rec.recognized = rec.canceled = null; rec.close(); } catch (e) {} rec = null; }
+    if (msg) PR.refErr = msg;
+    prRender();
+  };
+  PR.st = 'proc'; PR.interim = ''; prRender();
+  try {
+    const mp3 = new Blob([await prExFetch(url)], { type: 'audio/mpeg' });
+    let wav = await prToWav(mp3); if (wav === mp3) throw new Error('範例音檔無法轉檔');
+    if (seg) wav = new Blob([prWavCut(await wav.arrayBuffer(), seg.s, seg.e)], { type: 'audio/wav' });
+    await prAzLoadSdk(); const t = await prAzToken(); if (tk !== PR.tk) return;
+    const sdk = window.SpeechSDK, segs = [], heard = [];
+    const o = prAzSetup(sdk, t, sdk.AudioConfig.fromWavFileInput(new File([wav], 'ref.wav', { type: 'audio/wav' })));
+    rec = PR_AZ.rec = o.rec; // 放進 PR_AZ.rec：關視窗、換句時 prCancel 會一併關掉
+    const done = err => {
+      if (sent || tk !== PR.tk) return; sent = true;
+      if (err || !segs.length) { stop(err || 'Azure 沒有從範例辨識到聲音。'); return; }
+      try {
+        const r = prAzParse(segs, o.blind, o.notes, heard.join(' '));
+        r.az.set = set;
+        PR.ref = { key: PR.key, az: r.az, pct: r.pct };
+        PR_REF.set(id, PR.ref); stop('');
+      } catch (e) { stop('Azure 結果解析失敗：' + (e && e.message)); }
+    };
+    rec.recognized = (s, e) => { if (tk !== PR.tk || !e.result || e.result.reason !== sdk.ResultReason.RecognizedSpeech) return; segs.push(e.result); heard.push(e.result.text); };
+    rec.canceled = (s, e) => done(e.reason === sdk.CancellationReason.Error ? prAzErr(e) : '');
+    prAzAdd((wav.size - 44) / 32000);
+    PR.timer = setTimeout(() => done(''), 60000);
+    rec.startContinuousRecognitionAsync(() => {}, err => done(prAzErr(err)));
+  } catch (e) { stop(prAzErr(e)); }
+}
+/* 把 Azure 的字對到文稿的字（最長共同子序列）；回傳長度＝文稿字數，對不到的是 null */
+function prRefAlign(az) {
+  const split = t => prAzRef(t).text.split(/[\s-]+/).map(w => w.toLowerCase().replace(/\u2019/g, "'").replace(/[^a-z0-9']/g, '')).filter(Boolean);
+  const T = split(PR.text), A = [];
+  az.words.forEach(w => { if (w.e !== 'Insertion' && w.e !== 'Omission') split(w.w).forEach(k => A.push({ k, w })); });
+  const L = Array.from({ length: T.length + 1 }, () => new Array(A.length + 1).fill(0));
+  for (let i = T.length - 1; i >= 0; i--) for (let j = A.length - 1; j >= 0; j--) L[i][j] = T[i] === A[j].k ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = T.map(t => ({ t, w: null }));
+  for (let i = 0, j = 0; i < T.length && j < A.length;) { if (T[i] === A[j].k) { out[i].w = A[j].w; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return out;
+}
+/* 一個字裡被標記的音（條件同 prWordTips：低於 80 分，或聽起來像別的音） */
+function prBadPh(w) {
+  const the = String(w.w).toLowerCase() === 'the';
+  return (w.ph || []).map((p, k) => {
+    const nb = p.nb || []; let to = '';
+    if (nb.length && nb[0].p !== p.p && !(the && k === 1)) { const me = nb.find(x => x.p === p.p); if (!me || me.s < 60) to = nb[0].p; }
+    return { p: p.p, s: p.s, k, to };
+  }).filter(x => x.s < 80 || x.to);
+}
+const prFlagged = w => !w || w.s < 80 || w.e === 'Mispronunciation' || prBadPh(w).length > 0;
+function prRefH() {
+  const R = PR.ref; if (!R || R.key !== PR.key) return PR.refErr ? `<p class="mt-3 text-xs text-rose-600 dark:text-rose-400">${esc(PR.refErr)}</p>` : '';
+  const me = PR.res && PR.res.az, same = me && me.set === R.az.set, ref = prRefAlign(R.az), mine = same ? prRefAlign(me) : null;
+  const ig = '<b style="color:#64748b">範例也被標 → 可先忽略</b>', go = '<b style="color:#e11d48">只有你被標 → 要練</b>';
+  const ph = x => `<b>/${esc(x.p)}/</b>${x.to ? ` 像 /${esc(x.to)}/` : ` ${x.s} 分`}`;
+  const na = '<b style="color:#d97706">範例沒聽成這個字，無法比對</b>';
+  const heard = `<p class="text-sm mb-2">範例聽成：<b>${esc(R.az.heard || '（沒聽到）')}</b></p>`;
+  const rows = ref.map((r, i) => {
+    const s = r.w, m = mine && mine[i].w;
+    if (!mine) return prFlagged(s) ? `<p class="text-sm"><b>${esc(r.t)}</b>　${s ? prBadPh(s).map(ph).join('、') || s.s + ' 分' : '沒辨識到這個字'}</p>` : '';
+    if (!prFlagged(m)) return '';
+    let lines;
+    if (!m) lines = ['你：沒辨識到這個字　' + (s ? go : na)];
+    else {
+      const sb = s ? prBadPh(s) : [];
+      lines = prBadPh(m).map(x => ph(x) + '　' + (!s ? na : sb.some(y => y.k === x.k && y.p === x.p) ? ig : go));
+      if (!lines.length) lines = ['整個字 ' + m.s + ' 分　' + (!s ? na : s.s < 80 ? ig : go)];
+    }
+    return `<div class="text-sm"><b>${esc(r.t)}</b><span class="text-xs text-slate-500">　你 ${m ? m.s : '—'}／範例 ${s ? s.s : '—'}</span>${lines.map(l => `<p class="pl-3">• ${l}</p>`).join('')}</div>`;
+  }).join('');
+  const head = `<p class="text-sm font-bold mb-2">☁ 範例對照　範例 ${R.pct}%${same ? `／你 ${PR.res.pct}%` : ''}</p>`;
+  const tip = !me ? '先用 Azure 評你的錄音，才能並排比較。以下是範例被標記的地方：' : !same ? '你的結果和範例用的盲測／韻律設定不同，請重錄或重評。以下是範例被標記的地方：' : '';
+  const none = mine ? '你沒有被標記的字。' : '範例沒有被標記的字。';
+  return `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800">${head}${heard}${tip ? `<p class="text-xs text-slate-500 mb-2">${tip}</p>` : ''}<div class="space-y-2">${rows || `<p class="text-sm text-slate-500">${none}</p>`}</div><p class="mt-2 text-[0.6875rem] text-slate-400">只供參考，不記分。範例沒被標記，不代表你一定念錯。</p></div>`;
+}
+
 /* ---------- 結果畫面共用（Azure 與瀏覽器辨識）---------- */
 function prGaps(diff) { // 兩個配對字之間的「多說的字」和「漏掉的文稿字」湊成一組（said → want）
   const gaps = []; let g = null;
