@@ -274,10 +274,18 @@ function dnQbCopy(ws, mode, key) { // mode＝new｜update｜auto（尚未出題�
   auCopy(ps.length === 1 ? ps[0] : `以下共 ${ps.length} 份獨立的任務（各對應一個單字／片語）。請依序處理，每一份各自產生一個獨立的 JSON 檔案，檔名以各份「輸出格式」所寫為準，不要合併成同一個檔案。\n\n` + ps.map((t, i) => `==================== 第 ${i + 1}／${ps.length} 份 ====================\n` + t).join('\n\n'));
   dnToast(b.nb > 1 ? dnBatchMsg(b, pick.length) : `已複製 ${pick.length} 個字的${mode === 'update' ? '更新' : '出題'}提示詞，貼給 AI`);
 }
+/* 新單字來的字：新單字清單裡的字＋由新單字入庫的項目（m.nw，從清單移除後仍認得）。每次畫面重算，不放進 dnQbList 的快取。值＝加入時間，新的排前面 */
+function dnQbNwMap() {
+  const map = new Map(), put = (t, at) => { const k = dnKey(t); map.set(k, Math.max(map.get(k) || 0, +at || 0)); };
+  if (typeof nwList === 'function') nwList().forEach(n => put(n.text, n.created));
+  dnMarks().forEach(m => { if (m.nw) put(m.text, m.created); });
+  return map;
+}
+const dnQbGid = (w, nw) => nw.has(dnKey(w.text)) ? '@nw' : w.aid; // 分組：新單字獨立一組，不再混在 TSL 字庫／文章裡
 const dnQbFind = el => dnQbList().find(w => w.aid === el.dataset.q && dnKey(w.text) === dnKey(el.dataset.t));
 function dnQbOne(el, mode) { const w = dnQbFind(el); if (w) dnQbCopy([w], mode); }
 function dnQbView(el) { const w = dnQbFind(el); if (w) dnOpenExtra(w.aid, w.text); }
-function dnQbGrp(q) { dnQbCopy(dnQbList().filter(w => w.aid === q), 'auto', 'g:' + q); }
+function dnQbGrp(q) { const nw = dnQbNwMap(); dnQbCopy(dnQbList().filter(w => dnQbGid(w, nw) === q), 'auto', 'g:' + q); }
 const dnQbL = w => (dnKey(w.text).replace(/[^a-z]/g, '')[0] || '#').toUpperCase();
 function dnQbLetCopy(L) { dnQbCopy(dnQbList().filter(w => dnQbL(w) === L), 'auto', 'l:' + L); }
 function dnQbTog(q) { DN.qb.open[q] = !DN.qb.open[q]; render(); }
@@ -288,9 +296,10 @@ function dnQbSec() {
   if (!dnQbOk()) return `<section class="${card} p-4 mb-4"><p class="text-sm text-amber-600 dark:text-amber-400">讀不到 quiz.js 的出題功能（qzCovPoints／qzWordBankPrompt），無法列出 AI 考題。</p></section>`;
   const ws = dnQbList(), hd = n => `<h3 class="font-bold text-sm">🎯 AI 考題維護 <span class="text-xs font-normal text-slate-400">${n} 字</span></h3>`;
   if (!ws.length) return `<section class="${card} p-4 mb-4">${hd(0)}<p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">✔ 所有有詳解的字，考點都已有 AI 題涵蓋。</p><div class="mt-3"><button onclick="dnQbRefresh()" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs">重新計算</button></div></section>`;
+  const nw = dnQbNwMap();
   const mb = (m, t) => `<button onclick="dnQbMode('${m}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.qb.mode === m ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
   const sub = w => `考點 ${w.n}・已涵蓋 ${w.cov}・尚未出題 ${w.unc}・AI 題 ${w.items}${w.legacy ? `・舊題無 cov ${w.legacy}` : ''}`;
-  const row = w => `<div class="py-2 flex items-start gap-2 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><b class="text-sm break-words">${esc(w.text)}</b><span class="${dnChip} ml-1.5">${DNT[w.type] || w.type}</span><p class="text-xs ${w.unc ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500'} mt-0.5 leading-relaxed">${esc(sub(w))}</p></div><button onclick="dnQbView(this)" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${dnSm} shrink-0" title="看詳解">📖</button><button onclick="dnQbOne(this,'new')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnPri : dnLine} !py-1 !px-2.5 text-xs shrink-0" title="只新增題目，不動舊題">出題</button><button onclick="dnQbOne(this,'update')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnLine : dnPri} !py-1 !px-2.5 text-xs shrink-0" title="增量更新：保留舊題、補 cov">更新</button></div>`;
+  const row = w => `<div class="py-2 flex items-start gap-2 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><b class="text-sm break-words">${esc(w.text)}</b><span class="${dnChip} ml-1.5">${DNT[w.type] || w.type}</span>${nw.has(dnKey(w.text)) ? `<span class="${dnChip} ml-1.5">🆕 ${esc(dnLabel(w.s))}</span>` : ''}<p class="text-xs ${w.unc ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500'} mt-0.5 leading-relaxed">${esc(sub(w))}</p></div><button onclick="dnQbView(this)" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${dnSm} shrink-0" title="看詳解">📖</button><button onclick="dnQbOne(this,'new')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnPri : dnLine} !py-1 !px-2.5 text-xs shrink-0" title="只新增題目，不動舊題">出題</button><button onclick="dnQbOne(this,'update')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnLine : dnPri} !py-1 !px-2.5 text-xs shrink-0" title="增量更新：保留舊題、補 cov">更新</button></div>`;
   let body = '';
   if (DN.qb.mode === 'abc') {
     const by = {}; ws.forEach(w => (by[dnQbL(w)] = by[dnQbL(w)] || []).push(w));
@@ -300,9 +309,10 @@ function dnQbSec() {
     if (l) body += `<div class="mt-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><b class="text-sm">${L}　<span class="text-xs font-normal text-slate-400">${l.length}</span></b><button onclick="dnQbLetCopy('${L}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">複製這個字母的提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${l.slice().sort((a, b) => dnKey(a.text).localeCompare(dnKey(b.text))).map(row).join('')}</div>`;
     else body += '<p class="text-xs text-slate-400 mt-3">點上面的字母，展開那個字母的字。</p>';
   } else {
-    const by = new Map(); ws.forEach(w => { if (!by.has(w.aid)) by.set(w.aid, []); by.get(w.aid).push(w); });
-    const gs = Array.from(by.entries()).sort((a, b) => { const A = dnArt(a[0]), B = dnArt(b[0]); return A && B ? (A.week - B.week) || (A.day - B.day) : 0; });
-    body = gs.map(([q, l]) => `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnQbTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${DN.qb.open[q] ? '▾' : '▸'} ${esc(dnArtLabel(q))} <span class="text-xs font-normal text-slate-400">${l.length}</span></button><button onclick="dnQbGrp('${q}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${DN.qb.open[q] ? `<div class="mt-1">${l.map(row).join('')}</div>` : ''}</div>`).join('');
+    const by = new Map(); ws.forEach(w => { const g = dnQbGid(w, nw); if (!by.has(g)) by.set(g, []); by.get(g).push(w); });
+    if (by.has('@nw')) by.get('@nw').sort((a, b) => nw.get(dnKey(b.text)) - nw.get(dnKey(a.text)));
+    const gs = Array.from(by.entries()).sort((a, b) => { const A = dnArt(a[0]), B = dnArt(b[0]); return (b[0] === '@nw') - (a[0] === '@nw') || (A && B ? (A.week - B.week) || (A.day - B.day) : 0); });
+    body = gs.map(([q, l]) => `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnQbTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${DN.qb.open[q] ? '▾' : '▸'} ${q === '@nw' ? '🆕 新單字' : esc(dnArtLabel(q))} <span class="text-xs font-normal text-slate-400">${l.length}</span></button><button onclick="dnQbGrp('${q}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${DN.qb.open[q] ? `<div class="mt-1">${l.map(row).join('')}</div>` : ''}</div>`).join('');
   }
   return `<section class="${card} p-4 mb-4">${hd(ws.length)}
     <p class="text-xs text-slate-500 mt-1 leading-relaxed">已有詳解、但考點還沒全部有 AI 題涵蓋（或有沒有 cov 的舊題）的字。「出題」＝只新增題目、不動舊題；「更新」＝詳解改過後增量更新（保留舊題、補 cov）。藍色那顆是建議的做法。整篇／整個字母的複製，會依各字的情況自動選出題或更新。AI 回傳 <code>w?d?_quiz.json</code> → json_merge.py 選「綜合測驗題」合併 → 重新整理。</p>
