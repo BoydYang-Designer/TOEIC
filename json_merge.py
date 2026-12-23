@@ -184,7 +184,7 @@ def audio_slot_report(old_v, new_v):
 # 所以 mp3 的位置編號（_cf1、_cf2…）不會位移；AI 根本碰不到既有項目。
 # collocation_add（網頁常用搭配的「＋ 搭配」）：{phrase, ipa（單字才要）, zh, example:{en,zh}}，同樣接在 collocations 最後面
 ADD_FIELDS = (('confusable_add', 'confusable'), ('similar_add', 'similar'), ('collocation_add', 'collocations'))
-ADD_ALLOWED = {'text', 'type', 'confusable_add', 'similar_add', 'collocation_add', 'nw_done', 'example_add', 'ex_done', 'cefr', 'level_set'}
+ADD_ALLOWED = {'text', 'type', 'confusable_add', 'similar_add', 'collocation_add', 'nw_done', 'example_add', 'ex_done', 'cefr', 'level_set', 'say_add'}
 # 單字等級（CEFR）：詞條頂層 cefr；延伸字用 level_set 指到 derived／family／confusable／similar／collocations 的某一項
 CEFR_VALUES = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
 PROPER_PK = ('place', 'person', 'company', 'other')   # 專有名詞（proper: true）的子類別：地名／人名／公司品牌機構／其他
@@ -197,8 +197,31 @@ def is_add_entry(v):
     """只追加格式：有 confusable_add／similar_add；或只有 text（＋type）＋nw_done（AI 找不到合適的字，只回報處理結果）。"""
     if not isinstance(v, dict):
         return False
-    return any(k in v for k, _ in ADD_FIELDS) or 'example_add' in v or 'level_set' in v \
+    return any(k in v for k, _ in ADD_FIELDS) or 'example_add' in v or 'level_set' in v or 'say_add' in v \
         or (('nw_done' in v or 'ex_done' in v) and set(v) <= {'text', 'type', 'nw_done', 'ex_done'})
+
+
+def _say_key(o):
+    t = o.get('say') if isinstance(o, dict) else ''
+    return re.sub(r'\s+', ' ', str(t or '').strip().lower())
+
+
+def _merge_says(old, new):
+    """網頁「＋」自訂發音：says:[{say,zh,ipa}]。以文字去重；同一句再合併時，用新的非空 zh／ipa 更新。"""
+    out, at = [], {}
+    for o in list(old or []) + list(new or []):
+        k = _say_key(o)
+        if not k:
+            continue
+        item = {x: y for x, y in o.items() if y not in ('', None)}
+        item['say'] = re.sub(r'\s+', ' ', o['say'].strip())
+        if k in at:
+            item['say'] = out[at[k]]['say']
+            out[at[k]].update(item)
+        else:
+            at[k] = len(out)
+            out.append(item)
+    return out
 
 
 def _add_key(o):
@@ -287,6 +310,8 @@ def apply_add_entry(old_v, nv):
             cur.append(copy.deepcopy(o))
             have.add(k)
         m[fld] = cur
+    if nv.get('say_add'):
+        m['says'] = _merge_says(m.get('says'), nv['say_add'])
     ea = nv.get('example_add')
     if isinstance(ea, list) and ea:
         apply_example_add(m, ea)
@@ -306,6 +331,8 @@ def add_applied(old_v, nv):
         have = {_add_key(o) for o in (old_v.get(fld) or [])}
         if any(_add_key(o) not in have for o in (nv.get(ak) or []) if _add_key(o) and _add_key(o) != Daily.xkey(old_v)):
             return False
+    if nv.get('say_add') and _merge_says(old_v.get('says'), nv['say_add']) != _merge_says(old_v.get('says'), []):
+        return False
     for a in nv.get('example_add') or []:
         if not example_add_applied(old_v, a):
             return False
@@ -529,6 +556,8 @@ def carry_extras(old_v, new_v):
     if old_ed:
         new_ids = {o.get('id') for o in (new_v.get('ex_done') or []) if isinstance(o, dict)}
         new_v['ex_done'] = [o for o in old_ed if o.get('id') not in new_ids] + [o for o in (new_v.get('ex_done') or []) if isinstance(o, dict)]
+    if old_v.get('says'):
+        new_v['says'] = _merge_says(old_v['says'], new_v.get('says'))
     return new_v, lost
 
 
@@ -1220,6 +1249,10 @@ class Daily(Profile):
                                 else:
                                     blk += ['     ＋ 新增的例句音檔（第 %s 筆）要錄音；既有的 %d 筆 mp3 編號不變' % (('%d' % (n0 + 1)) if len(ws) == 1 else ('%d–%d' % (n0 + 1, n0 + len(ws))), n0)]
                         blk += example_add_lines(ov, nv)
+                        before_say = _merge_says(ov.get('says'), [])
+                        for o in _merge_says(before_say, nv.get('say_add')):
+                            if o not in before_say:
+                                blk.append('   「%s」自訂發音「%s」%s %s → 音檔 audio/daily/words/%s.mp3' % (nv.get('text'), o['say'], o.get('ipa', ''), o.get('zh', ''), _slot_slug(o['say'])))
                         _lsl = level_set_lines(ov, nv)
                         if _lsl:
                             blk += ['   「%s」：' % nv.get('text')] + _lsl
@@ -1368,6 +1401,13 @@ class Daily(Profile):
                         wa.append(p + '（%s）kind 缺少或不合法（值：%s）' % (w, '／'.join(CF_KINDS)))
                 if ' ' not in w and not str(o.get('ipa') or '').strip():
                     wa.append(p + '（%s）是單字但缺 ipa' % w)
+        if 'say_add' in v:
+            lst = v['say_add']
+            if not isinstance(lst, list) or not all(_say_key(o) and re.search(r'[A-Za-z0-9]', o['say']) for o in lst):
+                er.append('「%s」say_add 必須是陣列，每一項要有英文的 say' % t)
+            else:
+                before = _merge_says((ov or {}).get('says'), [])
+                n_add += sum(1 for o in _merge_says(before, lst) if o not in before)
         if 'level_set' in v or 'cefr' in v:
             n_add += self.validate_level_set(v, t, ov, er, wa)
         if 'example_add' in v and v['example_add'] != []:   # 空陣列＝這次沒有要追加的例句（例如只新增搭配），不報錯

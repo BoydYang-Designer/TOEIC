@@ -2706,3 +2706,158 @@ function exSec() { // 掛在「入庫彙整」頁與「新單字」頁
   if (done.length) h += `<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-emerald-700 dark:text-emerald-400">✔ 已完成（已合併進 daily.json）${done.length} 筆</p><button onclick="exClearDone()" class="${btn} !py-1 !px-2.5 text-xs bg-emerald-600 text-white hover:bg-emerald-700">移除已完成</button></div>`;
   return h + '</section>';
 }
+
+/* ======================= ＋ 自訂發音（不用 AI） =======================
+   詳解頁標題的「＋」：輸入想念的文字 → 下載 JSON → json_merge.py 合併（say_add）→ extra_vocab 那一筆的 says:[{say}]。
+   音檔：audio/daily/words/{dnSlug(文字)}.mp3（共用發音庫，檔名只看文字，增減項目不會改名）。 */
+const SAY_KEY = 'toeicSayV1';
+let SAY_OPEN = '';
+const SAY_CLS = 'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-base mt-2';
+const sayList = () => { try { const a = JSON.parse(localStorage.getItem(SAY_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const saySave = a => { try { localStorage.setItem(SAY_KEY, JSON.stringify(a)); } catch (e) { dnToast('瀏覽器無法儲存，請先下載 JSON'); } };
+const sayClean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+const sayFile = s => dnSlug(s) + '.mp3';
+const sayVal = o => [dnNorm(o.say), sayClean(o.zh), sayClean(o.ipa)].join('|');
+function sayCtx() { // → { D, art, text, rows, pend }；沒有詳解＝null
+  const D = dnDetailData(); if (!D || !D.ex) return null;
+  const art = D.src || D.x, text = String(D.ex.text || D.ex.word || D.e.text);
+  const rows = new Map();
+  (Array.isArray(D.ex.says) ? D.ex.says : []).forEach(o => { if (o && o.say) rows.set(dnNorm(o.say), Object.assign({}, o)); });
+  const pend = sayList().filter(r => { if (dnNorm(r.text) !== dnNorm(text)) return false; const m = rows.get(dnNorm(r.say)); return !m || (r.zh && sayClean(r.zh) !== sayClean(m.zh)) || (r.ipa && sayClean(r.ipa) !== sayClean(m.ipa)); });
+  pend.forEach(r => { const k = dnNorm(r.say), o = Object.assign({}, rows.get(k), { say: r.say, id: r.id }); if (r.zh) o.zh = r.zh; if (r.ipa) o.ipa = r.ipa; rows.set(k, o); });
+  return { D, art, text, rows: [...rows.values()], pend };
+}
+/* ---------- 音標／中文草稿：只用詳解資料裡已有的內容，不用 AI；查不到就留空讓使用者自己填 ---------- */
+const SAY_FN = { the: 'ðə', a: 'ə', an: 'ən', and: 'ənd', to: 'tə', of: 'əv', very: 'ˈveri', she: 'ʃi', in: 'ɪn', on: 'ɑːn', for: 'fɔːr', by: 'baɪ', is: 'ɪz' };
+const SAY_POS = { to: 'v.', the: 'n.', a: 'n.', an: 'n.', very: 'adj.', she: 'v.' };
+function sayFind(w, pos) { // 這個拼法（可指定詞性）在詳解／核心單字裡的 { ipa, zh, pos, base }
+  const found = [];
+  for (const x of dnArts()) for (const e of [...(x.extra_vocab || []), ...(x.vocab || [])]) {
+    if (!e || typeof e !== 'object') continue;
+    const base = dnNorm(e.lemma || e.text || e.word);
+    for (const o of [...(e.pos_uses || []), e, ...(e.forms || [])]) {
+      if (!o || !o.ipa) continue;
+      const sp = dnNorm(o.w || (o === e ? (e.text || e.word) : base));
+      if (sp === w) found.push({ ipa: String(o.ipa).replace(/[\/\[\]]/g, ''), zh: o.zh || '', pos: o.pos || '', base });
+    }
+  }
+  return (pos && found.find(f => f.pos === pos)) || found[0] || null;
+}
+function sayDraft(say) {
+  const ws = dnNorm(say).match(/[a-z]+(?:['’-][a-z]+)*/g) || [], ipa = [], zh = new Map(), bases = new Set();
+  let ok = ws.length > 0;
+  ws.forEach((w, i) => {
+    if (SAY_FN[w]) { const vowel = /^[aeiou]/.test(ws[i + 1] || ''); ipa.push(w === 'the' && vowel ? 'ði' : w === 'to' && vowel ? 'tu' : SAY_FN[w]); return; }
+    const f = sayFind(w, SAY_POS[ws[i - 1]]);
+    if (!f) { ok = false; bases.add(w); return; }
+    ipa.push(f.ipa); bases.add(f.base); if (f.zh) zh.set(f.pos + ' ' + f.zh, 1);
+  });
+  return { ipa: ok ? '/' + ipa.join(' ') + '/' : '', zh: ok && bases.size === 1 ? [...zh.keys()].join('；') : '' }; // 中文只在「同一個字」的組合自動帶入，一般句子不猜
+}
+function sayRow(C, o) {
+  const f = sayFile(o.say), has = VW.files && VW.files.has(f), btn = `${dnSm} !px-2 !py-0.5`;
+  return `<div class="flex items-start gap-2 py-2 border-t border-slate-100 dark:border-slate-800"><button onclick="vplay('${idOf(C.art)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(o.say)}" data-zh="${esc(o.zh || '')}" data-ipa="${esc(o.ipa || '')}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button><div class="min-w-0 flex-1"><p class="text-sm font-semibold break-words">${esc(o.say)}</p>${o.ipa ? `<p class="text-sm text-slate-500 break-words">${esc(o.ipa)}</p>` : ''}${o.zh ? `<p class="text-sm break-words">${esc(o.zh)}</p>` : ''}<p class="text-[0.6875rem] text-slate-400 break-all">words/${esc(f)}　${has ? '✓ 已有音檔' : '尚無音檔'}${o.id ? '　⏳ 尚未合併' : ''}</p><div class="flex flex-wrap gap-2 mt-1"><button data-f="${esc(f)}" onclick="sayCopy(this.dataset.f)" class="${btn}">複製檔名</button><button data-s="${esc(o.say)}" onclick="sayEdit(this.dataset.s)" class="${btn}">編輯</button>${o.id ? `<button data-id="${esc(o.id)}" onclick="sayDel(this.dataset.id)" class="${btn}">刪除</button>` : ''}</div></div></div>`;
+}
+function sayBox(C) {
+  const el = document.createElement('section'); el.id = 'say-box'; el.className = card + ' p-4 md:p-5 mb-3';
+  const open = SAY_OPEN === dnNorm(C.text);
+  el.innerHTML = `<h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">自訂發音</h3>${C.rows.map(o => sayRow(C, o)).join('')}
+    ${open ? `<div class="mt-2"><input id="say-in" type="text" autocomplete="off" placeholder="例如 the transport and to transport" oninput="sayPreview(this.value)" onkeydown="if(event.key==='Enter')sayAdd()" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-base"><p id="say-fn" class="text-[0.6875rem] text-slate-400 mt-1 break-all"></p><button onclick="sayCopyInput()" class="${dnSm} mt-1 mr-2">複製檔名</button><input id="say-ipa" type="text" autocomplete="off" placeholder="音標（可留空）" oninput="this.dataset.typed=1" class="${SAY_CLS}"><input id="say-zh" type="text" autocomplete="off" placeholder="中文翻譯（可留空）" oninput="this.dataset.typed=1" class="${SAY_CLS}"><button onclick="sayAdd()" class="${dnSm} mt-2">儲存這組發音</button></div>` : ''}
+    ${sayOut(C).length ? `<button onclick="sayDownload()" class="${dnSm} mt-2">${sayOut(C).some(sayLack) ? `⬇ 下載給 AI 補齊（${sayOut(C).filter(sayLack).length} 組缺中文或音標）` : `⬇ 下載 JSON，可直接合併（${sayOut(C).length} 組）`}</button>` : ''}`;
+  return el;
+}
+function sayPreview(v) {
+  const p = document.getElementById('say-fn'), valid = /[A-Za-z0-9]/.test(v);
+  if (p) p.textContent = valid ? '檔名：audio/daily/words/' + sayFile(sayClean(v)) : '';
+  const d = valid ? sayDraft(v) : { ipa: '', zh: '' };
+  ['ipa', 'zh'].forEach(k => { const i = document.getElementById('say-' + k); if (i && !i.dataset.typed) i.value = d[k]; });
+}
+const sayCopy = f => { auCopy(f); dnToast('已複製 ' + f); };
+function sayCopyInput() {
+  const i = document.getElementById('say-in'), v = sayClean(i && i.value);
+  if (!/[A-Za-z0-9]/.test(v)) { dnToast('請先輸入要發音的英文'); return; }
+  sayCopy(sayFile(v));
+}
+function sayRedraw() { const b = document.getElementById('say-box'); if (b) b.remove(); sayInject(); }
+function sayToggle() {
+  const C = sayCtx(); if (!C) return;
+  SAY_OPEN = SAY_OPEN === dnNorm(C.text) ? '' : dnNorm(C.text);
+  sayRedraw();
+  const i = document.getElementById('say-in'); if (i) i.focus();
+}
+function sayEdit(say) {
+  const C = sayCtx(); if (!C) return;
+  const o = C.rows.find(r => dnNorm(r.say) === dnNorm(say)); if (!o) return;
+  SAY_OPEN = dnNorm(C.text); sayRedraw();
+  const i = document.getElementById('say-in'); if (!i) return;
+  i.value = o.say; i.readOnly = true; sayPreview(o.say); // 文字決定檔名，編輯時不可改
+  ['ipa', 'zh'].forEach(k => { const f = document.getElementById('say-' + k); if (o[k]) { f.value = o[k]; f.dataset.typed = 1; } });
+  document.getElementById('say-zh').focus();
+}
+function sayAdd() {
+  const C = sayCtx(), i = document.getElementById('say-in'); if (!C || !i) return;
+  const say = sayClean(i.value), zh = sayClean(document.getElementById('say-zh').value), bare = sayClean(document.getElementById('say-ipa').value).replace(/^\/+|\/+$/g, '');
+  if (!/[A-Za-z0-9]/.test(say)) { dnToast('請輸入要發音的英文'); return; }
+  if (!i.readOnly && C.rows.some(o => dnNorm(o.say) === dnNorm(say))) { dnToast('這組發音已經有了，請按「編輯」'); return; }
+  const a = sayList().filter(r => !(dnNorm(r.text) === dnNorm(C.text) && dnNorm(r.say) === dnNorm(say)));
+  a.push({ id: 's' + Date.now().toString(36), text: C.text, say, zh, ipa: bare ? '/' + bare + '/' : '', t: Date.now() }); saySave(a);
+  sayRedraw();
+}
+function sayDel(id) { saySave(sayList().filter(r => r.id !== id)); sayRedraw(); }
+const sayLack = o => !sayClean(o.zh) || !sayClean(o.ipa);
+const sayOut = C => C.rows.filter(o => o.id || sayLack(o)); // 要下載的：還沒合併的＋缺中文或音標的
+function sayDownload() {
+  const C = sayCtx(); if (!C) return;
+  const list = sayOut(C); if (!list.length) return;
+  if (isLib(C.art)) { dnToast('TSL 字庫的字沒有週次，這個合併方式不支援'); return; }
+  const { week, day } = C.art, n = list.filter(sayLack).length;
+  const file = `w${week}d${day}_extra_say-${dnSlug(C.text)}.json`;
+  const items = list.map(o => n ? { say: o.say, zh: o.zh || '', ipa: o.ipa || '' } : Object.assign({ say: o.say }, { zh: o.zh, ipa: o.ipa }));
+  const data = { week, day, extra_vocab: [{ text: C.text, say_add: items }] };
+  const prompt = n ? { _說明: [
+    '你是 TOEIC 英語教材編輯。請把下面 say_add 裡空白的 zh（中文翻譯）與 ipa（音標）填好，回傳可下載的純 JSON 檔案，檔名 ' + file + '。',
+    'zh：繁體中文，翻譯 say 這段文字本身；若是同一個字不同詞性的組合，依 say 裡的順序寫出各詞性的意思（例：名詞：運輸；動詞：運送）。',
+    'ipa：美式 IPA，整段前後用一組斜線包住、單字之間空一格；同字不同音要依詞性分開標（the record 與 to record 念法不同）；g 用 ɡ，短 e 寫 e。',
+    '只填空白欄位：say 一個字都不能改（音檔檔名依它產生），已有內容的 zh／ipa 原樣保留，不要增刪或調換項目。',
+    '回傳內容只留 week、day、extra_vocab（拿掉 _說明），不要包 markdown 程式碼框，也不要加其他欄位。'
+  ], _參考: { 單字: C.text, 中文: C.D.ex.zh || '', 文章: C.D.x.passage || '' } } : {};
+  const name = n ? file.replace('.json', '_給AI.json') : file;
+  dnDownload(name, JSON.stringify(Object.assign(prompt, data), null, 2), 'application/json');
+  dnToast(n ? `已下載 ${name}：請整個檔案交給 AI，合併它回傳的檔` : `已下載 ${name}：可直接合併`);
+}
+function sayInject() {
+  const main = document.getElementById('main'); if (!main) return;
+  const root = document.getElementById('detail-text');
+  if (typeof cur === 'undefined' || cur.view !== 'detail' || !root) return;
+  const C = sayCtx(), h2 = root.querySelector('header h2'); if (!C || !h2) return;
+  // 標題原本的「＋」換成這個功能
+  h2.querySelectorAll('button:not(.say-plus)').forEach(b => { if (/^[＋+]$/.test(b.textContent.trim())) b.remove(); });
+  if (!h2.querySelector('.say-plus')) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'say-plus text-slate-400 hover:text-indigo-600 text-xl align-middle ml-1';
+    b.textContent = '＋'; b.title = '新增自訂發音'; b.setAttribute('aria-label', '新增自訂發音'); b.onclick = sayToggle; h2.appendChild(b);
+  }
+  if (!root.querySelector('#say-box') && (C.rows.length || SAY_OPEN === dnNorm(C.text))) root.querySelector('header').after(sayBox(C));
+}
+(function () {
+  let q = 0;
+  const run = () => { q = 0; try { sayInject(); } catch (e) { console.error(e); } };
+  const start = () => { const m = document.getElementById('main'); if (!m) return; new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(m, { childList: true, subtree: true }); run(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* 不顯示「下面各詞性／意思的 🔊 念的是帶詞性的小片語…先用機器念。」
+   直接比對畫面文字再刪掉那一段，不管它拆成幾個標籤、有沒有換行。 */
+(function () {
+  const RE = /下面各詞性[\s\S]{0,200}?機器[念唸]。?/;
+  function strip() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const parts = []; let all = '', n;
+    while ((n = w.nextNode())) { parts.push({ n, at: all.length }); all += n.nodeValue; }
+    const m = RE.exec(all); if (!m) return;
+    const pos = i => { for (let k = parts.length - 1; k >= 0; k--) if (parts[k].at <= i) return [parts[k].n, i - parts[k].at]; };
+    const r = document.createRange(), a = pos(m.index), z = pos(m.index + m[0].length - 1);
+    r.setStart(a[0], a[1]); r.setEnd(z[0], z[1] + 1); r.deleteContents();
+  }
+  const start = () => { new MutationObserver(strip).observe(document.body, { childList: true, subtree: true, characterData: true }); strip(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

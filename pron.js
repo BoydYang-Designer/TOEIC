@@ -234,6 +234,7 @@ function prDetailKeys(x, v) {
   obj(e.derived).forEach(o => { if (o.w) add(o.w); });
   const cols = arr(e.collocations);
   cols.forEach(c => { add(typeof c === 'string' ? c : (c && (c.phrase || c.p)) || ''); });
+  obj(e.says).forEach(o => { if (o.say) add(o.say); }); // ＋ 自訂發音
   arr(e.paraphrase).forEach(o => { if (o && typeof o === 'object' && o.en) add(o.en); });
   arr(e.examples).forEach(o => add(typeof o === 'string' ? o : o && o.en));
   cols.forEach(c => { if (c && typeof c === 'object' && c.example && c.example.en) add(c.example.en); });

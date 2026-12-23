@@ -184,6 +184,7 @@ MAKE_POS = True               # 多詞性（pos_uses）：每個詞性的單字�
 MAKE_PHRASES = True           # 簡報常用句型（presentation_phrases[].phrase）整句 {句型slug}.mp3（放 vocab/，與網頁 speakPhrase 一致；省略號不念）
 MAKE_SENSE = True             # 多義（senses）：每個意思的單字發音 _sw{k}.mp3 ＋ 例句 _s{k}.mp3 ＋ 英文解說 _se{k}.mp3
 MAKE_HET = True               # 同字不同音（record 名詞／動詞念法不同）：pos_uses／senses／forms 裡同一個字有 2 種以上不同音標（只差字尾不算）時，每個項目另錄專屬音檔 _hp{k}／_hs{k}／_hf{k}.mp3（念「帶詞性的小片語」：the record／to record／very alternate；屈折形動詞第三人稱念 she records）；規則與網頁 hetero.js 一致
+MAKE_SAY = True               # 網頁「＋」自訂發音（says[].say）：共用發音庫 words/{文字slug}.mp3
 MAKE_EXTRA_EX = True          # 網頁「＋」追加的例句（各用法底下的 extra_examples）：_p{k}x{j}／_s{k}x{j}／_c{k}x{j}／_fx{k}x{j}／_mx{k}x{j}／_sx{k}x{j}.mp3
 PASSAGE_RATE = "-5%"          # 文章語速
 VOCAB_RATE = "-10%"           # 單字／句子語速（單字慢一點比較聽得清楚）
@@ -910,6 +911,7 @@ def collect_entries(root, items):
                                             en=str(v.get("en") or "").strip(), en2=str(v.get("en2") or "").strip(), key_words=v.get("key_words") or [], paraphrase=v.get("paraphrase") or [],
                                             pos_uses=v.get("pos_uses") or [], senses=v.get("senses") or [],
                                             lemma=str(v.get("lemma") or "").strip(),
+                                              says=v.get("says") or [],
                                             usage_ctx=[str(u.get("ctx") or "").strip() for u in (v.get("usages") or []) if isinstance(u, dict) and str(u.get("ctx") or "").strip()])
     for f in sorted(root.glob("daily-marks*.json")):
         try:
@@ -1149,7 +1151,7 @@ def plan_daily(root: Path):
             if r:
                 groups.append(dict(key=qid, kind="文章", total=1, voice=voice, jobs=[
                     dict(name=path.name, text=p, voice=voice, rate=PASSAGE_RATE, path=path, redo=(r == "redo"))]))
-    if MAKE_VOCAB or MAKE_CTX or MAKE_EXAMPLES or MAKE_COLLOC or MAKE_FORMS or MAKE_FAMILY or MAKE_DERIVED or MAKE_CONFUSABLE or MAKE_SIMILAR or MAKE_EN or MAKE_PARA or MAKE_KEYWORDS or MAKE_POS or MAKE_SENSE or MAKE_PHRASES or MAKE_EXTRA_EX or MAKE_HET:
+    if MAKE_VOCAB or MAKE_CTX or MAKE_EXAMPLES or MAKE_COLLOC or MAKE_FORMS or MAKE_FAMILY or MAKE_DERIVED or MAKE_CONFUSABLE or MAKE_SIMILAR or MAKE_EN or MAKE_PARA or MAKE_KEYWORDS or MAKE_POS or MAKE_SENSE or MAKE_PHRASES or MAKE_EXTRA_EX or MAKE_HET or MAKE_SAY:
         vdir = root / VOCAB_SUB
         wdir = root / WORDS_SUB
         seen = set()   # 這次已排進清單的檔（共用單字檔、vocab/ 檔），同一個檔不重複排
@@ -1162,6 +1164,11 @@ def plan_daily(root: Path):
             want = []
             if MAKE_VOCAB:
                 want.append((f"{base}.mp3" if e["type"] == "sentence" else shared(e["text"]), speak_text(e["text"])))
+            if MAKE_SAY:
+                for o in e.get("says") or []:
+                    say = o.get("say") if isinstance(o, dict) else None
+                    if isinstance(say, str) and say.strip():
+                        want.append((shared(say), speak_text(say)))
             if MAKE_VOCAB and e.get("lemma") and norm(e["lemma"]) != norm(e["text"]):
                 want.append((shared(e["lemma"]), speak_text(e["lemma"])))  # 原形的發音
             if MAKE_CTX and e["type"] != "sentence" and e["ctx"]:
