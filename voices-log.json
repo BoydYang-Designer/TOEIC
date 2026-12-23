@@ -57592,6 +57592,24 @@
    "engine": "azure",
    "date": "2026-11-25 16:49"
   },
+  "audio/daily/vocab/contour_pe1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:43",
+   "text": "the outer line that shows the shape of something",
+   "size": 26496
+  },
+  "audio/daily/vocab/contour_pe2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "to fit or show the outer shape of something",
+   "size": 24960
+  },
   "audio/daily/vocab/contour_s1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -83621,6 +83639,24 @@
    "engine": "azure",
    "date": "2026-11-25 14:16"
   },
+  "audio/daily/vocab/dwelling_pe1.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "to think or talk about something for too long, or to live in a place",
+   "size": 38784
+  },
+  "audio/daily/vocab/dwelling_pe2.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "a house or apartment where someone lives",
+   "size": 26880
+  },
   "audio/daily/vocab/dwelling_sx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -99804,6 +99840,42 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-29 16:59"
+  },
+  "audio/daily/vocab/fast_pe1.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "moving or happening with high speed",
+   "size": 21696
+  },
+  "audio/daily/vocab/fast_pe2.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "in a quick way, or in a short time",
+   "size": 21888
+  },
+  "audio/daily/vocab/fast_pe3.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "to eat no food for a period of time",
+   "size": 23232
+  },
+  "audio/daily/vocab/fast_pe4.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "a period of time when a person eats no food",
+   "size": 27072
   },
   "audio/daily/vocab/fast_s1.mp3": {
    "voice": "af_heart",
@@ -147914,6 +147986,24 @@
    "engine": "azure",
    "date": "2026-11-25 16:49"
   },
+  "audio/daily/vocab/minimalist_pe1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "very simple, with only the things that are needed",
+   "size": 27072
+  },
+  "audio/daily/vocab/minimalist_pe2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "a person who likes to live or work with very few things",
+   "size": 31104
+  },
   "audio/daily/vocab/minimum_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -156320,6 +156410,15 @@
    "engine": "azure",
    "date": "2026-11-17 14:58"
   },
+  "audio/daily/vocab/one-thing-led-to-another_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "Customers called one after another when the system went down.",
+   "size": 34560
+  },
   "audio/daily/vocab/one-thing-led-to-another_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -164200,6 +164299,15 @@
    "engine": "azure",
    "date": "2026-11-17 14:53"
   },
+  "audio/daily/vocab/patronize_cf2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "Some shoppers decided to boycott the store after the price increase.",
+   "size": 35328
+  },
   "audio/daily/vocab/patronize_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -169170,6 +169278,24 @@
    "engine": "azure",
    "date": "2026-11-25 15:18"
   },
+  "audio/daily/vocab/plateau_pe1.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "a time when something stops growing and stays at the same level",
+   "size": 25728
+  },
+  "audio/daily/vocab/plateau_pe2.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "to stop growing and stay at the same level",
+   "size": 24192
+  },
   "audio/daily/vocab/plateau_s1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -172920,6 +173046,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-25 14:16"
+  },
+  "audio/daily/vocab/pragmatic_cf3.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "His idealistic plan sounds great, but we cannot afford it.",
+   "size": 38208
   },
   "audio/daily/vocab/pragmatic_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -189940,6 +190075,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-15 11:39"
+  },
+  "audio/daily/vocab/register_c4.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "Please send the signed contract to our office by registered mail.",
+   "size": 33792
   },
   "audio/daily/vocab/register_cf1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -248912,6 +249056,15 @@
    "engine": "azure",
    "date": "2026-11-25 14:16"
   },
+  "audio/daily/vocab/vulnerable_cf2.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "The new system keeps our customer data secure from online attacks.",
+   "size": 38592
+  },
   "audio/daily/vocab/vulnerable_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -270828,6 +270981,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-09 11:47"
+  },
+  "audio/daily/words/boycott.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "boycott",
+   "size": 16320
   },
   "audio/daily/words/bracket.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -305931,6 +306093,15 @@
    "engine": "azure",
    "date": "2026-10-29 13:56"
   },
+  "audio/daily/words/idealistic.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "idealistic",
+   "size": 12864
+  },
   "audio/daily/words/ideally-located.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -336752,6 +336923,15 @@
    "engine": "azure",
    "date": "2026-11-09 11:12"
   },
+  "audio/daily/words/registered-mail.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 16:44",
+   "text": "registered mail",
+   "size": 17664
+  },
   "audio/daily/words/registered.mp3": {
    "voice": "af_kore",
    "want": "af_jessica",
@@ -336773,14 +336953,11 @@
    "size": 13824
   },
   "audio/daily/words/registers.mp3": {
-   "voice": "am_eric",
-   "want": "am_echo",
-   "mark": 1798009774515,
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-23 15:21",
    "text": "registers",
-   "size": 9024
+   "size": 34073,
+   "engine": "manual",
+   "mark": 1798009774515,
+   "date": "2026-12-23 16:38"
   },
   "audio/daily/words/registration-fee.mp3": {
    "voice": "af_heart",
