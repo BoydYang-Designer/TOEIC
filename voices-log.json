@@ -171763,6 +171763,24 @@
    "engine": "azure",
    "date": "2026-11-17 14:00"
   },
+  "audio/daily/vocab/portions_pe1.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 15:55",
+   "text": "an amount of food for one person, or one part of something",
+   "size": 35904
+  },
+  "audio/daily/vocab/portions_pe2.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-23 15:55",
+   "text": "to divide food or material into smaller amounts",
+   "size": 30720
+  },
   "audio/daily/vocab/portions_s1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
