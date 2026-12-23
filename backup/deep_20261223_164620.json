@@ -1471,6 +1471,83 @@
       ]
     },
     {
+      "id": "dpmxzvyi8ccj82",
+      "word": "register",
+      "type": "compare",
+      "words": [
+        "register",
+        "registration"
+      ],
+      "quote": "",
+      "q": "register/registration  都是名詞如何分使用差異",
+      "text": "兩個字都能當 n.，但多半這樣分：register 是「記錄用的東西」（簿冊、名單，或機器），registration 是「登記、註冊這個動作或手續」。另外提醒：register 更常當 v.（register for a course），不只是 n.。\n\n一、先看總表\n\n- register：n. 登記簿、名冊；收銀機（cash register）。也常當 v. 登記、報名。畫面：櫃台上一本讓人簽名的本子。\nPlease sign the hotel register when you arrive.（抵達時請在飯店的登記簿上簽名。）\n\n- registration：n. 登記、註冊、報名（的手續）。畫面：填表、繳費、完成報名的整個流程。\nOnline registration for the workshop closes this Friday.（研習會的線上報名本週五截止。）\n\n二、判斷方法\n\n1. 指「看得到、摸得到的簿子或機器」：多半用 register。可以說 sign it、check it、open it。\n2. 指「辦理手續」：用 registration。可以換成 signing up 時，就是它。\n3. 後面接 form、fee、desk、deadline 這類字：用 registration。\n4. 可數性：register 是可數（a register）；registration 指手續時多半不可數，指一筆一筆的報名紀錄時可數（500 registrations）。\n\n三、常考搭配\n\n- register：sign the register（在登記簿簽名）、cash register（收銀機）、a register of members（會員名冊）、keep a register（保存紀錄簿）\n- registration：registration form（報名表）、registration fee（報名費）、registration desk（報到櫃台）、complete your registration（完成註冊）\n\n四、最容易混的地方\n\n- 要說「完成報名」，用 complete your registration，不說 complete your register。\n- 「報名表」是 registration form，不是 register form。\n- cash register 是固定說法，指收銀機，和報名無關。\nThe clerk counted the money in the cash register.（店員清點了收銀機裡的錢。）\n\n五、練習\n\n選出最適合空格的答案。",
+      "examples": [
+        {
+          "en": "Please sign the hotel register when you arrive.",
+          "zh": "抵達時請在飯店的登記簿上簽名。"
+        },
+        {
+          "en": "Online registration for the workshop closes this Friday.",
+          "zh": "研習會的線上報名本週五截止。"
+        },
+        {
+          "en": "The clerk counted the money in the cash register.",
+          "zh": "店員清點了收銀機裡的錢。"
+        },
+        {
+          "en": "Please complete your register by next Monday morning.",
+          "zh": "請在下週一早上前完成註冊。（應用 registration）",
+          "ok": false
+        }
+      ],
+      "quiz": [
+        {
+          "q": "The ____ fee for the conference includes lunch and materials.",
+          "options": [
+            "registration",
+            "register",
+            "registered",
+            "registering"
+          ],
+          "answer": 0,
+          "why": "「報名費」是固定搭配 registration fee。"
+        },
+        {
+          "q": "All visitors must sign the ____ at the front desk.",
+          "options": [
+            "registration",
+            "register",
+            "registering",
+            "registered"
+          ],
+          "answer": 1,
+          "why": "可以簽名的簿子是 register。"
+        },
+        {
+          "q": "Please complete your ____ before the training course begins.",
+          "options": [
+            "register",
+            "registered",
+            "registration",
+            "registers"
+          ],
+          "answer": 2,
+          "why": "指完成報名手續，用 registration。"
+        },
+        {
+          "q": "There was not enough change in the cash ____ this morning.",
+          "options": [
+            "registration",
+            "registering",
+            "registered",
+            "register"
+          ],
+          "answer": 3,
+          "why": "cash register 是「收銀機」。"
+        }
+      ]
+    },
+    {
       "id": "dpmxyg0qz6kk58",
       "type": "grammar",
       "words": [
