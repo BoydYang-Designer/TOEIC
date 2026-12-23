@@ -12,7 +12,7 @@
 const PW_CTL = (typeof skCtl !== 'undefined' && skCtl) || 'rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-sm cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800';
 const pwSeg = on => (typeof skSeg === 'function') ? skSeg(on) : 'rounded-lg px-3 py-1.5 text-sm cursor-pointer border ' + (on ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 dark:border-slate-600');
 const PW_KEY = 'toeicPronWeakV1', PW_WEAK = 80, PW_OK = 90, PW_STREAK = 3;
-const PW = { tab: 'word', q: [], qi: -1 };
+const PW = { main: 'rec', tab: 'word', q: [], qi: -1, blobs: new Map(), show: 20 };
 let PW_L = null;
 const pwList = () => { if (PW_L) return PW_L; try { PW_L = JSON.parse(localStorage.getItem(PW_KEY) || '[]'); } catch (e) { PW_L = []; } if (!Array.isArray(PW_L)) PW_L = []; return PW_L; };
 const pwSave = () => { try { localStorage.setItem(PW_KEY, JSON.stringify(pwList())); } catch (e) {} };
@@ -108,9 +108,46 @@ function pwOpen() {
   try { if (document.getElementById('pron-ov')) prClose(); } catch (e) {}
   let ov = document.getElementById('pw-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'pw-ov'; document.body.appendChild(ov); }
+  PW.show = 20;
   pwRender();
+  if (typeof prDirLoad === 'function') prDirLoad().then(pwRender); // 電腦：先讀出已選過的資料夾
 }
-function pwClose() { const ov = document.getElementById('pw-ov'); if (ov) ov.remove(); }
+function pwClose() { try { prMineStop(); } catch (e) {} const ov = document.getElementById('pw-ov'); if (ov) ov.remove(); }
+function pwMain(m) { try { prMineStop(); } catch (e) {} PW.main = m; pwRender(); }
+
+/* ---------- 我的錄音檔（資料與存取都在 pron.js）---------- */
+function pwLoadBlobs(list) { // 聲音先讀好：iPhone 要在點擊當下就能播
+  const need = list.filter(o => !PW.blobs.has(o.id));
+  if (!need.length) return;
+  need.forEach(o => PW.blobs.set(o.id, undefined)); // undefined＝讀取中
+  Promise.all(need.map(async o => { try { PW.blobs.set(o.id, await prAudioOf(o)); } catch (e) { PW.blobs.set(o.id, null); } })).then(pwRender);
+}
+function pwPlayRec(id) {
+  if (prPlaying()) { const same = PR.playId === id; prMineStop(); pwRender(); if (same) return; try { dnToast('已停止，請再按一次播放'); } catch (e) {} return; }
+  const b = PW.blobs.get(id);
+  if (!b) { if (b === null) { PW.blobs.delete(id); pwRender(); } try { dnToast(b === null ? '讀不到檔案：電腦 push 後等幾分鐘再試' : '讀取中，請稍候'); } catch (e) {} return; }
+  prPlayBlob(b, id); pwRender();
+}
+function pwMore() { PW.show += 20; pwRender(); }
+function pwRecRow(o) {
+  const d = new Date(o.c), p = n => String(n).padStart(2, '0'), id = pwEsc(o.id), btn = `${PW_CTL} !px-2.5 !py-1 text-xs`;
+  const on = prPlaying() && PR.playId === o.id, b = PW.blobs.get(o.id);
+  const score = o.pct != null ? `<span style="font-weight:700;color:${pwCol(o.pct)}">${o.pct} 分</span>` : '<span class="text-xs text-slate-400">沒有分數</span>';
+  return `<div style="border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 10px;margin-bottom:8px"><p class="${prWc(o.text) > 3 ? 'leading-relaxed' : 'text-base font-bold'} break-words">${pwEsc(o.text)}</p><div class="flex flex-wrap items-center gap-2 mt-1.5">${score}<span class="text-xs text-slate-500">${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())} ${o.file ? '☁' : '📱本機'}</span><span class="ml-auto flex items-center gap-1.5"><button onclick="pwPlayRec('${id}')" class="${btn}">${on ? '⏹ 停止' : b === undefined ? '⏳' : '▶ 播放'}</button><button onclick="pwPrac(this.dataset.t)" data-t="${pwEsc(o.text)}" class="${btn}">🎯 練習</button><button onclick="prDlRec('${id}')" class="${btn}" aria-label="下載">⬇</button><button onclick="prDelRec('${id}')" class="${btn}" style="color:#e11d48;font-weight:700">刪除</button></span></div></div>`;
+}
+function pwRecBody() {
+  const L = prRecAll(), shown = L.slice(0, PW.show);
+  pwLoadBlobs(shown);
+  let tools = '';
+  if (prCanDir()) {
+    const nw = prLsGet(PR_LOC).length, nd = prLsGet(PR_IDX).filter(o => o.del && !o.p).length;
+    if (nw) tools += `<button onclick="prWriteAll().then(pwRender)" class="${PW_CTL}">📁 寫入資料夾（${nw}）</button>`;
+    if (nd) tools += `<button onclick="prPurge().then(pwRender)" class="${PW_CTL}">🧹 清除已刪除的檔案（${nd}）</button>`;
+  }
+  return (tools ? `<div class="flex flex-wrap gap-2 mb-3">${tools}</div>` : '') +
+    (L.length ? `<p class="text-xs text-slate-500 mb-2">共 ${L.length} 筆，新的在前面。</p>` + shown.map(pwRecRow).join('') : '<p class="text-sm text-slate-500 text-center py-10">還沒有錄音。在發音練習視窗按「💾 存檔」，就會出現在這裡。</p>') +
+    (L.length > shown.length ? `<div class="text-center"><button onclick="pwMore()" class="${PW_CTL}">顯示更多</button></div>` : '');
+}
 const pwDots = r => (r.recent || []).map(s => `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${pwCol(s)}" title="${Math.round(s)} 分"></span>`).join(' ');
 const pwErr = r => Object.keys(r.err || {}).map(k => `<span style="font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid #94a3b8;color:#64748b">${k === 'Mispronunciation' ? '念錯' : k === 'Omission' ? '漏念' : pwEsc(k)} ${r.err[k]}</span>`).join(' ');
 function pwWordRow(r) {
@@ -134,13 +171,19 @@ function pwRender() {
   else if (tab === 'phone') body = (P.length ? '<p class="text-xs text-slate-500 mb-2">把所有弱字拆成音素彙整（樣本 ≥ 3 次才列），由最弱的音開始。點單字直接練習。</p>' + P.map(pwPhoneRow).join('') : '<p class="text-sm text-slate-500 text-center py-10">音素樣本還不夠（同一個音至少要出現 3 次）。多練習幾個字後就會出現。</p>');
   else if (tab === 'sent') body = S.length ? S.map(pwSentRow).join('') : '<p class="text-sm text-slate-500 text-center py-10">還沒有弱句。</p>';
   else body = D.length ? '<p class="text-xs text-slate-500 mb-2">最近連續 ' + PW_STREAK + ' 次 ≥ ' + PW_OK + ' 分。之後又掉下去會自動回到弱點清單。</p>' + D.map(r => r.kind === 'word' ? pwWordRow(r) : pwSentRow(r)).join('') : '<p class="text-sm text-slate-500 text-center py-10">還沒有已克服的項目。</p>';
-  ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)pwClose()"><div class="w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
-    <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">📉 發音弱點</h3><button onclick="pwClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
+  const weak = `
     <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="pwQStart()" ${W.length ? '' : 'disabled'} class="${PW_CTL} ${W.length ? '' : 'opacity-40'}">🎯 連續練習最弱 5 個</button><button onclick="pwExport()" class="${PW_CTL}">匯出 JSON</button></div>
     <div class="flex flex-wrap gap-2 mb-3">${tb('word', '弱字', W.length)}${tb('phone', '弱音', P.length)}${tb('sent', '弱句', S.length)}${tb('done', '已克服', D.length)}</div>
     ${body}
-    <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">只記錄 Azure 評分的結果（單字 &lt; ${PW_WEAK} 分或念錯／漏念開始記；連續 ${PW_STREAK} 次 ≥ ${PW_OK} 分算已克服）。紀錄會跨裝置同步。<button onclick="pwClearAll()" class="underline ml-1">清空</button></p>
+    <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">只記錄 Azure 評分的結果（單字 &lt; ${PW_WEAK} 分或念錯／漏念開始記；連續 ${PW_STREAK} 次 ≥ ${PW_OK} 分算已克服）。紀錄會跨裝置同步。<button onclick="pwClearAll()" class="underline ml-1">清空</button></p>`;
+  const mt = (k, n) => `<button onclick="pwMain('${k}')" class="${pwSeg(PW.main === k)} !py-1.5 flex-1">${n}</button>`;
+  const sc = ov.querySelector('[data-pw-scroll]'), top = sc ? sc.scrollTop : 0;
+  ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)pwClose()"><div data-pw-scroll class="w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
+    <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 我的錄音</h3><button onclick="pwClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
+    <div class="flex gap-2 mb-3">${mt('rec', '我的錄音檔')}${mt('weak', '發音弱點')}</div>
+    ${PW.main === 'rec' ? pwRecBody() : weak}
   </div></div>`;
+  ov.querySelector('[data-pw-scroll]').scrollTop = top;
 }
 
 /* 側欄入口已移到 daily.js 的 pwSideBtn()（放在「單字練習」上方） */

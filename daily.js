@@ -2284,7 +2284,7 @@ function openVocabByHash() {
    去：goPractice() 把「現在的畫面」（SEC、cur＝哪一篇／哪一頁／詳解／返回堆疊，加上捲動位置）存進 sessionStorage 'dailyReturn'（只在這個分頁有效），再跳到 practice.html。
    回：practice.html 頂端的「← 返回 Daily」連到 daily.html#back；瀏覽器的「上一頁」（back_forward）也會還原。boot() 開頭用 prPick() 決定要不要還原。
    從別的頁面重新進來 daily（沒有 hash、一般導覽）就把舊記錄清掉，避免之後莫名跳回很久以前的位置。 */
-function pwSideBtn() { return `<button id="pw-side" type="button" onclick="pwOpen()" class="${btn} w-full border border-slate-300 dark:border-slate-700">📉 發音弱點</button>`; }
+function pwSideBtn() { return `<button id="pw-side" type="button" onclick="pwOpen()" class="${btn} w-full border border-slate-300 dark:border-slate-700">🎙 我的錄音</button>`; }
 function prBtn() { return `<button onclick="goPractice()" class="${btn} w-full mt-2 border border-slate-300 dark:border-slate-700">🧠 單字練習 →</button>`; }
 function goPractice() {
   try { spStop(); skStopAll(); } catch (e) {}
