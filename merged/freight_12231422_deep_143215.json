@@ -1,0 +1,94 @@
+{
+ "items": [
+  {
+   "id": "dpmxzqx8m8xdpy",
+   "word": "freight",
+   "type": "compare",
+   "words": [
+    "freight",
+    "cargo",
+    "shipment",
+    "shipping"
+   ],
+   "quote": "",
+   "q": "freight、cargo、shipment、shipping 怎麼分？shipping cost、freight cost、freight charge，以及 sea freight、sea shipping 又有什麼差別？",
+   "replaces": [],
+   "text": "這四個字多半這樣分：freight 講「貨運這門生意和它的費用」，cargo 講「船或飛機上載的貨」，shipment 講「某一批貨」，shipping 講「寄送這件事和運費」。意思常有重疊，下面是常見傾向，不是絕對規則。\n\n一、先看總表\n\n- freight：n. 貨物、貨運、運費。畫面：貨櫃列車和物流公司的報價單。\nWe usually send heavy machines by sea freight.（我們通常用海運寄送重型機器。）\n\n- cargo：n. 船、飛機等載運的貨物。畫面：貨艙裡堆滿箱子。\nWorkers are loading the cargo onto the plane now.（工人正在把貨物裝上飛機。）\n\n- shipment：n. 一批貨、一次出貨。畫面：一組有追蹤編號的包裹。\nYour shipment of printers will arrive on Friday.（你的那批印表機會在星期五送達。）\n\n- shipping：n. 運送、運費。畫面：網購結帳頁上的寄送欄位。\nThe store offers free shipping on all online orders.（這家店所有網路訂單都免運費。）\n\n二、判斷方法\n\n1. 空格前有 a、數字，或字尾可加 s 來算「幾批」：多半選 shipment。freight 和 shipping 通常不可數。\n2. 提到船艙、飛機、裝卸：多半選 cargo，freight 有時也可以。\n3. 提到網購、顧客、寄件地址、免運：多半選 shipping。\n4. 提到物流公司、大宗運輸、air 或 sea 的運輸方式：多半選 freight。\n\n三、常考搭配\n\n- freight：freight charge（貨運費用）、freight company（貨運公司）、air freight（空運）、sea freight（海運）\n- cargo：cargo ship（貨船）、cargo plane（貨機）、unload cargo（卸貨）\n- shipment：a shipment of goods（一批貨物）、track a shipment（追蹤貨件）、delayed shipment（延誤的貨件）\n- shipping：free shipping（免運費）、shipping address（收件地址）、shipping cost（運費）\n\n四、最容易混的地方\n\n三種「運費」的說法：\n\n- shipping cost：寄送要花的錢，範圍最廣，包裹和公司出貨都常用。\n- freight cost：運貨的成本，多指公司大量運貨的支出，常見於預算和物流分析。\n- freight charge：運送業者收取的費用，常是報價單或帳單上的一個項目。\n\ncost 偏向「花了多少」，charge 偏向「對方收多少」，但實際上常可互通。\n\n海運的說法：\n\n- sea freight：物流上的固定說法，常和 air freight 對比。\n- sea shipping：也看得懂、有人用，但較少當固定術語。\n- ship by sea：當 v. 使用，表示「走海運寄送」，日常很常見。\n\n注意 shipping 不一定是走船，卡車或飛機寄送也可以用。\n\n五、練習\n\n依照句中的線索，選出最適合的字。",
+   "examples": [
+    {
+     "en": "We usually send heavy machines by sea freight.",
+     "zh": "我們通常用海運寄送重型機器。"
+    },
+    {
+     "en": "Workers are loading the cargo onto the plane now.",
+     "zh": "工人正在把貨物裝上飛機。"
+    },
+    {
+     "en": "Your shipment of printers will arrive on Friday.",
+     "zh": "你的那批印表機會在星期五送達。"
+    },
+    {
+     "en": "The store offers free shipping on all online orders.",
+     "zh": "這家店所有網路訂單都免運費。"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "This morning, we received a ____ of office chairs from our supplier.",
+     "options": [
+      "freight",
+      "shipment",
+      "shipping",
+      "shipper"
+     ],
+     "answer": 1,
+     "why": "a ____ of 指「一批」，用可數的 shipment；freight、shipping 通常不加 a，shipper 是託運人。"
+    },
+    {
+     "q": "The online store offers free ____ on orders over $50.",
+     "options": [
+      "shipping",
+      "shipment",
+      "cargo",
+      "shipper"
+     ],
+     "answer": 0,
+     "why": "網購「免運費」是 free shipping；其他字不表示寄送費用。"
+    },
+    {
+     "q": "Workers began unloading the ____ from the bottom of the ship.",
+     "options": [
+      "shipping",
+      "shipper",
+      "cargo",
+      "charge"
+     ],
+     "answer": 2,
+     "why": "從船上卸下的貨物是 cargo；shipping 是運送這件事，shipper 是人或公司，charge 是費用。"
+    },
+    {
+     "q": "The three ____ will arrive at our warehouse on different days.",
+     "options": [
+      "freight",
+      "freights",
+      "shippings",
+      "shipments"
+     ],
+     "answer": 3,
+     "why": "three 後面要接可數複數 shipments；freight、shipping 通常不可數。"
+    },
+    {
+     "q": "The invoice shows a separate ____ charge for moving the machines by truck.",
+     "options": [
+      "fright",
+      "freight",
+      "flight",
+      "shipper"
+     ],
+     "answer": 1,
+     "why": "帳單上的貨運費用是 freight charge，選項若有 shipping 也可以（shipping charge）。若把 charge 一起換掉，freight cost 或 shipping cost 也通順，但空格只填一字時不能選它們，否則會多出 charge。fright 是驚嚇，flight 是班機，shipper 是託運人。"
+    }
+   ]
+  }
+ ]
+}

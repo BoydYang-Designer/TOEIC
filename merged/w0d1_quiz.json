@@ -1,0 +1,519 @@
+{
+  "a": "w0d1",
+  "quiz_items": [
+    {
+      "id": "w0d1-freight-p-1",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The spare parts are needed urgently, so we will send them by ______ freight.",
+      "opts": [
+        "air",
+        "sky",
+        "fly",
+        "wind"
+      ],
+      "ans": 0,
+      "why": "「空運」固定說 air freight；sky、fly、wind 都不能和 freight 組成這個意思。",
+      "cov": [
+        "col:air freight"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-2",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The steel is very heavy, so we will move it overseas by ______ freight.",
+      "opts": [
+        "seaside",
+        "sea",
+        "beach",
+        "wave"
+      ],
+      "ans": 1,
+      "why": "「海運」是 sea freight；seaside（海邊）、beach（海灘）、wave（波浪）都不是運輸方式。",
+      "cov": [
+        "col:sea freight"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-3",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The price in this quotation does not include freight ______.",
+      "opts": [
+        "fares",
+        "tickets",
+        "charges",
+        "salaries"
+      ],
+      "ans": 2,
+      "why": "「貨運費用」是 freight charges；fare 是乘客的車資，ticket 是票，salary 是薪水。",
+      "cov": [
+        "col:freight charges"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-4",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Our freight ______ booked space on a ship and prepared the customs documents.",
+      "opts": [
+        "spectator",
+        "tenant",
+        "pedestrian",
+        "forwarder"
+      ],
+      "ans": 3,
+      "why": "freight forwarder 是「貨運承攬業者」；spectator（觀眾）、tenant（房客）、pedestrian（行人）無法構成此詞。",
+      "cov": [
+        "col:freight forwarder"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-5",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Because fuel costs more now, the freight ______ per container has gone up.",
+      "opts": [
+        "rate",
+        "ratio",
+        "speed",
+        "score"
+      ],
+      "ans": 0,
+      "why": "「運費費率」是 freight rate；ratio 是比例，speed 是速度，score 是分數。",
+      "cov": [
+        "col:freight rate"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-6",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The goods were sent freight ______, so the buyer owed the carrier nothing on arrival.",
+      "opts": [
+        "preview",
+        "prepaid",
+        "prevented",
+        "predicted"
+      ],
+      "ans": 1,
+      "why": "freight prepaid 表示「運費預付」，所以收貨時不用付錢；其他三字與付款無關。",
+      "cov": [
+        "col:freight prepaid"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-7",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "A long freight ______ carrying coal passed through the station at noon.",
+      "opts": [
+        "flight",
+        "voyage",
+        "train",
+        "route"
+      ],
+      "ans": 2,
+      "why": "經過車站的是 freight train（貨運列車）；flight 是班機，voyage 是航行，route 是路線。",
+      "cov": [
+        "col:freight train"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-8",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "These crates are too heavy to carry upstairs, so please use the freight ______.",
+      "opts": [
+        "ladder",
+        "corridor",
+        "balcony",
+        "elevator"
+      ],
+      "ans": 3,
+      "why": "freight elevator 是「貨梯」；ladder（梯子）、corridor（走廊）、balcony（陽台）不和 freight 搭配。",
+      "cov": [
+        "col:freight elevator"
+      ]
+    },
+    {
+      "id": "w0d1-freight-p-9",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Under the contract, the buyer must ______ the freight from the port to the factory.",
+      "opts": [
+        "pay",
+        "cost",
+        "spend",
+        "expend"
+      ],
+      "ans": 0,
+      "why": "「付運費」是 pay the freight；cost 的主詞通常是花錢的項目，spend、expend 不以 freight 為這樣的受詞。",
+      "cov": [
+        "col:pay the freight"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-1",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "We have to pay extra for ______ because the machine is very heavy.",
+      "opts": [
+        "fright",
+        "freight",
+        "frighten",
+        "frightful"
+      ],
+      "ans": 1,
+      "why": "這裡指「運費」，要用 freight；fright 是驚嚇，frighten 是使害怕，frightful 是可怕的。",
+      "cov": [
+        "cf:fright"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-2",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The workers are loading the ______ onto a ship that is going to Hamburg.",
+      "opts": [
+        "freighter",
+        "fright",
+        "freight",
+        "fare"
+      ],
+      "ans": 2,
+      "why": "被裝上船的是貨物 freight；freighter 是貨輪或貨機本身，fright 是驚嚇，fare 是票價。",
+      "cov": [
+        "cf:freighter"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-3",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The company will pay back each employee's bus ______ to the training center.",
+      "opts": [
+        "freight",
+        "fright",
+        "freighter",
+        "fare"
+      ],
+      "ans": 3,
+      "why": "乘客付的車資用 fare；freight 是貨物的運費，不用於乘客。",
+      "cov": [
+        "cf:fare"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-4",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Please check your ______ address before you click the order button.",
+      "opts": [
+        "shipping",
+        "freight",
+        "haulage",
+        "fright"
+      ],
+      "ans": 0,
+      "why": "網購的「收件地址」固定說 shipping address；freight、haulage 多指大宗貨運，不這樣搭配。",
+      "cov": [
+        "sim:shipping"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-5",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The British firm owns forty trucks and runs a road ______ business.",
+      "opts": [
+        "fare",
+        "haulage",
+        "fright",
+        "freighter"
+      ],
+      "ans": 1,
+      "why": "haulage 指陸上貨運，常見於英式英語；fare 是車資，fright 是驚嚇，freighter 是貨輪或貨機。",
+      "cov": [
+        "sim:haulage"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-6",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The company bought a second ______ to carry goods to Japan.",
+      "opts": [
+        "freight",
+        "freighted",
+        "freighter",
+        "freighting"
+      ],
+      "ans": 2,
+      "why": "a second 後面要接可數名詞，且指運貨工具，所以用 freighter；freight 不可數，另兩個是動詞形式。",
+      "cov": [
+        "der:freighter"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-7",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Moving goods by rail ______ is slower than by plane but costs much less.",
+      "opts": [
+        "fare",
+        "fright",
+        "freighter",
+        "freight"
+      ],
+      "ans": 3,
+      "why": "by rail freight 指「鐵路貨運」這種運輸方式；其他字都不能表示運貨方式。",
+      "cov": [
+        "sn:n:貨運 運輸方式或業務"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-8",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Please make sure that none of the ______ is damaged during unloading.",
+      "opts": [
+        "freight",
+        "fare",
+        "fright",
+        "freighting"
+      ],
+      "ans": 0,
+      "why": "會在卸貨時受損的是「貨物」freight；fare 是票價，fright 是驚嚇，freighting 是運送的動作。",
+      "cov": [
+        "sn:n:貨物"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-9",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The desk costs $200, and ______ is an extra $30.",
+      "opts": [
+        "freighter",
+        "freight",
+        "fright",
+        "freights"
+      ],
+      "ans": 1,
+      "why": "這裡的 freight 指「運費」，不可數、不加 s；freighter 是貨輪或貨機。",
+      "cov": [
+        "sn:n:運費"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-10",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Most of the company's ______ passes through this port.",
+      "opts": [
+        "freighted",
+        "freights",
+        "freight",
+        "to freight"
+      ],
+      "ans": 2,
+      "why": "所有格後面要接名詞，且動詞 passes 是單數，所以用不可數名詞 freight。",
+      "cov": [
+        "pos:n:貨運 貨物"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-11",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "We usually ______ heavy equipment to our overseas customers by sea.",
+      "opts": [
+        "freighter",
+        "frightful",
+        "fare",
+        "freight"
+      ],
+      "ans": 3,
+      "why": "空格需要動詞，freight 可當「運送（貨物）」；freighter 是名詞，frightful 是形容詞，fare 沒有運貨的意思。",
+      "cov": [
+        "pos:v:運送 貨物"
+      ]
+    },
+    {
+      "id": "w0d1-freight-g-1",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "We are expecting ______ from our supplier in Vietnam this afternoon.",
+      "opts": [
+        "some freight",
+        "a freight",
+        "many freights",
+        "two freights"
+      ],
+      "ans": 0,
+      "why": "freight 是不可數名詞，不加 a、many 或數字，也不加 s；可用 some freight。",
+      "cov": [
+        "gn:we ship the freight by sea"
+      ]
+    },
+    {
+      "id": "w0d1-freight-g-2",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "The total on the invoice includes all ______ charges.",
+      "opts": [
+        "freights",
+        "freight",
+        "freighted",
+        "freight's"
+      ],
+      "ans": 1,
+      "why": "名詞當修飾語時用單數原形 freight charges，不加 s 或所有格。",
+      "cov": [
+        "gn:freight charges"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-12",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "We can store your ______ for free, but you must pay us to move it.",
+      "opts": [
+        "fare",
+        "fright",
+        "freight",
+        "freights"
+      ],
+      "ans": 2,
+      "why": "freight 可指被運送的貨物，是不可數名詞，所以用 it 代稱；freights 不能這樣用，fare 和 fright 意思不符。",
+      "cov": [
+        "note:main"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-13",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The tracking page shows that your ______ is now at the Taipei sorting center.",
+      "opts": [
+        "shipping",
+        "freighter",
+        "fare",
+        "shipment"
+      ],
+      "ans": 3,
+      "why": "可追蹤的「那一批貨」用 shipment；shipping 是寄送這件事或運費，freighter 是運輸工具。",
+      "cov": [
+        "deep:dpmxzqx8m8xdpy:先看總表"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-14",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "No more boxes can go on this flight because the plane's ______ hold is full.",
+      "opts": [
+        "cargo",
+        "shipment",
+        "shipping",
+        "fare"
+      ],
+      "ans": 0,
+      "why": "飛機或船的「貨艙」說 cargo hold；提到艙內裝載時用 cargo。",
+      "cov": [
+        "deep:dpmxzqx8m8xdpy:判斷方法"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-15",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "You can ______ your shipment online by entering the number on your receipt.",
+      "opts": [
+        "tour",
+        "track",
+        "guess",
+        "spell"
+      ],
+      "ans": 1,
+      "why": "「追蹤貨件」是 track a shipment；tour（遊覽）、guess（猜）、spell（拼字）意思不符。",
+      "cov": [
+        "deep:dpmxzqx8m8xdpy:常考搭配"
+      ]
+    },
+    {
+      "id": "w0d1-freight-n-16",
+      "a": "w0d1",
+      "w": "freight",
+      "src": "note",
+      "kind": "重點",
+      "stem": "To keep costs low, we will ______ by sea instead of by air.",
+      "opts": [
+        "shipping",
+        "shipment",
+        "ship",
+        "shipper"
+      ],
+      "ans": 2,
+      "why": "will 後面接原形動詞，「走海運寄送」是 ship by sea；其他三個是動名詞或名詞。",
+      "cov": [
+        "deep:dpmxzqx8m8xdpy:最容易混的地方"
+      ]
+    }
+  ],
+  "skipped": []
+}

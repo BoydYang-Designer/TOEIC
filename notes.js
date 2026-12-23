@@ -743,16 +743,17 @@ function dnBar() {
     : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
   const auS = dnSelAudio(S_.text, S_.type); // 圈選的這段有 mp3 才出現「複製檔名」
-  const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="複製音檔檔名：${esc(auS.name)}（${esc(auS.dir)}）">🔊 複製檔名</button>` : '';
+  const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="複製音檔檔名：${esc(auS.name)}（${esc(auS.dir)}）">📋 檔名</button>` : '';
   const auM = !!(auS && dnAuMarks()[auS.dir + auS.name]);
-  const mkB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 已標記' : '🚩 標記'}</button>` : '';
+  const mkB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 待重錄' : '🚩 重錄'}</button>` : '';
+  const keyOn = !!dnKeyMark(S_.text); // ⭐ 重點單字（＝收藏到生詞本）；句子不收
+  const keyB = S_.type === 'sentence' ? '' : `<button onmousedown="event.preventDefault()" onclick="dnToggleKey()" class="dnb-tp" aria-pressed="${keyOn}" title="列為重點單字，並收藏到生詞本"${keyOn ? ' style="background:#f59e0b;color:#fff"' : ''}>${keyOn ? '★ 重點' : '☆ 重點'}</button>`;
   const myB = det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句');
   const seeRow = `${seeB}${relBtn}${relSolo}`; // 「看詳解」獨立一列、放最大最明顯
   const acts = two ? `${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}${myB}`
     : `${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}${myB}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
   /* 版面：整個面板包在「第一個 div」（.dnb-main）裡，由上到下：標題列（已選＋狀態＋×）→ 第 1 列 單字／片語／句子 → 第 2 列 看詳解／入庫／加到詳解延伸 → 最下面接 deep.js 的「加到深入詳解」（它接在第一個 div 的最後面，所以會落在最底） */
-  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p>${mkB}${auB}<button onmousedown="event.preventDefault()" onclick="dnToggleType()" class="dnb-tp" aria-expanded="${!!DN.typeOpen}" title="類型猜錯時，點這裡切換單字／片語／句子">${DNT[S_.type]} ▾</button><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
-    ${DN.typeOpen ? `<div class="dnb-row dnb-type"><div class="dnb-seg" role="group" aria-label="類型">${tb('word')}${tb('phrase')}${tb('sentence')}</div></div>` : ''}
+  el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p>${keyB}${keyB && auS ? '<span aria-hidden="true" style="width:1px;align-self:stretch;margin:4px 2px;background:currentColor;opacity:.2"></span>' : ''}${mkB}${auB}<button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
     ${seeRow ? `<div class="dnb-row dnb-see">${seeRow}</div>` : ''}<div class="dnb-row dnb-act">${acts}</div></div>`;
 }
 function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Listening 標籤共用）
@@ -1078,6 +1079,26 @@ function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補�
   save(); dnSelClear();
   dnToast(own ? `已在本篇入庫（複習用），沿用 ${el.label} 的詳解，不補充詳解` : el && el.merged ? (sup ? `已入庫，沿用 ${el.label} 的詳解；這句已加進「新單字」，會請 AI 判斷要不要補充用法` : `已入庫，沿用 ${el.label} 的詳解`) : `已入庫（${DNT[s.type]}）`); render();
 }
+/* ---------- ⭐ 重點單字：圈選 → 收藏到生詞本。生詞本認的是入庫項目（鍵 m:文章id:入庫id），所以還沒入庫的會順便入庫 ---------- */
+function dnKeyMark(text) { // 這個字已收藏的那一筆；沒有＝undefined
+  const k = dnKey(text); return dnMarks().find(m => dnKey(m.text) === k && S.saved && S.saved[dnSaveKey(m)]);
+}
+function dnToggleKey() {
+  const s = DN.sel; if (!s || s.type === 'sentence') return;
+  const on = dnKeyMark(s.text);
+  if (on) { toggleSave(dnSaveKey(on)); save(); dnSelClear(); dnToast('已取消重點單字（入庫紀錄保留）'); render(); return; }
+  const k = dnKey(s.text);
+  let m = dnMarks().find(q => q.qid === s.qid && dnKey(q.text) === k) || dnMarks().find(q => dnKey(q.text) === k && /^[\w-]+$/.test(String(q.id)));
+  if (!m) {
+    const det = s.src === 'detail', x = dnArt(s.qid), now = Date.now();
+    m = { id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: det ? (s.ctx || s.text) : dnCtxOf(String(x ? x.passage : ''), s.from, s.to, s.text), from: det ? 0 : s.from, to: det ? 0 : s.to, note: '', created: now, updated: now };
+    if (det) Object.assign(m, { src: 'detail', head: s.head || '' });
+    if (dnBanked(s.text)) m.own = true; // 已有詳解／核心單字：只供複習，不再請 AI 補
+    dnMarks().push(m);
+  }
+  toggleSave(dnSaveKey(m)); save(); dnSelClear(); dnToast('★ 已列為重點單字，收藏到生詞本'); render();
+}
+
 /* 文稿上畫底線：事後在 DOM 上把對應的文字包起來（不影響排版、不影響 timing 句子的 span） */
 function dnLocate(p, m) {
   if (p.slice(m.from, m.to) === m.text) return { from: m.from, to: m.to };
