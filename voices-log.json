@@ -118242,14 +118242,14 @@
    "engine": "azure",
    "date": "2026-11-10 16:59"
   },
-  "audio/daily/vocab/heavy-rain-delayed-the-delivery-by-two-d-6d8da3.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
+  "audio/daily/vocab/heavy-traffic-delayed-the-delivery-by-ab-1bc38f.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-17 08:55",
-   "text": "Heavy rain delayed the delivery by two days.",
-   "size": 27264
+   "date": "2026-12-24 13:53",
+   "text": "Heavy traffic delayed the delivery by about two hours.",
+   "size": 34944
   },
   "audio/daily/vocab/held_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -173507,15 +173507,6 @@
    "engine": "azure",
    "date": "2026-11-19 16:22"
   },
-  "audio/daily/vocab/please-do-not-put-off-your-expense-repor-9b7a65.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-17 08:55",
-   "text": "Please do not put off your expense report any longer.",
-   "size": 30144
-  },
   "audio/daily/vocab/please-do-not-touch-any-of-the-exhibits-2bc886.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -186473,6 +186464,15 @@
    "engine": "kokoro",
    "date": "2026-12-03 08:54"
   },
+  "audio/daily/vocab/put-off_cf3.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 14:18",
+   "text": "High costs are holding back the growth of our small business.",
+   "size": 31488
+  },
   "audio/daily/vocab/put-off_e1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -186500,6 +186500,15 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-12-03 08:54"
+  },
+  "audio/daily/vocab/put-off_e5.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 14:15",
+   "text": "The sudden price increase put several regular buyers off placing new orders.",
+   "size": 45312
   },
   "audio/daily/vocab/put-off_en.mp3": {
    "voice": "af_heart",
@@ -234390,14 +234399,14 @@
    "engine": "azure",
    "date": "2026-11-19 10:22"
   },
-  "audio/daily/vocab/the-board-decided-to-defer-its-decision-07d726.mp3": {
+  "audio/daily/vocab/the-board-agreed-to-defer-the-payment-un-ea7c62.mp3": {
    "voice": "af_jessica",
    "want": "af_jessica",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-24 13:46",
-   "text": "The board decided to defer its decision until June.",
-   "size": 30912
+   "date": "2026-12-24 13:53",
+   "text": "The board agreed to defer the payment until June.",
+   "size": 27840
   },
   "audio/daily/vocab/the-button-is-connected-to-both-sides-by-1cfb0d.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -234429,14 +234438,14 @@
    "text": "The client asked for one more revision to the design.",
    "size": 30144
   },
-  "audio/daily/vocab/the-company-agreed-to-defer-the-payment-0cc2f2.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
+  "audio/daily/vocab/the-committee-deferred-making-a-decision-fbe4d5.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-17 08:55",
-   "text": "The company agreed to defer the payment until March.",
-   "size": 30912
+   "date": "2026-12-24 13:53",
+   "text": "The committee deferred making a decision until more data arrived.",
+   "size": 35712
   },
   "audio/daily/vocab/the-company-had-to-submit-to-a-governmen-54c08d.mp3": {
    "voice": "am_echo",
@@ -234447,14 +234456,14 @@
    "text": "The company had to submit to a government investigation.",
    "size": 37440
   },
-  "audio/daily/vocab/the-company-suspended-the-service-during-2e6437.mp3": {
-   "voice": "am_echo",
-   "want": "am_echo",
+  "audio/daily/vocab/the-company-suspended-the-online-service-f7bb89.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-24 13:46",
-   "text": "The company suspended the service during maintenance.",
-   "size": 32832
+   "date": "2026-12-24 13:53",
+   "text": "The company suspended the online service during system maintenance.",
+   "size": 37440
   },
   "audio/daily/vocab/the-company-was-fined-for-discriminating-3dad39.mp3": {
    "voice": "af_heart",
@@ -234549,15 +234558,6 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-15 14:25"
-  },
-  "audio/daily/vocab/the-factory-will-suspend-production-duri-3ca6af.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-17 08:55",
-   "text": "The factory will suspend production during the safety inspection.",
-   "size": 35136
   },
   "audio/daily/vocab/the-fast-refund-request-was-not-eligible-01e8fb.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -234733,6 +234733,15 @@
    "date": "2026-12-24 10:44",
    "text": "The manager conceded that the deadline was not realistic.",
    "size": 33984
+  },
+  "audio/daily/vocab/the-manager-postponed-making-a-decision-a0d5a0.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:53",
+   "text": "The manager postponed making a decision until next week.",
+   "size": 32640
   },
   "audio/daily/vocab/the-manager-will-review-the-proposal-bef-88c1e8.mp3": {
    "voice": "af_heart",
@@ -239950,15 +239959,6 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 17:10"
-  },
-  "audio/daily/vocab/traffic-delayed-the-delivery-by-two-hour-003a6a.mp3": {
-   "voice": "af_jessica",
-   "want": "af_jessica",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-24 13:46",
-   "text": "Traffic delayed the delivery by two hours.",
-   "size": 26496
   },
   "audio/daily/vocab/trailer_c1.mp3": {
    "voice": "am_echo",
@@ -257077,6 +257077,15 @@
    "engine": "azure",
    "date": "2026-10-29 17:06"
   },
+  "audio/daily/vocab/we-cannot-postpone-a-decision-about-the-b7b3e3.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:53",
+   "text": "We cannot postpone a decision about the new supplier any longer.",
+   "size": 40704
+  },
   "audio/daily/vocab/we-could-add-a-soft-lock-mechanism-to-ho-07896c.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -257122,15 +257131,6 @@
    "text": "We decided to defer the launch until next quarter.",
    "size": 30144
   },
-  "audio/daily/vocab/we-decided-to-postpone-the-meeting-until-850fff.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-17 08:55",
-   "text": "We decided to postpone the meeting until next Monday.",
-   "size": 31488
-  },
   "audio/daily/vocab/we-decided-to-postpone-the-meeting-until-9c2b5e.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -257166,15 +257166,6 @@
    "date": "2026-12-19 15:01",
    "text": "We had a long meeting about the new budget.",
    "size": 23040
-  },
-  "audio/daily/vocab/we-had-to-postpone-hiring-new-staff-unti-470798.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-17 08:55",
-   "text": "We had to postpone hiring new staff until next year.",
-   "size": 31488
   },
   "audio/daily/vocab/we-have-filed-patent-applications-to-pro-d66735.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -257281,15 +257272,6 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:01"
-  },
-  "audio/daily/vocab/we-postponed-signing-the-contract-until-367afd.mp3": {
-   "voice": "am_echo",
-   "want": "am_echo",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-24 13:46",
-   "text": "We postponed signing the contract until Monday.",
-   "size": 33792
   },
   "audio/daily/vocab/we-postponed-the-meeting-to-an-earlier-d-e3dd5f.mp3": {
    "voice": "af_heart",
@@ -312929,6 +312911,15 @@
    "engine": "azure",
    "date": "2026-11-23 21:43"
   },
+  "audio/daily/words/hold-back.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 14:18",
+   "text": "hold back",
+   "size": 9216
+  },
   "audio/daily/words/hold-fast.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -338718,6 +338709,15 @@
    "date": "2026-12-16 17:11",
    "text": "posting",
    "size": 13440
+  },
+  "audio/daily/words/postpone-a-decision.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:53",
+   "text": "postpone a decision",
+   "size": 21312
   },
   "audio/daily/words/postpone-indefinitely.mp3": {
    "voice": "af_heart",

@@ -1637,6 +1637,12 @@ class Daily(Profile):
                         wa.append('「%s」沒有 %s（%s；只有一種請寫 []）' % (t, fk, lab))
                     elif any(not (isinstance(f, dict) and f.get('pos') and f.get('zh') and isinstance(f.get('example'), dict) and str(f['example'].get('en') or '').strip()) for f in pv):
                         wa.append('「%s」%s 有項目缺 pos／zh／例句（example.en）' % (t, fk))
+            if v['type'] == 'phrase' and not v.get('proper'):   # 片語也要做多義（一片語多義）
+                pv = v.get('senses')
+                if not isinstance(pv, list):
+                    wa.append('「%s」沒有 senses（多義；只有一個意思請寫 []）' % t)
+                elif any(not (isinstance(f, dict) and f.get('pos') and f.get('zh') and isinstance(f.get('example'), dict) and str(f['example'].get('en') or '').strip()) for f in pv):
+                    wa.append('「%s」senses 有項目缺 pos／zh／例句（example.en）' % t)
             gn = v.get('grammar_note')
             if gn is not None and not (isinstance(gn, str) and gn.strip()):
                 er.append('「%s」grammar_note 必須是非空字串（沒有就省略此欄位）' % t)
