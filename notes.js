@@ -751,7 +751,7 @@ function dnBar() {
   const soloBtn = inExt ? '<span class="dnb-st">✓ 已在本篇詳解延伸</span>' : det && S_.type !== 'sentence' && bk ? mb('ext', "dnAddMark('solo')", '＋ 加到詳解延伸', ' title="這個字已因為詳解／核心單字而算在庫；按這裡把它自己單獨放進本篇的「🔗 詳解延伸」入庫清單（複習用，沿用原本的詳解）；字已經在別篇入庫、或已有詳解／核心單字，都可以加"') : ''; // 只要本篇詳解延伸還沒有這個字，不管它是不是已經在別處入庫，都能加到本篇詳解延伸
   const seeB = xq ? mb('see', 'dnGoExtra(this)', `📖 ${esc(S_.text)}`, ` data-q="${esc(xq)}" data-t="${esc(S_.text)}"`)
     : vh ? mb('see', 'dnGoExtra(this)', `📖 ${esc(S_.text)}`, ` data-q="${esc(idOf(vh.a))}" data-i="${vh.i}"`)
-    : (det && bk && dnStudyTarget(S_.text)) ? mb('see', 'dnStudyGo(this.dataset.t)', `📖 ${esc(S_.text)}${bk.where === 'mark' ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
+    : (det && bk && dnStudyTarget(S_.text)) ? mb('see', 'dnStudyGo(this.dataset.t)', `📖 ${esc(S_.text)}${bk.where === 'mark' && !dnArts().some(a => dnFindExtra(a, S_.text)) ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
   const mainB = dup ? mb('ok', 'dnAddMark()', '✓ ' + (ownM ? '已入庫（本篇複習）' : '已入庫'), ' title="按一下進入這個字的學習頁"')
     : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來

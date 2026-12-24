@@ -1,0 +1,51 @@
+{
+  "week": 0,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "turnover",
+      "type": "word",
+      "ipa": "/ˈtɜːrnˌoʊvɚ/",
+      "pos": "n.",
+      "zh": "離職率；營業額；週轉率",
+      "en": "the rate at which workers leave a company, or the total money a business earns",
+      "note": "多益最常見的是 staff turnover（員工離職率）；在英式英語財報中也指營業額，美式多用 revenue 或 sales。要靠上下文判斷是人員流動、金額，還是存貨週轉。",
+      "grammar_note": "turnover 當「離職率、營業額」時是不可數名詞，常搭配 high、low 來形容：a high turnover，也可說 high turnover rate。",
+      "forms": [
+        {"w": "turnovers", "label": "複數", "pos": "n.", "zh": "週轉率（複數）", "ipa": "/ˈtɜːrnˌoʊvɚz/", "example": {"en": "Several branches reported strong turnovers during the holiday season.", "zh": "好幾間分店在假期期間回報了很高的週轉率。"}}
+      ],
+      "collocations": [
+        {"phrase": "staff turnover", "zh": "員工流動率", "example": {"en": "The manager wants to reduce staff turnover this year.", "zh": "經理希望今年降低員工流動率。"}},
+        {"phrase": "annual turnover", "zh": "年營業額", "example": {"en": "Their annual turnover is about five million dollars.", "zh": "他們的年營業額大約是五百萬美元。"}},
+        {"phrase": "turnover rate", "zh": "離職率；週轉率", "example": {"en": "A high turnover rate can raise training costs.", "zh": "高離職率可能會增加訓練成本。"}},
+        {"phrase": "inventory turnover", "zh": "存貨週轉率", "example": {"en": "Better inventory turnover helps the store save space and money.", "zh": "更好的存貨週轉率能幫商店節省空間與金錢。"}}
+      ],
+      "examples": [
+        {"tag": "人資", "en": "Turnover is high because many workers leave within a year.", "zh": "離職率很高，因為許多員工在一年內就離開。"},
+        {"tag": "財報", "en": "The shop's turnover reached two million dollars last year.", "zh": "這家店去年的營業額達到兩百萬美元。"},
+        {"tag": "倉儲", "en": "Fast turnover means goods do not stay long in the store.", "zh": "週轉快代表商品不會在店裡放太久。"}
+      ],
+      "confusable": [
+        {"word": "turn over", "diff": "turn over 是兩個字的動詞片語，意思是翻面或移交；turnover 是名詞。", "usage": "turnover 是名詞，連在一起寫；turn over 是動詞片語，如 turn over the page（翻頁）。", "zh": "翻面、移交", "kind": ["spell", "sound"], "example": {"en": "Please turn over the page and read the next section.", "zh": "請翻到下一頁，閱讀下一個部分。"}},
+        {"word": "turnout", "ipa": "/ˈtɜːrnˌaʊt/", "cefr": "B2", "diff": "turnout 是出席或參加的人數；turnover 是人員流動、營業額或週轉。", "zh": "出席人數、參加人數", "kind": ["spell", "sound"], "example": {"en": "The turnout at our product launch was higher than expected.", "zh": "我們產品發表會的出席人數比預期多。"}},
+        {"word": "retention", "ipa": "/rɪˈtenʃən/", "cefr": "B2+", "diff": "retention 是把員工留住；staff turnover 指員工離開並由新人替補，兩者方向相反。", "zh": "留任、保留", "kind": ["antonym"], "example": {"en": "Flexible hours have greatly improved staff retention at our company.", "zh": "彈性工時大幅提升了我們公司的員工留任情況。"}}
+      ],
+      "similar": [
+        {"word": "revenue", "ipa": "/ˈrevənuː/", "diff": "revenue 指公司的收入總額，美式財報最常用；turnover 在英式用法中也可指營業額，另外還能指離職率。", "zh": "營收、收入", "example": {"en": "Revenue grew by ten percent in the third quarter.", "zh": "第三季的營收成長了百分之十。"}},
+        {"word": "attrition", "ipa": "/əˈtrɪʃən/", "cefr": "C1", "diff": "attrition 多指員工離職或退休後不補人，使人數逐漸減少；turnover 通常包含補進新人。", "zh": "人員自然流失", "example": {"en": "The firm will cut jobs through attrition instead of layoffs.", "zh": "公司將透過人員自然流失來減少職位，而不是裁員。"}}
+      ],
+      "family": [
+        {"w": "profit", "ipa": "/ˈprɑːfɪt/", "pos": "n.", "zh": "利潤", "example": {"en": "The company made a small profit last year.", "zh": "這家公司去年賺了一小筆利潤。"}},
+        {"w": "sales", "ipa": "/seɪlz/", "pos": "n.", "zh": "銷售額", "example": {"en": "Sales rose quickly after we lowered the price last month.", "zh": "我們降價之後，銷售額上升了。"}},
+        {"w": "staff", "ipa": "/stæf/", "pos": "n.", "zh": "員工", "example": {"en": "The staff meeting starts at nine tomorrow morning.", "zh": "員工會議明天早上九點開始。"}}
+      ],
+      "derived": [],
+      "pos_uses": [],
+      "senses": [
+        {"pos": "n.", "ipa": "/ˈtɜːrnˌoʊvɚ/", "zh": "離職率", "en": "the number of workers who leave and are replaced", "example": {"en": "New benefits may lower employee turnover in our call center.", "zh": "新的福利可能會降低我們客服中心的員工流動。"}},
+        {"pos": "n.", "ipa": "/ˈtɜːrnˌoʊvɚ/", "zh": "營業額", "en": "the total amount of money a business earns", "distinguish": "句中出現金額、年度、銷售等字時，多半是營業額。", "example": {"en": "The café's monthly turnover doubled after the new menu launched.", "zh": "新菜單推出後，這家咖啡店的月營業額成長了一倍。"}},
+        {"pos": "n.", "ipa": "/ˈtɜːrnˌoʊvɚ/", "zh": "週轉率", "en": "how fast goods are sold and replaced in a store", "distinguish": "和商品、存貨、庫存一起出現時，指貨賣得多快。", "example": {"en": "Milk has a quick turnover because customers buy it every day.", "zh": "牛奶的週轉很快，因為顧客每天都會買。"}}
+      ]
+    }
+  ]
+}
