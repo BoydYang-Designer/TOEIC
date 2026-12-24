@@ -1478,7 +1478,7 @@ const dnProperRules = () => [
   '- note（1–3 句）：說明這個名稱在多益情境裡通常怎麼出現（出差、航班、分公司、展覽、客戶、供應商…），以及發音或拼法的提醒；有所在句就照上面 note 的規則引用，不要寫成百科。',
   '- examples：2–4 句，8–15 字、商務情境、必須真的用到這個名稱；每句加 tag。',
   '- collocations（選填）：只放真的自然、多益常見的 2–5 個（地名例：flights to Tokyo、the Tokyo office、based in Tokyo；公司名例：the Acme account、a contract with Acme）；每一筆要有 phrase、zh、example（en＋zh）、cefr，zh 不用寫【語域】；沒有合適的就整個省略，不要湊數；人名不要寫搭配。',
-  '- grammar_note（選填）：只有真的有學習點才寫，例如地名前通常不加 the（in Tokyo，不是 in the Tokyo）、搭配的介係詞（in／to／from＋地名）、公司名接單數還是複數動詞、人名的稱謂（Mr.／Ms.／Dr.）；沒有就省略。',
+  '- grammar_note（重點說明，選填）：只有真的有學習點才寫，例如地名前通常不加 the（in Tokyo，不是 in the Tokyo）、搭配的介係詞（in／to／from＋地名）、公司名接單數還是複數動詞、人名的稱謂（Mr.／Ms.／Dr.）；沒有就省略。',
   '- 人名只需要：zh、note（稱謂與唸法）、2 句例句。',
   '- 如果這個名稱和一般單字同拼法（只差大小寫，例如 Apple／apple、Reading／reading、Turkey／turkey、Mark／mark），全題庫同一個字只能有一筆詳解，會互相覆蓋：請不要寫，直接在聊天裡告訴我，由我決定怎麼處理。',
   '- 一律不要寫：forms、derived、family、pos_uses、senses、confusable、similar、lemma（這類項目本來就沒有這些，寫了測驗會出奇怪的題目）。重整「已有詳解」的專有名詞時，現有詳解若有這些欄位，請直接刪除——這是例外，優先於後面「重整任務」的「原樣抄回」與「順序鎖定」；其他欄位仍照重整規則。',
@@ -1557,7 +1557,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     R_IPA,
     isLib(x) ? '- note 寫這個字在多益商務情境最常見的用法與語感，1–3 句，不要寫成字典式長篇；沒有文章，不要提「這篇文章」。' : '- note 要說明「在這篇文章裡」的用法與語感，1–3 句，不要寫成字典式長篇。一定要把「所在句」的英文原文（整句，或含本字的一段）用引號帶出來，再用中文說明：這個字在這句裡連接／修飾／表示什麼、為什麼這樣用、語感如何；不要只寫中文概述而不放英文原句。',
     ...(isLib(x) ? [] : ['- 所在句翻譯 ctx_zh（單字、片語，每筆都要寫）：把「所在句」整句翻成通順的繁體中文，只放翻譯本身，不要加說明；這個欄位會顯示在詳解頁「在文章裡」那一句的下面。note 裡不必再重複翻譯。']),
-    '- 沒有內容的欄位直接省略，不要寫空字串或 null；選填欄位（grammar_note、confusable 的 usage）沒有必要就不要寫。',
+    '- 沒有內容的欄位直接省略，不要寫空字串或 null；選填欄位（confusable 的 usage）沒有必要就不要寫；grammar_note（重點說明）依下面的規則判斷。',
     '',
     '【內容規則（單字、片語）】',
     '- 中文意思 zh（單字）：頂部是這個字的總覽。先寫本篇用到的意思，再用「；」接同詞性其他多益常見的意思，最多 3 個（例：版本、版次（書報、產品）；（活動的）屆；（報紙的）版次）；只有一個常見意思就只寫一個；不同詞性不放這裡，放 pos_uses。zh 提到的每個意思，都要在 senses 有對應的一筆，順序一致（本篇用到的 in_passage 排第一）。',
@@ -1568,7 +1568,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '- 屈折變化 forms（單字，Inflections）：只列同一個字「拼法變化」的屈折形（例：work → works、worked、working）——名詞的單數／複數、動詞的第三人稱單數／過去式／過去分詞／現在分詞、形容詞的比較級與副詞形式等；不規則變化一定要列。每一筆都要有 label（如「複數」「過去式」）、pos、zh、ipa，以及 example（en + zh）：例句 8–15 字、商務情境、同程度，必須真的用到「這個屈折形本身」（複數就要真的寫 invoices、過去式就要真的寫 invoiced），讓人從句子看出這個形態怎麼用，且不要與 examples、collocations 的例句重複；同一個拼法有多個 label（如 submitted 的過去式與形容詞）時，每一筆各寫一句不同用法的例句。加字尾或字首長出來的新字（worker、workable）不是屈折變化，一律放 derived，不要放 forms。若這個字沒有屈折變化（如介系詞、連接詞、多數副詞），輸出 "forms": []（空陣列，網頁會視為已確認、不再列入未完整）。',
     R_CONF,
     R_SIM,
-    '- 文法說明 grammar_note（單字、片語，選填）：只有當這個字或片語有學習者「真的容易用錯」的文法點時才寫；一旦要寫，就要寫清楚、可直接套用，一到三個文法點、繁體中文：先說規則，再用英文短例說明（可引用「所在句」，或用 ✗／✓ 對照錯誤與正確寫法，如「✗ look forward to meet → ✓ look forward to meeting」），必要時點出適用條件或為什麼會錯（例如 while + V-ing 要求主詞和主要子句相同）。【排版（網頁照行顯示，要好讀）】字串裡用 \\n 換行：每個文法點先寫一行規則（一句，以冒號或句號結尾）；接著每個英文例句各佔一行，✓ 開頭＝正確、✗ 開頭＝錯誤，英文例句後面用全形括號簡短說明原因；不同文法點之間空一行（\\n\\n）。不要把 ✓／✗ 例句和說明接在同一行。範例："while 引導的時間子句用現在式，不用 will：\\n✓ while Ms. Chen finishes her call\\n✗ while Ms. Chen will finish her call\\n\\nwhile + V-ing 只有主詞和主要子句相同時才能省略主詞：\\n✓ While waiting, you can read this.\\n✗ Please take a seat while finishing her call.（坐下的是 you，講電話的是 Ms. Chen）"。下列類型產生前請先逐一檢查有沒有文法點，有就一定要寫：連接詞（後面接子句或 V-ing、能不能省略主詞）、介系詞（後面接名詞或 V-ing）、助動詞、後面固定接 to V／V-ing／that 子句的動詞、可數與不可數、被動或使役句型、時態限制（如時間子句用現在式代替未來式）、介系詞選擇。沒有特別的文法點就整個省略這個欄位，不要為了湊數寫「這是個及物動詞」這類空話；也不要和 note、pattern、confusable 的 usage 重複同一件事（例如 confusable 的 usage 已說明 during 和 while 的詞性差異，grammar_note 就要寫另一個文法點）。',
+    '- 重點說明 grammar_note（單字、片語）：網頁標題是「重點說明」，寫「學這個字最需要記住、最容易錯或最常考的事」，不限文法。請用心寫：像老師只有一分鐘提醒學生時會挑的重點，要具體、可直接套用，不要寫空話。下列類別只是檢查用的參考，不是固定格式：依這個字的特性挑重點，依重要度排序；點數不固定（通常 1–4 點，確實重要可以更多），清單以外的重點也可以寫，類別名稱自己取。參考類別：【發音】不發音字母、重音位置、不同詞性念法不同、容易念錯處；【拼字】容易拼錯處與記法；【用法】常見意思怎麼從情境分辨、直覺中文會用錯的地方；【搭配】最常考的固定組合與介系詞；【文法】可數與不可數、後面接名詞／to V／V-ing／that 子句、被動或使役、時態限制；【語域】正式與口語的差別；【考點】多益常怎麼考、常見陷阱選項；【記法】字首字根或好記的聯想（要正確，不確定就不寫）。多數單字至少有 1 點值得寫；真的沒有才整個省略這個欄位，不要為了湊數硬寫。note 講語感與情境、confusable 講字與字的差異、collocations 列搭配；重點說明只提最該記住的結論，不要整段重抄那些欄位。前提是正確：不是絕對規則就寫「多半如此」。【排版（網頁照行顯示）】字串裡用 \\n 換行：每個重點先寫一行「【類別】一句結論。」，接著需要時才舉例，每個例子各佔一行，✓ 開頭＝正確、✗ 開頭＝錯誤，後面用全形括號簡短說明原因；不同重點之間空一行（\\n\\n）。排版格式（只示範分行方式；類別、點數、有沒有例子都依實際的字決定，不要照抄）："【類別】結論。\\n✓ 正確例子（原因）\\n✗ 錯誤例子（原因）\\n\\n【另一類別】不需要例子就只寫結論。"。',
     '- 相關字 family（單字，語意相近或常一起考的字，例：invoice → bill、receipt；不是同詞幹的字，同詞幹的放 derived）最多 4 個；每個都要有 ipa、pos、zh，以及至少 1 句例句 example（en + zh）。',
     '- 衍生字 derived（單字，即「同字族 Word Family」，例：work → worker、workable）：列出與這個字「同一個詞幹」、直接衍生的常見單字，最多 6 個（通常 3–6 個；真正常見的只有 1–2 個就只列那幾個，不要為了湊數硬找，也不要列不相關的字）（例如 invent → invention、inventor、inventive、inventory），只放同詞幹加字首／字尾長出來的字，不要擴及只是字根相同但拼法差很多的字（如 event、convenient）。由最基礎的字開始排。每一筆要有 w、ipa、pos、zh，以及 link（記憶連結）與 example（en + zh：例句 8–15 字、商務情境、同程度，必須真的用到這個衍生字本身）。link 用簡單直覺的繁體中文，說明「詞幹加什麼字尾，變成什麼意思」，並盡量連到我已知的單字（例：「invent + -or，做事的人，像 actor、visitor」）。這個字本身不要放進 derived；如果項目的 text 是變化形（如 updates、submitted），以原形（update、submit）為詞幹，原形本身也不要放進 derived；太罕見的字不要列（難度不必和文章相同，但要標 cefr）；單純的屈折變化（複數、第三人稱單數、過去式、-ing 分詞、比較級）已在 forms，不要放進 derived。worker、workable、submission 這類加字尾長出的字一律放 derived（forms 只放屈折變化）。若這個字真的沒有常見的衍生字，輸出 "derived": []（空陣列，這是唯一允許的空欄位），網頁會視為已確認、不再列入未完整。',
     '- 多詞性 pos_uses（單字）：同一個拼法在多益常見的「不同詞性」用法（例：bill 是 n. 帳單、v. 開帳單；present 是 n.／v.／adj.；record、increase、order、issue 都是）。每個詞性一筆，包含這個字在本篇的詞性本身。每一筆要有 pos、ipa（不同詞性發音或重音不同時要分開寫，如 record n. /ˈrekɚd/、v. /rɪˈkɔːrd/）、zh（該詞性最常用的意思）、en（用同程度的簡單英文一句話解釋這個詞性的意思，每一筆都必填，名詞、動詞等都要有；不要用比該字更難的字；只放英文）、en_zh（把這句 en 翻成通順的繁體中文，只放翻譯，每一筆都必填；網頁顯示在 zh 的正下方）、example（en + zh，8–15 字、商務情境、必須真的用該詞性）；本篇用到的那一筆加 "in_passage": true，並排在第一個，其餘依多益常見度排序。只列多益真的常見的詞性（通常 2–3 個）。不要與 forms 重複（複數、過去式等屈折變化放 forms，不是不同詞性）。如果這個字在多益只當一種詞性用，輸出 "pos_uses": []（空陣列，與 derived 相同，是允許的空欄位，網頁會視為已確認）。',
@@ -1611,11 +1611,11 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     '各 type 的欄位（範例只示範格式，內容請依實際項目寫）：',
     '▸ word（單字）',
     FENCE + 'json',
-    '{ "text": "invoice", "type": "word", "cefr": "B1", "ipa": "/ˈɪnvɔɪs/", "pos": "n.", "zh": "發票、請款單", "en": "a document that lists what was sold and how much to pay", "en_zh": "列出賣了什麼、要付多少錢的文件", "note": "…在這篇的用法…", "grammar_note": "（選填）容易用錯的文法點", "forms": [ { "w": "invoices", "label": "複數", "pos": "n.", "zh": "發票（複數）", "ipa": "/ˈɪnvɔɪsɪz/", "example": { "en": "…", "zh": "…" } }, { "w": "invoiced", "label": "過去式／過去分詞", "pos": "v.", "zh": "開立發票", "ipa": "/ˈɪnvɔɪst/", "example": { "en": "…", "zh": "…" } } ], "collocations": [ { "phrase": "send an invoice", "zh": "寄發票", "example": { "en": "…", "zh": "…" } }, { "phrase": "pay an invoice", "zh": "付發票款項", "example": { "en": "…", "zh": "…" } } ], "examples": [ { "tag": "情境", "en": "…", "zh": "…" } ], "confusable": [ { "word": "receipt", "ipa": "/rɪˈsiːt/", "diff": "…差異…", "zh": "收據", "kind": ["spell", "sound"], "usage": "（選填）用法／文法上的差異", "example": { "en": "…", "zh": "…" } } ], "similar": [ { "word": "bill", "ipa": "/bɪl/", "diff": "…差異…", "zh": "帳單", "example": { "en": "…", "zh": "…" } } ], "family": [ { "w": "bill", "pos": "n.", "zh": "帳單", "ipa": "/bɪl/", "example": { "en": "…", "zh": "…" } } ], "derived": [ { "w": "invoicing", "pos": "n.", "zh": "開立發票作業", "ipa": "/ˈɪnvɔɪsɪŋ/", "link": "invoice + -ing，把「開發票」這件事變成名詞", "example": { "en": "…", "zh": "…" } } ], "pos_uses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "en_zh": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "v.", "ipa": "/ˈɪnvɔɪs/", "zh": "開發票給（某人）", "en": "…", "en_zh": "…", "example": { "en": "…", "zh": "…" } } ], "senses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "en_zh": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "（一筆）請款", "en": "…", "en_zh": "…", "distinguish": "…", "example": { "en": "…", "zh": "…" } } ] }',
+    '{ "text": "invoice", "type": "word", "cefr": "B1", "ipa": "/ˈɪnvɔɪs/", "pos": "n.", "zh": "發票、請款單", "en": "a document that lists what was sold and how much to pay", "en_zh": "列出賣了什麼、要付多少錢的文件", "note": "…在這篇的用法…", "grammar_note": "【類別】最該記住的重點。", "forms": [ { "w": "invoices", "label": "複數", "pos": "n.", "zh": "發票（複數）", "ipa": "/ˈɪnvɔɪsɪz/", "example": { "en": "…", "zh": "…" } }, { "w": "invoiced", "label": "過去式／過去分詞", "pos": "v.", "zh": "開立發票", "ipa": "/ˈɪnvɔɪst/", "example": { "en": "…", "zh": "…" } } ], "collocations": [ { "phrase": "send an invoice", "zh": "寄發票", "example": { "en": "…", "zh": "…" } }, { "phrase": "pay an invoice", "zh": "付發票款項", "example": { "en": "…", "zh": "…" } } ], "examples": [ { "tag": "情境", "en": "…", "zh": "…" } ], "confusable": [ { "word": "receipt", "ipa": "/rɪˈsiːt/", "diff": "…差異…", "zh": "收據", "kind": ["spell", "sound"], "usage": "（選填）用法／文法上的差異", "example": { "en": "…", "zh": "…" } } ], "similar": [ { "word": "bill", "ipa": "/bɪl/", "diff": "…差異…", "zh": "帳單", "example": { "en": "…", "zh": "…" } } ], "family": [ { "w": "bill", "pos": "n.", "zh": "帳單", "ipa": "/bɪl/", "example": { "en": "…", "zh": "…" } } ], "derived": [ { "w": "invoicing", "pos": "n.", "zh": "開立發票作業", "ipa": "/ˈɪnvɔɪsɪŋ/", "link": "invoice + -ing，把「開發票」這件事變成名詞", "example": { "en": "…", "zh": "…" } } ], "pos_uses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "en_zh": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "v.", "ipa": "/ˈɪnvɔɪs/", "zh": "開發票給（某人）", "en": "…", "en_zh": "…", "example": { "en": "…", "zh": "…" } } ], "senses": [ { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "發票", "en": "…", "en_zh": "…", "in_passage": true, "example": { "en": "…", "zh": "…" } }, { "pos": "n.", "ipa": "/ˈɪnvɔɪs/", "zh": "（一筆）請款", "en": "…", "en_zh": "…", "distinguish": "…", "example": { "en": "…", "zh": "…" } } ] }',
     FENCE,
     '▸ phrase（片語／搭配）',
     FENCE + 'json',
-    '{ "text": "no later than", "type": "phrase", "cefr": "B1+", "zh": "最遲在…之前", "en": "not after a certain time", "en_zh": "不晚於某個時間", "note": "…", "pattern": "no later than + 時間", "grammar_note": "（選填）容易用錯的文法點", "examples": [ { "tag": "情境", "en": "…", "zh": "…" } ], "similar": [ { "phrase": "by", "ipa": "/baɪ/", "diff": "…", "zh": "在…之前", "example": { "en": "…", "zh": "…" } } ], "confusable": [ { "word": "…", "ipa": "/…/", "cefr": "B2", "diff": "…", "zh": "…", "kind": ["meaning"], "example": { "en": "…", "zh": "…" } } ] }',
+    '{ "text": "no later than", "type": "phrase", "cefr": "B1+", "zh": "最遲在…之前", "en": "not after a certain time", "en_zh": "不晚於某個時間", "note": "…", "pattern": "no later than + 時間", "grammar_note": "【類別】最該記住的重點。", "examples": [ { "tag": "情境", "en": "…", "zh": "…" } ], "similar": [ { "phrase": "by", "ipa": "/baɪ/", "diff": "…", "zh": "在…之前", "example": { "en": "…", "zh": "…" } } ], "confusable": [ { "word": "…", "ipa": "/…/", "cefr": "B2", "diff": "…", "zh": "…", "kind": ["meaning"], "example": { "en": "…", "zh": "…" } } ] }',
     FENCE,
     '▸ sentence（句子：重點在文法與句型）',
     FENCE + 'json',
@@ -1983,7 +1983,7 @@ const DN_FIX = [
   ['enzh', '英文解說翻譯 en_zh', 'en_zh：英文解說（en）的繁體中文翻譯。主欄位，以及 pos_uses、senses 的每一筆，只要有 en 就要有 en_zh：把 en 整句翻成通順的繁體中文，只放翻譯本身、不要加說明；en 本身只放英文，不要加括號或中文。缺的就在原位置補上，已經有而且正確的原樣保留。', 'wp'],
   ['pat', '句型模板 pattern', 'pattern：片語要有可重複使用的模板（可替換的部分用 V、N、時間 等標示，如 no later than + 時間）。', 'p'],
   ['note', '說明 note', 'note：要用引號帶出「所在句」的英文原文，再說明這個字或片語在這句裡的作用、為什麼這樣用與語感，1–3 句；不要只寫中文概述。', 'wp'],
-  ['gram', '文法說明 grammar_note', 'grammar_note：重新檢查有沒有學習者真的容易用錯的文法點；有就寫清楚（先說規則，再附英文短例或 ✗／✓ 對照，必要時說明適用條件），並照提示詞的排版規則用 \\n 分行（規則一行、每個 ✓／✗ 例句各一行、不同文法點空一行），不要和 confusable 的 usage 重複同一件事；真的沒有就刪掉這個欄位。', 'wp'],
+  ['gram', '重點說明', 'grammar_note（重點說明）：不限文法，重新檢查發音、拼字、用法、搭配、文法、語域、考點、記法，挑出這個字最該記住的 1–4 點；每點先寫「【類別】一句結論。」，需要時才附例子（✓／✗ 各一行），用 \\n 分行、不同重點空一行；內容要正確、具體，不要整段重抄 note、confusable、collocations；缺漏就補寫，真的沒有值得記的才刪掉這個欄位。', 'wp'],
   ['cefr', '難度 cefr', 'cefr：檢查本字與 derived、family、confusable、similar、collocations 的每一筆是否都有 cefr，且符合這個字本身的實際難度（不是文章的程度）。', 'wp'],
   ['forms', '屈折 forms', 'forms：檢查屈折變化是否齊全（不規則變化一定要列）、每一筆都有 ipa 與真的用到該屈折形的例句；加字尾長出的字屬於 derived，不放 forms。', 'w'],
   ['col', '搭配 collocations', 'collocations：檢查是否都是自然、常用的搭配；每一筆都有 zh（含【語域】，字面推不出來的加【非直覺】說明）與 example；單字搭配要有 ipa。要新增的接在陣列最後面。', 'w'],
@@ -2000,13 +2000,13 @@ const DN_FIX = [
   ['kw', '重點字詞', 'key_words：2–5 個值得註記的字或片語；單字要有 ipa、pos、zh，片語只要 zh；w 用句中實際拼法。', 's'],
   ['snote', '語氣與用途 note', 'note：說明這句在文章裡的語氣與用途，1–2 句；沒有特別之處就省略。', 's']
 ];
-/* 文法說明分行顯示：每行一件事；✓ 開頭＝正確（綠）、✗ 開頭＝錯誤（紅），其餘是規則說明。
+/* 重點說明（欄位名仍是 grammar_note）分行顯示：每行一件事；【類別】開頭加粗；✓ 開頭＝正確（綠）、✗ 開頭＝錯誤（紅），其餘是規則說明。
    新資料由 AI 直接用換行分好；舊資料沒有換行時，自動在 ✓／✗ 前、句號「。」後分行（不改資料，只改顯示）。 */
 function dnGramHtml(t) {
-  const lines = String(t == null ? '' : t).replace(/\r/g, '').replace(/[，,；;]?[ \t]*([✓✗])/g, '\n$1').replace(/。(?=[^\n])/g, '。\n').split('\n');
+  const lines = String(t == null ? '' : t).replace(/\r/g, '').replace(/[，,；;]?[ \t]*([✓✗])/g, '\n$1').replace(/\n{2,}(?=[✓✗])/g, '\n').replace(/。(?=[^\n])/g, '。\n').split('\n');
   return lines.map(l => l.trim()).map((l, i, a) => {
     if (!l) return i && a[i - 1] ? '<div class="h-2"></div>' : '';
-    const c = l[0] === '✓' ? 'text-emerald-700 dark:text-emerald-400 pl-3' : l[0] === '✗' ? 'text-rose-600 dark:text-rose-400 pl-3' : '';
+    const c = l[0] === '✓' ? 'text-emerald-700 dark:text-emerald-400 pl-3' : l[0] === '✗' ? 'text-rose-600 dark:text-rose-400 pl-3' : /^【[^】]*】/.test(l) ? 'font-semibold' : '';
     return `<div class="mt-1 ${c}">${esc(l.replace(/[，,；;]$/, ''))}</div>`;
   }).join('');
 }
@@ -2163,7 +2163,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
     h += `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">這個項目還沒有補充詳解（${D.kind === 'pp' ? '目前只顯示句型卡的中文意思與用法' : D.base ? '目前只顯示核心單字卡的內容' : '待補'}）。${m ? '已在入庫，請到「📌 入庫彙整」複製 AI 提示詞，合併回 daily.json 後就會出現。' : isLib(x) ? '這個字還沒有出現在任何文章裡。按「複製 AI 提示詞」會順便把它加入入庫彙整；貼給 AI → 檔案存成 w0d1_extra.json → json_merge.py 合併 → 重新執行 Scan 腳本，這裡就會有通用詳解。' : '按下面的按鈕入庫，再到「📌 入庫彙整」產生 AI 提示詞。'}
       <div class="mt-2 flex flex-wrap gap-2">${(m || D.base || isLib(x)) ? `<button onclick="dnCopyOne()" class="text-xs rounded-lg px-2.5 py-1 ${dnPri} cursor-pointer">複製 AI 提示詞（這個字）</button>` : ''}${m ? `<button onclick="dnNav('marks')" class="${dnSm}">前往 📌 入庫彙整</button>` : D.base ? `<button onclick="${D.kind === 'pp' ? 'dnAddFromPP' : 'dnAddFromVocab'}(${D.i})" class="${dnSm}">＋ 入庫（請 AI 補詳解）</button>` : ''}</div></div>`;
   }
-  if (ex && src && src !== x) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">${isLib(src) ? '這個字的詳解來自「TSL 字庫」（通用說明），這裡沿用同一份。' : `這個字已在 ${dnLabel(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。`}</p>`;
+  if (ex && src && src !== x && !isLib(src)) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">這個字已在 ${dnLabel(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。</p>`;
   const primaryHtml = ctx ? `<div class="flex items-start gap-2">${T === 'sentence' ? '' : `<button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button>`}<div class="flex-1 min-w-0"><p class="text-sm leading-relaxed">${dnHiCtx(ctx, e.text, T === 'sentence' ? null : x)}</p>${T !== 'sentence' && e.ctx_zh ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${esc(e.ctx_zh)}</p>` : ''}</div></div>${T !== 'sentence' && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-1.5 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}` : '';
   { // 其他文章的用法：usages＝AI 依「新單字備註」寫回的各篇所在句＋解說；別篇已入庫、AI 還沒寫回的，先列所在句並標「待 AI 補解說」
     const uk = t => { const mm = /W(\d+)\D+(\d+)/i.exec(String(t || '')); return mm ? mm[1] + '-' + mm[2] : String(t || '').trim(); };
@@ -2181,13 +2181,13 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
     const rows = (ctx && others.length ? [row(dnLabel(x), x, ctx, T !== 'sentence' ? (e.ctx_zh || '') : '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
     h += sec('在文章裡', others.length
       ? `<ul class="space-y-3">${rows.join('')}</ul>${T !== 'sentence' && ctx && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-2 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}`
-      : (primaryHtml || (T !== 'sentence' && isLib(xs) ? '<p class="text-xs text-slate-400">還沒有文章用到這個字；之後有文章入庫，句子會接在這裡。</p>' : '')));
+      : primaryHtml); // 沒有任何句子時 sec 收到空字串 → 整個「在文章裡」區塊不顯示
   }
   h += sec(T === 'sentence' ? '語氣與用途' : '說明', e.note ? `<p class="text-sm leading-relaxed whitespace-pre-line">${esc(e.note)}</p>` : '');
   const chs = dnArr(e.chunks).filter(c => c && typeof c === 'object' && c.en);
   h += sec('意群斷句', chs.length ? `<p class="text-sm font-semibold mb-2 leading-relaxed">${chs.map(c => esc(c.en)).join(' <span class="text-slate-400">/</span> ')}</p>${list(chs, c => `<li><b>${esc(c.en)}</b>${c.zh ? `　${esc(c.zh)}` : ''}</li>`)}` : '');
   h += sec('句型結構', e.structure ? `<p class="text-sm leading-relaxed whitespace-pre-line">${esc(e.structure)}</p>` : '');
-  h += sec('文法說明', e.grammar_note ? `<details class="text-sm"><summary class="cursor-pointer select-none text-indigo-600 dark:text-indigo-400">點開看文法說明</summary><div class="mt-2 leading-relaxed">${dnGramHtml(e.grammar_note)}</div></details>` : '');
+  h += sec('重點說明', e.grammar_note ? `<details class="text-sm"><summary class="cursor-pointer select-none text-indigo-600 dark:text-indigo-400">點開看重點說明</summary><div class="mt-2 leading-relaxed">${dnGramHtml(e.grammar_note)}</div></details>` : '');
   h += sec('句型', e.pattern ? `<p class="text-sm font-semibold">${esc(e.pattern)}</p>` : '');
   h += sec('文法重點', list(dnArr(e.grammar), o => typeof o === 'string' ? `<li>${esc(o)}</li>` : `<li><b>${esc(o.point || '')}</b>${o.explain ? `　${esc(o.explain)}` : ''}</li>`));
   const inP = o => o.in_passage ? ` <span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">本篇用法</span>` : '';
