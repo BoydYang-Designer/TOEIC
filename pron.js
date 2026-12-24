@@ -880,6 +880,8 @@ async function prSaveRec() {
   b._saved = 'busy';
   const o = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), c: Date.now(), key: PR.key, text: PR.text, pct: PR.res && !PR.res.none ? PR.res.pct : null };
   o.t = o.c;
+  const ip = (PR.src && PR.src.dataset && PR.src.dataset.ipa) || prIpaOf(PR.text) || PR.ipa; // 和練習視窗顯示的音標相同，一起存進紀錄
+  if (ip) o.ipa = ip;
   let dir = null, dirErr = '';
   try {
     if (prCanDir()) { try { dir = await prDirGet(); } catch (e) { if (e.name !== 'AbortError') dirErr = e.message; } } // 要在任何耗時動作之前，才算使用者手勢

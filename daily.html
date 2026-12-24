@@ -19,6 +19,14 @@ function fontCycle(){var n=fontGet()?0:1;try{localStorage.setItem('dailyfont2',n
   if(typeof render==='function')try{render()}catch(e){}}
 fontApply();
 </script>
+<style>
+/* 搜尋框的清除鈕：有輸入文字才出現；手機也看得到、好按 */
+.srch{position:relative;flex:1 1 0%;min-width:0}
+.srch>input{width:100%;padding-right:2.75rem}
+.srch>input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.srch-x{position:absolute;top:0;bottom:0;right:0;width:2.75rem;display:flex;align-items:center;justify-content:center;font-size:1.125rem;color:#64748b;cursor:pointer}
+.srch>input:placeholder-shown+.srch-x{display:none}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="flex flex-col md:flex-row min-h-screen">
@@ -34,7 +42,7 @@ fontApply();
 <script src="homophones.js?v=20261215a"></script>
 <script src="speechmatch.js?v=20261215a"></script>
 <script src="speak.js?v=20261215a"></script>
-<script src="notes.js?v=20261221b"></script>
+<script src="notes.js?v=20261224a"></script>
 <script src="newwords.js?v=20261215a"></script>
 <script src="quiz.js?v=20261217b"></script>
 <script src="quizart.js?v=20261216a"></script>
@@ -44,8 +52,8 @@ fontApply();
 <script src="tsl.js?v=20261215a"></script>
 <script src="daily.js?v=20261223b"></script>
 <script src="hetero.js?v=20261215a"></script>
-<script src="pron.js?v=20261223j"></script>
-<script src="pronweak.js?v=20261223e"></script>
+<script src="pron.js?v=20261224a"></script>
+<script src="pronweak.js?v=20261224a"></script>
 <script src="dailyai.js?v=20261215a"></script>
 <script src="tw-check.js?v=20261215a"></script>
 </body>

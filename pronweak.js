@@ -130,10 +130,11 @@ function pwPlayRec(id) {
 }
 function pwMore() { PW.show += 20; pwRender(); }
 function pwRecRow(o) {
+  const ipa = o.ipa || prIpaOf(o.text); // 舊錄音沒存音標：從資料裡查（句子查不到就不顯示）
   const d = new Date(o.c), p = n => String(n).padStart(2, '0'), id = pwEsc(o.id), btn = `${PW_CTL} !px-2.5 !py-1 text-xs`;
   const on = prPlaying() && PR.playId === o.id, b = PW.blobs.get(o.id);
   const score = o.pct != null ? `<span style="font-weight:700;color:${pwCol(o.pct)}">${o.pct} 分</span>` : '<span class="text-xs text-slate-400">沒有分數</span>';
-  return `<div style="border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 10px;margin-bottom:8px"><p class="${prWc(o.text) > 3 ? 'leading-relaxed' : 'text-base font-bold'} break-words">${pwEsc(o.text)}</p><div class="flex flex-wrap items-center gap-2 mt-1.5">${score}<span class="text-xs text-slate-500">${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())} ${o.file ? '☁' : '📱本機'}</span><span class="ml-auto flex items-center gap-1.5"><button onclick="pwPlayRec('${id}')" class="${btn}">${on ? '⏹ 停止' : b === undefined ? '⏳' : '▶ 播放'}</button><button onclick="pwPrac(this.dataset.t)" data-t="${pwEsc(o.text)}" class="${btn}">🎯 練習</button><button onclick="prDlRec('${id}')" class="${btn}" aria-label="下載">⬇</button><button onclick="prDelRec('${id}')" class="${btn}" style="color:#e11d48;font-weight:700">刪除</button></span></div></div>`;
+  return `<div style="border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 10px;margin-bottom:8px"><p class="${prWc(o.text) > 3 ? 'leading-relaxed' : 'text-base font-bold'} break-words">${pwEsc(o.text)}</p>${ipa ? `<p class="text-sm text-slate-500 break-words">${pwEsc(ipa)}</p>` : ''}<div class="flex flex-wrap items-center gap-2 mt-1.5">${score}<span class="text-xs text-slate-500">${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())} ${o.file ? '☁' : '📱本機'}</span><span class="ml-auto flex items-center gap-1.5"><button onclick="pwPlayRec('${id}')" class="${btn}">${on ? '⏹ 停止' : b === undefined ? '⏳' : '▶ 播放'}</button><button onclick="pwPrac(this.dataset.t)" data-t="${pwEsc(o.text)}" class="${btn}">🎯 練習</button><button onclick="prDlRec('${id}')" class="${btn}" aria-label="下載">⬇</button><button onclick="prDelRec('${id}')" class="${btn}" style="color:#e11d48;font-weight:700">刪除</button></span></div></div>`;
 }
 function pwRecBody() {
   const L = prRecAll(), shown = L.slice(0, PW.show);
