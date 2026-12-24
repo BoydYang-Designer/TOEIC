@@ -14525,6 +14525,42 @@
    "engine": "azure",
    "date": "2026-10-15 14:25"
   },
+  "audio/daily/vocab/appliance_dx1.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "You can apply for the assistant position on our website.",
+   "size": 33408
+  },
+  "audio/daily/vocab/appliance_dx2.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Each applicant will have a short interview with the office manager.",
+   "size": 37632
+  },
+  "audio/daily/vocab/appliance_dx3.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "We received your application and will contact you next week.",
+   "size": 36864
+  },
+  "audio/daily/vocab/appliance_dx4.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "The new rule is applicable to all employees in this building.",
+   "size": 37248
+  },
   "audio/daily/vocab/appliance_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -42182,6 +42218,24 @@
    "engine": "azure",
    "date": "2026-10-15 14:25"
   },
+  "audio/daily/vocab/certify_dx1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Our factory received safety certification after a two-day inspection.",
+   "size": 38208
+  },
+  "audio/daily/vocab/certify_dx2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Please attach a copy of your training certificate to the application.",
+   "size": 35904
+  },
   "audio/daily/vocab/certify_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -60314,6 +60368,15 @@
    "date": "2026-12-23 09:08",
    "text": "Machine tools remain the core business of our company.",
    "size": 30528
+  },
+  "audio/daily/vocab/cord_dx1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Our booth staff will use a cordless drill during setup.",
+   "size": 30336
   },
   "audio/daily/vocab/cord_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -161510,6 +161573,15 @@
    "text": "Each retail outlet reports its weekly sales to the head office.",
    "size": 37824
   },
+  "audio/daily/vocab/outlet_c10.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Please connect the printer directly to the wall outlet.",
+   "size": 30144
+  },
   "audio/daily/vocab/outlet_c2.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -161564,6 +161636,24 @@
    "text": "Painting gives her a creative outlet after a busy workweek.",
    "size": 34560
   },
+  "audio/daily/vocab/outlet_c8.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "The weekend market is an outlet for local farmers' fruit.",
+   "size": 33600
+  },
+  "audio/daily/vocab/outlet_c9.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Our company plans to add ten sales outlets next year.",
+   "size": 31680
+  },
   "audio/daily/vocab/outlet_cf1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -161610,13 +161700,13 @@
    "size": 39168
   },
   "audio/daily/vocab/outlet_en.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
+   "voice": "af_jessica",
+   "want": "af_jessica",
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-03 17:19",
-   "text": "a shop or place where a company sells its goods",
-   "size": 28032
+   "date": "2026-12-24 11:14",
+   "text": "a shop or place where a company sells its goods; also a place on a wall for electric power, or a way to express feelings or ideas",
+   "size": 65280
   },
   "audio/daily/vocab/outlet_fx1.mp3": {
    "voice": "af_heart",
@@ -161680,6 +161770,15 @@
    "date": "2026-12-03 17:20",
    "text": "Please plug the charger into the outlet next to the desk.",
    "size": 30144
+  },
+  "audio/daily/vocab/outlet_s2x1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "Our London office needs another socket near the meeting table.",
+   "size": 34368
   },
   "audio/daily/vocab/outlet_s3.mp3": {
    "voice": "af_heart",
@@ -268989,6 +269088,15 @@
    "text": "an obstacle to",
    "size": 17472
   },
+  "audio/daily/words/an-outlet-for.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "an outlet for",
+   "size": 16320
+  },
   "audio/daily/words/an-outrage.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -347827,14 +347935,11 @@
    "date": "2026-11-29 17:04"
   },
   "audio/daily/words/revision.mp3": {
-   "voice": "af_alloy",
-   "want": "af_sky",
-   "mark": 1798079858597,
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-24 10:40",
    "text": "revision",
-   "size": 13824
+   "size": 34073,
+   "engine": "manual",
+   "mark": 1798079858597,
+   "date": "2026-12-24 10:50"
   },
   "audio/daily/words/revisions.mp3": {
    "voice": "af_heart",
@@ -349314,6 +349419,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:19"
+  },
+  "audio/daily/words/sales-outlet.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "sales outlet",
+   "size": 13632
   },
   "audio/daily/words/sales-prediction.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -369741,6 +369855,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 13:57"
+  },
+  "audio/daily/words/wall-outlet.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 11:14",
+   "text": "wall outlet",
+   "size": 10752
   },
   "audio/daily/words/wall.mp3": {
    "voice": "af_heart",
