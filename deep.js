@@ -304,7 +304,7 @@
     const add = filter === 'all' ? b("dpAsk('usage')", '＋ 提問') + b("dpAsk('story')", '＋ 印象短文') : b(`dpAsk('${filter}')`, '＋ ' + TYPE[filter]);
     return `<details ${opened ? 'open' : ''} ontoggle="dpToggle(this.open)"><summary class="dp-sum"><span class="dp-ico" aria-hidden="true"></span><span class="dp-sum-main"><span class="dp-sum-t">深入詳解</span><span class="dp-sum-s">這個字的文法、用法、比較與短文</span></span>${L.length ? `<span class="dp-count">${L.length}</span>` : ''}${wait ? `<span class="dp-wait">待回答 ${wait}</span>` : ''}<span class="dp-chev" aria-hidden="true"></span></summary><div class="dp-inner"><div class="flex flex-wrap gap-2 mt-3" role="tablist">${tabs}</div>
       <ul>${listHtml(shown, word)}</ul>${shown.length ? '' : '<p class="text-xs text-slate-500 mt-3">這一類還沒有內容。</p>'}
-      <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}${b('dpSuggest()', '✨ 請 AI 建議（複製提示詞）')}</div>
+      <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}${b('dpSuggest()', sugLabel(filter)) + b('dpSugHelp()', '❔ 建議範圍')}</div>
       <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 文法／意思／用法／單字比較／印象短文」。</p>
       <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}${L.some(r => r.a) ? b('dpDl()', '⬇ 下載目前深入詳解（JSON）') : ''}</div>${L.some(r => r.a) ? '<p class="text-xs text-slate-500 mt-2">下載的 JSON 已附上給 AI 的修改指示：把它和你的修改要求一起交給 AI，AI 回傳的 JSON 再用 json_merge.py 合併。</p>' : ''}</div></div></details>`;
   }
@@ -445,21 +445,52 @@
 - 詞性一律用縮寫 n.、v.、adj.、adv.（例如「- extend：v. 延長」），不要寫「名詞」「動詞」「形容詞」「副詞」。
 - text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前（例如「- addition：…」），段落之間空一行。修正了 old 哪些地方只在聊天回覆說明，不要寫進 text。`;
 
-  /* ✨ 請 AI 建議：還沒想到要比較什麼時用。AI 先列候選，我回覆編號後才產生 JSON（格式同 dpCopy，json_merge.py 照常合併）。 */
+  /* 「請 AI 建議」的設定：提示詞、按鈕文字、「建議範圍」說明表都從這裡讀。
+     ⚠️ 之後改建議規則（數量、類型、方向）只改這一段，說明表會自動跟著變；
+        如果改的是這段以外的行為（例如改成不分組、不用回覆編號），要一併更新 dpSugHelp() 的文字。 */
+  const SUG_EACH = 2; // 「全部」時每一類最多幾個
+  const SUG_ONE = 6;  // 單一頁籤最多幾個
+  const SUG_ALL = SUG_EACH * Object.keys(TYPE).length;
+  const SUG = {
+    grammar: { unit: '個', hint: word => `只挑「${word}」這個字常考或容易用錯的文法點。` },
+    usage: { unit: '個', hint: word => `只挑「${word}」常考或容易用錯的意思、搭配與用法。` },
+    compare: { unit: '組', hint: word => `找和「${word}」意思相近、拼字或發音容易混、或考試常放在同一組選項的字，每組 2–5 個字。` },
+    story: { unit: '個', hint: () => '建議用哪種風格（故事／演講／對話）、練哪些用法、綁哪些字。' }
+  };
+  const sugLine = (k, word) => `- ${k}（${TYPE[k]}）：${SUG[k].hint(word)}`;
+  const sugLabel = k => `✨ 請 AI 建議${k === 'all' ? '全部' : TYPE[k]}（複製提示詞）`;
+
+  window.dpSugHelp = () => {
+    const rows = ['all', ...Object.keys(TYPE)].map(k => {
+      const name = k === 'all' ? '全部' : TYPE[k];
+      const what = k === 'all'
+        ? `${Object.values(TYPE).join('、')}四類都評估，分組列出。每類最多 ${SUG_EACH} 個（合計最多 ${SUG_ALL} 個），某一類沒有值得做的要說明原因`
+        : `只建議${TYPE[k]}，最多 ${SUG_ONE} ${SUG[k].unit}`;
+      const on = k === filter; // 目前的頁籤整列標示
+      const td = 'border-bottom:1px solid rgba(148,163,184,.4);padding:6px 4px;vertical-align:top;';
+      return `<tr style="${on ? 'background:rgba(251,191,36,.18)' : ''}"><td style="${td}white-space:nowrap;font-weight:600">${name}${on ? '<br><span style="font-size:0.6875rem;font-weight:400">目前頁籤</span>' : ''}</td><td style="${td}">${sugLabel(k)}</td><td style="${td}">${what}</td></tr>`;
+    }).join('');
+    const th = 'text-align:left;padding:4px;border-bottom:2px solid rgba(148,163,184,.6)';
+    modal('✨ 請 AI 建議：各頁籤的範圍', `<div style="max-height:60vh;overflow:auto"><table class="text-sm" style="width:100%;border-collapse:collapse"><thead><tr><th style="${th}">頁籤</th><th style="${th}">按鈕文字</th><th style="${th}">AI 會建議什麼</th></tr></thead><tbody>${rows}</tbody></table></div><p class="text-xs text-slate-500 mt-2">AI 會先列出建議；你回覆編號後，它才產生 JSON，再用 json_merge.py 合併。</p>`, 'dnClose()', '知道了');
+  };
+
+  /* ✨ 請 AI 建議：範圍跟著目前的頁籤（全部＝四類都評估；單一頁籤＝只建議那一類）。AI 先列候選，我回覆編號後才產生 JSON（格式同 dpCopy，json_merge.py 照常合併）。 */
   window.dpSuggest = () => {
     const D = data(); if (!D) return;
     const word = D.e.text, score = (D.x && D.x.level && D.x.level.score) || 600;
     const have = mine(word).map(r => ({ type: r.type, words: r.words && r.words.length ? r.words : [r.word], q: r.q || '' })); // 已有的（含待回答、草稿），避免重複
-    const ids = Array.from({ length: 6 }, () => dnId('dp'));
+    const only = filter === 'all' ? '' : filter; // 目前的頁籤
+    const max = only ? SUG_ONE : SUG_ALL;
+    const ids = Array.from({ length: max }, () => dnId('dp'));
     const d = new Date(), stamp = [d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()].map(n => String(n).padStart(2, '0')).join('');
     const file = (word.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'word') + '_' + stamp + '_deep.json';
     auCopy(`你是 TOEIC 英語老師。程度約 ${score} 分，中文用繁體。我正在學「${word}」，但想不到可以深入學什麼，請幫我規劃。
 
 【第一步：只列建議，先不要產生 JSON】
-列出最多 6 個值得做的深入詳解，依 TOEIC 實用度排序，每個一行：編號、類型、單字、要解決的疑問、為什麼值得學。
-- compare（單字比較）：找和「${word}」意思相近、拼字或發音容易混、或考試常放在同一組選項的字，每組 2–5 個字。
-- usage（意思／用法）、grammar（文法）：只挑這個字常考或容易用錯的點。
-- story（印象短文）：有幫助時才建議。
+${only ? `這次只要「${TYPE[only]}」（type: ${only}）的建議，其他類型不要列。
+列出最多 ${max} 個，依 TOEIC 實用度排序` : `這次四種類型都要評估：${Object.values(TYPE).join('、')}。
+依這四類分組列出，每類最多 ${SUG_EACH} 個、合計最多 ${max} 個，組內依 TOEIC 實用度排序；某一類沒有值得做的，也要寫一句原因`}，每個一行：編號、類型、單字、要解決的疑問、為什麼值得學。編號從 1 連續排下去。
+${(only ? [only] : Object.keys(SUG)).map(k => sugLine(k, word)).join('\n')}
 - 下面「已經有的」不要重複。沒有值得做的就少列，不要湊數。
 列完後停下來，等我回覆要做哪幾個（例如「1、3」）。
 
@@ -469,14 +500,14 @@ ${JSON.stringify(have, null, 2)}
 【第二步：我回覆編號後，才照下面的規則產生內容】
 - 每個選中的建議是一題。id 依序從這裡取用，不要自己編：${ids.join('、')}
 - word 一律填「${word}」；words 是這一題綁定的單字，第一個是「${word}」，每個字都要講到。
-- type 是 grammar、usage、compare、story。q 寫這一題的疑問；story 的 q 只寫風格（故事／演講／對話）。quote 填空字串，replaces 填空陣列。
+- type ${only ? `一律填 ${only}` : '是 grammar、usage、compare、story'}。q 寫這一題的疑問；story 的 q 只寫風格（故事／演講／對話）。quote 填空字串，replaces 填空陣列。
 - grammar、usage、compare：text 先直接回答，再說判斷方法；examples 給 2–4 句（8–15 字、商務情境），錯誤示範加 "ok": false。不是絕對規則就說明是「多半如此」。
 - story：en 寫 80–120 字，「${word}」出現 3–4 次，words 裡其他字至少各 1 次，只挑 2–3 個常見用法；zh 放中文翻譯。
 ${RULES}
 【輸出】請產生可下載的 JSON 檔案，檔名 ${file}（UTF-8、純 JSON）。同時在聊天裡用繁體中文條列主要內容（每題結論與重點例句，不要貼出整份 JSON）。無法產生檔案時才附 json 程式碼區塊。
 格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"text":"","examples":[{"en":"","zh":""}],"quiz":[],"en":"","zh":""}]}
 用不到的回答欄位省略。`);
-    dnToast('已複製，貼給 AI 後回覆要做的編號');
+    dnToast('已複製「' + (only ? TYPE[only] : '全部') + '」建議提示詞，貼給 AI 後回覆編號');
   };
 
   window.dpCopy = () => {

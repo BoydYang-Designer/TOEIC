@@ -201390,13 +201390,10 @@
    "size": 40896
   },
   "audio/daily/vocab/retain_en.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-03 17:21",
-   "text": "to keep something or someone and not lose it",
-   "size": 25728
+   "text": "to keep something or someone and not lose it, or to remember information, or to pay someone such as a lawyer to work for you",
+   "size": 156953,
+   "engine": "manual",
+   "date": "2026-12-24 09:34"
   },
   "audio/daily/vocab/retain_fx1.mp3": {
    "voice": "af_heart",
@@ -201461,6 +201458,15 @@
    "text": "The store hopes to retain most of its regular customers.",
    "size": 32832
   },
+  "audio/daily/vocab/retain_s1x1.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "The manager offered a pay raise to retain her best salesperson.",
+   "size": 34752
+  },
   "audio/daily/vocab/retain_s2.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -201469,6 +201475,15 @@
    "date": "2026-12-03 17:22",
    "text": "She can retain long lists of numbers without taking notes.",
    "size": 33984
+  },
+  "audio/daily/vocab/retain_s2x1.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "New employees retain safety rules better after a short practice session.",
+   "size": 43200
   },
   "audio/daily/vocab/retain_s3.mp3": {
    "voice": "af_heart",
@@ -242794,6 +242809,24 @@
    "engine": "azure",
    "date": "2026-11-10 17:11"
   },
+  "audio/daily/vocab/turnover_cf2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "The turnout at our product launch was higher than expected.",
+   "size": 31680
+  },
+  "audio/daily/vocab/turnover_cf3.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "Flexible hours have greatly improved staff retention at our company.",
+   "size": 38016
+  },
   "audio/daily/vocab/turnover_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -242886,6 +242919,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 17:11"
+  },
+  "audio/daily/vocab/turnover_sx2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "The firm will cut jobs through attrition instead of layoffs.",
+   "size": 33216
   },
   "audio/daily/vocab/twist_c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -270016,6 +270058,15 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-11-29 17:06"
+  },
+  "audio/daily/words/attrition.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "attrition",
+   "size": 17088
   },
   "audio/daily/words/auction.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -362391,6 +362442,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-11 12:01"
+  },
+  "audio/daily/words/turnout.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 09:44",
+   "text": "turnout",
+   "size": 15936
   },
   "audio/daily/words/turnover-rate.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
