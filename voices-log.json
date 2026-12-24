@@ -20700,6 +20700,15 @@
    "engine": "azure",
    "date": "2026-11-26 10:14"
   },
+  "audio/daily/vocab/attendance_c5.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "Attendance at the safety course is free for all staff.",
+   "size": 28608
+  },
   "audio/daily/vocab/attendance_cf1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -173516,6 +173525,15 @@
    "text": "Please do not touch any of the exhibits in this room.",
    "size": 29760
   },
+  "audio/daily/vocab/please-don-t-put-off-the-client-report-a-fadb46.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "Please don't put off the client report again.",
+   "size": 25344
+  },
   "audio/daily/vocab/please-edit-the-newsletter-and-correct-a-91febf.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -186489,6 +186507,60 @@
    "rate": "-10%",
    "engine": "kokoro",
    "date": "2026-12-03 08:54"
+  },
+  "audio/daily/vocab/put-off_s1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "The manager put off the training session until next month.",
+   "size": 32064
+  },
+  "audio/daily/vocab/put-off_s2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "Stop putting off your expense report and finish it today.",
+   "size": 31488
+  },
+  "audio/daily/vocab/put-off_s3.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "Poor service can put off customers who visit for the first time.",
+   "size": 35328
+  },
+  "audio/daily/vocab/put-off_se1.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "to move something to a later time",
+   "size": 21696
+  },
+  "audio/daily/vocab/put-off_se2.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "to not do something you should do now, and leave it for later",
+   "size": 32640
+  },
+  "audio/daily/vocab/put-off_se3.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "to make someone not want something or not like it",
+   "size": 26496
   },
   "audio/daily/vocab/put-off_sx1.mp3": {
    "voice": "af_heart",
@@ -234318,6 +234390,15 @@
    "engine": "azure",
    "date": "2026-11-19 10:22"
   },
+  "audio/daily/vocab/the-board-decided-to-defer-its-decision-07d726.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "The board decided to defer its decision until June.",
+   "size": 30912
+  },
   "audio/daily/vocab/the-button-is-connected-to-both-sides-by-1cfb0d.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -234365,6 +234446,15 @@
    "date": "2026-12-24 10:44",
    "text": "The company had to submit to a government investigation.",
    "size": 37440
+  },
+  "audio/daily/vocab/the-company-suspended-the-service-during-2e6437.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "The company suspended the service during maintenance.",
+   "size": 32832
   },
   "audio/daily/vocab/the-company-was-fined-for-discriminating-3dad39.mp3": {
    "voice": "af_heart",
@@ -239860,6 +239950,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 17:10"
+  },
+  "audio/daily/vocab/traffic-delayed-the-delivery-by-two-hour-003a6a.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "Traffic delayed the delivery by two hours.",
+   "size": 26496
   },
   "audio/daily/vocab/trailer_c1.mp3": {
    "voice": "am_echo",
@@ -257032,6 +257131,15 @@
    "text": "We decided to postpone the meeting until next Monday.",
    "size": 31488
   },
+  "audio/daily/vocab/we-decided-to-postpone-the-meeting-until-9c2b5e.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "We decided to postpone the meeting until Friday.",
+   "size": 29184
+  },
   "audio/daily/vocab/we-deliberately-avoid-using-overly-stron-11359a.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -257173,6 +257281,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:01"
+  },
+  "audio/daily/vocab/we-postponed-signing-the-contract-until-367afd.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "We postponed signing the contract until Monday.",
+   "size": 33792
   },
   "audio/daily/vocab/we-postponed-the-meeting-to-an-earlier-d-e3dd5f.mp3": {
    "voice": "af_heart",
@@ -273135,6 +273252,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-19 17:23"
+  },
+  "audio/daily/words/attendance-at.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:42",
+   "text": "attendance at",
+   "size": 18624
   },
   "audio/daily/words/attendance-rate.mp3": {
    "voice": "af_heart",
@@ -291476,6 +291602,15 @@
    "engine": "kokoro",
    "date": "2026-12-03 08:54"
   },
+  "audio/daily/words/defer-consideration.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "defer consideration",
+   "size": 21504
+  },
   "audio/daily/words/defer-payment.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -291695,6 +291830,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-12 19:49"
+  },
+  "audio/daily/words/delay-a-shipment.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "delay a shipment",
+   "size": 14400
+  },
+  "audio/daily/words/delay-the-launch.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "delay the launch",
+   "size": 19968
   },
   "audio/daily/words/delayed-shipment.mp3": {
    "voice": "af_sarah",
@@ -338575,6 +338728,15 @@
    "text": "postpone indefinitely",
    "size": 17856
   },
+  "audio/daily/words/postpone-making-a-decision.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "postpone making a decision",
+   "size": 24000
+  },
   "audio/daily/words/postpone-the-launch.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -338583,6 +338745,15 @@
    "date": "2026-12-16 15:53",
    "text": "postpone the launch",
    "size": 16704
+  },
+  "audio/daily/words/postpone-until-friday.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "postpone until Friday",
+   "size": 23424
   },
   "audio/daily/words/postpone-until-further-notice.mp3": {
    "voice": "af_heart",
@@ -342282,6 +342453,24 @@
    "date": "2026-12-17 08:55",
    "text": "put off a decision",
    "size": 15744
+  },
+  "audio/daily/words/put-off-a-meeting.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "put off a meeting",
+   "size": 14208
+  },
+  "audio/daily/words/put-off-doing-something.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-24 13:46",
+   "text": "put off doing something",
+   "size": 17088
   },
   "audio/daily/words/put-off.mp3": {
    "voice": "af_heart",
