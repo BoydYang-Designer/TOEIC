@@ -3,7 +3,7 @@
    只需改下面 CFG：pages／py 是「起點」，掃描時發現的 .html／.py 會自動加進來。 */
 (function () {
 const CFG = {
-  pages: ['index.html', 'daily.html', 'vocab.html', ...[1, 2, 3, 4, 5, 6, 7].map(n => `part${n}.html`)],
+  pages: ['index.html', 'daily.html', 'vocab.html', ...[1, 2, 3, 4, 5, 6, 7].map(n => `exam/part${n}.html`)],
   py: ['json_merge.py', 'daily_timestamps.py', 'daily-auto-speech.py', 'Scan總表與音檔.py', ...[1, 2, 3, 4, 5, 6, 7].map(n => `part${n}-auto-speech.py`)],
   /* 「依 Part 看」的卡片。pages＝這個 Part 的網頁；key＝這個 Part 的核心資料／程式（用來找出哪些 py 工具會碰到它）。
      之後要加 Part 1～7，照格式多寫一筆即可，例如：
@@ -14,13 +14,13 @@ const CFG = {
     { id: 'daily', icon: '📅', name: 'Daily 每日練習', pages: ['daily.html'], key: ['daily.json'], desc: '每日文章、單字詳解、音檔與句子 timing' },
     { id: 'tsl', icon: '📚', name: 'TSL 單字總表', pages: ['vocab.html'], key: ['vocab_index.json', 'tsl.js'], desc: '1250 字總表、主題分類、已收錄／缺詳解進度' },
     /* aud＝掃描看不出來、要手動指定的音檔資料夾；extra＝掃描看不到的東西（只顯示在卡片，不進對照表） */
-    { id: 'p1', icon: '🖼️', name: 'Part 1 照片描述', pages: ['part1.html'], key: ['part1.json'], aud: ['audio/p1/'], extra: ['images/{題目id}.jpg（每題一張圖）'], desc: '照片描述題庫：練習／測驗、圖片、音檔' },
-    { id: 'p2', icon: '💬', name: 'Part 2 應答問題', pages: ['part2.html'], key: ['part2.json'], aud: ['audio/p2/'], desc: '應答問題題庫：問句＋12 句回答、練習／測驗、音檔' },
-    { id: 'p3', icon: '🗣️', name: 'Part 3 簡短對話', pages: ['part3.html'], key: ['part3.json'], aud: ['audio/p3/'], desc: '簡短對話題庫：一組＝一段對話＋3 題、一句一檔音檔' },
-    { id: 'p4', icon: '📢', name: 'Part 4 簡短獨白', pages: ['part4.html'], key: ['part4.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md'], desc: '簡短獨白題庫：一組＝一段獨白＋3 題、音檔（自己讀 audio/index.json，不載入 audio.js）' },
-    { id: 'p5', icon: '✏️', name: 'Part 5 句子填空', pages: ['part5.html'], key: ['part5.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md'], desc: '句子填空題庫：一題＝一句＋1 正解＋11 干擾項（自己讀 audio/index.json，不載入 audio.js）' },
-    { id: 'p6', icon: '📄', name: 'Part 6 段落填空', pages: ['part6.html'], key: ['part6.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md'], desc: '段落填空題庫：一題＝一篇文章、4 個空格' },
-    { id: 'p7', icon: '📖', name: 'Part 7 閱讀理解', pages: ['part7.html'], key: ['part7.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md、part7_設計指引.md'], desc: '閱讀理解題庫：一組＝1–3 份文件＋2–5 題（自己讀 audio/index.json，不載入 audio.js）' }
+    { id: 'p1', icon: '🖼️', name: 'Part 1 照片描述', pages: ['exam/part1.html'], key: ['part1.json'], aud: ['audio/p1/'], extra: ['images/{題目id}.jpg（每題一張圖）'], desc: '照片描述題庫：練習／測驗、圖片、音檔' },
+    { id: 'p2', icon: '💬', name: 'Part 2 應答問題', pages: ['exam/part2.html'], key: ['part2.json'], aud: ['audio/p2/'], desc: '應答問題題庫：問句＋12 句回答、練習／測驗、音檔' },
+    { id: 'p3', icon: '🗣️', name: 'Part 3 簡短對話', pages: ['exam/part3.html'], key: ['part3.json'], aud: ['audio/p3/'], desc: '簡短對話題庫：一組＝一段對話＋3 題、一句一檔音檔' },
+    { id: 'p4', icon: '📢', name: 'Part 4 簡短獨白', pages: ['exam/part4.html'], key: ['part4.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md'], desc: '簡短獨白題庫：一組＝一段獨白＋3 題、音檔（自己讀 audio/index.json，不載入 audio.js）' },
+    { id: 'p5', icon: '✏️', name: 'Part 5 句子填空', pages: ['exam/part5.html'], key: ['part5.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md'], desc: '句子填空題庫：一題＝一句＋1 正解＋11 干擾項（自己讀 audio/index.json，不載入 audio.js）' },
+    { id: 'p6', icon: '📄', name: 'Part 6 段落填空', pages: ['exam/part6.html'], key: ['part6.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md'], desc: '段落填空題庫：一題＝一篇文章、4 個空格' },
+    { id: 'p7', icon: '📖', name: 'Part 7 閱讀理解', pages: ['exam/part7.html'], key: ['part7.json'], extra: ['註解提到的規格文件：PART_UI_GUIDE.md、part7_設計指引.md'], desc: '閱讀理解題庫：一組＝1–3 份文件＋2–5 題（自己讀 audio/index.json，不載入 audio.js）' }
   ]
 };
 const $ = id => document.getElementById('mp-' + id);

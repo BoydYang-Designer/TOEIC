@@ -63,7 +63,7 @@ MODULES = {
 }
 for _n in range(1, 8):   # part1 … part7：同樣的檔案結構
     MODULES['part%d' % _n] = {'title': 'Part %d（part%d.html／.js／.json＋音檔清單）' % (_n, _n),
-                              'files': ['part%d.html' % _n, 'part%d.js' % _n, 'part%d.json' % _n, 'style.css', 'PART_UI_GUIDE.md'],
+                              'files': ['exam/part%d.html' % _n, 'exam/part%d.js' % _n, 'part%d.json' % _n, 'style.css', 'PART_UI_GUIDE.md'],
                               'dirs': ['audio/p%d' % _n]}
 # <<< MODULES <<<
 
