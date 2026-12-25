@@ -598,27 +598,80 @@ function topicSections() { // 題材模式：每個 D 的小主題清單（✔ �
 }
 /* ===== 每篇文章的三種學習進度（文章總表用；只讀現有紀錄，不寫入，也不改紀錄格式） =====
    🎧 文章語音：S.spk[文章]，句子達標數／總句數；達標標準與 speak.js 的 skDone 相同（每句都 ≥80，或整篇 ≥80）
-   📝 測驗：隨堂測驗（S.ans）與最近一次綜合測驗的單字測驗（quiz.js 的 qzLast），取較高的
-   🔤 單字語音：核心單字的「詳解語音總分」（pron.js 的 prDetailPct，和單字卡右上角的數字相同）達門檻的字數／核心單字數
+   📝 綜合測驗掌握度（不含隨堂測驗、不看單次成績）：讀 toeicQuizV1 每一題「最近一次」的對錯，同一題只算一次。
+      每個字的分數＝最近答對的題數 ÷ PG_QN 題（考超過 PG_QN 題就除以考過的題數；題庫不到 PG_QN 題就除以題庫題數），整篇＝所有字的平均。
+      不用「全部題目」當分母：一篇的題庫中位數約 500 題、W1D1 超過 9,000 題，永遠不會滿。PG_QN 與詳解頁「✓ 已掌握」的 8 題相同
+      要算的字＝文章頁「📄 本篇文章」＋「🔗 詳解延伸」的單字、片語；移除的延伸詳解就不算
+   🔤 單字語音：核心單字＋詳解延伸（單字、片語）的「詳解語音總分」（pron.js 的 prDetailPct，和單字卡右上角的數字相同）達門檻的字數／總字數
    三項都達標＝已完成；都沒有紀錄＝未開始；其他＝學習中。要調整標準改 PG_QUIZ、PG_WORD、PG_WORDS 就好 */
-const PG_QUIZ = 80;   // 測驗達標（%）
+const PG_QUIZ = 80;   // 綜合測驗掌握度達標（%）
+const PG_QN = 8;      // 每個字至少要答對幾題不同的題目才算滿
 const PG_WORD = 60;   // 單字詳解語音總分達標（%），與「單字練習」今日推薦的預設門檻相同
-const PG_WORDS = 0.8; // 核心單字要有幾成達標
+const PG_WORDS = 0.8; // 要有幾成的字達標
+/* 🔤 要算的字＝核心單字＋「🔗 詳解延伸」的單字、片語（句子不算）。每個字的詳解練習項目只算一次就記住，入庫有變動才重算 */
+const PG_KEYS = new Map(); let PG_DATA = null;
+function pgWords(x) {
+  if (PG_DATA !== DATA) { PG_KEYS.clear(); PG_DATA = DATA; }
+  const id = idOf(x), sig = dnMarksOf(id).map(m => m.id + ':' + m.text + ':' + (m.updated || 0)).join('|'), c = PG_KEYS.get(id);
+  if (c && c.sig === sig) return c.L;
+  const { art, ext } = dyLibItems(x), seen = new Set(), L = [], qs = new Set();
+  (x.vocab || []).concat(ext.word.concat(ext.phrase).map(o => ({ word: o.m.text }))).forEach(v => {
+    const k = dnKey(v.word); if (!k || seen.has(k)) return; seen.add(k);
+    let keys = []; try { keys = prDetailKeys(x, v); } catch (e) {}
+    L.push({ k: prNorm(v.word), keys });
+  });
+  art.word.concat(art.phrase, ext.word, ext.phrase).forEach(o => { // 綜合測驗的字鍵（與 quiz.js 的 q.w 相同：有詳解用原形）；還沒有詳解的入庫字沒有題目，不算
+    const t = o.k === 'core' ? o.v.word : o.m.text, e = [dnFindExtraAny(x, t)].find(q => q && q.type !== 'sentence');
+    if (e || o.k === 'core') qs.add(qzKey(e ? e.lemma || e.text : t));
+  });
+  L.qs = [...qs]; PG_KEYS.set(id, { sig, L }); return L;
+}
+/* 每個字的題庫題數（只有不到 PG_QN 題的字才需要）：組題庫很花時間，先當作 PG_QN 題，空閒時一篇一篇算好再更新畫面 */
+const PG_CNT = new Map(); let PG_TODO = new Set(), PG_TM = 0, PG_REC = null;
+const pgCntSig = x => idOf(x) + '|' + dnExtraOf(x).length + '|' + pgWords(x).qs.join(',') + '|' + QZ_ITEMS.length;
+function pgCount(x) {
+  const c = PG_CNT.get(idOf(x)); if (c && c.sig === pgCntSig(x)) return c.n;
+  PG_TODO.add(x); if (!PG_TM) PG_TM = setTimeout(pgCountRun, 300); return null;
+}
+function pgCountRun() {
+  PG_TM = 0; const x = [...PG_TODO][0]; if (!x) return; PG_TODO.delete(x);
+  const n = new Map(); try { qzBuild(x).forEach(q => { if (q.w) n.set(q.w, (n.get(q.w) || 0) + 1); }); } catch (e) {}
+  PG_CNT.set(idOf(x), { sig: pgCntSig(x), n });
+  if (PG_TODO.size) { PG_TM = setTimeout(pgCountRun, 30); return; }
+  if (cur.view === 'home') { PG_REC = null; const y = window.scrollY, t = main.querySelector('.overflow-x-auto'), l = t ? t.scrollLeft : 0; renderMatrix(); const t2 = main.querySelector('.overflow-x-auto'); if (t2) t2.scrollLeft = l; window.scrollTo({ top: y }); }
+}
+function pgRecs() { // 文章id|字 → { ok 最近答對的題數, n 考過的題數 }；畫一次總表只整理一次
+  if (PG_REC) return PG_REC;
+  const m = new Map(); qzReload().forEach(r => {
+    if (!r || !r.id || /^[SA]\|/.test(String(r.id))) return;
+    const p = String(r.id).split('|'); if (p.length < 3) return;
+    const k = p[0] + '|' + p[1], o = m.get(k) || { ok: 0, n: 0 }; o.n++; if (r.last) o.ok++; m.set(k, o);
+  });
+  PG_REC = m; setTimeout(() => { PG_REC = null; }, 0); return m;
+}
+function pgQuiz(x) {
+  const id = idOf(x), ks = pgWords(x).qs, R = pgRecs();
+  const rs = ks.map(k => { // 詳解在別篇的字：題目的紀錄記在那一篇，兩邊合計
+    const src = dnExtraSrc(x, k), a = R.get(id + '|' + k), b = src && src !== x && !isLib(src) ? R.get(idOf(src) + '|' + k) : null;
+    return { k, ok: (a ? a.ok : 0) + (b ? b.ok : 0), n: (a ? a.n : 0) + (b ? b.n : 0) };
+  });
+  const on = rs.some(r => r.n > 0), cnt = on ? pgCount(x) : null;
+  const v = rs.map(r => { const have = cnt ? cnt.get(r.k) || 0 : PG_QN; return r.n || have ? Math.min(1, r.ok / Math.max(r.n, Math.min(PG_QN, have), 1)) : null; }).filter(q => q !== null);
+  const pct = v.length ? Math.round(v.reduce((t, q) => t + q, 0) / v.length * 100) : 0;
+  return { pct, words: v.length, full: v.filter(q => q * 100 >= PG_QUIZ).length, tried: rs.reduce((t, r) => t + r.n, 0), ok: rs.reduce((t, r) => t + r.ok, 0), on, done: v.length > 0 && pct >= PG_QUIZ };
+}
 function pgOf(x) {
   const id = idOf(x), r = (S.spk || {})[id] || {}, wk = r.wk || {}, sc = r.s || {};
   const sn = skBuild(x).length, sok = Math.min(sn, Object.keys(sc).filter(k => sc[k] >= SK_PASS && !wk[k]).length);
   const voice = { n: sn, ok: sok, whole: r.w || 0, done: skDone(x), on: (r.w || 0) > 0 || Object.keys(sc).some(k => sc[k] > 0) };
-  const a = S.ans[id], qn = (x.questions || []).length, l = typeof qzLast === 'function' ? qzLast(id) : null;
-  const daily = a && a.done && qn ? Math.round(a.score / qn * 100) : null, full = l && l.n ? Math.round(l.ok / l.n * 100) : null;
-  const best = daily === null && full === null ? null : Math.max(daily === null ? 0 : daily, full === null ? 0 : full);
-  const quiz = { daily, full, pct: best, done: best !== null && best >= PG_QUIZ, on: best !== null || !!(a && (a.sel || []).some(v => v !== null)) };
-  const ws = (x.vocab || []).map((v, i) => (typeof prDetailPct === 'function' && prDetailPct(id, i)) || { pct: 0, done: 0 });
+  const quiz = pgQuiz(x);
+  const ws = pgWords(x).map(o => ({ own: prBest(o.k), pct: o.keys.length ? Math.round(o.keys.reduce((t, k) => t + prBest(k), 0) / o.keys.length) : 0 })); // 與 prDetailPct 同一套算法
   const wok = ws.filter(o => o.pct >= PG_WORD).length;
-  const word = { n: ws.length, ok: wok, avg: ws.length ? Math.round(ws.reduce((t, o) => t + o.pct, 0) / ws.length) : 0, done: ws.length > 0 && wok >= Math.ceil(ws.length * PG_WORDS), on: wok > 0 || (x.vocab || []).some(v => typeof prBest === 'function' && prBest(prNorm(v.word)) > 0) }; // 練過單字本身才算開始（例句、搭配詞會和別篇共用紀錄，只有那些不算）
+  const word = { n: ws.length, ok: wok, avg: ws.length ? Math.round(ws.reduce((t, o) => t + o.pct, 0) / ws.length) : 0, done: ws.length > 0 && wok >= Math.ceil(ws.length * PG_WORDS), on: ws.some(o => o.own > 0 || o.pct >= PG_WORD) }; // 練過單字本身才算開始（例句、搭配詞會和別篇共用紀錄，只有那些不算）
   /* bar＝進度條長度 0–100：滿格就是達標（不是滿分） */
   const bar = (g, v) => { g.bar = g.done ? 100 : g.on ? Math.max(8, Math.min(95, Math.round(v * 100))) : 0; };
   bar(voice, Math.max(sn ? sok / sn : 0, voice.whole / 100));
-  bar(quiz, (best || 0) / PG_QUIZ);
+  bar(quiz, quiz.pct / PG_QUIZ);
   bar(word, ws.length ? ws.reduce((t, o) => t + Math.min(1, o.pct / PG_WORD), 0) / ws.length : 0);
   return { voice, quiz, word, st: voice.done && quiz.done && word.done ? 'done' : voice.on || quiz.on || word.on ? 'doing' : 'new' };
 }
@@ -627,8 +680,8 @@ function pgLines(g) { // 格子裡的三條進度條：灰＝還沒開始、黃�
   return [['🎧', g.voice], ['📝', g.quiz], ['🔤', g.word]].map(([ic, o]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span><span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span></span>`).join('');
 }
 function pgTip(g) { // 滑鼠停留時的說明
-  const v = g.voice, q = g.quiz, w = g.word, p = n => n === null ? '未測驗' : n + '%';
-  return `\n【${PG_ST[g.st][0]}】\n🎧 文章語音：句子達標 ${v.ok}/${v.n}${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n📝 測驗：隨堂 ${p(q.daily)}、綜合 ${p(q.full)}\n🔤 單字語音：${w.ok}/${w.n} 個達標，平均 ${w.avg}%`;
+  const v = g.voice, q = g.quiz, w = g.word;
+  return `\n【${PG_ST[g.st][0]}】\n🎧 文章語音：句子達標 ${v.ok}/${v.n}${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n📝 綜合測驗掌握度 ${q.pct}%：考過 ${q.tried} 題、最近答對 ${q.ok} 題，${q.full}/${q.words} 個字已掌握\n🔤 單字語音：${w.ok}/${w.n} 個達標，平均 ${w.avg}%`;
 }
 
 const MX = {
@@ -648,7 +701,7 @@ const MX = {
       <span class="block font-semibold">W${last.week} · D${dShow(last)} ${thName(last)}</span>
       <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
     },
-    legend: () => '🎧 文章語音　📝 測驗　🔤 單字語音<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容，左右滑動可查看更多天。'
+    legend: () => '🎧 文章語音　📝 綜合測驗掌握度　🔤 單字語音（核心單字＋詳解延伸）<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容，左右滑動可查看更多天。'
   },
   media: {
     label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
@@ -1444,11 +1497,65 @@ function dyZone(x, key, title, hint, g, tools) {
 }
 function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
 function dyToggleZone(k) { cur['z' + k] = cur['z' + k] !== true; render(); }
+/* ===== 移除延伸詳解：勾選本篇「🔗 詳解延伸」的單字／片語 → 從本篇拿掉、移到「🆕 新單字」 =====
+   只動兩份現有紀錄：S.marks（拿掉那幾筆入庫）與 toeicNewWordsV1（加入，帶 mv＝來源文章）。daily.json 的詳解、S.pron 的練習紀錄都不動。
+   句子不能放進新單字，所以不列出。EXR＝{ id 文章, sel 勾選的入庫 id, undo 上一次移除的內容（只在重新整理前有效） } */
+let EXR = null, EXR_UNDO = null;
+const exrList = x => { const { ext } = dyLibItems(x); return ['word', 'phrase'].flatMap(k => dySorted(x, 'ext', ext[k])).map(o => o.m); };
+const exrTop = () => { const e = document.getElementById('exr'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (isMobile() ? 130 : 16) }); };
+function exrOpen() { EXR = { id: idOf(find(cur.w, cur.d)), sel: new Set() }; render(); exrTop(); }
+function exrClose() { EXR = null; render(); exrTop(); }
+function exrTog(id, on) { if (!EXR) return; EXR.sel[on ? 'add' : 'delete'](id); exrCount(); }
+function exrCount() { document.querySelectorAll('[data-exr-go]').forEach(b => { b.disabled = !EXR.sel.size; b.style.opacity = EXR.sel.size ? 1 : .4; b.textContent = `移除勾選的 ${EXR.sel.size} 個`; }); }
+function exrPick(mode) { // all 全選｜new 只選沒練過的｜none 全不選
+  const x = dnArt(EXR.id), L = exrList(x);
+  EXR.sel = new Set(mode === 'none' ? [] : L.filter(m => mode === 'all' || !prBest(prNorm(m.text))).map(m => m.id));
+  document.querySelectorAll('[data-exr]').forEach(c => { c.checked = EXR.sel.has(c.dataset.exr); }); exrCount();
+}
+function exrMove() {
+  const x = EXR && dnArt(EXR.id); if (!x || !EXR.sel.size) return;
+  const ms = exrList(x).filter(m => EXR.sel.has(m.id)); if (!ms.length) return;
+  const stars = ms.filter(m => S.saved && S.saved[dnSaveKey(m)]);
+  if (!confirm(`把 ${ms.length} 個字從本篇的詳解延伸移到「新單字」？\n詳解內容和練習紀錄都會保留。${stars.length ? `\n其中 ${stars.length} 個有收藏到生詞本，收藏會一起取消。` : ''}`)) return;
+  const now = Date.now(), base = DATA.map(idOf), undo = { id: EXR.id, marks: ms, stars: stars.map(dnSaveKey), add: [], old: [] };
+  ms.forEach((m, i) => {
+    const has = nwList().find(n => dnKey(n.text) === dnKey(m.text) && !n.cf && !n.sup); // 新單字裡已經有 → 沿用那一筆，不重複
+    if (has) { undo.old.push(JSON.parse(JSON.stringify(has))); has.mv = EXR.id; has.base = base; delete has.noauto; nwTouch(has); return; }
+    const n = { id: dnId('n') + i.toString(36), text: m.text, type: /\s/.test(m.text.trim()) ? 'phrase' : 'word', note: dnFindExtraAny(x, m.text) ? '' : String(m.note || '').trim(), ...(m.proper ? { proper: 1 } : {}), mv: EXR.id, created: now, updated: now, t: now, base };
+    nwList().push(n); undo.add.push(n.id);
+  });
+  nwSave();
+  let ok = false; try { const t = new Set(JSON.parse(localStorage.getItem(NW_KEY) || '[]').map(n => dnKey(n.text))); ok = ms.every(m => t.has(dnKey(m.text))); } catch (e) {}
+  if (!ok) { exrNwBack(undo); dnToast('存檔失敗，沒有移除任何字'); render(); return; } // 新單字沒存成功就不動本篇
+  const ids = new Set(ms.map(m => m.id)); undo.stars.forEach(k => { delete S.saved[k]; });
+  S.marks = dnMarks().filter(m => !(m.qid === undo.id && ids.has(m.id))); save();
+  EXR_UNDO = undo; EXR = null; render(); exrTop(); dnToast(`已移到新單字 ${ms.length} 個`);
+}
+function exrNwBack(u) { const add = new Set(u.add), old = new Map(u.old.map(n => [n.id, n])); NW = nwList().filter(n => !add.has(n.id)).map(n => old.get(n.id) || n); nwSave(); }
+function exrUndo() {
+  const u = EXR_UNDO; if (!u) return; EXR_UNDO = null;
+  const have = new Set(dnMarks().map(m => m.id)); S.marks = dnMarks().concat(u.marks.filter(m => !have.has(m.id)));
+  u.stars.forEach(k => { S.saved[k] = 1; }); save(); exrNwBack(u); render(); exrTop(); dnToast('已復原');
+}
+function exrPanel(x) {
+  const L = exrList(x), sb = `${btn} !py-1.5 text-xs bg-slate-100 dark:bg-slate-800`, go = `<button data-exr-go onclick="exrMove()" ${EXR.sel.size ? '' : 'disabled'} style="opacity:${EXR.sel.size ? 1 : .4}" class="${btn} !py-1.5 text-xs bg-rose-600 text-white">移除勾選的 ${EXR.sel.size} 個</button>`;
+  const row = m => {
+    const e = dnFindExtraAny(x, m.text), star = S.saved && S.saved[dnSaveKey(m)];
+    return `<label class="flex items-center gap-3 py-2 cursor-pointer"><input type="checkbox" data-exr="${esc(m.id)}" ${EXR.sel.has(m.id) ? 'checked' : ''} onchange="exrTog(this.dataset.exr,this.checked)" class="h-4 w-4 shrink-0"><span class="flex-1 min-w-0"><b class="text-sm break-words">${esc(m.text)}</b>${star ? ' <span title="已收藏到生詞本">★</span>' : ''}<span class="block text-xs text-slate-500 truncate">${esc((e && e.zh) || '尚無詳解')}</span></span>${prBest(prNorm(m.text)) ? '<span class="shrink-0 text-xs text-emerald-600 dark:text-emerald-400">練過</span>' : ''}</label>`;
+  };
+  return `<div id="exr" class="${card} p-4 mb-6"><h3 class="font-bold mb-1">移除延伸詳解</h3><p class="text-xs text-slate-500 mb-3">勾選不想留在這一篇的字，按「移除」後會移到「🆕 新單字」。詳解內容和練習紀錄都會保留。</p>
+    <div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="exrPick('all')" class="${sb}">全選</button><button onclick="exrPick('new')" class="${sb}">只選沒練過的</button><button onclick="exrPick('none')" class="${sb}">全不選</button></div>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">${L.map(row).join('')}</div>
+    <div class="flex items-center justify-between gap-2 py-3" style="position:sticky;bottom:${isMobile() ? '4.5rem' : '0'};background:inherit"><button onclick="exrClose()" class="${sb}">取消</button>${go}</div></div>`;
+}
 function dyLibSec(x) { // 兩個並列區塊：本篇文章（文章裡的字句）／詳解延伸（在詳解頁看到後才入庫的）
   const { art, ext } = dyLibItems(x);
   const tools = `<div class="flex gap-2 flex-wrap"><button onclick="toggleHl()" class="${btn} ${cur.hl !== false ? 'bg-amber-100 text-slate-900 dark:bg-amber-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.hl !== false ? '取消標示單字' : '🔍 標示單字'}</button></div>`;
+  const id = idOf(x), rmN = ext.word.length + ext.phrase.length, u = EXR_UNDO && EXR_UNDO.id === id ? EXR_UNDO : null;
+  if (EXR && (EXR.id !== id || !rmN)) EXR = null;
+  const exTools = `<div class="flex gap-2 flex-wrap">${u ? `<button onclick="exrUndo()" class="${btn} !py-1.5 text-xs bg-slate-100 dark:bg-slate-800">↩ 復原剛才移除的 ${u.marks.length} 個</button>` : ''}${rmN ? `<button onclick="exrOpen()" class="${btn} !py-1.5 text-xs bg-slate-100 dark:bg-slate-800">移除延伸詳解</button>` : ''}</div>`;
   return dyZone(x, 'art', '📄 本篇文章', '這篇文章還沒有核心單字、句型或選字入庫的項目。', art, tools)
-    + dyZone(x, 'ext', '🔗 詳解延伸', '在詳解頁選取英文字、片語或句子按「＋ 入庫」，會出現在這裡。', ext);
+    + (EXR ? exrPanel(x) : `<div id="exr">${dyZone(x, 'ext', '🔗 詳解延伸', '在詳解頁選取英文字、片語或句子按「＋ 入庫」，會出現在這裡。', ext, exTools)}</div>`);
 }
 
 function renderDay() {
@@ -2408,7 +2515,7 @@ function openVocabByHash(k) { // k：直接指定單字（單字練習便利貼�
    · 點單字看詳解：練習頁呼叫 prVocab(字) → 關掉便利貼、開詳解；詳解頁按「返回」→ backToVocab 還原原本畫面並重開便利貼。
    · 練習頁的存檔經由這一頁寫入（cloud-sync.js），雲端同步只有這一頁在跑。 */
 /* cloud-sync.js 要重新載入畫面前會先問：測驗作答中、錄音中、單字練習開著 → 不自動重新載入，改成跳出提示 */
-window.csBusy = () => QZ.st === 'run' || SK.st !== 'idle' || PR.st !== 'idle' || !!document.getElementById('pr-pop');
+window.csBusy = () => !!(EXR && EXR.sel.size) || QZ.st === 'run' || SK.st !== 'idle' || PR.st !== 'idle' || !!document.getElementById('pr-pop');
 let PR_SNAP = null; // 從練習點進詳解之前的畫面
 function openPractice() {
   if (document.getElementById('pr-pop')) return;

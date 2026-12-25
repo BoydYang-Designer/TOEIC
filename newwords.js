@@ -7,6 +7,7 @@
      { id:'n…', text, type:'word|phrase', note, created, updated, t, base:[建立當下已有的文章 id], noauto?, own?, proper? }
      proper＝1：專有名詞（地名、人名、公司名）。新增時勾「🌏 專有名詞」→ 保留大小寫（不會把 Tokyo 轉成 tokyo）；被文章採用後入庫項目也帶 proper:1，
      提示詞（notes.js dnPrompt）改用專有名詞模板，AI 寫回的詳解多 proper:true＋pk（json_merge_合併JSON.py 驗證）
+     mv＝'w1d1'：從那一篇的「🔗 詳解延伸」移過來的（daily.js 的 exrMove）。原本的詳解與練習紀錄都還在，但不因為「已有詳解」就算已採用：維持「待採用」，等之後的新文章（不在 base 裡的）用到
      own＝1：想讓這個字獨立產生詳解，不要當成「收在別的字的屈折變化／衍生字裡」。它維持「待採用」，等新文章採用後才入庫（掛在那篇新文章底下）
    寫回主檔（daily.json）的欄位：extra_vocab 每筆可加 nw_done:[{ id, result:'added|covered|unclear', fix? }]
      → 由「入庫彙整」產生的 AI 提示詞要求 AI 回傳；網頁看到 nw_done 含該 id，就把這個新單字標為「已更新、可移除」。
@@ -77,7 +78,7 @@ function nwRe(text, proper) {
 function nwFindArt(n) { // 這個新單字被哪一篇文章採用：核心單字／詳解（一律算）、文稿裡出現（只算建立之後才有的文章）
   const k = dnKey(n.text), base = new Set(n.base || []);
   for (const a of dnArts()) {
-    if (isLib(a)) continue; // 字庫（通用詳解）不算被文章採用
+    if (isLib(a) || (n.mv && base.has(idOf(a)))) continue; // 字庫（通用詳解）不算被文章採用；從詳解延伸移過來的（mv）只看之後的新文章
     if ((a.vocab || []).some(v => dnKey(v.word) === k)) return { x: a, via: 'vocab' };
     if (dnFindExtra(a, n.text)) return { x: a, via: 'extra' };
   }
@@ -94,15 +95,15 @@ function nwCovered(text, noLib) { // 這個拼法已收在別的字詳解的屈�
   return null;
 }
 function nwBanked(n) { // 已在庫（掛在文章底下）：入庫清單／核心單字／詳解，或收在別的字的屈折變化。字庫（TSL 字庫＝通用詳解）不算：沒有文章採用，新單字仍留在「待採用」
-  const lid = nwLibId(), k = dnKey(n.text);
+  const lid = nwLibId(), k = dnKey(n.text), old = n.mv ? new Set(n.base || []) : null;
   const mk = dnMarks().find(q => q.qid !== lid && dnKey(q.text) === k); if (mk) return { where: 'mark', qid: mk.qid };
   for (const a of dnArts()) {
-    if (isLib(a)) continue;
+    if (isLib(a) || (old && old.has(idOf(a)))) continue;
     if (dnFindExtra(a, n.text)) return { where: 'extra', qid: idOf(a) };
     if ((a.vocab || []).some(v => dnKey(v.word) === k)) return { where: 'vocab', qid: idOf(a) };
   }
   const m = dnMarks().find(q => q.nw === n.id && q.qid !== lid); if (m) return { where: 'mark', qid: m.qid };
-  const c = n.own ? null : nwCovered(n.text, true); if (c) return { where: 'forms', qid: idOf(c.a), lemma: c.e.text };
+  const c = n.own || n.mv ? null : nwCovered(n.text, true); if (c) return { where: 'forms', qid: idOf(c.a), lemma: c.e.text };
   return null;
 }
 const nwDoneRec = n => { for (const a of dnArts()) for (const e of dnExtraOf(a)) { const o = dnArr(e.nw_done).find(q => q && q.id === n.id); if (o) return { a, e, o }; } return null; };
@@ -118,12 +119,13 @@ function nwEntry(n) { // 這個新單字對應的詳解：{ a: 詳解所在文�
 function nwStatus(n) {
   const ent = nwEntry(n), art = nwFindArt(n), bk = nwBanked(n), rec = nwDoneRec(n), note = nwHasNote(n), lm = nwLibMark(n);
   const libEnt = !!(ent && isLib(ent.a)); // 詳解在「TSL 字庫」＝通用詳解（沒有文章）
-  const adopted = !!(art || bk || (ent && !libEnt)); // 只有字庫的通用詳解／入庫，不算被文章採用：維持「待採用」，之後新文章還是會優先帶入
+  const mvEnt = !!(n.mv && ent && [ent.e.text || ent.e.word, ent.e.lemma].some(t => t && dnKey(t) === dnKey(n.text))); // 從詳解延伸移過來、已經有自己的詳解 → 不用再請 AI 寫
+  const adopted = !!(art || bk || (ent && !libEnt && !n.mv)); // 只有字庫的通用詳解／入庫，不算被文章採用：維持「待採用」，之後新文章還是會優先帶入
   let st, supp = false;
   if (!adopted) { st = 'pending'; supp = !!(note && libEnt && !rec); } // supp：通用詳解已有、但備註還沒被 AI 處理 → 也列進「待補充詳解」
   else if (note) st = ent ? (rec ? 'updated' : 'supplement') : 'waitdetail';
   else st = 'removable';
-  return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt ? 'done' : (lm ? 'wait' : ''), tsl: n.proper ? null : nwTslHit(n.text) };
+  return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt || mvEnt ? 'done' : (lm ? 'wait' : ''), tsl: n.proper ? null : nwTslHit(n.text) };
 }
 const nwIsDone = n => !!nwDoneRec(n);
 
@@ -277,7 +279,7 @@ function nwPoolKeys() { return new Set(nwPending().map(o => tslNz(o.n.text))); }
 function nwGenLines() {
   const ps = nwPending(); if (!ps.length) return [];
   const L = ['【我的新單字（優先採用）】', `・以下是使用者自己遇到、想學的新單字／片語（${ps.length} 個，依加入順序）。原則上請用 2–5 個自然地寫進本篇 passage（不是硬性規定，可依文章情境增加或減少），優先順序高於下方的 TSL 候選單字，目標是與 TSL 候選字大約各占一半：`];
-  ps.forEach(({ n, s }, i) => L.push(`  ${i + 1}. ${n.text}（${n.type === 'phrase' ? '片語' : '單字'}｜${s.tsl ? 'TSL 核心單字 #' + s.tsl.r : '非 TSL 核心單字'}${s.lib === 'done' ? '｜已有通用詳解（字庫）' : ''}）` + (nwHasNote(n) ? `｜備註：${String(n.note).trim().replace(/\s+/g, ' ')}` : '') + (n.own ? '｜獨立詳解：請當成獨立項目，lemma 用它自己，不併進其他字' : '')
+  ps.forEach(({ n, s }, i) => L.push(`  ${i + 1}. ${n.text}（${n.type === 'phrase' ? '片語' : '單字'}｜${s.tsl ? 'TSL 核心單字 #' + s.tsl.r : '非 TSL 核心單字'}${s.lib === 'done' ? (n.mv ? '｜已有詳解' : '｜已有通用詳解（字庫）') : ''}）` + (nwHasNote(n) ? `｜備註：${String(n.note).trim().replace(/\s+/g, ' ')}` : '') + (n.own ? '｜獨立詳解：請當成獨立項目，lemma 用它自己，不併進其他字' : '')
     + (n.proper ? '｜專有名詞（地名／人名／公司名）：passage 裡必須保留原本的大小寫與拼法，不要改成小寫、不要加變化形、不要放進 vocab' : '')));
   L.push('・情境真的放不進本篇主題的字可以跳過，不要硬塞（沒用到的會留給之後的文章）；單字可用原形或自然的屈折變化，片語要照原樣出現在 passage 裡。',
     '・標「TSL 核心單字」的字：除了寫進 passage，也要放進 vocab（算在 vocab 總數 3–6 個之內，並優先於 TSL 候選單字）。',
@@ -470,7 +472,7 @@ function nwRow(n) {
     updated: s.rec ? esc(NW_RES[s.rec.o.result] || '已處理') + (s.rec.o.fix ? `（AI 判斷備註有誤字：${esc(s.rec.o.fix)}）` : '') : '',
     removable: '已被文章採用或已在庫'
   }[s.st] + (n.own && s.st === 'pending' ? '<br>獨立詳解：等新文章採用後入庫，不併入其他字的詳解' : '')
-    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge_合併JSON.py 合併' : '')
+    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' && n.mv ? `<br>從 ${esc(String(n.mv).toUpperCase().replace('D', '·D'))} 的詳解延伸移過來；原本的詳解和練習紀錄都還在` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge_合併JSON.py 合併' : '')
     + (nwWordFix(n) ? `<br><span class="text-amber-600 dark:text-amber-400">⚠ AI 判斷這個字拼錯了，應該是 <b>${esc(nwWordFix(n))}</b></span> <button onclick="nwFixWord('${n.id}')" class="${dnSm}">改正</button>` : ''), wh = nwWhere(s);
   return `<div class="py-3 flex items-start gap-2">
     <button onclick="speak(this.dataset.t)" data-t="${esc(n.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0 mt-0.5" aria-label="發音">🔊</button>
