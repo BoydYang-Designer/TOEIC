@@ -3,7 +3,7 @@
    借用 quiz.js 的：QZ／QZ_PREF／QZ_PASS／qzHead／qzTabs／qzRecs／qzSaveR／qzRecMap／qzRecord／qzBucketOf／qzDistract／qzWhyWord／
                     qzExtras／qzArr／qzKey／qzRx／qzH／qzShuf／qzCap／qzStopAudio／qzTts／qzShowInfo
    借用 daily.js／notes.js 的：DATA／idOf／esc／card／btn／main／render／dnPri／dnLine／dnSm／dnChip／dnToast／vplay
-   借用 speak.js 的：splitSent／skBuild（句子清單，含 timing 起訖秒）／skWc／（逐字比對評分在 speechmatch.js：skScoreHeard／skCompare；同音字清單在 homophones.js）／skPlay（原音一句）／skPlayPrep 相關／skWordsH／skDiffH／
+   借用 speak.js 的：splitSent／skBuild（句子清單，含 timing 起訖秒）／skWc／（逐字比對評分在 speechmatch.js：skScoreHeard／skCompare；同音字清單也在 speechmatch.js）／skPlay（原音一句）／skPlayPrep 相關／skWordsH／skDiffH／
                     skPctCls／skMsg／skSR／skKeepOn／skKeepGet／skKeepFree／skReleaseAudio／skAudioSession／SK／SK_PASS（B、C 要有 speak.js 才能用）
    speak.js 有一處小改動：常駐麥克風的定時釋放（setInterval）多一個條件 !(qaNeedMic())，口說測驗進行中不要放掉。
 

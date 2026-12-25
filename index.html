@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOEIC Daily Coach</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="tailwind.css?v=20261225153000">
 <link rel="stylesheet" href="style.css">
 <style>
 /* 搜尋框的清除鈕：有輸入文字才出現；手機也看得到、好按 */
@@ -65,8 +64,9 @@ try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 
 const ITEMS = [
   { icon: '📅', title: 'Daily practice', sub: '每日一篇 · 單字 · 隨堂測驗', href: 'daily.html' },
-  { icon: '🔧', title: '單字維護區', sub: '入庫彙整 · 新單字 · 單字分類 · 深入詳解 · AI 考題維護 · 詳解回報 · 測驗回報', href: 'daily.html#wmaint' },
-  { icon: '🧠', title: '單字區', sub: '單字練習 · TSL 單字總表', href: 'words.html' },
+  { icon: '🔧', title: '單字維護區', sub: '入庫彙整 · 新單字 · 單字分類 · 等級檢查 · 深入詳解 · AI 考題維護 · 詳解回報 · 測驗回報', href: 'daily.html#wmaint' },
+  { icon: '🧠', title: '單字練習', sub: 'TSL · 入庫 · 新單字 · 閃卡複習／克漏字／聽寫', href: 'practice.html' },
+  { icon: '📚', title: 'TSL 單字總表', sub: 'New TOEIC Service List 1250 字', href: 'vocab.html' },
   { icon: '🎯', title: '多益考題區', sub: 'Part 1 – Part 7', off: '暫停使用' } // 檔案收在 exam/；要重新啟用：把 off: '暫停使用' 改成 href: 'exam/toeic.html'
 ];
 

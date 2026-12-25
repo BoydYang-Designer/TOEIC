@@ -23,6 +23,13 @@
   try { meta = Object.assign(meta, JSON.parse(rawGet.call(ls, META) || '{}')); } catch (e) {}
   const saveMeta = () => { try { rawSet.call(ls, META, JSON.stringify(meta)); } catch (e) {} };
 
+  /* ---- 暫停同步：只影響這台電腦的這個瀏覽器；暫停時修改照常存在本機並標記「待上傳」，恢復後一次補傳 ----
+     網址加 ?sync=pause／?sync=on 也能切換（maint_單字維護區.py 的按鈕用這個）；其他已開啟的分頁會自動跟著變。 */
+  const PAUSE = 'syncPausedV1';                    // 不以 toeic 開頭，不會被同步到別台
+  const paused = () => rawGet.call(ls, PAUSE) === '1';
+  function setPaused(v) { try { if (v) rawSet.call(ls, PAUSE, '1'); else rawRemove.call(ls, PAUSE); } catch (e) {} onPause(); }
+  function onPause() { clearTimeout(timer); if (paused()) { if (user && !busy) setStatus('pause'); } else if (user) sync(); }
+
   let applying = false, user = null, db = null, timer = null, busy = false, status = 'out';
 
   /* ---- 攔截 localStorage 寫入，標記為「待上傳」 ---- */
@@ -30,7 +37,7 @@
   Storage.prototype.setItem = function (k, v) { rawSet.call(this, k, v); if (this === ls && !applying && isSync(k)) markDirty(k); };
   Storage.prototype.removeItem = function (k) { rawRemove.call(this, k); if (this === ls && !applying && isSync(k)) markDirty(k); };
 
-  function schedule() { if (!user) return; clearTimeout(timer); timer = setTimeout(() => sync(), 1500); }
+  function schedule() { if (!user) return; if (paused()) { setStatus('pause'); return; } clearTimeout(timer); timer = setTimeout(() => sync(), 1500); }
   window.addEventListener('pagehide', () => { if (user && Object.keys(meta.dirty).length) sync(); });
 
   /* ---- 合併：兩邊都有變更時 ---- */
@@ -46,6 +53,7 @@
   /* ---- 同步主流程 ---- */
   async function sync() {
     if (!user || busy) return;
+    if (paused()) { setStatus('pause'); return; }
     busy = true; setStatus('sync');
     try {
       const col = db.collection('users').doc(user.uid).collection('data');
@@ -91,7 +99,7 @@
         sessionStorage.setItem('syncReload', Date.now()); location.reload();   // 讓頁面用雲端資料重新載入
       }
     } catch (e) { console.error('[sync]', e); setStatus('err', e && e.message); }
-    finally { applying = false; busy = false; }
+    finally { applying = false; busy = false; if (paused()) setStatus('pause'); }
   }
 
   /* ---- UI ---- */
@@ -116,9 +124,11 @@
   }
   function setStatus(s, msg) {
     status = s; if (!btn) return;
-    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 已同步', err: '☁ ⚠ 同步失敗', nocfg: '☁ 尚未設定' }[s];
+    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 已同步', err: '☁ ⚠ 同步失敗', pause: '☁ ⏸ 已暫停' + (Object.keys(meta.dirty).length ? '（待上傳 ' + Object.keys(meta.dirty).length + '）' : ''), nocfg: '☁ 尚未設定' }[s];
     btn.title = msg || (user ? user.email + '\n上次同步：' + fmtT(meta.last) : '');
     if (panel) {
+      panel.querySelector('#cs-pause').textContent = paused() ? '▶ 恢復同步' : '⏸ 暫停同步';
+      panel.querySelector('#cs-now').style.display = paused() ? 'none' : '';
       panel.querySelector('#cs-who').textContent = user ? user.email : '';
       panel.querySelector('#cs-time').innerHTML = user ? '上次同步：' + fmtT(meta.last) + '<br>雲端最後存檔：' + fmtT(meta.cloudLast) : '';
     }
@@ -131,6 +141,7 @@
     panel.innerHTML = '<div id="cs-who" style="margin-bottom:4px;word-break:break-all"></div>' +
       '<div id="cs-time" style="margin-bottom:8px;font-size:12px;color:#64748b;line-height:1.5"></div>' +
       '<button type="button" id="cs-now" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">立即同步</button>' +
+      '<button type="button" id="cs-pause" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button>' +
       '<button type="button" id="cs-out" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#be123c">登出</button>';
     document.body.append(panel, btn);
     place();
@@ -141,6 +152,7 @@
       placePanel(); panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
     };
     panel.querySelector('#cs-now').onclick = () => { panel.style.display = 'none'; sync(); };
+    panel.querySelector('#cs-pause').onclick = () => { panel.style.display = 'none'; setPaused(!paused()); };
     panel.querySelector('#cs-out').onclick = () => { panel.style.display = 'none'; firebase.auth().signOut(); };
     setStatus(FIREBASE_CONFIG.apiKey ? 'out' : 'nocfg');
   }
@@ -155,6 +167,12 @@
 
   /* ---- 載入 Firebase SDK ---- */
   const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  window.addEventListener('storage', e => { if (e.key === PAUSE) onPause(); });   // 別的分頁切換了暫停
+  (function () { // ?sync=pause／on → 套用後把參數拿掉（保留 #wmaint 等）
+    const u = new URL(location.href), v = u.searchParams.get('sync'); if (v !== 'pause' && v !== 'on') return;
+    try { if (v === 'pause') rawSet.call(ls, PAUSE, '1'); else rawRemove.call(ls, PAUSE); } catch (e) {}
+    u.searchParams.delete('sync'); history.replaceState(history.state, '', u.href);
+  })();
   async function start() {
     buildUI();
     if (!FIREBASE_CONFIG.apiKey) return;

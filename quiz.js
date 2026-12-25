@@ -50,7 +50,6 @@ const qzShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
 const qzH = s => { let h = 5381; s = String(s); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const qzRx = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const qzCap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const qzIsUp = s => /^[A-Z]/.test(s || '');
 const qzPad = n => String(n).padStart(2, '0');
 const qzBlankStr = '＿＿＿＿';
 const qzKey = s => (typeof dnKey === 'function' ? dnKey(s) : String(s).trim().toLowerCase());
@@ -895,7 +894,6 @@ function qzBorrowed(x) {
   });
   return out;
 }
-const qzLibExtras = x => qzBorrowed(x).filter(o => isLib(o.src)).map(o => o.e); // 只要字庫來源的詳解（舊介面，保留）
 function qzBuild(x) { // 本篇原有的題目不變；另外補上「詳解在別處」的本篇字的題目
   /* 來源是 TSL 字庫：成績記在本篇（鍵沿用本篇 id，和以前一樣，舊紀錄不動）。
      來源是別週的文章：只借「詳解題」（不出原文題，因為原文句子屬於那一篇），鍵改用來源那篇的 id →
@@ -1245,7 +1243,7 @@ function qzAudit() { // 掃 DATA 的 extra_vocab（不含單字庫）；回傳�
 }
 const QZ_AI_TEXT = [
   '【TOEIC Daily Coach — 綜合測驗（quiz.js）修改說明】',
-  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 與原文句子播放借用它的函式）、speechmatch.js 與 homophones.js（口說題的語音評分和同音字清單）、daily.js、notes.js、daily.html、timing.js，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
+  '我會一併提供：quiz.js、quizart.js、speak.js（B／C 與原文句子播放借用它的函式）、speechmatch.js（口說題的語音評分和同音字清單）、daily.js、notes.js、daily.html、timing.js，以及 daily.json 的一小段（某一篇有 extra_vocab 的文章）和「單字詳解 AI 提示檔」（說明每個詳解欄位的意思）。',
   '',
   '■ 單字測驗的項目（QZ_SECS）：🔤 單字、🎧 聽力（只用單字詳解內容出題，每題都有現成 mp3）、🗣️ 句子與搭配（sec＝sent；看中文說英文／聽例句選中文／排列句子／搭配詞配對，見下面「句子與搭配」那一條）。閱讀／文法的出題已移除；文章內容的出題改由「文章測驗」負責（見下一條）。',
   '■ 文章測驗（quizart.js，狀態物件 QA）：綜合測驗分「單字測驗」（quiz.js）與「文章測驗」（quizart.js）兩個分頁（QZ.part：word／art）；文章測驗再分 A／B／C 三種（QA.mode，存在 qzPrefV1）。A 文章克漏字：整篇文章（超過約 170 字依段落／句子分頁）隨機挖空單字／片語／詞形，來源是該篇 vocab＋extra_vocab，不足時補「別篇詳解的字剛好出現在這篇」；下方球標池＝答案＋約 50% 干擾字（取易混淆、詞形、同詞性，近義字不當干擾）；點空格→點球標填入，點已填的空格球標回池，交卷後逐空顯示對錯與詳解。B 口說挖空：整篇顯示，部分句子（一句最多一個空格）挖掉一個字或片語，點句子→🎤把整句念出來，語音辨識後用 speak.js 的 skCompare 逐字比對；空格題算對＝空格字念對且整句 ≥ 80%（SK_PASS）；有 💡 提示。C 跟讀：一次一句、隨機，🔊 用 skPlay 播 mp3 的那一句（最多 3 次）→🎤 跟讀→評分，可重念、可遮住文字。B、C 的句子清單用 speak.js 的 skBuild（和語音練習頁同一份）。選空格／選句子都依 沒考過 70／答錯（句子＝上次沒到 80）25／答對 5。紀錄與單字測驗同存 toeicQuizV1：A 空格鍵＝文章id|字|az|雜湊，B 空格鍵＝文章id|字|sb|雜湊，句子（B、C 共用）＝文章id|ss|句子雜湊（多存 p 最近分數、b 最佳分數）；一回總成績鍵＝A|文章id|時間（mode：az／sb／ss；不影響「✓ 已通過」）。B、C 的麥克風是 quizart.js 自己的小型辨識器（QM），不走 speak.js 的 SK 錄音流程；speak.js 的「常駐麥克風定時釋放」多了一個條件 !(qaNeedMic())，口說測驗進行中不放掉。借用 quiz.js 的 qzRecord／qzDistract／qzWhyWord／qzHead／qzTabs 等，所以 quizart.js 要在 quiz.js 之後載入，B／C 還需要 speak.js。',
@@ -1279,7 +1277,6 @@ const QZ_FILES = [
   ['quizart.js', '綜合測驗「文章測驗」（A 文章克漏字、B 口說挖空、C 跟讀）的出題、畫面、記錄、麥克風都在這裡；會借用 quiz.js 和 speak.js 的函式。單字測驗的口說題（sv）也借用這裡的麥克風辨識器 QM、qaScore、qaResH、qaPassS。', 1, ['quizart.js']],
   ['speak.js', '文章測驗 B／C 借用它的句子清單（skBuild）、原音播放（skPlay）；另有一處小改動：常駐麥克風定時釋放要放行口說測驗（qaNeedMic）。', 1, ['speak.js']],
   ['speechmatch.js', '語音評分的唯一入口（skScoreHeard／skCompare／skEq：逐字比對、同音字、所有格、縮寫、數字、整點時間、多候選取最高分）。口說題的評分規則都在這裡；文章語音練習、單字念讀、單字練習頁共用同一份。', 1, ['speechmatch.js']],
-  ['homophones.js', '同音不同字清單（念出來一樣就判對）。新增同音字只改這個檔案。', 1, ['homophones.js']],
   ['daily.js', '綜合測驗有三個地方接在這裡：入口卡片（qzEntry）、頁面登記（quiz）、離開頁面時停止播放。', 1, ['daily.js']],
   ['notes.js', '裡面有 quiz.js 用到的 vplay（播 mp3）、dnKey、dnExtraOf 等函式，還有返回鍵對 quiz 頁的處理；題目回報用它的 dnOpenReport／S.reports（回報彙整），重整提示詞 dnRevisePrompt 會附上測驗題（qzReviseLines）。', 1, ['notes.js']],
   ['daily.html', '要看 quiz.js 的載入順序。', 1, ['daily.html']],
@@ -1912,7 +1909,6 @@ function wqWords(x) { // 本篇的字／片語（順序：核心單字，再接 
 const wqSrcSet = () => QZ_CATP.wsrc === 'computer' || QZ_CATP.wsrc === 'ai' ? QZ_CATP.wsrc : 'auto';
 const wqSplit = qs => { const by = { computer: [], ai: [], deep: [] }; qs.forEach(q => { by[qzOrgOf(q)].push(q); }); return by; };
 const wqOrgIn = (q, mode) => mode === 'ai' ? qzOrgOf(q) !== 'computer' : qzOrgOf(q) === 'computer';
-const WQ_SRC_NAME = { auto: '自動', computer: '只考電腦題', ai: '只考 AI 題（含深入詳解題）' };
 function wqWordPool(x, wk) { // 這個字目前採用的題庫 → { setting, mode: 'ai'|'computer', qs, cnt, total, short, fb, note }
   const qs = (wqGroups(x).get(wk) || []).filter(wqUsable), by = wqSplit(qs), aiAll = by.ai.concat(by.deep), S = wqSrcSet();
   let mode, fb = false;
@@ -2130,7 +2126,6 @@ function wqVoiceHtml() { // 測驗前選擇：完整／不說話／完全靜音�
   return `<div class="mt-3"><p class="text-xs text-slate-500 mb-1">現在方便用語音嗎？${noRec ? '（這個瀏覽器不支援語音辨識，不會出口說題）' : ''}</p><div class="flex flex-wrap gap-2">${c('a', '🎧🎤 完整')}${c('m', '🔇 不說話')}${c('s', '🤫 完全靜音')}</div></div>`;
 }
 function wqSetVoice(m) { QZ.nomic = m === 'a' ? 0 : 1; QZ.nosnd = m === 's' ? 1 : 0; qzPrefSave(); WQ.card = true; WQ.aOpen = true; render(); }
-function wqCycleVoice() { wqSetVoice(QZ.nosnd ? 'a' : QZ.nomic ? 's' : 'm'); } // 完整 → 不說話 → 完全靜音 → 完整
 function wqStartSpeak() { WQ.only = 'sv'; try { wqStart(); } finally { WQ.only = null; } } // 只練口說：這一回 8 題全是口說題
 function wqF(k) { WQ.f = k; WQ.lim = 15; WQ.open = true; WQ.card = true; wqRedraw(); }
 function wqMore() { WQ.lim += 15; WQ.open = true; WQ.card = true; wqRedraw(); }

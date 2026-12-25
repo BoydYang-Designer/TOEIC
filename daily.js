@@ -173,7 +173,6 @@ function spSkip(sec, keep) {
   const to = spSnap(Math.max(0, Math.min(Math.max(0, Sp.text.length - 1), Math.round(spNow() + spCps() * sec))));
   if (Sp.st === 'paused' && keep) { Sp.pos = to; spUI(); } else spRun(to);
 }
-function spFwd() { spSkip(4); } // 快轉 4 秒（只剩鍵盤 → 使用，畫面上已無按鈕）
 const SP_LEAD = 0.45; // 跳句：句首再多往前 SP_LEAD 秒
 function spSentGo(dir) { // dir＝-1 上一句／+1 下一句（需要 timing；沒有 timing 就退回前後 4 秒）。回傳 false＝沒有可跳的句子
   if (Sp.st === 'idle' || !Sp.id) return false;
@@ -204,8 +203,6 @@ function spSentGo(dir) { // dir＝-1 上一句／+1 下一句（需要 timing；
   } else spRun(tm[to].from, Sp.one && tm[to].to ? tm[to].to : undefined);
   return true;
 }
-function spPrev() { spSentGo(-1); } // 上一句
-function spNext() { spSentGo(1); } // 下一句
 function spStop() {
   Sp.jumpIdx = -1; Sp.endIdx = null; Sp.stopAt = null; Sp.tok++; Sp.st = 'idle'; Sp.pos = 0; Sp.id = null; Sp.mode = ''; spClearHl();
   if (Sp.au) { Sp.au.onerror = null; Sp.au.onended = null; Sp.au.pause(); Sp.au = null; }
@@ -501,7 +498,6 @@ function up() { // 往上一層
 }
 function goBack() { if (isMobile() && history.state && history.state.v) history.back(); else up(); }
 function backHome() { goBack(); }
-function showHome() { up(); }
 function enterSec(s) {
   const from = cur.view, keep = { w: cur.w, d: cur.d };
   if (s === 'learn' && from === 'mitem' && find(keep.w, keep.d)) return go(keep.w, keep.d); // 維護某篇 → 立刻變成該篇的學習
@@ -563,7 +559,6 @@ function openFromMatrix(w, d) { TKEEP = { w, d, y: window.scrollY, v: cur.view }
 function backToMatrix() { const t = TBACK; TBACK = null; cur.view = t.v; cur.nw = cur.w; render(); window.scrollTo({ top: t.y }); }
 function openTopics() { cur.view = 'topics'; push(); render(); window.scrollTo({ top: 0 }); }
 const MX_VIEW = { progress: 'home', media: 'maint', topics: 'topics' };
-function openMatrix() { cur.view = 'home'; push(); render(); window.scrollTo({ top: 0 }); } // 桌機學習區側欄的「▦ 總表」
 function mxSet(m) { cur.view = MX_VIEW[m]; render(); }
 const mxMode = () => cur.view === 'topics' ? 'topics' : inMaint() ? 'media' : 'progress';
 const mxWeeks = () => Math.max(4, ...DATA.map(x => x.week));
@@ -1052,8 +1047,6 @@ function dfDropApplied() {
 }
 function openDrafts() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'drafts' }); push(); render(); window.scrollTo({ top: 0 }); }
 const dfRows = () => dfAll().sort((a, b) => (b.t || 0) - (a.t || 0)).map(d => { const x = DATA.find(a => idOf(a) === d.id) || null; return { d, x, st: x ? dfState(x) : 'orphan' }; });
-const dfPendingN = () => dfRows().filter(r => r.st === 'draft' || r.st === 'stale').length;
-const dfSideBtn = v => `<button onclick="openDrafts()" class="${btn} w-full mb-2 border border-slate-300 dark:border-slate-700 ${v === 'drafts' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">📝 草稿彙整（${dfAll().length}${dfPendingN() ? '，待更新 ' + dfPendingN() : ''}）</button>`;
 const dfMobBtn = () => `<button onclick="openDrafts()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5" aria-label="草稿彙整">📝${dfAll().length || ''}</button>`;
 function renderDrafts() {
   const R = dfRows(), sb = `${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs`, pb = `${btn} bg-indigo-600 text-white !py-1.5 text-xs`, chipS = 'text-[0.6875rem] font-semibold rounded px-1.5 py-0.5';
@@ -1185,7 +1178,7 @@ function dayNav(nw, M) {
 function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 入庫總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
+  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 入庫總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
   const dk = `<button onclick="toggleDark()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
@@ -1240,6 +1233,7 @@ function mtItems() { // 單字維護：入庫彙整／新單字／單字分類�
     { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
     { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
     { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts !== 'function' ? '' : VT.loaded ? '未分類 ' + vtCounts().todo : '未讀到分類檔', cls: typeof vtCounts === 'function' && VT.loaded && vtCounts().todo ? amber : '' },
+    { on: "dnNav('levels')", on_: v === 'levels', t: '🎚 等級檢查', sub: typeof lcCounts === 'function' ? '不一致 ' + lcCounts().todo : '', cls: typeof lcCounts === 'function' && lcCounts().todo ? amber : '' },
     { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
     { on: "dnNav('qbank')", on_: v === 'qbank', t: '🎯 AI 考題維護', sub: qbN == null ? '' : '待出題／更新 ' + qbN + ' 字', cls: qbN ? amber : '' },
     { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 詳解回報', sub: '待處理 ' + dnOpenRpN(0, 'nq') + (gapN == null ? '' : '・待補齊 ' + gapN), cls: dnOpenRpN(0, 'nq') ? 'text-rose-600 dark:text-rose-400' : (gapN ? amber : '') },
@@ -1251,7 +1245,7 @@ function mtSide(v) { // 桌機側欄：放在最下面，可收合
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
 }
 function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
-  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・新單字・單字分類・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・新單字・單字分類・等級檢查・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 
@@ -1685,10 +1679,6 @@ function defOpen(x, r) { // 預設：英文文稿展開；中文文稿、核心�
   const done = !!(r && r.done);
   return { en: true, zh: false };
 }
-function toggleText(k) { // k = 'en' | 'zh'
-  const x = find(cur.w, cur.d), d = defOpen(x, S.ans[idOf(x)]), key = k + 'Open';
-  cur[key] = !(cur[key] !== undefined ? cur[key] : d[k]); txPrefSave(); render();
-}
 function speakPhrase(i) { // 句型發音：優先播 mp3（audio/daily/vocab/{句型slug}.mp3，與詳解同一套 vplay），沒有 mp3 就語音合成（省略號不念）
   const x = find(cur.w, cur.d), p = x && x.presentation_phrases && x.presentation_phrases[i];
   if (!p) return;
@@ -2039,7 +2029,6 @@ function dyPanel(x) {
     <div class="text-xs py-0.5 min-w-0"><div class="flex items-center gap-2 min-w-0"><span class="${has ? 'text-emerald-600' : 'text-rose-500'}">${has ? '✔' : '✖'}</span><code class="min-w-0 break-all">${esc(fn)}</code></div><p class="truncate text-slate-500 my-1">${esc(first)}</p><div class="flex flex-wrap gap-1.5">${cp(fn, '檔名')}${cp(path, '路徑')}${cp(spkParen(pass), '全文')}</div></div>
     <p class="text-[0.6875rem] text-slate-400 mt-1">放到 ${esc(path.slice(0, path.lastIndexOf('/') + 1))}，再執行 scan_audio_更新音檔索引.py 並重新整理本頁。</p></div>`;
 }
-const dyHead = '音檔總覽';
 
 async function copyEl(id, b) {
   const e = document.getElementById(id), t = e.value !== undefined ? e.value : e.textContent;
@@ -2130,7 +2119,7 @@ function render() {
   document.documentElement.classList.toggle('dark', S.dark);
   document.body.dataset.view = cur.view; // 供 CSS 依頁面調整（例如詳解頁的 🔊／🎙 加大）
   renderSide();
-  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qrep: typeof dnRenderQrep === 'function' ? dnRenderQrep : renderDay, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
+  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qrep: typeof dnRenderQrep === 'function' ? dnRenderQrep : renderDay, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, levels: typeof lcRender === 'function' ? lcRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
   (V[cur.view] || renderDay)();
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
@@ -2251,7 +2240,6 @@ const trItems = () => (TR.idx && TR.idx.items) || [];
 const trAt = (w, d) => trItems().filter(t => t.week == w && t.day == d && t.kind !== 'version'); // 新的在前；文稿版本備份（kind＝version）不算「刪除」，不參與空位頁的還原提示
 const trTime = s => { const t = Date.parse(s); return t ? new Date(t).toLocaleString('zh-TW', { hour12: false }) : '未知'; };
 function openTrash() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'trash' }); push(); render(); window.scrollTo({ top: 0 }); }
-const trSideBtn = v => `<button onclick="openTrash()" class="${btn} w-full mb-2 border border-slate-300 dark:border-slate-700 ${v === 'trash' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🗑 Trash（${trItems().length}）</button>`;
 const trMobBtn = () => `<button onclick="openTrash()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5" aria-label="Trash">🗑${trItems().length || ''}</button>`;
 
 /* 這台瀏覽器裡某一篇的學習紀錄：作答（S.ans）、語音練習（S.spk）、入庫（S.marks，qid＝文章 id） */

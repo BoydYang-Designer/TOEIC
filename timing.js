@@ -63,7 +63,3 @@ function tmInfo(x) {
   return res(gaps.length ? 'partial' : 'ok', { gaps, dur: tm[tm.length - 1].end });
 }
 const tmBadge = x => { const s = tmInfo(x).state; return `<span class="inline-block text-[11px] font-semibold rounded px-1.5 py-0.5 ${TM_COLOR[s]}">⏱ ${TM_LABEL[s]}</span>`; };
-function tmWhy(x) { // 一句話說明 timing 缺什麼（完成則回傳空字串）
-  const t = tmInfo(x);
-  return t.state === 'ok' ? '' : t.state === 'none' ? '未做' : t.state === 'bad' ? '異常' : `漏 ${t.gaps.length} 句`;
-}

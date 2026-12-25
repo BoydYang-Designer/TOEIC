@@ -51,10 +51,9 @@ function dnNav(view, prevDet) { // 往下一層：記住目前頁面與捲動位
   cur.stk = cur.stk || []; cur.stk.push({ v: cur.view, y: window.scrollY, w: o.w, d: o.d, ...(cur.view === 'detail' && (prevDet || cur.det) ? { det: prevDet || cur.det } : {}) }); // 從詳解頁再開另一個詳解：記住是從哪一筆詳解出發，返回才回得去
   cur.view = view; push(); render(); window.scrollTo({ top: 0 });
 }
-const dnSideBtns = () => `<button onclick="dnNav('marks')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'marks' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">📌 入庫彙整（${dnMarks().length}）</button><button onclick="dnNav('reports')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'reports' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">⚑ 詳解回報（待處理 ${dnOpenRpN(0, 'nq')}）</button><button onclick="dnNav('qrep')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'qrep' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🧪 測驗回報（待處理 ${dnOpenRpN(0, 'quiz')}）</button>${typeof nwBtn === 'function' ? nwBtn() : ''}`;
 function dnFromLaunch(view) { SEC = 'learn'; cur.stk = [{ v: 'launch', y: 0 }]; cur.view = view; push(); render(); window.scrollTo({ top: 0 }); }
 function dnUp() { // 供 daily.js 的 up() 呼叫；回傳 true 表示已處理
-  const v = cur.view; if (v !== 'marks' && v !== 'reports' && v !== 'detail' && v !== 'bank' && v !== 'nw' && v !== 'groups' && v !== 'vtags' && v !== 'quiz' && v !== 'qbank' && v !== 'qrep') return false;
+  const v = cur.view; if (v !== 'marks' && v !== 'reports' && v !== 'detail' && v !== 'bank' && v !== 'nw' && v !== 'groups' && v !== 'vtags' && v !== 'levels' && v !== 'quiz' && v !== 'qbank' && v !== 'qrep') return false;
   const p = cur.stk && cur.stk.pop();
   if (p && p.det) cur.det = p.det; // 返回到上一筆詳解（例如句子詳解 → arrange 詳解 → 返回＝回到句子）
   if (p && p.w != null && find(p.w, p.d)) { cur.w = p.w; cur.d = p.d; } // 返回時連「是哪一篇」一起還原（從別篇的詳解返回才不會跑到別篇）
@@ -1045,7 +1044,6 @@ function dnAuMarkHtml() {
   const li = ks.map(k => `<li class="flex flex-wrap items-center gap-2"><code class="text-xs break-all">${esc(k)}</code><button onclick="dnAuPlayFile('${esc(k)}')" class="${dnSm}">▶</button><button data-k="${esc(k)}" onclick="dnAuMarkRemove(this)" class="${dnSm}">取消</button></li>`).join('');
   return `<h3 class="text-sm font-bold mt-4 mb-1">🚩 已標記重錄（全部詳解共 ${ks.length} 個）</h3>${ks.length ? `<ul class="space-y-1">${li}</ul><div class="flex gap-2 mt-2"><button onclick="dnAuMarkDownload()" class="${dnSm}">⬇ 下載 audio-redo.json</button><button onclick="dnAuMarkClear()" class="${dnSm}">全部清除</button></div>` : '<p class="text-xs text-slate-400">沒有。</p>'}`;
 }
-function dnToggleType() { DN.typeOpen = !DN.typeOpen; dnBar(); }
 function myphAddSel() { const s = DN.sel; if (!s || s.src === 'detail') return; myphAdd(s.qid, s.from, s.to); dnSelClear(); }
 function dnSelClear() { DN.sel = null; DN.typeOpen = false; try { window.getSelection().removeAllRanges(); } catch (e) {} dnBar(); }
 function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單字」（不綁週次、不掛在任何一篇底下）
@@ -1203,23 +1201,6 @@ function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致
   </div>`;
 }
 /* 每日頁：「我的入庫」區塊 */
-function dnDaySec(x) {
-  const id = idOf(x), ms = dnMarksOf(id), open = !!cur.myOpen;
-  let h = `<div class="flex items-center justify-between ${open ? 'mb-3' : 'mb-8'} gap-2 flex-wrap"><button onclick="toggleSec('my')" class="font-bold text-lg cursor-pointer">${open ? '▾' : '▸'} 我的入庫（${ms.length}）</button></div>`;
-  if (open) {
-    const ty = cur.myType || 'all', cnt = t => t === 'all' ? ms.length : ms.filter(m => m.type === t).length;
-    const list = ty === 'all' ? ms : ms.filter(m => m.type === ty);
-    const tab = ([t, n]) => `<button onclick="dnMyType('${t}')" class="${btn} !py-1 !px-3 text-xs ${ty === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${cnt(t) ? '' : ' opacity-50'}">${n} <span class="opacity-70">${cnt(t)}</span></button>`;
-    if (ms.length) h += `<div class="flex flex-wrap gap-2 mb-3">${[['all', '全部'], ['word', '單字'], ['phrase', '片語'], ['sentence', '句子']].map(tab).join('')}</div>`;
-    h += !ms.length
-      ? `<p class="text-xs text-slate-400 mb-8">在英文文稿上選取不懂的字、片語或句子，按「＋ 入庫」就會收在這裡。</p>`
-      : list.length
-        ? (ty === 'all' ? ['word', 'phrase', 'sentence'].map(k => { const g = list.filter(m => m.type === k); return g.length ? `<p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${DNT[k]}（${g.length}）</p><div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">${g.map(dnMyCard).join('')}</div>` : ''; }).join('') + '<div class="mb-2"></div>' : `<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-8">${list.map(dnMyCard).join('')}</div>`)
-        : `<p class="text-xs text-slate-400 mb-8">這個分類還沒有項目。</p>`;
-  }
-  return h;
-}
-function dnMyType(t) { cur.myType = t; render(); }
 function dnOpenMark(id) { const m = dnMarks().find(q => q.id === id); if (!m) return; if (dnMerged(m)) dnOpenExtra(m.qid, m.text); else dnMarkMenu(id); }
 
 /* ======================= 入庫彙整頁（含 AI 提示詞） ======================= */
@@ -1463,7 +1444,6 @@ function dnLevelPrompt(x, bi) { // 第 bi 批（0 起算）；回傳提示詞文
    模板只要 ipa／pos／zh／en／en_zh／note／ctx_zh／cefr／2–4 句例句，加上有意義的搭配與 grammar_note；
          沒有 forms、derived、family、pos_uses、senses、confusable、similar。
    連動：dnGapsOf（未完整詳解）只檢查 en；json_merge_合併JSON.py 不再為這些欄位缺漏跳警告；quiz.js 只出適合專有名詞的題型。 */
-const DN_PK = { place: '地名', person: '人名', company: '公司／品牌／機構', other: '其他' };
 const dnIsProper = (x, m) => { // m.proper 有明確值（1／0）就以它為準（重整視窗的勾選）；否則看現有詳解有沒有標 proper
   if (!m || m.type === 'sentence') return false;
   if (m.proper != null) return !!m.proper;
@@ -1912,7 +1892,6 @@ function dnCfSelfRow(xs, e, ex2, cols) {
   const pick = i1 >= 0 ? { o: ex2[i1], suf: '_e' + (i1 + 1) } : i2 >= 0 ? { o: cols[i2].example, suf: '_c' + (i2 + 1) } : null;
   return `<li class="rounded-lg bg-indigo-50 dark:bg-indigo-950/40 px-2 py-1.5"><div class="flex items-start gap-2">${dnSpk(xs, e, '', own)}<div><b>${esc(own)}</b> <span class="${dnChip} !bg-indigo-100 !text-indigo-800 dark:!bg-indigo-900 dark:!text-indigo-200">本字</span> <span class="text-slate-500">${e.ipa ? esc(e.ipa) : ''} ${e.pos ? `<i>${esc(e.pos)}</i>` : ''}</span>${e.zh ? `　${esc(e.zh)}` : ''}</div></div>${pick ? `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, pick.suf, pick.o.en)}<div><p>${dnHiCtx(pick.o.en, own)}</p>${pick.o.zh ? `<p class="text-xs text-slate-500">${esc(pick.o.zh)}</p>` : ''}</div></div>` : ''}</li>`;
 }
-function dnCfWrap(row, html) { return html && row ? html.replace('<ul class="space-y-1.5 text-sm">', m => m + row) : html; }
 /* ---------- 重整這個字的詳解（詳解頁按「⚑ 回報」→ 視窗裡的「🔧 重整…的詳解」）----------
    ⬇ 下載現有詳解：{ week, day, extra_vocab:[這一筆] }，格式和 AI 回傳的 w?d?_extra.json 完全一樣（week／day＝這個字的詳解目前放在哪一篇）。
    📋 複製重整提示詞：沿用「入庫彙整」那一份提示詞的全部規則，再附上「現有詳解」和你寫的問題；AI 回傳 w?d?_extra.json → json_merge_合併JSON.py 合併，
@@ -2414,7 +2393,6 @@ function dnRenderBank() {
 }
 
 /* ======================= 掛進 daily.js 的小工具 ======================= */
-function dnToggleMhl() { cur.mhl = !cur.mhl; if (cur.mhl) cur.enOpen = true; render(); }
 (function () { // 入庫標示色：單字藍、片語紫、句子綠（與核心單字的黃色標示區分）
   const s = document.createElement('style');
   s.textContent = '#passage-text.mhl .mk,#pair-text.mhl .mk{border-radius:3px;padding:0 2px;color:inherit}'
@@ -2750,7 +2728,6 @@ const sayList = () => { try { const a = JSON.parse(localStorage.getItem(SAY_KEY)
 const saySave = a => { try { localStorage.setItem(SAY_KEY, JSON.stringify(a)); } catch (e) { dnToast('瀏覽器無法儲存，請先下載 JSON'); } };
 const sayClean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 const sayFile = s => dnSlug(s) + '.mp3';
-const sayVal = o => [dnNorm(o.say), sayClean(o.zh), sayClean(o.ipa)].join('|');
 function sayCtx() { // → { D, art, text, rows, pend }；沒有詳解＝null
   const D = dnDetailData(); if (!D || !D.ex) return null;
   const art = D.src || D.x, text = String(D.ex.text || D.ex.word || D.e.text);

@@ -3,7 +3,7 @@
    daily.js 的 DATA／S／save／cur／find／idOf／esc／card／btn／main／render／push／audioSrc／dyHas／setVoice
    audio.js 的 AU
    timing.js 的 tmInfo／tmBadge／TM_LABEL／TM_COLOR（需先載入 timing.js）
-   評分（比對）已搬到 speechmatch.js（同音字清單在 homophones.js），載入順序：homophones.js → speechmatch.js → speak.js
+   評分（比對）已搬到 speechmatch.js（同音字清單也在 speechmatch.js），載入順序：speechmatch.js → speak.js
    ② 語音練習頁       cur.view === 'speak'：「一句一句」與「整篇」兩種模式
                      錄音＋語音辨識＋逐字比對的做法沿用 quiz.js（MediaRecorder＋SpeechRecognition＋LCS）
    ③ 麥克風重置       手機錄幾次之後收不到聲音時，按「🔧 重置麥克風」把辨識、錄音、麥克風、AudioContext 全部關掉重來（skReset）
@@ -126,8 +126,8 @@ function skSepBefore(k) { // 兩句之間原文的分隔（換行保留）
   return n >= 2 ? '\n\n' : n === 1 ? '\n' : ' ';
 }
 
-/* ================= 比對：已搬到 speechmatch.js（skRaw／skToks／skEq／skCompare／skScoreHeard／skScoreCands／skFixHeard）；同音字清單在 homophones.js =================
-   ★ 語音評分只有那一份，這裡不要另寫比對。載入順序：homophones.js → speechmatch.js → speak.js。
+/* ================= 比對：已搬到 speechmatch.js（skRaw／skToks／skEq／skCompare／skScoreHeard／skScoreCands／skFixHeard）；同音字清單也在 speechmatch.js =================
+   ★ 語音評分只有那一份，這裡不要另寫比對。載入順序：speechmatch.js → speak.js。
    前處理（整點時間還原）、多候選取最高分、同音字、所有格、縮寫、數字，改那邊就會連 quizart.js／pron.js／practice.html 一起生效。 */
 const skPctCls = p => p >= 85 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : p >= 60 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
 const skMsg = p => p >= 90 ? '很標準 🎉' : p >= 75 ? '不錯，紅字的地方再留意' : p >= 50 ? '再練一次，先放慢速度' : '差異較多，先聽原音再跟著念';
@@ -493,24 +493,6 @@ function skSelRead() { // notes.js 的 dnSelRead 在語音練習頁會呼叫這�
   if (!text.trim() || !/[A-Za-z]/.test(text) || text.length > 400) return;
   DN.sel = { qid: idOf(x), from: a, to: b, text, type: dnGuess(p, text, a, b) };
   dnBar();
-}
-function skApplyMarks() { // 在句子文字上畫入庫底線（事後把對應文字包一層 span，不動排版）
-  if (!skIsSent() || typeof dnMarksOf !== 'function' || typeof dnLocate !== 'function') return;
-  const el = document.getElementById('sk-txt'), x = skX(), s = SK.sents[SK.i]; if (!el || !x || !s || el.textContent !== s.t) return;
-  const p = String(x.passage || ''), base = skSentBase(x, s); if (base < 0) return;
-  const len = s.t.length, ms = dnMarksOf(idOf(x)).filter(m => m.src !== 'detail').map(m => ({ m, loc: dnLocate(p, m) }))
-    .filter(o => o.loc && o.loc.from >= base && o.loc.to <= base + len && o.loc.to > o.loc.from);
-  ms.sort((A, B) => (B.loc.to - B.loc.from) - (A.loc.to - A.loc.from)).forEach(o => { // 長的先包，短的包在裡面
-    const from = o.loc.from - base, to = o.loc.to - base, tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []; let pos = 0, n;
-    while ((n = tw.nextNode())) { nodes.push({ n, s: pos, e: pos + n.nodeValue.length }); pos += n.nodeValue.length; }
-    if (pos !== len) return;
-    nodes.forEach(q => {
-      const a = Math.max(from, q.s) - q.s, b = Math.min(to, q.e) - q.s; if (a >= b) return;
-      let mid = q.n; if (a > 0) mid = mid.splitText(a); if (b - a < mid.nodeValue.length) mid.splitText(b - a);
-      const sp = document.createElement('span'); sp.className = 'mk mk-' + o.m.type; sp.dataset.id = o.m.id;
-      mid.parentNode.insertBefore(sp, mid); sp.appendChild(mid);
-    });
-  });
 }
 (function () {
   const st = document.createElement('style');
@@ -1103,7 +1085,6 @@ function skNotes(x) {
   return n.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-4 text-xs text-amber-800 dark:text-amber-300 space-y-1">${n.map(s => `<p>⚠ ${esc(s)}</p>`).join('')}</div>` : '';
 }
 /* 聽我的錄音：只留 icon，放在「聽原音」左邊（句子列與整篇列各一顆）；沒有錄音時不顯示 */
-const skMineBtn = (sc, r) => r && r.url ? `<button onclick="skPlayMine('${sc}')" ${SK.mineRel ? 'disabled' : ''} title="聽我的錄音" aria-label="聽我的錄音" class="${skCtl} disabled:opacity-50">${SK.mineRel ? '⏳' : SK.playing === 'mine' && SK.pm === sc ? '⏹' : '🎧'}</button>` : '';
 const skCtl = 'rounded-lg px-3 py-2 text-sm font-medium transition cursor-pointer bg-indigo-50 hover:bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:hover:bg-indigo-900 dark:text-indigo-300';
 const skSeg = (on) => `rounded-lg px-3 py-2 text-sm font-medium cursor-pointer ${on ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}`;
 /* 麥克風列固定在畫面上方（手機貼在 #side 下面、電腦貼在最上面），文字往下捲、辨識中畫面一直更新時，麥克風按鈕都不會跑掉。
@@ -1258,19 +1239,6 @@ function skPitchAnalyze(y) { // y：16kHz 單聲道 Float32Array → {hop, f0:[H
   return { hop: HOP / SR, f0: Array.from(f0, v => Math.round(v)), vol };
 }
 /* 補滿沒有音高的空檔（線性連起來）並平滑；st＝音高（半音）陣列，沒有音高的位置是 null */
-function skSeqFill(st) {
-  const n = st.length, v = st.map(q => (q == null ? null : Math.max(-12, Math.min(12, q))));
-  const idx = []; v.forEach((q, k) => { if (q != null) idx.push(k); });
-  if (!idx.length) return null;
-  const o = new Float64Array(n);
-  for (let k = 0; k < n; k++) {
-    if (v[k] != null) { o[k] = v[k]; continue; }
-    let p = -1, q = -1; for (let m = k - 1; m >= 0; m--) if (v[m] != null) { p = m; break; } for (let m = k + 1; m < n; m++) if (v[m] != null) { q = m; break; }
-    o[k] = p >= 0 && q >= 0 ? v[p] + (v[q] - v[p]) * (k - p) / (q - p) : v[p >= 0 ? p : q];
-  }
-  let y = Array.from(o); for (let t = 0; t < 2; t++) y = y.map((q, k) => (y[Math.max(0, k - 1)] + q + y[Math.min(n - 1, k + 1)]) / 3);
-  return Float64Array.from(y);
-}
 function skDtw(a, b) { // 兩條曲線的對齊路徑 [[i, j]…]；限制在對角線附近，並對「一邊停住等另一邊」小小扣分，避免亂拉
   const n = a.length, m = b.length; if (n < 3 || m < 3) return null;
   const band = Math.max(Math.ceil(0.3 * Math.max(n, m)), Math.abs(n - m) + 3), PEN = 0.25, D = new Float32Array(n * m).fill(Infinity), B = new Uint8Array(n * m);
@@ -1343,7 +1311,6 @@ function skStressCompute(M, U) {
 }
 
 /* ===== 重音：原音每個字的響度，挑出內容字裡最響的幾個，畫成粗體＋曲線上的圓點 ===== */
-const SK_UPPER = true; // 重音字是否轉成大寫（只是顯示，不改原文）；不想要就改成 false
 function skSentWt(x, s) { // 這一句每個字的時間：[[第幾個字, 開始秒, 結束秒]]；沒有 words 回傳 null
   if (!s.words || !s.words.length) return null;
   const full = String(x.passage || '').slice(s.from, s.to), base = s.from + (full.length - full.trimStart().length), tk = {};
@@ -1457,12 +1424,6 @@ function skStressPanelH(x, s, r) {
     <p class="text-lg leading-relaxed rounded-xl border border-amber-100 dark:border-slate-800 bg-[#fbf8f1] dark:bg-slate-900 text-slate-600 dark:text-slate-300 px-4 py-3">${skStressCmpH(s.t, info, T.ms, T.su)}</p>
     <div class="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-slate-400 mt-2"><span>${skDot('#0d9488')}青綠大寫＝你也念成重音</span>${miss ? `<span>${skDot('#d97706')}橘色大寫＝原音有加重、你沒有</span>` : ''}<span>${skDot('#e11d48')}紅色點線＝你多加重了</span></div>
     <p class="mt-2 text-sm leading-relaxed">${skStressAdvice(T, s)}</p></div>`;
-}
-function skMr(v) { S.spkMr = v; save(); skStopAll(); skRender(); }
-function skMrH() { // 只有手機＋瀏覽器有語音辨識才顯示
-  if (!(SK_MOB && skSR())) return '';
-  const on = S.spkMr === 1;
-  return `<div class="flex flex-wrap items-center gap-2 mb-4 text-xs"><span class="text-slate-500">錄音檔</span><button onclick="skMr(0)" class="${skSeg(!on)} !py-1">關（較穩）</button><button onclick="skMr(1)" class="${skSeg(on)} !py-1">開</button><span class="text-slate-400">${on ? '同時錄下你的聲音（可回放、儲存、語調比對），但手機的麥克風容易卡住' : '只做語音辨識，麥克風最穩定；沒有回放、儲存與語調比對'}</span></div>`;
 }
 function skStressToggle() { S.spkStress = S.spkStress === 1 ? 0 : 1; save(); skRender(); }
 function skPhLoop() { // 播放時把正在念的字亮起來
@@ -1650,7 +1611,6 @@ function rdBarH() {
    「檔案不在這台裝置」＝紀錄（S.spk.sv）還在，但檔案不在這台（例如從別台裝置同步來的），刪掉只會清除紀錄。 */
 const SKR = { rows: null, sel: new Set(), sort: 't', err: '' };
 function openRecs() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'recs' }); push(); SKR.rows = null; SKR.sel = new Set(); render(); window.scrollTo({ top: 0 }); }
-const skRecsSideBtn = v => `<button onclick="openRecs()" class="${btn} w-full mb-2 border border-slate-300 dark:border-slate-700 ${v === 'recs' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🎙 語音錄音管理</button>`;
 const skRecsMobBtn = () => `<button onclick="openRecs()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5" aria-label="語音錄音管理">🎙</button>`;
 function skRecsLoad() {
   return skDb().then(db => new Promise((res, rej) => {

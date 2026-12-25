@@ -52,6 +52,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 /* 每題各有自己的圖；同一輪仍以圖片路徑去重，避免萬一有題目共用同一張圖時重複出現 */
 const imgPath = x => x.image || `images/${x.id}.jpg`; // 一題一張圖：images/{id}.jpg
 const imgKey = imgPath;
+const imgSrc = x => 'exam/' + imgPath(x); // 實際檔案在 exam/images/；題庫裡仍記 images/{id}.jpg，不用改題庫
 const uniqN = list => new Set(list.map(imgKey)).size;
 function pickUnique(ids, n) {
   const seen = new Set(), out = [];
@@ -235,7 +236,7 @@ function fbtn(k, v, label, n) {
   return `<button onclick="setF('${k}',${v ? `'${v}'` : 'null'})" class="${btn} !py-1.5 ${on ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${n === 0 ? ' opacity-40' : ''}">${label}${n == null ? '' : ` <span class="text-xs opacity-70">${n}</span>`}</button>`;
 }
 function imgH(x) {
-  const src = esc(imgPath(x));
+  const src = esc(imgSrc(x));
   return `<div class="rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-[4/3]"><img src="${src}" alt="" class="w-full h-full object-cover" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden')"><div class="hidden w-full h-full flex items-center justify-center p-4 text-center text-xs text-slate-500">圖片尚未放入：${src}</div></div>`;
 }
 function metaH(x) {
@@ -491,7 +492,7 @@ function checkImages(bust) {
   const tok = ++IMG.tok; IMG.st = {}; IMG.n = 0; IMG.total = DATA.length; IMG.running = DATA.length > 0;
   const fin = () => { if (tok !== IMG.tok || ++IMG.n < IMG.total) return; IMG.running = false; if (V.view === 'admin' || V.view === 'adminCell') render(); };
   const q = bust && /^https?:$/.test(location.protocol) ? '?v=' + Date.now() : ''; // 重新檢查時避開快取
-  DATA.forEach(x => { const im = new Image(); im.onload = () => { if (tok === IMG.tok) { IMG.st[x.id] = 'ok'; fin(); } }; im.onerror = () => { if (tok === IMG.tok) { IMG.st[x.id] = 'missing'; fin(); } }; im.src = imgPath(x) + q; });
+  DATA.forEach(x => { const im = new Image(); im.onload = () => { if (tok === IMG.tok) { IMG.st[x.id] = 'ok'; fin(); } }; im.onerror = () => { if (tok === IMG.tok) { IMG.st[x.id] = 'missing'; fin(); } }; im.src = imgSrc(x) + q; });
 }
 /* 反向檢查：瀏覽器讀不到資料夾清單，但檔名有固定規則（d{N}-{NNN}-{e|m|h}.jpg），
    所以每格從 001 試探到「現有最大編號 + 6」，找出「圖片已放好、但 part1.json 還沒有題目」的圖。 */
@@ -506,7 +507,7 @@ function checkOrphans(bust) {
   }));
   ORPH.found = []; ORPH.running = cand.length > 0; let n = 0;
   const fin = () => { if (tok !== ORPH.tok || ++n < cand.length) return; ORPH.running = false; ORPH.found.sort(); if (['admin', 'adminCell', 'adminNew'].includes(V.view)) render(); };
-  cand.forEach(id => { const im = new Image(); im.onload = () => { if (tok === ORPH.tok) { ORPH.found.push(id); fin(); } }; im.onerror = () => { if (tok === ORPH.tok) fin(); }; im.src = 'images/' + id + '.jpg' + q; });
+  cand.forEach(id => { const im = new Image(); im.onload = () => { if (tok === ORPH.tok) { ORPH.found.push(id); fin(); } }; im.onerror = () => { if (tok === ORPH.tok) fin(); }; im.src = 'exam/images/' + id + '.jpg' + q; });
 }
 const recheckImages = () => { checkImages(true); checkOrphans(true); render(); };
 function orphanH() {

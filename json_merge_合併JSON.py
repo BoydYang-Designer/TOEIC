@@ -275,6 +275,61 @@ def apply_level_set(m, nv):
                 o['cefr'] = a['cefr']
 
 
+def _zh_key(t):
+    return re.sub(r'\s+', '', str(t or '')).replace('(', '（').replace(')', '）')
+
+
+def expand_levels(data, items):
+    """3i. 等級統一檔 w0d1_levels_….json（網頁維護區「🎚 等級檢查」）：
+         {"levels":[{"word":"access","cefr":"B1"},{"word":"hike","cefr":"A2+","by_zh":{"（價格、利率）大幅上漲":"C1"}}]}
+       AI 只要決定每個字的等級；這裡找出全題庫用到這個字的每一處，展開成既有的 cefr／level_set 補丁（只改 cefr 欄位），
+       之後的檢查、預覽、備份都走原本的流程。by_zh：中文意思（照抄）等級不同時才寫，其餘用 cefr。
+       回傳 (補丁清單, 錯誤訊息)。"""
+    want, bad = {}, []
+    for a in data['levels']:
+        w = _lv_norm(a.get('word')) if isinstance(a, dict) else ''
+        bp = a.get('by_zh') if isinstance(a, dict) else None
+        vals = [a.get('cefr')] + (list(bp.values()) if isinstance(bp, dict) else []) if w else []
+        if not w or any(v not in CEFR_VALUES for v in vals) or (bp is not None and not isinstance(bp, dict)):
+            bad.append(w or str(a)[:40])
+            continue
+        want[w] = (a['cefr'], {_zh_key(k): v for k, v in (bp or {}).items()})
+    if bad:
+        return None, 'levels 有 %d 筆格式不對（要有 word 與 cefr，cefr 只能是 %s）：%s' % (len(bad), '／'.join(CEFR_VALUES), '、'.join(bad[:8]))
+    out, hit = [], set()
+    for x in items:
+        ps = []
+        for v in (x.get('extra_vocab') or []) if isinstance(x, dict) else []:
+            if not isinstance(v, dict) or not v.get('text'):
+                continue
+            p, ls, seen = {'text': v['text']}, [], set()
+            k = _lv_norm(v['text'])
+            if k in want:
+                hit.add(k)
+                lv = want[k][1].get(_zh_key(v.get('zh')), want[k][0])
+                if v.get('cefr') and v['cefr'] != lv:
+                    p['cefr'] = lv
+            for blk, fs in LV_BLOCKS.items():
+                for o in v.get(blk) or []:
+                    k = _lv_key(o, blk) if isinstance(o, dict) else ''
+                    if k not in want or (blk, k) in seen:
+                        continue
+                    seen.add((blk, k))
+                    hit.add(k)
+                    lv = want[k][1].get(_zh_key(o.get('zh')), want[k][0])
+                    if o.get('cefr') and o['cefr'] != lv:
+                        f = next(f for f in fs if o.get(f))
+                        ls.append({'block': blk, f: o[f], 'cefr': lv})
+            if ls or 'cefr' in p:
+                ps.append(dict(p, level_set=ls))
+        if ps:
+            out.append({'week': x['week'], 'day': x['day'], 'extra_vocab': ps})
+    if not out:
+        miss = [w for w in want if w not in hit]
+        return None, '沒有需要修改的等級（%s）' % ('題庫裡找不到：' + '、'.join(miss[:8]) if miss else '題庫已經是這些等級')
+    return out, None
+
+
 def level_set_applied(old_v, nv):
     """cefr／level_set 是不是都已經是現有詳解的值（重複合併同一個檔案時視為相同）。"""
     if nv.get('cefr') in CEFR_VALUES and old_v.get('cefr') != nv['cefr']:
@@ -1847,7 +1902,7 @@ class Photo(IdProfile):
     TRAPS = ('sound-alike', 'not-in-photo', 'wrong-action', 'wrong-place-or-number', 'over-inference')
     OLD_FIELDS = ('focus', 'set', 'no', 'ans', 'statements', 'zh', 'why', 'traps', 'audio')
     empty_hint = '資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 d1-002-m.json 這類檔名放進來後按「重新掃描」。'
-    done_note = '記得把對應的圖片放進 images 資料夾，並重新整理網頁。'
+    done_note = '記得把對應的圖片放進 exam/images 資料夾，並重新整理網頁。'
 
     def is_candidate(self, fname):
         return bool(ID_RE.match(os.path.splitext(fname)[0]))
@@ -1890,8 +1945,8 @@ class Photo(IdProfile):
             share = others_of(idx['image'], img, me)
             if share:
                 wa.append('與 %s 共用同一張圖片；每題應各有獨立的圖' % '、'.join(share))
-            if not os.path.isfile(os.path.join(ctx['base'], img)):
-                wa.append('找不到圖片檔 %s（記得放進 images 資料夾）' % img)
+            if not any(os.path.isfile(os.path.join(ctx['base'], d, img)) for d in ('', 'exam')):
+                wa.append('找不到圖片檔 %s（記得放進 exam/images 資料夾）' % img)
 
         texts = check_pool_common(e, ctx, er, wa, self.TRAPS, 6, 14)
         check_vocab(e, ' '.join(texts), ctx, er, wa)
@@ -4915,6 +4970,11 @@ def analyze(P, path, ctx_base, items):
     if err:
         info['fatal'] = err
         return info
+    if P.name == 'daily' and isinstance(data, dict) and isinstance(data.get('levels'), list):
+        data, err = expand_levels(data, items)   # 等級統一檔 → 展開成各篇的等級補丁
+        if err:
+            info['fatal'] = err
+            return info
     entries, err = P.get_entries(data)
     if err:
         info['fatal'] = err

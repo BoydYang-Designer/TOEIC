@@ -4,12 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字練習 · TOEIC Daily Coach</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class'}</script>
+<link rel="stylesheet" href="tailwind.css?v=20261225153000">
 <link rel="stylesheet" href="style.css">
 <script src="tsl.js"></script>
 <script src="timing.js"></script>
-<script src="homophones.js"></script>
 <script src="speechmatch.js"></script>
 <script src="cloud-sync.js"></script>
 </head>
@@ -238,7 +236,7 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   run();mic.textContent='⏹ 念完了';fb.textContent='聆聽中…念完整句後，按「念完了」才會評分'}
 function judge(heard,alts){const x=R.q[R.i],fb=document.getElementById('fb');
   if(!skToks(heard).length){fb.textContent='沒有聽到聲音。請靠近麥克風再念一次。';return}
-  const b=skScoreHeard([{t:x.q.en}],heard,alts),c=b.c,sc=c.pct,ok=sc>=80; // 評分在 speechmatch.js（同音字、數字、縮寫等放寬規則；同音字清單在 homophones.js）
+  const b=skScoreHeard([{t:x.q.en}],heard,alts),c=b.c,sc=c.pct,ok=sc>=80; // 評分在 speechmatch.js（同音字、數字、縮寫等放寬規則；同音字清單也在 speechmatch.js）
   const html=c.sents[0].words.map(d=>`<span class="${d.ok?'text-emerald-600':'text-rose-500 font-semibold'}">${esc(d.w)}</span>`).join(' ');
   done=true;rec(x.k,ok);const q=P[x.k];q.say=q.say||{};q.sayT=Date.now();{const kk=pk(x.q.en);q.say[kk]=Math.max(q.say[kk]||0,sc)}save();x.sp=spOf(x);ok?R.ok++:R.bad.push(x);
   document.getElementById('tgt').classList.remove('blur-sm');document.getElementById('tgt').innerHTML=html;
