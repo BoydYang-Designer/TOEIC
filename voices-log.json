@@ -163707,13 +163707,14 @@
    "size": 38784
   },
   "audio/daily/vocab/outlet_en.mp3": {
-   "voice": "af_jessica",
+   "voice": "af_kore",
    "want": "af_jessica",
+   "mark": 1798083100120,
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-24 11:35",
+   "date": "2026-12-25 13:55",
    "text": "a shop or place where a company sells its goods, or a shop that sells goods at low prices; also a place on a wall for electric power, or a way to express feelings or ideas",
-   "size": 83712
+   "size": 103488
   },
   "audio/daily/vocab/outlet_fx1.mp3": {
    "voice": "af_heart",
@@ -231478,11 +231479,14 @@
    "date": "2026-12-03 08:55"
   },
   "audio/daily/vocab/suspend_en.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
+   "voice": "af_jessica",
+   "want": "am_echo",
+   "mark": 1798170570387,
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-03 08:55"
+   "date": "2026-12-25 13:55",
+   "text": "to stop something for a time and plan to start it again later, or to stop someone from working or studying for a time",
+   "size": 55872
   },
   "audio/daily/vocab/suspend_fx1.mp3": {
    "voice": "af_heart",
@@ -231549,6 +231553,15 @@
    "engine": "kokoro",
    "date": "2026-12-03 08:55"
   },
+  "audio/daily/vocab/suspend_s2x1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-25 13:55",
+   "text": "Police suspended his driver's license after he was caught drunk driving.",
+   "size": 41280
+  },
   "audio/daily/vocab/suspend_se1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -231557,11 +231570,14 @@
    "date": "2026-12-03 08:55"
   },
   "audio/daily/vocab/suspend_se2.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
+   "voice": "af_jessica",
+   "want": "af_sky",
+   "mark": 1798171013097,
    "rate": "-10%",
    "engine": "kokoro",
-   "date": "2026-12-03 08:55"
+   "date": "2026-12-25 13:55",
+   "text": "to not let someone work or study for a period of time, as a punishment or while a problem is checked",
+   "size": 47424
   },
   "audio/daily/vocab/suspend_sx1.mp3": {
    "voice": "af_heart",
@@ -254425,10 +254441,14 @@
    "date": "2026-10-28 11:44"
   },
   "audio/daily/vocab/valid_en.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "mark": 1798174046113,
    "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-28 11:44"
+   "engine": "kokoro",
+   "date": "2026-12-25 13:55",
+   "text": "accepted by law or still good to use, or based on good reasons",
+   "size": 35328
   },
   "audio/daily/vocab/valid_mx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -314928,6 +314948,16 @@
    "engine": "azure",
    "date": "2026-10-12 17:36"
   },
+  "audio/daily/words/health-screening.mp3": {
+   "voice": "af_kore",
+   "want": "af_jessica",
+   "mark": 1798104510483,
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-25 13:55",
+   "text": "health screening",
+   "size": 13248
+  },
   "audio/daily/words/health.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -355173,6 +355203,16 @@
    "text": "screen time",
    "size": 15168
   },
+  "audio/daily/words/screening-process.mp3": {
+   "voice": "af_kore",
+   "want": "af_jessica",
+   "mark": 1798104512459,
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-25 13:55",
+   "text": "screening process",
+   "size": 15744
+  },
   "audio/daily/words/screenplay.mp3": {
    "voice": "af_sarah",
    "want": "af_sarah",
@@ -355596,6 +355636,16 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-06 16:05"
+  },
+  "audio/daily/words/security-screening.mp3": {
+   "voice": "am_eric",
+   "want": "am_echo",
+   "mark": 1798104514411,
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-25 13:55",
+   "text": "security screening",
+   "size": 14784
   },
   "audio/daily/words/security.mp3": {
    "voice": "en-US-AvaMultilingualNeural",

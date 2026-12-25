@@ -1,0 +1,595 @@
+=== TOEIC 專案程式碼關聯與函式掃描報告 ===
+掃描時間：2026-12-25 14:09:48
+掃描根目錄名稱：TOEIC/
+已忽略資料夾：.git, .idea, .venv, .vscode, 1-Tiktok 下載, __pycache__, _trash, archive, audio, build, dist, node_modules, venv
+已忽略檔案：.DS_Store, Thumbs.db, code_deps_report.txt, project_summary.txt, scan_code_deps.py, scan_project.py, tailwindcss.exe
+深度掃描程式檔：74 個 (HTML 14, JS 31, CSS 3, PY 21, BAT/CMD 5)
+
+=== 一、專案內資料檔／其他檔名清單（僅統計檔名與大小，未讀取內容） ===
+  - orphan_pool/孤兒總表.csv (2.0 KB)
+  - audio_check_cache.json (9.4 KB)
+  - azure-usage.json (74 B)
+  - backup/daily_20261225_114840.json (11.1 MB)
+  - backup/daily_20261225_120211.json (11.1 MB)
+  - backup/daily_20261225_124725.json (11.1 MB)
+  - backup/deep_20261224_135656.json (192.5 KB)
+  - backup/quiz_20261225_114846.json (1.9 MB)
+  - backup/reports_20261222_202835.json (21 B)
+  - daily.json (11.1 MB)
+  - deep-audio.json (26.9 KB)
+  - index.json (752 B)
+  - kokoro-voices.json (1.1 KB)
+  - merged/w1d11_extra.json (9.1 KB)
+  - merged/w1d2_extra.json (388 B)
+  - orphan_pool/pool_index.json (3.1 KB)
+  - orphan_pool/undo_20261124_102758.json (2.9 KB)
+  - part1.json (521.7 KB)
+  - part2.json (552.5 KB)
+  - part3.json (469.0 KB)
+  - part4.json (463.4 KB)
+  - part5.json (138.1 KB)
+  - part6.json (47.6 KB)
+  - part7.json (61.4 KB)
+  - quiz_explain.json (13 B)
+  - quiz_items.json (1.9 MB)
+  - reports_ai.json (1.7 KB)
+  - site_files.json (4.9 KB)
+  - trash-index.json (69 B)
+  - vocab_index.json (17.0 KB)
+  - vocab_tags.json (690.2 KB)
+  - voices-log.json (10.1 MB)
+  - word_deep.json (192.5 KB)
+  - CLAUDE.md (560 B)
+  - PART_UI_GUIDE.md (22.2 KB)
+  - 雲端登入同步設定教學.pdf (435.0 KB)
+  - fix_pole_log.txt (232 B)
+  - orphan_pool/孤兒總表.txt (2.8 KB)
+  - orphans-list.txt (1.0 KB)
+  - sample_prompt_update.txt (21.0 KB)
+
+=== 二、跨檔案反向引用總覽（快速抓疑似廢檔） ===
+  [注意] 偵測到動態載入／eval 模式，請勿單憑「未被引用」直接刪檔：map.html, cloud-sync.js, pron.js
+
+[JS 檔被引用狀態]
+  - audio.js  ←  daily.html, dailyai.js, part1.html, part2.html, part3.html, part6.html, quiz.js, scan_index.py
+  - cloud-sync.js  ←  daily.html, dailyai.js, index.html, part1.html, part2.html, part3.html, part4.html, part5.html, part6.html, part7.html, practice.html, scan_index.py, vocab.html
+  - cmpview.js  ←  daily.html
+  - daily.js  ←  daily.html, dailyai.js, pron.js, quiz.js, scan_index.py
+  - dailyai.js  ←  daily.html
+  - deep.js  ←  daily.html, dailyai.js, pron.js
+  - groups.js  ←  daily.html, dailyai.js
+  - hetero.js  ←  daily.html, dailyai.js, patch_het.py, pron.js
+  - homophones.js  ←  daily.html, dailyai.js, practice.html, pron.js, quiz.js
+  - map.js  ←  map.html, scan_index.py
+  - newwords.js  ←  daily.html, dailyai.js, scan_index.py
+  - notes.js  ←  daily.html, dailyai.js, patch_notes.py, patch_notes_collocations.py, patch_notes_ctx.py, pron.js, quiz.js, scan_index.py
+  - part1.js  ←  part1.html
+  - part2.js  ←  part2.html
+  - part3.js  ←  part3.html
+  - part4.js  ←  part4.html
+  - part5.js  ←  part5.html
+  - part6.js  ←  part6.html
+  - part7.js  ←  part7.html
+  - pron.js  ←  daily.html, dailyai.js, quiz.js, scan_index.py
+  - pronweak.js  ←  daily.html
+  - quiz.js  ←  daily.html, dailyai.js, notes.js, pron.js
+  - quizart.js  ←  daily.html, dailyai.js, pron.js, quiz.js
+  - speak.js  ←  daily.html, dailyai.js, quiz.js, scan_index.py
+  - speechmatch.js  ←  daily.html, dailyai.js, practice.html, pron.js, quiz.js
+  - tailwind.config.js  ←  B-scan_code_deps.py.py, build-css.bat, build-css.command
+  - timing.js  ←  daily.html, dailyai.js, json_merge.py, practice.html, quiz.js, scan_index.py
+  - tsl.js  ←  Scan總表與音檔.py, daily.html, dailyai.js, json_merge.py, map.js, practice.html, scan_index.py, vocab.html
+  - tw-check.js  ←  daily.html, dailyai.js
+  - vocabtags.js  ←  daily.html, dailyai.js
+  - wordquiz.js  ←  [疑似未被引用／需人工確認]
+
+[CSS 檔被引用狀態]
+  - input.css  ←  build-css.bat, build-css.command
+  - style.css  ←  daily.html, dailyai.js, index.html, map.html, part1.html, part2.html, part3.html, part4.html, part5.html, part6.html, part7.html, practice.html, pron.js, scan_index.py, toeic.html, vocab.html, words.html
+  - tailwind.css  ←  B-scan_code_deps.py.py, build-css.bat, build-css.command, daily.html
+
+[PY 檔被呼叫／import 狀態]
+  - A-scan_project.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - B-scan_code_deps.py.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - Scan總表與音檔.py  ←  auto-speech.py, daily_trash.py, daily_維護.py, dailyai.js, json_merge.py, map.js, scan_index.py, 全.py
+  - add_library_item.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - apply_passage.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - auto-speech.py  ←  auto-speech-kokoro.bat, daily_維護.py, json_merge.py, patch_het.py, pron.js, scan_index.py, 全.py
+  - daily_timestamps.py  ←  daily_維護.py, json_merge.py, map.js, scan_index.py, 全.py
+  - daily_trash.py  ←  daily_trash.bat, scan_index.py, 全.py
+  - daily_維護.py  ←  全.py
+  - dump_item.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - images/compress_images .py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - ipa_fill.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - json_merge.py  ←  daily_trash.py, daily_維護.py, dailyai.js, map.js, pron.js, quiz.js, scan_index.py, 全.py, 整理重複詳解.bat
+  - patch_het.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - patch_notes.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - patch_notes_collocations.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - patch_notes_ctx.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - remove_extra_刪除錯誤詳解_.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - scan_index.py  ←  全.py
+  - vocab_audio_check.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+  - 全.py  ←  [無其他程式呼叫（可能是獨立雙擊工具或舊 patch 檔）]
+
+[HTML 頁面被連結狀態]
+  - daily.html  ←  dailyai.js, index.html, map.js, practice.html, pron.js, quiz.js, scan_index.py, vocab.html
+  - index.html  ←  daily.js, map.html, map.js, part1.js, part2.js, part3.js, part4.js, part5.js, part6.js, part7.js, practice.html, scan_index.py, toeic.html, vocab.html, words.html
+  - map.html  ←  map.js, scan_index.py
+  - part1.html  ←  map.js, toeic.html
+  - part2.html  ←  map.js, toeic.html
+  - part3.html  ←  map.js, toeic.html
+  - part4.html  ←  map.js, toeic.html
+  - part5.html  ←  map.js, toeic.html
+  - part6.html  ←  map.js, toeic.html
+  - part7.html  ←  map.js, toeic.html
+  - practice.html  ←  daily.js, words.html
+  - toeic.html  ←  index.html
+  - vocab.html  ←  daily.js, map.js, scan_index.py, words.html
+  - words.html  ←  index.html
+
+=== 三、HTML 頁面詳情 ===
+
+[daily.html] (3.2 KB, 61 行)
+  Title: TOEIC Daily Coach
+  載入 CSS: tailwind.css, style.css
+  載入 JS: cloud-sync.js, audio.js, timing.js, homophones.js, speechmatch.js, speak.js, notes.js, cmpview.js, newwords.js, quiz.js, quizart.js, groups.js, deep.js, vocabtags.js, tsl.js, daily.js, hetero.js, pron.js, pronweak.js, dailyai.js, tw-check.js
+  Inline 區塊: <script> 12 行 / <style> 8 行
+  Inline 函式: fontGet, fontPx, fontApply, fontCycle
+
+[index.html] (23.7 KB, 294 行)
+  Title: TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js
+  連往 HTML: daily.html
+  Inline 區塊: <script> 233 行 / <style> 8 行
+  Inline <script> 引用: daily.html, words.html, toeic.html, daily.json
+  Inline 函式: paint, toggleDark, copy, render, add, load, find, paintRes, updCount, setOpen, restore, esc, $, save, norm, host, safe, icon, fmt, rd, sg, key, put, marks, newWords, push, say
+  外部網域: cdn.tailwindcss.com
+
+[map.html] (1.6 KB, 34 行)
+  Title: 專案地圖 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: （無）
+  連往 HTML: index.html
+  Inline 區塊: <script> 13 行 / <style> 0 行
+  Inline <script> 引用: map.js
+  外部網域: cdn.tailwindcss.com
+
+[part1.html] (639 B, 17 行)
+  Title: Part 1 照片描述 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, audio.js, part1.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[part2.html] (622 B, 17 行)
+  Title: Part 2 應答問題 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, audio.js, part2.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[part3.html] (639 B, 17 行)
+  Title: Part 3 簡短對話 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, audio.js, part3.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[part4.html] (589 B, 16 行)
+  Title: Part 4 簡短獨白 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, part4.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[part5.html] (666 B, 18 行)
+  Title: Part 5 句子填空 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, part5.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[part6.html] (639 B, 17 行)
+  Title: Part 6 段落填空 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, audio.js, part6.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[part7.html] (605 B, 16 行)
+  Title: Part 7 閱讀理解 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, part7.js
+  Inline 區塊: <script> 1 行 / <style> 0 行
+  外部網域: cdn.tailwindcss.com
+
+[practice.html] (57.9 KB, 399 行)
+  Title: 單字練習 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: tsl.js, timing.js, homophones.js, speechmatch.js, cloud-sync.js
+  連往 HTML: daily.html, index.html
+  Inline 區塊: <script> 362 行 / <style> 0 行
+  Inline <script> 引用: index.json, daily.json
+  Inline 函式: dnSg, ctxOf, itemKeys, dnFnv6, dnSlug, stopQ, playUrl, playQ, playW, loadTags, tgOk, tgSels, tpHtml, cloze, uiSave, uiLoad, updDbg, refresh, boot, paint, table, azHtml, azRepaint, quiz, card, result, go, stopL, listen, judge ...（另有 73 項）
+  外部網域: cdn.tailwindcss.com, api.datamuse.com
+  備註: 提及 audio/ 路徑
+
+[toeic.html] (3.8 KB, 67 行)
+  Title: 多益考題區 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: （無）
+  連往 HTML: index.html
+  Inline 區塊: <script> 42 行 / <style> 0 行
+  Inline <script> 引用: part1.html, part2.html, part3.html, part4.html, part5.html, part6.html, part7.html
+  Inline 函式: paint, toggleDark
+  外部網域: cdn.tailwindcss.com
+
+[vocab.html] (18.4 KB, 241 行)
+  Title: TSL 單字總表 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: cloud-sync.js, tsl.js
+  連往 HTML: index.html
+  Inline 區塊: <script> 197 行 / <style> 0 行
+  Inline <script> 引用: daily.json, daily.html, vocab_index.json, 動態路徑(已收錄資料：vocab_index.json（掃描於 ${new Date(ix.v * 1000).toLocaleS...)
+  Inline 函式: fontGet, fontApply, fontCycle, mergeMarks, ensureOthers, seg, paint, boot, norm, esc, bandOf, gap, wdLabel, fromOf, qidWD, typeTag, has, pass, ok, fb, getJ
+  外部網域: cdn.tailwindcss.com, www.newgeneralservicelist.com
+
+[words.html] (3.0 KB, 62 行)
+  Title: 單字區 · TOEIC Daily Coach
+  載入 CSS: style.css
+  載入 JS: （無）
+  連往 HTML: index.html
+  Inline 區塊: <script> 37 行 / <style> 0 行
+  Inline <script> 引用: practice.html, vocab.html
+  Inline 函式: paint, toggleDark
+  外部網域: cdn.tailwindcss.com
+
+=== 四、JS 檔案詳情 ===
+
+[audio.js] (7.4 KB, 69 行)
+  開頭註解: audio.js — Part 1／Part 2 共用音檔模組 / 路徑：audio/p1/{id}-s01..s12.mp3；audio/p2/{id}-q.mp3 與 {id}-s01..s12.mp3（編號＝pool 順序，從 01 起，請勿打亂既有題目的 pool 順序） / 規則：整題（Part 2 含問句＋全部回答句）到齊才用 mp3，否則整題用...
+  提及專案檔案: index.json
+  標記: 提及 audio/
+  函式／類別 (18): spkBtn, auApply, auSetSpeed, auLoad, auSeq, auChain, auStop, auCopy, auPanel, done, auSpeedSel, auNames, auSrc, auLetterOk, auLetterSrc, auFull, next, fb
+
+[cloud-sync.js] (10.7 KB, 171 行)
+  開頭註解: cloud-sync.js — Google 登入 + Firestore 雲端同步 localStorage（鍵名以 toeic 開頭者） / 用法：每個要同步的頁面，在「會讀寫 localStorage 的 script」之前加上 / <script src="cloud-sync.js"></script> / 設定：把下面 FIREBASE_CONF...
+  提及專案檔案: 外部或未見檔案(firebase-app-compat.js), 外部或未見檔案(firebase-auth-compat.js), 外部或未見檔案(firebase-firestore-compat.js)
+  外部網域: www.gstatic.com
+  標記: 含動態載入
+  函式／類別 (15): markDirty, schedule, mergeById, sync, place, placePanel, setStatus, buildUI, signIn, start, isSync, fmtT, isEmpty, saveMeta, load
+
+[cmpview.js] (4.8 KB, 62 行)
+  開頭註解: cmpview.js — 詳解頁「比較字詞」分類顯示（只改畫面，不改 daily.json） / 載入順序：notes.js 之後。 / 把三個欄位合在一起，依分類分區；沒有資料的分類不顯示： / confusable（易混淆）→ 依 kind 分；沒有 kind 的算「相關字」 / similar（近義片語） → 義近 / family（相關字） → 相關...
+  函式／類別 (5): cmpGroups, cmpItem, dnCmpHtml, uniq, first
+
+[daily.js] (228.8 KB, 2445 行)
+  開頭註解: 7 大主題輪動常數（D8＝我的專案：自備文本、選填，不計入每週進度／下一篇建議）
+  提及專案檔案: vocab.html, index.html, index.json, 動態路徑(>尚未讀到 audio/index.json</span>), 動態路徑(>${c.html}</button></td>), 動態路徑(>${e.html}</button></td>), 動態路徑(>未載入 tsl.js（請在 daily.html 加入 &lt;script src=), 動態路徑(${id} 的草稿還沒套用到 daily.json（和原文有差異），確定要刪除？), 動態路徑()}/n/n這些草稿的內容都已經和 daily.json 原文一樣。), 動態路徑(>daily.json 裡找不到這篇文章（已刪除或位置改變），草稿已經沒有用途。</p><div class=), 動態路徑(>✔ 這份草稿已套用（daily.json 的文稿與草稿相同）。重錄 mp3 並對時之前，學習頁用純文字文稿＋機器發音。...), 動態路徑(>尚未對時。放好 audio/daily/${id}.mp3 後，用 daily_timestamps.py 對時，會把...), 動態路徑(>尚未讀到 audio/index.json（先執行 Scan總表與音檔.py；雙擊 file:// 開啟也讀不到）</...), 動態路徑(>未載入 tsl.js，提示詞沒有帶入 TSL 候選字（請在 daily.html 加入 &lt;script src=), 動態路徑(請依我提供的 daily.json（內含 _spec 規格與既有 items）生成 ${g.id}。), trash-index.json, 動態路徑(>這一篇已不在 daily.json，無法還原</span>), practice.html, daily.json
+  標記: 提及 audio/
+  函式／類別 (359): setItems, d8Walk, d8Key, d8Migrate, spSetSpeed, ttsNote, spNow, spCps, spRun, spAudioFail, spToggle, spBack, spMarkEnd, spSkip, spFwd, spSentGo, spPrev, spNext, spStop, spHtml, spClearHl, spFollowSet, spAnimStop, spScrollTo, spFollow, spFollowNow, spJumpUpdate, spHl, myRange, myphAdd, myPlay, myNudge, myReset, myDel, myPractice, mySection, spSentEnd, spSeek, spOneSet, spMini, spRender, spUI, lvColor, lvBadge, rec, weekDone, setNavWeek, openBook, showLaunch, backToVocab, up, goBack, backHome, showHome, enterSec, openAudio, openItem, goSpeak, recheckAudio, stChips, todoOf, nextEmpty, topicUse, openFromMatrix, backToMatrix, openTopics, openMatrix, mxSet, projectSection, topicSections, renderMatrix, renderLaunch, tslPreset, dyMulti, tslGaps, tslBadge, tslEnsure, tslFlash, tslCopy, tslToMarks ...（另有 279 項）
+
+[dailyai.js] (17.7 KB, 185 行)
+  開頭註解: dailyai.js — Daily 文章頁「🤖 給 AI 的檔案」 / 一鍵下載（或手機上直接分享）要給 AI 的「檔案」，不是複製文字。 / · 程式檔與 daily.json：用 fetch 讀同資料夾的檔案（要用 http 開網頁；用 file:// 開讀不到） / · 「這一篇的 JSON」（@article）：從 daily.json 只取目前這...
+  提及專案檔案: daily.js, notes.js, timing.js, audio.js, speak.js, speechmatch.js, homophones.js, pron.js, hetero.js, newwords.js, quiz.js, quizart.js, groups.js, deep.js, vocabtags.js, tsl.js, style.css, daily.html, cloud-sync.js, tw-check.js, 外部或未見檔案(daily-auto-speech.py), Scan總表與音檔.py, json_merge.py, quiz_items.json, word_deep.json, daily.json, 外部或未見檔案(這一篇.json), 外部或未見檔案(我的需求.txt), 動態路徑(>notes.js 版本太舊，沒有「補評等級」功能（請換成新的 notes.js）。</p>)
+  函式／類別 (28): daiBuildArt, daiLoad, daiPrefetch, daiGather, daiSave, daiDownload, daiShare, daiOne, daiAll, daiRow, daiHtml, daiMaintHtml, daiTab, daiLvCopy, daiRepaint, daiToggle, daiChk, daiSet, daiClr, daiMount, daiKB, daiType, daiArtId, daiName, daiSel, daiNoteBlob, daiCanShare, row
+
+[deep.js] (50.6 KB, 548 行)
+  開頭註解: deep.js — 深入詳解（試用版）。載入順序：放在 groups.js 之後、daily.js 之前。 / 資料：localStorage toeicDeepV1，一題一筆 { id, word, type, quote, words, q, a, t }
+  提及專案檔案: word_deep.json, 外部或未見檔案(_deep_edit.json)
+  標記: 提及 audio/
+  函式／類別 (56): pull, inject, askSel, cmpAdd, tray, item, html, mount, load, save, data, kk, mine, b, basket, keepB, parseColl, norm, source, spk, collChip, speakables, cut, kwForms, kwRe, mark, fmt, qz, hi, pageLabel, listHtml, isRw, vis, refresh, modal, wParse, wTitle, wBox, wDraw, wFlush, sugLine, sugLabel, gpBar, dpBClear, dpBOpen, dpSig, dpQuizItems, dpAudioSlots, dpQz, dpQzReset, dpWAdd, dpAsk, dpDl, dpSugHelp, dpSuggest, dpCopy
+
+[groups.js] (39.4 KB, 353 行)
+  開頭註解: groups.js — TOEIC Daily Coach 的「🔗 深入詳解」（單字組） / 載入順序：audio.js → timing.js → speak.js → notes.js → newwords.js → groups.js → tsl.js → daily.js / 依賴（執行時才用到）：daily.js／notes.js 的 esc／ca...
+  提及專案檔案: 動態路徑(【這組的 id】${t.id}（回傳的 JSON 裡 id 必須一字不改；我會把你的回覆存成 ${t.id}_group...), 外部或未見檔案(_group.json)
+  函式／類別 (52): gpIsDone, gpCounts, gpBar, gpViewGroup, gpExpand, gpSeedsOf, gpScoreOf, gpStart, gpEdit, gpSync, gpModal, gpSeedOn, gpSeedDel, gpSeedAdd, gpSaveDraft, gpDel, gpPrompt, gpCopy, gpRender, cfTitle, cfEmpty, cfOpen, cfNote, cfNoteAI, cfSave, spBtn, spBanner, spOpen, spNote, spSave, gpList, gpSave, gpTouch, gpGroups, gpMemberWords, gpGroupOf, gpWanted, gpTodoOf, b, add, pick, v, cfOwnText, cfPending, cfCan, spArr, spStr, spCan, spBlocks, spPending, row, sub
+
+[hetero.js] (9.2 KB, 102 行)
+  開頭註解: hetero.js — 同字不同音（heteronym）：同一個拼法，因詞性或意思不同而念法不同（record 名詞 /ˈrekərd/、動詞 /rɪˈkɔːrd/；contract、address、progress、object、subject、estimate、update…） / 載入順序：daily.js 之後、pron.js 之前（daily.ht...
+  函式／類別 (9): htSay, htHet, htPatchCf, htPatch, htArr, htIpaN, htSfx, run, start
+
+[homophones.js] (8.2 KB, 97 行)
+  開頭註解: homophones.js — 語音評分用的「同音不同字」清單（只放資料，不放程式）
+  函式／類別 (0): （無）
+
+[map.js] (26.4 KB, 238 行)
+  開頭註解: map.js — 專案地圖（嵌在 index.html 的「維護總覽」裡，第一次展開時載入） / 即時讀取 html／js／py 檔案，自動分析關聯（不需手動維護） / 只需改下面 CFG：pages／py 是「起點」，掃描時發現的 .html／.py 會自動加進來。
+  提及專案檔案: index.html, daily.html, vocab.html, 動態路徑(part${n}.html), json_merge.py, daily_timestamps.py, 外部或未見檔案(daily-auto-speech.py), Scan總表與音檔.py, map.html, daily.json, vocab_index.json, tsl.js, part1.html, part1.json, part2.html, part2.json, part3.html, part3.json, part4.html, part4.json, part5.html, part5.json, part6.html, part6.json, part7.html, part7.json, site_files.json, 動態路徑(>還沒有 site_files.json：執行一次 <code>Scan總表與音檔.py</code> 就會產生，之後這...), 動態路徑(, { hour12: false })}（Scan 執行時）。判斷方式：檔名沒有出現在任何已掃描的 html／js／p...), 動態路徑(>（請順便附上 index.html 與你想確認的檔案）</span></p><table class=)
+  標記: 提及 audio/
+  函式／類別 (29): pyCtx, refs, scan, render, unused, aiPrompt, unPrompt, groups, matrix, groupPrompt, copyText, mount, $, esc, get, uniq, all, isJunk, isNoise, warn, note, code, hint, cat, chip, row, cell, L, fb
+
+[newwords.js] (53.3 KB, 511 行)
+  開頭註解: newwords.js — TOEIC Daily Coach 的「🆕 新單字」 / 載入順序：audio.js → timing.js → speak.js → notes.js → newwords.js → tsl.js → daily.js / 依賴（執行時才用到）：daily.js／notes.js 的全域 S／save／cur／DATA／idOf...
+  提及專案檔案: 外部或未見檔案(removed_words.json), 動態路徑(<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_mer...), 動態路徑(><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_ext...)
+  函式／類別 (76): nwMigrate, nwTslHit, nwTok, nwRe, nwFindArt, nwCovered, nwBanked, nwEntry, nwStatus, nwLibBatchInfo, nwLibMark, nwLibEligible, nwTypoRule, nwFixWord, nwLibCopy, nwNotesFor, nwNoteTxt, nwAutoMark, nwOnMarkDel, nwSupGroups, nwSupItems, nwSupPrompt, nwSupCopy, nwSupSec, nwPending, nwPoolKeys, nwGenLines, nwGenPanel, nwLang, nwLangToggle, nwMic, nwPickAlt, nwSweep, nwDraftSync, nwHint, nwAdd, nwDel, nwRemoveDone, nwEdit, nwEditSave, nwTab, nwSoloOpen, nwCounts, nwWhere, nwOwn, nwAddSupplement, nwRow, nwListHtml, nwRefresh, nwRender, nwList, nwSave, nwTouch, nwHasNote, nwEsc, nwDoneRec, nwIsDone, nwLibOn, nwLibId, nwWordFix, nwCfOnly, nwRules, nwLangLbl, nwNoteMic, nwCleanWord, rest, nz, hit, nwCleanText, nwNormText, row, nwNeedDetail, nwBtn, nwMobBtn, tb, mic
+
+[notes.js] (363.0 KB, 2896 行)
+  開頭註解: notes.js — TOEIC Daily Coach 的「回報」「入庫」「詳解頁」 / 依賴 daily.js／timing.js／audio.js 的全域（執行時才用到）：S／save／cur／find／idOf／esc／card／btn／main／render／push／up／go／openItem／ / speak／DATA／THEMES／L／lv...
+  提及專案檔案: 動態路徑(>讀不到 quiz.js 的出題功能（qzCovPoints／qzWordBankPrompt），無法列出 AI 考題。...), reports_ai.json, quiz.js, 動態路徑(產生這種題目的 quiz.js 程式碼（約第 ${c.from}–${c.to} 行）：), 動態路徑(/* quiz.js 第 ${Math.max(1, c.from - 6)}–${c.to + 4} 行 */), 動態路徑(reports-code-${dnStamp()}.js), 動態路徑(daily-reports-${st}.json), index.json, voices-log.json, deep-audio.json, 外部或未見檔案(audio-redo.json), 動態路徑(>詳解已寫回 daily.json，無法在這裡刪除。</span>), 動態路徑(daily-marks-${dnStamp()}.json), 動態路徑(w${C.s.week}d${C.s.day}_${slug}_current.json), 動態路徑(>📌 入庫彙整</button> 複製 AI 提示詞，合併回 daily.json 後就會出現在這裡的其他分頁。</p>), 動態路徑(>✔ 已完成（已合併進 daily.json）${done.length} 筆</p><button onclick=), 動態路徑(w${week}d${day}_extra_say-${dnSlug(C.text)}.json), 外部或未見檔案(_給AI.json)
+  標記: 提及 audio/
+  函式／類別 (457): dnToast, dnDownload, dnSg, dnModal, dnClose, dnNav, dnFromLaunch, dnUp, dnRpDk, dnMaintN, dnRpBtn, dnSnapOf, dnOpenReport, dnEditReport, dnRpModal, dnDraftReport, dnSaveReport, dnSetRs, dnReReport, dnDelReport, dnSetF, dnGoArt, dnRpCard, dnGapWords, dnGapItem, dnGapCopy, dnGapOne, dnGapView, dnGapGrp, dnGapLetCopy, dnGapTog, dnGapLet, dnGapMode, dnGapSec, dnQbList, dnQbC, dnQbCopy, dnQbNwMap, dnQbOne, dnQbView, dnQbGrp, dnQbLetCopy, dnQbTog, dnQbLet, dnQbMode, dnQbRefresh, dnQbSec, dnRenderQbank, dnQrCopy, dnQrOne, dnQrGrp, dnQrTog, dnQrMode, dnQrF, dnPullReports, dnQrSec, dnRenderQrep, dnRenderReports, dnRpQuizJs, dnRpCodeFor, dnRpPrompt, dnRpExportJs, dnExportReports, dnImportReports, dnCleanUi, dnElsewhere, dnPvMap, dnGuess, dnCtxOf, dnBanked, dnSelDetail, dnPairSegs, dnPairPos, dnSelRead, dnStems, dnRelated, dnRelAsk, dnBar, dnToggleMk, dnFnv6 ...（另有 377 項）
+
+[part1.js] (79.2 KB, 869 行)
+  開頭註解: Part 1 照片描述：首頁分「練習」與「測驗」；題庫來自 part1.json / 練習：與測驗相同的選題方式（難度／主題／題數），隨機抽題，不計分；音檔可重播，作答後立即看解析 / 編碼：題目 id = d{N}-{NNN}-{e|m|h}（N=主題 1–7、NNN=該主題流水號、尾碼=難度）；每題一張獨立的圖（圖片檔 images/{id}.jpg），...
+  提及專案檔案: 動態路徑(>part1.json 還沒有題目。請把 AI 生成的題目貼進 items。<br><button onclick=), 動態路徑(>圖片已經放在 images 資料夾，但 part1.json 還沒有對應的題目，所以不會算進下面的格子。若已經請 AI...), 動態路徑(我已上傳圖片（${path}）。規格附在最後面，不需要另外附 part1.json，請依規格執行：), 動態路徑(我已上傳圖片（${path}）與 part1.json，請依 _spec 執行：), 動態路徑(不用附 part1.json。${seed), 動態路徑(把 AI 給你的 ${id}.json 下載後（檔名不用改），放到 json_merge.py 同一個資料夾，雙擊執行並...), 動態路徑(part1-reports-${stamp}.json), index.html, part1.json
+  標記: 提及 audio/
+  函式／類別 (138): pickUnique, normItem, draw, defShown, pickVoice, unlockTTS, stopAudio, failPlay, ttsPlay, mp3Play, playQ, audHtml, paintAudio, startRun, startPractice, startTest, pick, nextQ, go, quit, openBook, openPractice, openTest, unsave, setF, toggleDark, hdr, fbtn, imgH, metaH, revealH, runH, resultH, bookH, homeH, practiceH, testH, goA, adminPick, pickSeed, nextCode, auditAll, checkImages, checkOrphans, orphanH, auMissRows, recheckAudio, clipText, copyCellMiss, cellStat, imgStatusH, audioStatusH, healthH, adminH, adminCellH, adminItemH, specLite, buildOut, adminNewH, copyOut, toast, snapOf, openReport, editReport, closeReport, saveReport, setRs, delReport, setRf, rpModalH, reportCardH, reportsH, download, exportReports, importReports, render, backAdmin, loadText, pickJson, boot ...（另有 58 項）
+
+[part2.js] (64.9 KB, 551 行)
+  開頭註解: Part 2 應答問題：首頁分「練習」與「測驗」；題庫來自 part2.json / 題目 id = d{N}-{NNN}-{e|m|h}（N=主題 D1–D7，與 Part 1 相同）；qtype = q1–q6 只是題型標籤。 / 題庫格式：q（固定問句）＋ pool（12 句：3 正確＋9 錯誤）；每次作答隨機抽 1 正確＋2 錯誤並排成 A–C。 /...
+  提及專案檔案: 動態路徑(>part2.json 還沒有題目。<br><button onclick=), 動態路徑(請為多益 Part 2 應答問題寫 ${n} 題，輸出為單一 JSON 陣列（每題一個物件），規格附在最後面，不需要另外...), 動態路徑(不需要上傳 part2.json（約 ${text.length.toLocaleString()} 字，已含規格、已用...), 動態路徑(part2-reports-${stamp}.json), index.html, part2.json, 動態路徑(>請選取 part2.json</h3><p class=), 動態路徑(>直接雙擊開啟時瀏覽器不允許自動讀取。請選擇同資料夾的 part2.json；上傳到 GitHub Pages 或用本機...), 動態路徑(>選取 part2.json<input type=)
+  函式／類別 (114): normItem, draw, defShown, voiceScore, pickVoice, unlockTTS, stopAudio, failPlay, ttsPlay, mp3Play, playQ, audHtml, paintAudio, startRun, pick, nextQ, go, quit, unsave, setF, toggleDark, hdr, fbtn, metaH, revealH, runH, resultH, bookH, homeH, practiceH, testH, auditAll, goA, auMissRows, recheckAudio, clipText, copyCellMiss, cellStat, audioStatusH, adminH, adminCellH, adminItemH, buildOut, adminNewH, copyOut, toast, snapOf, openReport, editReport, closeReport, saveReport, setRs, delReport, setRf, rpModalH, reportCardH, reportsH, download, exportReports, importReports, render, backAdmin, loadText, pickJson, boot, saveR, esc, shuffle, find, tierOf, domOf, domLabel, qLabel, pool, itemsOf, okShown, vw, shownOf, hasTTS, byName ...（另有 34 項）
+
+[part3.js] (90.0 KB, 720 行)
+  開頭註解: Part 3 簡短對話：首頁分「練習」與「測驗」；題庫來自 part3.json（一組＝一段對話＋3 題四選一） / 題目 id = d{N}-{NNN}-{e|m|h}（N=主題 D1–D7，與 Part 1 相同）；紀錄存在 toeicPart3V1，KEY（toeicCoachV2）只讀寫 dark。 / 練習：可開文稿（英文／英＋中文，點句子可單句重...
+  提及專案檔案: 動態路徑(>part3.json 還沒有題目。<br><button onclick=), 動態路徑(請為多益 Part 3 簡短對話寫 ${n} 組題目（每組一段對話＋3題），輸出為單一 JSON 陣列，規格在最後，不需...), 動態路徑()} 開始）。不需要上傳 part3.json，AI 會直接給你 ${fname}。), part3.json, 動態路徑(>選取 AI 產生的 p3_*.json（可多選），或貼上內容。會用「資料健檢」的規則檢查，並與現有題庫比對 id、ta...), 動態路徑(>⚠ 尚未載入題庫（0 組）。目前產生的指令不含「已用過的 vocab／tag／對話首句」，AI 可能寫出重複內容；請先...), 動態路徑(part3-reports-${stamp}.json), index.html, 動態路徑(>請選取 part3.json</h3><p class=), 動態路徑(>直接雙擊開啟時瀏覽器不允許自動讀取。請選擇同資料夾的 part3.json；上傳到 GitHub Pages 或用本機...), 動態路徑(>選取 part3.json<input type=)
+  函式／類別 (150): normItem, setSpeed, stopAudio, failPlay, say, play, hl, playSet, play1, audHtml, paintAudio, startRun, savedKeys, startBook, recQ, pick, nextSet, finish, go, quit, unsave, setF, toggleDark, hdr, fbtn, metaH, reviewQH, runH, resultH, bookH, homeH, practiceH, testH, auditAll, goA, auMissRows, recheckAudio, clipText, copyCellMiss, cellStat, audioStatusH, auPanelH, adminH, adminCellH, adminItemH, planQ, buildOut, impRun, impMerge, adminNewH, clip, toast, snapOf, openReport, editReport, closeReport, saveReport, setRs, delReport, setRf, rpModalH, reportCardH, reportsH, download, exportReports, importReports, render, backAdmin, loadText, pickJson, boot, saveR, esc, shuffle, pad, find, qKey, tierOf, domOf, domLabel ...（另有 70 項）
+
+[part4.js] (55.8 KB, 976 行)
+  開頭註解: Part 4 簡短獨白：依 PART_UI_GUIDE 以 Part 1 為準重構。 / 一組＝一段獨白＋3題四選一；練習／測驗／錯題本／提報／維護。 / 音訊：audio/index.json 的 p4.complete 有此題 → 播 audio/p4/{id}.mp3；否則瀏覽器 TTS。 / localStorage：PK=toeicPart4V1（...
+  提及專案檔案: index.json, 動態路徑(part4-reports-${stamp}.json), 動態路徑(請為多益 Part 4 簡短獨白寫 ${n} 組題目（每組一段獨白＋3題），輸出為單一 JSON 陣列，規格在最後，不需...), 動態路徑(- 輸出方式：建立檔案 p4_${ids[0]}_x${n}.json（只含一個合法 JSON 陣列、UTF-8、不加程...), index.html, part4.json
+  標記: 提及 audio/
+  函式／類別 (108): setSpeed, auLoad, unlockTTS, clr, stop, say, playWhole, play, hl, paintBar, toggle, play1, tick, startPre, startPlay, autoStart, go, openPractice, openTest, openBook, openAdmin, toggleDark, setF, begin, startPractice, startTest, startBook, pick, next, finish, quit, hdr, homeH, practiceH, testH, stepFilters, fbtn, runH, resultH, bookH, unsaveSet, toast, openReport, editReport, closeReport, saveReport, setRs, delReport, setRf, rpModalH, reportCardH, reportsH, download, exportReports, importReports, promptText, cellCount, cellMissingAu, adminH, openCell, adminCellH, copyMissAu, openItem, adminItemH, adminNewH, copyOut, clip, render, backAdmin, loadText, pickJson, boot, saveR, esc, shuf, okSet, tierOf, find, pool, speedH ...（另有 28 項）
+
+[part5.js] (78.2 KB, 712 行)
+  開頭註解: Part 5 句子填空：首頁分「練習」與「測驗」＋錯題本／提報／維護；版型與操作以 Part 1 為準（見 PART_UI_GUIDE.md）。 / 題庫 part5.json（一題＝一個句子＋1 正解＋11 干擾項）。記錄存在 toeicPart5V1（rec／saved／rot／stat／tests／reports），KEY 只讀寫 dark。 / 選項...
+  提及專案檔案: index.json, 動態路徑(>part5.json 還沒有題目。請把 AI 生成的題目合併進 items。<br><button onclick=), 動態路徑(請為多益 Part 5 句子填空寫 ${n} 題（每題一個句子、一個空格、1 個正解＋11 個干擾項），輸出為單一 JS...), 動態路徑(- 輸出方式：建立檔案 p5_${ids[0]}_x${n}.json（只含一個合法 JSON 陣列、UTF-8、不加程...), 動態路徑(直接貼給 AI（約 ${text.length.toLocaleString()} 字，已內含精簡規格與已用過的 tag...), 動態路徑(part5-reports-${stamp}.json), index.html, part5.json, 動態路徑(>請選取 part5.json</h3><p class=), 動態路徑(>選取 part5.json<input type=)
+  標記: 提及 audio/
+  函式／類別 (143): deal, auLoad, stop, speakOnce, playSent, follow, speakWord, setRate, paintAudio, clrT, clockInfo, tickClock, startClock, startRun, startPractice, startTest, record, pick, nextQ, go, quit, unsave, setF, toggleDark, hdr, fbtn, metaH, revealH, explainH, bankH, audioH, runH, resultH, bookH, homeH, ptBtns, practiceH, testH, goA, auditAll, recheckAudio, audioStatusH, healthH, ptCount, adminH, copyMiss, adminCellH, copySent, copyName, auPanelH, statH, adminItemH, nextIds, promptText, buildOut, adminNewH, clip, toast, snapOf, openReport, editReport, closeReport, saveReport, setRs, delReport, setRf, rpModalH, reportCardH, reportsH, download, exportReports, importReports, render, backAdmin, loadText, pickJson, boot, saveR, tScore, tierHint ...（另有 63 項）
+
+[part6.js] (98.0 KB, 950 行)
+  開頭註解: Part 6 段落填空：介面依 PART_UI_GUIDE.md 統一為 Part 1 的版型與操作；題庫來自 part6.json（一題＝一篇文章、4 個空格） / 首頁：練習／測驗兩張大卡＋★ 錯題本／⚑ 提報／🛠 維護；選單頁為編號步驟（難度→主題→文章類型→考點→篇數）。 / 作答記錄存在 toeicPart6V1（rec／saved／rot／sta...
+  提及專案檔案: index.json, 動態路徑(>選取 part6.json<input type=), 動態路徑(直接雙擊開啟時，瀏覽器不允許自動讀取本機的 json 檔。請選擇同資料夾的 part6.json（本次開啟有效，重新整理...), 動態路徑(>http://localhost:8000/part6.html</code>；或上傳到 GitHub Pages。<...), 動態路徑(>備註：用手動選取時讀不到 audio/index.json，所以暫時都用機器發音。</span>), 動態路徑(part6-reports-${stamp}.json), 動態路徑(>尚未讀到 audio/index.json，所以暫時都當作缺音檔。</p>), 動態路徑(>把 AI 給你的 p6_ 開頭的 .json 下載後（檔名不用改），放到 json_merge.py 同一個資料夾，雙...), index.html, part6.json
+  標記: 提及 audio/
+  函式／類別 (180): deal, auInit, stop, speakOnce, playSent, speakWord, setRate, paintAudio, toggleDark, go, hdr, clipText, toast, fmt, bankH, loadWarn, trapCounts, homeH, fbtn, setF, filtersH, startPractice, startOne, practiceH, startTest, testH, begin, startPass, pick, entryOf, nextPass, quit, runPill, qH, runH, resBodyH, resCardH, scoreCardH, resultH, bookRows, unsave, bookH, clockInfo, tickClock, beginTest, leave, tgo, tq, tpick, tflag, submit, finishTest, summarize, tqH, testRunH, testResultH, snapOf, openReport, editReport, closeReport, saveReport, setRs, delReport, setRf, rpModalH, reportCardH, reportsH, download, exportReports, importReports, auditAll, goA, adminItem, adminPick, togglePt, recheckAudio, copyCellMiss, audioStatusH, healthH, adminH ...（另有 100 項）
+
+[part7.js] (71.5 KB, 597 行)
+  開頭註解: Part 7 閱讀理解（階段 1–3：練習、錯題本、模擬測驗、結果頁、提報、維護頁）。版型以 Part 1 為準（PART_UI_GUIDE.md），題組格式見 part7_設計指引.md。 / 題庫 part7.json（一組＝1–3 份文件＋2–5 題）。記錄存在 toeicPart7V1（rec／saved／rot／stat／tests／reports...
+  提及專案檔案: index.json, 動態路徑(>尚未讀到 audio/index.json（含雙擊開啟 file://），所有音檔都視為缺。</span>), index.html, part7.json, 動態路徑(>請選取 part7.json</h3><p class=), 動態路徑(>選取 part7.json<input type=)
+  標記: 提及 audio/
+  函式／類別 (130): auLoad, chunks, stop, speakChunk, playDoc, setRate, speakWord, paintAudio, dealSet, startRun, startPractice, startBook, pick, nextSet, go, setF, unsave, toggleDark, marksFor, insInfo, hl, docH, docsH, qH, reviewH, hdr, fbtn, runH, resultH, bookH, homeH, practiceH, render, buildTest, startTest, tick, tgo, tsel, tflag, paintTest, updTimer, tqInner, testRunH, submitTest, testH, rpH, sendRP, delRP, clearRP, cp, reportsH, statH, setDetailH, nextIds, promptText, goM, maintPick, maintTog, maintH, maintCellH, maintItemH, maintNewH, copyOut, backAdmin, loadText, pickJson, boot, saveR, esc, shuf, tier, find, qkey, isInt, okItem, pool, readable, nQ, hasTTS, vsc ...（另有 50 項）
+
+[pron.js] (156.5 KB, 1859 行)
+  開頭註解: pron.js — 發音練習（重寫版）：詳解／核心單字／生詞本／句型 裡每一個 🔊 旁邊都多一個 🎙，隨時可以練習、評分、記錄最高分 / 依賴（執行時才用到）：daily.js 的 S／save／esc／find／cur／speak／spStop；notes.js 的 dnToast／dnAu； / speak.js 的 skLog／skSR／skKeepG...
+  提及專案檔案: 外部或未見檔案(_word.json), 外部或未見檔案(_all.json), daily.json, 外部或未見檔案(ref_daily_spec.json), 外部或未見檔案(_revise_prompt.txt), 外部或未見檔案(_audio.json), 外部或未見檔案(_quiz.json), 外部或未見檔案(_cov.json), 外部或未見檔案(_deep.json), 外部或未見檔案(_bank_update_prompt.txt), 外部或未見檔案(_bank_new_prompt.txt), quiz_items.json, 外部或未見檔案(ref_quiz_items_spec.json), notes.js, speechmatch.js, homophones.js, hetero.js, style.css, auto-speech.py, daily.js, quiz.js, quizart.js, deep.js, json_merge.py, daily.html
+  外部網域: icy-glitter-1619.youngboy7326.workers.dev, cdn.jsdelivr.net
+  標記: 提及 audio/, 含動態載入
+  函式／類別 (224): prIpaMap, prIpaOf, prZhMap, prZhOf, prPosMap, prPosOf, prEnPosMap, prEnPosH, prRecord, prMicMark, prPlayCount, prSpkMark, prDetailKeys, prDetailPct, prMicMarkTot, prSpkMarkTot, prMarkPair, prRefreshBadges, prTextOf, prInject, prFWord, prFSame, prFFetch, prFSpec, prFRules, prFAudio, prFQuiz, prFCov, prFDeep, prFBankPrompt, prFQuizSpec, prFilesDl, prFilesPanel, prHetInfo, prOpen, prClose, prRelease, prKeepHold, prKeepTouch, prKeepGuard, prKeepSet, prRecSet, prStrictSet, prReplaySet, prKeepBrief, prKeepLog, prPendFlush, prAudioForPlay, prElSrc, prElDone, prGateOff, prGateArm, prGateCaught, prGateTimeout, prExBegin, prExFetch, prExPlayWeb, prExTts, prExFinish, prExReplay, prExAbort, prListen, prAudioProbe, prDb, prIdb, prDirLoad, prDirGet, prToWav, prAudioOf, prSavedLoad, prWriteOne, prWriteAll, prPurge, prSaveRec, prRemove, prDelRec, prDelCurrent, prDlRec, prMineStop, prMineDrop ...（另有 144 項）
+
+[pronweak.js] (19.2 KB, 190 行)
+  開頭註解: pronweak.js — 發音弱點紀錄（只記 Azure 評分的結果） / 依賴：pron.js 的 prOpen／prClose／prWc／prNorm；speak.js 的 skCtl／skSeg（沒有也能跑）；notes.js 的 dnToast／dnDownload；daily.js 的 esc。 / 載入順序：放在 pron.js 之後。 / 紀...
+  函式／類別 (39): pwRecord, pwWords, pwPhones, pwSay, pwPrac, pwQueueBar, pwQStart, pwQNext, pwQEnd, pwDel, pwTab, pwExport, pwClearAll, pwOpen, pwClose, pwMain, pwLoadBlobs, pwPlayRec, pwMore, pwRecRow, pwRecBody, pwWordRow, pwSentRow, pwPhoneRow, pwRender, pwSeg, pwList, pwSave, pwEsc, pwHash, pwAvg, pwOver, pwRecent, pwCol, pwWordPri, pwDots, pwErr, tb, mt
+
+[quiz.js] (284.0 KB, 2220 行)
+  開頭註解: quiz.js — TOEIC Daily Coach 的「🧪 綜合測驗」（每一篇一個）：🔤 單字測驗（單字＋聽力，本檔）＋ 📖 文章測驗（quizart.js，需在本檔之後載入） / 載入順序：…→ newwords.js → quiz.js → tsl.js → daily.js（函式都是執行時才用到，放前放後都可以） / 依賴（執行時才用到）：dail...
+  提及專案檔案: quiz_items.json, quiz_explain.json, quizart.js, speak.js, speechmatch.js, homophones.js, daily.js, notes.js, daily.html, timing.js, json_merge.py, pron.js, audio.js, 動態路徑(・存成 ${aid}_quiz.json，放在 daily.json 同資料夾，再用 json_merge.py（選「綜...), 動態路徑(>程式自動出不好的題目（重點說明、片語句型、句型類、重點說明），請 AI 寫成選擇題，存進 quiz_items.jso...), 動態路徑()} 題；存檔檔名 <b>${esc(P.aid)}_quiz.json</b></p><div class=), 動態路徑(【daily.json 的一小段：${idOf(x)}（extra_vocab 共 ${n} 筆，這裡只附前 ${o.e...), 動態路徑(}.json), 動態路徑(${QZ_KEY}_${day}.json), 外部或未見檔案(綜合測驗修改說明.txt), 動態路徑(}。這些題目會存進 quiz_items.json，和程式自動題、深入詳解的練習題混在同一個題庫。), 動態路徑(・請直接產生一個「可下載的 JSON 檔案」，檔名必須剛好是 ${aid}_quiz.json（不要改名、不要加日期或編...), 動態路徑(・如果你的環境無法產生檔案，才改成在單一 json 程式碼區塊內輸出同樣的內容，區塊上方只寫一行「請存成 ${aid}_...), 動態路徑(${aid}_${qzSlug(C.text)}_quiz_current.json), 動態路徑(_extra.json 是兩個檔案）：{)
+  函式／類別 (338): qzSetMix, qzMixPreset, qzFind, qzRecord, qzLast, qzSaveSession, qzWords, qzGlobalWords, qzZhCollect, qzZhDict, qzOptZh, qzSimMap, qzClash, qzDistract, qzSents, qzSurf, qzArtWords, qzArtPick, qzArtSent, qzAiOpen, qzAiCopy, qzLoadItems, qzCustom, qzMake, qzpNote, qzpToOk, qzpDs, qzpHits, qzPrep, qzVocab, qzForm, qzListen, qzSentSrc, qzHints, qzCmGroups, qzFcWords, qzMmQ, qzDrill, qzXInit, qzXBar, qzFrame, qzRunX, qzXFinish, qzSkip, qzRunSv, qzSvScore, qzSvMic, qzSvNext, qzSvReset, qzRunSp, qzSpDiffH, qzSpFinish, qzSpCheck, qzSpGiveUp, qzRunRp, qzRpPlay, qzRpMic, qzRunSw, qzSwAdd, qzSwDel, qzSwClear, qzSwCheck, qzRunCm, qzCmL, qzCmR, qzCmCheck, qzRunFc, qzFcSay, qzFcPick, qzFcCheck, qzBorrowed, qzBuild, qzBuildOf, qzPrWords, qzPrFilter, qzTogglePr, qzPrUi, qzLrm, qzBucketOf, qzTake ...（另有 258 項）
+
+[quizart.js] (52.2 KB, 512 行)
+  開頭註解: quizart.js — TOEIC Daily Coach「🧪 綜合測驗」的第二部分：📖 文章測驗（A 文章克漏字／B 口說挖空／C 跟讀） / 載入順序：…→ quiz.js → quizart.js → tsl.js → daily.js（一定要在 quiz.js 之後；函式都是執行時才用到） / 借用 quiz.js 的：QZ／QZ_PREF／QZ_...
+  函式／類別 (84): qaLex, qaCands, qaRanges, qaDraw, qaPick, qaDs, qaBuild, qaBlank, qaTabsHead, qaSetup, qaSetupA, qbSetupBody, qcSetupBody, qaRun, qaResultA, qaResult, qaRender, qaLast, qaMode, qaSetDen, qaStart, qaAgain, qaExit, qaSel, qaBall, qaSubmit, qaNext, qaFinish, qaSay, qmTimers, qmCancel, qmStart, qmStop, qmFinish, qmReset, qaScore, qaRecSent, qaPlaySeg, qbBuild, qbHole, qbPanel, qbRun, qbSel, qbHint, qbMic, qbSay, qbSubmit, qcBuild, qcRun, qcPlay, qcMic, qcNext, qcSetN, qcTxt, qaResultBC, qaPrefOut, qaPassS, qaNeedMic, qaReset, qaKeyOf, wc, lem, fit, qaLow, cfLook, qaShow, qaSent, qaIsOk, qaModeBar, qaSupWarn, qaLastH, qaInfoBtn, qaDenH, qaNextEmpty, qmSupported, qaSents, qaSentKey, qaResH, qaPlaying, qaExitBtn ...（另有 4 項）
+
+[speak.js] (149.9 KB, 1733 行)
+  開頭註解: speak.js — Daily 語音練習 ＋ timing 檢查 / 依賴（執行時才用到，載入順序在 audio.js 之後、daily.js 之前即可）： / daily.js 的 DATA／S／save／cur／find／idOf／esc／card／btn／main／render／push／audioSrc／dyHas／setVoice / audio...
+  提及專案檔案: 動態路徑(>這一篇還沒有重音標註。到電腦執行 daily_timestamps.py（選這篇的 mp3 和 daily.json）...), 動態路徑(>（這篇文章已不在 daily.json）</span>)
+  標記: 提及 audio/
+  函式／類別 (227): splitSent, skRec, skDone, skBest, skBuild, skMerge, skInit, skSepBefore, skAudioSession, skMineFree, skPlayBlob, skStopPlay, skPlay, skBuf, skTrimSet, skTrimH, skAfter, skPlayModel, skPlayTiming, skHl, skPlayMine, skLiveInit, skLiveAlign, skLiveSync, skHeardPaint, skLiveSched, skgTL, swgStarts, swgClear, swgBtn, swgStop, swgStep, swgStart, swgPlay, swgTog, skSentBase, skSelRead, skApplyMarks, skgReset, skgEls, skgWordsH, skgWStarts, skgWordMark, skgMark, skgSync, skgStep, skgRun, skgRestart, skgRefreshBtn, skgPlay, skgRew, skgSp, skgWd, skgTog, skgHold, skgResume, skgOnRec, skgBarH, skLogInfo, skLog, skDbg, skLogClear, skWaitSet, skCont, skReuse, skLogCopy, skLogH, skReleaseAudio, skSrNew, skSrRestart, skSrWatch, skSrRecover, skRecToggle, skRecGo, skKeepFree, skPlayPrep, skKeepSet, skKeepGet, SkPcmRec, skWav ...（另有 147 項）
+
+[speechmatch.js] (21.8 KB, 265 行)
+  開頭註解: speechmatch.js — 語音評分的「唯一入口」（純文字比對，不碰畫面、不碰錄音） / 念出來的字和文稿逐字比對（LCS）：同音字、所有格／複數、縮寫、數字、複合字、整點時間等「放寬」規則全部在這個檔案。 / ★ 所有語音評分都必須經過這裡，不要在別處另寫比對： / ・speak.js 文章語音練習：skFinish 呼叫 skScoreHeard；...
+  函式／類別 (20): skDataSrc, skRaw, skNumMergeIx, skHomoBuild, skPossBuild, skPairMerge, skEq, skDigRun, skCompare, skFixHeard, skScoreCands, skScoreHeard, skSetDataSrc, skToks, skHas, flush, skNumMerge, add, walk, SK_HOMO0
+
+[tailwind.config.js] (190 B, 6 行)
+  提及專案檔案: 外部或未見檔案(./*.html), 外部或未見檔案(./*.js)
+  函式／類別 (0): （無）
+
+[timing.js] (3.9 KB, 69 行)
+  開頭註解: timing.js — Daily 的 timing 檢查（daily.html、speak.js、index.html 共用） / 切句規則與 daily_timestamps.py 的 split_sentences() 完全一致： / 腳本怎麼切、timing 就該長怎樣；文稿被改過或 timing 是舊的，這裡就會判成「異常」。
+  函式／類別 (6): splitSentences, tmInfo, tmWhy, add, res, tmBadge
+
+[tsl.js] (14.2 KB, 10 行)
+  開頭註解: New TOEIC Service List 1.2 (TSL) — 依官方詞頻排名排列，rank = 陣列位置 + 1 / 來源：Browne, C. & Culligan, B. The TOEIC Service List, https://www.newgeneralservicelist.com/toeic-service-list / 授權：CC...
+  函式／類別 (0): （無）
+
+[tw-check.js] (5.2 KB, 58 行)
+  開頭註解: [已略過疑似含敏感資訊的註解]
+  提及專案檔案: 動態路徑(個樣式還沒編譯</b>：請在電腦按 <b>build-css.bat</b>，再上傳 <b>tailwind.css</...)
+  函式／類別 (5): check, looksTw, known, esc, later
+
+[vocabtags.js] (16.3 KB, 190 行)
+  開頭註解: vocabtags.js — TOEIC Daily Coach 的「🏷 單字分類」（維護頁） / 載入順序：audio.js → timing.js → speak.js → notes.js → newwords.js → groups.js → vocabtags.js → tsl.js → daily.js / 依賴（執行時才用到）：daily.js...
+  提及專案檔案: vocab_tags.json, 動態路徑(vt${vtStamp()}_tags.json), 動態路徑(>讀取 vocab_tags.json…</p>), 動態路徑(vocab_tags.json 已載入 ${VT.map.size} 筆。)
+  函式／類別 (20): vtCapSet, vtLoad, vtItems, vtCounts, vtList, vtWordLine, vtStamp, vtPrompt, vtBatch, vtCopy, vtSet, vtMore, vtRow, vtRender, vtKey, vtGet, vtTopicName, vtCap, vtState, fb
+
+[wordquiz.js] (6.7 KB, 93 行)
+  開頭註解: wordquiz.js — 詳解頁底部的「🧪 單字小測驗」：只考這一個字，成績與「綜合測驗 → 🔤 單字測驗」同步 / 載入順序：quiz.js、notes.js 之後（daily.html：…quiz.js → … → hetero.js → pron.js → wordquiz.js）。不改 notes.js。
+  函式／類別 (13): wqKey, wqGroups, wqStats, wqPick, wqRun, wqStart, wqAgain, wqBack, wqCardHtml, wqPatch, wqUsable, run, start
+
+=== 五、CSS 檔案詳情 ===
+
+[input.css] (59 B, 3 行)
+
+[style.css] (34.8 KB, 403 行)
+
+[tailwind.css] (53.0 KB, 1 行)
+  備註: 疑似編譯／壓縮產出 CSS，略過內容細部解析
+
+=== 六、Python 工具詳情 ===
+
+[A-scan_project.py] (3.6 KB, 97 行)
+  特徵: 可獨立執行(__main__)
+  標準/第三方 import: os, collections, datetime
+  提及專案檔案: 外部或未見檔案(scan_project.py), 外部或未見檔案(project_summary.txt)
+  頂層函式 (3): count_lines, format_size, main
+
+[B-scan_code_deps.py.py] (37.0 KB, 976 行)
+  特徵: 可獨立執行(__main__)
+  標準/第三方 import: __future__, ast, collections, datetime, html, os, pathlib, posixpath, re, traceback, urllib
+  提及專案檔案: 外部或未見檔案(scan_project.py), 外部或未見檔案(scan_code_deps.py), 外部或未見檔案(project_summary.txt), 外部或未見檔案(code_deps_report.txt), 外部或未見檔案(tailwindcss.exe), 動態組裝(*.json), tailwind.css, tailwind.config.js
+  備註: 提及 audio/ 路徑
+  類別 (1): HtmlScanner(__init__, handle_starttag, handle_endtag, handle_data)
+  頂層函式 (16): format_size, cap_list, sanitize_text, read_text_safe, dedupe_keep_order, strip_js_comments_safe, extract_cstyle_leading_comment, extract_py_leading_comment, extract_domain, classify_ref, scan_js_code, scan_html, scan_css, scan_py, scan_bat_or_cmd, main
+
+[Scan總表與音檔.py] (18.9 KB, 358 行)
+  說明／開頭註解: Scan總表與音檔.py — 掃描 audio 資料夾，產生 audio/index.json（本檔放在網站根目錄，與 index.html 同層，雙擊執行）
+  標準/第三方 import: json, os, re, time, unicodedata
+  提及專案檔案: part3.json, part4.json, part5.json, part6.json, part7.json, daily.json, index.json, tsl.js, part1.json, part2.json, site_files.json, vocab_index.json
+  備註: 提及 audio/ 路徑
+  頂層函式 (7): did, items, listdir, check, split_sentences, timing_state, norm
+
+[add_library_item.py] (2.1 KB, 46 行)
+  說明／開頭註解: 把「TSL 字庫」虛擬項目加進 daily.json（只需要執行一次；已經有就什麼都不做）。
+  標準/第三方 import: json, os, shutil, sys, datetime
+  提及專案檔案: daily.json
+  頂層函式 (0): （無）
+
+[apply_passage.py] (10.8 KB, 214 行)
+  說明／開頭註解: apply_passage.py — 把網頁「下載 w1d8-3_passage.json」下載的文稿修改，直接套用進 daily.json。
+  特徵: GUI視窗, 可獨立執行(__main__)
+  標準/第三方 import: json, sys, os, re, glob, shutil, time, copy, difflib, tkinter, traceback
+  提及專案檔案: daily.json, 外部或未見檔案(*_passage*.json), 外部或未見檔案(*.json)
+  頂層函式 (8): find_patches, dialog_pick, pick_file, toks, remap_timing, dump_item, short, main
+
+[auto-speech.py] (156.2 KB, 3133 行)
+  說明／開頭註解: auto-speech.py —— 補錄音檔（Part 1～Part 7、Daily 共用）：勾選要補錄的項目，產生缺少的 mp3
+  特徵: API/語音/網路模組, GUI視窗, 動態import, 可獨立執行(__main__), 呼叫外部程式(subprocess), 音訊處理
+  標準/第三方 import: asyncio, importlib, json, math, os, queue, random, re, subprocess, sys, threading, time, urllib, zlib, xml, datetime, pathlib, numpy, io, soundfile, hashlib, tempfile, wave, tkinter, kokoro, lameenc, winsound, edge_tts
+  提及專案檔案: azure-usage.json, 外部或未見檔案(pronounce.json), 外部或未見檔案(audio-redo*.json), voices-log.json, deep-audio.json, kokoro-voices.json, word_deep.json, Scan總表與音檔.py, part1.json, part2.json, part3.json, part4.json, part5.json, part6.json, part7.json, daily.json, 外部或未見檔案(daily-marks*.json), 動態組裝(*migrate_vocab_names.py), 動態組裝(*word_deep.json), index.json, orphans-list.txt, 動態組裝(*audio-redo.json)
+  備註: 提及 audio/ 路徑
+  類別 (2): Spec(__init__, file, sub, est_minutes, log_text, folder_note), AzureFatal
+  頂層函式 (120): ok_file, load_pron, apply_pron, log_path, begin, load_marks, clear_done_marks, is_marked, swap_voice, rel_key, text_key, job_text, check_text, need, record, save_log, is_hd, is_omni, short, tier_of, speaker_of, sig_ok, voice_chain, match_key, select_by_words, load_items, gender_voice, letters_group, clip, plan_part1, pick_voices_p2, plan_part2, pick_voices_p3, plan_part3, say_text_p4, plan_part4, say_text_p5, plan_part5, say_text_p6, plan_part6, strip_marks, voice_of, punct, doc_parts, plan_part7, norm, fnv6, slug, split_sent, sentence_of, ipa_norm, het_say, ipa_sfx, het_items, speak_text, art_id, load_daily_items, collect_entries, daily_cat, daily_voice, deep_jobs, load_deep_record, save_deep_record, clean_orphans, plan_daily, write_manifest, resolve_part, build_plan, find_root, usage_path, load_usage, save_usage, credit_line, have_edge_tts, synth_edge, have_kokoro, have_mp3_encoder, ensure_kokoro, kokoro_voice, rate_to_speed ...（另有 40 項）
+
+[daily_timestamps.py] (47.2 KB, 960 行)
+  說明／開頭註解: daily_timestamps.py — 為 TOEIC Daily Coach 的 mp3 產生「句子時間戳記」並寫入 daily.json
+  特徵: GUI視窗, 可獨立執行(__main__), 呼叫外部程式(subprocess), 音訊處理
+  標準/第三方 import: sys, os, re, json, subprocess, difflib, traceback, math, numpy, faster_whisper, tkinter, av, cmudict
+  提及專案檔案: 動態組裝(*daily.json), 外部或未見檔案(*.json)
+  頂層函式 (32): norm, label_spans, expand_words, split_sentences, word_times, align, _canon, _is_numberish, _expand_passage, _expand_asr, _strip_edge, diff_passage, _cut_span, apply_hunks, transcribe_cached, _p_decode, analyze_prosody, _p_clean, _cmu, _is_content, _syl_count, _groups, _silent_e, accent_index, _zs, annotate_stress, dump_json, ensure_faster_whisper, load_model, transcribe, fresh_prosody, main
+
+[daily_trash.py] (16.0 KB, 408 行)
+  說明／開頭註解: daily_trash.py — Daily 文章刪除與 Trash 清理（雙擊 daily_trash.bat 使用）
+  特徵: 動態import, 可獨立執行(__main__), 呼叫外部程式(subprocess)
+  標準/第三方 import: copy, importlib, json, os, re, shutil, subprocess, sys, datetime, traceback
+  提及專案檔案: daily.json, trash-index.json, json_merge.py, 外部或未見檔案(meta.json), 外部或未見檔案(item.json), Scan總表與音檔.py
+  備註: 提及 audio/ 路徑
+  頂層函式 (29): load_jm, ask, yes, parse_id, lab, sid, now_stamp, safe_path, human, write_json, load_main, item_key, find_item, sorted_items, ensure_gitignore, appears, plan_extras, trash_folders, read_entry, rebuild_index, run_scan, offer_scan, collect_files, pick_numbers, list_articles, delete_flow, show_trash, purge_flow, main
+
+[daily_維護.py] (33.0 KB, 786 行)
+  說明／開頭註解: daily_fix.py — 每日文章「維護修復精靈」（雙擊執行；放在網站根目錄，與 daily.json、json_merge.py 同一個資料夾）
+  特徵: GUI視窗, 動態import, 可獨立執行(__main__), 呼叫外部程式(subprocess)
+  標準/第三方 import: copy, difflib, importlib, json, os, re, shutil, subprocess, sys, traceback, datetime, tkinter
+  提及專案檔案: daily.json, json_merge.py, daily_timestamps.py, auto-speech.py, Scan總表與音檔.py
+  備註: 提及 audio/ 路徑
+  類別 (3): Quit, Store(__init__, load, save, arts, find), Timer(__init__, get_model, words)
+  頂層函式 (39): find_script, load_mod, ask, yes, title, human, parse_id, open_folder, clip, spk_paren, safe_move, aid, label, mp3_path, mp3_state, timing_state, issues, pending_patches, orphans, case_issues, fix_case, report, stem_match, search_dirs, find_candidates, adopt, try_find, manual_record, step_mp3, show_report, step_timing, redo_recording, hunk_text, diff_step, step_review, run_scan, process, wizard, main
+
+[dump_item.py] (340 B, 6 行)
+  標準/第三方 import: json, sys
+  提及專案檔案: daily.json
+  頂層函式 (0): （無）
+
+[images/compress_images .py] (13.8 KB, 359 行)
+  說明／開頭註解: 圖片壓縮小工具
+  特徵: GUI視窗, 可獨立執行(__main__), 呼叫外部程式(subprocess)
+  標準/第三方 import: io, os, queue, shutil, subprocess, sys, threading, tkinter, PIL
+  類別 (1): App(__init__, get_target, write_log, fmt_size, pick_folder, pick_files, reset_default, scan, remove_selected, start, worker, poll, update_progress, finish)
+  頂層函式 (3): encode, fit, compress_image
+
+[ipa_fill.py] (19.0 KB, 423 行)
+  說明／開頭註解: ipa_fill.py — 幫 daily.json 的詳解補上「單字音標 ipa」
+  特徵: CLI參數, 可獨立執行(__main__)
+  標準/第三方 import: argparse, collections, json, os, re, shutil, sys, cmudict
+  提及專案檔案: 外部或未見檔案(ipa_filled_cmudict.txt), 外部或未見檔案(ipa_todo.json), 外部或未見檔案(ipa_todo_prompt.txt)
+  類別 (1): Resolver(__init__, ipa_of)
+  頂層函式 (15): canon, gkey, arpa_to_ipa, cmu_ipa, single, key_of, load, dump, collect_known, group_known, put, process, loose, selftest, main
+
+[json_merge.py] (310.0 KB, 5975 行)
+  說明／開頭註解: TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / part5 / part6 / part7 共用）
+  特徵: GUI視窗, 動態import, 可獨立執行(__main__), 呼叫外部程式(subprocess)
+  標準/第三方 import: copy, difflib, importlib, json, os, queue, re, time, shutil, subprocess, sys, threading, traceback, datetime, pathlib, tempfile, tkinter
+  提及專案檔案: auto-speech.py, Scan總表與音檔.py, daily_timestamps.py, 外部或未見檔案(audio-redo-merge.json), daily.json, part1.json, part2.json, part3.json, part4.json, part5.json, part6.json, part7.json, quiz_items.json, quiz_explain.json, vocab_tags.json, word_deep.json, reports_ai.json, 外部或未見檔案(daily-auto-speech.py), 外部或未見檔案(part1-auto-speech.py), 外部或未見檔案(part2-auto-speech.py), 外部或未見檔案(part3-auto-speech.py), 外部或未見檔案(part4-auto-speech.py), 外部或未見檔案(part5-auto-speech.py), 外部或未見檔案(part6-auto-speech.py), 外部或未見檔案(part7-auto-speech.py), tsl.js, timing.js, 外部或未見檔案(item.json), 外部或未見檔案(meta.json), trash-index.json ...（另有 2 項）
+  備註: 提及 audio/ 路徑
+  類別 (16): Profile(key, label_of, fmt_key, key_sort, describe, get_entries, is_candidate, is_auto, make_ctx, validate, extra_detail, find_dups, same_content, finalize, sort_items, merge_prepare, merge_finish, confirm_notes, before_write, after_write, abort_write), IdProfile(key, label_of, key_sort, get_entries, sort_items), Daily(is_patch, fix_body, is_fix, is_text_patch, wkey, norm_passage, apply_text_patch, apply_fix, xkey, key, label_of, fmt_key, key_sort, get_entries, is_candidate, is_auto, describe, same_content, finalize, sort_items, make_ctx, merge_prepare, merge_finish, extra_detail, _patch_target, +12), Photo(is_candidate, is_auto, make_ctx, validate), Part2(is_candidate, is_auto, describe, make_ctx, find_dups, extra_detail, validate), Part3(is_candidate, is_auto, describe, make_ctx, find_dups, extra_detail, validate), Part4(is_candidate, describe, extra_detail, validate), Part5(is_candidate, is_auto, describe, make_ctx, extra_detail, validate), Part6(is_candidate, is_auto, answers, filled, first_sentence, subject, describe, make_ctx, extra_detail, validate), Part7(is_candidate, is_auto, doc_texts, doc_body_texts, count_words, fix_quote, first_sentence, head_of, describe, make_ctx, extra_detail, check_dates, validate), Quiz(is_candidate, is_auto, get_entries, label_of, key_sort, _a_sort, sort_items, describe, make_ctx, ans_list, ans_texts, validate, finalize), Explain(is_candidate, get_entries, sort_items, describe, make_ctx, validate, finalize), VTags(is_candidate, is_auto, get_entries, key, label_of, describe, make_ctx, validate, same_content, finalize, sort_items), WordDeep(is_candidate, is_auto, get_entries, key, label_of, describe, make_ctx, validate, same_content, finalize, sort_items), ReportsAI(is_candidate, is_auto, get_entries, key, label_of, describe, make_ctx, validate), _MergedSpeech(__init__, build_plan, write_manifest)
+  頂層函式 (98): _suffix_re, _slot_norm, _slot_fnv6, _slot_slug, audio_slots, audio_slot_report, is_add_entry, _say_key, _merge_says, _add_key, _lv_norm, _lv_key, _lv_find, apply_level_set, level_set_applied, level_set_lines, apply_add_entry, add_applied, _nz, _en_key, _ex_en, _ex_usage_key, _ex_usage_label, resolve_ex_target, _ex_have, _ex_clean, apply_example_add, example_add_applied, example_add_lines, carry_extras, did, dlab, read_json, split_main, domains_of, norm, n_words, cefr_of_score, similar, sort_key_id, build_index, others_of, check_level, check_vocab, check_pool_common, quiz_articles, vtags_known_words, _vt_list, _vt_clean, usage_key, merge_usages, _xid, _union_record, _arts_sorted, extra_owners, unify_extra, js_split, split_problems, question_diff, _write_json_file, _ensure_trash_ignored, version_backup, trash_nfiles, trash_rebuild_index, find_script, _load_script, speech_module, scope_names, in_scope, mp3_ok, voice_hint, open_manual, timing_module, kind_of, analyze, plan_merge, drop_keys, backup_main, write_main, move_to_merged ...（另有 18 項）
+
+[patch_het.py] (2.7 KB, 52 行)
+  說明／開頭註解: patch_het.py —— 把「字尾差異不算同字不同音」的防呆，自動套用到 hetero.js 與 auto-speech.py。
+  標準/第三方 import: pathlib
+  提及專案檔案: hetero.js, auto-speech.py
+  頂層函式 (1): patch
+
+[patch_notes.py] (6.8 KB, 88 行)
+  說明／開頭註解: patch_notes.py —— 修補 notes.js 的「🔧 音檔修復」面板
+  標準/第三方 import: re, sys, shutil, pathlib
+  提及專案檔案: notes.js
+  頂層函式 (1): fail
+
+[patch_notes_collocations.py] (4.1 KB, 61 行)
+  說明／開頭註解: patch_notes_collocations.py —— 把 notes.js 的「常用搭配」AI 提示詞規則升級（雙擊執行）
+  特徵: 可獨立執行(__main__)
+  標準/第三方 import: sys, datetime, pathlib
+  提及專案檔案: 動態組裝(*notes.js), notes.js
+  頂層函式 (2): find_file, main
+
+[patch_notes_ctx.py] (3.2 KB, 48 行)
+  說明／開頭註解: patch_notes_ctx.py —— 詳解頁「在文章裡」：這個字不在文章裡時，就不要顯示（不再硬湊一句或只顯示字本身）
+  標準/第三方 import: re, sys, shutil, pathlib
+  提及專案檔案: notes.js
+  頂層函式 (1): fail
+
+[remove_extra_刪除錯誤詳解_.py] (17.2 KB, 395 行)
+  說明／開頭註解: remove_extra.py — 從 daily.json 的 extra_vocab 移除指定單字／片語的詳解
+  特徵: CLI參數, 可獨立執行(__main__)
+  標準/第三方 import: argparse, glob, json, os, re, shutil, sys, time, traceback
+  提及專案檔案: 外部或未見檔案(removed_words.json), vocab_tags.json, daily.json, 外部或未見檔案(*.json)
+  備註: 提及 audio/ 路徑
+  頂層函式 (21): norm, sg, key, etext, where, collect, classify, find_audio, other_json_mentions, web_record, tag_hits, tag_remove, web_step, load, save, brief, show, ask, report_extras, interactive, cli
+
+[scan_index.py] (47.6 KB, 905 行)
+  說明／開頭註解: scan_index.py — 專案掃描器：挑要改的範圍，產生一份給 AI 看的 Markdown 文件（只讀，不會改動你的任何檔案）。
+  特徵: 可獨立執行(__main__), 音訊處理
+  標準/第三方 import: os, re, sys, glob, json, time, fnmatch, ast, unicodedata, difflib, collections, shlex, mutagen, traceback
+  提及專案檔案: azure-usage.json, voices-log.json, 外部或未見檔案(*.pdf), daily.json, index.html, map.html, map.js, style.css, cloud-sync.js, site_files.json, index.json, trash-index.json, daily.html, daily.js, audio.js, timing.js, speak.js, notes.js, newwords.js, tsl.js, pron.js, json_merge.py, daily_timestamps.py, daily_trash.py, daily_trash.bat, Scan總表與音檔.py, auto-speech.py, vocab.html, vocab_index.json, 外部或未見檔案(*.py) ...（另有 8 項）
+  備註: 提及 audio/ 路徑
+  頂層函式 (38): rel, skipped, read, cap, fence, py_outline, py_relations, outline, json_summary, render_file, expand, dir_listing, tree, grep, parse_file_arg, _daily_items, _item_id, mp3_seconds, _sentences, analyze, _script_head, do_maint, do_diag, _js_norm, _fnv6, _slug, _pnorm, do_audio, _qarr, _qobjs, _qex, do_quiz, do_ls, menu, main, run_tokens, run_line, loop
+
+[vocab_audio_check.py] (47.2 KB, 791 行)
+  說明／開頭註解: vocab_audio_check.py —— 詳解音檔「對稿＋孤兒」檢查工具（單字／片語／句子詳解通用）
+  特徵: GUI視窗, 可獨立執行(__main__), 呼叫外部程式(subprocess)
+  標準/第三方 import: os, sys, re, json, time, shutil, difflib, subprocess, threading, queue, pathlib, datetime, tkinter, csv, faster_whisper, traceback
+  提及專案檔案: audio_check_cache.json, 動態組裝(*wd_extra.json), orphan_pool/pool_index.json, voices-log.json, 動態組裝(*_extra.json), 外部或未見檔案(audio_check_report.txt), 動態組裝(*index.json), 外部或未見檔案(undo_*.json), 動態組裝(*ai_orphans_.json), orphan_pool/孤兒總表.txt, 動態組裝(*undo_.json), daily.json, orphan_pool/孤兒總表.csv, index.json, 外部或未見檔案(*.json)
+  備註: 提及 audio/ 路徑
+  類別 (2): Project(__init__, dirpath, load, find, pool_index, pool_save, pool_summary, pool_add, pool_rename, pool_set_text, pool_sync, write_manifest, log_rename), Transcriber(__init__, _model, __call__, save)
+  頂層函式 (23): natkey, norm, fnv6, slug, speak_text, split_sent, sentence_of, art_id, ok_file, toks, sim, thr, build_slots, analyze, apply_rows, undo_last, write_prompt, export_for_ai, export_pool_for_ai, report_text, run_gui, find_root, main
+
+[全.py] (80.4 KB, 1528 行)
+  說明／開頭註解: daily_hub.py — TOEIC Daily 工作台（把所有維護腳本整合成一個有分類、有步驟說明的視窗）
+  特徵: GUI視窗, 動態import, 可獨立執行(__main__), 呼叫外部程式(subprocess)
+  標準/第三方 import: os, sys, re, json, copy, glob, time, shutil, difflib, subprocess, threading, queue, importlib, traceback, tkinter
+  提及專案檔案: daily.json, json_merge.py, auto-speech.py, daily_timestamps.py, Scan總表與音檔.py, daily_維護.py, daily_trash.py, scan_index.py, 外部或未見檔案(*.json), 外部或未見檔案(*.md), 外部或未見檔案(*_passage*.json)
+  備註: 提及 audio/ 路徑
+  類別 (4): ScrollFrame(__init__, _wheel), Log(__init__, clear, add), Dialog(__init__, _done), Hub(__init__, show, header, card, missing, launch, capture, build_home, do, show_home, build_status, copy_id, show_status, build_apply, show_apply, ap_pick_list, ap_choose, sumw, ap_load, ap_apply, build_merge, mg_key, mg_switch, mg_choose_main, mg_classify, +17)
+  頂層函式 (21): find_script, jm, did, open_path, backup_main, pending_files, passage_patches, load_rows, extra_mp3_scan, extra_mp3_move, item_spans, toks, remap_timing, dump_item, passage_plan, passage_commit, init_fonts, mkbtn, wlabel, ask_dialog, main
+
+=== 七、批次檔／腳本檔詳情 (.bat / .command) ===
+
+[auto-speech-kokoro.bat] (238 B, 9 行, 編碼 utf-8-sig)
+  呼叫檔案: 外部或未見檔案(python.exe), auto-speech.py
+
+[build-css.bat] (699 B, 11 行, 編碼 utf-8-sig)
+  使用工具: tailwindcss
+  呼叫檔案: 外部或未見檔案(tailwindcss.exe), 外部或未見檔案(tailwindcss-windows-x64.exe), tailwind.config.js, input.css, tailwind.css
+
+[build-css.command] (594 B, 13 行, 編碼 utf-8-sig)
+  使用工具: tailwindcss
+  呼叫檔案: tailwind.config.js, input.css, tailwind.css
+
+[daily_trash.bat] (128 B, 6 行, 編碼 utf-8-sig)
+  使用工具: py
+  呼叫檔案: daily_trash.py
+
+[整理重複詳解.bat] (179 B, 8 行, 編碼 utf-8-sig)
+  使用工具: python, py
+  呼叫檔案: json_merge.py
