@@ -1,0 +1,73 @@
+{
+"week": 0,
+"day": 1,
+"extra_vocab": [
+{
+"text": "commit",
+"type": "word",
+"cefr": "B2",
+"ipa": "/kəˈmɪt/",
+"pos": "v.",
+"zh": "承諾、保證做到；投入（時間、資金、人力）；犯（錯、罪）",
+"en": "to promise to do something, to give time or money to a plan, or to do something wrong",
+"en_zh": "承諾做某事、把時間或金錢投入某個計畫，或做出錯誤或違法的事",
+"note": "多益最常見的是工作上的承諾，例如答應交期、出席活動或長期合作。也常指公司決定投入預算或人力；語氣比 promise 正式，代表之後有責任做到。",
+"grammar_note": "【搭配】commit to 的 to 是介系詞，後面接名詞或 V-ing。\n✓ We committed to reducing costs.（to 後面用 V-ing）\n✗ We committed to reduce costs.（多益考題中視為錯誤，口語偶爾聽得到）\n\n【文法】「致力於」常用 be committed to + 名詞／V-ing。\n✓ We are committed to improving our service.（固定句型）\n\n【拼字】加 -ed、-ing 要重複 t，但 commitment 只有一個 t 接 -ment。\n✓ committed, committing, commitment\n✗ commited, committment\n\n【用法】後面接時間、金錢、人力是「投入」；接 crime、fraud、error 是「犯」。",
+"forms": [
+{"w": "commits", "label": "第三人稱單數", "pos": "v.", "zh": "承諾；投入", "ipa": "/kəˈmɪts/", "example": {"en": "Our company commits a large budget to staff training.", "zh": "我們公司投入大筆預算做員工訓練。"}},
+{"w": "committed", "label": "過去式／過去分詞", "pos": "v.", "zh": "承諾了；投入了", "ipa": "/kəˈmɪtɪd/", "example": {"en": "The supplier committed to a new delivery date yesterday.", "zh": "供應商昨天承諾了新的交貨日期。"}},
+{"w": "committed", "label": "形容詞", "pos": "adj.", "zh": "盡心投入的", "ipa": "/kəˈmɪtɪd/", "example": {"en": "Ms. Lin is a highly committed member of our team.", "zh": "林小姐是我們團隊中非常投入的成員。"}},
+{"w": "committing", "label": "現在分詞", "pos": "v.", "zh": "正在承諾；投入", "ipa": "/kəˈmɪtɪŋ/", "example": {"en": "Please check your schedule before committing to the project.", "zh": "答應接這個專案前，請先確認你的行程。"}}
+],
+"collocations": [
+{"phrase": "commit to a deadline", "cefr": "B2", "zh": "承諾在期限內完成【商業】", "example": {"en": "We cannot commit to a deadline without more information.", "zh": "沒有更多資訊，我們無法承諾期限。"}},
+{"phrase": "be committed to", "cefr": "B2", "zh": "致力於、全心投入【正式・商業】", "example": {"en": "Our hotel is committed to providing friendly service.", "zh": "本飯店致力於提供親切的服務。"}},
+{"phrase": "commit resources", "cefr": "B2+", "zh": "投入資源【正式・商業】", "example": {"en": "Management agreed to commit more resources to online sales.", "zh": "管理階層同意投入更多資源做網路銷售。"}},
+{"phrase": "commit funds", "cefr": "B2+", "zh": "撥出並投入資金【正式・商業】", "example": {"en": "The city will commit funds to repair the old bridge.", "zh": "市政府將撥款修復那座舊橋。"}},
+{"phrase": "commit yourself to", "cefr": "B2+", "zh": "明確答應、全力投入【正式】", "example": {"en": "Do not commit yourself to anything before reading the contract.", "zh": "看過合約前，不要答應任何事。"}},
+{"phrase": "fully committed", "cefr": "B2", "zh": "完全投入的；行程或資源已排滿【商業・非直覺：有時指「沒有空檔」，不只是「很認真」】", "example": {"en": "Our designers are fully committed until the end of March.", "zh": "我們的設計師到三月底前行程都排滿了。"}},
+{"phrase": "commit an error", "cefr": "B2", "zh": "犯錯【正式】", "example": {"en": "The clerk committed an error while entering the order.", "zh": "職員輸入訂單時出了錯。"}},
+{"phrase": "commit a crime", "cefr": "B2", "zh": "犯罪【正式】", "example": {"en": "Anyone who steals customer data commits a serious crime.", "zh": "任何竊取客戶資料的人都犯了重罪。"}},
+{"phrase": "commit something to memory", "cefr": "C1", "zh": "把某事記牢【正式・非直覺：字面像「交給記憶」，意思是背下來】", "example": {"en": "New staff should commit the safety rules to memory.", "zh": "新進員工應把安全規定記牢。"}}
+],
+"examples": [
+{"tag": "會議", "en": "Can your team commit to finishing the report by Friday?", "zh": "你的團隊能保證週五前完成報告嗎？"},
+{"tag": "電子郵件", "en": "I am unable to commit to attending the conference yet.", "zh": "我目前還無法確定出席研討會。"},
+{"tag": "採購", "en": "The buyer will not commit until she sees a sample.", "zh": "採購人員看到樣品前不會下承諾。"},
+{"tag": "預算", "en": "The firm plans to commit two million dollars to research.", "zh": "公司計畫投入兩百萬美元做研究。"},
+{"tag": "人力", "en": "We had to commit extra workers to meet the large order.", "zh": "為了趕這筆大訂單，我們必須投入額外人力。"}
+],
+"confusable": [
+{"word": "commute", "ipa": "/kəˈmjuːt/", "cefr": "B1+", "diff": "commute 是通勤，commit 是承諾或投入。", "zh": "通勤", "kind": ["spell", "sound"], "example": {"en": "Many employees commute to the office by train.", "zh": "許多員工搭火車通勤上班。"}},
+{"word": "submit", "ipa": "/səbˈmɪt/", "cefr": "B1", "diff": "submit 是提交文件，commit 是承諾去做。", "zh": "提交", "kind": ["sound", "root"], "example": {"en": "Please submit your travel expense form by Monday.", "zh": "請在星期一前提交差旅費用表。"}},
+{"word": "permit", "ipa": "/pərˈmɪt/", "cefr": "B2", "diff": "permit 是准許別人做事，commit 是自己答應做事。", "zh": "准許", "kind": ["sound", "root"], "example": {"en": "The building rules do not permit smoking indoors.", "zh": "大樓規定不准在室內吸菸。"}}
+],
+"similar": [
+{"word": "promise", "ipa": "/ˈprɑːmɪs/", "cefr": "A2", "diff": "promise 較日常，可接 to V；commit 較正式，接 to V-ing。", "zh": "答應", "example": {"en": "I promise to call you after the meeting ends.", "zh": "我答應會議結束後打給你。"}},
+{"word": "pledge", "ipa": "/pledʒ/", "cefr": "C1", "diff": "pledge 多指公開、鄭重的承諾，可接 to V。", "zh": "鄭重承諾", "example": {"en": "The company pledged to reduce waste by next year.", "zh": "公司承諾明年前減少廢棄物。"}},
+{"word": "dedicate", "ipa": "/ˈdedɪkeɪt/", "cefr": "B2+", "diff": "dedicate 強調把時間或心力專門用在某事，常接 to。", "zh": "奉獻、專門投入", "example": {"en": "We dedicate one afternoon a week to staff training.", "zh": "我們每週專門撥一個下午做員工訓練。"}}
+],
+"family": [
+{"w": "obligation", "cefr": "B2+", "pos": "n.", "zh": "義務、責任", "ipa": "/ˌɑːblɪˈɡeɪʃən/", "example": {"en": "You are under no obligation to buy anything today.", "zh": "您今天沒有任何購買義務。"}},
+{"w": "responsibility", "cefr": "B1", "pos": "n.", "zh": "責任、職責", "ipa": "/rɪˌspɑːnsəˈbɪləti/", "example": {"en": "Training new staff is part of my responsibility.", "zh": "訓練新人是我職責的一部分。"}},
+{"w": "agreement", "cefr": "B1", "pos": "n.", "zh": "協議、合約", "ipa": "/əˈɡriːmənt/", "example": {"en": "Both companies signed the agreement on Tuesday morning.", "zh": "兩家公司週二上午簽了協議。"}}
+],
+"derived": [
+{"w": "commitment", "cefr": "B2", "pos": "n.", "zh": "承諾；投入；已排定的事", "ipa": "/kəˈmɪtmənt/", "link": "commit + -ment，把「承諾」變成名詞，像 agree → agreement", "example": {"en": "Thank you for your commitment to our customers.", "zh": "感謝您對我們客戶的用心投入。"}},
+{"w": "committee", "cefr": "B2", "pos": "n.", "zh": "委員會", "ipa": "/kəˈmɪti/", "link": "commit + -ee，受託付工作的一群人，ee 可聯想 employee", "example": {"en": "The committee will review all the proposals next week.", "zh": "委員會下週將審查所有提案。"}},
+{"w": "uncommitted", "cefr": "C1", "pos": "adj.", "zh": "尚未表態的；尚未指定用途的", "ipa": "/ˌʌnkəˈmɪtɪd/", "link": "un（不）+ committed（已承諾的），還沒決定的", "example": {"en": "Several investors remain uncommitted to the new project.", "zh": "幾位投資人對新專案仍未表態。"}},
+{"w": "overcommit", "cefr": "C1", "pos": "v.", "zh": "答應太多、過度投入", "ipa": "/ˌoʊvərkəˈmɪt/", "link": "over（過多）+ commit，像 overwork", "example": {"en": "Try not to overcommit during the busy holiday season.", "zh": "假期旺季時盡量不要答應太多事。"}},
+{"w": "noncommittal", "cefr": "C2", "pos": "adj.", "zh": "不表態的、含糊的", "ipa": "/ˌnɑːnkəˈmɪtəl/", "link": "non（不）+ commit + -al，不肯給承諾的", "example": {"en": "The manager gave a noncommittal answer about the raise.", "zh": "經理對加薪的事回答得很含糊。"}}
+],
+"pos_uses": [],
+"senses": [
+{"pos": "v.", "ipa": "/kəˈmɪt/", "zh": "承諾、保證做到", "en": "to promise that you will do something", "en_zh": "保證自己會做某件事", "distinguish": "常接 to + 名詞／V-ing。", "example": {"en": "The vendor committed to fixing the problem within two days.", "zh": "廠商承諾兩天內解決問題。"}},
+{"pos": "v.", "ipa": "/kəˈmɪt/", "zh": "投入（時間、資金、人力）", "en": "to use time, money, or people for a plan", "en_zh": "把時間、金錢或人力用在某個計畫上", "distinguish": "受詞是資源，常見 commit A to B。", "example": {"en": "The bank will commit more staff to customer support.", "zh": "銀行將投入更多人力做客戶服務。"}},
+{"pos": "v.", "ipa": "/kəˈmɪt/", "zh": "犯（錯、罪）", "en": "to do something wrong or against the law", "en_zh": "做出錯誤或違法的事", "distinguish": "受詞是 crime、fraud、error 等壞事。", "example": {"en": "The report shows that the former cashier committed fraud.", "zh": "報告顯示前任出納犯了詐欺。"}}
+]
+}
+],
+"words": {
+"commit": {"topic": "BW", "ctx": ["work", "biz", "exam"], "cross": ["FL"], "reg": "neutral", "cefr": null, "why": "多指工作上的承諾與資源投入；犯罪義跨法律", "review": false}
+}
+}

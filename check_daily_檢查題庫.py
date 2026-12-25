@@ -90,38 +90,10 @@ def forms_of(w):
     return [' '.join([v] + ws[1:]) for v in IRREG.get(ws[0], [])] if ws else []
 
 
-def cefr_step(c):
-    return 'ABC'.index(c[0]) * 4 + (int(c[1]) - 1) * 2 + (1 if c.endswith('+') else 0)
-
-
 def level_pos(p):
     m = re.match(r'[a-z]+', str(p or '').strip().lower())
     k = m.group(0) if m else ''
     return {'vt': 'v', 'vi': 'v', 'verb': 'v', 'noun': 'n', 'adjective': 'adj', 'adverb': 'adv'}.get(k, k)
-
-
-def meanings(zh):
-    s = re.sub(r'（[^）]*）|\([^)]*\)|〔[^〕]*〕', '', str(zh or ''))
-    return [w for w in (re.sub(r'[的地…]+$', '', x) for x in re.split(r'[、；;，,／/\s]+', s)) if w]
-
-
-def level_gap(ks):
-    """和網頁「🎚 等級檢查」（levelcheck.js 的 lcGap）同一套規則：只比同一個意思。ks＝[(等級, 詞性, 中文)…]"""
-    ss = [(cefr_step(c), p, meanings(z)) for c, p, z in ks]
-
-    def same(a, b):
-        if a[1] and b[1] and a[1] != b[1]:
-            return False
-        return (not a[2] and not b[2]) or any(x == y or (len(x) > 1 and len(y) > 1 and (x in y or y in x)) for x in a[2] for y in b[2])
-    n = range(len(ss))
-    nb = [[j for j in n if j != i and same(ss[i], ss[j])] for i in n]
-    mix = [any(not same(ss[j], ss[k]) for j in nb[i] for k in nb[i] if j != k) for i in n]
-    g = 0
-    for i in n:
-        ds = [abs(ss[i][0] - ss[j][0]) for j in nb[i] if mix[i] or not mix[j]]
-        if ds:
-            g = max(g, min(ds) if mix[i] else max(ds))
-    return g
 
 
 def ipa_key(s):
@@ -386,7 +358,7 @@ def check(data, R):
         elif len(next(iter(v.values()))) > 1:
             A('音標只是寫法不同', w, '　|　'.join(next(iter(v.values()))))
     for w, v in sorted(cefr.items()):
-        if level_gap([k for k in v if k[0] in CEFR]) >= 2:
+        if jm and jm.lv_gap(v, w) >= 2:   # 規則和「🎚 等級檢查」相同，寫在 json_merge
             A('同一個字等級差一級以上', w, '　|　'.join('%s %s：%s' % (c, z, places(v[(c, p, z)])) for c, p, z in sorted(v)))
     for p, (n, b) in sorted(unused.items(), key=lambda z: -z[1][1]):
         A('沒有程式會用到的欄位', p, '%d 筆' % n, b)

@@ -503,8 +503,7 @@ def run_gui():
             p = merge_path()
             if not p:
                 raise FileNotFoundError('找不到 json_merge_合併JSON.py')
-            sel = tree.selection() or tree.get_children()[:1]
-            subprocess.Popen([sys.executable, p] + [str(tree.item(sel[0], 'tags')[0])] if sel else [sys.executable, p], cwd=BASE)
+            subprocess.Popen([sys.executable, p], cwd=BASE)   # 合併工具會自動判斷每個檔案的種類
             say('已開啟合併工具。合併完成後，回到維護區按 Ctrl+F5 更新數字。')
         guard(f)
 

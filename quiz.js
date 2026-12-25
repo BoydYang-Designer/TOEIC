@@ -1680,7 +1680,8 @@ const QZ_MULTI_RULE = '複選題（少用，預設仍出單選）：只有當同
      gn:<grammar_note 每一段的第一個 ✓／✗ 英文例子>（句型類是 grammar 每一點的 point）　pat:<pattern>　note:main（詳解的「說明」）
      deep:<深入詳解記錄 id>:<小標題>（沒有小標題的整篇是 all）
    鍵一律「小寫、只留英數與中文、空白合併」；同類型鍵重複時第二個起加 #2、#3。詳解裡實質改了鍵的那一項（例如搭配換了一個說法）視為新考點。
-   不列入：ipa、zh、forms、family、examples、chunks 等（不是值得另外出題的知識點）。 */
+   不列入：ipa、zh、forms、family、examples、chunks 等（不是值得另外出題的知識點）。
+   json_merge_合併JSON.py 的 cov_points 是同一套規則（詳解附考題時用），改這裡要一起改。 */
 const qzCovNorm = s => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ').trim().replace(/\s+/g, ' ');
 function qzCovPoints(ex, recs) { // ex＝詳解（extra_vocab 的一筆）；recs＝這個字的深入詳解記錄（dpWordRecs）→ [{ id, label }]
   const out = [], seen = new Set(), e = ex || {}, A = v => Array.isArray(v) ? v : [];
@@ -1726,33 +1727,71 @@ function qzCovHtml(C) { // 回報視窗 ④⑤ 的統計
   const list = S.uncovered.length ? `<details class="mt-1"><summary class="cursor-pointer text-xs text-indigo-600 dark:text-indigo-400">看尚未出題的考點（${u}）</summary><ul class="mt-1 text-xs text-slate-500 space-y-0.5">${S.uncovered.slice(0, 40).map(p => `<li>・${esc(p.label)}</li>`).join('')}${u > 40 ? `<li>…還有 ${u - 40} 項</li>` : ''}</ul></details>` : '';
   return `<p class="mt-1 text-xs text-slate-500 leading-relaxed">${esc(parts.join('・'))}</p><p class="mt-1 text-xs ${u || lg ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}">${esc(msg)}</p>${list}`;
 }
+/* 出題品質規則與各考點的出題提示：單字的「出新題／更新」提示詞和詳解提示詞（qzInline）共用 */
+const QZ_RULES = {
+  sure: '1. 只出「正解明確、沒有爭議」的選擇題；題目必須符合實際英文用法，題幹和選項要自然、合理。不要為了增加題數而出品質不佳的題。',
+  opts: '3. 每題 4 個選項，單選題只有 1 個正確；不算正解的選項要在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字或另一種合理寫法。選項順序網頁會自動打亂，ans 是正解在 opts 裡的位置（從 0 算；單選寫整數，複選寫陣列）。',
+  stem: '4. 題幹是自然的多益風格英文句子（商務或日常情境），要考的地方用 ______ 挖空；不要直接抄文章原句或詳解例句。',
+  why: '6. why：繁體中文，1–2 句，說明規則，以及其他選項為什麼錯。'
+};
+const QZ_COV_HINT = {
+  col: '搭配（col）：挖掉搭配中的一個字（動詞、形容詞或介系詞）；干擾選項是詞性相同、但和這個字「確實搭不起來」的字。',
+  cf: '易混淆（cf）：句意只容許本字；干擾選項用詳解裡的易混淆字，且必須在這個句子裡確實不成立（拼字、詞性或意思不符）。',
+  sim: '近義（sim）：優先考語氣、正式程度或搭配上的差異，出單選；如果兩個近義字放進去都明確成立，改出複選題，在 why 說明兩者差別。',
+  der: '衍生字（der）：詞類題。由句子結構決定要名詞、形容詞、副詞或動詞形式，選出正確詞形；干擾選項是同字根的其他詞形（多益 Part 5 的常見考法）。',
+  sn: '多義（sn）：用情境句考「這個情境用的是哪個意思」，不是單純的中英對譯。',
+  pos: '詞性用法（pos）：用句子的結構考這個字此處是形容詞還是動詞等，不是單純的中英對譯。',
+  gn: '重點說明（gn）：依該點的內容出題，不要硬套成文法題。有「✓ 正確／✗ 錯誤」的，把規則換成新句子來考，正解符合 ✓、干擾選項是 ✗ 的典型錯誤；沒有例子的，用情境句考用法、搭配或語域。發音、拼字、記法類能出成答案唯一的筆試題才出，否則列在 skipped。',
+  pat: '句型（pat）：用新句子考這個句型的結構填空，不要直接抄詳解的例句。',
+  note: '說明（note）：依說明裡的情境、語氣或使用限制出題。',
+  deep: '深入詳解（deep）：依深入詳解的比較或規則出題，不要和它自己附的練習題重複。'
+};
+
+/* 詳解提示詞用：新的字寫詳解時，請 AI 在同一份 JSON 的 "quiz" 順便出考題（notes.js 的 dnPrompt）。texts＝這次全新寫詳解的單字／片語；沒有就回 null。
+   這時詳解還不存在，沒有考點 ID，所以請 AI 標「區塊:第幾筆」；json_merge_合併JSON.py 的 patch_quiz 換成考點 ID，並補上 id／a／w／src／kind。 */
+function qzInline(texts) {
+  const ks = Array.from(new Set(texts.map(qzKey))).filter(Boolean); if (!ks.length) return null;
+  const nm = { col: 'collocations', cf: 'confusable', sim: 'similar', der: 'derived', sn: 'senses', pos: 'pos_uses', gn: 'grammar_note', pat: 'pattern', note: 'note' };
+  return {
+    lines: [
+      `【考題（同一份 JSON 的 "quiz"）】`,
+      `寫完詳解後，請順便替下面 ${ks.length} 個新的詞條出多益選擇題，寫在同一個 JSON 物件最外層的 "quiz"（和 extra_vocab 並列，不要放進 extra_vocab 裡，也不要另外產生檔案）。`,
+      `要出題的詞條：${ks.map(k => JSON.stringify(k)).join('、')}`,
+      '',
+      '【出題規則】',
+      QZ_RULES.sure,
+      '2. 哪些選項算對有爭議、或想不出好題的，就不要出那一題，也不用說明。' + QZ_MULTI_RULE,
+      QZ_RULES.opts,
+      QZ_RULES.stem,
+      '5. 不要出單純的中英對譯題（單字的意思程式已經會考）。',
+      QZ_RULES.why,
+      '7. 涵蓋目標：你這次寫的詳解裡，collocations、confusable、similar、derived、senses、pos_uses 的「每一筆」，grammar_note 的「每一段」（段與段之間空一行），以及 pattern、note，都至少被一題考到。同一項不用出兩題；一題真的同時考到幾項，就一起標。',
+      '8. cov 標這一題實際考到哪幾項，寫「區塊:第幾筆」，從 1 算（例如 "collocations:2"、"grammar_note:1"；pattern 和 note 固定寫 "pattern:1"、"note:1"）。主要考的放第一個；沒有真正考到的不要標；每題至少一個。',
+      '9. 每題只寫 cov、stem、opts、ans、why 五個欄位；id、文章代號、題型由合併程式自動補，不要寫。',
+      '',
+      '【依考點類型出題的提示】',
+      ...Object.keys(nm).map(t => '・' + QZ_COV_HINT[t].replace(`（${t}）`, `（${nm[t]}）`).replace('列在 skipped', '不要出')),
+      `"quiz" 的 key 和該筆詳解的 text 相同（小寫）；不要加其他字。`,
+      ''
+    ],
+    sample: `, "quiz": { "（詞條，小寫）": [ { "cov": ["collocations:1"], "stem": "… ______ …", "opts": ["…", "…", "…", "…"], "ans": 0, "why": "…" } ] }`
+  };
+}
 function qzWordBankPrompt(C, mode) { // mode＝new（④ 出新題）／update（⑤ 增量更新）
   const S = qzCovStat(C), aid = S.aid, upd = mode === 'update', slug = qzSlug(C.text), lib = isLib(C.s), L = [];
   const next = {}; QZ_GEN_SRC.forEach(([k, , , code]) => { const pre = `${aid}-${slug}-${code}-`; let mx = 0; QZ_ITEMS.forEach(it => { if (it && typeof it.id === 'string' && it.id.startsWith(pre)) { const n = parseInt(it.id.slice(pre.length), 10); if (n > mx) mx = n; } }); next[code] = mx + 1; });
   L.push(`你是 TOEIC 英語教材編輯。請替單字／片語「${C.text}」${upd ? '更新它的 AI 題庫（增量更新：能保留的舊題原封不動，只處理有變動的部分）' : '補寫 AI 選擇題（只新增，不改動舊題）'}。這些題目會存進 quiz_items.json，和程式自動題、深入詳解的練習題混在同一個題庫。`, '');
   const ty = new Set(S.pts.map(p => p.id.split(':')[0])), isSent = !!(C.ex && C.ex.type === 'sentence');
   const MAP = { col: ['pattern', '片語句型', 'p', '搭配'], pat: isSent ? ['sentence', '句型', 's', '句型'] : ['pattern', '片語句型', 'p', '句型'], gn: isSent ? ['sentence', '句型', 's', '文法重點'] : ['grammar_note', '文法', 'g', '文法'], cf: ['note', '重點', 'n', '易混淆'], sim: ['note', '重點', 'n', '近義'], der: ['note', '重點', 'n', '衍生字'], sn: ['note', '重點', 'n', '多義'], pos: ['note', '重點', 'n', '詞性用法'], note: ['note', '重點', 'n', '重點說明'], deep: ['note', '重點', 'n', '深入詳解'] };
-  const HINT = {
-    col: '搭配（col）：挖掉搭配中的一個字（動詞、形容詞或介系詞）；干擾選項是詞性相同、但和這個字「確實搭不起來」的字。',
-    cf: '易混淆（cf）：句意只容許本字；干擾選項用詳解裡的易混淆字，且必須在這個句子裡確實不成立（拼字、詞性或意思不符）。',
-    sim: '近義（sim）：優先考語氣、正式程度或搭配上的差異，出單選；如果兩個近義字放進去都明確成立，改出複選題，在 why 說明兩者差別。',
-    der: '衍生字（der）：詞類題。由句子結構決定要名詞、形容詞、副詞或動詞形式，選出正確詞形；干擾選項是同字根的其他詞形（多益 Part 5 的常見考法）。',
-    sn: '多義（sn）：用情境句考「這個情境用的是哪個意思」，不是單純的中英對譯。',
-    pos: '詞性用法（pos）：用句子的結構考這個字此處是形容詞還是動詞等，不是單純的中英對譯。',
-    gn: '重點說明（gn）：依該點的內容出題，不要硬套成文法題。有「✓ 正確／✗ 錯誤」的，把規則換成新句子來考，正解符合 ✓、干擾選項是 ✗ 的典型錯誤；沒有例子的，用情境句考用法、搭配或語域。發音、拼字、記法類能出成答案唯一的筆試題才出，否則列在 skipped。',
-    pat: '句型（pat）：用新句子考這個句型的結構填空，不要直接抄詳解的例句。',
-    note: '說明（note）：依說明裡的情境、語氣或使用限制出題。',
-    deep: '深入詳解（deep）：依深入詳解的比較或規則出題，不要和它自己附的練習題重複。'
-  };
   L.push('【出題品質規則】',
-    '1. 只出「正解明確、沒有爭議」的選擇題；題目必須符合實際英文用法，題幹和選項要自然、合理。不要為了增加題數而出品質不佳的題。',
+    QZ_RULES.sure,
     '2. 哪些選項算對有爭議時，不得勉強出題，改放進 skipped（寫 w、reason，說明跳過原因）。' + QZ_MULTI_RULE,
-    '3. 每題 4 個選項，單選題只有 1 個正確；不算正解的選項要在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字或另一種合理寫法。選項順序網頁會自動打亂，ans 是正解在 opts 裡的位置（從 0 算；單選寫整數，複選寫陣列）。',
-    '4. 題幹是自然的多益風格英文句子（商務或日常情境），要考的地方用 ______ 挖空；不要直接抄文章原句或詳解例句。' + (isSent ? '句型類（sentence）也可以出理解題，題幹不需要空格。' : ''),
+    QZ_RULES.opts,
+    QZ_RULES.stem + (isSent ? '句型類（sentence）也可以出理解題，題幹不需要空格。' : ''),
     '5. 題目要涵蓋：單字詳解、常見搭配、文法、情境用法，以及深入詳解中的重要知識。不要出單純的中英對譯題（單字的意思程式已經會考）；多義、詞性這類考點，用情境句考「這裡該用哪個意思或詞形」。',
-    '6. why：繁體中文，1–2 句，說明規則，以及其他選項為什麼錯。',
+    QZ_RULES.why,
     '7. 涵蓋目標：' + (upd ? '讓考點清單裡每一項都至少被一題涵蓋（一題可以同時標多個 cov）；已涵蓋的考點不用重出。' : '讓「尚未出題」的考點每一項都至少被一題涵蓋（一題可以同時標多個 cov）；已涵蓋的考點不用重出。') + '只有答案有爭議、或想不出好題的考點，才放進 skipped 並說明原因，不要為了湊數硬出。', '');
-  const hints = [...ty].filter(t => HINT[t]).map(t => '・' + HINT[t]);
+  const hints = [...ty].filter(t => QZ_COV_HINT[t]).map(t => '・' + QZ_COV_HINT[t]);
   if (hints.length) L.push('【依考點類型出題的提示】', ...hints, '');
   L.push('【考點標記 cov 的規則】',
     '・下面的「考點清單」是程式從詳解產生的，每一項有一個固定的考點 ID。每題的 cov 填這一題「實際考到」的考點 ID（1 個或多個），只能從清單裡原樣複製，不可以自己新增、改寫或翻譯 ID。',

@@ -7067,6 +7067,22 @@
       "review": true
     },
     {
+      "word": "commit",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "多指工作上的承諾與資源投入；犯罪義跨法律",
+      "review": false
+    },
+    {
       "word": "commitment",
       "topic": "PB",
       "ctx": [
@@ -13118,6 +13134,22 @@
       "reg": "formal",
       "cefr": null,
       "why": "卓越優秀的抽象評價詞",
+      "review": false
+    },
+    {
+      "word": "except",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "表排除的邏輯詞，不屬特定領域，常見於條款規定",
       "review": false
     },
     {

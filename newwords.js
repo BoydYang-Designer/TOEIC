@@ -137,7 +137,7 @@ const nwIsDone = n => !!nwDoneRec(n);
 /* 每批數量跟「每批最多 N 個字」設定走（dnCopyMax，預設 8）。這裡只「偷看」下一次按會複製第幾批（不會推進批次），給按鈕顯示用；
    sig 必須和 nwLibCopy 裡 dnBatchPick 的一致。 */
 function nwLibBatchInfo() {
-  const list = nwLibEligible(), total = list.length, N = dnCopyMax();
+  const list = nwLibEligible(), total = list.length, N = dnNewMax();
   if (!N || total <= N) return { nb: 1, i: 0, n: total, total };
   const nb = Math.ceil(total / N), st = DN.cb['nwlib'], i = st && st.sig === list.map(n => n.id).join(',') ? st.i % nb : 0;
   return { nb, i, n: Math.min(N, total - i * N), total };
@@ -181,7 +181,7 @@ function nwLibCopy(ids) { // ids：單一 id 字串，或 id 陣列；省略＝�
   if (!nwLibOn()) { dnToast('daily.json 裡沒有「TSL 字庫」項目（library:true），無法產生通用詳解'); return; }
   let ns = ids ? [].concat(ids).map(id => nwList().find(q => q.id === id)).filter(Boolean) : nwLibEligible();
   if (!ns.length) { dnToast('沒有需要通用詳解的新單字'); return; }
-  const bt = dnBatchPick('nwlib', ns.map(n => n.id).join(','), ns.length); ns = ns.slice(bt.lo, bt.hi); // 連按會依序換第 1、2、3… 批
+  const bt = dnBatchPick('nwlib', ns.map(n => n.id).join(','), ns.length, dnNewMax()); ns = ns.slice(bt.lo, bt.hi); // 連按會依序換第 1、2、3… 批
   const keys = new Set();
   ns.forEach(n => {
     const m = nwLibMark(n) || dnLibMark(LIB, n.text);
@@ -486,7 +486,7 @@ function nwListHtml() {
   const tb = ([t, n, k]) => `<button onclick="nwTab('${t}')" class="${btn} !py-1.5 !px-3 text-xs ${tab === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${k ? '' : ' opacity-50'}">${n} <span class="opacity-70">${k}</span></button>`;
   const rows = nwList().slice().sort((a, b) => (b.created || 0) - (a.created || 0)).filter(n => { const o = nwStatus(n), s = o.st; return tab === 'all' || (tab === 'pending' ? s === 'pending' : tab === 'todo' ? nwNeedDetail(o) : tab === 'own' ? nwSoloOpen(n) : s === 'removable' || s === 'updated'); });
   return `<div class="flex flex-wrap items-center gap-2 mb-3">${T.map(tb).join('')}${c.rem ? `<button onclick="nwRemoveDone()" class="${btn} !py-1.5 !px-3 text-xs ml-auto bg-emerald-600 text-white hover:bg-emerald-700">移除全部可移除（${c.rem}）</button>` : ''}</div>`
-    + (nwLibEligible().length ? `<div class="${card} p-3 mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-slate-500 leading-relaxed flex-1 min-w-[12rem]"><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_extra.json）。寫完這個字仍留在待採用，之後文章用到時會補「本篇用法」。</p><div class="flex flex-col items-end gap-1"><button onclick="nwLibCopy()" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">${(bi => bi.nb > 1 ? `複製 AI 提示詞（第 ${bi.i + 1}／${bi.nb} 批・${bi.n} 個）` : `複製 AI 提示詞（${bi.total}）`)(nwLibBatchInfo())}</button>${(bi => bi.nb > 1 ? `<span class="text-[0.6875rem] text-slate-400">共 ${bi.total} 個字，分 ${bi.nb} 批；貼完再按一次就換下一批</span>` : '')(nwLibBatchInfo())}</div></div>` : '')
+    + (nwLibEligible().length ? `<div class="${card} p-3 mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-slate-500 leading-relaxed flex-1 min-w-[12rem]"><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_extra.json）。寫完這個字仍留在待採用，之後文章用到時會補「本篇用法」。</p><div class="w-full">${dnQzCtl()}</div><div class="flex flex-col items-end gap-1"><button onclick="nwLibCopy()" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">${(bi => bi.nb > 1 ? `複製 AI 提示詞（第 ${bi.i + 1}／${bi.nb} 批・${bi.n} 個）` : `複製 AI 提示詞（${bi.total}）`)(nwLibBatchInfo())}</button>${(bi => bi.nb > 1 ? `<span class="text-[0.6875rem] text-slate-400">共 ${bi.total} 個字，分 ${bi.nb} 批；貼完再按一次就換下一批</span>` : '')(nwLibBatchInfo())}</div></div>` : '')
     + (tab === 'todo' ? nwSupSec() + (typeof exSec === 'function' ? exSec() : '') : '')
     + (rows.length ? `<div class="${card} px-4 divide-y divide-slate-100 dark:divide-slate-800">${rows.map(nwRow).join('')}</div>` : `<p class="text-sm text-slate-400 text-center py-8">${c.all ? (tab === 'own' ? '目前沒有可單獨入庫、還沒建詳解的字。' : '這個分類沒有項目。') : '還沒有新單字。在上面輸入或按 🎤 說出一個單字。'}</p>`);
 }
