@@ -20,6 +20,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      找不到的話，把副檔放到程式所在資料夾，再按「重新掃描」。
   ※ 合併前可先按「模擬合併（預覽變更）」：在複本上試跑，列出會新增／修改／刪除的內容與受影響的 mp3，不寫入任何檔案。
   3. 選取要合併的副檔（可多選：Ctrl / Shift）→「合併」→ 確認 → 寫回主檔（寫入前自動備份到 backup 資料夾）。
+     鍵盤：主畫面按 Enter＝合併；確認視窗再按 Enter＝確認（是／確定），Esc＝取消。
 副檔可以是：單筆題目、題目陣列、或含 items 的物件；AI 貼出的 ```json 圍欄也能自動處理。
 選錯題庫時（例如把 part2 的檔案放在 daily 模式），會直接提示「這是哪個題庫的題目」。
   4. 合併完只顯示「合併完成」，不會再詢問錄音。要自動語音：自己執行 auto_speech_產生語音mp3.py（或 auto-speech-kokoro.bat）。
@@ -5516,9 +5517,34 @@ def auto_profile():
 
 # ───────────────────────── 介面 ─────────────────────────
 
-def ask_text(root, title, text, mode='okcancel'):
+def bind_enter(win, action):
+    """在 win 按 Enter（含數字鍵盤）執行 action；若用 Tab 移到某個按鈕上，則改按那個按鈕。
+    「在這個視窗按下、再放開」才算一次：按住不放或前一個視窗殘留的按鍵，不會連續觸發。"""
+    from tkinter import ttk
+    down = {'v': False}
+
+    def press(_):
+        down['v'] = True
+
+    def release(_):
+        if not down['v']:
+            return
+        down['v'] = False
+        w = win.focus_get()
+        if isinstance(w, ttk.Button):
+            w.invoke()
+        else:
+            action()
+
+    for key in ('Return', 'KP_Enter'):
+        win.bind('<KeyPress-%s>' % key, press)
+        win.bind('<KeyRelease-%s>' % key, release)
+
+
+def ask_text(root, title, text, mode='okcancel', enter=True):
     """可選取、可複製的確認視窗（取代 messagebox.askokcancel / askyesnocancel，後者的文字無法選取）。
-    mode='okcancel'：確定→True、取消→False；mode='yesnocancel'：是→True、否→False、取消／關閉視窗→None。"""
+    mode='okcancel'：確定→True、取消→False；mode='yesnocancel'：是→True、否→False、取消／關閉視窗→None。
+    enter=True：按 Enter＝是／確定；False＝不接受 Enter（要逐題判斷的問題用）。"""
     import tkinter as tk
     from tkinter import ttk
     yn = (mode == 'yesnocancel')
@@ -5559,15 +5585,18 @@ def ask_text(root, title, text, mode='okcancel'):
 
     btn_copy = ttk.Button(bar, text='複製全部', command=copy_all)
     btn_copy.pack(side='left')
+    hint = '（Enter）' if enter else ''
     if yn:
         ttk.Button(bar, text='取消', command=lambda: done(None)).pack(side='right')
         ttk.Button(bar, text='否', command=lambda: done(False)).pack(side='right', padx=6)
-        ttk.Button(bar, text='是', command=lambda: done(True)).pack(side='right')
+        ttk.Button(bar, text='是' + hint, command=lambda: done(True)).pack(side='right')
     else:
         ttk.Button(bar, text='取消', command=lambda: done(False)).pack(side='right')
-        ttk.Button(bar, text='確定', command=lambda: done(True)).pack(side='right', padx=6)
+        ttk.Button(bar, text='確定' + hint, command=lambda: done(True)).pack(side='right', padx=6)
     win.protocol('WM_DELETE_WINDOW', lambda: done(cancel_val))
     win.bind('<Escape>', lambda e: done(cancel_val))
+    if enter:
+        bind_enter(win, lambda: done(True))
     try:
         win.update_idletasks()
         x = root.winfo_rootx() + max(0, (root.winfo_width() - win.winfo_width()) // 2)
@@ -5654,7 +5683,7 @@ def run_gui(start):
     ttk.Checkbutton(bot, text='合併成功後，把副檔移到 merged 資料夾', variable=move_var).pack(side='left')
     ttk.Checkbutton(bot, text='內容相同的副檔直接刪除', variable=del_same_var).pack(side='left', padx=(12, 0))
     ttk.Button(bot, text='清理 backup／merged…', command=lambda: open_cleanup()).pack(side='left', padx=(12, 0))
-    ttk.Button(bot, text='合併選取的檔案', command=lambda: do_merge()).pack(side='right')
+    ttk.Button(bot, text='合併選取的檔案（Enter）', command=lambda: do_merge()).pack(side='right')
     ttk.Button(bot, text='模擬合併（預覽變更）', command=lambda: do_preview()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='手動錄音清單…', command=lambda: manual_clicked()).pack(side='right', padx=(0, 8))
 
@@ -5950,7 +5979,7 @@ def run_gui(start):
                 e = plan['batch'][k][0]
                 msg = '新題 %s 的問句：\n    %s\n\n與已有題目雷同：\n%s\n\n「是」＝仍然合併　「否」＝拒絕這題　「取消」＝中止全部' % (
                     p_.fmt_key(k), p_.describe(e), '\n'.join('  • %s：%s' % (i, t) for i, t in plan['dups'][k][:4]))
-                ans = ask_text(root, '問句重複 %s' % p_.fmt_key(k), msg, 'yesnocancel')
+                ans = ask_text(root, '問句重複 %s' % p_.fmt_key(k), msg, 'yesnocancel', enter=False)
                 if ans is None:
                     return
                 if ans is False:
@@ -5966,7 +5995,7 @@ def run_gui(start):
                 msg += '\n\n' + '\n'.join('• %s：%s' % s for s in plan['skipped'])
             if plan['same'] and not plan['skipped']:
                 same_sel = [p for p in paths if p in st['same'] and os.path.isfile(p)]
-                if same_sel and messagebox.askyesno('不需更新', msg + '\n\n這 %d 個副檔內容與主檔完全相同，要刪除它們嗎？（無法復原）' % len(same_sel), parent=root):
+                if same_sel and messagebox.askyesno('不需更新', msg + '\n\n這 %d 個副檔內容與主檔完全相同，要刪除它們嗎？（無法復原）' % len(same_sel), default='no', parent=root):   # 刪除無法復原：連按 Enter 不會刪
                     ok_, size_, bad_ = delete_files(same_sel)
                     refresh()
                     messagebox.showinfo('已刪除', '已刪除 %d 個內容相同的副檔（%s）。' % (ok_, fmt_size(size_)), parent=root)
@@ -6045,8 +6074,10 @@ def run_gui(start):
         names = scope_names(prof_var.get(), keep.keys())
         st['merged'].setdefault(prof_var.get(), set()).update(names)
 
+    bind_enter(root, do_merge)
     open_default_main()
     refresh()
+    tree.focus_set()
     root.mainloop()
 
 
