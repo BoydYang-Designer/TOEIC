@@ -1677,6 +1677,11 @@ function prWordMp3(word) { // 共用單字庫 words/ → vocab/（檔名規則�
 const PR_PH_EX = { i: 'see 的 ee', 'ɪ': 'sit 的 i', 'eɪ': 'day 的 ay', 'ɛ': 'bed 的 e', 'æ': 'cat 的 a', 'ɑ': 'hot 的 o', 'ɔ': 'saw 的 aw', 'oʊ': 'go 的 o', 'ʊ': 'book 的 oo', u: 'too 的 oo', 'ʌ': 'cup 的 u', 'ə': 'about 的 a', 'aɪ': 'my 的 y', 'aʊ': 'now 的 ow', 'ɔɪ': 'boy 的 oy', 'ɝ': 'bird 的 ir', 'ɚ': 'teacher 的 er', 'ɑɹ': 'car 的 ar', 'ɔɹ': 'for 的 or', 'ɛɹ': 'air', 'ɪɹ': 'ear', 'ʊɹ': 'tour 的 our', 'aʊɹ': 'our', p: 'pen 的 p', b: 'bad 的 b', t: 'tea 的 t', d: 'do 的 d', k: 'key 的 k', g: 'go 的 g', f: 'fan 的 f', v: 'van 的 v', 'θ': 'think 的 th', 'ð': 'this 的 th', s: 'see 的 s', z: 'zoo 的 z', 'ʃ': 'she 的 sh', 'ʒ': 'vision 的 si', 'tʃ': 'chair 的 ch', 'dʒ': 'job 的 j', m: 'man 的 m', n: 'no 的 n', 'ŋ': 'sing 的 ng', h: 'he 的 h', l: 'leg 的 l', 'ɹ': 'red 的 r', w: 'we 的 w', j: 'yes 的 y' };
 const prPhTxt = p => `<b>/${esc(p)}/</b>${PR_PH_EX[p] ? `<span class="text-slate-400">（${PR_PH_EX[p]}）</span>` : ''}`;
 const PR_PH_HOW = { 'ɹ': '舌頭往後縮，舌尖不要碰到上顎', l: '舌尖抵住上排牙齒後面', 'θ': '舌尖輕放在上下齒之間，只送氣', 'ð': '舌尖輕放在上下齒之間，聲帶要振動', s: '舌尖靠近齒齦但不碰，送出清楚的氣音', z: '嘴型像 s，聲帶要振動', v: '上齒輕碰下唇，聲帶要振動', f: '上齒輕碰下唇，只送氣', 'ʃ': '嘴唇稍微噘起送氣', 'æ': '嘴巴張大、舌頭放低', 'ɛ': '嘴巴半開', i: '嘴角往兩邊拉、拉長', 'ɪ': '放鬆、短促', 'ʌ': '嘴巴自然半開、短促', 'ɑ': '嘴巴張大、舌頭放低', 'ɔɹ': '嘴唇收圓，最後要帶出 r', 'ɑɹ': '嘴巴張大，最後要帶出 r', 'ŋ': '舌根抵住軟顎，聲音從鼻子出來' };
+/* 整個字的音標（Azure 回傳的音素依序排開）；要留意的那一個音標紅，重複的音（例如兩個 z）才分得出是哪一個 */
+function prFullIpa(c) {
+  const ph = c.w.ph || []; if (!ph.length || ph.some(p => !p.p)) return '';
+  return `<span class="text-base text-slate-500" style="white-space:nowrap">/${ph.map((p, k) => c.bad.includes(k) ? `<b style="color:#e11d48;border-bottom:2px solid #e11d48" title="${p.s} 分">${esc(p.p)}</b>` : esc(p.p)).join('')}/</span>`;
+}
 function prWordTips(words) { // 一個字一張卡：分數低的音＋「聽起來像別的音」合在一起；words 要帶 i、wrong
   const cards = [], minor = [], the = [];
   words.forEach((w, n) => {
@@ -1694,8 +1699,8 @@ function prWordTips(words) { // 一個字一張卡：分數低的音＋「聽起
       }
     }
     const items = ph.map((p, k) => ({ p: p.p, s: p.s, k, to: isThe && k === 1 ? '' : alike(p) })).filter(x => x.s < 80 || x.to);
-    if (w.s < 80 || w.e === 'Mispronunciation') cards.push({ w, items: items.sort((x, y) => x.s - y.s).slice(0, 3).sort((x, y) => x.k - y.k) });
-    else if (items.some(x => x.to)) minor.push({ w, items: items.filter(x => x.to).slice(0, 2) });
+    if (w.s < 80 || w.e === 'Mispronunciation') cards.push({ w, bad: items.map(x => x.k), items: items.sort((x, y) => x.s - y.s).slice(0, 3).sort((x, y) => x.k - y.k) });
+    else if (items.some(x => x.to)) minor.push({ w, bad: items.filter(x => x.to).map(x => x.k), items: items.filter(x => x.to).slice(0, 2) });
   });
   return { cards: cards.sort((x, y) => x.w.s - y.w.s).slice(0, 8), minor, the };
 }
@@ -1739,12 +1744,12 @@ function prAzResH(r) { // 結果畫面：一句結果 → 目標句（只有問�
   const acts = w => `<button onclick="prSayWord(${w.i})" class="${ab}" title="聽這個字的發音">🔊</button><button onclick="prSayWord(${w.i},1)" class="${ab}" title="慢速">🐢</button>${prNorm(w.w) === PR.key ? '' : `<button onclick="prPracWord(${w.i})" class="${ab}" title="把這個字單獨拿出來練習">🎯 練這個字</button>`}`;
   const tone = (p, c) => `<span style="color:${c}"><b>/${esc(p)}/</b>${PR_PH_EX[p] ? `（${PR_PH_EX[p]}）` : ''}</span>`; // 綠＝應該念的音、紅＝聽起來像的音
   const say = x => x.to ? `應念 ${tone(x.p, '#16a34a')}，聽起來像 ${tone(x.to, '#e11d48')}` : `${prPhTxt(x.p)} 不清楚<span class="text-xs text-slate-400">（${x.s} 分）</span>`;
-  const card = c => `<div style="border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 10px"><div class="flex flex-wrap items-center gap-2"><b class="text-base">${esc(c.w.w)}</b>${badge(c.w.s)}<span class="ml-auto flex flex-wrap items-center gap-1.5">${acts(c.w)}</span></div>${c.items.map(x => `<p class="mt-1 text-sm">• ${say(x)}${PR_PH_HOW[x.p] ? `<span class="block text-xs text-slate-500 pl-3">${PR_PH_HOW[x.p]}</span>` : ''}</p>`).join('') || '<p class="mt-1 text-sm text-slate-500">整個字不夠清楚，先聽一次再念。</p>'}</div>`;
+  const card = c => `<div style="border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 10px"><div class="flex flex-wrap items-center gap-2"><b class="text-base">${esc(c.w.w)}</b>${prFullIpa(c)}${badge(c.w.s)}<span class="ml-auto flex flex-wrap items-center gap-1.5">${acts(c.w)}</span></div>${c.items.map(x => `<p class="mt-1 text-sm">• ${say(x)}${PR_PH_HOW[x.p] ? `<span class="block text-xs text-slate-500 pl-3">${PR_PH_HOW[x.p]}</span>` : ''}</p>`).join('') || '<p class="mt-1 text-sm text-slate-500">整個字不夠清楚，先聽一次再念。</p>'}</div>`;
   let fix = cards;
   if (miss.length) fix += `<p class="text-xs">${tag('漏念', '#64748b')} ${miss.map(w => `<span class="inline-flex items-center gap-1 mr-2"><b>${esc(w.w)}</b><button onclick="prSayWord(${w.i})" class="${ab}" title="聽這個字的發音">🔊</button>${prNorm(w.w) === PR.key ? '' : `<button onclick="prPracWord(${w.i})" class="${ab}" title="單獨練習">🎯</button>`}</span>`).join('')}</p>`;
   if (extra.length) fix += `<p class="text-xs">${tag('多念', '#64748b')} <b>${extra.map(esc).join('、')}</b></p>`;
   fix += wt.cards.map(card).join('');
-  if (wt.minor.length) fix += `<div><p class="text-xs font-bold text-slate-500 mb-1">可以留意（整個字分數不低）</p>${wt.minor.map(c => `<p class="text-sm mb-1"><b>${esc(c.w.w)}</b> <button onclick="prSayWord(${c.w.i})" class="${ab}" title="聽這個字的發音">🔊</button>　${c.items.map(say).join('；')}</p>`).join('')}</div>`;
+  if (wt.minor.length) fix += `<div><p class="text-xs font-bold text-slate-500 mb-1">可以留意（整個字分數不低）</p>${wt.minor.map(c => `<p class="text-sm mb-1"><b>${esc(c.w.w)}</b> ${prFullIpa(c)} <button onclick="prSayWord(${c.w.i})" class="${ab}" title="聽這個字的發音">🔊</button>　${c.items.map(say).join('；')}</p>`).join('')}</div>`;
   if (wt.the.length) fix += `<div>${wt.the.join('')}</div>`;
   if (fix) fix = prFixH(fix, gaps.filter(x => x.want.length).length + miss.length + wt.cards.length + wt.minor.length);
   else if (ok) fix = `<p class="mb-3 text-sm" style="color:#16a34a">✔ 每個字都念得很準。</p>`;
