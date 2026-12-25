@@ -1481,6 +1481,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     } else if (fill) t += `\n   要補：${fill.map(k => DNF[k]).join('；')}\n   現有詳解（既有內容保留，只補缺的）：${JSON.stringify(dnFindExtraAny(x, m.text))}`;
     return t;
   }).join('\n');
+  const tg = typeof vtInline === 'function' ? vtInline(its.filter(o => !isAdd(o) && o.m.type !== 'sentence').map(o => o.m.text)) : null; // 還沒分類的字：請 AI 在同一份 JSON 順便分類（vocabtags.js）；都分類過就不加
   const R_LV = `- 說明與所有例句都要控制在多益約 ${sc} 分的程度：用字與句型不要超過這個程度；例句 8–15 字、商務情境、不要用罕見字。被列出來的延伸字（衍生字、相關字、易混淆、近義片語、搭配）本身的難度不受這個限制，不必為了配合文章而挑同等級的字，改由每一筆的 cefr 標示它實際的難度（見「單字等級」規則）。`;
   const R_CEFR = '- 【單字等級 cefr】單字與片語詞條本身，以及 derived、family、confusable、similar、collocations 的「每一筆」都要有 "cefr" 欄位（forms 不用，屈折形跟著主字）。值只能是 A1、A2、A2+、B1、B1+、B2、B2+、C1、C2 其中之一，依「這個字或片語本身」在一般英語與多益情境的實際難度判斷（詞頻、抽象程度、語域）；不是文章的程度，也不要全部填成同一個等級（例：submit B1、submission B1+、resubmit B2、summit C1）。本篇文章裡出現的單字也一樣：不管文章是 B1、B2 還是別的等級，都照這個字的實際難度標；文章是 B1、字剛好是 B1 就標 B1，字其實是 B2 就標 B2，不要因為文章的等級而往它靠。多義字以這份詳解裡寫的那個意思為準。';
   const R_IPA = '- 【音標總則】詳解裡出現的每一個「單字」（沒有空格）都要附 ipa：主字、forms、family、derived、pos_uses、senses、confusable、similar、collocations、key_words 皆然；片語（有空格）不用。不可省略，也不可用空字串或「…」代替。格式：美式、斜線包住、不加音節點；母音用 ɑː ɔː iː uː oʊ eɪ aɪ ɔɪ aʊ，字尾 r 寫 ər，g 用 ɡ（U+0261）；單音節字不標重音，多音節字標 ˈ（主重音）與 ˌ（次重音）；同一個拼法不同詞性念法不同時（如 record、present）要分開寫。';
@@ -1582,10 +1583,11 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
       ''
     ] : []),
     ...(hasAdd ? addRules.concat(['- 下面「各 type 的欄位」的範例是給其他項目用的，【只追加】的項目不要照它寫。', '']) : []),
+    ...(tg ? tg.lines : []),
     '【輸出格式】',
     `請直接產生一個「可下載的 JSON 檔案」，檔名 w${x.week}d${x.day}_extra.json（UTF-8、純 JSON，不要包 markdown 程式碼框）。聊天裡只需一句話說明檔案已產生，不要貼出全文。若你無法產生檔案，才改成只輸出一個 json 程式碼區塊（${FENCE}json … ${FENCE}），區塊外不加任何文字。內容是單一物件，extra_vocab 依上面項目順序、每項一筆；不要輸出文章的其他欄位，不要修改既有資料。檔案內容格式：`,
     FENCE + 'json',
-    `{ "week": ${x.week}, "day": ${x.day}, "extra_vocab": [ { …依 type 填欄位… } ] }`,
+    `{ "week": ${x.week}, "day": ${x.day}, "extra_vocab": [ { …依 type 填欄位… } ]${tg ? tg.sample : ''} }`,
     FENCE,
     '',
     '各 type 的欄位（範例只示範格式，內容請依實際項目寫）：',
@@ -1716,7 +1718,7 @@ function dnRenderMarks() {
     <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">${dnCapCtl()}</div>
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnExportMarks()" class="${btn} ${dnLine} !py-1.5 text-xs">匯出入庫 JSON</button>
     <label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportMarks(this)"></label></div>
-    <p class="text-xs text-slate-500 mt-3 leading-relaxed"><b>流程：</b>① 在文稿選字入庫 → ② 這裡按「複製 AI 提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>w{週}d{天}_extra.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge_合併JSON.py（選「每日文章」）合併 → ⑤ 重新整理網頁，該項目就會顯示「詳解已寫回」，點進去看詳解。<br><b>未完整詳解：</b>已寫回、但缺英文解說／搭配例句／詞性變化發音／相關字音標例句／衍生字／易混淆例句的項目。勾選後，在該區「補齊內容」選擇要補哪些，提示詞會連同現有詳解交給 AI，合併時會整筆取代舊的。<br>入庫只存在這個瀏覽器；在手機入庫、電腦合併時，用上面的「匯出／匯入」搬過去。</p></div>`;
+    <p class="text-xs text-slate-500 mt-3 leading-relaxed"><b>流程：</b>① 在文稿選字入庫 → ② 這裡按「複製 AI 提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>w{週}d{天}_extra.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge_合併JSON.py（選「每日文章」）合併 → ⑤ 重新整理網頁，該項目就會顯示「詳解已寫回」，點進去看詳解。<br><b>🏷 單字分類：</b>還沒分類的字，提示詞會請 AI 一起分類，合併詳解時同時寫進 vocab_tags.json；已分類的不會被改。<br><b>未完整詳解：</b>已寫回、但缺英文解說／搭配例句／詞性變化發音／相關字音標例句／衍生字／易混淆例句的項目。勾選後，在該區「補齊內容」選擇要補哪些，提示詞會連同現有詳解交給 AI，合併時會整筆取代舊的。<br>入庫只存在這個瀏覽器；在手機入庫、電腦合併時，用上面的「匯出／匯入」搬過去。</p></div>`;
   const coreSec = f === 'todo' ? dnCoreSec('none') : f === 'gap' ? dnCoreSec('gap') : ''; h += coreSec;
   if (f !== 'done' && typeof nwSupSec === 'function') h += nwSupSec(); // 🆕 新單字補充區
   if (f !== 'done' && typeof exSec === 'function') h += exSec(); // ➕ 例句追加待辦（exadd.js）

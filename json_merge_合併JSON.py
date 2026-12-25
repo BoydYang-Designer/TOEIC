@@ -68,6 +68,8 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      {"words":{"negotiate":{"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}}}
      合併進獨立的主檔 vocab_tags.json（第一次會自動建立）；不會動 daily.json，也不影響音檔。以 word（小寫）為鍵：同一個字覆蓋。
      主題／情境／語域的代碼表以主檔 _spec 為準；代碼不在表內、缺 topic 或 reg 會擋下；word 不在詳解或 TSL 清單、AL 沒有 cross、UC 沒標 review 會提醒。
+     也可以跟詳解放在同一份 w1d3_extra.json：在最外層多一個 "words"（格式同上）。合併詳解時會一起寫進 vocab_tags.json；
+     只新增還沒分類的字，已有分類的一律不覆蓋；分類有誤只會略過該字的分類，不影響詳解。
      檢查：id 格式與不重複、a 是 daily.json 裡有的文章、選項 3~4 個且不重複、ans 在範圍內、題幹與解析不為空；w 不在該篇詳解裡或 id 與不同的字撞名只給提醒。
      只能檢查格式，檢查不了「正解是否正確、有沒有漏掉」，合併前請自己抽看幾題。
 """
@@ -1096,6 +1098,8 @@ class Daily(Profile):
             return isinstance(a, dict) and self.apply_fix(a, b) == a
         if self.is_patch(b):
             old = {self.xkey(v): v for v in (a.get('extra_vocab') or []) if isinstance(v, dict)}
+            if patch_tags(b)[0]:   # 詳解相同，但附的分類還沒寫進 vocab_tags.json → 仍要合併
+                return False
             return isinstance(a, dict) and all(self.xkey(v) in old and (add_applied(old[self.xkey(v)], v) if is_add_entry(v) else old[self.xkey(v)] == v) for v in b['extra_vocab'])
         strip = lambda e: {k: v for k, v in e.items() if k != 'timing'}
         return isinstance(a, dict) and isinstance(b, dict) and strip(a) == strip(b)
@@ -1172,7 +1176,8 @@ class Daily(Profile):
         if self.is_patch(e):
             xs = e.get('extra_vocab')
             na = sum(1 for v in xs if is_add_entry(v)) if isinstance(xs, list) else 0
-            return ['     補丁：extra_vocab %d 筆%s' % (len(xs) if isinstance(xs, list) else 0, '（其中 %d 筆只追加）' % na if na else '')]
+            return ['     補丁：extra_vocab %d 筆%s' % (len(xs) if isinstance(xs, list) else 0, '（其中 %d 筆只追加）' % na if na else '')] + (
+                ['     附單字分類：會新增 %d 筆' % len(patch_tags(e)[0])] if e.get('words') else [])
         if isinstance(e, dict) and isinstance(e.get('questions'), list):
             return ['     題數 %d、單字 %d、type %s' % (len(e['questions']), len(e.get('vocab') or []), e.get('type'))]
         return []
@@ -1294,6 +1299,11 @@ class Daily(Profile):
             if not old:
                 continue
             lab = self.fmt_key(k)
+            if self.is_patch(e) and e.get('words'):
+                tags, probs = patch_tags(e)
+                out += ['', '【單字分類 %s】會同時寫進 vocab_tags.json：新增 %d 筆%s' % (
+                    lab, len(tags), '（' + '、'.join('%s %s' % (t['word'], t['topic']) for t in tags) + '）' if tags else '')]
+                out += ['  ⚠ ' + p for p in probs]
             if self.is_patch(e):   # 詳解補丁：檢查新舊詳解的例句位置，避免 mp3 編號位移後念錯句
                 olds = {self.xkey(o): o for o in (old.get('extra_vocab') or []) if isinstance(o, dict)}
                 blk, stale_all = [], []
@@ -1372,18 +1382,25 @@ class Daily(Profile):
 
     def before_write(self, main_path, new_by_key, old_by_key):
         """寫主檔之前：文稿補丁要把舊版（整筆資料＋舊 mp3）複製到 _trash 當「版本備份」。回傳要交給 after_write 的狀態。"""
-        root, jobs = os.path.dirname(os.path.abspath(main_path)), []
+        root, jobs, tags = os.path.dirname(os.path.abspath(main_path)), [], {}
         for k, e in new_by_key.items():
+            if self.is_patch(e):   # 詳解附的單字分類：finalize 會把 e 換成整篇文章，所以先取出來
+                for t in patch_tags(e)[0]:
+                    tags.setdefault(t['word'], t)
             if self.is_text_patch(e) and old_by_key.get(k):
                 pp = ['presentation_phrases'] if e.get('presentation_phrases') else []
                 if self.norm_passage(e['passage']) != old_by_key[k].get('passage'):
                     jobs.append(dict(version_backup(root, old_by_key[k], ['passage', 'timing', 'edited', 'review_pending'] + pp, os.path.basename(main_path)), text=True))
                 elif pp:   # 只換句型：備份舊句型，音檔不動
                     jobs.append(dict(version_backup(root, old_by_key[k], pp, os.path.basename(main_path), audio=False), text=False))
-        return {'root': root, 'jobs': jobs} if jobs else None
+        return {'root': root, 'jobs': jobs, 'tags': list(tags.values())} if jobs or tags else None
 
     def after_write(self, state):
         if not state:
+            return
+        if state['tags']:
+            write_patch_tags(state['tags'])
+        if not state['jobs']:
             return
         for j in state['jobs']:
             for a in j['abs']:
@@ -1761,7 +1778,7 @@ class Daily(Profile):
             for lk in ('forms', 'family', 'derived', 'pos_uses', 'senses', 'confusable', 'similar', 'grammar', 'key_words', 'chunks', 'paraphrase', 'nw_done', 'usages'):
                 if lk in v and not isinstance(v[lk], list):
                     er.append('「%s」%s 必須是陣列' % (t, lk))
-        return er, wa
+        return er, wa + patch_tags(e)[1]
 
     def validate(self, e, ctx):
         er, wa = [], []
@@ -3942,10 +3959,14 @@ class VTags(Profile):
     def describe(self, e):
         return '%s／%s' % (e.get('word', ''), e.get('topic', '')) if isinstance(e, dict) else ''
 
-    def make_ctx(self, items, data):
+    @staticmethod
+    def codes(data):
         sp = data.get('_spec') if isinstance(data, dict) and isinstance(data.get('_spec'), dict) else {}
         pick = lambda k: sp.get(k) if isinstance(sp.get(k), dict) and sp.get(k) else VT_DEFAULT_SPEC[k]
-        return {'topics': pick('topics'), 'ctx': pick('ctx'), 'reg': pick('reg'), 'known': vtags_known_words()}
+        return {'topics': pick('topics'), 'ctx': pick('ctx'), 'reg': pick('reg')}
+
+    def make_ctx(self, items, data):
+        return dict(self.codes(data), known=vtags_known_words())
 
     def validate(self, e, ctx):
         er, wa = [], []
@@ -4012,6 +4033,93 @@ class VTags(Profile):
 
     def sort_items(self, items):
         items.sort(key=lambda x: _nz(x.get('word')) if isinstance(x, dict) else '')
+
+
+# ───── 詳解補丁附的單字分類（w1d3_extra.json 最外層的 "words"）─────
+_VT_MAIN = {'sig': None, 'val': None}
+
+
+def _vt_main():
+    """讀 vocab_tags.json → (路徑, 資料, 錯誤)；檔案不存在就給空的主檔（附預設規格）。依修改時間快取，只供讀取。"""
+    path = main_file(PROFILES['vtags'])
+    if not os.path.isfile(path):
+        return path, {'_spec': VT_DEFAULT_SPEC, 'items': []}, None
+    sig = (path, os.path.getmtime(path), os.path.getsize(path))
+    if _VT_MAIN['sig'] != sig:
+        try:
+            data, err = read_json(path)
+            err = err or split_main(data)[1]
+        except (OSError, ValueError) as ex:
+            data, err = None, str(ex)
+        _VT_MAIN['sig'], _VT_MAIN['val'] = sig, (data, err)
+    return (path,) + _VT_MAIN['val']
+
+
+def patch_tags(e):
+    """詳解補丁附的分類 → (可以新增的分類, 問題說明)。已有分類的字直接略過（不覆蓋）；cefr 用同一筆詳解的等級。
+    分類的問題只當提醒，不會擋下詳解。"""
+    if not isinstance(e, dict) or not e.get('words'):
+        return [], []
+    P = PROFILES['vtags']
+    path, data, err = _vt_main()
+    if err:
+        return [], ['vocab_tags.json 讀不到，這次不寫入分類：%s' % err]
+    have = {P.key(x) for x in split_main(data)[0]}
+    ctx = P.codes(data)
+    det = {_nz(v.get('text')): v for v in (e.get('extra_vocab') or []) if isinstance(v, dict) and v.get('type') in ('word', 'phrase')}
+    out, probs, seen = [], [], set()
+    raws, err = P.get_entries({'words': e['words']})
+    if err:
+        return [], ['words（單字分類）格式不對，這次不寫入分類']
+    for raw in raws:
+        k = P.key(raw)
+        if not k:
+            probs.append('有一筆單字分類看不出是哪個字，略過')
+            continue
+        if k in have or k in seen:
+            continue
+        seen.add(k)
+        if k not in det:
+            probs.append('「%s」的分類略過：這份檔案沒有這個字的詳解' % k)
+            continue
+        cf = det[k].get('cefr')
+        raw = dict(raw, cefr=cf if cf in P.CEFR_OK else None)
+        er, _ = P.validate(raw, ctx)
+        if er:
+            probs.append('「%s」的分類略過（詳解照常合併）：%s' % (k, '；'.join(er[:3])))
+            continue
+        P.finalize(raw, None)
+        out.append(raw)
+    miss = [k for k in det if k not in have and k not in seen]
+    if miss:
+        probs.append('AI 沒有附上分類，會留在「未分類」：%s' % '、'.join(miss))
+    return out, probs
+
+
+def write_patch_tags(tags):
+    """詳解寫成功後，把分類加進 vocab_tags.json（先備份）。失敗只提醒，詳解不受影響。"""
+    try:
+        path, data, err = _vt_main()
+        if err:
+            raise ValueError(err)
+        P, data = PROFILES['vtags'], copy.deepcopy(data)
+        items = split_main(data)[0]
+        have = {P.key(x) for x in items}
+        new = [t for t in tags if P.key(t) not in have]
+        if not new:
+            return
+        items.extend(new)
+        P.sort_items(items)
+        if os.path.isfile(path):
+            backup_main(path, P.backup_prefix)
+        write_main(path, data, compact=P.compact)
+        LAST_MERGE_INFO.append('🏷 已同時分類 %d 個單字（寫進 vocab_tags.json，不用再到「單字分類」做一次）：%s' % (
+            len(new), '、'.join(t['word'] for t in new)))
+        rv = [t['word'] for t in new if t['review']]
+        if rv:
+            LAST_MERGE_INFO.append('   其中 AI 標為「待確認」：%s' % '、'.join(rv))
+    except Exception as ex:
+        LAST_MERGE_INFO.append('⚠ 詳解已合併，但單字分類沒有寫入：%s。這些字仍在「🏷 單字分類」的「未分類」。' % ex)
 
 
 # ───── deep（深入詳解；主檔 word_deep.json，與 daily.json 分開）─────
