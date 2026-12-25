@@ -263,7 +263,12 @@ def free_path(name):
     p = os.path.join(BASE, name)
     if not os.path.exists(p):
         return p
-    return os.path.join(BASE, name[:-5] + time.strftime('_%H%M%S') + '.json')
+    t = time.time()
+    while True:                                            # 同一秒存好幾份同名檔（例如同一篇的考題）時往後加 1 秒，不互相蓋掉
+        p = os.path.join(BASE, name[:-5] + time.strftime('_%H%M%S', time.localtime(t)) + '.json')
+        if not os.path.exists(p):
+            return p
+        t += 1
 
 
 def save_reply(text):

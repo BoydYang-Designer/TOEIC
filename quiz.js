@@ -1777,12 +1777,55 @@ function qzInline(texts) {
     sample: `, "quiz": { "（詞條，小寫）": [ { "cov": ["collocations:1"], "stem": "… ______ …", "opts": ["…", "…", "…", "…"], "ans": 0, "why": "…" } ] }`
   };
 }
+const qzCovMap = isSent => ({ col: ['pattern', '片語句型', 'p', '搭配'], pat: isSent ? ['sentence', '句型', 's', '句型'] : ['pattern', '片語句型', 'p', '句型'], gn: isSent ? ['sentence', '句型', 's', '文法重點'] : ['grammar_note', '文法', 'g', '文法'], cf: ['note', '重點', 'n', '易混淆'], sim: ['note', '重點', 'n', '近義'], der: ['note', '重點', 'n', '衍生字'], sn: ['note', '重點', 'n', '多義'], pos: ['note', '重點', 'n', '詞性用法'], note: ['note', '重點', 'n', '重點說明'], deep: ['note', '重點', 'n', '深入詳解'] }); // 考點類型 → [src, kind, id 碼, 名稱]
+/* 一批好幾個字的出題提示詞（notes.js「🎯 AI 考題維護」的按週／按篇／按字母複製）：規則只寫一次，AI 只回一個檔案。
+   為了縮短長度：詳解只附出題用得到的欄位（不含例句、音標、詞形、家族字），考點只列還沒出題的，文章只附字所在的那一句。
+   Cs＝dnQbC() 的陣列；fname＝這一批專用的檔名（含 _quiz，json_merge 才認得；每批不同，不會互相蓋掉）。 */
+const QZ_BATCH_DROP = new Set(['nw_done', 'ex_done', 'in_passage', 'usages', 'ipa', 'cefr', 'lemma', 'example', 'examples', 'extra_examples', 'forms', 'family', 'added']);
+function qzBatchPrompt(Cs, fname) {
+  const L = [], Ss = Cs.map(qzCovStat), types = new Set(), sent = C => !!(C.ex && C.ex.type === 'sentence');
+  let nu = 0; Ss.forEach(S => { nu += S.uncovered.length; S.uncovered.forEach(p => types.add(p.id.split(':')[0])); });
+  const anySent = Cs.some(sent), anyWord = Cs.some(C => !sent(C)), slim = (k, v) => QZ_BATCH_DROP.has(k) || v === '' || (Array.isArray(v) && !v.length) ? undefined : v;
+  L.push(`你是 TOEIC 英語教材編輯。請替下面 ${Cs.length} 個單字／片語補寫 AI 選擇題，共 ${nu} 個考點還沒有題目。只新增題目，不改動現有題目。全部的題目放進「同一個」JSON 檔案。`, '');
+  L.push('【出題品質規則】', QZ_RULES.sure,
+    '2. 哪些選項算對有爭議時，不得勉強出題，改放進 skipped（寫 w、reason，說明跳過原因）。' + QZ_MULTI_RULE,
+    QZ_RULES.opts, QZ_RULES.stem + (anySent ? '句型類（sentence）也可以出理解題，題幹不需要空格。' : ''),
+    '5. 不要出單純的中英對譯題（單字的意思程式已經會考）；多義、詞性這類考點，用情境句考「這裡該用哪個意思或詞形」。',
+    QZ_RULES.why,
+    '7. 每個字列出的「待出題考點」，每一項都至少被一題考到（一題真的同時考到幾項，可以一起標）。只有答案有爭議、或想不出好題的考點，才放進 skipped。', '');
+  const hints = [...types].filter(t => QZ_COV_HINT[t]).map(t => '・' + QZ_COV_HINT[t]);
+  if (hints.length) L.push('【依考點類型出題的提示】', ...hints, '');
+  const tbl = isSent => { const M = qzCovMap(isSent); return [...types].filter(t => M[t]).map(t => `  - ${t}（${M[t][3]}）→ src＝"${M[t][0]}"、kind＝"${M[t][1]}"、id 碼＝${M[t][2]}`); };
+  L.push('【欄位規則】',
+    '・cov：這一題「實際考到」的考點 ID（1 個或多個），只能從同一個字的「待出題考點」原樣複製「｜」前面的部分，不可以自己新增、改寫或翻譯。每題都必須有 cov。',
+    '・src、kind、id 碼：跟著這題主要考的考點類型（考點 ID 冒號前面那段）走：',
+    ...(anyWord ? tbl(false) : []), ...(anySent ? [anyWord ? '  type 是 sentence 的項目改用這張表：' : '', ...tbl(true)].filter(Boolean) : []),
+    '・id：該字的「id 開頭」＋id 碼＋「-」＋編號。編號從該字「編號起始」裡同一個 id 碼的數字開始，依序往上，不可以重複。',
+    '・w、a：照每個字標示的原樣填入（含大小寫與標點）。', '');
+  Cs.forEach((C, i) => {
+    const S = Ss[i], pre = `${S.aid}-${qzSlug(C.text)}-`, next = QZ_GEN_SRC.map(([, , , code]) => { let mx = 0; QZ_ITEMS.forEach(it => { if (it && typeof it.id === 'string' && it.id.startsWith(pre + code + '-')) { const n = parseInt(it.id.slice(pre.length + code.length + 1), 10); if (n > mx) mx = n; } }); return `${code}→${mx + 1}`; });
+    L.push(`==================== ${i + 1}／${Cs.length} ====================`, `w＝${JSON.stringify(C.text)}　a＝"${S.aid}"　id 開頭＝${pre}　編號起始：${next.join('　')}`);
+    if (C.ctx) L.push('文章裡的句子（只供參考情境，不要直接抄）：' + String(C.ctx).replace(/\s+/g, ' ').trim());
+    L.push('詳解：' + JSON.stringify(C.ex, slim));
+    if (S.uncovered.some(p => p.id.startsWith('deep:'))) S.recs.forEach(r => { L.push(`深入詳解（記錄 id＝${r.id}）｜問題：${r.q || ''}`, String(r.text || '').trim()); if (Array.isArray(r.quiz) && r.quiz.length) L.push('它自己附的練習題（請不要出雷同的題）：', ...r.quiz.map((x, j) => `  ${j + 1}) ${x && x.q}`)); });
+    L.push(`待出題考點（${S.uncovered.length} 項）：`, ...S.uncovered.map(p => `- ${p.id}${/^(col|cf|sim|der|sn|pos):/.test(p.id) ? '' : '｜' + p.label}`));
+    if (S.items.length) L.push(`已有的題目（${S.items.length} 題；不要輸出，新題請避免雷同）：`, ...S.items.map(it => '- ' + String(it.stem || '').replace(/\s+/g, ' ').slice(0, 90)));
+    L.push('');
+  });
+  L.push('==================== 輸出 ====================',
+    `・請直接產生「一個」可下載的 JSON 檔案，檔名必須剛好是 ${fname}（不要改名），${Cs.length} 個字的題目全部放在裡面。內容必須是合法 JSON：不含註解、不含 markdown 圍欄、不含多餘文字。`,
+    `・如果你的環境無法產生檔案，才改成在單一 json 程式碼區塊內輸出同樣的內容，區塊上方只寫一行「請存成 ${fname}」。`,
+    '・對話裡只用一兩句話回報（出了幾題、跳過幾題），不要再把題目貼一遍。',
+    `・格式：{"quiz_items":[{"id":"…","a":"…","w":"…","src":"…","kind":"…","stem":"… ______ …","opts":["…","…","…","…"],"ans":0,"why":"…","cov":["…"]}],"skipped":[{"w":"…","reason":"…"}]}`,
+    '・沒有 skipped 就給空陣列。篇幅不夠時，寧可少做後面幾個字，也不要輸出不完整的 JSON；沒做到的字寫進 skipped，下次會再出。');
+  return L.join('\n');
+}
 function qzWordBankPrompt(C, mode) { // mode＝new（④ 出新題）／update（⑤ 增量更新）
   const S = qzCovStat(C), aid = S.aid, upd = mode === 'update', slug = qzSlug(C.text), lib = isLib(C.s), L = [];
   const next = {}; QZ_GEN_SRC.forEach(([k, , , code]) => { const pre = `${aid}-${slug}-${code}-`; let mx = 0; QZ_ITEMS.forEach(it => { if (it && typeof it.id === 'string' && it.id.startsWith(pre)) { const n = parseInt(it.id.slice(pre.length), 10); if (n > mx) mx = n; } }); next[code] = mx + 1; });
   L.push(`你是 TOEIC 英語教材編輯。請替單字／片語「${C.text}」${upd ? '更新它的 AI 題庫（增量更新：能保留的舊題原封不動，只處理有變動的部分）' : '補寫 AI 選擇題（只新增，不改動舊題）'}。這些題目會存進 quiz_items.json，和程式自動題、深入詳解的練習題混在同一個題庫。`, '');
   const ty = new Set(S.pts.map(p => p.id.split(':')[0])), isSent = !!(C.ex && C.ex.type === 'sentence');
-  const MAP = { col: ['pattern', '片語句型', 'p', '搭配'], pat: isSent ? ['sentence', '句型', 's', '句型'] : ['pattern', '片語句型', 'p', '句型'], gn: isSent ? ['sentence', '句型', 's', '文法重點'] : ['grammar_note', '文法', 'g', '文法'], cf: ['note', '重點', 'n', '易混淆'], sim: ['note', '重點', 'n', '近義'], der: ['note', '重點', 'n', '衍生字'], sn: ['note', '重點', 'n', '多義'], pos: ['note', '重點', 'n', '詞性用法'], note: ['note', '重點', 'n', '重點說明'], deep: ['note', '重點', 'n', '深入詳解'] };
+  const MAP = qzCovMap(isSent);
   L.push('【出題品質規則】',
     QZ_RULES.sure,
     '2. 哪些選項算對有爭議時，不得勉強出題，改放進 skipped（寫 w、reason，說明跳過原因）。' + QZ_MULTI_RULE,
