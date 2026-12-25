@@ -1,2 +1,9 @@
 _trash/
 tailwindcss.exe
+
+# 自動產生或只供本機使用，不上傳（2026-12-25）
+/backup/
+__pycache__/
+/scan_output/
+/project_summary.txt
+/code_deps_report.txt
