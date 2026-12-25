@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字練習 · TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261225153000">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261225y">
+<script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
+const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
 <script src="tsl.js"></script>
 <script src="timing.js"></script>
 <script src="speechmatch.js"></script>
-<script src="cloud-sync.js"></script>
+<script src="cloud-sync.js?v=20261225y"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-2xl mx-auto p-3 md:p-8 pb-16">
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-    <a id="bkdaily" href="daily.html#back" class="hidden text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">← 返回 Daily（原來的位置）</a>
+  <div class="np flex flex-wrap items-center gap-x-4 gap-y-1">
     <a href="index.html" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">← 回首頁</a>
   </div>
-  <script>try{if(sessionStorage.getItem('dailyReturn'))document.getElementById('bkdaily').classList.remove('hidden')}catch(e){}</script>
-  <h1 class="text-2xl font-bold mt-1">🧠 單字練習</h1>
+  <h1 class="np text-2xl font-bold mt-1">🧠 單字練習</h1>
   <p id="sum" class="text-sm text-slate-500 dark:text-slate-400 mt-1">載入中…</p>
   <div id="sbox" class="my-3">
     <div class="relative">
@@ -147,7 +147,7 @@ function uiLoad(){try{UI=JSON.parse(sessionStorage.getItem(UK)||'null')}catch(e)
   if(UI.R&&Array.isArray(UI.R.q)){const m=new Map(POOL.map(x=>[x.k,x])),q=UI.R.q.map(k=>m.get(k)).filter(Boolean);
     if(q.length===UI.R.q.length){R={q,i:Math.min(+UI.R.i||0,q.length),ok:+UI.R.ok||0,bad:(UI.R.bad||[]).map(k=>m.get(k)).filter(Boolean),dp:(UI.R.dp&&Array.isArray(UI.R.dp.plan)&&UI.R.dp.plan.length===q.length)?UI.R.dp:undefined};shown=false;done=false}}}
 let uiT=0;window.addEventListener('scroll',()=>{clearTimeout(uiT);uiT=setTimeout(uiSave,150)},{passive:true});
-window.addEventListener('pagehide',uiSave);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(a){uiSave();if(/^daily\.html#vocab=/.test(a.getAttribute('href')||''))try{sessionStorage.setItem('vocabFromV1','practice.html')}catch(err){}}},true);
+window.addEventListener('pagehide',uiSave);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(a){uiSave();const v=/^daily\.html#vocab=(.+)$/.exec(a.getAttribute('href')||'');if(POP&&v){e.preventDefault();window.parent.prVocab(decodeURIComponent(v[1]));return}if(/^daily\.html#vocab=/.test(a.getAttribute('href')||''))try{sessionStorage.setItem('vocabFromV1','practice.html')}catch(err){}}},true);
 function updDbg(){const n=Object.keys(S.pron||{}).length,hit=POOL.filter(x=>x.sp.done).length;
   document.getElementById('dbg').textContent=n?`語音紀錄：讀到 ${n} 筆（toeicCoachV2 的 pron），其中 ${hit} 個題庫單字有練習紀錄。文章原句是依入庫標註或文稿推算，少數字的項目數可能與單字卡差一項。`:'語音紀錄：沒有讀到。請確認是在同一個瀏覽器、同一個網址開啟，而且已用單字卡的 🎤 練習過。'}
 function refresh(){loadS();dpLoad();try{P=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}const y=window.scrollY;POOL.forEach(x=>{x.items=itemKeys(x.e,x.it);x.sp=spOf(x)});updDbg();if(!((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)){paint();scrollTo(0,y)}loadTags().then(ch=>{if(ch&&!((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)){const y2=window.scrollY;paint();scrollTo(0,y2)}})}
@@ -320,7 +320,7 @@ function wsSave(text){const t=nwNormText(text),box=document.getElementById('wsr'
   const now=Date.now();L.push({id:'n'+now.toString(36)+Math.random().toString(36).slice(2,6),text:t,type:/\s/.test(t)?'phrase':'word',note:'',created:now,updated:now,t:now,base:ALLIT.map(artId)});
   try{localStorage.setItem(NWK,JSON.stringify(L))}catch(e){box.innerHTML=`<p class="text-rose-600 px-3 py-2">存檔失敗（瀏覽器儲存空間不足或被封鎖）。</p>`;return}
   NW.add(norm(t));
-  box.innerHTML=`<p class="${bd} bg-emerald-50 dark:bg-emerald-950 border-emerald-400 px-3 py-2 text-emerald-700 dark:text-emerald-300">✔ 已存入新單字：<b>${esc(t)}</b>。之後到 daily 的「新單字」頁可以加備註，並請 AI 補詳解。</p>`}
+  box.innerHTML=`<p class="${bd} bg-emerald-50 dark:bg-emerald-950 border-emerald-400 px-3 py-2 text-emerald-700 dark:text-emerald-300">✔ 已存入新單字：<b>${esc(t)}</b>。之後到 Daily「🛠 維護 → 單字維護區 → 🆕 新單字」可以加備註，並請 AI 補詳解。</p>`}
 document.getElementById('wsq').addEventListener('input',()=>{clearTimeout(wsT);wsT=setTimeout(()=>{wsSearch();uiSave()},180)});
 document.getElementById('wsq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wsSearch()}else if(e.key==='Escape'){e.target.value='';wsSearch()}});
 

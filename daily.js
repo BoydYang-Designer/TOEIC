@@ -462,7 +462,8 @@ function weekDone(w) { return THEMES.slice(0, CORE_DAYS).filter((t, i) => { cons
 
 
 /* 手機首頁：D1–D7 垂直（左，含主題標題）× W 週次水平（可左右捲動）；點交叉格直接進入內文 */
-window.addEventListener('popstate', () => { if (isMobile()) up(); });
+window.addEventListener('popstate', () => { if (document.getElementById('ws-pop')) { wsClose(); return; } if (isMobile()) up(); }); // 手機搜尋開著時，返回＝先關搜尋
+if (window.matchMedia) { const mq = matchMedia('(min-width: 768px)'), f = () => { wsClose(); renderSide(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f); } // 轉橫向／拉寬視窗：搜尋框換位置
 window.addEventListener('resize', () => { if (isMobile() !== render.m) render(); });
 function setNavWeek(w) {
   /* 正在看某一天（例如 W1D3）時點側欄的週次（W2）→ 右邊直接換成同一天（W2D3）；那週沒有這一天的文章就只切換側欄的週次 */
@@ -472,7 +473,7 @@ function setNavWeek(w) {
 function openBook() { BKOPEN = true; renderBook(); } // 便利貼視窗：疊在目前頁面上，不換頁
 
 /* ===== 頁面架構：選單（launch）→ 學習（learn）／維護（maint） =====
-   cur.view：launch 選單｜home 手機週次表｜day 內文｜speak 語音練習｜book 生詞本｜bank 入庫總覽
+   cur.view：launch 選單｜home 手機週次表｜day 內文｜speak 語音練習｜book 生詞本｜bank 單字總覽
             maint 維護總覽｜mitem 單篇維護｜gen 新增文章｜audio 音檔／Timing 清單 */
 let SEC = null; // null＝選單；'learn'＝學習；'maint'＝維護
 let WM = false; // true＝單字維護區（daily.html#wmaint）：維護頁只顯示 4 個單字維護方塊，返回回 index.html
@@ -482,7 +483,11 @@ function showLaunch() { SEC = null; WM = false; cur = Object.assign({}, cur, { v
 /* 從 vocab.html（TSL 單字總表）點進來：記住進入的那一天，之後「返回」就回到總表（總表會自動還原篩選與捲動位置） */
 let VBACK = null;
 const vFrom = () => !!VBACK && VBACK.w == cur.w && VBACK.d == cur.d;
-function backToVocab() { const pg = (VBACK && VBACK.page) || 'vocab.html'; VBACK = null; location.href = pg; } // 從 practice.html（單字練習）進來就回單字練習，其餘回 TSL 總表
+function backToVocab() {
+  const pg = (VBACK && VBACK.page) || 'vocab.html'; VBACK = null;
+  if (pg === '#pr') { const o = PR_SNAP; PR_SNAP = null; if (!o || !prRestore(o)) render(); openPractice(); return; } // 從便利貼的單字練習進來
+  location.href = pg;
+} // 從 practice.html（單字練習）進來就回單字練習，其餘回 TSL 總表
 function up() { // 往上一層
   const v = cur.view, m = isMobile();
   if (v === 'launch') return;
@@ -691,10 +696,6 @@ function renderLaunch() {
       <span class="text-3xl">🛠</span><h3 class="font-bold text-lg mt-2">維護</h3>
       <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">文章總覽、mp3 與 timing、新增文章、入庫／回報彙整、題材總覽</p>
       <p class="mt-3 text-xs text-slate-500">文章 ${N} 篇　${mpMiss == null ? 'mp3 狀態未讀到' : `<span class="${mpMiss ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">缺 mp3 ${mpMiss}</span>`}　<span class="${tmMiss ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">timing 未完成 ${tmMiss}</span>${tslBadge()}<br>入庫 ${dnMarks().length}　新單字 ${nwList().length}　<span class="${dnOpenRpN() ? 'text-rose-600 dark:text-rose-400' : ''}">回報待處理 ${dnOpenRpN()}</span>　題材${topicCover()}</p></button>
-    <button onclick="dnFromLaunch('nw')" class="${card} ${hov} p-5 text-left cursor-pointer sm:col-span-2">
-      <span class="text-3xl">🆕</span><h3 class="font-bold text-lg mt-2">新單字</h3>
-      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">隨時記下遇到的新單字（可語音輸入）；新增文章時優先排進文章，被採用後自動入庫，備註用來請 AI 補充詳解</p>
-      <p class="mt-3 text-xs text-slate-500">${(() => { const c = nwCounts(); return `共 ${c.all} 個　待採用 ${c.pending}　待補充詳解 ${c.todo}　<span class="${c.rem ? 'text-emerald-600 dark:text-emerald-400' : ''}">可移除 ${c.rem}</span>`; })()}</p></button>
   </div>`;
 }
 
@@ -1152,9 +1153,27 @@ function renderMaintItem() {
 /* ===== 側欄：一週七天清單（學習顯示完成度；維護顯示 mp3／timing 狀態） ===== */
 let NAVOPEN = false; // 左欄「Week N · 7 大主題輪動」清單：預設收合，手動打開（打開後換頁、換週都維持打開，重新整理才會收回去）
 function toggleNav() { NAVOPEN = !NAVOPEN; renderSide(); }
+/* 側欄的線條圖示與按鈕（樣式在 style.css 的「側欄」區）。要加一個功能：在 renderSide 的 sd-list 加一行 sdItem */
+const SD_ICON = {
+  grid: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17M9.5 3.5v17"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  book: '<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+  mic: '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/>',
+  cards: '<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3.5h11a2 2 0 0 1 2 2V17M7 14l2 2 3.5-4"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>'
+};
+const sdSvg = k => `<svg class="sd-ic" viewBox="0 0 24 24" aria-hidden="true">${SD_ICON[k]}</svg>`;
+const sdItem = (on, icon, label, n, act, id) => `<button type="button" ${id ? `id="${id}"` : ''} onclick="${on}" class="sd-item${act ? ' on' : ''}">${sdSvg(icon)}<span class="sd-lb">${label}</span>${n == null ? '' : `<span class="sd-n">${n}</span>`}</button>`;
+const sdGear = cls => { const M = SEC === 'maint', t = M ? '回到學習' : '維護'; return `<button type="button" onclick="enterSec('${M ? 'learn' : 'maint'}')" class="sd-ib${M ? ' on' : ''}${cls || ''}" aria-pressed="${M}" aria-label="${t}" title="${t}">${sdSvg('gear')}</button>`; };
+
 function dayNav(nw, M) {
   const mw = Math.max(4, ...DATA.map(x => x.week)) + (M ? 1 : 0);
-  let h = `<div class="grid grid-cols-4 gap-1 mb-4">${Array.from({ length: mw }, (_, i) => i + 1).map(w => `<button onclick="setNavWeek(${w})" class="${btn} ${nw == w ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">W${w}</button>`).join('')}</div>
+  let h = `<div class="sd-wk">${Array.from({ length: mw }, (_, i) => i + 1).map(w => `<button onclick="setNavWeek(${w})" class="${nw == w ? 'on' : ''}">W${w}</button>`).join('')}</div>
   <button onclick="toggleNav()" aria-expanded="${NAVOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${NAVOPEN ? '▾' : '▸'} Week ${nw} · 7 大主題輪動${THEMES.length > CORE_DAYS ? '＋專案' : ''}</span>${M ? '' : `<span class="shrink-0">${weekDone(nw)}/7</span>`}</button><nav class="space-y-1${NAVOPEN ? '' : ' hidden'}">`;
   const rows = THEMES.map((t, i) => i + 1); // D8 之後若有 day 9、10…（W1 的 D8-2、D8-3…）也一併列出
   const ex = DATA.filter(x => x.week == nw && x.day > THEMES.length).map(x => x.day).sort((a, b) => a - b);
@@ -1178,42 +1197,47 @@ function dayNav(nw, M) {
 function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 入庫總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
+  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 W${cur.w} · D${dShow({ week: cur.w, day: cur.d })}` : `W${cur.w} · D${dShow({ week: cur.w, day: cur.d })} ${THEMES[dTh(cur.d)]}`;
   const dk = `<button onclick="toggleDark()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
   let h = `<div class="md:hidden">` + (root
-    ? `<div class="flex items-center justify-between gap-2"><h1 class="text-base font-bold">${v === 'launch' ? 'TOEIC Daily' : v === 'maint' ? (WM ? '🔧 單字維護區' : '🛠 維護') : '📖 學習'}</h1>
-        <div class="flex gap-2">
-          ${v === 'launch' || (v === 'maint' && WM) ? `<a href="index.html" class="${btn} ${line} !py-1.5" aria-label="回到首頁">⌂ 首頁</a>` : `<button onclick="showLaunch()" class="${btn} ${line} !py-1.5">☰ 選單</button>`}
+    ? `<div class="flex items-center justify-between gap-2"><h1 class="text-base font-bold whitespace-nowrap">${v === 'launch' ? 'TOEIC Daily' : v === 'maint' ? (WM ? '🔧 單字維護區' : '🛠 維護') : '📖 學習'}</h1>
+        <div class="flex gap-2${v === 'home' ? ' sd-mob' : ''}">
+          ${v === 'launch' || v === 'home' || (v === 'maint' && WM) ? `<a href="index.html" class="${btn} ${line} !py-1.5" aria-label="回到首頁">⌂${v === 'home' ? '' : ' 首頁'}</a>` : `<button onclick="showLaunch()" class="${btn} ${line} !py-1.5">☰ 選單</button>`}
           ${v === 'maint' && !WM ? `<button onclick="openTopics()" class="${btn} ${line} !py-1.5" aria-label="題材總覽">🗂</button>` : ''}
           ${v === 'home' ? `<button onclick="openBook()" class="${btn} ${line} !py-1.5" aria-label="生詞本／錯題本">★ ${n}</button>` : ''}
-          ${v === 'home' ? `<button onclick="dnNav('bank')" class="${btn} ${line} !py-1.5" aria-label="入庫總覽">📚</button>` : ''}
+          ${v === 'home' ? `<button onclick="dnNav('bank')" class="${btn} ${line} !py-1.5" aria-label="單字總覽">📚</button>` : ''}
           ${v === 'maint' && !WM ? `<button onclick="openAudio()" class="${btn} ${line} !py-1.5" aria-label="音檔／Timing 清單">🎧${AU.idx ? DATA.filter(x => !itemOk(x)).length : ''}</button>` : ''}
           ${v === 'maint' && !WM ? trMobBtn() + dfMobBtn() + skRecsMobBtn() : ''}
-          ${v === 'home' || (v === 'maint' && !WM) ? nwMobBtn() : ''}
+          ${v === 'maint' && !WM ? nwMobBtn() : ''}
+          ${v === 'home' ? `<button onclick="enterSec('maint')" class="${btn} ${line} !py-1.5" aria-label="維護" title="維護">${sdSvg('gear')}</button>` : ''}
           ${dk}</div></div>`
-    : `<div class="flex items-center gap-2"><button onclick="backHome()" class="${btn} ${line} !py-1.5 shrink-0">← 返回</button><span class="flex-1 min-w-0 truncate text-sm font-semibold">${label}</span>${dk}</div>`) + `<div class="cs-slot flex justify-end mt-1.5 empty:hidden" data-bp="sm"></div></div>`; // cs-slot：雲端同步按鈕放在「Aa」下方靠右（cloud-sync.js 的 csPlace 會放進來）
+    : `<div class="flex items-center gap-2"><button onclick="backHome()" class="${btn} ${line} !py-1.5 shrink-0">← 返回</button><span class="flex-1 min-w-0 truncate text-sm font-semibold">${label}</span>${inMaint() ? '' : `<button onclick="wsPop()" class="${btn} ${line} !px-3 !py-1.5 shrink-0" aria-label="搜尋單字">${sdSvg('search')}</button>`}${dk}</div>`)
+    + `<div class="flex items-center gap-2 mt-1.5">${v === 'home' ? `<button onclick="wsPop()" class="ws-open">${sdSvg('search')}搜尋單字（英文或中文）</button>` : ''}<div class="cs-slot flex justify-end ml-auto shrink-0 empty:hidden" data-bp="sm"></div></div></div>`; // cs-slot：雲端同步按鈕放在「Aa」下方靠右（cloud-sync.js 的 csPlace 會放進來）
   h += typeof dnTrailMob === 'function' ? dnTrailMob() : ''; // 學習軌跡（手機）
   // ===== 桌機：完整側欄 =====
-  const tab = (s, t) => `<button onclick="enterSec('${s}')" class="${btn} ${SEC === s ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
   h += `<div class="hidden md:block">
-  <a href="index.html" class="${btn} ${line} w-full block text-center mb-3" aria-label="回到首頁">⌂ 首頁</a>
-  <div class="flex items-start justify-between gap-2 mb-4 px-1">
-    <div class="min-w-0"><h1 class="text-lg font-bold leading-tight">TOEIC Daily</h1>
-      <div class="cs-slot flex justify-start mt-1 empty:hidden" data-bp="md"></div></div>
-    <button onclick="toggleDark()" class="${btn} ${line} !px-2.5 !py-1.5 shrink-0" aria-label="切換深淺色" title="${S.dark ? '切換為淺色' : '切換為深色'}">${S.dark ? '☀' : '☾'}</button></div>
-  <div class="${WM ? 'hidden' : 'grid'} grid-cols-2 gap-2 mb-4">${tab('learn', '📖 學習')}${tab('maint', '🛠 維護')}</div>` + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
+  <div class="sd-top"><a href="index.html" class="sd-ib" aria-label="回到首頁" title="回到首頁">${sdSvg('home')}</a>
+    <h1>TOEIC Daily</h1>
+    ${WM ? '' : sdGear()}<button type="button" onclick="toggleDark()" class="sd-ib" aria-label="切換深淺色" title="${S.dark ? '切換為淺色' : '切換為深色'}">${sdSvg(S.dark ? 'sun' : 'moon')}</button></div>
+  <div class="cs-slot sd-sync empty:hidden" data-bp="md"></div>` + (SEC === 'learn' && !isMobile() ? wsBox() : '') + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
   if (SEC === 'learn') {
-    h += dayNav(nw, false) + `<button onclick="openBook()" class="${btn} w-full mt-4 ${line} ${v === 'book' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">★ 生詞本／錯題本（${n}）</button>` + dnBankBtn() + nwBtn() + `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">` + pwSideBtn() + prBtn() + `</div>` + (typeof wsBox === 'function' ? wsBox() : '');
+    h += `<div class="sd-list">`
+      + sdItem("enterSec('learn')", 'grid', '文章總表', `${DATA.filter(x => (S.ans[idOf(x)] || {}).done).length}/${DATA.length}`, v === 'home')
+      + sdItem("dnNav('bank')", 'book', '單字總覽', dnBankItems(true).length, v === 'bank')
+      + sdItem('openBook()', 'star', '生詞本／錯題本', n, v === 'book')
+      + sdItem('pwOpen()', 'mic', '我的錄音', null, false, 'pw-side')
+      + sdItem('openPractice()', 'cards', '單字練習', null, false) + `</div>`;
   } else if (SEC === 'maint' && WM) {
     h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${v === 'maint' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🔧 單字維護區</button>` + mtSide(v);
   } else if (SEC === 'maint') {
+    h += `<div class="sd-list sd-back">${sdItem("enterSec('learn')", 'back', '回到學習', null, false)}</div>`;
     const act = (c) => c ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : '';
     h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${act(v === 'maint')}">📋 維護總覽</button>`
       + dayNav(nw, true) + `<p class="text-xs text-slate-500 mt-3 leading-relaxed">${THEMES.slice(0, CORE_DAYS).some((t, i) => !find(nw, i + 1)) ? '點標示「＋ 新增」的空缺日期，產生給 AI 的提示詞' : `W${nw} 已全部建置，請切換其他週次`}</p>`
       + mtSide(v);
-  } else h += `<p class="text-xs text-slate-500 leading-relaxed">請在右側選擇「學習」或「維護」。</p>`;
+  } else h += `<p class="text-xs text-slate-500 leading-relaxed">請在右側選擇「學習」或「維護」；之後按上方的齒輪也能進入維護。</p>`;
   side.innerHTML = h + '</div>';
   if (window.csPlace) csPlace();
 }
@@ -2310,13 +2334,15 @@ function pickJson(input) {
   const r = new FileReader(); r.onload = () => loadFromText(r.result); r.readAsText(f, 'utf-8');
 }
 /* 從 vocab.html 連過來：#vocab=單字 → 開到該單字所在那天，並打開核心單字詳解 */
-function vbPage() { // 來源頁：practice.html 點連結前會在 sessionStorage 留下 vocabFromV1，這裡讀一次就清掉（沒有就是 vocab.html）
+function vbPage() {
+  if (PR_SNAP) return '#pr'; // 便利貼視窗的單字練習
+  // 來源頁：practice.html 點連結前會在 sessionStorage 留下 vocabFromV1，這裡讀一次就清掉（沒有就是 vocab.html）
   let f = ''; try { f = sessionStorage.getItem('vocabFromV1') || ''; sessionStorage.removeItem('vocabFromV1'); } catch (e) {}
   if (!f && /\/practice\.html(\?|#|$)/.test(document.referrer || '')) f = 'practice.html';
   return f === 'practice.html' ? 'practice.html' : f === 'index.html' ? 'index.html' : 'vocab.html'; // index.html＝從首頁「單字紀錄」搜尋框進來
 }
-function openVocabByHash() {
-  const m = location.hash.match(/^#vocab=(.+)$/); if (!m) return false;
+function openVocabByHash(k) { // k：直接指定單字（單字練習便利貼用）；省略＝讀網址
+  const m = k ? [0, encodeURIComponent(k)] : location.hash.match(/^#vocab=(.+)$/); if (!m) return false;
   const nz = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const q = nz(decodeURIComponent(m[1]));
   // 寬鬆比對：入庫的是 annual、TSL 總表是 annually 這類「同字根、只差字尾」的情況（較長者以較短者開頭、最多差 3 字、較短者至少 5 字）
@@ -2342,26 +2368,34 @@ function openVocabByHash() {
   if (LIB && typeof TSL_WORDS !== 'undefined') { const w = TSL_WORDS.find(t => nz(t) === q); if (w) return open(LIB, -1, { text: w }); }
   return false;
 }
-/* ---- 🧠 單字練習（practice.html）：從側欄出去、再回到 daily 原來的位置 ----
-   去：goPractice() 把「現在的畫面」（SEC、cur＝哪一篇／哪一頁／詳解／返回堆疊，加上捲動位置）存進 sessionStorage 'dailyReturn'（只在這個分頁有效），再跳到 practice.html。
-   回：practice.html 頂端的「← 返回 Daily」連到 daily.html#back；瀏覽器的「上一頁」（back_forward）也會還原。boot() 開頭用 prPick() 決定要不要還原。
-   從別的頁面重新進來 daily（沒有 hash、一般導覽）就把舊記錄清掉，避免之後莫名跳回很久以前的位置。 */
-function pwSideBtn() { return `<button id="pw-side" type="button" onclick="pwOpen()" class="${btn} w-full border border-slate-300 dark:border-slate-700">🎙 我的錄音</button>`; }
-function prBtn() { return `<button onclick="goPractice()" class="${btn} w-full mt-2 border border-slate-300 dark:border-slate-700">🧠 單字練習 →</button>`; }
-function goPractice() {
+/* ---- 🧠 單字練習：便利貼視窗（和生詞本同款），裡面用 iframe 開 practice.html?pop=1，按 ✕ 或點視窗外面關閉 ----
+   · 練習頁自己會把畫面狀態記在 sessionStorage（分頁、篩選、做到第幾題），關掉再打開會接著做。
+   · 點單字看詳解：練習頁呼叫 prVocab(字) → 關掉便利貼、開詳解；詳解頁按「返回」→ backToVocab 還原原本畫面並重開便利貼。
+   · 練習頁的存檔經由這一頁寫入（cloud-sync.js），雲端同步只有這一頁在跑。 */
+let PR_SNAP = null; // 從練習點進詳解之前的畫面
+function openPractice() {
+  if (document.getElementById('pr-pop')) return;
   try { spStop(); skStopAll(); } catch (e) {}
-  try { sessionStorage.setItem('dailyReturn', JSON.stringify({ SEC, cur, y: Math.round(window.scrollY), t: Date.now() })); } catch (e) {}
-  location.href = 'practice.html';
+  const pop = document.createElement('div'); pop.id = 'pr-pop'; pop.className = 'note-pop';
+  pop.onclick = ev => { if (ev.target === pop) closePractice(); }; // 點視窗外面也可關閉
+  pop.innerHTML = `<div class="bk-note pr-note" role="dialog" aria-label="單字練習"><div class="flex items-center justify-between gap-3 mb-3"><h2 class="text-xl md:text-2xl font-bold">🧠 單字練習</h2><button class="bk-close" onclick="closePractice()" aria-label="關閉" title="關閉">✕</button></div><iframe src="practice.html?pop=1" title="單字練習" allow="microphone; autoplay"></iframe></div>`;
+  document.body.appendChild(pop);
+  try { sessionStorage.setItem('prPop', '1'); } catch (e) {} // 雲端同步或 F5 重新載入後，自動再打開
 }
-function prPick() { // 啟動時呼叫一次：要還原就回傳那筆記錄，不要就回傳 null
-  let nav = ''; try { nav = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
-  const back = location.hash === '#back';
-  if (back) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} // 網址上的 #back 用完就拿掉（重新整理就不會再還原一次）
-  if (!back && !location.hash && nav === 'navigate') { try { sessionStorage.removeItem('dailyReturn'); } catch (e) {} return null; }
-  if (!back && nav !== 'back_forward') return null;
-  try { const o = JSON.parse(sessionStorage.getItem('dailyReturn') || 'null'); return o && o.cur ? o : null; } catch (e) { return null; }
+function closePractice() {
+  const pop = document.getElementById('pr-pop'); if (!pop) return;
+  try { const w = pop.querySelector('iframe').contentWindow; if (w.uiSave) w.uiSave(); w.speechSynthesis.cancel(); } catch (e) {}
+  pop.remove();
+  try { sessionStorage.removeItem('prPop'); } catch (e) {}
+  if (typeof NW !== 'undefined') NW = null; // 練習頁可能加了新單字：下次使用時重讀
+  renderSide();
 }
-function prRestore(o) { // 還原成去單字練習之前的畫面；那一篇已經不在（被刪除…）就回 false，維持預設畫面
+function prVocab(k) { // practice.html 點單字時呼叫
+  const snap = { SEC, cur, y: Math.round(window.scrollY) };
+  closePractice(); PR_SNAP = snap;
+  if (!openVocabByHash(k)) { PR_SNAP = null; dnToast('這個字還沒有詳解'); openPractice(); }
+}
+function prRestore(o) { // 還原成點進詳解之前的畫面；那一篇已經不在（被刪除…）就回 false，維持預設畫面
   const c = o.cur || {}, v = c.view === 'quiz' ? 'day' : c.view; // 綜合測驗進行中的狀態無法還原 → 回到那一篇的內文
   if (['day', 'mitem', 'speak', 'detail'].includes(v) && !find(c.w, c.d)) return false;
   SEC = o.SEC === undefined ? 'learn' : o.SEC;
@@ -2407,14 +2441,16 @@ async function boot() {
   try {
     try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
     const ld = /^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
-    const pr = prPick(); // 從單字練習回來？（要在第一次 render 之前決定）
     if (/^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     render(); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
     if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
-    else if (pr) { try { prRestore(pr); } catch (e) { console.error(e); } }
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }
+    try { // 單字練習開著時重新載入 → 再打開
+      const re = sessionStorage.getItem('prPop') && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+      if (re) openPractice(); else sessionStorage.removeItem('prPop');
+    } catch (e) {}
   } catch (e) { console.error(e); main.innerHTML = `<div class="${card} p-8 text-center text-sm text-rose-600">畫面渲染失敗：${esc(e.message)}（請按 F12 看 Console）</div>`; }
 }
 function bootFail(e) {

@@ -13,6 +13,7 @@
       const ids = new Set(FILE.map(v => v.id)), L = load(), rest = L.filter(v => !ids.has(v.id));
       if (rest.length !== L.length) save(rest); // 已有答案的待辦自動結案
       refresh();
+      if (cur.view === 'bank' && DN.bk.tab === 'deep') render(); // 單字總覽先畫好、資料才到
     } catch (e) {} // 還沒有檔案
   }
 
@@ -269,13 +270,15 @@
   };
   window.dpQzReset = () => refresh();
 
+  // 標題由 AI 寫（a.title）。r.q 是「問 AI 的問題」，不拿來當標題；還沒回答時另外標成「問 AI：…」。後半是 AI 沒寫標題時的備用
+  const headOf = r => (r.a && String(r.a.title || '').trim()) || (r.type === 'compare' ? r.words.join(' / ') + ' 的差別' : r.word + ' 的' + TYPE[r.type]);
+
   function item(r, word) {
     const re = kwRe([word, r.word, ...(r.words || [])]);
     // 圈選的句子只在「不是單純圈了某個綁定單字」、也沒有重複出現在問題裡時才顯示（否則和標題、字詞膠囊重複）
     const qn = norm(r.quote), showQuote = !!qn && ![word, r.word, ...(r.words || [])].some(w => norm(w) === qn) && !norm(r.q).includes(qn);
-    const a = r.a, head = !a ? (r.type === 'compare' ? r.words.join(' / ') + '：' : '') + r.q // 還沒回答：顯示提問，才知道問了什麼
-      : String(a.title || '').trim() || (r.type === 'compare' ? r.words.join(' / ') + ' 的差別' : r.word + ' 的' + TYPE[r.type]); // 已回答：只顯示標題，不顯示提問
-    let body = `<p class="dp-pending">${r.draft ? '草稿' : '待回答'}　<button onclick="dpEdit('${esc(r.id)}')" class="underline cursor-pointer">${r.draft ? '繼續寫' : '編輯'}</button></p>`;
+    const a = r.a, head = headOf(r);
+    let body = `<p class="dp-meta" style="white-space:pre-line"><b>問 AI：</b>${esc(r.q || '（還沒寫問題）')}</p><p class="dp-pending">${r.draft ? '草稿' : '待回答（標題會由 AI 依回答內容來寫）'}　<button onclick="dpEdit('${esc(r.id)}')" class="underline cursor-pointer">${r.draft ? '繼續寫' : '編輯'}</button></p>`;
     if (a) {
       const hi = s => mark(esc(s), re);
       body = (a.text ? `<div class="dp-text">${fmt(a.text, re)}</div>` : '') + qz(a)
@@ -305,6 +308,20 @@
       const bar = r === chosen ? `<li class="mt-3 list-none"><div class="flex flex-wrap gap-2 items-center" role="tablist" aria-label="比較頁"><span class="text-xs text-slate-500">${esc(word)} 的比較頁</span>${cmp.map(c => `<button role="tab" aria-selected="${c === chosen}" onclick="dpPage('${esc(c.id)}')" class="text-sm rounded-lg px-3 py-1.5 cursor-pointer ${c === chosen ? dnPri : dnLine}">${pageLabel(c, word)}${c.a ? '' : '（待回答）'}</button>`).join('')}</div></li>` : '';
       return bar + item(r, word);
     }).join('');
+  };
+  /* 單字總覽的「深入詳解」分頁用（notes.js dnDeepWords）：目前有效（已回答、沒被重寫取代）的每一篇 */
+  window.dpAll = () => {
+    const gone = new Set(FILE.flatMap(v => v.replaces || []));
+    return FILE.filter(r => r.a && !gone.has(r.id)).map(r => ({ id: r.id, type: r.type, kind: TYPE[r.type] || '', title: headOf(r), word: r.word, words: [...new Map([r.word, ...(r.words || [])].filter(Boolean).map(w => [kk(w), w])).values()] }));
+  };
+  window.dpOpenAt = (text, id) => { // 開這個字的詳解頁，展開深入詳解並切到指定那一篇
+    const rec = window.dpAll().find(r => r.id === id); if (!rec) return;
+    const to = [text, ...rec.words].find(w => dnStudyTarget(w)); // 這個字自己沒有詳解頁時，改開同一篇裡有詳解頁的字
+    if (!to) { dnToast('這幾個字都還沒有詳解頁'); return; }
+    opened = true; filter = 'all'; cmpPick[kk(to)] = id;
+    dnStudyTarget(to)();
+    if (kk(to) !== kk(text)) dnToast(`「${text}」還沒有自己的詳解，先開「${to}」的頁面`);
+    setTimeout(() => { const el = document.getElementById('dp-box'); if (el) el.scrollIntoView({ block: 'start' }); }, 60);
   };
   window.dpPage = id => { const D = data(); if (!D) return; cmpPick[kk(D.e.text)] = id; refresh(); };
 
@@ -441,7 +458,7 @@
         '沒被要求修改的題目：old 的內容原樣照抄到新題，不要省略、不要改字（句子改一個字，🔊 音檔就要重錄）；有要求的題目才改，而且只改被要求的部分，其餘照抄。',
         '輸出請產生可下載的純 JSON 檔（UTF-8），檔名 ' + slug + '_' + stamp + '_deep.json；同時在聊天裡用繁體中文條列「每題改了什麼」，不要貼整份 JSON。無法產生檔案時才附 json 程式碼區塊。',
         '輸出格式：{"items":[{"id":"","word":"","type":"","words":[],"quote":"","q":"","replaces":[],"title":"","text":"","examples":[{"en":"","zh":""}],"quiz":[],"en":"","zh":""}]}。id、word、type、words、quote、q、replaces 照抄；old 不要輸出；用不到的回答欄位省略。',
-        '每題都要有 title：繁體中文短標題（20 字以內），概括回答重點，不要照抄 q。old 已有 title 就照抄（除非我要求改）；old 沒有 title 的請補寫，這不算改動內容。',
+        '每題都必填 title（沒有就無法合併）：繁體中文短標題（20 字以內），依回答的重點來寫，看標題就知道關鍵差別。q 是我問的問題，不是標題，不要照抄或改寫 q，也不要寫「兩個字的差別」這種通用標題。old 已有 title 就照抄（除非我要求改）；old 沒有 title 的請補寫，這不算改動內容。',
         'type：grammar 文法、usage 意思／用法、compare 單字比較、story 印象短文（story 用 en 放短文、zh 放中文翻譯，沒有 text）。',
         '說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），同一句也要放進 examples（錯誤示範加 "ok": false）。詞性一律用縮寫 n.、v.、adj.、adv.。',
         'text 請分段：用「一、二、三、」當小標題，條列用「- 」或「1. 」開頭，單字放在冒號前，段落之間空一行。compare 的 text 依序是：一、總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，下一行放一句例句）；二、判斷方法；三、常考搭配（每個字一行「- 單字：English phrase（中文）、English phrase（中文）」）；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。',
@@ -455,7 +472,8 @@
   };
 
   // 回答的排版規則：「複製提示詞」和「請 AI 建議」共用
-  const RULES = `- title：每一題都要寫一個繁體中文短標題（20 字以內），概括這篇回答的重點，不要照抄或改寫 q，也不用列出所有單字（例：「延後怎麼選：改期、耽擱、暫緩、叫停」）。
+  const RULES = `- title：每一題都必填，沒有 title 的檔案無法合併。q 是我問你的問題，不是標題；請先寫完回答，再依「回答的重點」下一個繁體中文短標題（20 字以內），讓我不看內容也知道這篇的關鍵差別。
+  好的例子：「延後怎麼選：改期、耽擱、暫緩、叫停」「一件展品，還是整場展覽」。不好的例子：「這兩個字的用法差異」「A 和 B 的比較」（照抄問題，或換成別的字也通用）。單字已經顯示在標題下方，不用在標題裡列出來。
 - 練習題：type 是 compare 時請附 3–5 題，其他類型適合時才加。quiz 陣列，每題 {"q":"含 ____ 的句子","options":[4 個選項],"answer":正確選項的索引（0 起算）,"why":"一行理由"}。答案和理由只放在 quiz，不要寫進 text；text 最後一段可以是「練習」小標題，題目會顯示在它後面，讓我選答案看對錯。
 - 說明裡的例句：單獨一行寫成「English sentence.（中文）」（英文句句尾要有標點，中文放全形括號），這一行會自動加上發音鈕；同一句也要放進 examples，才不會重複錄音檔。
 - type 是 compare 時，text 依序寫：一、先看總表（每個字一行「- 單字：詞性縮寫 意思。畫面：…」，例如「- extend：v. 延長、延伸。畫面：一條線被拉長。」，下一行放一句例句）；二、判斷方法；三、常考搭配（每個字一行「- 單字：English phrase（中文）、English phrase（中文）」，英文搭配寫在全形括號前，每個搭配會變成可點擊發音的字塊）；四、最容易混的地方；五、練習（只放小標題與一句說明，題目放 quiz）。

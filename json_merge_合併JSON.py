@@ -4042,7 +4042,7 @@ class WordDeep(Profile):
         return str(e.get('word') or '（無 word）') if isinstance(e, dict) else '（內容不是物件）'
 
     def describe(self, e):
-        return '%s／%s' % (e.get('word', ''), e.get('q', '')) if isinstance(e, dict) else ''
+        return '%s／%s' % (e.get('word', ''), e.get('title') or e.get('q', '')) if isinstance(e, dict) else ''
 
     def make_ctx(self, items, data):
         return {}
@@ -4055,6 +4055,11 @@ class WordDeep(Profile):
             er.append('type 必須是 grammar／usage／compare／story')
         if not (e.get('text') or e.get('en')):
             er.append('沒有回答內容（text 或 en）')
+        same = lambda s: re.sub(r'[\W_]+', '', str(s or '')).lower()
+        if not str(e.get('title') or '').strip():
+            er.append('缺少 title（標題）。請回覆 AI：「每題依回答重點補上 20 字以內的 title，重新輸出完整 JSON」')
+        elif same(e['title']) == same(e.get('q')):
+            er.append('title 和你的問題 q 一樣。請回覆 AI：「title 要依回答重點重寫，不要照抄 q」')
         for k in ('words', 'examples'):
             if k in e and not isinstance(e[k], list):
                 er.append('%s 必須是陣列' % k)

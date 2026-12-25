@@ -19,6 +19,13 @@
   const fmtT = t => t ? new Date(t).toLocaleString('zh-TW', { hour12: false }) : '未知';
   const isEmpty = v => v === null || v === '' || v === '{}' || v === '[]';
 
+  /* 單字練習開在 daily 的便利貼（iframe，practice.html?pop=1）裡：存檔交給外層頁面寫入，由外層負責同步，這裡不另外登入、不顯示按鈕 */
+  if (window.parent !== window && /[?&]pop=1/.test(location.search)) {
+    Storage.prototype.setItem = function (k, v) { if (this === ls) window.parent.localStorage.setItem(k, v); else rawSet.call(this, k, v); };
+    Storage.prototype.removeItem = function (k) { if (this === ls) window.parent.localStorage.removeItem(k); else rawRemove.call(this, k); };
+    return;
+  }
+
   let meta = { base: {}, dirty: {}, mod: {}, last: 0, cloudLast: 0 };
   try { meta = Object.assign(meta, JSON.parse(rawGet.call(ls, META) || '{}')); } catch (e) {}
   const saveMeta = () => { try { rawSet.call(ls, META, JSON.stringify(meta)); } catch (e) {} };

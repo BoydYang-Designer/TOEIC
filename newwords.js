@@ -436,7 +436,6 @@ function nwCounts() {
   nwList().forEach(n => { const o = nwStatus(n), s = o.st; c.all++; if (nwSoloOpen(n)) c.own++; if (s === 'pending') c.pending++; else if (s !== 'waitdetail' && s !== 'supplement') c.rem++; if (nwNeedDetail(o)) c.todo++; });
   return c;
 }
-const nwBtn = () => `<button onclick="dnNav('nw')" class="${btn} w-full mt-2 ${dnLine} ${cur.view === 'nw' ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : ''}">🆕 新單字（${nwList().length}）</button>`;
 const nwMobBtn = () => `<button onclick="dnNav('nw')" class="${btn} ${dnLine} !py-1.5" aria-label="新單字">🆕</button>`;
 function nwWhere(s) {
   if (s.art) return `${s.art.via === 'vocab' ? '文章核心單字' : s.art.via === 'extra' ? '已有詳解' : '文稿裡用到'}：<button onclick="dnGoArt('${idOf(s.art.x)}')" class="underline cursor-pointer">${esc(dnArtLabel(idOf(s.art.x)))}</button>`;
