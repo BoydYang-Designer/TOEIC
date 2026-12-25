@@ -37,12 +37,33 @@ function htHet(e) { // → Map('pos_uses:0' → { w, ipa, pos, say })；沒有�
 }
 if (typeof DN_AUSUF === 'object') { DN_AUSUF._hp = '詞性念法（同字不同音）'; DN_AUSUF._hs = '多義念法（同字不同音）'; DN_AUSUF._hf = '屈折形念法（同字不同音）'; } // 🔧 音檔修復面板的名稱
 
+/* ⑥ 易混淆字的單字 🔊：共用庫 words/{字}.mp3 只看拼法（resume 可能錄的是名詞「履歷」）。
+   若這個字在別的詳解裡是同字不同音，就依易混淆那一筆的 ipa，改播相符念法的專屬音檔（例：vocab/resume_hp2.mp3）。 */
+function htPatchCf(root, D) {
+  htArr(D.e.confusable).forEach(c => {
+    if (!c || !c.word || !c.ipa) return;
+    const src = dnFindExtraAny(D.x, c.word); if (!src) return;
+    const hit = [...htHet(src)].find(([, h]) => dnNorm(h.w) === dnNorm(c.word) && htIpaN(h.ipa) === htIpaN(c.ipa)); if (!hit) return;
+    const [blk, i] = hit[0].split(':'), h = hit[1], suf = { pos_uses: '_hp', senses: '_hs', forms: '_hf' }[blk] + (+i + 1);
+    root.querySelectorAll('button[onclick^="vplay("]').forEach(b => {
+      const oc = b.getAttribute('onclick') || '', m = /^vplay\('([^']*)',[^,]*,\s*'([^']*)'/.exec(oc);
+      if (!m || !DN_WORD_SUF.test(m[2]) || dnNorm(b.dataset.w) !== dnNorm(c.word)) return; // 只改「念單字本身」的按鈕，例句不動
+      b.setAttribute('onclick', `vplay('${m[1]}', this.dataset.t, '${suf}', this.dataset.w)`);
+      b.dataset.t = src.text || c.word; b.dataset.w = h.say; b.dataset.ipa = h.ipa; b.dataset.het = '1';
+      b.dataset.pos = h.pos; b.dataset.zh = c.zh || h.zh;
+      const mic = b.nextElementSibling;
+      if (mic && mic.classList.contains('pr-mic')) { mic.dataset.pt = h.say; try { prRefreshBadges(); } catch (e) {} }
+    });
+  });
+}
+
 function htPatch() {
   const root = document.getElementById('detail-text');
   if (typeof cur === 'undefined' || cur.view !== 'detail' || !root) return;
   let D = null; try { D = dnDetailData(); } catch (e) {}
   if (!D || !D.e) return;
-  const het = htHet(D.e); if (!het.size) return;
+  htPatchCf(root, D);
+  const het = htHet(D.e);
   root.querySelectorAll('button[onclick^="vplay("]').forEach(b => {
     const oc = b.getAttribute('onclick') || '', m = /'(_pw|_sw|_f)(\d+)'/.exec(oc); // _f＝屈折變化的字（_fx 是例句，不會被比對到）
     if (m) { // 詞性／多義／屈折形的單字 🔊 → 專屬念法
@@ -60,7 +81,7 @@ function htPatch() {
     const miss = !!(typeof VA !== 'undefined' && VA.files && !VA.files.has(dnSlug(b.dataset.t) + m[1] + '.mp3'));
     if (miss) b.dataset.nomp3 = '1'; else delete b.dataset.nomp3;
   });
-  if (!root.querySelector('#ht-het')) { // 標題下方：各念法一覽
+  if (het.size && !root.querySelector('#ht-het')) { // 標題下方：各念法一覽
     const h2 = root.querySelector('header h2'); if (!h2) return;
     const seen = new Set(), pairs = [];
     het.forEach(h => { const k = h.pos + '|' + htIpaN(h.ipa); if (!seen.has(k)) { seen.add(k); pairs.push(h); } });

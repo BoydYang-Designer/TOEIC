@@ -77,6 +77,7 @@ import json
 import os
 import queue
 import re
+import time
 import shutil
 import subprocess
 import sys
@@ -148,6 +149,14 @@ def audio_slots(v):
         t = o.get('en') if isinstance(o, dict) else None
         if isinstance(t, str) and t.strip():
             out['_se%d' % k] = t.strip()
+    for k, o in enumerate(v.get('collocations') or [], 1):   # 搭配片語本身：_cp{k}
+        t = o.get('phrase') if isinstance(o, dict) else None
+        if isinstance(t, str) and t.strip():
+            out['_cp%d' % k] = t.strip()
+    for k, o in enumerate(v.get('pos_uses') or [], 1):   # 每個詞性的英文解說：_pe{k}
+        t = o.get('en') if isinstance(o, dict) else None
+        if isinstance(t, str) and t.strip():
+            out['_pe%d' % k] = t.strip()
     for k, o in enumerate(v.get('paraphrase') or [], 1):
         t = o.get('en') if isinstance(o, dict) else (o if isinstance(o, str) else None)
         if isinstance(t, str) and t.strip():
@@ -1268,8 +1277,8 @@ class Daily(Profile):
                 if blk:
                     out += ['', '【詳解補丁 %s：例句音檔】' % lab] + blk
                     if stale_all:
-                        out += ['  ⚠ 上面標 ✖ 的 mp3 內容和新句子不符。合併後請先刪掉這些檔（或用網頁 🔧 音檔修復），再執行自動語音重錄；',
-                                '    不刪的話，網頁會照舊檔播出舊句子，且不會有錯誤訊息。若不是你要的改動，請取消合併，要 AI 把新增項目接在陣列最後面。']
+                        out += ['  ⚠ 上面標 ✖ 的 mp3 內容和新句子不符。改了句子的檔合併後會自動標記重錄，請接著執行自動語音；',
+                                '    重錄前網頁仍會播舊句子；「新版已沒有這一筆」的孤兒檔不會標記。若不是你要的改動，請取消合併，要 AI 把新增項目接在陣列最後面。']
             elif self.is_text_patch(e) and self.norm_passage(e['passage']) == old.get('passage'):
                 out += ['', '【文稿補丁 %s】' % lab, '  • 文稿本身沒變，只換簡報句型（%d → %d 句）；timing 與 mp3 都不動。' % (
                     len(old.get('presentation_phrases') or []), len(e.get('presentation_phrases') or []))]
@@ -5014,6 +5023,65 @@ LAST_MERGE_NOTES = []
 LAST_MERGE_INFO = []
 
 
+# ---------- 合併後自動標記重錄（auto-speech.py 會讀 audio-redo*.json）----------
+MERGE_REDO_NAME = 'audio-redo-merge.json'
+
+
+def _redo_text_key(t):   # 和 auto-speech.py 的 text_key 一致
+    return re.sub(r"[^a-z0-9$%\u00c0-\u024f\u4e00-\u9fff]+", " ", str(t or "").lower()).strip()
+
+
+def mark_redo_after_merge(P, main_path, old_by_key, out):
+    """比對合併前後：句子改了、而且 mp3 已經存在 → 寫進重錄清單。失敗只提醒，不影響合併。"""
+    try:
+        if not hasattr(P, 'xkey'):
+            return
+        root = os.path.dirname(os.path.abspath(main_path))
+        try:
+            with open(os.path.join(root, 'voices-log.json'), encoding='utf-8-sig') as f:
+                log = json.load(f).get('files') or {}
+        except (OSError, ValueError, AttributeError):
+            log = {}
+        found = []
+        for item in out:
+            old = old_by_key.get(P.key(item)) if isinstance(item, dict) else None
+            if not old:
+                continue
+            olds = {P.xkey(o): o for o in (old.get('extra_vocab') or []) if isinstance(o, dict)}
+            for nv in item.get('extra_vocab') or []:
+                ov = olds.get(P.xkey(nv)) if isinstance(nv, dict) else None
+                if not ov:
+                    continue
+                a, b = audio_slots(ov), audio_slots(nv)
+                base = _slot_slug(ov.get('text') or nv.get('text'))
+                for slot in a:
+                    if slot not in b or _redo_text_key(a[slot]) == _redo_text_key(b[slot]):
+                        continue   # 被刪掉的位置不標：否則會照舊文字重錄出孤兒檔
+                    rel = 'audio/daily/vocab/%s_%s.mp3' % (base, slot.lstrip('_'))
+                    said = (log.get(rel) or {}).get('text')
+                    if os.path.isfile(os.path.join(root, rel)) and not (said and _redo_text_key(said) == _redo_text_key(b[slot])):
+                        found.append(rel)
+        if not found:
+            return
+        path = os.path.join(root, MERGE_REDO_NAME)
+        files = {}
+        if os.path.isfile(path):
+            with open(path, encoding='utf-8-sig') as f:
+                files = json.load(f).get('files') or {}
+        now = int(time.time() * 1000)
+        found = sorted(set(found))
+        files.update({rel: now for rel in found})
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump({'files': files}, f, ensure_ascii=False, indent=1)
+        LAST_MERGE_INFO.append('🚩 已標記 %d 個音檔重錄（%s）。下一步：auto-speech.py 視窗按「重錄已標記」，或執行 python auto-speech.py --marked。'
+                               % (len(found), MERGE_REDO_NAME))
+        LAST_MERGE_INFO.extend('   • ' + os.path.basename(r) for r in found[:15])
+        if len(found) > 15:
+            LAST_MERGE_INFO.append('   …其餘略')
+    except Exception as ex:
+        LAST_MERGE_INFO.append('⚠ 自動標記重錄失敗（合併本身已完成）：%s' % ex)
+
+
 def apply_merge(P, main_path, data, items, keep):
     """備份 → 合併 → 排序 → 寫回主檔。回傳備份檔路徑。"""
     bak = backup_main(main_path, P.backup_prefix)
@@ -5040,6 +5108,7 @@ def apply_merge(P, main_path, data, items, keep):
         P.abort_write(state)
         raise
     P.after_write(state)   # 主檔寫成功之後，才移走舊音檔、更新 trash-index.json
+    mark_redo_after_merge(P, main_path, old_by_key, out)
     return bak
 
 
