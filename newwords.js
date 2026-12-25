@@ -391,7 +391,7 @@ function nwDel(id) {
   NW = nwList().filter(q => q.id !== id); nwSave(); dnClose(); render();
 }
 function nwRemoveDone() {
-  const done = nwList().filter(n => { const s = nwStatus(n).st; return s === 'removable' || s === 'updated'; });
+  const done = nwList().filter(n => { const s = nwStatus(n).st; return !n.bk && (s === 'removable' || s === 'updated'); });
   if (!done.length) { dnToast('沒有可移除的'); return; }
   if (!confirm(`移除 ${done.length} 個已完成的新單字？`)) return;
   const ids = new Set(done.map(n => n.id)); NW = nwList().filter(n => !ids.has(n.id)); nwSave(); render();

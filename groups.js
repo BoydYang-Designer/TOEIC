@@ -213,40 +213,44 @@ const cfOwnText = e => String((e && (e.at || e.text)) || '').trim(); // 詳解�
 const cfPending = e => { const k = dnKey(cfOwnText(e)); return nwList().filter(n => n.cf && dnKey(n.text) === k && !nwIsDone(n)); };
 const cfCan = e => !!e && (e.type === 'word' || e.type === 'phrase');
 function cfTitle(e) {
-  return cfCan(e) ? `易混淆 <button onclick="cfOpen()" class="normal-case tracking-normal align-middle ml-1 w-6 h-6 inline-flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 text-sm leading-none cursor-pointer" aria-label="新增易混淆字" title="新增易混淆字">＋</button>` : '易混淆';
+  return cfCan(e) ? `比較字詞 <button onclick="cfOpen()" class="normal-case tracking-normal align-middle ml-1 w-6 h-6 inline-flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 text-sm leading-none cursor-pointer" aria-label="新增比較字詞" title="新增比較字詞">＋</button>` : '比較字詞';
 }
 function cfEmpty(e) { // 放在易混淆清單前面：沒有任何易混淆字時的說明、以及「已加入、等 AI 補」的提示
   if (!cfCan(e)) return '';
-  const pend = cfPending(e), has = dnArr(e.confusable).length;
-  const ws = pend.map(n => (n.cfw || []).join('、') + (n.cfai ? ((n.cfw || []).length ? '＋' : '') + 'AI 依 5 類尋找' : '')).filter(Boolean);
-  return (has ? '' : '<p class="text-xs text-slate-500">還沒有易混淆字。按上面的「＋」可以加。</p>')
+  const pend = cfPending(e), has = dnArr(e.confusable).length + dnArr(e.similar).length + dnArr(e.family).length;
+  const ws = pend.map(n => (n.cfw || []).join('、') + (n.cfai ? ((n.cfw || []).length ? '＋' : '') + 'AI 依分類尋找' : '')).filter(Boolean);
+  return (has ? '' : '<p class="text-xs text-slate-500">還沒有可比較的字。按上面的「＋」可以加。</p>')
     + (pend.length ? `<p class="text-xs text-amber-700 dark:text-amber-300 mb-2">⏳ 待 AI 補充：${esc(ws.join('、') || '（已加入）')}　<button onclick="dnNav('nw');nwTab('todo')" class="underline cursor-pointer">到 🆕 新單字 → 待補充詳解複製提示詞</button></p>` : '');
 }
-function cfOpen() {
+function cfOpen(kind) { // kind＝從哪一個分類區按的 ＋ → 先勾好那一類
   const D = typeof dnDetailData === 'function' ? dnDetailData() : null; if (!D || !cfCan(D.e)) return;
-  dnModal(`<div class="${card} w-full max-w-lg p-4 md:p-5"><div class="flex items-center justify-between mb-3"><h2 class="font-bold">＋ 新增易混淆字</h2><button onclick="dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
-    <p class="text-xs text-slate-500 mb-1">加在這個字的易混淆裡</p><p class="text-lg font-bold mb-3 break-words">${esc(cfOwnText(D.e))}</p>
-    <label class="block text-xs text-slate-500 mb-1">要加入的易混淆字（英文；一次加多個用逗號隔開；想讓 AI 自己找可以留空）</label><input id="cf-w" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="例如 claim, applaud" class="${dnInp} mb-3" onkeydown="if(event.key==='Enter'){event.preventDefault();cfSave()}">
-    <p class="text-xs text-slate-500 mb-1">這些字和它的關係（選填，可複選；不確定就不勾，讓 AI 判斷。按「🤖 請 AI 找易混淆字」時，勾哪幾類就只找那幾類，都不勾＝5 類全找）</p>
+  dnModal(`<div class="${card} w-full max-w-lg p-4 md:p-5"><div class="flex items-center justify-between mb-3"><h2 class="font-bold">＋ 新增比較字詞</h2><button onclick="dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
+    <p class="text-xs text-slate-500 mb-1">加在這個字的比較字詞裡</p><p class="text-lg font-bold mb-3 break-words">${esc(cfOwnText(D.e))}</p>
+    <label class="block text-xs text-slate-500 mb-1">要加入的字（英文；一次加多個用逗號隔開；想讓 AI 自己找可以留空）</label><input id="cf-w" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="例如 claim, applaud" class="${dnInp} mb-3" onkeydown="if(event.key==='Enter'){event.preventDefault();cfSave()}">
+    <p class="text-xs text-slate-500 mb-1">這些字和它的關係（選填，可複選；不確定就不勾，讓 AI 判斷。按「🤖 請 AI 找易混淆字」時，勾哪幾類就只找那幾類，都不勾＝找相關字以外的 6 類）</p>
     <div class="flex flex-wrap gap-x-4 gap-y-1 mb-3 text-sm">${Object.keys(DN_KIND).map(k => `<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-cfk="${k}" class="w-4 h-4">${DN_KIND[k]}</label>`).join('')}</div>
     <label class="block text-xs text-slate-500 mb-1">備註（選填，例如想特別釐清哪裡）</label><textarea id="cf-n" rows="3" class="${dnInp} mb-3"></textarea>
-    <p class="text-xs text-slate-500 leading-relaxed mb-4">按「加入」或「🤖 請 AI 找」後，到「🆕 新單字 → 待補充詳解」複製 AI 提示詞，AI 回傳存成 <code>w{週}d{天}_extra.json</code>，再用 json_merge.py 合併。AI 會從這 5 類去想，沒有合適的字就不會硬加。</p>
-    <div class="flex flex-wrap justify-end gap-2"><button onclick="cfSave(1)" class="${btn} ${dnLine}" title="不用輸入字，請 AI 依勾選的類別（沒勾＝5 類全找）找；沒有就不加">🤖 請 AI 找易混淆字</button><button onclick="cfSave()" class="${btn} ${dnPri}">加入</button></div></div>`);
+    <p class="text-xs text-slate-500 leading-relaxed mb-4">按「加入」或「🤖 請 AI 找」後，到「🆕 新單字 → 待補充詳解」複製 AI 提示詞，AI 回傳存成 <code>w{週}d{天}_extra.json</code>，再用 json_merge.py 合併。AI 會照分類去想，沒有合適的字就不會硬加。</p>
+    <div class="flex flex-wrap justify-end gap-2"><button onclick="cfSave(1)" class="${btn} ${dnLine}" title="不用輸入字，請 AI 依勾選的類別（沒勾＝相關字以外的 6 類）找；沒有就不加">🤖 請 AI 找易混淆字</button><button onclick="cfSave()" class="${btn} ${dnPri}">加入</button></div></div>`);
+  const box = kind && document.querySelector(`[data-cfk="${kind}"]`); if (box) box.checked = true;
   setTimeout(() => { const el = document.getElementById('cf-w'); if (el) el.focus(); }, 50);
 }
+const CF_RELATED = '相關字（related）是例外：只要是同一主題、語意相關的字就可以放進 confusable，kind 填 related，不必容易搞混。';
 function cfNote(own, ws, remark, kinds) {
   return `請在「${own}」的易混淆（confusable）新增：${ws.map(w => `「${w}」`).join('、')}。` +
     `每個字先確認它是否真的容易和「${own}」搞混（拼法、發音或意思相近）：是的話，各加一筆 { word, ipa, diff, example }，ipa 是 word 的美式音標（含斜線，如 /rɪˈsiːt/；word 若是片語就不用 ipa），diff 一句話說明和「${own}」的差異，example（en + zh）8–15 字、必須真的用到該易混淆字、並讓人看得出差異；差異在詞性或文法用法時才加 usage。` +
     `每一筆都要加 kind（分類，陣列，值見提示詞的 kind 說明）。` + (kinds.length ? `我認為它們和「${own}」的關係是：${kinds.map(k => DN_KIND[k] + '（' + k + '）').join('、')}，請確認；不對就照你的判斷。` : '') +
+    (kinds.includes('related') ? CF_RELATED : '') +
     `若它其實是「意思相近、可互換」的說法，改放近義片語（similar）並說明；若不適合放進任何一欄，就不要硬加。原有的易混淆項目一律保留。` +
     (remark ? `我的說明：${remark}` : '');
 }
 function cfNoteAI(own, ws, remark, kinds) { // 請 AI 依 5 類（或我勾選的幾類）自己找；沒有合適的就不要加
-  const use = kinds.length ? kinds : Object.keys(DN_KIND);
+  const use = kinds.length ? kinds : Object.keys(DN_KIND).filter(k => k !== 'related'); // 相關字範圍很寬，有勾才找
   return `請替「${own}」找出容易混淆的字，放進易混淆（confusable）。` +
     (ws.length ? `我先指定：${ws.map(w => `「${w}」`).join('、')}（照一般規則確認後加入）。` : '') +
     `請依這幾類逐一思考：${use.map(k => DN_KIND[k] + '（' + k + '）').join('、')}。` +
-    `每一類都要實際比對，不要只憑印象：sound（音似）請拿雙方的音標（IPA）比，開頭或結尾音節相同、重音位置相同、音節數相近都算音似；spell（形似）看字形；meaning（義近）看語氣、用法或搭配；root（同字根）看字根；zhsame（中文同義）看中文翻譯。` +
+    `每一類都要實際比對，不要只憑印象：sound（音似）請拿雙方的音標（IPA）比，開頭或結尾音節相同、重音位置相同、音節數相近都算音似；spell（形似）看字形；meaning（義近）看語氣、用法或搭配；root（同字根）看字根；zhsame（中文同義）看中文翻譯；antonym（反義）看意思是否相反。` +
+    (use.includes('related') ? CF_RELATED : '') +
     `只要有明顯相似、而且是多益程度的常見字就列入，不必等到考試真的考過；只有完全看不出相似、或太冷僻的字才跳過，不要為了湊數硬加。都沒有就不要新增任何項目，nw_done 的 result 填 covered。` +
     `要加的字，每個各加一筆 { word, ipa, diff, kind, example }：ipa 是 word 的美式音標（含斜線；word 若是片語就不用 ipa），diff 一句話說明和「${own}」的差異，kind 填它屬於哪幾類（陣列），example（en + zh）8–15 字、必須真的用到該字、並讓人看得出差異；差異在詞性或文法用法時才加 usage。` +
     `若它其實是意思相近、可互換的說法，改放近義片語（similar）。原有的易混淆項目一律保留，不要重複。` +
@@ -269,7 +273,7 @@ function cfSave(ai) { // ai＝1：請 AI 依 5 類自己找（可以不輸入字
   const now = Date.now();
   nwList().push({ id: dnId('n'), text: own, type: /\s/.test(own) ? 'phrase' : 'word', note, cf: 1, cfw: ws, ...(ai ? { cfai: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); dnClose();
-  dnToast((ai ? '已請 AI 依 ' + (kinds.length ? kinds.map(k => DN_KIND[k]).join('、') : '5 ') + '類尋找' + (ws.length ? '，並加入：' + ws.join('、') : '') : '已加入：' + ws.join('、')) + (skip.length ? '（略過 ' + skip.join('、') + '）' : '') + '。到「🆕 新單字 → 待補充詳解」複製提示詞');
+  dnToast((ai ? '已請 AI 依 ' + (kinds.length ? kinds.map(k => DN_KIND[k]).join('、') : '6 ') + '類尋找' + (ws.length ? '，並加入：' + ws.join('、') : '') : '已加入：' + ws.join('、')) + (skip.length ? '（略過 ' + skip.join('、') + '）' : '') + '。到「🆕 新單字 → 待補充詳解」複製提示詞');
   render();
 }
 
@@ -291,7 +295,7 @@ const SP_BLK = [
   { k: 'derived', t: ['word'], lab: '同字族 derived', has: spArr('derived'), ins: 'derived（衍生字）：每筆含 w、ipa、pos、zh、link（記憶連結）；沒有常見衍生字就輸出 []' },
   { k: 'collocations', t: ['word'], lab: '常用搭配 collocations', has: spArr('collocations'), ins: 'collocations（常用搭配）：2–5 個，每個都要有 phrase、zh 與自己的 example；搭配若只是單字（沒有空格）要加 ipa（美式音標）' },
   { k: 'examples', t: ['word', 'phrase', 'sentence'], lab: '例句 examples', has: spArr('examples'), ins: 'examples（例句）：每句 8–15 字、商務情境，加 tag 標示情境；不要與原有例句重複' },
-  { k: 'confusable', t: ['word', 'phrase'], lab: '易混淆 confusable', has: spArr('confusable'), ins: 'confusable（易混淆）：依 spell／sound／meaning／root／zhsame 5 類逐一比對，每筆含 word（片語用 phrase；是單字時要有 ipa，美式音標）、diff、kind、example；沒有合適的字就不加，不要硬湊' },
+  { k: 'confusable', t: ['word', 'phrase'], lab: '易混淆 confusable', has: spArr('confusable'), ins: 'confusable（易混淆）：依 spell／sound／meaning／root／zhsame／antonym 6 類逐一比對（已標 related 相關字的原樣保留），每筆含 word（片語用 phrase；是單字時要有 ipa，美式音標）、diff、kind、example；沒有合適的字就不加，不要硬湊' },
   { k: 'similar', t: ['word', 'phrase'], lab: '近義片語 similar', has: spArr('similar'), ins: 'similar（近義片語）：每筆含 phrase（單字用 word；是單字時要有 ipa，美式音標）、diff、example；真的沒有就不加' },
   { k: 'family', t: ['word'], lab: '相關字 family', has: spArr('family'), ins: 'family（相關字）：最多 4 個，每個含 w、ipa、pos、zh、example' },
   { k: 'chunks', t: ['sentence'], lab: '意群斷句 chunks', has: spArr('chunks'), ins: 'chunks（意群斷句）：3–8 個意群，每筆 en＋zh；所有 en 依序接起來必須剛好等於整句' },

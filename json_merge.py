@@ -190,7 +190,7 @@ CEFR_VALUES = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
 PROPER_PK = ('place', 'person', 'company', 'other')   # 專有名詞（proper: true）的子類別：地名／人名／公司品牌機構／其他
 PROPER_NOT_USED = ('forms', 'derived', 'family', 'pos_uses', 'senses', 'confusable', 'similar', 'lemma')   # 專有名詞不需要的欄位（有內容會提醒）
 LV_BLOCKS = {'derived': ('w',), 'family': ('w',), 'confusable': ('word', 'phrase'), 'similar': ('phrase', 'word'), 'collocations': ('phrase', 'p')}
-CF_KINDS = ('spell', 'sound', 'meaning', 'root', 'zhsame', 'antonym')
+CF_KINDS = ('spell', 'sound', 'meaning', 'root', 'zhsame', 'antonym', 'related')
 
 
 def is_add_entry(v):
@@ -360,6 +360,7 @@ EX_BLOCKS = {   # block → (清單欄位, 用什麼比對是哪一筆, mp3 後�
     'collocations': ('collocations', 'phrase', 'c'),
     'forms': ('forms', 'w', 'fx'),
     'family': ('family', 'w', 'mx'),
+    'confusable': ('confusable', 'phrase', 'cf'),
     'similar': ('similar', 'phrase', 'sx'),
     'derived': ('derived', 'w', 'dx'),   # 同字族（Word Family）每個字的例句
 }
@@ -1637,12 +1638,6 @@ class Daily(Profile):
                         wa.append('「%s」沒有 %s（%s；只有一種請寫 []）' % (t, fk, lab))
                     elif any(not (isinstance(f, dict) and f.get('pos') and f.get('zh') and isinstance(f.get('example'), dict) and str(f['example'].get('en') or '').strip()) for f in pv):
                         wa.append('「%s」%s 有項目缺 pos／zh／例句（example.en）' % (t, fk))
-            if v['type'] == 'phrase' and not v.get('proper'):   # 片語也要做多義（一片語多義）
-                pv = v.get('senses')
-                if not isinstance(pv, list):
-                    wa.append('「%s」沒有 senses（多義；只有一個意思請寫 []）' % t)
-                elif any(not (isinstance(f, dict) and f.get('pos') and f.get('zh') and isinstance(f.get('example'), dict) and str(f['example'].get('en') or '').strip()) for f in pv):
-                    wa.append('「%s」senses 有項目缺 pos／zh／例句（example.en）' % t)
             gn = v.get('grammar_note')
             if gn is not None and not (isinstance(gn, str) and gn.strip()):
                 er.append('「%s」grammar_note 必須是非空字串（沒有就省略此欄位）' % t)

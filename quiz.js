@@ -440,8 +440,8 @@ function qzVocab(x) {
       const m = qzFind(ce, cw); if (!m) return; const up = m.from === 0;
       /* 義近（kind 含 meaning）的易混淆字：句子裡放本字也通順（例：corrected／revised、reward points／voucher），「選本字還是它」會有兩個答案 → 不出這種克漏字。
          例句裡本來就有本字的（如 review 的例句寫了 revise）不受影響；真的要出，在該筆易混淆加 "cloze": true。（詳解頁、其他題型照舊） */
-      if (qzArr(c.kind).includes('meaning') && c.cloze !== true && !qzFind(ce, T)) return;
-      const near = qzArr(e.confusable).filter(o => o && qzArr(o.kind).includes('meaning')).map(o => o.word || o.phrase).filter(Boolean); // kind＝meaning（義近，如 review／version）放進句子也通順 → 不當干擾選項
+      if (qzArr(c.kind).some(k => k === 'meaning' || k === 'related') && c.cloze !== true && !qzFind(ce, T)) return;
+      const near = qzArr(e.confusable).filter(o => o && qzArr(o.kind).some(k => k === 'meaning' || k === 'related')).map(o => o.word || o.phrase).filter(Boolean); // kind＝meaning（義近，如 review／version）放進句子也通順 → 不當干擾選項
       const ds = [T].concat(conf.filter(o => o !== cw && !near.includes(o)), qzDistract(x, cw, pos, /\s/.test(cw) ? 'phrase' : 'word', 3, [], sim.concat(fam, near)));
       add({ key: id('cf|' + qzKey(cw)), w: wk, kind: '易混淆', sentAu: { kind: 'vplay', text: T, suf: '_cf' + (ci + 1), fb: ce }, stem: qzStemCloze(qzBlankAt(ce, m.from, m.to), ''), ans: up ? qzCap(m.s) : m.s, ds: up ? ds.map(qzCap) : ds, optAu: true, why: `<p>${esc(ce)}</p><p class="text-slate-500">${esc(c.example.zh || '')}</p><p class="mt-1"><b>${esc(cw)}</b> vs <b>${esc(T)}</b>：${esc(c.diff || '')}</p>${c.usage ? `<p class="text-slate-500">${esc(c.usage)}</p>` : ''}` });
     });
@@ -868,13 +868,14 @@ function qzRunFc(q, X) {
       const mark = done ? (right && on ? ' ✓' : right ? '（漏選）' : on ? ' ✗' : '') : (on ? ' ☑' : '');
       return `<button ${done ? 'disabled' : `onclick="qzFcPick(${i},'${k}')"`} class="rounded-lg border px-3 py-2 text-sm ${c}">${k}${mark}</button>`;
     }).join('');
-    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-0"><span class="shrink-0 max-w-full whitespace-nowrap font-bold" style="min-width:8rem;line-height:1.5;font-size:${qzFcFs(f.w)}rem">${esc(f.w)}</span><div class="flex flex-wrap gap-2">${btns}</div></div>`;
+    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-0"><span class="shrink-0 max-w-full whitespace-nowrap font-bold" style="min-width:8rem;line-height:1.5;font-size:${qzFcFs(f.w)}rem"><button class="fc-play" onclick="qzFcSay(${i})" aria-label="播放 ${esc(f.w)}" title="播放">🔊</button>${esc(f.w)}</span><div class="flex flex-wrap gap-2">${btns}</div></div>`;
   }).join('');
   const full = X.pick.every(p => p.length);
   return `${q.stem}<div class="mt-3">${rows}</div>
     ${done ? '' : `<button onclick="qzFcCheck()" ${full ? '' : 'disabled'} class="${btn} ${dnPri} w-full mt-4 disabled:opacity-40">檢查答案（${X.pick.filter(p => p.length).length} / ${q.fw.length} 個字已選）</button>`}
     ${done ? qzXFoot(q, X.res) : ''}`;
 }
+function qzFcSay(i) { const q = QZ.qs[QZ.i], f = q && q.fw && q.fw[i]; if (f) vplay('', f.w, '', f.w); } // 字族分類：逐字播放（共用發音庫，沒有 mp3 用機器發音）
 function qzFcPick(i, k) { const q = QZ.qs[QZ.i], X = QZ.X; if (!X || X.q !== q || X.done) return; const p = X.pick[i], j = p.indexOf(k); if (j >= 0) p.splice(j, 1); else p.push(k); qzRun(); }
 function qzFcCheck() {
   const q = QZ.qs[QZ.i], X = QZ.X; if (!X || X.q !== q || X.done || !X.pick.every(p => p.length)) return;
@@ -1225,7 +1226,7 @@ const QZ_FIELDS = {
     text: '同義改寫題的題幹', type: '分類', zh: '解析', paraphrase: '同義改寫（需 ≥1 筆）', note: '可選：由 AI 補寫成題目（src＝note）', chunks: '句型類：由 AI 補寫成題目（src＝sentence）', structure: '句型類（同 chunks）', grammar: '句型類（同 chunks）', pattern: '句型類（同 chunks）', examples: '✗', key_words: '句型類（同 chunks）'
   }
 };
-const QZ_CONF_KINDS = ['spell', 'sound', 'meaning', 'root', 'zhsame', 'antonym'];
+const QZ_CONF_KINDS = ['spell', 'sound', 'meaning', 'root', 'zhsame', 'antonym', 'related'];
 function qzAudit() { // 掃 DATA 的 extra_vocab（不含單字庫）；回傳結果物件，並在 console 印出
   const R = { unknownTypes: {}, unknownFields: {}, unknownKinds: {}, unusedFields: {}, extras: 0 }, inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
   (typeof DATA !== 'undefined' ? DATA : []).forEach(x => {
@@ -2076,7 +2077,7 @@ const wqSeg = (s, h) => `<div class="${h || 'h-2'} rounded-full bg-slate-100 dar
 const wqTile = (big, nm, sub, cls) => `<div class="rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 text-center"><div class="text-[0.6875rem] text-slate-500">${nm}</div><div class="text-xl font-bold ${cls || 'text-indigo-600 dark:text-indigo-400'}">${big}</div><div class="text-[0.6875rem] text-slate-500">${sub}</div></div>`;
 function wqCardHtml(x, e) {
   const wk = wqKey(e), s = wqStats(x, wk), P = s.pool; if (P.total < WQ.min) return ''; // 三種來源合計不到 3 題才不顯示（目前來源題數不足時，仍顯示卡片說明原因）
-  if (s.n < 1) return `<details id="wq-card" data-wq="${esc(wk)}|0|0|0" class="${card} p-4 md:p-5 mb-3" ${WQ.card ? 'open' : ''} ontoggle="WQ.card=this.open"><summary class="cursor-pointer select-none flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold">🧪 單字小測驗</span><span class="text-xs text-amber-700 dark:text-amber-400">目前題庫來源沒有可考的題</span><span class="text-xs text-indigo-600 dark:text-indigo-400 ml-auto">點開看詳情</span></summary><div class="mt-3">${wqSrcHtml(P)}</div></details>`;
+  if (s.n < 1) return `<details id="wq-card" data-wq="${esc(wk)}|0|0|0" class="${card} p-4 md:p-5 mb-3" ${WQ.card ? 'open' : ''} ontoggle="WQ.card=this.open"><summary class="wq-sum"><span class="wq-ico" aria-hidden="true">🧪</span><span class="wq-main"><span class="wq-t">單字小測驗</span><span class="wq-s">目前題庫來源沒有可考的題</span></span><span class="wq-chev" aria-hidden="true">⌄</span></summary><div class="mt-3">${wqSrcHtml(P)}</div></details>`;
   const can = s.n >= WQ.min, k = Math.min(WQ.n, s.n), weak = s.never + s.wrong;
   const tile = wqTile;
   const tiles = `<div class="grid grid-cols-3 gap-2 mt-3">${tile(s.tried ? s.pct + '%' : '—', '掌握度', s.tried ? `考過的題最近答對 ${s.right}/${s.tried}` : '還沒考過', s.pass ? 'text-emerald-600 dark:text-emerald-400' : '')}${tile(`${s.tried}<span class="text-sm font-normal text-slate-400"> / ${s.n}</span>`, '已考題數', `還有 ${s.never} 題沒考`)}${tile(s.att ? s.acc + '%' : '—', '累計答對率', s.att ? `作答 ${s.att} 次・最近 ${wqDate(s.lastT)}` : '尚無作答')}</div>`;
@@ -2092,7 +2093,7 @@ function wqCardHtml(x, e) {
     <p class="text-xs font-bold text-slate-400 mt-4 mb-2">題目明細（答錯 → 未考 → 答對）</p><div class="flex flex-wrap gap-1.5 mb-2">${chip('all', '全部', s.n)}${chip('never', '⬜ 未考', s.never)}${chip('wrong', '❌ 答錯', s.wrong)}${chip('right', '✅ 答對', s.right)}</div>
     <ul>${rowsH || '<li class="text-sm text-slate-500 py-2">這個分類沒有題目。</li>'}</ul>${list.length > WQ.lim ? `<button onclick="wqMore()" class="${dnSm} mt-2">再顯示 15 題（還有 ${list.length - WQ.lim} 題）</button>` : ''}
     <p class="text-[0.6875rem] text-slate-400 mt-3">這些紀錄和「綜合測驗 → 📊 測驗紀錄」是同一份；在那邊考過的題這裡也會算。</p></details>`;
-  const sum = `<summary class="cursor-pointer select-none flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-bold">🧪 單字小測驗</span>${s.pass ? '<span class="text-emerald-600 dark:text-emerald-400 text-sm font-semibold">✓ 已掌握</span>' : ''}<span class="${dnChip}">${P.mode === 'ai' ? 'AI＋深入詳解題' : '電腦題'}</span><span class="text-xs text-slate-500">${s.tried ? `掌握度 ${s.pct}%・已考 ${s.tried}/${s.n} 題` : `共 ${s.n} 題・還沒考過`}</span><span class="text-xs text-indigo-600 dark:text-indigo-400 ml-auto">點開看詳情</span></summary>`;
+  const sum = `<summary class="wq-sum"><span class="wq-ico" aria-hidden="true">🧪</span><span class="wq-main"><span class="wq-t">單字小測驗${s.pass ? ' <small>✓ 已掌握</small>' : ''}</span><span class="wq-s">${P.mode === 'ai' ? 'AI＋深入詳解題' : '電腦題'}・${s.tried ? `掌握度 ${s.pct}%・已考 ${s.tried}/${s.n} 題` : '還沒考過'}</span></span><span class="wq-count">${s.n}</span><span class="wq-chev" aria-hidden="true">⌄</span></summary>`;
   return `<details id="wq-card" data-wq="${esc(wk)}|${s.tried}|${s.right}|${s.n}" class="${card} p-4 md:p-5 mb-3" ${WQ.card ? 'open' : ''} ontoggle="WQ.card=this.open">${sum}<div class="mt-3">
     <div class="flex flex-wrap gap-2"><button onclick="wqStart()" ${can ? '' : 'disabled'} class="${btn} ${dnPri} ${can ? '' : 'opacity-50 cursor-not-allowed'}">${s.tried ? '再測一次' : '開始測驗'}（${k} 題）</button>${s.tried && weak ? `<button onclick="wqStart(1)" class="${btn} ${dnLine}">🎯 只考弱點</button>` : ''}${!qzNoMic() && P.qs.some(q => qzIsSpeak(q)) ? `<button onclick="wqStartSpeak()" class="${btn} ${dnLine}">🎤 只練口說</button>` : ''}</div>
     ${wqVoiceHtml()}${wqSrcHtml(P)}${can ? '' : `<p class="text-xs text-amber-700 dark:text-amber-400 mt-2">這個來源只有 ${s.n} 題（至少 ${WQ.min} 題才能開始測驗）。</p>`}${tiles}${bar}${wqKindHtml(kinds)}${detail}</div></details>`;

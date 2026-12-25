@@ -472,7 +472,7 @@ function setNavWeek(w) {
   if ((cur.view === 'day' || cur.view === 'mitem') && w != cur.w && find(w, cur.d)) { (cur.view === 'mitem' ? openItem : go)(w, cur.d); return; }
   cur.nw = w; cur.view === 'home' ? render() : renderSide();
 }
-function openBook() { cur.view = 'book'; push(); render(); window.scrollTo({ top: 0 }); }
+function openBook() { BKOPEN = true; renderBook(); } // 便利貼視窗：疊在目前頁面上，不換頁
 
 /* ===== 頁面架構：選單（launch）→ 學習（learn）／維護（maint） =====
    cur.view：launch 選單｜home 手機週次表｜day 內文｜speak 語音練習｜book 生詞本｜bank 入庫總覽
@@ -489,7 +489,8 @@ function backToVocab() { const pg = (VBACK && VBACK.page) || 'vocab.html'; VBACK
 function up() { // 往上一層
   const v = cur.view, m = isMobile();
   if (v === 'launch') return;
-  if (dnUp()) { if (vFrom()) backToVocab(); return; } // 入庫彙整／回報彙整／詳解頁：回到上一層並還原捲動位置（從 vocab.html 進來則直接回總表）
+  const fromBk = v === 'detail' && !!((cur.stk || [])[(cur.stk || []).length - 1] || {}).bk;
+  if (dnUp()) { if (fromBk) { BKOPEN = true; renderBook(); } else if (vFrom()) backToVocab(); return; } // 入庫彙整／回報彙整／詳解頁：回到上一層並還原捲動位置（從 vocab.html 進來則直接回總表）
   if ((v === 'day' || v === 'mitem') && tFrom()) return backToMatrix();
   if (v === 'day' && vFrom()) return backToVocab();
   if (v === 'speak') { cur.view = 'day'; render(); return; }
@@ -1538,7 +1539,7 @@ function renderDay() {
 
 function renderBook() {
   const ks = Object.keys(S.saved);
-  let v = '', q = '', vn = 0; // vn：實際顯示出來的生詞收藏數（入庫已被刪掉的收藏不算）
+  const V = []; let q = '', vn = 0; // vn：實際顯示出來的生詞收藏數（入庫已被刪掉的收藏不算）
   
   ks.forEach(k => {
     const [type, id, ...rest] = k.split(':'), idx = rest.join(':');
@@ -1549,10 +1550,10 @@ function renderBook() {
     if (type === 'm') { // 入庫卡片的收藏（m:文章id:入庫id）：資料取自入庫項目與已寫回的詳解
       const m = typeof dnMarks === 'function' ? dnMarks().find(o => o.id === idx && o.qid === id) : null; if (!m) return;
       const e = typeof dnFindExtraAny === 'function' ? dnFindExtraAny(x, m.text) : null; vn++;
-      v += `<div class="${card} p-4 flex justify-between items-start">
+      V.push([m.text, `<div class="${card} p-4 flex justify-between items-start">
         <div>
           <div class="flex items-center gap-2">
-            <b class="text-base">${esc(m.text)}</b>
+            <button class="bk-word" onclick="bkGo('m','${k}')">${esc(m.text)}</button>
             <span class="text-xs text-slate-400">${e ? esc(e.pos || '') + ' ' + esc(e.ipa || '') : ''}</span>
             <button onclick="vplay('${m.qid}', this.dataset.w, '', this.dataset.w)" data-w="${esc(m.text)}" data-vq="${m.qid}" data-vw="${esc(m.text)}" class="text-sm">🔊</button>
           </div>
@@ -1560,13 +1561,13 @@ function renderBook() {
           ${e && e.en ? `<p class="text-xs text-slate-500 mt-1">${esc(e.en)}</p>` : ''}
         </div>
         ${rm}
-      </div>`;
+      </div>`]);
     } else if (type === 'v') {
       const w = x.vocab[idx]; if (!w) return; vn++;
-      v += `<div class="${card} p-4 flex justify-between items-start">
+      V.push([w.word, `<div class="${card} p-4 flex justify-between items-start">
         <div>
           <div class="flex items-center gap-2">
-            <b class="text-base">${esc(w.word)}</b>
+            <button class="bk-word" onclick="bkGo('v','${k}')">${esc(w.word)}</button>
             <span class="text-xs text-slate-400">${esc(w.pos)} ${esc(w.ipa)}</span>
             <button onclick="vplay('${idOf(x)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(w.word)}" data-vq="${idOf(x)}" data-vi="${idx}" class="text-sm">🔊</button>
           </div>
@@ -1574,7 +1575,7 @@ function renderBook() {
           <p class="text-xs text-slate-500 mt-1">搭配詞：${esc(w.col)}</p>
         </div>
         ${rm}
-      </div>`;
+      </div>`]);
     } else {
       const z = x.questions[idx]; if (!z) return;
       q += `<div class="${card} p-4">
@@ -1589,24 +1590,96 @@ function renderBook() {
     }
   });
 
-  main.innerHTML = `
-    <h2 class="text-xl md:text-2xl font-bold mb-4">生詞本與錯題本</h2>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div>
-        <h3 class="font-bold text-base mb-3 flex items-center gap-2">
-          <span>📖 生詞收藏</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${vn}</span>
-        </h3>
-        <div class="space-y-3">${v || '<p class="text-xs text-slate-400">目前沒有收藏任何生詞。</p>'}</div>
-      </div>
-      <div>
-        <h3 class="font-bold text-base mb-3 flex items-center gap-2">
-          <span>🎯 錯題記錄</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${ks.filter(k=>k.startsWith('q:')).length}</span>
-        </h3>
-        <div class="space-y-3">${q || '<p class="text-xs text-slate-400">目前沒有收藏任何錯題。</p>'}</div>
-      </div>
-    </div>`;
+  // 生詞本裡「打字加入」的新單字（newwords 的項目帶 bk:1）
+  (typeof nwList === 'function' ? nwList().filter(n => n.bk) : []).forEach(n => {
+    const h = typeof nwEntry === 'function' ? nwEntry(n) : null, e = h && h.e; vn++;
+    V.push([n.text, `<div class="${card} p-4 flex justify-between items-start">
+      <div><div class="flex items-center gap-2"><button class="bk-word" onclick="bkGo('n','${n.id}')">${esc(n.text)}</button>
+        <button onclick="vplay('', this.dataset.w, '', this.dataset.w)" data-w="${esc(n.text)}" class="text-sm">🔊</button></div>
+        <p class="text-sm font-medium mt-1">${e && e.zh ? esc(e.zh) : '<span class="text-slate-400">待 AI 補充</span>'}</p></div>
+      <button onclick="nwDel('${n.id}')" class="text-xs text-rose-500 hover:underline">移除</button></div>`]);
+  });
+  V.sort((a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }));
+  const letters = [...new Set(V.map(o => bkLetter(o[0])))].sort();
+  if (BKF.l && !letters.includes(BKF.l)) BKF.l = '';
+  const chip = (l, t) => `<button class="bk-chip" data-l="${l}" onclick="bkPick('${l}')">${t}</button>`;
+
+  let pop = document.getElementById('bk-pop');
+  if (!pop) {
+    pop = document.createElement('div'); pop.id = 'bk-pop';
+    pop.onclick = ev => { if (ev.target === pop) closeBook(); }; // 點視窗外面也可關閉
+    document.body.appendChild(pop);
+  }
+  const top = pop.firstElementChild ? pop.firstElementChild.scrollTop : BKTOP;
+  pop.innerHTML = `<div class="bk-note" role="dialog" aria-label="生詞本與錯題本"><div class="bk-wrap">
+    <div class="flex items-center justify-between gap-3 mb-3">
+      <h2 class="text-xl md:text-2xl font-bold">${BKF.tab === 'w' ? '生詞本' : '錯題本'}</h2>
+      <button class="bk-close" onclick="closeBook()" aria-label="關閉" title="關閉">✕</button>
+    </div>
+    <div class="bk-tabs" role="tablist">
+      <button role="tab" aria-selected="${BKF.tab === 'w'}" onclick="bkTab('w')">📖 生詞本（${vn}）</button>
+      <button role="tab" aria-selected="${BKF.tab === 'q'}" onclick="bkTab('q')">🎯 錯題本（${ks.filter(k=>k.startsWith('q:')).length}）</button>
+    </div>
+    <div ${BKF.tab === 'w' ? '' : 'hidden'}>
+    <input id="bk-q" class="bk-input" value="${esc(BKF.q)}" oninput="BKF.q=this.value;bkFilter()" placeholder="搜尋生詞，或打字加入新單字" autocomplete="off" autocapitalize="off">
+    <div class="bk-chips">${chip('', '全部')}${letters.map(l => chip(l, l)).join('')}</div>
+    <div id="bk-add" hidden><button class="bk-addbtn" onclick="bkAdd()"></button></div>
+        <div class="space-y-3">${V.map(o => o[1].replace('<div ', `<div data-bk="${esc(o[0].toLowerCase())}" data-l="${bkLetter(o[0])}" `)).join('') || '<p class="text-xs text-slate-400">目前沒有收藏任何生詞。</p>'}</div>
+    </div>
+    <div ${BKF.tab === 'q' ? '' : 'hidden'} class="space-y-3">${q || '<p class="text-xs text-slate-400">目前沒有收藏任何錯題。</p>'}</div>
+    </div></div>`;
+  pop.firstElementChild.scrollTop = top;
+  bkFilter();
+}
+
+/* ----- 生詞本：搜尋、A–Z 分類、打字加入 ----- */
+const BKF = { q: '', l: '', tab: 'w' };
+var BKTOP = 0; // 點單字離開視窗前的捲動位置
+function bkTab(t) { BKF.tab = t; renderBook(); document.querySelector('#bk-pop .bk-note').scrollTop = 0; }
+/* 點單字 → 該單字詳解；詳解頁按「返回」回到生詞本（返回堆疊那一筆記 bk:1，up() 看到就重開視窗） */
+function bkGo(type, key) {
+  let open = null;
+  if (type === 'n') {
+    const n = nwList().find(o => o.id === key), h = n && nwEntry(n);
+    if (h) open = () => dnOpenExtra(idOf(h.a), h.e.text || h.e.word);
+  } else {
+    const [, id, ...rest] = key.split(':'), idx = rest.join(':');
+    if (type === 'm') { const m = dnMarks().find(o => o.id === idx && o.qid === id); if (m) open = () => dnOpenExtra(m.qid, m.text); }
+    else { const x = DATA.find(d => idOf(d) === id); if (x) open = () => { cur.w = x.week; cur.d = x.day; dnOpenVocab(+idx); }; }
+  }
+  if (!open) { dnToast('這個字還沒有詳解（待 AI 補充）'); return; }
+  const pop = document.getElementById('bk-pop'), depth = (cur.stk || []).length;
+  BKTOP = pop.firstElementChild.scrollTop; BKOPEN = false; pop.remove();
+  if (!SEC) SEC = 'learn';
+  open();
+  if ((cur.stk || []).length > depth) cur.stk[cur.stk.length - 1].bk = 1;
+  else { BKOPEN = true; renderBook(); }
+}
+var BKOPEN = false;
+const bkLetter = w => /^[a-z]/i.test(w) ? w[0].toUpperCase() : '#';
+function bkPick(l) { BKF.l = l; bkFilter(); }
+function bkFilter() {
+  const q = BKF.q.trim().toLowerCase(); let exact = false;
+  document.querySelectorAll('#bk-pop [data-bk]').forEach(el => {
+    if (el.dataset.bk === q) exact = true;
+    el.style.display = (!q || el.dataset.bk.includes(q)) && (!BKF.l || el.dataset.l === BKF.l) ? '' : 'none';
+  });
+  document.querySelectorAll('#bk-pop .bk-chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.l === BKF.l));
+  const add = document.getElementById('bk-add'); if (!add) return;
+  add.hidden = !(q && !exact && /[a-z]/.test(q) && !/[\u4e00-\u9fff]/.test(q));
+  add.firstElementChild.textContent = `＋ 加入新單字「${BKF.q.trim()}」`;
+}
+function bkAdd() {
+  const t = BKF.q.trim(); if (!t || typeof nwAdd !== 'function') return;
+  const find = () => nwList().find(n => dnKey(n.text) === dnKey(t));
+  const at = cur.view + cur.w + cur.d;
+  if (!find()) { DN.nwDraft = { w: t, n: '', p: 0 }; nwAdd(); }
+  if (cur.view + cur.w + cur.d !== at) { closeBook(); return; } // 選了「進去學習」：關掉視窗
+  const n = find(); if (n) { n.bk = 1; n.updated = n.t = Date.now(); nwSave(); BKF.l = ''; render(); }
+}
+function closeBook() {
+  BKOPEN = false; BKTOP = 0; BKF.q = ''; BKF.l = '';
+  const pop = document.getElementById('bk-pop'); if (pop) pop.remove();
 }
 
 function defOpen(x, r) { // 預設：英文文稿展開；中文文稿、核心單字、隨堂測驗收合
@@ -2047,6 +2120,7 @@ function renderGen() {
 
 function render() {
   render.m = isMobile();
+  if (cur.view === 'book') { cur.view = 'day'; BKOPEN = true; }
   if (!SEC && cur.view !== 'launch') cur.view = 'launch';
   const key = cur.view + cur.w + cur.d;
   if (render.k !== undefined && render.k !== key) { spStop(); skStopAll(); if (typeof qzStopAudio === 'function') qzStopAudio(); } // 切換頁面即停止語音／錄音
@@ -2062,6 +2136,7 @@ function render() {
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
   ldSave();
+  if (BKOPEN) renderBook();
 }
 
 /* 上一篇／下一篇：依 週→天 排序（跨週、含 D8 專案文章）；從總表進來時，保留「← 回…」連結 */

@@ -27,7 +27,7 @@ auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾�
           詳解項目的檔名後綴：（無）整句或所在句、_e 例句、_cp／_c 搭配與其例句、_f 屈折變化的字、_fx 屈折變化的例句、_m／_mx 相關字與例句、_cf 易混淆例句（易混淆的字本身走共用庫 words/）、
           _sm／_sx 近義片語與例句、_en／_en2 英文解說、_pr 句子的同義改寫、_kw 句中值得注意的字、_d 衍生字、_pw／_p 多詞性的單字與例句、_hp／_hs／_hf 同字不同音（名詞／動詞念法不同；多詞性／多義／屈折變化）的專屬發音、_sw／_s 多義的單字與例句、_pe 多詞性每個詞性的英文解說、_se 多義每個意思的英文解說
          網頁「＋」追加的例句：用法底下的 extra_examples 檔名是「原例句後綴＋x＋第幾句」，例如 surcharge_p1x2.mp3（多詞性第 1 筆的第 2 句追加句）、
-         _c{k}x{j} 搭配、_fx{k}x{j} 屈折變化、_mx{k}x{j} 相關字、_sx{k}x{j} 近義、_s{k}x{j} 多義；examples／paraphrase 直接接在陣列後面，沿用 _e{k}／_pr{k}
+         _c{k}x{j} 搭配、_fx{k}x{j} 屈折變化、_mx{k}x{j} 相關字、_sx{k}x{j} 近義、_cf{k}x{j} 易混淆、_s{k}x{j} 多義；examples／paraphrase 直接接在陣列後面，沿用 _e{k}／_pr{k}
          ※ 單字類（單字本身、原形、屈折變化、同字族、相關字、搭配片語、多詞性／多義的單字）改放共用庫
            audio/daily/words/{單字}.mp3，同一個字只錄一次；例句與句子放 vocab/（檔名不含文章 id）
 
@@ -185,7 +185,7 @@ MAKE_PHRASES = True           # 簡報常用句型（presentation_phrases[].phra
 MAKE_SENSE = True             # 多義（senses）：每個意思的單字發音 _sw{k}.mp3 ＋ 例句 _s{k}.mp3 ＋ 英文解說 _se{k}.mp3
 MAKE_HET = True               # 同字不同音（record 名詞／動詞念法不同）：pos_uses／senses／forms 裡同一個字有 2 種以上不同音標（只差字尾不算）時，每個項目另錄專屬音檔 _hp{k}／_hs{k}／_hf{k}.mp3（念「帶詞性的小片語」：the record／to record／very alternate；屈折形動詞第三人稱念 she records）；規則與網頁 hetero.js 一致
 MAKE_SAY = True               # 網頁「＋」自訂發音（says[].say）：共用發音庫 words/{文字slug}.mp3
-MAKE_EXTRA_EX = True          # 網頁「＋」追加的例句（各用法底下的 extra_examples）：_p{k}x{j}／_s{k}x{j}／_c{k}x{j}／_fx{k}x{j}／_mx{k}x{j}／_sx{k}x{j}.mp3
+MAKE_EXTRA_EX = True          # 網頁「＋」追加的例句（各用法底下的 extra_examples）：_p{k}x{j}／_s{k}x{j}／_c{k}x{j}／_fx{k}x{j}／_mx{k}x{j}／_sx{k}x{j}／_cf{k}x{j}.mp3
 PASSAGE_RATE = "-5%"          # 文章語速
 VOCAB_RATE = "-10%"           # 單字／句子語速（單字慢一點比較聽得清楚）
 PASSAGE_VOICES = VOICES       # 文章：依 id 固定挑一個聲音
@@ -1266,7 +1266,7 @@ def plan_daily(root: Path):
                 for (hk, hi), say in het_items(e).items():
                     want.append((f"{base}_{hsuf[hk]}{hi + 1}.mp3", say))
             if MAKE_EXTRA_EX:   # 網頁「＋」追加的例句：每個用法底下的 extra_examples，檔名 {字}_{原例句後綴}{第幾筆}x{第幾句}.mp3（只會接在最後面，既有編號不位移）
-                for fld, esuf in (("collocations", "c"), ("forms", "fx"), ("family", "mx"), ("similar", "sx"), ("derived", "dx"), ("pos_uses", "p"), ("senses", "s")):
+                for fld, esuf in (("collocations", "c"), ("forms", "fx"), ("family", "mx"), ("similar", "sx"), ("confusable", "cf"), ("derived", "dx"), ("pos_uses", "p"), ("senses", "s")):
                     for k, o in enumerate(e.get(fld) or [], 1):
                         if not isinstance(o, dict):
                             continue
