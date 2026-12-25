@@ -3,681 +3,1462 @@
  "day": 1,
  "extra_vocab": [
   {
-   "text": "transaction",
+   "text": "projector",
    "type": "word",
-   "cefr": "B2",
-   "ipa": "/trænˈzækʃn/",
+   "cefr": "B1",
+   "ipa": "/prəˈdʒektɚ/",
    "pos": "n.",
-   "zh": "交易、交易紀錄",
-   "en": "an act of buying or selling something, or of moving money",
-   "note": "多益常見於銀行、信用卡、零售與線上購物情境，如 online transaction、transaction fee。可指一筆買賣，也可指帳戶裡的一筆交易紀錄。",
-   "grammar_note": "transaction 是可數名詞，常搭配 complete、process 等動詞（process a transaction），不用 do a transaction。",
+   "zh": "投影機",
+   "en": "a machine that shows pictures or slides on a screen or wall",
+   "en_zh": "把圖片或投影片顯示在螢幕或牆上的機器",
+   "note": "多益會議與簡報情境的高頻字，常見於設備故障、借用設備、會前準備的對話。照片題常見「有人在投影幕旁簡報」的畫面。",
    "forms": [
     {
-     "w": "transactions",
+     "w": "projectors",
      "label": "複數",
      "pos": "n.",
-     "zh": "交易（複數）",
-     "ipa": "/trænˈzækʃnz/",
+     "zh": "投影機（複數）",
+     "ipa": "/prəˈdʒektɚz/",
      "example": {
-      "en": "The bank keeps a record of all your transactions.",
-      "zh": "銀行會保存你所有交易的紀錄。"
+      "en": "Both projectors in the training room need new bulbs.",
+      "zh": "訓練室的兩台投影機都需要換新燈泡。"
      }
     }
    ],
    "collocations": [
     {
-     "phrase": "complete a transaction",
-     "zh": "完成交易",
+     "phrase": "set up a projector",
+     "cefr": "B1",
+     "zh": "架設投影機",
      "example": {
-      "en": "The system will not let me complete the transaction.",
-      "zh": "系統不讓我完成這筆交易。"
-     },
-     "cefr": "B2"
+      "en": "Could you set up a projector before the client arrives?",
+      "zh": "你能在客戶抵達前架好投影機嗎？"
+     }
     },
     {
-     "phrase": "transaction fee",
-     "zh": "交易手續費",
+     "phrase": "turn on the projector",
+     "cefr": "A2+",
+     "zh": "打開投影機",
      "example": {
-      "en": "The bank charges a small transaction fee for each transfer.",
-      "zh": "銀行每次轉帳都會收取少許交易手續費。"
-     },
-     "cefr": "B2"
+      "en": "Please turn on the projector so we can begin the meeting.",
+      "zh": "請打開投影機，我們好開始開會。"
+     }
     },
     {
-     "phrase": "online transaction",
-     "zh": "線上交易",
+     "phrase": "projector screen",
+     "cefr": "B1",
+     "zh": "投影幕",
      "example": {
-      "en": "Please use a secure network for every online transaction.",
-      "zh": "每次線上交易請使用安全的網路。"
-     },
-     "cefr": "B2"
-    },
-    {
-     "phrase": "process a transaction",
-     "zh": "處理一筆交易",
-     "example": {
-      "en": "The cashier will process the transaction in a moment.",
-      "zh": "收銀員馬上就會處理這筆交易。"
-     },
-     "cefr": "B2"
+      "en": "The projector screen is too small for the whole room.",
+      "zh": "這片投影幕對整間會議室來說太小了。"
+     }
     }
    ],
    "examples": [
     {
-     "tag": "銀行",
-     "en": "Your last transaction was a payment of fifty dollars.",
-     "zh": "您最近一筆交易是五十美元的付款。"
+     "tag": "會議",
+     "en": "The projector is not working, so we will use a laptop.",
+     "zh": "投影機壞了，所以我們會改用筆電。"
     },
     {
-     "tag": "零售",
-     "en": "The transaction took only a minute at the register.",
-     "zh": "這筆交易在收銀台只花了一分鐘。"
+     "tag": "借用設備",
+     "en": "You can borrow a projector from the front desk for free.",
+     "zh": "你可以向櫃檯免費借用投影機。"
+    },
+    {
+     "tag": "採購",
+     "en": "We plan to buy a new projector for the conference room.",
+     "zh": "我們打算為會議室買一台新的投影機。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "protector",
+     "cefr": "B2",
+     "ipa": "/prəˈtektɚ/",
+     "diff": "拼法相近，但 protector 是保護者或保護用的東西，和投影無關。",
+     "example": {
+      "en": "Please put a screen protector on every new tablet.",
+      "zh": "請在每一台新平板上貼螢幕保護貼。"
+     },
+     "zh": "保護裝置、保護者",
+     "kind": [
+      "spell",
+      "sound"
+     ]
+    },
+    {
+     "word": "projection",
+     "cefr": "B2+",
+     "ipa": "/prəˈdʒekʃn/",
+     "diff": "projection 是「預測」或投射出的影像，不是投影的機器。",
+     "zh": "預測；投影",
+     "kind": [
+      "root",
+      "spell"
+     ],
+     "example": {
+      "en": "The sales projection for next year looks very positive.",
+      "zh": "明年的銷售預測看起來非常樂觀。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "screen",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "螢幕、投影幕",
+     "ipa": "/skriːn/",
+     "example": {
+      "en": "Please stand next to the screen during your talk.",
+      "zh": "演講時請站在螢幕旁邊。"
+     }
+    },
+    {
+     "w": "laptop",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "筆記型電腦",
+     "ipa": "/ˈlæptɑːp/",
+     "example": {
+      "en": "Connect your laptop to the projector with this cable.",
+      "zh": "請用這條線把你的筆電接到投影機。"
+     }
+    },
+    {
+     "w": "microphone",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "麥克風",
+     "ipa": "/ˈmaɪkrəfoʊn/",
+     "example": {
+      "en": "The speaker tested the microphone before the event.",
+      "zh": "講者在活動前測試了麥克風。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "project",
+     "cefr": "A2+",
+     "pos": "n.",
+     "zh": "專案、計畫",
+     "ipa": "/ˈprɑːdʒekt/",
+     "link": "project 當動詞有「投射」的意思，projector + -or 就是「把影像投射出去的機器」，像 actor、visitor",
+     "example": {
+      "en": "Our team will finish the project by next month.",
+      "zh": "我們團隊下個月前會完成這個專案。"
+     }
+    },
+    {
+     "w": "projected",
+     "cefr": "B2",
+     "pos": "adj.",
+     "zh": "預計的",
+     "ipa": "/prəˈdʒektɪd/",
+     "link": "project + -ed，被「推測出去」的數字，也就是預計的數字，如 projected sales",
+     "example": {
+      "en": "The projected cost is higher than we expected.",
+      "zh": "預估成本比我們預期的高。"
+     }
+    },
+    {
+     "w": "projection",
+     "cefr": "B2+",
+     "pos": "n.",
+     "zh": "預測、投影",
+     "ipa": "/prəˈdʒekʃn/",
+     "link": "project + -ion，變成名詞，指預測數字或投射出來的影像，像 decision、production",
+     "example": {
+      "en": "The manager presented a sales projection at the meeting.",
+      "zh": "經理在會議上報告了銷售預測。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "pharmacy",
+   "type": "word",
+   "cefr": "B1",
+   "ipa": "/ˈfɑːrməsi/",
+   "pos": "n.",
+   "zh": "藥局",
+   "en": "a place where you buy medicine",
+   "en_zh": "買藥的地方",
+   "note": "多益常見於購物、健康與地點指引的對話，例如「藥局在轉角」或「去藥局拿處方藥」。美式英文也常說 drugstore，兩者在日常情境意思很接近。",
+   "forms": [
+    {
+     "w": "pharmacies",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "藥局（複數）",
+     "ipa": "/ˈfɑːrməsiz/",
+     "example": {
+      "en": "Most pharmacies in this area close at nine o'clock.",
+      "zh": "這一區大部分的藥局九點關門。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "a local pharmacy",
+     "cefr": "B1",
+     "zh": "當地藥局",
+     "example": {
+      "en": "You can get this medicine at a local pharmacy nearby.",
+      "zh": "你可以在附近的當地藥局買到這種藥。"
+     }
+    },
+    {
+     "phrase": "fill a prescription at the pharmacy",
+     "cefr": "B2",
+     "zh": "在藥局配處方藥",
+     "example": {
+      "en": "I need to fill a prescription at the pharmacy after work.",
+      "zh": "我下班後得去藥局配處方藥。"
+     }
+    },
+    {
+     "phrase": "pharmacy counter",
+     "cefr": "B1",
+     "zh": "藥局櫃檯",
+     "example": {
+      "en": "Please wait at the pharmacy counter until your name is called.",
+      "zh": "請在藥局櫃檯等候，直到叫到您的名字。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "指路",
+     "en": "The pharmacy is on the corner, next to the bank.",
+     "zh": "藥局在轉角，銀行的隔壁。"
     },
     {
      "tag": "電子郵件",
-     "en": "We could not confirm your transaction, so please try again.",
-     "zh": "我們無法確認您的交易，請再試一次。"
+     "en": "Our new pharmacy will open in the shopping center in March.",
+     "zh": "我們的新藥局三月會在購物中心開幕。"
+    },
+    {
+     "tag": "出差",
+     "en": "The hotel clerk told me where to find a pharmacy.",
+     "zh": "飯店櫃檯人員告訴我哪裡可以找到藥局。"
     }
    ],
    "confusable": [
     {
-     "word": "transition",
-     "ipa": "/trænˈzɪʃn/",
-     "diff": "transition 是「轉變、過渡」，拼法和 transaction 很像，但和買賣、金錢無關。",
-     "zh": "轉變、過渡",
-     "kind": [
-      "spell",
-      "sound"
-     ],
+     "word": "pharmacist",
+     "cefr": "B1+",
+     "ipa": "/ˈfɑːrməsɪst/",
+     "diff": "pharmacy 是「藥局」這個地方，pharmacist 是在藥局工作的「藥師」。",
      "example": {
-      "en": "The company made a smooth transition to the new system.",
-      "zh": "公司順利轉換到新系統。"
+      "en": "The pharmacist explained how to take the medicine.",
+      "zh": "藥師說明了這種藥該怎麼吃。"
      },
-     "cefr": "B2"
-    },
+     "zh": "藥師",
+     "kind": [
+      "root",
+      "spell"
+     ]
+    }
+   ],
+   "similar": [
     {
-     "word": "transfer",
-     "ipa": "/ˈtrænsfɜːr/",
+     "word": "drugstore",
      "cefr": "B1",
-     "diff": "transfer 專指把錢、人或物「轉到另一處」；transaction 泛指任何一筆買賣或金錢往來。",
-     "zh": "轉帳、轉移",
-     "kind": [
-      "spell",
-      "meaning"
-     ],
+     "ipa": "/ˈdrʌɡˌstɔːr/",
+     "diff": "美式說法，除了藥品，也賣日用品和零食；pharmacy 比較強調配藥。",
      "example": {
-      "en": "Please make a bank transfer to our account by Friday.",
-      "zh": "請在星期五前轉帳到我們的帳戶。"
-     }
-    }
-   ],
-   "similar": [
-    {
-     "phrase": "deal",
-     "ipa": "/diːl/",
-     "diff": "deal 較口語，常指談成的生意或協議；transaction 較正式，強調一筆實際的買賣或轉帳。",
-     "zh": "交易、協議",
-     "example": {
-      "en": "We closed the deal with the supplier on Friday.",
-      "zh": "我們星期五和供應商談成了這筆生意。"
+      "en": "I bought some shampoo and snacks at the drugstore.",
+      "zh": "我在藥妝店買了一些洗髮精和零食。"
      },
-     "cefr": "B1"
+     "zh": "藥妝店、藥局"
     },
     {
-     "phrase": "purchase",
-     "ipa": "/ˈpɝːtʃəs/",
-     "diff": "purchase 只指「購買」這一方的行為；transaction 同時包含買賣雙方或金錢移動。",
-     "zh": "購買",
+     "word": "chemist's",
+     "cefr": "B1+",
+     "ipa": "/ˈkemɪsts/",
+     "diff": "英式說法，意思與 pharmacy 相近，多益偶爾出現在英式發音的對話。",
      "example": {
-      "en": "The purchase was made with a company credit card.",
-      "zh": "這筆購買是用公司信用卡付的。"
+      "en": "There is a chemist's across the street from the station.",
+      "zh": "車站對面有一家藥局。"
      },
-     "cefr": "B1"
+     "zh": "藥局（英式）"
     }
    ],
    "family": [
     {
-     "w": "payment",
-     "pos": "n.",
-     "zh": "付款",
-     "ipa": "/ˈpeɪmənt/",
-     "example": {
-      "en": "We received your payment of two hundred dollars on Monday.",
-      "zh": "我們星期一收到了您兩百美元的付款。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "refund",
-     "pos": "n.",
-     "zh": "退款",
-     "ipa": "/ˈriːfʌnd/",
-     "example": {
-      "en": "You can ask for a full refund within thirty days.",
-      "zh": "三十天內您可以要求全額退款。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "receipt",
-     "pos": "n.",
-     "zh": "收據",
-     "ipa": "/rɪˈsiːt/",
-     "example": {
-      "en": "Please keep the receipt in case you need a refund.",
-      "zh": "請保留收據，以防需要退款。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "deposit",
-     "pos": "n.",
-     "zh": "存款、訂金",
-     "ipa": "/dɪˈpɑːzɪt/",
-     "example": {
-      "en": "I made a deposit at the bank this morning.",
-      "zh": "我今天早上到銀行存了一筆錢。"
-     },
-     "cefr": "B2"
-    }
-   ],
-   "derived": [
-    {
-     "w": "transact",
-     "pos": "v.",
-     "zh": "進行交易、辦理",
-     "ipa": "/trænˈzækt/",
-     "link": "transaction 去掉 -ion 就是動詞 transact，像 act → action、react → reaction",
-     "cefr": "C1"
-    }
-   ],
-   "pos_uses": [],
-   "senses": []
-  },
-  {
-   "text": "textbook",
-   "type": "word",
-   "cefr": "A2",
-   "ipa": "/ˈtekstbʊk/",
-   "pos": "n.",
-   "zh": "教科書",
-   "en": "a book used for studying a subject at school or in training",
-   "note": "多益常見於教育、公司培訓、書店與圖書館情境，如 buy a textbook、read a chapter of the textbook。指正式用來上課或學習的書。",
-   "grammar_note": "textbook 是一個字，不要拆成 text book；複數是 textbooks。",
-   "forms": [
-    {
-     "w": "textbooks",
-     "label": "複數",
-     "pos": "n.",
-     "zh": "教科書（複數）",
-     "ipa": "/ˈtekstbʊks/",
-     "example": {
-      "en": "The students must buy two textbooks for this course.",
-      "zh": "學生必須為這門課買兩本教科書。"
-     }
-    }
-   ],
-   "collocations": [
-    {
-     "phrase": "used textbook",
-     "zh": "二手教科書",
-     "example": {
-      "en": "You can save money by buying a used textbook.",
-      "zh": "買二手教科書可以省錢。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "phrase": "English textbook",
-     "zh": "英文教科書",
-     "example": {
-      "en": "Our company uses a business English textbook for training.",
-      "zh": "我們公司用一本商用英文教科書做培訓。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "update a textbook",
-     "zh": "更新教科書內容",
-     "example": {
-      "en": "The publisher plans to update the textbook next year.",
-      "zh": "出版社打算明年更新這本教科書。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "examples": [
-    {
-     "tag": "培訓",
-     "en": "Please read chapter three of the textbook before class.",
-     "zh": "上課前請先讀教科書的第三章。"
-    },
-    {
-     "tag": "書店",
-     "en": "The bookstore sells new and used textbooks at low prices.",
-     "zh": "這家書店以低價販售新的和二手的教科書。"
-    },
-    {
-     "tag": "公告",
-     "en": "A new textbook will be used in the training course.",
-     "zh": "培訓課程將使用一本新的教科書。"
-    }
-   ],
-   "confusable": [
-    {
-     "word": "notebook",
-     "ipa": "/ˈnoʊtˌbʊk/",
-     "diff": "notebook 是自己寫筆記的本子；textbook 是別人編好、用來學習的書。",
-     "zh": "筆記本",
-     "kind": [
-      "spell",
-      "sound"
-     ],
-     "example": {
-      "en": "Write the key points in your notebook during the lecture.",
-      "zh": "上課時請把重點寫在你的筆記本裡。"
-     },
-     "cefr": "A1"
-    },
-    {
-     "word": "workbook",
-     "ipa": "/ˈwɜːrkˌbʊk/",
-     "diff": "workbook 是附練習題、讓學生動手寫的練習本；textbook 是講解內容的課本。",
-     "zh": "練習本",
-     "kind": [
-      "spell",
-      "root"
-     ],
-     "example": {
-      "en": "Complete the exercises in the workbook after each lesson.",
-      "zh": "每堂課後請完成練習本上的題目。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "similar": [
-    {
-     "phrase": "manual",
-     "ipa": "/ˈmænjuəl/",
-     "diff": "manual 是說明如何操作機器或流程的手冊；textbook 是學習一門學科的課本。",
-     "zh": "手冊、使用說明",
-     "example": {
-      "en": "The manual explains how to use the new copy machine.",
-      "zh": "這本手冊說明如何使用新的影印機。"
-     },
-     "cefr": "B2"
-    }
-   ],
-   "family": [
-    {
-     "w": "chapter",
-     "pos": "n.",
-     "zh": "章節",
-     "ipa": "/ˈtʃæptər/",
-     "example": {
-      "en": "Please review chapter five before the next training session.",
-      "zh": "下次培訓前請先複習第五章。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "w": "lecture",
-     "pos": "n.",
-     "zh": "演講、課堂講授",
-     "ipa": "/ˈlektʃər/",
-     "example": {
-      "en": "The lecture on marketing starts at nine tomorrow morning.",
-      "zh": "行銷講座明天早上九點開始。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "course",
-     "pos": "n.",
-     "zh": "課程",
-     "ipa": "/kɔːrs/",
-     "example": {
-      "en": "She is taking a course in project management.",
-      "zh": "她正在上一門專案管理的課程。"
-     },
-     "cefr": "A2"
-    }
-   ],
-   "derived": [],
-   "pos_uses": [],
-   "senses": []
-  },
-  {
-   "text": "taker",
-   "type": "word",
-   "cefr": "B2",
-   "ipa": "/ˈteɪkər/",
-   "pos": "n.",
-   "zh": "接受者、參加者",
-   "en": "a person who takes something, such as a test or an offer",
-   "note": "多益幾乎都以複合詞出現，如 test taker（考生）、note taker（記錄者）、risk taker（愛冒險的人）。單獨用時多見於 no takers（沒人要）這類說法。",
-   "forms": [
-    {
-     "w": "takers",
-     "label": "複數",
-     "pos": "n.",
-     "zh": "接受者（複數）",
-     "ipa": "/ˈteɪkərz/",
-     "example": {
-      "en": "Test takers must arrive at the exam room by nine.",
-      "zh": "考生必須在九點前到達考場。"
-     }
-    }
-   ],
-   "collocations": [
-    {
-     "phrase": "test taker",
-     "zh": "考生、應試者",
-     "example": {
-      "en": "Each test taker receives a score report by email.",
-      "zh": "每位考生都會收到寄到電子信箱的成績單。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "phrase": "note taker",
-     "zh": "做筆記的人、記錄者",
-     "example": {
-      "en": "We need a note taker for tomorrow's team meeting.",
-      "zh": "我們明天的團隊會議需要一位記錄者。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "phrase": "risk taker",
-     "zh": "愛冒險的人",
-     "example": {
-      "en": "Our new sales manager is a real risk taker.",
-      "zh": "我們的新業務經理是個真正愛冒險的人。"
-     },
-     "cefr": "B2"
-    }
-   ],
-   "examples": [
-    {
-     "tag": "考試",
-     "en": "Test takers should bring a photo ID to the center.",
-     "zh": "考生應攜帶附照片的身分證件到考場。"
-    },
-    {
-     "tag": "會議",
-     "en": "Who will be the note taker at today's meeting?",
-     "zh": "今天的會議誰要擔任記錄？"
-    },
-    {
-     "tag": "銷售",
-     "en": "We offered the old laptops, but there were no takers.",
-     "zh": "我們提供了舊筆電，但沒有人要。"
-    }
-   ],
-   "confusable": [
-    {
-     "word": "maker",
-     "ipa": "/ˈmeɪkər/",
-     "diff": "maker 是「製造者、製造商」；taker 是「拿取、接受的人」，兩個字只差一個字母。",
-     "zh": "製造者、製造商",
-     "kind": [
-      "spell",
-      "sound"
-     ],
-     "example": {
-      "en": "The maker of this printer offers a three-year warranty.",
-      "zh": "這台印表機的製造商提供三年保固。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "word": "giver",
-     "ipa": "/ˈɡɪvər/",
+     "w": "prescription",
      "cefr": "B2",
-     "diff": "giver 是「給予者」，taker 是「接受者」，意思相反。",
-     "zh": "給予者",
-     "kind": [
-      "antonym"
-     ],
-     "example": {
-      "en": "Our director is a generous giver to local charities.",
-      "zh": "我們的主任對當地慈善機構捐助很大方。"
-     }
-    }
-   ],
-   "similar": [
-    {
-     "phrase": "participant",
-     "ipa": "/pɑːrˈtɪsɪpənt/",
-     "diff": "participant 泛指參加活動的人；test taker 專指參加考試的人。",
-     "zh": "參加者",
-     "example": {
-      "en": "Every participant will receive a certificate after the workshop.",
-      "zh": "每位參加者在研習會後都會拿到證書。"
-     },
-     "cefr": "B2"
-    }
-   ],
-   "family": [
-    {
-     "w": "candidate",
      "pos": "n.",
-     "zh": "應徵者、考生、候選人",
-     "ipa": "/ˈkændɪdeɪt/",
+     "zh": "處方箋",
+     "ipa": "/prɪˈskrɪpʃn/",
      "example": {
-      "en": "Each candidate will take a short written test.",
-      "zh": "每位應徵者都要參加一個簡短的筆試。"
-     },
-     "cefr": "B2"
+      "en": "You need a prescription to buy this medicine.",
+      "zh": "你需要處方箋才能買這種藥。"
+     }
     },
     {
-     "w": "applicant",
+     "w": "medicine",
+     "cefr": "A2",
      "pos": "n.",
-     "zh": "申請人、應徵者",
-     "ipa": "/ˈæplɪkənt/",
+     "zh": "藥",
+     "ipa": "/ˈmedɪsn/",
      "example": {
-      "en": "Every applicant must submit a resume and two letters.",
-      "zh": "每位申請人都必須繳交履歷和兩封推薦信。"
-     },
-     "cefr": "B2"
+      "en": "Please take this medicine twice a day.",
+      "zh": "這種藥請一天吃兩次。"
+     }
+    },
+    {
+     "w": "clinic",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "診所",
+     "ipa": "/ˈklɪnɪk/",
+     "example": {
+      "en": "The clinic is next door to the pharmacy.",
+      "zh": "診所就在藥局隔壁。"
+     }
     }
    ],
    "derived": [
     {
-     "w": "take",
-     "pos": "v.",
-     "zh": "拿、參加（考試）、接受",
-     "ipa": "/teɪk/",
-     "link": "taker = take + -er，做 take 這個動作的人，像 maker、worker",
-     "cefr": "A1"
+     "w": "pharmacist",
+     "cefr": "B1+",
+     "pos": "n.",
+     "zh": "藥師",
+     "ipa": "/ˈfɑːrməsɪst/",
+     "link": "pharmacy + -ist，做這行的人，像 artist、dentist",
+     "example": {
+      "en": "A pharmacist is available until six every evening.",
+      "zh": "每天傍晚六點前都有藥師服務。"
+     }
+    },
+    {
+     "w": "pharmaceutical",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "製藥的",
+     "ipa": "/ˌfɑːrməˈsuːtɪkl/",
+     "link": "同樣來自 pharmac- 這個詞幹，指和藥有關的，常見於 pharmaceutical company（製藥公司）",
+     "example": {
+      "en": "She works for a large pharmaceutical company in Boston.",
+      "zh": "她在波士頓一家大型製藥公司工作。"
+     }
     }
    ],
    "pos_uses": [],
    "senses": []
   },
   {
-   "text": "transit",
+   "text": "patience",
    "type": "word",
-   "cefr": "B2",
-   "ipa": "/ˈtrænzɪt/",
+   "cefr": "B1",
+   "ipa": "/ˈpeɪʃns/",
    "pos": "n.",
-   "zh": "運輸、轉運、大眾運輸",
-   "en": "the movement of people or goods from one place to another",
-   "note": "多益常見於物流（in transit 運送途中）、交通公告（public transit）與機場（transit passengers 轉機旅客）。通常指移動的過程或大眾運輸系統。",
-   "grammar_note": "in transit 前面不加 the 或 a，直接說 in transit，例如 The package is in transit.。",
+   "zh": "耐心",
+   "en": "the ability to wait calmly without getting angry",
+   "en_zh": "平靜等待而不生氣的能力",
+   "note": "多益最常見的固定用語是 Thank you for your patience，用在道歉、公告或客服信件，請對方多等一下。也常見於客服與管理情境，形容有耐心的人。",
+   "grammar_note": "patience 是不可數名詞，不加 s，也不加 a；「對某人有耐心」用 patience with + 人。",
    "forms": [],
    "collocations": [
     {
-     "phrase": "in transit",
-     "zh": "運送途中",
+     "phrase": "thank you for your patience",
+     "cefr": "B1",
+     "zh": "感謝您的耐心等候",
      "example": {
-      "en": "Your order is in transit and will arrive on Friday.",
-      "zh": "您的訂單正在運送途中，星期五會送達。"
-     },
-     "cefr": "B2"
+      "en": "Thank you for your patience while we fix the problem.",
+      "zh": "感謝您在我們處理問題期間耐心等候。"
+     }
     },
     {
-     "phrase": "public transit",
-     "zh": "大眾運輸",
+     "phrase": "lose patience",
+     "cefr": "B2",
+     "zh": "失去耐心",
      "example": {
-      "en": "Many employees go to work by public transit.",
-      "zh": "許多員工搭大眾運輸工具上班。"
-     },
-     "cefr": "B2"
+      "en": "Some customers lose patience when the line is too long.",
+      "zh": "隊伍太長時，有些客人會失去耐心。"
+     }
     },
     {
-     "phrase": "transit time",
-     "zh": "運送時間",
+     "phrase": "have patience with",
+     "cefr": "B1+",
+     "zh": "對…有耐心",
      "example": {
-      "en": "The normal transit time to Taipei is three days.",
-      "zh": "運到台北的一般運送時間是三天。"
-     },
-     "cefr": "B2"
+      "en": "Please have patience with our new staff members.",
+      "zh": "請對我們的新進員工多一點耐心。"
+     }
     },
     {
-     "phrase": "transit passenger",
-     "zh": "轉機旅客",
+     "phrase": "run out of patience",
+     "cefr": "B2",
+     "zh": "耐心用完",
      "example": {
-      "en": "Transit passengers can wait in the lounge near Gate 12.",
-      "zh": "轉機旅客可以在十二號登機門旁的貴賓室等候。"
-     },
-     "cefr": "B2"
+      "en": "The manager ran out of patience after the third delay.",
+      "zh": "第三次延誤後，經理耐心用完了。"
+     }
     }
    ],
    "examples": [
     {
-     "tag": "物流",
-     "en": "Some of the goods were damaged during transit.",
-     "zh": "有些貨物在運送過程中受損。"
+     "tag": "公告",
+     "en": "We appreciate your patience during the system update tonight.",
+     "zh": "我們感謝您在今晚系統更新期間的耐心。"
     },
     {
-     "tag": "通勤",
-     "en": "The city plans to improve its transit system next year.",
-     "zh": "這座城市計畫明年改善大眾運輸系統。"
+     "tag": "客服",
+     "en": "Customer service work takes a lot of patience.",
+     "zh": "客服工作需要很多耐心。"
     },
     {
-     "tag": "機場",
-     "en": "Please follow the signs to the transit area for flight changes.",
-     "zh": "要轉機請依照指標前往轉機區。"
+     "tag": "電子郵件",
+     "en": "We ask for your patience as we move to the new office.",
+     "zh": "在我們搬到新辦公室的期間，懇請您耐心等候。"
     }
    ],
    "confusable": [
     {
-     "word": "transport",
-     "ipa": "/trænˈspɔːrt/",
-     "diff": "transport 強調「運送的行為或交通工具」，transit 強調「移動的過程」或「大眾運輸」。",
-     "zh": "運送、交通運輸",
-     "kind": [
-      "spell",
-      "meaning"
-     ],
-     "usage": "transport 當動詞時重音在後 /trænˈspɔːrt/，可以直接接受詞（transport goods）；transit 多當名詞用。",
+     "word": "patients",
+     "cefr": "A2+",
+     "ipa": "/ˈpeɪʃənts/",
+     "diff": "發音幾乎一樣，但 patients 是「病人們」，是 patient 的複數。",
      "example": {
-      "en": "The company will transport the machines by truck.",
-      "zh": "公司會用卡車運送這些機器。"
+      "en": "The clinic sees about forty patients every day.",
+      "zh": "這間診所每天大約看四十位病人。"
      },
-     "cefr": "B1"
+     "zh": "病人們",
+     "kind": [
+      "sound",
+      "spell"
+     ]
     },
     {
-     "word": "transfer",
-     "ipa": "/trænsˈfɜːr/",
-     "diff": "transfer 是「轉乘、轉帳、調動」；transit 是「運送過程」，不是換車這個動作。",
-     "zh": "轉乘、轉帳、調動",
-     "kind": [
-      "spell",
-      "meaning"
-     ],
+     "word": "patient",
+     "cefr": "B1",
+     "ipa": "/ˈpeɪʃənt/",
+     "diff": "patient 當形容詞是「有耐心的」，當名詞是「病人」；patience 是「耐心」這個名詞。",
+     "usage": "patience 是名詞，patient 才能當形容詞：be patient，不能說 be patience。",
      "example": {
-      "en": "You can transfer to Line 2 at the next station.",
-      "zh": "你可以在下一站轉乘二號線。"
+      "en": "Please be patient while the staff checks your order.",
+      "zh": "請耐心等候，工作人員正在確認您的訂單。"
      },
-     "cefr": "B1"
+     "zh": "有耐心的；病人",
+     "kind": [
+      "root",
+      "sound"
+     ]
     },
     {
-     "word": "transition",
-     "ipa": "/trænˈzɪʃn/",
-     "cefr": "B2",
-     "diff": "transition 是制度或狀態的「轉變、過渡」；transit 是人或貨物在移動途中。",
-     "zh": "轉變、過渡",
+     "word": "impatience",
+     "cefr": "B2+",
+     "ipa": "/ɪmˈpeɪʃns/",
+     "diff": "impatience 是「不耐煩」，意思和 patience 相反。",
+     "zh": "不耐煩",
      "kind": [
-      "spell",
+      "antonym",
       "root"
      ],
      "example": {
-      "en": "The team needs time during the transition to new software.",
-      "zh": "團隊在換用新軟體的過渡期需要時間。"
+      "en": "Customers showed their impatience after waiting for an hour.",
+      "zh": "顧客等了一小時後顯得很不耐煩。"
      }
     }
    ],
    "similar": [
     {
-     "phrase": "on the way",
-     "diff": "on the way 較口語，常在對話或訊息裡說東西快到了；in transit 較正式，多用於物流通知。",
-     "zh": "在路上、快到了",
+     "word": "understanding",
+     "cefr": "B1+",
+     "ipa": "/ˌʌndərˈstændɪŋ/",
+     "diff": "常和 patience 一起出現（your patience and understanding），understanding 有「體諒」的意思，語氣更重視理解對方的處境。",
      "example": {
-      "en": "Your package is on the way and will arrive soon.",
-      "zh": "您的包裹正在路上，很快就會送達。"
+      "en": "Thank you for your understanding about the schedule change.",
+      "zh": "感謝您體諒時程的更動。"
      },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "shipping",
-     "ipa": "/ˈʃɪpɪŋ/",
-     "diff": "shipping 指寄送這件事與費用；transit 指貨物在運送途中的狀態或時間。",
-     "zh": "寄送、運費",
-     "example": {
-      "en": "Shipping usually takes about five business days for overseas orders.",
-      "zh": "海外訂單的運送通常需要約五個工作天。"
-     },
-     "cefr": "B1"
+     "zh": "體諒、諒解"
     }
    ],
    "family": [
     {
-     "w": "shipment",
+     "w": "delay",
+     "cefr": "B1",
      "pos": "n.",
-     "zh": "出貨、貨物",
-     "ipa": "/ˈʃɪpmənt/",
+     "zh": "延誤",
+     "ipa": "/dɪˈleɪ/",
      "example": {
-      "en": "The shipment arrived at our warehouse earlier this morning.",
-      "zh": "這批貨今天早上稍早送到了我們的倉庫。"
-     },
-     "cefr": "B2"
+      "en": "We are sorry for the delay in your order.",
+      "zh": "您的訂單延誤了，我們深感抱歉。"
+     }
     },
     {
-     "w": "delivery",
-     "pos": "n.",
-     "zh": "送貨、遞送",
-     "ipa": "/dɪˈlɪvəri/",
+     "w": "wait",
+     "cefr": "A1",
+     "pos": "v.",
+     "zh": "等待",
+     "ipa": "/weɪt/",
      "example": {
-      "en": "Delivery to your address takes two to three days.",
-      "zh": "送到您的地址需要兩到三天。"
-     },
-     "cefr": "B1"
+      "en": "Please wait here until the manager is ready.",
+      "zh": "請在這裡等到經理準備好。"
+     }
     },
     {
-     "w": "route",
+     "w": "apology",
+     "cefr": "B1",
      "pos": "n.",
-     "zh": "路線",
-     "ipa": "/ruːt/",
+     "zh": "道歉",
+     "ipa": "/əˈpɑːlədʒi/",
      "example": {
-      "en": "This bus route stops near the main train station.",
-      "zh": "這條公車路線會停靠主要火車站附近。"
-     },
-     "cefr": "B1"
+      "en": "Please accept our apology for the late delivery.",
+      "zh": "對於延遲送達，請接受我們的道歉。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "patient",
+     "cefr": "B1",
+     "pos": "adj.",
+     "zh": "有耐心的",
+     "ipa": "/ˈpeɪʃnt/",
+     "link": "patience 把字尾 -ce 換成 -t，變成形容詞，另外也可當名詞表示病人",
+     "example": {
+      "en": "Our staff are always patient with new customers.",
+      "zh": "我們的員工對新顧客總是很有耐心。"
+     }
     },
     {
-     "w": "passenger",
-     "pos": "n.",
-     "zh": "乘客",
-     "ipa": "/ˈpæsndʒər/",
+     "w": "patiently",
+     "cefr": "B1+",
+     "pos": "adv.",
+     "zh": "耐心地",
+     "ipa": "/ˈpeɪʃntli/",
+     "link": "patient + -ly，形容詞變副詞，像 quickly、clearly",
      "example": {
-      "en": "Each passenger must show a ticket at the gate.",
-      "zh": "每位乘客都必須在登機門出示車票。"
+      "en": "The guests waited patiently for the doors to open.",
+      "zh": "賓客耐心地等待大門打開。"
+     }
+    },
+    {
+     "w": "impatient",
+     "cefr": "B1+",
+     "pos": "adj.",
+     "zh": "不耐煩的",
+     "ipa": "/ɪmˈpeɪʃnt/",
+     "link": "im- 表示「不」，im + patient，像 impossible、incorrect",
+     "example": {
+      "en": "The client became impatient after the second delay.",
+      "zh": "第二次延誤後，客戶變得不耐煩。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "postcard",
+   "type": "word",
+   "cefr": "A2",
+   "ipa": "/ˈpoʊstkɑːrd/",
+   "pos": "n.",
+   "zh": "明信片",
+   "en": "a card you write on and send by mail without an envelope",
+   "en_zh": "寫好後不用信封就能郵寄的卡片",
+   "note": "多益常見於出差旅遊、郵局與商店情境，例如寄明信片給客戶或同事、在紀念品店買明信片。也常見於公司寄給顧客的宣傳明信片。",
+   "forms": [
+    {
+     "w": "postcards",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "明信片（複數）",
+     "ipa": "/ˈpoʊstkɑːrdz/",
+     "example": {
+      "en": "The gift shop sells postcards of the city and the harbor.",
+      "zh": "禮品店販售這座城市和港口的明信片。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "send a postcard",
+     "cefr": "A2",
+     "zh": "寄明信片",
+     "example": {
+      "en": "I will send a postcard to the team from Tokyo.",
+      "zh": "我會從東京寄一張明信片給團隊。"
+     }
+    },
+    {
+     "phrase": "write a postcard",
+     "cefr": "A2",
+     "zh": "寫明信片",
+     "example": {
+      "en": "She wrote a postcard to her client during the trip.",
+      "zh": "她在旅途中寫了一張明信片給客戶。"
+     }
+    },
+    {
+     "phrase": "a postcard from",
+     "cefr": "A2",
+     "zh": "來自…的明信片",
+     "example": {
+      "en": "I got a postcard from our supplier in Spain.",
+      "zh": "我收到一張來自我們西班牙供應商的明信片。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "出差",
+     "en": "I bought several postcards at the airport before my flight.",
+     "zh": "我在登機前於機場買了幾張明信片。"
+    },
+    {
+     "tag": "行銷",
+     "en": "The company mailed a postcard to every customer in the area.",
+     "zh": "公司寄了一張明信片給這一區的每位客戶。"
+    },
+    {
+     "tag": "郵局",
+     "en": "You need a stamp to mail this postcard overseas.",
+     "zh": "你需要貼郵票才能把這張明信片寄到國外。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "poster",
+     "cefr": "A2",
+     "ipa": "/ˈpoʊstɚ/",
+     "diff": "拼法相近，但 poster 是貼在牆上的海報，postcard 是用來寄的小卡片。",
+     "example": {
+      "en": "We will put a poster of the sale on the front door.",
+      "zh": "我們會把特價海報貼在前門上。"
      },
-     "cefr": "A2"
+     "zh": "海報",
+     "kind": [
+      "spell",
+      "sound"
+     ]
+    },
+    {
+     "word": "postcode",
+     "cefr": "B1",
+     "ipa": "/ˈpoʊstkoʊd/",
+     "diff": "postcode 是「郵遞區號」，是一組號碼，不是卡片。",
+     "zh": "郵遞區號",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "Please write the correct postcode on the package.",
+      "zh": "請在包裹上寫正確的郵遞區號。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "greeting card",
+     "cefr": "B1",
+     "diff": "賀卡，通常裝在信封裡寄出；postcard 沒有信封，直接寄。",
+     "example": {
+      "en": "We send a greeting card to our clients every December.",
+      "zh": "我們每年十二月都會寄賀卡給客戶。"
+     },
+     "zh": "賀卡"
+    }
+   ],
+   "family": [
+    {
+     "w": "letter",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "信件",
+     "ipa": "/ˈletɚ/",
+     "example": {
+      "en": "Please send the letter by express mail today.",
+      "zh": "請今天用快捷郵件寄出這封信。"
+     }
+    },
+    {
+     "w": "envelope",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "信封",
+     "ipa": "/ˈenvəloʊp/",
+     "example": {
+      "en": "Put the contract in a large envelope.",
+      "zh": "把合約放進一個大信封裡。"
+     }
+    },
+    {
+     "w": "stamp",
+     "cefr": "A2+",
+     "pos": "n.",
+     "zh": "郵票",
+     "ipa": "/stæmp/",
+     "example": {
+      "en": "Where can I buy a stamp for this package?",
+      "zh": "我可以在哪裡買到這個包裹要用的郵票？"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "postage",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "郵資",
+     "ipa": "/ˈpoʊstɪdʒ/",
+     "link": "post（郵寄）+ -age，寄東西要付的費用，像 baggage、package",
+     "example": {
+      "en": "The price includes postage for all domestic orders.",
+      "zh": "價格包含所有國內訂單的郵資。"
+     }
+    },
+    {
+     "w": "postal",
+     "cefr": "B2",
+     "pos": "adj.",
+     "zh": "郵政的",
+     "ipa": "/ˈpoʊstl/",
+     "link": "post + -al，和郵寄有關的，像 postal service、postal code",
+     "example": {
+      "en": "The postal service is closed on national holidays.",
+      "zh": "郵政服務在國定假日暫停。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "performer",
+   "type": "word",
+   "cefr": "B1+",
+   "ipa": "/pɚˈfɔːrmɚ/",
+   "pos": "n.",
+   "zh": "表演者",
+   "en": "a person who sings, plays music, or acts in front of people",
+   "en_zh": "在人前唱歌、演奏音樂或演戲的人",
+   "note": "多益照片題與活動公告常見，指街頭藝人、音樂會的表演者。在職場情境也可指「工作表現好或不好的人」，如 top performer。",
+   "forms": [
+    {
+     "w": "performers",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "表演者（複數）",
+     "ipa": "/pɚˈfɔːrmɚz/",
+     "example": {
+      "en": "Several performers will play music at the opening party.",
+      "zh": "幾位表演者將在開幕派對上演奏音樂。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "street performer",
+     "cefr": "B1+",
+     "zh": "街頭藝人",
+     "example": {
+      "en": "A street performer is playing the guitar near the station.",
+      "zh": "一位街頭藝人正在車站附近彈吉他。"
+     }
+    },
+    {
+     "phrase": "top performer",
+     "cefr": "B2",
+     "zh": "表現最優異的人",
+     "example": {
+      "en": "Maria was named the top performer in our sales team.",
+      "zh": "瑪莉亞被評為我們業務團隊中表現最優異的人。"
+     }
+    },
+    {
+     "phrase": "live performer",
+     "cefr": "B1+",
+     "zh": "現場表演者",
+     "example": {
+      "en": "The restaurant hires a live performer every Friday evening.",
+      "zh": "這家餐廳每週五晚上都會聘請一位現場表演者。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "活動",
+     "en": "The performer thanked the audience after the last song.",
+     "zh": "表演者在最後一首歌之後向觀眾致謝。"
+    },
+    {
+     "tag": "公告",
+     "en": "All performers should arrive at the theater by six o'clock.",
+     "zh": "所有表演者請在六點前抵達劇院。"
+    },
+    {
+     "tag": "人事",
+     "en": "He is a strong performer and may get a promotion.",
+     "zh": "他是個工作表現很好的人，可能會獲得晉升。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "performance",
+     "cefr": "B1",
+     "ipa": "/pɚˈfɔːrməns/",
+     "diff": "performer 是「人」，performance 是「表演」或「表現」這件事。",
+     "example": {
+      "en": "The performance starts at eight, and tickets are still available.",
+      "zh": "表演八點開始，票還有剩。"
+     },
+     "zh": "表演；表現",
+     "kind": [
+      "root",
+      "spell"
+     ]
+    }
+   ],
+   "similar": [
+    {
+     "word": "entertainer",
+     "cefr": "B2",
+     "ipa": "/ˌentərˈteɪnər/",
+     "diff": "指以唱歌、跳舞、說笑話等娛樂觀眾的人；performer 範圍更廣，也包含演奏者。",
+     "example": {
+      "en": "The hotel hired an entertainer for the holiday party.",
+      "zh": "飯店為假日派對聘請了一位藝人。"
+     },
+     "zh": "娛樂表演者、藝人"
+    }
+   ],
+   "family": [
+    {
+     "w": "actor",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "演員",
+     "ipa": "/ˈæktɚ/",
+     "example": {
+      "en": "The actor will visit our city for the film festival.",
+      "zh": "這位演員將為電影節造訪我們的城市。"
+     }
+    },
+    {
+     "w": "singer",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "歌手",
+     "ipa": "/ˈsɪŋɚ/",
+     "example": {
+      "en": "The singer will sign CDs after the concert.",
+      "zh": "歌手會在演唱會後為 CD 簽名。"
+     }
+    },
+    {
+     "w": "musician",
+     "cefr": "A2+",
+     "pos": "n.",
+     "zh": "音樂家、樂手",
+     "ipa": "/mjuˈzɪʃn/",
+     "example": {
+      "en": "Three musicians play at the cafe every weekend.",
+      "zh": "每個週末都有三位樂手在咖啡館演奏。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "perform",
+     "cefr": "B1",
+     "pos": "v.",
+     "zh": "表演、執行",
+     "ipa": "/pɚˈfɔːrm/",
+     "link": "perform + -er，做表演的人，像 worker、teacher",
+     "example": {
+      "en": "The band will perform at our annual dinner.",
+      "zh": "這個樂團將在我們的年度晚宴上表演。"
+     }
+    },
+    {
+     "w": "performance",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "表演、表現、績效",
+     "ipa": "/pɚˈfɔːrməns/",
+     "link": "perform + -ance，變成名詞，指做出來的表演或表現，像 importance、attendance",
+     "example": {
+      "en": "Her job performance improved a lot this year.",
+      "zh": "她今年的工作表現進步很多。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/pɚˈfɔːrmɚ/",
+     "zh": "表演者",
+     "en": "a person who sings, plays music, or acts for an audience",
+     "example": {
+      "en": "The best performer received a prize at the festival.",
+      "zh": "最佳表演者在藝術節上獲得了獎項。"
+     },
+     "en_zh": "為觀眾唱歌、演奏音樂或演戲的人"
+    },
+    {
+     "pos": "n.",
+     "ipa": "/pɚˈfɔːrmɚ/",
+     "zh": "（工作）表現…的人",
+     "en": "a person who does a job well or badly",
+     "distinguish": "前面常有 top、strong、poor 等形容詞，出現在職場或績效評估情境。",
+     "example": {
+      "en": "Our manager says Tom is a poor performer this quarter.",
+      "zh": "我們的經理說湯姆這一季表現不佳。"
+     },
+     "en_zh": "工作做得好或不好的人"
+    }
+   ]
+  },
+  {
+   "text": "pharmacist",
+   "type": "word",
+   "cefr": "B1+",
+   "ipa": "/ˈfɑːrməsɪst/",
+   "pos": "n.",
+   "zh": "藥師",
+   "en": "a person who prepares and sells medicine",
+   "en_zh": "配藥和賣藥的人",
+   "note": "多益常見於藥局、診所與健康相關的對話，例如請教藥師藥該怎麼吃。照片題也可能出現藥師在櫃檯遞藥給顧客的畫面。",
+   "forms": [
+    {
+     "w": "pharmacists",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "藥師（複數）",
+     "ipa": "/ˈfɑːrməsɪsts/",
+     "example": {
+      "en": "Two pharmacists work at the counter on weekday mornings.",
+      "zh": "平日早上有兩位藥師在櫃檯工作。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "ask the pharmacist",
+     "cefr": "B1+",
+     "zh": "請教藥師",
+     "example": {
+      "en": "If you have questions about the medicine, ask the pharmacist.",
+      "zh": "如果你對這種藥有問題，請教藥師。"
+     }
+    },
+    {
+     "phrase": "a licensed pharmacist",
+     "cefr": "B2",
+     "zh": "有執照的藥師",
+     "example": {
+      "en": "We are looking for a licensed pharmacist to join our store.",
+      "zh": "我們正在找一位有執照的藥師加入我們的店。"
+     }
+    },
+    {
+     "phrase": "consult a pharmacist",
+     "cefr": "B2",
+     "zh": "諮詢藥師",
+     "example": {
+      "en": "Please consult a pharmacist before you take two medicines together.",
+      "zh": "兩種藥一起吃之前，請先諮詢藥師。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "藥局",
+     "en": "The pharmacist handed the medicine to the customer.",
+     "zh": "藥師把藥遞給顧客。"
+    },
+    {
+     "tag": "徵才",
+     "en": "Our pharmacy is hiring a full-time pharmacist this spring.",
+     "zh": "我們的藥局今年春天要徵一位全職藥師。"
+    },
+    {
+     "tag": "健康",
+     "en": "The pharmacist told me to take the pills after meals.",
+     "zh": "藥師要我飯後吃這些藥丸。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "physician",
+     "cefr": "B2+",
+     "ipa": "/fɪˈzɪʃən/",
+     "diff": "拼法與發音有些像，但 physician 是看病開藥的醫師，pharmacist 是配藥、賣藥的藥師。",
+     "example": {
+      "en": "The physician will see you after the nurse checks your weight.",
+      "zh": "護理師量完你的體重後，醫師會為你看診。"
+     },
+     "zh": "醫師",
+     "kind": [
+      "spell",
+      "sound"
+     ]
+    },
+    {
+     "word": "pharmacy",
+     "cefr": "B1",
+     "ipa": "/ˈfɑːrməsi/",
+     "diff": "pharmacy 是「藥局」這個地方，pharmacist 是藥師這個人。",
+     "zh": "藥局",
+     "kind": [
+      "root",
+      "spell"
+     ],
+     "example": {
+      "en": "The pharmacy on our street opens at eight.",
+      "zh": "我們這條街上的藥局八點開門。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "chemist",
+     "cefr": "B1+",
+     "ipa": "/ˈkemɪst/",
+     "diff": "英式用法，指藥局的藥師；在美式英文中 chemist 通常指化學家。",
+     "example": {
+      "en": "The chemist on Main Street can order that medicine for you.",
+      "zh": "主街上的藥師可以為你訂購那種藥。"
+     },
+     "zh": "藥師（英式）；化學家"
+    }
+   ],
+   "family": [
+    {
+     "w": "doctor",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "醫生",
+     "ipa": "/ˈdɑːktɚ/",
+     "example": {
+      "en": "The doctor gave me a prescription for the cough.",
+      "zh": "醫生為我的咳嗽開了處方箋。"
+     }
+    },
+    {
+     "w": "nurse",
+     "cefr": "A1",
+     "pos": "n.",
+     "zh": "護理師",
+     "ipa": "/nɝːs/",
+     "example": {
+      "en": "The nurse will call you when the doctor is ready.",
+      "zh": "醫生準備好時，護理師會叫你。"
+     }
+    },
+    {
+     "w": "prescription",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "處方箋",
+     "ipa": "/prɪˈskrɪpʃn/",
+     "example": {
+      "en": "Show your prescription to the pharmacist at the counter.",
+      "zh": "請把處方箋拿給櫃檯的藥師看。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "pharmacy",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "藥局",
+     "ipa": "/ˈfɑːrməsi/",
+     "link": "pharmacist 去掉 -ist 就是 pharmacy，藥師工作的地方",
+     "example": {
+      "en": "The hospital pharmacy is located on the first floor.",
+      "zh": "醫院藥局位於一樓。"
+     }
+    },
+    {
+     "w": "pharmaceutical",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "製藥的",
+     "ipa": "/ˌfɑːrməˈsuːtɪkl/",
+     "link": "同樣來自 pharmac- 這個詞幹，指和藥有關的，常見於 pharmaceutical company（製藥公司）",
+     "example": {
+      "en": "She works for a large pharmaceutical company in Boston.",
+      "zh": "她在波士頓一家大型製藥公司工作。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "purchaser",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/ˈpɝːtʃəsɚ/",
+   "pos": "n.",
+   "zh": "買方、購買者",
+   "en": "a person or company that buys something",
+   "en_zh": "購買某物的人或公司",
+   "note": "多益在合約、訂單與保固說明中常見，指「買方」，與 seller（賣方）相對。語氣比 buyer 正式，常出現在書面文件。",
+   "grammar_note": "「買了什麼」用 of 連接：the purchaser of the goods，不要直接把物品接在 purchaser 後面。",
+   "forms": [
+    {
+     "w": "purchasers",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "買方（複數）",
+     "ipa": "/ˈpɝːtʃəsɚz/",
+     "example": {
+      "en": "All purchasers will receive a free warranty with their orders.",
+      "zh": "所有買方都會隨訂單獲得免費保固。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "potential purchaser",
+     "cefr": "B2+",
+     "zh": "潛在買家",
+     "example": {
+      "en": "We sent a catalog to every potential purchaser last week.",
+      "zh": "我們上週把型錄寄給了每位潛在買家。"
+     }
+    },
+    {
+     "phrase": "original purchaser",
+     "cefr": "B2",
+     "zh": "原始購買者",
+     "example": {
+      "en": "This warranty only covers the original purchaser of the product.",
+      "zh": "這份保固只涵蓋產品的原始購買者。"
+     }
+    },
+    {
+     "phrase": "notify the purchaser",
+     "cefr": "B2+",
+     "zh": "通知買方",
+     "example": {
+      "en": "Please notify the purchaser before the shipment leaves the warehouse.",
+      "zh": "貨物離開倉庫前，請通知買方。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "合約",
+     "en": "The purchaser must pay the full amount within thirty days.",
+     "zh": "買方必須在三十天內付清全額款項。"
+    },
+    {
+     "tag": "採購",
+     "en": "The purchaser asked the supplier for a lower price.",
+     "zh": "買方請供應商降低價格。"
+    },
+    {
+     "tag": "業務",
+     "en": "Our sales team is meeting a large purchaser this afternoon.",
+     "zh": "我們的業務團隊今天下午要和一位大買家開會。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Thank you for your message. The purchaser has confirmed the order.",
+     "zh": "謝謝您的來信，買方已確認這筆訂單。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "purchase",
+     "cefr": "B1",
+     "ipa": "/ˈpɝːtʃəs/",
+     "diff": "purchase 是「買」這個動作或動詞，purchaser 是買東西的人或公司。",
+     "usage": "purchase 可當名詞或動詞，purchaser 只當名詞，指人（可數）。",
+     "example": {
+      "en": "We will purchase ten new laptops for the sales team.",
+      "zh": "我們會替業務團隊購買十台新筆電。"
+     },
+     "zh": "購買",
+     "kind": [
+      "root",
+      "spell"
+     ]
+    },
+    {
+     "word": "supplier",
+     "cefr": "B1+",
+     "ipa": "/səˈplaɪər/",
+     "diff": "supplier 是賣東西給對方的供應商，角色和 purchaser 剛好相反。",
+     "example": {
+      "en": "The supplier agreed to deliver the parts by next Monday.",
+      "zh": "供應商同意下週一前送達這些零件。"
+     },
+     "zh": "供應商",
+     "kind": [
+      "antonym"
+     ]
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "buyer",
+     "cefr": "B1",
+     "ipa": "/ˈbaɪər/",
+     "diff": "buyer 較口語，也常指公司的採購人員；purchaser 較正式，常見於合約。",
+     "example": {
+      "en": "The buyer visited three factories before choosing a vendor.",
+      "zh": "採購人員參觀了三間工廠後才選定廠商。"
+     },
+     "zh": "買家、採購人員"
+    }
+   ],
+   "family": [
+    {
+     "w": "customer",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "顧客",
+     "ipa": "/ˈkʌstəmɚ/",
+     "example": {
+      "en": "Every customer receives a receipt after payment.",
+      "zh": "每位顧客付款後都會拿到收據。"
+     }
+    },
+    {
+     "w": "seller",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "賣方",
+     "ipa": "/ˈselɚ/",
+     "example": {
+      "en": "The seller will send the goods after payment.",
+      "zh": "賣方會在收到款項後寄出貨物。"
+     }
+    },
+    {
+     "w": "vendor",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "廠商、供應商",
+     "ipa": "/ˈvendɚ/",
+     "example": {
+      "en": "We have worked with this vendor for five years.",
+      "zh": "我們和這家廠商合作了五年。"
+     }
+    },
+    {
+     "w": "consumer",
+     "cefr": "B1+",
+     "pos": "n.",
+     "zh": "消費者",
+     "ipa": "/kənˈsuːmɚ/",
+     "example": {
+      "en": "Consumers are buying more products online this year.",
+      "zh": "今年消費者在網路上買了更多商品。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "purchase",
+     "cefr": "B1",
+     "pos": "n./v.",
+     "zh": "購買",
+     "ipa": "/ˈpɝːtʃəs/",
+     "link": "最基礎的字，「買」的正式說法，意思像 buy",
+     "example": {
+      "en": "Please keep the receipt as proof of purchase.",
+      "zh": "請保留收據作為購買證明。"
+     }
+    },
+    {
+     "w": "purchasing",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "採購",
+     "ipa": "/ˈpɝːtʃəsɪŋ/",
+     "link": "purchase + -ing，把「買」變成名詞，指公司的採購工作，如 purchasing department",
+     "example": {
+      "en": "The purchasing department ordered new chairs last week.",
+      "zh": "採購部門上週訂了新椅子。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "purse",
+   "type": "word",
+   "cefr": "A2+",
+   "ipa": "/pɝːs/",
+   "pos": "n.",
+   "zh": "手提包、皮包；零錢包",
+   "en": "a small bag used to carry money and other small things",
+   "en_zh": "用來裝錢和其他小東西的小包包",
+   "note": "多益常出現在失物招領、購物與機場情境。美式英語多指女用手提包，英式英語常指零錢包。",
+   "forms": [
+    {
+     "w": "purses",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "皮包（複數）",
+     "ipa": "/ˈpɝːsɪz/",
+     "example": {
+      "en": "Several purses were left at the front desk yesterday.",
+      "zh": "昨天有幾個皮包被留在櫃檯。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "leather purse",
+     "cefr": "B1",
+     "zh": "皮製皮包",
+     "example": {
+      "en": "She bought a leather purse at the airport shop.",
+      "zh": "她在機場商店買了一個皮製皮包。"
+     }
+    },
+    {
+     "phrase": "lost purse",
+     "cefr": "A2+",
+     "zh": "遺失的皮包",
+     "example": {
+      "en": "The lost purse was returned to its owner this morning.",
+      "zh": "遺失的皮包今天早上已還給失主。"
+     }
+    },
+    {
+     "phrase": "in one's purse",
+     "cefr": "A2+",
+     "zh": "在某人的皮包裡",
+     "example": {
+      "en": "Her phone and keys are in her purse.",
+      "zh": "她的手機和鑰匙在她的皮包裡。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "失物招領",
+     "en": "Someone found a purse near the elevator on the third floor.",
+     "zh": "有人在三樓電梯附近撿到一個皮包。"
+    },
+    {
+     "tag": "購物",
+     "en": "This store sells purses, belts, and other leather goods.",
+     "zh": "這家店賣皮包、皮帶和其他皮革製品。"
+    },
+    {
+     "tag": "出差",
+     "en": "Keep your purse close to you at the crowded train station.",
+     "zh": "在擁擠的火車站，請把皮包帶在身邊。"
+    },
+    {
+     "tag": "機場",
+     "en": "Please put your purse on the belt for the security check.",
+     "zh": "請把您的皮包放在輸送帶上接受安檢。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "wallet",
+     "cefr": "A2+",
+     "ipa": "/ˈwɑːlɪt/",
+     "diff": "wallet 是放紙鈔和卡片的小皮夾；美式 purse 是比較大的手提包。",
+     "example": {
+      "en": "He left his wallet and credit cards in the taxi.",
+      "zh": "他把皮夾和信用卡忘在計程車上了。"
+     },
+     "zh": "皮夾",
+     "kind": [
+      "meaning"
+     ]
+    },
+    {
+     "word": "pursue",
+     "cefr": "B2",
+     "ipa": "/pərˈsuː/",
+     "diff": "拼法和發音都像，但 pursue 是動詞，意思是「追求、從事」。",
+     "usage": "purse 是名詞（包包），pursue 是動詞，後面接目標或事業。",
+     "example": {
+      "en": "She decided to pursue a career in international marketing.",
+      "zh": "她決定從事國際行銷的工作。"
+     },
+     "zh": "追求、從事",
+     "kind": [
+      "spell",
+      "sound"
+     ]
+    },
+    {
+     "word": "nurse",
+     "cefr": "A1",
+     "ipa": "/nɝːs/",
+     "diff": "nurse 是「護理師」，和 purse 只差第一個字母，發音押韻。",
+     "zh": "護理師",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The company nurse is in the office on Mondays.",
+      "zh": "公司的護理師星期一會在辦公室。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "handbag",
+     "cefr": "A2+",
+     "pos": "n.",
+     "zh": "手提包",
+     "ipa": "/ˈhændbæɡ/",
+     "example": {
+      "en": "The shop is having a sale on handbags this week.",
+      "zh": "這家店本週手提包特價。"
+     }
+    },
+    {
+     "w": "briefcase",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "公事包",
+     "ipa": "/ˈbriːfkeɪs/",
+     "example": {
+      "en": "He carries the contract in his briefcase.",
+      "zh": "他把合約放在公事包裡帶著。"
+     }
+    },
+    {
+     "w": "backpack",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "後背包",
+     "ipa": "/ˈbækpæk/",
+     "example": {
+      "en": "Please leave your backpack at the front desk.",
+      "zh": "請把後背包寄放在櫃檯。"
+     }
+    },
+    {
+     "w": "pocket",
+     "cefr": "A2",
+     "pos": "n.",
+     "zh": "口袋",
+     "ipa": "/ˈpɑːkɪt/",
+     "example": {
+      "en": "He put the receipt in his jacket pocket.",
+      "zh": "他把收據放進外套口袋。"
+     }
     }
    ],
    "derived": [],
@@ -685,588 +1466,29 @@
    "senses": [
     {
      "pos": "n.",
-     "ipa": "/ˈtrænzɪt/",
-     "zh": "運輸、運送過程",
-     "en": "the act of moving goods or people from one place to another",
+     "ipa": "/pɝːs/",
+     "zh": "手提包",
+     "en": "a bag that women carry for money, keys and a phone",
+     "distinguish": "美式英語最常見的意思，多指女用手提包",
      "example": {
-      "en": "The goods were insured while they were in transit.",
-      "zh": "這些貨物在運送途中有投保。"
-     }
+      "en": "She took her phone out of her purse.",
+      "zh": "她從皮包裡拿出手機。"
+     },
+     "en_zh": "女性用來裝錢、鑰匙和手機的包包"
     },
     {
      "pos": "n.",
-     "ipa": "/ˈtrænzɪt/",
-     "zh": "大眾運輸",
-     "en": "a system of buses and trains that people use in a city",
-     "distinguish": "常與 public 連用，談論通勤與城市交通。",
+     "ipa": "/pɝːs/",
+     "zh": "零錢包",
+     "en": "a small bag for keeping coins",
+     "distinguish": "英式英語常用；句中有 coins、change 時，多半是這個意思",
      "example": {
-      "en": "Public transit is cheaper than driving downtown every day.",
-      "zh": "搭大眾運輸比每天開車進市區便宜。"
-     }
-    },
-    {
-     "pos": "n.",
-     "ipa": "/ˈtrænzɪt/",
-     "zh": "轉機、過境",
-     "en": "a short stop at an airport on the way to another place",
-     "distinguish": "出現在機場情境，常見 transit passenger、transit area。",
-     "example": {
-      "en": "Passengers in transit must go through security again.",
-      "zh": "轉機的旅客必須再通過一次安檢。"
-     }
+      "en": "He kept a few coins in a small purse.",
+      "zh": "他在一個小零錢包裡放了幾枚硬幣。"
+     },
+     "en_zh": "用來放硬幣的小包"
     }
    ]
-  },
-  {
-   "text": "trash",
-   "type": "word",
-   "cefr": "A2",
-   "ipa": "/træʃ/",
-   "pos": "n.",
-   "zh": "垃圾",
-   "en": "things you throw away because you do not need them",
-   "note": "指丟棄的垃圾，是美式常用字，辦公室、飯店與公共場所的告示常看到。也可當動詞，意思是「丟掉」。",
-   "grammar_note": "trash 是不可數名詞，不加 s，也不能說 a trash；要數量時用 a piece of trash。",
-   "forms": [
-    {
-     "w": "trashes",
-     "label": "第三人稱單數",
-     "pos": "v.",
-     "zh": "丟掉",
-     "ipa": "/ˈtræʃɪz/",
-     "example": {
-      "en": "He trashes old documents every Friday to keep his desk clean.",
-      "zh": "他每週五都會丟掉舊文件，讓桌面保持整潔。"
-     }
-    },
-    {
-     "w": "trashed",
-     "label": "過去式／過去分詞",
-     "pos": "v.",
-     "zh": "丟掉",
-     "ipa": "/træʃt/",
-     "example": {
-      "en": "The staff trashed the broken chairs before the inspection.",
-      "zh": "員工在檢查前把壞掉的椅子丟掉了。"
-     }
-    },
-    {
-     "w": "trashing",
-     "label": "現在分詞",
-     "pos": "v.",
-     "zh": "丟掉",
-     "ipa": "/ˈtræʃɪŋ/",
-     "example": {
-      "en": "Employees are trashing too much paper in our office.",
-      "zh": "員工在我們辦公室丟掉太多紙張了。"
-     }
-    }
-   ],
-   "collocations": [
-    {
-     "phrase": "take out the trash",
-     "zh": "倒垃圾",
-     "example": {
-      "en": "Please take out the trash before you leave tonight.",
-      "zh": "今晚離開前請把垃圾拿出去倒。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "trash can",
-     "zh": "垃圾桶",
-     "example": {
-      "en": "There is a trash can next to every printer.",
-      "zh": "每台印表機旁邊都有一個垃圾桶。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "trash bag",
-     "zh": "垃圾袋",
-     "example": {
-      "en": "We ran out of trash bags in the kitchen.",
-      "zh": "廚房的垃圾袋用完了。"
-     },
-     "cefr": "A2"
-    }
-   ],
-   "examples": [
-    {
-     "tag": "辦公室",
-     "en": "Please put your paper cups in the trash after the meeting.",
-     "zh": "會議結束後，請把紙杯丟進垃圾桶。"
-    },
-    {
-     "tag": "公告",
-     "en": "Trash will be collected every Monday and Thursday morning.",
-     "zh": "垃圾會在每週一和週四早上收取。"
-    },
-    {
-     "tag": "倉庫",
-     "en": "The workers removed all the trash from the loading area.",
-     "zh": "工人把裝卸區的垃圾全部清走了。"
-    },
-    {
-     "tag": "電腦",
-     "en": "I accidentally trashed the file instead of saving it.",
-     "zh": "我不小心把檔案丟掉，而不是存檔。"
-    }
-   ],
-   "family": [
-    {
-     "w": "garbage",
-     "pos": "n.",
-     "zh": "垃圾",
-     "ipa": "/ˈɡɑːrbɪdʒ/",
-     "example": {
-      "en": "The garbage truck arrives early on Tuesday mornings.",
-      "zh": "垃圾車在週二一大早就會到。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "w": "waste",
-     "pos": "n.",
-     "zh": "廢棄物、浪費",
-     "ipa": "/weɪst/",
-     "example": {
-      "en": "We should reduce food waste in the cafeteria.",
-      "zh": "我們應該減少自助餐廳的食物浪費。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "rubbish",
-     "pos": "n.",
-     "zh": "垃圾（英式）",
-     "ipa": "/ˈrʌbɪʃ/",
-     "example": {
-      "en": "Please do not leave any rubbish in the hall.",
-      "zh": "請不要在大廳留下任何垃圾。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "derived": [],
-   "pos_uses": [
-    {
-     "pos": "n.",
-     "ipa": "/træʃ/",
-     "zh": "垃圾",
-     "en": "something you throw away because you do not want it",
-     "en_zh": "你不想要而丟掉的東西",
-     "example": {
-      "en": "Please separate the trash and the recycling.",
-      "zh": "請把垃圾和回收物分開。"
-     }
-    },
-    {
-     "pos": "v.",
-     "ipa": "/træʃ/",
-     "zh": "丟棄、扔掉",
-     "en": "to throw something away because you do not need it",
-     "en_zh": "因為不需要而把某物丟掉",
-     "example": {
-      "en": "She trashed the old brochures and ordered new ones.",
-      "zh": "她把舊的手冊丟掉，另外訂了新的。"
-     }
-    }
-   ],
-   "senses": []
-  },
-  {
-   "text": "temporarily",
-   "type": "word",
-   "cefr": "B2",
-   "ipa": "/ˌtempəˈrerəli/",
-   "pos": "adv.",
-   "zh": "暫時地",
-   "en": "for a short time only, not forever",
-   "note": "多益最常出現在公告與通知中，說明店面、服務或職務「暫時」的狀態，例如 temporarily closed、temporarily unavailable。語氣中立、客氣。",
-   "grammar_note": "temporarily 是副詞，常放在 be 動詞或助動詞之後、過去分詞之前（is temporarily closed）；要修飾名詞時用形容詞 temporary。",
-   "forms": [],
-   "collocations": [
-    {
-     "phrase": "temporarily closed",
-     "zh": "暫時關閉",
-     "example": {
-      "en": "The museum is temporarily closed for cleaning this week.",
-      "zh": "博物館這週因清潔而暫時關閉。"
-     },
-     "cefr": "B1+"
-    },
-    {
-     "phrase": "temporarily unavailable",
-     "zh": "暫時無法使用",
-     "example": {
-      "en": "This service is temporarily unavailable. Please try again later.",
-      "zh": "此服務暫時無法使用，請稍後再試。"
-     },
-     "cefr": "B2"
-    },
-    {
-     "phrase": "temporarily out of stock",
-     "zh": "暫時缺貨",
-     "example": {
-      "en": "The blue model is temporarily out of stock at our store.",
-      "zh": "藍色款式在我們店裡暫時缺貨。"
-     },
-     "cefr": "B2"
-    },
-    {
-     "phrase": "temporarily in charge",
-     "zh": "暫時負責",
-     "example": {
-      "en": "Mr. Chen is temporarily in charge while the director is away.",
-      "zh": "主任不在期間，陳先生暫時負責。"
-     },
-     "cefr": "B2"
-    }
-   ],
-   "examples": [
-    {
-     "tag": "公告",
-     "en": "Parking will be temporarily limited because of road work.",
-     "zh": "因道路施工，停車將暫時受到限制。"
-    },
-    {
-     "tag": "會議",
-     "en": "Ms. Lee will temporarily take over my duties next week.",
-     "zh": "李小姐下週會暫時接手我的工作。"
-    },
-    {
-     "tag": "人事",
-     "en": "He was temporarily moved to the Seoul office last month.",
-     "zh": "他上個月被暫時調到首爾辦公室。"
-    },
-    {
-     "tag": "採購",
-     "en": "The supplier temporarily raised prices because of a shortage.",
-     "zh": "供應商因為短缺而暫時調高價格。"
-    }
-   ],
-   "confusable": [
-    {
-     "word": "temporary",
-     "ipa": "/ˈtempəreri/",
-     "diff": "temporary 是形容詞，意思也是「暫時的」，但詞性不同。",
-     "zh": "暫時的、臨時的",
-     "kind": [
-      "spell",
-      "root"
-     ],
-     "usage": "temporary 修飾名詞（a temporary job），temporarily 修飾動詞或形容詞（temporarily closed）。",
-     "example": {
-      "en": "She accepted a temporary job in the sales department.",
-      "zh": "她接受了銷售部門的一份臨時工作。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "family": [
-    {
-     "w": "briefly",
-     "pos": "adv.",
-     "zh": "簡短地、短暫地",
-     "ipa": "/ˈbriːfli/",
-     "example": {
-      "en": "The manager briefly explained the new schedule.",
-      "zh": "經理簡短地說明了新的時間表。"
-     },
-     "cefr": "B2"
-    },
-    {
-     "w": "permanently",
-     "pos": "adv.",
-     "zh": "永久地",
-     "ipa": "/ˈpɜːrmənəntli/",
-     "example": {
-      "en": "The shop has closed permanently after ten years.",
-      "zh": "這家店營業十年後已永久歇業。"
-     },
-     "cefr": "B2"
-    }
-   ],
-   "derived": [
-    {
-     "w": "temporary",
-     "pos": "adj.",
-     "zh": "暫時的、臨時的",
-     "ipa": "/ˈtempəˌreri/",
-     "link": "字根 tempor 表示「時間」，加 -ary 變形容詞，像 primary、necessary，意思是只持續一段時間的",
-     "cefr": "B1"
-    },
-    {
-     "w": "temp",
-     "pos": "n.",
-     "zh": "臨時員工（口語）",
-     "ipa": "/temp/",
-     "link": "temporary 的縮寫，口語指短期雇用的人",
-     "cefr": "B2"
-    }
-   ],
-   "pos_uses": [],
-   "senses": []
-  },
-  {
-   "text": "towel",
-   "type": "word",
-   "cefr": "A2",
-   "ipa": "/ˈtaʊəl/",
-   "pos": "n.",
-   "zh": "毛巾",
-   "en": "a piece of cloth or paper used to dry your hands or body",
-   "note": "多益常見於飯店、健身房與辦公室的情境，例如房務送毛巾、洗手間的擦手紙巾（paper towel）。",
-   "grammar_note": "towel 是可數名詞，單數要加 a 或 the；擦手紙巾的 paper towel 也是可數，也常用複數 paper towels。",
-   "forms": [
-    {
-     "w": "towels",
-     "label": "複數",
-     "pos": "n.",
-     "zh": "毛巾（複數）",
-     "ipa": "/ˈtaʊəlz/",
-     "example": {
-      "en": "We ordered fifty white towels for the new guest rooms.",
-      "zh": "我們為新客房訂了五十條白毛巾。"
-     }
-    }
-   ],
-   "collocations": [
-    {
-     "phrase": "bath towel",
-     "zh": "浴巾",
-     "example": {
-      "en": "Guests can find a bath towel in each closet.",
-      "zh": "房客可以在每個衣櫃裡找到一條浴巾。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "paper towel",
-     "zh": "擦手紙巾",
-     "example": {
-      "en": "The kitchen is out of paper towels again.",
-      "zh": "廚房的擦手紙巾又用完了。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "hand towel",
-     "zh": "擦手巾",
-     "example": {
-      "en": "Please put the hand towel back after use.",
-      "zh": "使用後請把擦手巾放回原處。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "towel rack",
-     "zh": "毛巾架",
-     "example": {
-      "en": "The towel rack in Room 305 is broken.",
-      "zh": "305 號房的毛巾架壞了。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "examples": [
-    {
-     "tag": "飯店",
-     "en": "Housekeeping will bring a clean towel to your room.",
-     "zh": "房務人員會送一條乾淨的毛巾到您的房間。"
-    },
-    {
-     "tag": "健身房",
-     "en": "Each member receives a free towel at the gym.",
-     "zh": "每位會員在健身房都能領到一條免費毛巾。"
-    },
-    {
-     "tag": "辦公室",
-     "en": "Someone left a wet towel in the staff bathroom.",
-     "zh": "有人把濕毛巾留在員工洗手間。"
-    }
-   ],
-   "confusable": [
-    {
-     "word": "tower",
-     "ipa": "/ˈtaʊər/",
-     "diff": "tower 是高塔或大樓，發音 /ˈtaʊɚ/ 和 towel 很像，但意思完全不同。",
-     "zh": "塔、高樓",
-     "kind": [
-      "spell",
-      "sound"
-     ],
-     "example": {
-      "en": "The company office is on the top floor of the tower.",
-      "zh": "公司辦公室在那棟大樓的最高層。"
-     },
-     "cefr": "A2"
-    }
-   ],
-   "family": [
-    {
-     "w": "napkin",
-     "pos": "n.",
-     "zh": "餐巾",
-     "ipa": "/ˈnæpkɪn/",
-     "example": {
-      "en": "Please put a napkin beside each plate.",
-      "zh": "請在每個盤子旁放一張餐巾。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "tissue",
-     "pos": "n.",
-     "zh": "面紙",
-     "ipa": "/ˈtɪʃuː/",
-     "example": {
-      "en": "There is a box of tissues on the front desk.",
-      "zh": "櫃檯上有一盒面紙。"
-     },
-     "cefr": "B1"
-    },
-    {
-     "w": "blanket",
-     "pos": "n.",
-     "zh": "毯子",
-     "ipa": "/ˈblæŋkɪt/",
-     "example": {
-      "en": "Guests may ask for an extra blanket at any time.",
-      "zh": "房客隨時可以要求多一條毯子。"
-     },
-     "cefr": "A2"
-    }
-   ],
-   "derived": [],
-   "pos_uses": [],
-   "senses": []
-  },
-  {
-   "text": "tomato",
-   "type": "word",
-   "cefr": "A1",
-   "ipa": "/təˈmeɪtoʊ/",
-   "pos": "n.",
-   "zh": "番茄",
-   "en": "a round red fruit that is often eaten as a vegetable",
-   "note": "多益常出現在餐廳菜單、點餐對話與食品採購的情境，例如 tomato sauce、tomato soup。",
-   "grammar_note": "tomato 的複數是 tomatoes（加 -es），不是 tomatos；一般泛指時多用複數。",
-   "forms": [
-    {
-     "w": "tomatoes",
-     "label": "複數",
-     "pos": "n.",
-     "zh": "番茄（複數）",
-     "ipa": "/təˈmeɪtoʊz/",
-     "example": {
-      "en": "The restaurant buys tomatoes from a local farm every week.",
-      "zh": "這家餐廳每週向當地農場買番茄。"
-     }
-    }
-   ],
-   "collocations": [
-    {
-     "phrase": "tomato sauce",
-     "zh": "番茄醬汁",
-     "example": {
-      "en": "The pasta comes with a rich tomato sauce.",
-      "zh": "這份義大利麵附濃郁的番茄醬汁。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "tomato soup",
-     "zh": "番茄湯",
-     "example": {
-      "en": "Today's special is tomato soup with garlic bread.",
-      "zh": "今日特餐是番茄湯搭配蒜香麵包。"
-     },
-     "cefr": "A2"
-    },
-    {
-     "phrase": "cherry tomato",
-     "zh": "小番茄",
-     "example": {
-      "en": "Add a few cherry tomatoes to each plate.",
-      "zh": "每個盤子裡加幾顆小番茄。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "examples": [
-    {
-     "tag": "餐廳",
-     "en": "Would you like tomato or lettuce on your sandwich?",
-     "zh": "您的三明治要加番茄還是生菜？"
-    },
-    {
-     "tag": "採購",
-     "en": "This tomato looks too soft to use in the salad.",
-     "zh": "這顆番茄看起來太軟，不適合用在沙拉裡。"
-    },
-    {
-     "tag": "農業",
-     "en": "Our company grows only one kind of tomato in this area.",
-     "zh": "我們公司在這個地區只種一種番茄。"
-    }
-   ],
-   "confusable": [
-    {
-     "word": "potato",
-     "ipa": "/pəˈteɪˌtoʊ/",
-     "diff": "potato 是馬鈴薯，拼法與發音都和 tomato 很像，但是是不同的食物。",
-     "zh": "馬鈴薯",
-     "kind": [
-      "spell",
-      "sound"
-     ],
-     "example": {
-      "en": "The steak comes with a baked potato and a salad.",
-      "zh": "牛排附有烤馬鈴薯和一份沙拉。"
-     },
-     "cefr": "A1"
-    }
-   ],
-   "family": [
-    {
-     "w": "vegetable",
-     "pos": "n.",
-     "zh": "蔬菜",
-     "ipa": "/ˈvedʒtəbəl/",
-     "example": {
-      "en": "We serve fresh vegetables at lunch every day.",
-      "zh": "我們每天午餐都供應新鮮蔬菜。"
-     },
-     "cefr": "A1"
-    },
-    {
-     "w": "fruit",
-     "pos": "n.",
-     "zh": "水果",
-     "ipa": "/fruːt/",
-     "example": {
-      "en": "The store sells fresh fruit from local farms.",
-      "zh": "這家店販售當地農場的新鮮水果。"
-     },
-     "cefr": "A1"
-    },
-    {
-     "w": "ingredient",
-     "pos": "n.",
-     "zh": "食材、成分",
-     "ipa": "/ɪnˈɡriːdiənt/",
-     "example": {
-      "en": "Fresh ingredients make our recipes taste better.",
-      "zh": "新鮮食材讓我們的料理更美味。"
-     },
-     "cefr": "B1"
-    }
-   ],
-   "derived": [],
-   "pos_uses": [],
-   "senses": []
   }
  ]
 }

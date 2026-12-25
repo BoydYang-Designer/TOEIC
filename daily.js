@@ -2372,6 +2372,8 @@ function openVocabByHash(k) { // k：直接指定單字（單字練習便利貼�
    · 練習頁自己會把畫面狀態記在 sessionStorage（分頁、篩選、做到第幾題），關掉再打開會接著做。
    · 點單字看詳解：練習頁呼叫 prVocab(字) → 關掉便利貼、開詳解；詳解頁按「返回」→ backToVocab 還原原本畫面並重開便利貼。
    · 練習頁的存檔經由這一頁寫入（cloud-sync.js），雲端同步只有這一頁在跑。 */
+/* cloud-sync.js 要重新載入畫面前會先問：測驗作答中、錄音中、單字練習開著 → 不自動重新載入，改成跳出提示 */
+window.csBusy = () => QZ.st === 'run' || SK.st !== 'idle' || PR.st !== 'idle' || !!document.getElementById('pr-pop');
 let PR_SNAP = null; // 從練習點進詳解之前的畫面
 function openPractice() {
   if (document.getElementById('pr-pop')) return;
