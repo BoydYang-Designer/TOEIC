@@ -954,7 +954,7 @@ class Daily(Profile):
     empty_hint = '資料夾內沒有找到其他 .json 檔。\n請把副檔放在程式所在資料夾，再按「重新掃描」，例如 w1d3.json。'
     done_note = '記得把對應的 mp3 放進 audio 資料夾（例如 audio/daily/w1d3.mp3），並完成 timing 對時。（若合併的是 _extra 或 _fix 補丁，重新整理網頁即可看到；文稿補丁需要重錄 mp3 並重新對時。）'
     XTYPES = ('word', 'phrase', 'sentence')
-    compact = True   # daily.json 很大：寫回時不縮排（約 18.8MB → 8MB，內容完全相同）
+    compact = True   # daily.json 很大：寫回時一個單字一行、不縮排（dump_lines）
 
     @staticmethod
     def is_patch(e):
@@ -5069,15 +5069,39 @@ def backup_main(main_path, prefix):
     return dst
 
 
+def dump_lines(data):
+    """一筆一行的 JSON（daily.json、quiz_items.json 用）：文章的每個欄位一行、每個單字詳解一行，不縮排，大小和壓成一行差不多。
+    目的：兩台電腦改到不同的字時 Git 能自動合併，也看得出改了哪個字。逗號放在行首，新增一筆才不會動到上一行。
+    daily_timestamps、remove_extra、全.py 寫 daily.json 時都借用這個函式，排版只在這裡維護一份。"""
+    J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+
+    def rows(a, one):
+        return '[\n' + '\n,'.join(one(o) for o in a) + '\n]' if a else '[]'
+
+    def field(v):       # 物件陣列（extra_vocab、vocab、questions、timing…）→ 一筆一行；其他值一行
+        return rows(v, J) if isinstance(v, list) and v and all(isinstance(o, dict) for o in v) else J(v)
+
+    def item(o):
+        if isinstance(o, dict) and ('passage' in o or 'extra_vocab' in o):
+            return '{' + '\n,'.join(J(k) + ':' + field(v) for k, v in o.items()) + '}'
+        return J(o)
+    if isinstance(data, list):
+        return rows(data, item) + '\n'
+    return '{' + '\n,'.join(J(k) + ':' + (rows(v, item) if k == 'items' and isinstance(v, list) else J(v)) for k, v in data.items()) + '}\n'
+
+
 def write_main(main_path, data, compact=False):
-    """compact=True：不縮排、不換行（daily.json、quiz_items.json 用，檔案小很多，內容完全相同）。"""
+    """compact=True：一筆一行、不縮排（daily.json、quiz_items.json；daily.json 不論怎麼呼叫都用這種）。寫入前先確認讀回來完全相同。"""
+    compact = compact or os.path.basename(main_path).lower() == 'daily.json'
     tmp = main_path + '.tmp'
+    if compact:
+        text = dump_lines(data)
+        if json.loads(text) != json.loads(json.dumps(data)):
+            raise ValueError('寫入前檢查失敗：排版後的內容和原本不同，主檔沒有修改')
+    else:
+        text = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
     with open(tmp, 'w', encoding='utf-8', newline='\n' if compact else None) as f:
-        if compact:
-            json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
-        else:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write('\n')
+        f.write(text)
     os.replace(tmp, main_path)
 
 

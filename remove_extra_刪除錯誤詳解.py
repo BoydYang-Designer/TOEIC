@@ -222,18 +222,25 @@ def load(jp):
     return json.loads(raw), raw, rawb.startswith(b'\xef\xbb\xbf')
 
 
+def json_merge():
+    """借用 json_merge 的 write_main（daily.json 的排版只在那裡維護一份）。"""
+    import glob, importlib.util
+    ps = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "json_merge*.py")))
+    if not ps:
+        raise FileNotFoundError("找不到 json_merge_合併JSON.py（要放在同一個資料夾），daily.json 沒有修改")
+    spec = importlib.util.spec_from_file_location("json_merge", ps[0])
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def save(jp, data, raw, bom, picked):
     bak = '%s.bak-%s' % (jp, time.strftime('%Y%m%d-%H%M%S'))
     shutil.copy2(jp, bak)
     ids = {id(e) for _, e in picked}
     for cont, _ in picked:
         cont['extra_vocab'] = [e for e in cont['extra_vocab'] if id(e) not in ids]
-    m = re.search(r'\n( +)\S', raw)
-    out = json.dumps(data, ensure_ascii=False, indent=len(m.group(1)) if m else None)
-    if '\r\n' in raw:
-        out = out.replace('\r\n', '\n').replace('\n', '\r\n')
-    with open(jp, 'wb') as f:
-        f.write((b'\xef\xbb\xbf' if bom else b'') + out.encode('utf-8'))
+    json_merge().write_main(jp, data, compact=True)
     return os.path.basename(bak)
 
 

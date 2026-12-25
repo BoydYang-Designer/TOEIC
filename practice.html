@@ -105,7 +105,7 @@ const match=x=>(art==='all'||x.froms.has(art))&&(src==='all'||(src==='tsl'&&x.ts
 /* ===== 單字分類（vocab_tags.json：多個網站共用，由 json_merge_合併JSON.py「單字分類」維護；這裡只讀不寫）=====
    總表排序選「主題」會依主題分組（可展開／收合）；主題、情境篩選同時套用在「總表」與「測驗」。讀不到檔案就當作沒有分類，其他功能不受影響。 */
 const TG={map:new Map(),spec:null,err:'',sig:''};
-async function loadTags(){let txt='';try{const r=await fetch('vocab_tags.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);txt=await r.text();TG.err=''}catch(e){TG.err=String(e&&e.message||e);return false}
+async function loadTags(){let txt='';try{const r=await fetch('vocab_tags.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);txt=await r.text();TG.err=''}catch(e){TG.err=String(e&&e.message||e);return false}
   let j=null;try{j=JSON.parse(txt)}catch(e){TG.err='JSON 格式錯誤';return false}
   const sig=txt.length+':'+((j&&j.items)||[]).length;if(sig===TG.sig)return false;
   const m=new Map();((j&&Array.isArray(j.items))?j.items:[]).forEach(t=>{if(t&&t.word)m.set(dnNorm(t.word),t)});
@@ -154,7 +154,7 @@ function refresh(){loadS();dpLoad();try{P=JSON.parse(localStorage.getItem(PK)||'
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&POOL.length)refresh()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
-async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-store'})).json()}catch(e){}
+async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-cache'})).json()}catch(e){}
   if(!j){document.getElementById('sum').textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return}
   await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;

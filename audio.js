@@ -9,7 +9,7 @@ function spkBtn() {
   setTimeout(done, 30000); return done;
 }
 const AU = { idx: null, el: null, bad: {}, noLet: false, rate: 1, speed: 1 };
-async function auLoad() { try { const r = await fetch('audio/index.json', { cache: 'no-store' }); if (r.ok) AU.idx = await r.json(); } catch (e) {} }
+async function auLoad() { try { const r = await fetch('audio/index.json', { cache: 'no-cache' }); if (r.ok) AU.idx = await r.json(); } catch (e) {} }
 function auCopy(t) {
   const b = typeof event !== 'undefined' && event && event.target, o = b && b.textContent, done = () => { if (b) { b.textContent = '✓'; setTimeout(() => { b.textContent = o; }, 1000); } };
   const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); };

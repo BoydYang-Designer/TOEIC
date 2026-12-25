@@ -258,33 +258,6 @@ def remap_timing(old, new, tm):
     return keep, gone, changed
 
 
-def dump_item(o):
-    """照 daily.json 原本的排版寫出一篇（其他篇不會被動到）。"""
-    store = []
-
-    def walk(v, inpro=False):
-        if isinstance(v, dict):
-            for k, u in v.items():
-                if inpro and isinstance(u, list) and u and all(isinstance(n, (int, float)) for n in u):
-                    store.append(json.dumps(u, separators=(',', ':')))
-                    v[k] = '@@%d@@' % (len(store) - 1)
-                else:
-                    walk(u, inpro or k == 'prosody')
-        elif isinstance(v, list):
-            for j, u in enumerate(v):
-                if isinstance(u, dict) and 'start' in u and 'words' not in u and set(u) <= {'start', 'end', 'from', 'to'}:
-                    store.append(json.dumps(u, ensure_ascii=False))
-                    v[j] = '@@%d@@' % (len(store) - 1)
-                else:
-                    walk(u, inpro)
-    o = copy.deepcopy(o)
-    walk(o)
-    s = json.dumps(o, ensure_ascii=False, indent=2)
-    for n, u in enumerate(store):
-        s = s.replace('"@@%d@@"' % n, u)
-    return s.replace('\n', '\r\n    ')
-
-
 HEAD_END = re.compile(r'[.!?。！？…][」』”’）)"\']*$')
 
 
@@ -334,10 +307,13 @@ def passage_commit(plan, zdel):
         x['edited'] = time.strftime('%Y-%m-%d')
         x['review_pending'] = True
     bk = backup_main('daily_before_passage')
-    out = plan['raw'][:plan['a0']] + dump_item(x) + plan['raw'][plan['b0']:]
-    json.loads(out)   # 寫入前再驗證一次是合法 JSON
-    with open(MAIN, 'wb') as f:
-        f.write(out.encode('utf-8'))
+    data = json.loads(plan['raw'])
+    items = data['items'] if isinstance(data, dict) else data
+    items[next(i for i, o in enumerate(items) if (o.get('week'), o.get('day')) == (x['week'], x['day']))] = x
+    m = jm()
+    if m is None:
+        raise RuntimeError('無法載入 json_merge：%s' % _JM.get('err'))
+    m.write_main(MAIN, data, compact=True)   # 排版（一個單字一行）與寫入前檢查都在 json_merge
     return bk
 
 

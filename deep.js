@@ -7,7 +7,7 @@
   let sel = { text: '', ctx: '' }, draft = null, FILE = []; // FILE＝word_deep.json（json_merge_合併JSON.py 合併出來的回答）
   async function pull() {
     try {
-      const res = await fetch('word_deep.json', { cache: 'no-store' }); if (!res.ok) return;
+      const res = await fetch('word_deep.json', { cache: 'no-cache' }); if (!res.ok) return;
       const j = await res.json(); if (!Array.isArray(j.items)) return;
       FILE = j.items.map(v => ({ id: v.id, word: v.word, type: v.type, words: v.words || [], quote: v.quote, q: v.q, replaces: v.replaces, a: v, file: true }));
       const ids = new Set(FILE.map(v => v.id)), L = load(), rest = L.filter(v => !ids.has(v.id));

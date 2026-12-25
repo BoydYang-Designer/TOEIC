@@ -349,7 +349,7 @@ let dnPullAt = 0;
 async function dnPullReports() {
   if (Date.now() - dnPullAt < 10000) return; dnPullAt = Date.now();
   try {
-    const res = await fetch('reports_ai.json', { cache: 'no-store' }); if (!res.ok) return;
+    const res = await fetch('reports_ai.json', { cache: 'no-cache' }); if (!res.ok) return;
     const j = await res.json(); let n = 0;
     (Array.isArray(j.items) ? j.items : []).forEach(r => {
       const o = r && dnReports().find(q => q.id === r.id);

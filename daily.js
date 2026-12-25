@@ -2396,7 +2396,7 @@ function ldRestore(o) { // 先把那一篇開成內文頁（返回鍵才會回�
 }
 async function boot() {
   try {
-    const res = await fetch('daily.json', { cache: 'no-store' });
+    const res = await fetch('daily.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     setItems(itemsOf(await res.json()));
     await auLoad();

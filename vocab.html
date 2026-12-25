@@ -208,7 +208,7 @@ document.addEventListener('click', e => {
 document.getElementById('q').addEventListener('input', e => { F.q = e.target.value; paint(); });
 
 /* 載入：優先讀 vocab_index.json（scan_audio_更新音檔索引.py 產生的小檔，只有已收錄的字）；沒有才退回讀整份 daily.json */
-const getJ = async u => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+const getJ = async u => { try { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 async function boot() {
   paint();
   const ix = IX = await getJ('vocab_index.json');

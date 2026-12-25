@@ -236,8 +236,8 @@ async function qzAiCopy() {
   try { await navigator.clipboard.writeText(text); dnToast(`已複製 ${pick.length} 題`); } catch (e) { dnToast('複製失敗，請再按一次'); }
 }
 async function qzLoadItems() { // 讀不到（沒有這個檔、或雙擊開啟 file://）就當作沒有，不影響其他題目
-  try { const r = await fetch('quiz_items.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); QZ_ITEMS = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []); } } catch (e) { QZ_ITEMS = []; }
-  try { const r = await fetch('quiz_explain.json', { cache: 'no-store' }); if (r.ok) QZ_EXP = new Map(((await r.json()).items || []).map(it => [it.id, it.explain])); } catch (e) {}
+  try { const r = await fetch('quiz_items.json', { cache: 'no-cache' }); if (r.ok) { const j = await r.json(); QZ_ITEMS = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : []); } } catch (e) { QZ_ITEMS = []; }
+  try { const r = await fetch('quiz_explain.json', { cache: 'no-cache' }); if (r.ok) QZ_EXP = new Map(((await r.json()).items || []).map(it => [it.id, it.explain])); } catch (e) {}
   try { if (window.dpPull) await window.dpPull(); } catch (e) {} // 深入詳解的練習題（word_deep.json）
 }
 const qzLibItem = (it, keys) => { // 題目掛在字庫（a＝w0d1）、而這個字的詳解正好是本篇借來的字庫詳解 → 算本篇的題（字庫字的小測驗是在「正在瀏覽的文章」的題池裡跑；題目鍵沿用本篇 id，和其他字庫題一樣）

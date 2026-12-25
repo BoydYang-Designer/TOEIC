@@ -725,15 +725,16 @@ def annotate_stress(passage, timing, pros, log=print):
 
 
 
-def dump_json(data):
-    text = json.dumps(data, ensure_ascii=False, indent=2)
-    # 讓每個 timing 物件維持單行，避免 JSON 檔變得很長
-    text = re.sub(
-        r'\{\s*"start": ([\d.]+),\s*"end": ([\d.]+),\s*"from": (\d+),\s*"to": (\d+)\s*\}',
-        r'{"start": \1, "end": \2, "from": \3, "to": \4}', text)
-    # 語調曲線的數字陣列（f0／vol）與 stress／acc 也壓成一行，不然一個數字一行檔案會暴增
-    return re.sub(r'("(?:f0|vol|stress|acc)": )\[([^\]]*)\]',
-                  lambda m: m.group(1) + "[" + re.sub(r"\s+", "", m.group(2)) + "]", text)
+def json_merge():
+    """借用 json_merge 的 write_main（daily.json 的排版只在那裡維護一份）。"""
+    import glob, importlib.util
+    ps = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "json_merge*.py")))
+    if not ps:
+        raise FileNotFoundError("找不到 json_merge_合併JSON.py（要放在同一個資料夾），daily.json 沒有修改")
+    spec = importlib.util.spec_from_file_location("json_merge", ps[0])
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
 def ensure_faster_whisper():
@@ -936,10 +937,7 @@ def main():
         print("\n" + msg)
         return messagebox.showinfo("沒有變更", msg)
 
-    tmp = jpath + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write(dump_json(data) + "\n")
-    os.replace(tmp, jpath)
+    json_merge().write_main(jpath, data, compact=True)
 
     msg = f"完成！對時 {n_time} 個、語調資料 {n_curve} 個、重音標註 {n_stress} 個（模型：{MODEL}）。"
     if skipped:

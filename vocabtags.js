@@ -23,7 +23,7 @@ async function vtLoad(force) {
   if (VT.loading || (VT.loaded && !force)) return;
   VT.loading = true;
   try {
-    const r = await fetch('vocab_tags.json', { cache: 'no-store' });
+    const r = await fetch('vocab_tags.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     VT.spec = (j && j._spec) || null;

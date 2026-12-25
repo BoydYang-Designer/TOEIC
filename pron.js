@@ -455,7 +455,7 @@ function prFSame() { // 同一個字在所有文章裡的條目（核心單字�
   return prFJson('ref_' + prFSlug(D) + '_all.json', { _說明: '所有文章裡出現「' + D.e.text + '」的條目（核心單字 vocab、詳解 extra_vocab；含詞形變化裡有它的）。共 ' + out.length + ' 篇。', items: out });
 }
 async function prFFetch(name) { const r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw new Error(name + ' 讀不到（HTTP ' + r.status + '）'); return prFOut(name, await r.text()); }
-async function prFSpec() { const r = await fetch('daily.json', { cache: 'no-store' }); if (!r.ok) throw new Error('daily.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('daily.json 裡沒有 _spec'); return prFJson('ref_daily_spec.json', j._spec); }
+async function prFSpec() { const r = await fetch('daily.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('daily.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('daily.json 裡沒有 _spec'); return prFJson('ref_daily_spec.json', j._spec); }
 function prFRules() { // 修改詳解的完整提示詞（extra_vocab 的欄位規則＋現有詳解＋順序鎖定）
   const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
   const t = typeof dnRevisePrompt === 'function' ? dnRevisePrompt('') : '';
@@ -479,7 +479,7 @@ function prFDeep() { // 這個字的深入詳解（文法、用法、比較、�
   return prFJson('ref_' + prFSlug(D) + '_deep.json', { _說明: '「' + D.e.text + '」的深入詳解（來自 word_deep.json；已被取代的舊版不列）。quiz＝這筆深入詳解自己附的練習題。', records: recs });
 }
 function prFBankPrompt(mode) { const C = prFQCtx(); return prFOut('ref_' + dnSlug(C.text) + (mode === 'update' ? '_bank_update_prompt.txt' : '_bank_new_prompt.txt'), qzWordBankPrompt(C, mode)); }
-async function prFQuizSpec() { const r = await fetch('quiz_items.json', { cache: 'no-store' }); if (!r.ok) throw new Error('quiz_items.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('quiz_items.json 裡沒有 _spec'); return prFJson('ref_quiz_items_spec.json', j._spec); }
+async function prFQuizSpec() { const r = await fetch('quiz_items.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('quiz_items.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('quiz_items.json 裡沒有 _spec'); return prFJson('ref_quiz_items_spec.json', j._spec); }
 const PR_FILES = [
   { g: '資料（改這個字的內容）', id: 'word', nm: () => '📝 這個字的資料', ds: '所在文章的文稿／核心單字＋這個字的詳解。改單字詳解、音標、例句時必給。', get: async () => prFWord() },
   { id: 'rules', nm: () => '🔧 詳解修改規則（重整提示詞）', ds: 'extra_vocab 的欄位規則、輸出格式、現有詳解與「陣列順序不可變動（音檔依第幾筆命名）」。請 AI 修改詳解內容時必給。', get: async () => prFRules() },

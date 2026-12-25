@@ -336,7 +336,7 @@ function nwPickAlt(w) { const el = document.getElementById('nw-w'); if (!el) ret
 let NW_SW_T = 0;
 async function nwSweep() {
   if (Date.now() - NW_SW_T < 3000) return; NW_SW_T = Date.now();
-  let j = null; try { const r = await fetch('removed_words.json', { cache: 'no-store' }); if (!r.ok) return; j = await r.json(); } catch (e) { return; }
+  let j = null; try { const r = await fetch('removed_words.json', { cache: 'no-cache' }); if (!r.ok) return; j = await r.json(); } catch (e) { return; }
   const L = j && Array.isArray(j.items) ? j.items : []; if (!L.length) return;
   const nz = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '), rm = new Map(L.filter(o => o && o.text).map(o => [nz(o.text), +o.at || 0]));
   const hit = (text, born) => { const at = rm.get(nz(text)); return at !== undefined && (+born || 0) <= at; };
