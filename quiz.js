@@ -25,7 +25,7 @@
    AI 補寫的題目（方案 B）：quiz_items.json（獨立檔，不放在 daily.json 裡；網頁開啟時由 daily.js 的 boot 呼叫 qzLoadItems 讀入，沒有這個檔也不影響）。
      每題 { id, a(文章 w1d1), w(詳解字), src(grammar_note／pattern／sentence／note), kind(重點／片語句型／句型／重點), stem, opts, ans(位置，從 0 算；複選題是陣列), why }；
      qzCustom 把它們轉成題目、和程式自動題混在同一個題池（歸在 🔤 單字）；題目鍵＝文章id|字|qi|id，所以 id 不能改。
-     出題提示詞在「📋 資料（給 AI）」頁的第 ③ 項（qzGenPrompt）；合併用 json_merge.py 的「綜合測驗題」（w1d1_quiz.json → quiz_items.json）。
+     出題提示詞在「📋 資料（給 AI）」頁的第 ③ 項（qzGenPrompt）；合併用 json_merge_合併JSON.py 的「綜合測驗題」（w1d1_quiz.json → quiz_items.json）。
    回報：選擇題答完後（解析區、結果頁錯題卡）的「⚑ 題目有問題？」→ notes.js 的回報視窗（kind＝quiz，存進 S.reports，和「⚑ 回報彙整」同一份）；詳解頁的重整提示詞會附上這個字的題目與回報（qzReviseLines）。 */
 
 const QZ_KEY = 'toeicQuizV1', QZ_PREF = 'qzPrefV1', QZ_PASS = 0.8;
@@ -218,12 +218,12 @@ const skWcQz = t => (String(t).match(/\S*[A-Za-z0-9]\S*/g) || []).length;
 /* ---------- AI 補寫的題目（quiz_items.json）---------- */
 let QZ_ITEMS = [], QZ_EXP = new Map(); // QZ_EXP＝quiz_explain.json：題目 key → AI 針對解說
 const qzExHtml = q => { const t = QZ_EXP.get(q.key); return t ? `<div class="mt-3 rounded-lg border border-indigo-300 dark:border-indigo-800 p-3 text-sm"><p class="font-semibold mb-1">🤖 針對解說</p><p class="whitespace-pre-line leading-relaxed">${esc(t)}</p></div>` : ''; };
-/* AI 建議：勾選本回錯題 → 複製提示詞 → AI 回 JSON → json_merge.py（綜合測驗解說）合併 */
+/* AI 建議：勾選本回錯題 → 複製提示詞 → AI 回 JSON → json_merge_合併JSON.py（綜合測驗解說）合併 */
 const qzAiPlain = h => { const d = document.createElement('div'); d.innerHTML = String(h).replace(/<\/(p|div|li)>|<br\s*\/?>/g, '$&\n'); return d.textContent.replace(/\n\s*\n+/g, '\n').trim(); };
 const qzAiBad = () => QZ.res.filter(o => !o.ok);
 function qzAiOpen() {
   dnModal(`<div class="${card} w-full max-w-lg p-4 max-h-[80vh] overflow-y-auto"><div class="flex justify-between mb-2"><h2 class="font-bold">🤖 AI 建議</h2><button onclick="dnClose()" class="cursor-pointer" aria-label="關閉">×</button></div>
-    <p class="text-xs text-slate-500 mb-3">勾選要 AI 解說的題目。AI 回傳的 JSON 存成 w1d1_explain.json，用 json_merge.py 的「綜合測驗解說」合併。</p>
+    <p class="text-xs text-slate-500 mb-3">勾選要 AI 解說的題目。AI 回傳的 JSON 存成 w1d1_explain.json，用 json_merge_合併JSON.py 的「綜合測驗解說」合併。</p>
     ${qzAiBad().map((o, i) => `<label class="flex gap-2 py-2 border-b border-slate-100 dark:border-slate-800 text-sm"><input type="checkbox" class="qz-ai" value="${i}" checked><span>${esc(qzAiPlain(o.q.stem).slice(0, 90) || o.q.kind)}${QZ_EXP.has(o.q.key) ? '（已有解說，會覆蓋）' : ''}</span></label>`).join('')}
     <button onclick="qzAiCopy()" class="${btn} ${dnPri} mt-3">複製給 AI</button></div>`);
 }
@@ -1260,7 +1260,7 @@ const QZ_AI_TEXT = [
   'mm 多義配對（鍵 字|mm|雜湊，sec＝vocab）：senses 中有 zh＋例句的 ≥2 筆才出（最多 5 句）；左＝例句、右＝英文解釋＋中文，另加本篇別的字的一個意思當干擾；全部配對正確才算對；畫面與 cm 共用 qzRunCm。',
   'rp 你說我念（鍵 字|rp|句子雜湊，sec＝sent，4–14 個字的例句）：音檔按鈕只能按一次，作答前不顯示文字；辨識到聲音就用 qzSvScore 判分並記錄（不能重念），沒辨識到可重錄；qzIsSpeak 與 sv 一起受「不出口說題」控制。sp 單字拼音（鍵 字|sp|雜湊，sec＝vocab）：自動播單字、可重播，顯示詞性與中文，打字作答，不分大小寫。',
   '■ 題型總覽（🧭，QZ.st＝cat，QZ_CATS 列出題型）：每種題型可「測驗 N 題」（N＝QZ_CATP.n：預設選項 3／5／8／10／20，也可輸入 1–50，存在 qzCatPrefV1）。勾「記錄成績」（預設）＝QZ.cat＝{ kind }、QZ.demo＝false：每題照常 qzRecord，結束時 qzDrillSave 另存一筆 T|題型|時間 到 toeicQuizDrillV1（顯示在題型旁邊的「最近一次測驗」），不呼叫 qzSaveSession；不勾＝試測（QZ.demo）。題型的題目先取這一篇，不夠 N 題再從別篇補（q.srcA）。詳解頁小測驗卡片裡的「🧭 這個字的題型總覽」（wqKindHtml／wqStartKind）是同一個概念，但固定一個字、指定一種題型（WQ.kind／QZ.woK），成績一樣只記每題。兩者和一般單字小測驗共用 qzBuild 題庫與 toeicQuizV1 紀錄。',
-  '■ AI 補寫的題目（方案 B，qzCustom）：程式自動出題做不到的「重點說明／片語句型／句型類／重點說明」題，由 AI 寫成選擇題，存在獨立檔 quiz_items.json（不放在 daily.json；daily.js 的 boot 呼叫 qzLoadItems 讀入，檔案不存在也沒關係）。每題 {id, a, w, src, kind, stem, opts, ans, why}：a＝文章代號（w1d1）、w＝對應的詳解字（要等於 extra_vocab 的 text，文章內的範圍才抓得到）、src＝來源欄位（grammar_note／pattern／sentence／note，用來統計「這篇還有哪些沒出過題」）、kind＝題型標籤（重點／片語句型／句型／重點）、ans＝正解在 opts 的位置（從 0 算；網頁會自動打亂選項）；複選題的 ans 是陣列（如 [0,2]，至少留一個錯的選項），畫面標「複選」、按「檢查答案」後全部選對才算對。題目鍵＝文章id|字|qi|id，所以 id 不能改（改同一題請用同一個 id 覆蓋）。這些題和自動題混在同一個題池，歸在 🔤 單字，範圍依「w 這個字有沒有出現在文章裡」判斷：有＝📄 文章內，沒有＝🔍 詳解延伸。流程：本頁第 ③ 項「請 AI 補寫重點／片語題」複製提示詞（會排除已有題目的字，一批 5–20 個字）→ AI 回傳 w1d1_quiz.json → json_merge.py 選「綜合測驗題」合併進 quiz_items.json（會檢查格式，但無法檢查「答案是否唯一」）。',
+  '■ AI 補寫的題目（方案 B，qzCustom）：程式自動出題做不到的「重點說明／片語句型／句型類／重點說明」題，由 AI 寫成選擇題，存在獨立檔 quiz_items.json（不放在 daily.json；daily.js 的 boot 呼叫 qzLoadItems 讀入，檔案不存在也沒關係）。每題 {id, a, w, src, kind, stem, opts, ans, why}：a＝文章代號（w1d1）、w＝對應的詳解字（要等於 extra_vocab 的 text，文章內的範圍才抓得到）、src＝來源欄位（grammar_note／pattern／sentence／note，用來統計「這篇還有哪些沒出過題」）、kind＝題型標籤（重點／片語句型／句型／重點）、ans＝正解在 opts 的位置（從 0 算；網頁會自動打亂選項）；複選題的 ans 是陣列（如 [0,2]，至少留一個錯的選項），畫面標「複選」、按「檢查答案」後全部選對才算對。題目鍵＝文章id|字|qi|id，所以 id 不能改（改同一題請用同一個 id 覆蓋）。這些題和自動題混在同一個題池，歸在 🔤 單字，範圍依「w 這個字有沒有出現在文章裡」判斷：有＝📄 文章內，沒有＝🔍 詳解延伸。流程：本頁第 ③ 項「請 AI 補寫重點／片語題」複製提示詞（會排除已有題目的字，一批 5–20 個字）→ AI 回傳 w1d1_quiz.json → json_merge_合併JSON.py 選「綜合測驗題」合併進 quiz_items.json（會檢查格式，但無法檢查「答案是否唯一」）。',
   '■ 詳解欄位 → 題型對照在程式裡的 QZ_FIELDS。daily.json 會擴充：新增文章或單字不用改程式（每次開測驗即時組題）；只有出現新欄位、新 type、新 confusable.kind 才要處理。比對方法：我會給你最新的 daily.json（或一小段）和 quiz.js，請先對照 QZ_FIELDS 找出表裡沒有的欄位／type／kind（console 的 qzAudit() 也能列出），再決定哪些要出題；要出題就在 qzVocab／qzListen 加題型（維持 key 規則、選項要能唯一判斷答案），並同步更新 QZ_FIELDS、這份說明與 QZ_SCOPE_DESC。標 ✗ 的欄位是已知還沒出題的，不算遺漏。',
   '■ 練習進度篩選（設定頁「練習進度」，QZ.pr＝{ l, s }，存在 qzPrefV1.pr；qzPrFilter 掛在 qzUse）：可複選「聽力練習 ≥ 90%」「口說練習 ≥ 90%」，只考達標的字（兩個都勾＝交集）。資料來自 pron.js 的 prDetailPct（pl＝詳解頁 🔊 聽力總進度，pct＝🎙 口說總分），所以 pron.js 要載入；字清單用 wqWords。q.w 不是字的題（同義改寫）在篩選開啟時不出；題型總覽與單字小測驗不受影響。',
   '■ 選題：各項目預設依 70% 沒考過 / 25% 答錯過 / 5% 答對過（設定頁可調，預設值與四個快選在 QZ_MIX_DEF／QZ_MIX_PRESETS，存在 qzPrefV1.mix）；不足時依 沒考過→答錯→答對（最久沒考的先）補。每個字每回隨機 1–3 題再換字，相鄰題避免同字、同題型。題數可選 10/15/20（約 10 分鐘）。',
@@ -1269,7 +1269,7 @@ const QZ_AI_TEXT = [
   '■ 接點：daily.js 的 qzEntry(x)（入口卡，位於「語音練習」下方）、render 的 V map 的 quiz、離開頁面時呼叫 qzStopAudio()；notes.js 的 dnUp 把 quiz 視為子頁（返回鍵）。',
   '■ 改檔注意：原檔是 CRLF 換行（notes.js 有 12 行是 LF），請保留原換行，不要整檔轉換；請直接回傳「完整檔案」供我覆蓋。介面為繁體中文、Tailwind、純前端靜態網站。',
   '■ 選項中文：答完題後，單字測驗每個英文選項下方顯示中文（qzOptZh；字典 qzZhDict 從 DATA 的 vocab／extra_vocab 的 text、forms、derived、family、similar、confusable、collocations 與例句自動收集，查不到就不顯示）。',
-  '■ ⚑ 回報這題（quiz.js 的 qzRepHtml／qzRepGo／qzReviseLines）：選擇題（mc）答完後，解析區和結果頁的錯題卡有「⚑ 題目有問題？」預設收合，點開有四個快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤）和一個自己輸入的欄位（其他問題），按下去開 notes.js 的 dnOpenReport 視窗（kind＝quiz），不另存一份：回報存在 S.reports，和「⚑ 回報彙整」同一份（有狀態、可匯出匯入）。snap＝{ q, opts, ans, sel, why, w（q.w，詳解字的 key）, key（題目鍵）, src（ai＝AI 補寫題、auto＝程式自動題）, kind }；ref＝AI 補寫題填 quiz_items.json 的 id，自動題填題目鍵。sv／sw／cm／fc 沒有回報鈕。詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫 qzReviseLines(C)，附上這個字現有的 AI 補寫題和還沒處理的題目回報；AI 若發現題目要修，另外輸出 w?d?_quiz.json（id 不變，json_merge.py「綜合測驗題」合併，同 id 覆蓋）。src＝auto 的回報要改程式或詳解資料，不是改 quiz_items.json。',
+  '■ ⚑ 回報這題（quiz.js 的 qzRepHtml／qzRepGo／qzReviseLines）：選擇題（mc）答完後，解析區和結果頁的錯題卡有「⚑ 題目有問題？」預設收合，點開有四個快速理由（多個選項都對／答案有誤／題幹不通順／解析有誤）和一個自己輸入的欄位（其他問題），按下去開 notes.js 的 dnOpenReport 視窗（kind＝quiz），不另存一份：回報存在 S.reports，和「⚑ 回報彙整」同一份（有狀態、可匯出匯入）。snap＝{ q, opts, ans, sel, why, w（q.w，詳解字的 key）, key（題目鍵）, src（ai＝AI 補寫題、auto＝程式自動題）, kind }；ref＝AI 補寫題填 quiz_items.json 的 id，自動題填題目鍵。sv／sw／cm／fc 沒有回報鈕。詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫 qzReviseLines(C)，附上這個字現有的 AI 補寫題和還沒處理的題目回報；AI 若發現題目要修，另外輸出 w?d?_quiz.json（id 不變，json_merge_合併JSON.py「綜合測驗題」合併，同 id 覆蓋）。src＝auto 的回報要改程式或詳解資料，不是改 quiz_items.json。',
   '■ 給 AI 的資料：「📋 資料（給 AI）」頁的檔案清單有「題目回報」（qzFileData 的 reports：待處理的 kind＝quiz 回報）與 quiz_items.json；詳解頁回報視窗的「⬇ 這個字的測驗題」（qzWordQuizDl）下載這個字的 AI 補寫題＋待處理回報。',
   '■ 干擾選項規則：「英文解釋→單字」「中文→英文」（qzVocab 的 en／zh）的干擾選項優先取易混淆（confusable），不取 similar、family（它們放進英文解釋也說得通，會變成兩個答案；qzDistract 的 ban 參數）。易混淆的句子填空（cf|）也一樣：kind 含 meaning（義近）的易混淆字不當干擾選項，只留 sound／spell／root／antonym 等句意會明顯不通的字。',
   '■ 維護提醒（給接手的 AI）：每次更新綜合測驗後，請一併檢查本頁「資料（給 AI）」的內容是否還正確——這份說明（QZ_AI_TEXT）和「需要提供的檔案」清單（QZ_FILES）——有變動就在同一次修改裡更新，並在回覆中告訴我改了哪些，這樣下一位 AI 拿到的資料才不會過時。'
@@ -1288,7 +1288,7 @@ const QZ_FILES = [
   ['單字詳解 AI 提示檔', '說明每個詳解欄位的意思，AI 才知道能出哪些題型。內容是目前這一篇第 1 個核心單字的提示詞（含完整欄位規則）。', 1, 'prompt'],
   ['題目回報', '回報彙整裡 kind＝quiz、還沒處理（待處理／處理中）的題目回報，附當時的題幹、選項、正解、你選的答案（匯出自這個瀏覽器的 S.reports）。要請 AI 修題目、或查「為什麼這題有歧義」時一起給。沒有回報時不能下載。', 1, 'reports'],
   ['quiz_items.json', 'AI 補寫的重點／片語選擇題（方案 B）。回報指向 AI 補寫題（src＝ai）、或要改它的出題與格式時需要；檔案可能很大，可以只貼一小段（回報裡那幾題的 id 附近）。', 1, ['quiz_items.json']],
-  ['json_merge.py', '合併工具（「綜合測驗題」會依 id 覆蓋 quiz_items.json 的舊題）。要改合併規則或檢查時才需要。', 0, ['json_merge.py']],
+  ['json_merge_合併JSON.py', '合併工具（「綜合測驗題」會依 id 覆蓋 quiz_items.json 的舊題）。要改合併規則或檢查時才需要。', 0, ['json_merge_合併JSON.py']],
   ['pron.js', '詳解頁的「發音練習」；只有改 B／C 的麥克風流程、想參考它時才需要。', 0, ['pron.js']],
   ['audio.js', '只有要改音檔命名時才需要。', 0, ['audio.js']]
 ];
@@ -1358,7 +1358,7 @@ function qzGenPrompt(x) {
     '・只輸出 JSON，放在單一 json 程式碼區塊內，區塊外不加任何說明文字。',
     `・格式：{"a":"${aid}","quiz_items":[{"id":"…","a":"${aid}","w":"…","src":"grammar_note","kind":"文法","stem":"…","opts":["…","…","…","…"],"ans":0,"why":"…"}],"skipped":[{"w":"…","src":"…","reason":"…"}]}`,
     '・w 要和上面標示的完全一樣（含大小寫與標點）；沒有 skipped 就給空陣列。不要輸出整份資料。',
-    `・存成 ${aid}_quiz.json，放在 daily.json 同資料夾，再用 json_merge.py（選「綜合測驗題」）合併。`);
+    `・存成 ${aid}_quiz.json，放在 daily.json 同資料夾，再用 json_merge_合併JSON.py（選「綜合測驗題」）合併。`);
   return L.join('\n');
 }
 function qzGenCard() {
@@ -1369,7 +1369,7 @@ function qzGenCard() {
     <div class="flex flex-wrap items-center gap-2 mb-3 text-sm"><span>這一批</span>${[5, 10, 15, 20].map(v => `<button onclick="qzGenN(${v})" class="${dnSm} ${QZ_GEN.n === v ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${v}</button>`).join('')}<span>個字（一批太多，AI 的題目品質會下降）</span></div>
     ${txt ? `<div class="flex flex-wrap items-center justify-between gap-2 mb-2"><p class="text-xs text-slate-500">這一批：${txt.match(/這一批要出題的項目：(\d+) 個字，共 (\d+) 題/).slice(1).join(' 個字，共 ')} 題；存檔檔名 <b>${esc(P.aid)}_quiz.json</b></p><div class="flex gap-2 shrink-0"><button onclick="qzGenDown(this)" class="${btn} ${dnPri}">⬇️ 下載</button><button onclick="qzGenCopy(this)" class="${btn} ${dnLine}">📋 複製提示詞</button></div></div><textarea id="qzGenText" readonly rows="8" class="w-full text-xs leading-relaxed rounded-lg border border-slate-200 dark:border-slate-800 bg-transparent p-2" onclick="this.select()">${esc(txt)}</textarea>`
       : `<p class="text-sm ${total && done >= total ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}">${total ? (QZ_GEN_SRC.some(([k]) => QZ_GEN.src[k] && P.stat[k].all) ? '勾選的項目這一篇都已經有題目了 🎉' : '勾選的項目這一篇沒有內容，換勾別的看看。') : '這一篇沒有可以出題的內容。'}</p>`}
-    <p class="text-xs text-slate-500 mt-3 leading-relaxed">AI 回傳後：存成 ${esc(P.aid)}_quiz.json → 放進 daily.json 同資料夾 → 執行 json_merge.py 選「綜合測驗題」→ 重新整理網頁。程式只能檢查格式，檢查不了「答案是不是唯一」，合併前請自己抽看幾題。</p></div>`;
+    <p class="text-xs text-slate-500 mt-3 leading-relaxed">AI 回傳後：存成 ${esc(P.aid)}_quiz.json → 放進 daily.json 同資料夾 → 執行 json_merge_合併JSON.py 選「綜合測驗題」→ 重新整理網頁。程式只能檢查格式，檢查不了「答案是不是唯一」，合併前請自己抽看幾題。</p></div>`;
 }
 function qzGenToggle(k) { QZ_GEN.src[k] = QZ_GEN.src[k] ? 0 : 1; qzPrefSave(); qzInfo(); }
 function qzGenN(v) { QZ_GEN.n = v; qzPrefSave(); qzInfo(); }
@@ -1806,7 +1806,7 @@ function qzWordBankPrompt(C, mode) { // mode＝new（④ 出新題）／update�
     '・對話裡只用一兩句話回報（出了幾題、跳過幾題），不要再把題目貼一遍。',
     `・格式：{"a":"${aid}","quiz_items":[{"id":"…","a":"${aid}","w":${JSON.stringify(C.text)},"src":"${(MAP[[...ty][0]] || MAP.note)[0]}","kind":"${(MAP[[...ty][0]] || MAP.note)[1]}","stem":"…","opts":["…","…","…","…"],"ans":0,"why":"…","cov":["…"]}],"skipped":[{"w":${JSON.stringify(C.text)},"reason":"…"}]}${upd ? '；淘汰的舊題多一個欄位 "retired": true' : ''}`,
     '・沒有 skipped 就給空陣列；不要輸出整份資料。',
-    '・拿到檔案後，我會放在 daily.json 同資料夾，再用 json_merge.py（選「綜合測驗題」）合併。');
+    '・拿到檔案後，我會放在 daily.json 同資料夾，再用 json_merge_合併JSON.py（選「綜合測驗題」）合併。');
   return L.join('\n');
 }
 function qzWordQuizData(C) { // 「📦 資料」面板：這個字的 AI 題庫（有效／已淘汰分開）、深入詳解自己的練習題、待處理的題目回報
@@ -1839,7 +1839,7 @@ function qzWordQuizDl() { // 詳解頁回報視窗的「⬇ 這個字的測驗�
   qzSave(`${aid}_${qzSlug(C.text)}_quiz_current.json`, new Blob([JSON.stringify({ a: aid, quiz_items: items, reports }, null, 2)], { type: 'application/json' })); dnToast('已下載「' + C.text + '」的測驗題與回報');
 }
 /* 詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫這個：附上這個字現有的 AI 補寫題＋還沒處理的題目回報；沒有就回 []。
-   AI 發現題目要修時，另外輸出 w?d?_quiz.json（格式和「請 AI 補寫重點／片語題」一樣，id 不變），用 json_merge.py 的「綜合測驗題」合併。 */
+   AI 發現題目要修時，另外輸出 w?d?_quiz.json（格式和「請 AI 補寫重點／片語題」一樣，id 不變），用 json_merge_合併JSON.py 的「綜合測驗題」合併。 */
 function qzReviseLines(C) {
   try {
     const keys = new Set([qzKey(C.text), qzKey((C.ex && C.ex.lemma) || C.text)]), aid = idOf(C.s);

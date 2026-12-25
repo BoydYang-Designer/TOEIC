@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-remove_extra.py — 從 daily.json 的 extra_vocab 移除指定單字／片語的詳解
+remove_extra_刪除錯誤詳解.py — 從 daily.json 的 extra_vocab 移除指定單字／片語的詳解
 
 【雙擊使用】放在 daily.json 同一個資料夾，雙擊執行：
     1. 輸入要移除的字（例如 apples），可以一個接一個輸入，直接按 Enter 結束
@@ -16,8 +16,8 @@ remove_extra.py — 從 daily.json 的 extra_vocab 移除指定單字／片語�
         → 輸入 apples → 直接按 Enter（只移除「完全相同」的 apples，apple 不會動）
 
 【命令列（進階）】
-    python remove_extra.py apples            預覽（只列出，不改檔）
-    python remove_extra.py apples --apply    只移除「完全相同」的項目（會先備份）
+    python remove_extra_刪除錯誤詳解.py apples            預覽（只列出，不改檔）
+    python remove_extra_刪除錯誤詳解.py apples --apply    只移除「完全相同」的項目（會先備份）
     加 --delete-audio 一併刪除這個詞專屬的 mp3；--json 路徑、--root 路徑 可指定位置
     加 --web 一併處理 vocab_tags.json 的分類與網頁移除清單（要搭配 --apply 才會真的寫入；daily.json 裡找不到這個字時也能用）
 
@@ -334,7 +334,7 @@ def interactive():
                 os.remove(p)
             print('[完成] 已刪除 %d 個音檔' % len(aud))
         web_step(here, [etext(e) for _, e in picked])
-        print('（全部做完後：執行 Scan總表與音檔.py -> 上傳（含 removed_words.json）-> 網頁強制重新整理。）\n')
+        print('（全部做完後：執行 scan_audio_更新音檔索引.py -> 上傳（含 removed_words.json）-> 網頁強制重新整理。）\n')
 
 
 def cli():

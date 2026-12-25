@@ -4,7 +4,7 @@
 (function () {
 const CFG = {
   pages: ['index.html', 'daily.html', 'vocab.html', ...[1, 2, 3, 4, 5, 6, 7].map(n => `exam/part${n}.html`)],
-  py: ['json_merge.py', 'daily_timestamps.py', 'daily-auto-speech.py', 'Scan總表與音檔.py', ...[1, 2, 3, 4, 5, 6, 7].map(n => `part${n}-auto-speech.py`)],
+  py: ['json_merge_合併JSON.py', 'daily_timestamps_文章對時.py', 'auto_speech_產生語音mp3.py', 'scan_audio_更新音檔索引.py'],
   /* 「依 Part 看」的卡片。pages＝這個 Part 的網頁；key＝這個 Part 的核心資料／程式（用來找出哪些 py 工具會碰到它）。
      之後要加 Part 1～7，照格式多寫一筆即可，例如：
      { id: 'p1', icon: '🎧', name: 'Part 1', pages: ['part1.html'], key: ['part1.json'], desc: '照片描述' } */
@@ -107,7 +107,7 @@ const FILE_RE = /(?<![\w\/\-])((?:[\w\-]+\/)*[\w\-\u4e00-\u9fff]+\.(?:js|css|jso
 async function unused(TXT) {
   const el = $('unused'); if (!el) return;
   let sf = await get('site_files.json'); try { sf = JSON.parse(sf); } catch (e) { sf = null; }
-  if (!sf) { el.innerHTML = `<p class="${MUT} text-xs">還沒有 site_files.json：執行一次 <code>Scan總表與音檔.py</code> 就會產生，之後這裡會列出沒被任何檔案提到的檔案。</p>`; return; }
+  if (!sf) { el.innerHTML = `<p class="${MUT} text-xs">還沒有 site_files.json：執行一次 <code>scan_audio_更新音檔索引.py</code> 就會產生，之後這裡會列出沒被任何檔案提到的檔案。</p>`; return; }
   const men = {};
   for (const [f, t] of Object.entries(TXT)) for (const tok of all(t, FILE_RE)) if (tok !== f) (men[tok] = men[tok] || new Set()).add(f);
   const SKIP = new Set([...CFG.pages.slice(0, 1), 'site_files.json', 'map.js', ...CFG.ignore]);
@@ -121,7 +121,7 @@ async function unused(TXT) {
     + `<p class="${MUT} text-xs mt-2">資料夾（檔案數）：${esc(dirs)}　※ audio/ 內的多餘檔案請看上方警告裡的「孤兒檔」。</p>`;
 }
 const LAST = { W: [], UN: [], G: {} };
-const BG = '【專案背景】\n- 純前端網站（html／js，Tailwind CDN）加上 Python 工具；用 GitHub Pages／Go Live 開啟。\n- Scan總表與音檔.py 放在網站根目錄，會產生 audio/index.json、vocab_index.json、site_files.json。\n- audio/ 底下依 Part 分資料夾（p1～p7、daily、daily/vocab）；題庫是 daily.json、part1～7.json。\n- 「專案地圖」（map.js）是自動掃描 html／js／py 文字得到這份結果，判斷方式是比對檔名字串，可能有誤判。\n';
+const BG = '【專案背景】\n- 純前端網站（html／js，Tailwind CDN）加上 Python 工具；用 GitHub Pages／Go Live 開啟。\n- scan_audio_更新音檔索引.py 放在網站根目錄，會產生 audio/index.json、vocab_index.json、site_files.json。\n- audio/ 底下依 Part 分資料夾（p1～p7、daily、daily/vocab）；題庫是 daily.json、part1～7.json。\n- 「專案地圖」（map.js）是自動掃描 html／js／py 文字得到這份結果，判斷方式是比對檔名字串，可能有誤判。\n';
 function aiPrompt(items) {
   const fs = uniq(items.flatMap(i => i.f));
   return '我的 TOEIC 練習網站，專案地圖自動掃描出下面的問題，請幫我檢查並修正。\n\n【掃描到的問題】\n' + items.map((w, i) => (i + 1) + '. ' + w.m).join('\n')

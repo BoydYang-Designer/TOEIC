@@ -6,7 +6,7 @@
    資料：localStorage 鍵 toeicNewWordsV1（鍵名以 toeic 開頭 → cloud-sync.js 會自動同步；是「每筆都有 id 的陣列」，兩台裝置都有新增時會依 id 自動合併，不會跳衝突視窗）
      { id:'n…', text, type:'word|phrase', note, created, updated, t, base:[建立當下已有的文章 id], noauto?, own?, proper? }
      proper＝1：專有名詞（地名、人名、公司名）。新增時勾「🌏 專有名詞」→ 保留大小寫（不會把 Tokyo 轉成 tokyo）；被文章採用後入庫項目也帶 proper:1，
-     提示詞（notes.js dnPrompt）改用專有名詞模板，AI 寫回的詳解多 proper:true＋pk（json_merge.py 驗證）
+     提示詞（notes.js dnPrompt）改用專有名詞模板，AI 寫回的詳解多 proper:true＋pk（json_merge_合併JSON.py 驗證）
      own＝1：想讓這個字獨立產生詳解，不要當成「收在別的字的屈折變化／衍生字裡」。它維持「待採用」，等新文章採用後才入庫（掛在那篇新文章底下）
    寫回主檔（daily.json）的欄位：extra_vocab 每筆可加 nw_done:[{ id, result:'added|covered|unclear', fix? }]
      → 由「入庫彙整」產生的 AI 提示詞要求 AI 回傳；網頁看到 nw_done 含該 id，就把這個新單字標為「已更新、可移除」。
@@ -129,7 +129,7 @@ const nwIsDone = n => !!nwDoneRec(n);
 
 /* ---------- 通用詳解（不掛任何文章）：和 TSL 單字一樣，掛在「TSL 字庫」（LIB，w0d1）底下 ----------
    不用等文章採用：按「通用詳解」→ 在字庫建一筆入庫（沒有所在句）→ 複製只含這個字的 AI 提示詞（字庫版：寫多益通用詳解、不提「這篇文章」）。
-   AI 回傳存成 w0d1_extra.json → json_merge.py 合併進 daily.json → 重新整理，這個字就有詳解。
+   AI 回傳存成 w0d1_extra.json → json_merge_合併JSON.py 合併進 daily.json → 重新整理，這個字就有詳解。
    重點：字庫只是「通用詳解」，不算被文章採用 → 這個字仍留在「待採用」，新增文章時照樣優先帶入；之後文章採用它時，會自動入庫並把「本篇用法」補進同一筆詳解。
    備註（n.note）照舊隨提示詞交給 AI，AI 回 nw_done 後顯示「已更新」。 */
 /* 每批數量跟「每批最多 N 個字」設定走（dnCopyMax，預設 8）。這裡只「偷看」下一次按會複製第幾批（不會推進批次），給按鈕顯示用；
@@ -153,7 +153,7 @@ function nwLibEligible() { // 待採用、且字庫還沒有詳解的新單字�
 /* ---------- 拼字檢查：新單字本身打錯字 ----------
    通用詳解的提示詞會附「text → id」對照表，要求 AI 先檢查拼字：明顯拼錯就用正確拼法寫詳解，並在 nw_done 加 word_fix（正確拼法）。
    網頁看到 word_fix 與新單字不同 → 這一列顯示「疑似拼錯」+「改正」鈕（同時把字庫入庫項目的字一起改掉，詳解就對得上）。
-   json_merge.py 不用改：nw_done 只檢查 id／result，多的欄位原樣保留。 */
+   json_merge_合併JSON.py 不用改：nw_done 只檢查 id／result，多的欄位原樣保留。 */
 function nwTypoRule(ns) {
   return ['【新單字拼字檢查】',
     '下面每個單字／片語都附有 id。請先逐一檢查拼字：',
@@ -198,7 +198,7 @@ function nwNotesFor(m) { // 這筆入庫項目還沒被 AI 處理的新單字備
   const ks = new Set([dnKey(m.text)].concat(m.keys || [])), ids = new Set(Array.isArray(m.nw) ? m.nw : (m.nw ? [m.nw] : []));
   return nwList().filter(n => nwHasNote(n) && (ids.has(n.id) || ks.has(dnKey(n.text))) && !nwIsDone(n));
 }
-const nwCfOnly = m => { const ns = nwNotesFor(m); return ns.length > 0 && ns.every(n => n.cf); }; // 這筆待處理的備註全都來自「＋新增易混淆字」→ 提示詞走「只追加」模式（AI 只回新增的易混淆字，由 json_merge.py 接在最後面，不整筆重寫）
+const nwCfOnly = m => { const ns = nwNotesFor(m); return ns.length > 0 && ns.every(n => n.cf); }; // 這筆待處理的備註全都來自「＋新增易混淆字」→ 提示詞走「只追加」模式（AI 只回新增的易混淆字，由 json_merge_合併JSON.py 接在最後面，不整筆重寫）
 function nwNoteTxt(m) { // 提示詞「要寫的項目」每一行後面接的備註
   let t = m.note ? `｜我的備註：${m.note}` : '';
   nwNotesFor(m).forEach(n => { t += `｜新單字備註[id=${n.id}]：${String(n.note).trim().replace(/\s+/g, ' ')}`; });
@@ -330,7 +330,7 @@ function nwMic(id, lang, btnEl) { // 再按一次＝停止
 function nwPickAlt(w) { const el = document.getElementById('nw-w'); if (!el) return; el.value = w; const a = document.getElementById('nw-alt'); if (a) a.innerHTML = ''; nwDraftSync(); nwHint(); }
 
 /* ---------- 依「網頁移除清單」removed_words.json 清掉這個瀏覽器裡打錯的字 ----------
-   清單由 remove_extra.py（刪除錯誤詳解）產生：{ v:1, items:[{ text, at }] }，放在 daily.json 旁邊。
+   清單由 remove_extra_刪除錯誤詳解.py（刪除錯誤詳解）產生：{ v:1, items:[{ text, at }] }，放在 daily.json 旁邊。
    只移除「文字完全相同（忽略大小寫與多餘空白）」且建立時間 ≤ at 的新單字與入庫項目（相近的字不動）；
    之後你再重新加入同一個字（建立時間晚於 at）不會被誤刪。每次進頁面、切回分頁都比對一次（檔案很小；雲端同步把舊資料帶回來時也會再清掉）。 */
 let NW_SW_T = 0;
@@ -471,7 +471,7 @@ function nwRow(n) {
     updated: s.rec ? esc(NW_RES[s.rec.o.result] || '已處理') + (s.rec.o.fix ? `（AI 判斷備註有誤字：${esc(s.rec.o.fix)}）` : '') : '',
     removable: '已被文章採用或已在庫'
   }[s.st] + (n.own && s.st === 'pending' ? '<br>獨立詳解：等新文章採用後入庫，不併入其他字的詳解' : '')
-    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge.py 合併' : '')
+    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge_合併JSON.py 合併' : '')
     + (nwWordFix(n) ? `<br><span class="text-amber-600 dark:text-amber-400">⚠ AI 判斷這個字拼錯了，應該是 <b>${esc(nwWordFix(n))}</b></span> <button onclick="nwFixWord('${n.id}')" class="${dnSm}">改正</button>` : ''), wh = nwWhere(s);
   return `<div class="py-3 flex items-start gap-2">
     <button onclick="speak(this.dataset.t)" data-t="${esc(n.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0 mt-0.5" aria-label="發音">🔊</button>

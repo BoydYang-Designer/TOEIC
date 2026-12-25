@@ -104,7 +104,7 @@ const okFor=x=>mode==='flash'||(mode==='say'?x.ex.length>0:x.cl.length>0);
 let fdir='zh';try{fdir=localStorage.getItem('practiceFdirV1')==='en'?'en':'zh'}catch(e){}
 let ALLIT=[],POOL=[],tab='today',src='all',art='all',mode='flash',ord='combo',cnt=10,st='all',sort='az',tg='all',cx='all',R=null,shown=false,done=false;
 const match=x=>(art==='all'||x.froms.has(art))&&(src==='all'||(src==='tsl'&&x.tsl)||(src==='bank'&&!x.tsl)||(src==='nw'&&x.nw))&&tgOk(x);
-/* ===== 單字分類（vocab_tags.json：多個網站共用，由 json_merge.py「單字分類」維護；這裡只讀不寫）=====
+/* ===== 單字分類（vocab_tags.json：多個網站共用，由 json_merge_合併JSON.py「單字分類」維護；這裡只讀不寫）=====
    總表排序選「主題」會依主題分組（可展開／收合）；主題、情境篩選同時套用在「總表」與「測驗」。讀不到檔案就當作沒有分類，其他功能不受影響。 */
 const TG={map:new Map(),spec:null,err:'',sig:''};
 async function loadTags(){let txt='';try{const r=await fetch('vocab_tags.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);txt=await r.text();TG.err=''}catch(e){TG.err=String(e&&e.message||e);return false}
@@ -131,7 +131,7 @@ function tpHtml(rows,row){
   if(!rows.length)return '<p class="text-slate-500 text-sm">沒有符合的字。</p>';
   const g=new Map();rows.forEach(x=>{const t=tagOf(x),c=t?t.topic:'';if(!g.has(c))g.set(c,[]);g.get(c).push(x)});
   const keys=[...g.keys()].sort((a,b)=>(a===''?1:0)-(b===''?1:0)||g.get(b).length-g.get(a).length||a.localeCompare(b));TPNOW=keys.map(c=>c||'_');
-  const note=TG.map.size?'':`<p class="mb-2 ${bd} border-amber-400 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">${TG.err?'讀不到 vocab_tags.json（'+esc(TG.err)+'）。請放在 daily.json 同一個資料夾，並用網址開啟。':'vocab_tags.json 還沒有任何分類資料；用 json_merge.py 的「單字分類」合併後，這裡就會依主題分組。'}</p>`;
+  const note=TG.map.size?'':`<p class="mb-2 ${bd} border-amber-400 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">${TG.err?'讀不到 vocab_tags.json（'+esc(TG.err)+'）。請放在 daily.json 同一個資料夾，並用網址開啟。':'vocab_tags.json 還沒有任何分類資料；用 json_merge_合併JSON.py 的「單字分類」合併後，這裡就會依主題分組。'}</p>`;
   const body=keys.map(c=>{const l=g.get(c),id=c||'_',open=TPO.has(id),sp=l.filter(x=>x.sp.done).length,en=c&&TG.spec&&TG.spec.topics&&TG.spec.topics[c]?TG.spec.topics[c].en:'';
     return `<section class="mb-1.5"><button data-tp="${id}" aria-expanded="${open}" class="w-full flex items-center gap-2 ${bd} bg-slate-100 dark:bg-slate-800 px-3 py-2 text-left hover:border-indigo-400"><span class="text-slate-500 w-4">${open?'▾':'▸'}</span><b class="text-base">${esc(c?TGN(c):'未分類')}</b>${en?`<span class="text-xs text-slate-400 truncate">${esc(en)}</span>`:''}<span class="ml-auto text-xs text-slate-500 shrink-0">${l.length} 字・語音已練 ${sp}</span></button>${open?`<div class="space-y-1.5 mt-1.5">${l.map(row).join('')}</div>`:''}</section>`}).join('');
   return note+`<div class="flex items-center justify-end gap-1.5 mb-2"><button data-tpall="1" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部展開</button><button data-tpall="0" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部收合</button></div>`+body}

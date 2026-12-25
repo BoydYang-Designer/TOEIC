@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo 整理重複的詳解（同一個字只留一份）...
-echo.
-python json_merge.py unify || py json_merge.py unify
+set "PY=python"
+where py >nul 2>nul && set "PY=py"
+for %%F in (json_merge_*.py) do %PY% "%%F" unify
 echo.
 pause

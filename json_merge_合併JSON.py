@@ -5,7 +5,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
 
 用法：把這支程式放在 daily.json、part1.json、part2.json、part3.json、part4.json、part5.json、part6.json、part7.json 所在的資料夾，雙擊執行。
   1. 最上方選擇題庫：每日文章（daily.json）／Part 1 照片（part1.json）／Part 2 應答（part2.json）／Part 3 對話（part3.json）／Part 4 獨白（part4.json）／Part 5 填空（part5.json）／Part 6 段落填空（part6.json）／Part 7 閱讀理解（part7.json）。
-     啟動時會自動選「資料夾內等待合併的副檔最多」的那一個；也可用  python json_merge.py part2  直接指定。
+     啟動時會自動選「資料夾內等待合併的副檔最多」的那一個；也可用  python json_merge_合併JSON.py part2  直接指定。
   2. 自動列出該題庫的副檔：
        daily  → w1d3.json 這類（其他 .json 也會列出，但不會自動勾選）
                 也支援「補丁」副檔 w1d3_extra.json：只含 week、day、extra_vocab（網頁「入庫彙整」產生的提示詞，AI 回傳的詳解），
@@ -22,16 +22,16 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
   3. 選取要合併的副檔（可多選：Ctrl / Shift）→「合併」→ 確認 → 寫回主檔（寫入前自動備份到 backup 資料夾）。
 副檔可以是：單筆題目、題目陣列、或含 items 的物件；AI 貼出的 ```json 圍欄也能自動處理。
 選錯題庫時（例如把 part2 的檔案放在 daily 模式），會直接提示「這是哪個題庫的題目」。
-  4. 合併完只顯示「合併完成」，不會再詢問錄音。要自動語音：自己執行 auto-speech.py（或 auto-speech-kokoro.bat）。
+  4. 合併完只顯示「合併完成」，不會再詢問錄音。要自動語音：自己執行 auto_speech_產生語音mp3.py（或 auto-speech-kokoro.bat）。
      要手動錄製 mp3：按合併視窗下方「手動錄音清單…」，視窗列出缺少的 mp3，每個檔案可一鍵複製「文本」「檔名」「資料夾路徑」（也能直接開啟資料夾）。
-     自己錄好放進去 → 按「重新檢查」→ 整組齊了就打勾 → daily 文章會問要不要跑 daily_timestamps.py 對時，
-     其餘題庫會問要不要跑 Scan總表與音檔.py。視窗不用關，可以再跑一次。
-     （需要 auto-speech.py、daily_timestamps.py、Scan總表與音檔.py 放在同一個資料夾或其 audio 子資料夾。）
+     自己錄好放進去 → 按「重新檢查」→ 整組齊了就打勾 → daily 文章會問要不要跑 daily_timestamps_文章對時.py 對時，
+     其餘題庫會問要不要跑 scan_audio_更新音檔索引.py。視窗不用關，可以再跑一次。
+     （需要 auto_speech_產生語音mp3.py、daily_timestamps_文章對時.py、scan_audio_更新音檔索引.py 放在同一個資料夾或其 audio 子資料夾。）
   3b. 文稿補丁 w1d3_passage.json（網頁維護頁「✏️ 文稿」按「複製文稿修改」產生）：{week, day, passage, presentation_phrases?}
      只換該篇的 passage；timing 清成 []；寫入 edited（日期）與 review_pending: true；有附句型（非空陣列）才整組取代句型。
-     合併前驗證切句（daily_timestamps.py 與網頁 timing.js 一致；有 node 才能真正比對），不一致就擋下不寫入。
+     合併前驗證切句（daily_timestamps_文章對時.py 與網頁 timing.js 一致；有 node 才能真正比對），不一致就擋下不寫入。
      舊 mp3 與改之前的整筆資料會先複製到 _trash/w1d3-edit-時間/（版本備份，meta.kind='version'），主檔寫成功後才移走舊 mp3。
-     之後接既有流程：自動語音／手動錄音 → daily_timestamps.py 對時 → Scan總表與音檔.py。
+     之後接既有流程：自動語音／手動錄音 → daily_timestamps_文章對時.py 對時 → scan_audio_更新音檔索引.py。
   3c. 修正補丁 w1d3_fix.json（網頁維護頁「複製調整提示詞」給 AI，AI 回傳）：{week, day, fix:{zh, vocab:{upsert,remove}, extra_vocab:{upsert,remove},
      questions, presentation_phrases, changes}}。空字串／空陣列／省略＝不改；questions、presentation_phrases 有內容就整組取代；
      vocab、extra_vocab 依 word／text 做 upsert、remove；changes 只給人看。合併前把補丁套到舊文章上，用整篇驗證檢查結果；
@@ -96,7 +96,7 @@ def _suffix_re(kind):
 QUIZ_RE, DEEP_RE, EXPLAIN_RE = _suffix_re('quiz'), _suffix_re('deep'), _suffix_re('explain')
 
 
-# ---------- 詳解音檔位置檢查（與 auto-speech.py 的 plan_daily／網頁 notes.js 的檔名規則一致）----------
+# ---------- 詳解音檔位置檢查（與 auto_speech_產生語音mp3.py 的 plan_daily／網頁 notes.js 的檔名規則一致）----------
 # 例句 mp3 的檔名是「{單字slug}_{後綴}{第幾筆}.mp3」，不含句子內容。所以 AI 回傳的整筆詳解只要在
 # examples／collocations／forms／family／confusable／similar／pos_uses／senses／paraphrase 中間插入、刪除、
 # 重新排序或改寫了句子，後面的編號就會位移，網頁會用舊 mp3 念錯的句子（而且不會有任何錯誤訊息）。
@@ -362,7 +362,7 @@ def add_applied(old_v, nv):
 # 存放位置（都是「只追加」，既有內容與 mp3 編號不會位移）：
 #   pos_uses／senses／collocations／forms／family／similar 的每一筆 → 該筆底下 extra_examples:[{en,zh}]，接在最後面，原本的 example 不動
 #   examples／paraphrase（整個區塊就是一串句子）→ 直接接在該陣列最後面，新項目多一個 added:1 當記號
-# extra_examples 的 mp3 檔名：{字slug}_{後綴}{第幾筆}x{第幾句}.mp3，例如 surcharge_p1x2.mp3（網頁 notes.js、auto-speech.py 用同一套）。
+# extra_examples 的 mp3 檔名：{字slug}_{後綴}{第幾筆}x{第幾句}.mp3，例如 surcharge_p1x2.mp3（網頁 notes.js、auto_speech_產生語音mp3.py 用同一套）。
 EX_BLOCKS = {   # block → (清單欄位, 用什麼比對是哪一筆, mp3 後綴)
     'pos_uses': ('pos_uses', 'pos_zh', 'p'),
     'senses': ('senses', 'pos_zh', 's'),
@@ -1342,7 +1342,7 @@ class Daily(Profile):
         except Exception as ex:
             LAST_MERGE_INFO.append('⚠ 無法更新 trash-index.json（%s），請執行一次 daily_trash.bat 重建。' % ex)
         if any(j.get('text') for j in state['jobs']):
-            LAST_MERGE_INFO.append('下一步：自動語音（或手動錄音）→ 對時（daily_timestamps.py）→ 執行 Scan總表與音檔.py；錄好之前學習頁用機器發音。文稿改了，可到網頁維護頁用「複製調整提示詞」檢查翻譯、單字、題目。')
+            LAST_MERGE_INFO.append('下一步：自動語音（或手動錄音）→ 對時（daily_timestamps_文章對時.py）→ 執行 scan_audio_更新音檔索引.py；錄好之前學習頁用機器發音。文稿改了，可到網頁維護頁用「複製調整提示詞」檢查翻譯、單字、題目。')
 
     def abort_write(self, state):
         if not state:
@@ -2050,8 +2050,8 @@ class Part3(IdProfile):
     PATTERNS = ('direct', 'paraphrase', 'summary')
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p3_d1-002-m_x2.json）放進來，'
                   '再按「重新掃描」。')
-    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p3/（{id}-s01.mp3…，一句對話一檔），'
-                 '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
+    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 exam/audio/p3/（{id}-s01.mp3…，一句對話一檔），'
+                 '再執行 scan_audio_更新音檔索引.py；沒有音檔時網頁會用機器發音。')
 
     def is_candidate(self, fname):
         return fname.lower().startswith('p3_')
@@ -2262,8 +2262,8 @@ class Part4(Part3):
     LEN = {'e': (6, 8), 'm': (8, 10), 'h': (10, 14)}
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p4_d1-002-m_x2.json）放進來，'
                   '再按「重新掃描」。')
-    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p4/（{id}.mp3，整段獨白錄一個檔），'
-                 '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
+    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 exam/audio/p4/（{id}.mp3，整段獨白錄一個檔），'
+                 '再執行 scan_audio_更新音檔索引.py；沒有音檔時網頁會用機器發音。')
 
     def is_candidate(self, fname):
         return fname.lower().startswith('p4_')
@@ -2339,8 +2339,8 @@ class Part5(IdProfile):
     LEN = {'e': (8, 14), 'm': (12, 20), 'h': (15, 28)}
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p5_d1-002-m_x3.json）放進來，'
                   '再按「重新掃描」。')
-    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p5/（{id}.mp3，一題一檔，朗讀答案填入的完整句），'
-                 '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
+    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 exam/audio/p5/（{id}.mp3，一題一檔，朗讀答案填入的完整句），'
+                 '再執行 scan_audio_更新音檔索引.py；沒有音檔時網頁會用機器發音。')
 
     def is_candidate(self, fname):
         return fname.lower().startswith('p5_')
@@ -2515,8 +2515,8 @@ class Part6(IdProfile):
     MARK = re.compile(r'\[\[(\d)\]\]')
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p6_d1-002-m_x2.json）放進來，'
                   '再按「重新掃描」。')
-    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p6/（{id}.mp3，一篇一檔，朗讀答案填入的整篇），'
-                 '再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
+    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 exam/audio/p6/（{id}.mp3，一篇一檔，朗讀答案填入的整篇），'
+                 '再執行 scan_audio_更新音檔索引.py；沒有音檔時網頁會用機器發音。')
 
     def is_candidate(self, fname):
         return fname.lower().startswith('p6_')
@@ -2809,8 +2809,8 @@ class Part7(IdProfile):
               'november', 'december')
     empty_hint = ('資料夾內沒有找到副檔。\n請把網頁「新增題目」產生的檔案（例如 p7_d1-002-m_x2.json）放進來，'
                   '再按「重新掃描」。')
-    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 audio/p7/（{id}-d{k}.mp3，一份文件一檔，k＝文件序號從 1 起；'
-                 'form／invoice／schedule／table 與 read:false 的文件不需要），再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。')
+    done_note = ('合併後重新整理網頁，題數就會更新。音檔請放進 exam/audio/p7/（{id}-d{k}.mp3，一份文件一檔，k＝文件序號從 1 起；'
+                 'form／invoice／schedule／table 與 read:false 的文件不需要），再執行 scan_audio_更新音檔索引.py；沒有音檔時網頁會用機器發音。')
 
     def is_candidate(self, fname):
         return fname.lower().startswith('p7_')
@@ -3463,7 +3463,7 @@ class Quiz(IdProfile):
 
 # quiz_items.json 的 _spec（第一次建立時寫入；給 AI 看的欄位說明。舊檔想更新，把這一段貼到檔案最上面的 _spec 即可）
 QUIZ_SPEC = {
-    'purpose': 'TOEIC Daily Coach 綜合測驗／單字小測驗：AI 補寫的選擇題。由 json_merge.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。這個檔案裡的題一律是「AI 題」；電腦題由程式自動產生，深入詳解題在 word_deep.json。題目來源由網頁載入時標記，檔案裡不放來源欄位。',
+    'purpose': 'TOEIC Daily Coach 綜合測驗／單字小測驗：AI 補寫的選擇題。由 json_merge_合併JSON.py（綜合測驗題）合併 w1d1_quiz.json 產生，網頁開啟時讀取。這個檔案裡的題一律是「AI 題」；電腦題由程式自動產生，深入詳解題在 word_deep.json。題目來源由網頁載入時標記，檔案裡不放來源欄位。',
     'fields': {
         'id': '題目 id（作答紀錄以它為鍵，有效的舊題不可隨意改）。格式：文章-字-碼-編號，例如 w1d1-attendance-g-1；碼 g／p／s／n 對應 src',
         'a': '詳解所在的文章，例如 w1d1；TSL 字庫的字用 w0d1',
@@ -3529,7 +3529,7 @@ class Explain(Quiz):
 
 VT_DEFAULT_SPEC = json.loads(r'''{
   "version": 1,
-  "purpose": "單字分類資料庫（多個網站共用，例如 TOEIC Daily、Small Talk）。主題、情境、語域的代碼表與判斷規則都在這裡；網頁「🏷 單字分類」用它產生給 AI 的提示詞，json_merge.py「單字分類」用它驗證 AI 的回傳。要新增情境或調整規則，改這裡即可，不必動程式。",
+  "purpose": "單字分類資料庫（多個網站共用，例如 TOEIC Daily、Small Talk）。主題、情境、語域的代碼表與判斷規則都在這裡；網頁「🏷 單字分類」用它產生給 AI 的提示詞，json_merge_合併JSON.py「單字分類」用它驗證 AI 的回傳。要新增情境或調整規則，改這裡即可，不必動程式。",
   "item_fields": {
     "word": "單字或片語（小寫，與詳解的 text 一致）",
     "topic": "主題代碼，單選必填（見 topics）",
@@ -4258,7 +4258,7 @@ def js_split(passage):
 
 def split_problems(passage):
     """新文稿的切句檢查（風險 7）。回傳 (errors, warnings)。
-    ① 含 Python 與 JS 判斷不同的空白字元 → 擋下；② 有 node 時，daily_timestamps.py 與網頁 timing.js 各切一次，不一致 → 擋下；
+    ① 含 Python 與 JS 判斷不同的空白字元 → 擋下；② 有 node 時，daily_timestamps_文章對時.py 與網頁 timing.js 各切一次，不一致 → 擋下；
     ③ 沒有 node 就只做 ①，並提醒可執行 python test_split.py。"""
     bad = sorted({'U+%04X' % ord(c) for c in _ODD_WS.findall(passage)})
     if bad:
@@ -4266,13 +4266,13 @@ def split_problems(passage):
     try:
         py = [list(r) for r in timing_module().split_sentences(passage)]
     except Exception as ex:
-        return [], ['無法載入 daily_timestamps.py，沒有檢查切句是否一致（%s）' % ex]
+        return [], ['無法載入 daily_timestamps_文章對時.py，沒有檢查切句是否一致（%s）' % ex]
     js = js_split(passage)
     if js is None:
         return [], ['沒有檢查「對時腳本」與網頁 timing.js 的切句是否一致（這台電腦找不到 node）；想檢查可執行 python test_split.py --json']
     if js != py:
         diff = [(a, b) for a, b in zip(js, py) if a != b][:2] or [(js[len(py):][:1], py[len(js):][:1])]
-        return ['切句不一致：timing.js 切出 %d 句、daily_timestamps.py 切出 %d 句（第一處差異：JS %s／Python %s）。這樣對時後網頁會判成「timing 異常」，請調整文稿標點再做補丁' % (
+        return ['切句不一致：timing.js 切出 %d 句、daily_timestamps_文章對時.py 切出 %d 句（第一處差異：JS %s／Python %s）。這樣對時後網頁會判成「timing 異常」，請調整文稿標點再做補丁' % (
             len(js), len(py), diff[0][0], diff[0][1])], []
     return [], []
 
@@ -4335,7 +4335,7 @@ def _ensure_trash_ignored(root):
 
 
 def version_backup(root, old, fields, note='', audio=True):
-    """文稿補丁的「版本備份」：把改之前的整筆資料與舊 mp3 複製到 _trash/w1d1-edit-時間/，格式與 daily_trash.py 的 Trash 相同（meta v:2），
+    """文稿補丁的「版本備份」：把改之前的整筆資料與舊 mp3 複製到 _trash/w1d1-edit-時間/，格式與 daily_trash_刪除文章.py 的 Trash 相同（meta v:2），
     但 meta.kind＝'version'，與「刪除」區分。回傳 {'folder': 資料夾名, 'abs': [之後要移除的原音檔絕對路徑]}。"""
     root = os.path.abspath(root)
     sid = did(old['week'], old['day'])
@@ -4369,7 +4369,7 @@ def trash_nfiles(meta):
 
 
 def trash_rebuild_index(root):
-    """重建 root/trash-index.json（daily_trash.py 與文稿補丁共用同一份實作）。每筆多了 kind：'delete'（刪除）或 'version'（文稿版本備份）。"""
+    """重建 root/trash-index.json（daily_trash_刪除文章.py 與文稿補丁共用同一份實作）。每筆多了 kind：'delete'（刪除）或 'version'（文稿版本備份）。"""
     root = os.path.abspath(root)
     tdir, entries = os.path.join(root, '_trash'), []
     for name in (sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []):
@@ -4402,11 +4402,11 @@ PROFILES = {'daily': Daily(), 'photo': Photo(), 'part2': Part2(), 'part3': Part3
 ORDER = ('daily', 'quiz', 'explain', 'vtags', 'deep', 'reports', 'photo', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7')
 
 # 合併完成後，詢問是否接著執行「補錄音檔」腳本（找不到該檔就不問）。
-# 現在 8 個題庫共用同一支 auto-speech.py，用題庫代號指定（photo＝Part 1）。
-AUTO_SPEECH_FILE = 'auto-speech.py'
+# 現在 8 個題庫共用同一支 auto_speech_產生語音mp3.py，用題庫代號指定（photo＝Part 1）。
+AUTO_SPEECH_FILE = 'auto_speech_產生語音mp3.py'
 SPEECH_PART = {'daily': 'daily', 'photo': 'part1', 'part2': 'part2', 'part3': 'part3',
                'part4': 'part4', 'part5': 'part5', 'part6': 'part6', 'part7': 'part7'}   # quiz（綜合測驗題）沒有音檔
-# 舊版（每個題庫一支 *-auto-speech.py）：找不到 auto-speech.py 時才會退回使用，全部換完後可以刪掉這張表。
+# 舊版（每個題庫一支 *-auto-speech.py）：找不到 auto_speech_產生語音mp3.py 時才會退回使用，全部換完後可以刪掉這張表。
 AUTO_SPEECH = {
     'daily': 'daily-auto-speech.py',
     'photo': 'part1-auto-speech.py',
@@ -4420,11 +4420,11 @@ AUTO_SPEECH = {
 
 
 # ───────────────────────── 補錄音檔：自動語音／手動錄製 ─────────────────────────
-# 手動錄製的清單直接借用 auto-speech.py（舊版：各題庫的 *-auto-speech.py）的 build_plan()：
+# 手動錄製的清單直接借用 auto_speech_產生語音mp3.py（舊版：各題庫的 *-auto-speech.py）的 build_plan()：
 # 「錄哪段文字、檔名怎麼取、放哪個資料夾」只維護那一份，兩邊不會不一致。
 
-SCAN_NAME = 'Scan總表與音檔.py'
-TIMING_NAME = 'daily_timestamps.py'
+SCAN_NAME = 'scan_audio_更新音檔索引.py'
+TIMING_NAME = 'daily_timestamps_文章對時.py'
 FEMALE_VOICES = ('Aria', 'Sonia', 'Natasha')
 _SPEECH = {}
 
@@ -4439,7 +4439,7 @@ def find_script(name):
 
 
 class _MergedSpeech(object):
-    """把共用的 auto-speech.py 包成「單一題庫」的樣子，介面與舊版各題庫腳本相同（build_plan／write_manifest）。"""
+    """把共用的 auto_speech_產生語音mp3.py 包成「單一題庫」的樣子，介面與舊版各題庫腳本相同（build_plan／write_manifest）。"""
 
     def __init__(self, mod, part):
         self.mod, self.part = mod, part
@@ -4459,7 +4459,7 @@ def _load_script(modname, path):
 
 
 def speech_module(key):
-    """載入 auto-speech.py（只借用它的 build_plan／write_manifest，不會執行它的主程式）。
+    """載入 auto_speech_產生語音mp3.py（只借用它的 build_plan／write_manifest，不會執行它的主程式）。
     找不到時退回舊版各題庫的 *-auto-speech.py。"""
     if key not in _SPEECH:
         merged = find_script(AUTO_SPEECH_FILE)
@@ -4471,7 +4471,7 @@ def speech_module(key):
             name = AUTO_SPEECH.get(key, '')
             path = find_script(name) if name else None
             if not path:
-                raise FileNotFoundError('找不到 %s（請放在 json_merge.py 同一個資料夾，或它的 audio 子資料夾）' % AUTO_SPEECH_FILE)
+                raise FileNotFoundError('找不到 %s（請放在 json_merge_合併JSON.py 同一個資料夾，或它的 audio 子資料夾）' % AUTO_SPEECH_FILE)
             _SPEECH[key] = _load_script('toeic_speech_' + key, path)
     return _SPEECH[key]
 
@@ -4729,7 +4729,7 @@ def open_manual(root, key, folder, scope, state):
     def run_timing(groups=None):
         path = find_script(TIMING_NAME)
         if not path:
-            messagebox.showerror('找不到對時程式', '找不到 %s，請放在 json_merge.py 同一個資料夾。' % TIMING_NAME, parent=win)
+            messagebox.showerror('找不到對時程式', '找不到 %s，請放在 json_merge_合併JSON.py 同一個資料夾。' % TIMING_NAME, parent=win)
             return
         kw = {'creationflags': subprocess.CREATE_NEW_CONSOLE} if sys.platform.startswith('win') else {}
         try:
@@ -4745,7 +4745,7 @@ def open_manual(root, key, folder, scope, state):
     def run_scan():
         path = find_script(SCAN_NAME)
         if not path:
-            messagebox.showerror('找不到程式', '找不到 %s，請放在 json_merge.py 同一個資料夾。' % SCAN_NAME, parent=win)
+            messagebox.showerror('找不到程式', '找不到 %s，請放在 json_merge_合併JSON.py 同一個資料夾。' % SCAN_NAME, parent=win)
             return
         log('執行 %s …' % SCAN_NAME)
 
@@ -4831,8 +4831,8 @@ def open_manual(root, key, folder, scope, state):
     ttk.Button(act, text='重新檢查', command=recheck).pack(side='left')
     ttk.Button(act, text='重新載入清單', command=lambda: load()).pack(side='left', padx=6)
     ttk.Button(act, text='關閉', command=win.destroy).pack(side='right')
-    ttk.Button(act, text='執行 Scan總表與音檔.py', command=run_scan).pack(side='right', padx=6)
-    timing_btn = ttk.Button(act, text='執行對時（daily_timestamps.py）', command=run_timing)
+    ttk.Button(act, text='執行 scan_audio_更新音檔索引.py', command=run_scan).pack(side='right', padx=6)
+    timing_btn = ttk.Button(act, text='執行對時（daily_timestamps_文章對時.py）', command=run_timing)
     timing_btn.pack(side='right')
 
     tree.bind('<Button-1>', on_click)
@@ -4856,11 +4856,11 @@ _TIMING = {}
 
 
 def timing_module():
-    """載入 daily_timestamps.py（只借它的 切句與對時函式，不會執行它的主程式）。"""
+    """載入 daily_timestamps_文章對時.py（只借它的 切句與對時函式，不會執行它的主程式）。"""
     if 'm' not in _TIMING:
         p = find_script(TIMING_NAME)
         if not p:
-            raise FileNotFoundError('找不到 %s（請放在 json_merge.py 同一個資料夾）' % TIMING_NAME)
+            raise FileNotFoundError('找不到 %s（請放在 json_merge_合併JSON.py 同一個資料夾）' % TIMING_NAME)
         _TIMING['m'] = _load_script('toeic_timing_review', p)
     return _TIMING['m']
 
@@ -4988,8 +4988,21 @@ def drop_keys(plan, keys, reason):
     plan['replace'] = [k for k in plan['replace'] if k in plan['batch']]
 
 
+def main_file(P):
+    """主檔位置：先找根目錄，沒有再找 exam/（多益考題區 part1～7.json 收在那裡）。"""
+    p = os.path.join(BASE, P.main_name)
+    q = os.path.join(BASE, 'exam', P.main_name)
+    return q if not os.path.isfile(p) and os.path.isfile(q) else p
+
+
+def proj_root(main_path):
+    """主檔所在的專案根目錄；主檔在 exam/ 時回傳上一層（backup、audio 都在根目錄）。"""
+    d = os.path.dirname(os.path.abspath(main_path))
+    return os.path.dirname(d) if os.path.basename(d).lower() == 'exam' else d
+
+
 def backup_main(main_path, prefix):
-    d = os.path.join(os.path.dirname(main_path), 'backup')
+    d = os.path.join(proj_root(main_path), 'backup')
     os.makedirs(d, exist_ok=True)
     dst = os.path.join(d, '%s_%s.json' % (prefix, datetime.now().strftime('%Y%m%d_%H%M%S')))
     shutil.copy2(main_path, dst)
@@ -5023,11 +5036,11 @@ LAST_MERGE_NOTES = []
 LAST_MERGE_INFO = []
 
 
-# ---------- 合併後自動標記重錄（auto-speech.py 會讀 audio-redo*.json）----------
+# ---------- 合併後自動標記重錄（auto_speech_產生語音mp3.py 會讀 audio-redo*.json）----------
 MERGE_REDO_NAME = 'audio-redo-merge.json'
 
 
-def _redo_text_key(t):   # 和 auto-speech.py 的 text_key 一致
+def _redo_text_key(t):   # 和 auto_speech_產生語音mp3.py 的 text_key 一致
     return re.sub(r"[^a-z0-9$%\u00c0-\u024f\u4e00-\u9fff]+", " ", str(t or "").lower()).strip()
 
 
@@ -5036,7 +5049,7 @@ def mark_redo_after_merge(P, main_path, old_by_key, out):
     try:
         if not hasattr(P, 'xkey'):
             return
-        root = os.path.dirname(os.path.abspath(main_path))
+        root = proj_root(main_path)
         try:
             with open(os.path.join(root, 'voices-log.json'), encoding='utf-8-sig') as f:
                 log = json.load(f).get('files') or {}
@@ -5073,7 +5086,7 @@ def mark_redo_after_merge(P, main_path, old_by_key, out):
         files.update({rel: now for rel in found})
         with open(path, 'w', encoding='utf-8') as f:
             json.dump({'files': files}, f, ensure_ascii=False, indent=1)
-        LAST_MERGE_INFO.append('🚩 已標記 %d 個音檔重錄（%s）。下一步：auto-speech.py 視窗按「重錄已標記」，或執行 python auto-speech.py --marked。'
+        LAST_MERGE_INFO.append('🚩 已標記 %d 個音檔重錄（%s）。下一步：auto_speech_產生語音mp3.py 視窗按「重錄已標記」，或執行 python auto_speech_產生語音mp3.py --marked。'
                                % (len(found), MERGE_REDO_NAME))
         LAST_MERGE_INFO.extend('   • ' + os.path.basename(r) for r in found[:15])
         if len(found) > 15:
@@ -5357,7 +5370,7 @@ def folder_jsons(folder):
 def cleanup_targets(main_path):
     """backup／merged 資料夾可能在主檔旁邊，也可能在程式所在資料夾；兩處都找（去重）。"""
     roots, seen = [], set()
-    for r in (os.path.dirname(os.path.abspath(main_path)) if main_path else None, BASE):
+    for r in (proj_root(main_path) if main_path else None, BASE):
         if r and os.path.normcase(os.path.abspath(r)) not in seen:
             seen.add(os.path.normcase(os.path.abspath(r)))
             roots.append(os.path.abspath(r))
@@ -5560,7 +5573,7 @@ def run_gui(start):
         """auto-speech 腳本讀的是「放 json 的資料夾」；主檔若在別處，就用主檔所在資料夾。"""
         m = st['main']
         if m and os.path.basename(m).lower() == P().main_name.lower():
-            return os.path.dirname(m)
+            return proj_root(m)
         return BASE
 
     def manual_clicked():
@@ -5599,7 +5612,7 @@ def run_gui(start):
 
     def open_default_main():
         root.title('TOEIC Coach ─ 題庫合併工具（%s）' % P().title)
-        default = os.path.join(BASE, P().main_name)
+        default = main_file(P())
         if P().name == 'quiz' and not os.path.isfile(default):   # 第一次使用：自動建立空的 quiz_items.json
             try:
                 write_main(default, {'_spec': QUIZ_SPEC, 'items': []}, compact=True)
@@ -5813,7 +5826,7 @@ def run_gui(start):
         try:
             plan = plan_merge(p_, paths, items, data)
             secs, notes = preview_changes(p_, data, items, plan['batch'])
-            audio = p_.confirm_notes({k: copy.deepcopy(v[0]) for k, v in plan['batch'].items()}, plan['existing'], os.path.dirname(os.path.abspath(st['main'])))
+            audio = p_.confirm_notes({k: copy.deepcopy(v[0]) for k, v in plan['batch'].items()}, plan['existing'], proj_root(st['main']))
         except Exception:
             messagebox.showerror('模擬失敗', '沒有寫入任何檔案。\n\n' + traceback.format_exc()[-1500:], parent=root)
             return
@@ -5888,7 +5901,7 @@ def run_gui(start):
             lines.append('（其中 %d 筆有提醒，可在詳細結果查看）' % plan['warned'])
         if plan['skipped']:
             lines += ['', '略過：'] + ['• %s：%s' % s for s in plan['skipped']]
-        lines += p_.confirm_notes({k: v[0] for k, v in plan['batch'].items()}, plan['existing'], os.path.dirname(os.path.abspath(st['main'])))
+        lines += p_.confirm_notes({k: v[0] for k, v in plan['batch'].items()}, plan['existing'], proj_root(st['main']))
         lines += ['', '寫入前會自動備份到 backup 資料夾。']
 
         if plan['replace']:
@@ -5955,7 +5968,7 @@ def main():
         if a in PROFILES:
             start = a
         else:
-            print('用法：python json_merge.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|reports|unify]', file=sys.stderr)
+            print('用法：python json_merge_合併JSON.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|reports|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

@@ -7,16 +7,16 @@
      ② 音檔：這些項目的 🔊 後綴改用 _hp{k}（詞性第 k 筆）／_hs{k}（多義第 k 筆），去 audio/daily/vocab/{字}_hp1.mp3 找專屬音檔；
         不再播共用單字庫 words/{字}.mp3（那個檔只錄了一種念法）。這個後綴不在 notes.js 的 DN_WORD_SUF 裡，所以 vplay 不用改。
      ③ 念什麼：不是只念單字，而是「帶詞性的小片語」——名詞 the record、動詞 to record、形容詞 very alternate；
-        這樣 TTS（Azure／Kokoro／瀏覽器）才會依上下文念出正確的那一種。auto-speech.py 的 MAKE_HET 用同一套規則（HET_CARRIER）。
+        這樣 TTS（Azure／Kokoro／瀏覽器）才會依上下文念出正確的那一種。auto_speech_產生語音mp3.py 的 MAKE_HET 用同一套規則（HET_CARRIER）。
         這個片語同時是 🔊 的備用機器發音，也是 🎙 練習要念的文字，所以每個念法的練習分數各記各的。
-     ④ 沒有專屬音檔時，🔊 角落顯示 ⚠（備用機器發音仍是帶詞性的片語，通常念得對），執行 auto-speech.py daily 補錄就會消失。
+     ④ 沒有專屬音檔時，🔊 角落顯示 ⚠（備用機器發音仍是帶詞性的片語，通常念得對），執行 auto_speech_產生語音mp3.py daily 補錄就會消失。
      ⑤ 標題下方顯示「📢 同字不同音：n. /…/　v. /…/」。
-   與 auto-speech.py 的 het_items() 規則必須一致（改一邊要改另一邊）。 */
+   與 auto_speech_產生語音mp3.py 的 het_items() 規則必須一致（改一邊要改另一邊）。 */
 const HT_CARRIER = { n: 'the ', v: 'to ', adj: 'very ' };
-const HT_CARRIER_W = { overall: { adj: 'the ' } }; // 單字專屬前綴（優先於 HT_CARRIER）：不分程度的形容詞（overall）不能用 very，改念 the overall；pron.js 的 prHetInfo 會在 the 找不到名詞時改當形容詞；auto-speech.py 的 HET_CARRIER 也要加同一份
+const HT_CARRIER_W = { overall: { adj: 'the ' } }; // 單字專屬前綴（優先於 HT_CARRIER）：不分程度的形容詞（overall）不能用 very，改念 the overall；pron.js 的 prHetInfo 會在 the 找不到名詞時改當形容詞；auto_speech_產生語音mp3.py 的 HET_CARRIER 也要加同一份
 const htArr = a => Array.isArray(a) ? a : (a ? [a] : []);
 const htIpaN = s => String(s || '').toLowerCase().replace(/[\/\s]/g, '').replace(/[ːˌ]/g, '').replace(/[ɪəɚʌᵻ]/g, 'ə');
-const htSfx = (a, b) => a !== b && ((b.startsWith(a) && b.length - a.length <= 3) || (a.startsWith(b) && a.length - b.length <= 3)); // 只差字尾（revise／revised）不算不同念法；與 auto-speech.py 的 ipa_sfx 一致
+const htSfx = (a, b) => a !== b && ((b.startsWith(a) && b.length - a.length <= 3) || (a.startsWith(b) && a.length - b.length <= 3)); // 只差字尾（revise／revised）不算不同念法；與 auto_speech_產生語音mp3.py 的 ipa_sfx 一致
 function htSay(w, pos, label) { const m = String(pos || '').toLowerCase().match(/[a-z]+/), k = m ? m[0] : ''; if (k === 'v' && label) return (/第三人稱/.test(label) ? 'she ' : '') + w; /* forms：動詞第三人稱用 she presents；過去式等不會撞音，不加前綴 */ const ov = HT_CARRIER_W[String(w).toLowerCase()]; return ((ov && ov[k]) || HT_CARRIER[k] || '') + w; }
 const HT_C = new WeakMap();
 function htHet(e) { // → Map('pos_uses:0' → { w, ipa, pos, say })；沒有同字不同音 → 空 Map

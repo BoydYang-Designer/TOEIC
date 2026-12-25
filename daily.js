@@ -55,7 +55,7 @@ const thName = x => x && x.day > CORE_DAYS && x.project ? projLabel(x.project) :
 const idOf = x => `w${x.week}d${dShow(x)}`;
 const AUDIO_DIR = 'audio/daily/'; // daily 的 mp3 放這個資料夾（題目有 audio 欄位時以該欄位為準）
 const audioPath = x => x.audio || AUDIO_DIR + idOf(x) + '.mp3';
-const audioSrc = x => audioPath(x) + (AU.idx && AU.idx.v ? '?v=' + AU.idx.v : ''); // AU / auLoad / auCopy 來自 audio.js（audio/index.json 由 Scan總表與音檔.py 產生）
+const audioSrc = x => audioPath(x) + (AU.idx && AU.idx.v ? '?v=' + AU.idx.v : ''); // AU / auLoad / auCopy 來自 audio.js（audio/index.json 由 scan_audio_更新音檔索引.py 產生）
 // 複製全文用：兩人以上對話時，行首的「人名:」改成「(人名:)」，避免被當成要唸出來的字
 const spkParen = t => { t = String(t || ''); const re = /^([A-Z][A-Za-z.'\- ]{0,20}):(?=\s|$)/gm; const names = new Set((t.match(re) || []).map(m => m.slice(0, -1))); return names.size >= 2 ? t.replace(re, '($1:)') : t; };
 const dyHas = x => !!(AU.idx && AU.idx.daily && (AU.idx.daily.complete || []).includes(idOf(x)));
@@ -631,7 +631,7 @@ const MX = {
     <span>mp3：${AU.idx ? `<b class="text-emerald-600 dark:text-emerald-400">${mpOk}</b> / ${N}${mpOk < N ? ` <span class="text-rose-600 dark:text-rose-400">（缺 ${N - mpOk}）</span>` : ' ✔'}` : '<span class="text-amber-600 dark:text-amber-400">尚未讀到 audio/index.json</span>'}</span>
     <span>timing 完成：<b class="text-emerald-600 dark:text-emerald-400">${tm.ok}</b> / ${N}</span></div>
     ${tm.ok < N ? `<p class="mt-1 text-xs text-slate-500">未完成的 timing：未做 <b>${tm.none}</b>　部分 <b>${tm.partial}</b>　異常 <b>${tm.bad}</b></p>` : ''}
-    <div class="flex flex-wrap items-center gap-2 mt-2 text-xs"><button onclick="recheckAudio()" class="${btn} border border-slate-300 dark:border-slate-700 !py-0.5 !px-2 text-xs">重新讀取 audio/index.json</button><span class="text-slate-400">timing 看 daily.json 內的 timing 欄位；放好 mp3 並執行 daily_timestamps.py、重新整理後更新</span></div></div>`;
+    <div class="flex flex-wrap items-center gap-2 mt-2 text-xs"><button onclick="recheckAudio()" class="${btn} border border-slate-300 dark:border-slate-700 !py-0.5 !px-2 text-xs">重新讀取 audio/index.json</button><span class="text-slate-400">timing 看 daily.json 內的 timing 欄位；放好 mp3 並執行 daily_timestamps_文章對時.py、重新整理後更新</span></div></div>`;
     },
     legend: () => '格子：♪＝有沒有 mp3，⏱＝timing（✔ 完成、△ 只涵蓋部分句子、✖ 未做或異常）。綠＝都完成，黃＝其中一項未完成，紅＝都沒有或 timing 異常。點格子看細節；「＋」是還沒建置的天數。',
     extra() {
@@ -715,7 +715,7 @@ function dyMulti(x, v) {
   return line('多詞性', pu) + line('多義', sn);
 }
 /* ===== TSL 詳解缺口：核心單字（vocab）裡屬於 TSL、但還沒有 extra_vocab 詳解的字 =====
-   判斷：任何一篇文章的 extra_vocab 有該字（text），或它出現在該篇某個詳解的 forms／derived 裡，就算有詳解（與 Scan總表與音檔.py 同一套）。 */
+   判斷：任何一篇文章的 extra_vocab 有該字（text），或它出現在該篇某個詳解的 forms／derived 裡，就算有詳解（與 scan_audio_更新音檔索引.py 同一套）。 */
 function tslGaps() {
   if (typeof TSL_WORDS === 'undefined') return null; // daily.html 沒載入 tsl.js
   const rk = new Map(); TSL_WORDS.forEach((w, i) => { const k = tslNz(w); if (!rk.has(k)) rk.set(k, i + 1); });
@@ -765,7 +765,7 @@ function tslSection() {
       <div class="flex flex-wrap items-center justify-between gap-2"><button onclick="openItem(${x.week},${x.day})" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 underline cursor-pointer">W${x.week} · D${dShow(x)} ${esc(x.tag || '')}</button>
         <div class="flex gap-1.5"><button onclick="tslCopy('${id}',this)" class="${btn} bg-indigo-600 text-white !py-1 !px-2.5 text-xs">複製 AI 提示詞（${o.miss.length}）</button><button onclick="tslToMarks('${id}')" class="${sb}">加入入庫彙整</button></div></div>
       <div class="flex flex-wrap gap-1.5 mt-2">${o.miss.map(m => `<button onclick="tslOpen(${x.week},${x.day},${m.i})" title="TSL 詞頻排名 #${m.r}" class="text-xs rounded-full px-2.5 py-1 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 cursor-pointer">${esc(m.word)} <span class="opacity-60">#${m.r}</span></button>`).join('')}</div></div>`;
-  }).join('') + `</div><p class="mt-3 text-[0.6875rem] text-slate-400 leading-relaxed">流程：按「複製 AI 提示詞」（會順便把這些字加入入庫）貼給 AI → AI 回傳的 JSON 存成 w{週}d{天}_extra.json → json_merge.py 合併進 daily.json → 執行 Scan總表與音檔.py 並上傳 → 重新整理，這裡與 TSL 總表就會更新。</p></section>`;
+  }).join('') + `</div><p class="mt-3 text-[0.6875rem] text-slate-400 leading-relaxed">流程：按「複製 AI 提示詞」（會順便把這些字加入入庫）貼給 AI → AI 回傳的 JSON 存成 w{週}d{天}_extra.json → json_merge_合併JSON.py 合併進 daily.json → 執行 scan_audio_更新音檔索引.py 並上傳 → 重新整理，這裡與 TSL 總表就會更新。</p></section>`;
   return h;
 }
 
@@ -818,7 +818,7 @@ function dfPpDiff(a, b) { // 簡報句型逐項：以 phrase 當身分
   return out;
 }
 
-/* 單字是否出現在文稿（與 json_merge.py／passageHtml 同規則：片語須完整，單字容許字尾變化） */
+/* 單字是否出現在文稿（與 json_merge_合併JSON.py／passageHtml 同規則：片語須完整，單字容許字尾變化） */
 const dfHas = (p, w) => { w = String(w || '').trim(); if (!w) return false; const s = /\s/.test(w) ? w : w.replace(/e$/i, ''); return new RegExp('\\b' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(p); };
 const mkSpan = m => m.src !== 'detail' && m.to > m.from;
 const mkLostIn = (x, p) => dnMarksOf(idOf(x)).filter(m => mkSpan(m) && !String(p).toLowerCase().includes(String(m.text).toLowerCase()));
@@ -1015,8 +1015,8 @@ function dfDiffBody(x) { // 已存草稿 vs 目前 daily.json 原文
 function dfSteps(x) { // 怎麼把草稿更新進原文
   return `<div class="mt-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 p-3"><p class="text-xs font-bold mb-1">怎麼更新？</p><ol class="list-decimal pl-5 text-xs leading-relaxed space-y-1 text-slate-600 dark:text-slate-400">
     <li>按「複製文稿修改」（或「下載 ${dfFile(x, 'passage')}」），存成 <code>${dfFile(x, 'passage')}</code>，放在專案資料夾。</li>
-    <li>執行 <code>json_merge.py</code> 把它合併進 daily.json（合併時 timing 清空、舊 mp3 移到 Trash 的「版本備份」）。</li>
-    <li>文稿改了，翻譯／單字／題目可能要跟著調整：到該篇維護頁按「複製調整提示詞」貼給 AI，AI 回傳的 JSON 存成 <code>${dfFile(x, 'fix')}</code>，再用 json_merge.py 合併。</li>
+    <li>執行 <code>json_merge_合併JSON.py</code> 把它合併進 daily.json（合併時 timing 清空、舊 mp3 移到 Trash 的「版本備份」）。</li>
+    <li>文稿改了，翻譯／單字／題目可能要跟著調整：到該篇維護頁按「複製調整提示詞」貼給 AI，AI 回傳的 JSON 存成 <code>${dfFile(x, 'fix')}</code>，再用 json_merge_合併JSON.py 合併。</li>
     <li>重新上傳 daily.json 並重新整理網頁（mp3 要重錄、重新對時另外處理）。</li>
     <li>重新整理後，原文與草稿一樣 → 狀態變成「<b>草稿已套用</b>」，這時就可以按「刪除草稿」。</li></ol></div>`;
 }
@@ -1094,7 +1094,7 @@ function dfSection(x) {
   const stTxt = { none: '', draft: '草稿（尚未套用）', applied: '草稿已套用', stale: '草稿的原文已過期' }[st];
   const inp = 'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-sm';
   let h = `<section id="df-sec" class="${card} p-4 md:p-6 mb-4"><div class="flex flex-wrap items-center gap-2 mb-1"><h3 class="font-bold text-sm">✏️ 文稿 · ${id}</h3>${stTxt ? `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${st === 'applied' ? TM_COLOR.ok : st === 'stale' ? TM_COLOR.bad : TM_COLOR.partial}">${stTxt}</span>` : ''}${x.review_pending ? `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${TM_COLOR.partial}">✎ 待檢查${x.edited ? '（' + esc(x.edited) + ' 改文稿）' : ''}</span>` : ''}</div>
-    <p class="text-xs text-slate-500 leading-relaxed mb-3">草稿只存在這台裝置，<b>不會影響學習頁</b>。按「複製文稿修改」→ 存成 <code>${dfFile(x, 'passage')}</code> → 用 json_merge.py 合併後才生效（合併時 timing 清空、舊 mp3 移到 Trash 的「版本備份」）。</p>`;
+    <p class="text-xs text-slate-500 leading-relaxed mb-3">草稿只存在這台裝置，<b>不會影響學習頁</b>。按「複製文稿修改」→ 存成 <code>${dfFile(x, 'passage')}</code> → 用 json_merge_合併JSON.py 合併後才生效（合併時 timing 清空、舊 mp3 移到 Trash 的「版本備份」）。</p>`;
   if (st === 'applied') h += `<div class="mb-3 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 p-3 text-xs text-emerald-800 dark:text-emerald-200 leading-relaxed">✔ 這份草稿已套用（daily.json 的文稿與草稿相同）。重錄 mp3 並對時之前，學習頁用純文字文稿＋機器發音。文稿改了，翻譯、單字、題目可能要跟著調整 → 用下面的「調整提示詞」。<div class="mt-2"><button onclick="dfDrop()" class="${btn} !py-1.5 text-xs bg-emerald-600 text-white">原文與草稿相同，刪除這份草稿</button></div></div>`;
   if (st === 'stale') h += `<div class="mb-3 rounded-lg border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950 p-3 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">⚠ 你存草稿之後，這篇的原文又被改過（可能已經合併過別的補丁）。草稿還在，但差異是拿它和<b>目前</b>的原文比。要繼續就編輯後再存（會以目前原文為基準），或按「以目前原文重新開始」。<div class="mt-2"><button onclick="dfDrop()" class="${sb}">以目前原文重新開始</button></div></div>`;
   if (st === 'draft' || st === 'stale') h += dfSavedBox(x);
@@ -1106,7 +1106,7 @@ function dfSection(x) {
   h += `<div class="flex flex-wrap gap-2 mt-4"><button onclick="dfSave()" class="${sb}">儲存草稿</button><button onclick="dfCopyPatch()" class="${pb}">複製文稿修改</button><button onclick="dfDownloadPatch()" class="${sb}">下載 ${dfFile(x, 'passage')}</button><button onclick="dfReset()" class="${sb}">還原成原文</button>${d ? `<button onclick="dfDrop()" class="${sb} text-rose-500">刪除草稿</button>` : ''}</div>
     <p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">合併順序：先合併 <code>${dfFile(x, 'passage')}</code>，再合併 AI 回傳的 <code>${dfFile(x, 'fix')}</code>。補丁不附句型（或空陣列）＝不改句型。</p>`;
   if (st !== 'none' || x.review_pending || dfNorm(W.text) !== dfNorm(x.passage) || W.touched) {
-    h += `<div class="mt-4 rounded-lg border border-slate-200 dark:border-slate-800 p-3"><p class="text-xs font-bold mb-1">🤖 調整提示詞</p><p class="text-xs text-slate-500 leading-relaxed mb-2">請 AI 對照新文稿，檢查中文翻譯、核心單字、詳解、題目${dfPpOf(x).length ? '、簡報句型' : ''}要不要跟著改，只回傳需要改的欄位。回傳的 JSON 存成 <code>${dfFile(x, 'fix')}</code>，用 json_merge.py 合併（確認視窗會逐題顯示題目新舊對照；成功後清除「待檢查」）。</p>
+    h += `<div class="mt-4 rounded-lg border border-slate-200 dark:border-slate-800 p-3"><p class="text-xs font-bold mb-1">🤖 調整提示詞</p><p class="text-xs text-slate-500 leading-relaxed mb-2">請 AI 對照新文稿，檢查中文翻譯、核心單字、詳解、題目${dfPpOf(x).length ? '、簡報句型' : ''}要不要跟著改，只回傳需要改的欄位。回傳的 JSON 存成 <code>${dfFile(x, 'fix')}</code>，用 json_merge_合併JSON.py 合併（確認視窗會逐題顯示題目新舊對照；成功後清除「待檢查」）。</p>
       <div class="flex flex-wrap gap-2"><button onclick="dfCopyPrompt()" class="${pb}">複製調整提示詞</button>${x.review_pending ? `<button onclick="dfCopyEmptyFix()" class="${sb}">檢查過都沒問題 → 複製「空白 fix」</button>` : ''}</div>
       <details class="mt-2" ontoggle="dfPreview(this)"><summary class="text-xs cursor-pointer text-slate-500">預覽提示詞</summary><textarea readonly rows="10" class="${inp} mt-1 font-mono text-xs"></textarea></details></div>`;
   }
@@ -1118,7 +1118,7 @@ function timingPanel(x) {
   const id = idOf(x), t = tmInfo(x), p = String(x.passage || ''), tm = x.timing || [];
   const sb = `${btn} border border-slate-300 dark:border-slate-700 !py-0.5 !px-2 text-xs shrink-0`;
   let msg;
-  if (t.state === 'none') msg = `<p class="text-xs text-rose-600 dark:text-rose-400">尚未對時。放好 audio/daily/${id}.mp3 後，用 daily_timestamps.py 對時，會把 timing 寫進 daily.json。</p>`;
+  if (t.state === 'none') msg = `<p class="text-xs text-rose-600 dark:text-rose-400">尚未對時。放好 audio/daily/${id}.mp3 後，用 daily_timestamps_文章對時.py 對時，會把 timing 寫進 daily.json。</p>`;
   else if (t.state === 'bad') msg = `<p class="text-xs text-rose-600 dark:text-rose-400 mb-1">timing 資料有誤，建議重新對時：</p><ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-4">${t.issues.slice(0, 8).map(s => `<li>${esc(s)}</li>`).join('')}${t.issues.length > 8 ? `<li>…另有 ${t.issues.length - 8} 項</li>` : ''}</ul>`;
   else if (t.state === 'partial') msg = `<p class="text-xs text-amber-600 dark:text-amber-400 mb-1">下面的文字沒有被任何一段 timing 涵蓋（句子漏掉或對時失敗）：</p><ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-4">${t.gaps.slice(0, 6).map(s => `<li>${esc(s.length > 90 ? s.slice(0, 90) + '…' : s)}</li>`).join('')}</ul>`;
   else msg = '<p class="text-xs text-emerald-600 dark:text-emerald-400">每一段文字都有對應的時間 ✔</p>';
@@ -1135,11 +1135,10 @@ const mActions = x => `<button onclick="go(${x.week},${x.day})" class="${btn} bg
 /* ===== 「現在要做什麼」：依這篇缺的東西，列出明確步驟＋可複製的診斷指令 ===== */
 function fixHint(x) {
   const id = idOf(x), t = tmInfo(x), st = [];
-  if (mp3State(x) === 'none') st.push(`缺 mp3：把音檔命名為 <code class="break-all">${id}.mp3</code>，放進 <code>audio/daily/</code>，執行 <code>Scan總表與音檔.py</code>，再重新整理本頁。`);
-  if (t.state !== 'ok') st.push(`timing ${esc(TM_LABEL[t.state] || '未完成')}：先在專案資料夾執行下面那行指令，它會告訴你原因（mp3 不完整？對時漏掉？）以及該做的下一步。`);
+  if (mp3State(x) === 'none') st.push(`缺 mp3：把音檔命名為 <code class="break-all">${id}.mp3</code>，放進 <code>audio/daily/</code>，執行 <code>scan_audio_更新音檔索引.py</code>，再重新整理本頁。`);
+  if (t.state !== 'ok') st.push(`timing ${esc(TM_LABEL[t.state] || '未完成')}：確認 mp3 完整後，雙擊 <code>daily_timestamps_文章對時.py</code>，選這篇的 mp3 重新對時，再執行 <code>scan_audio_更新音檔索引.py</code>。`);
   if (!st.length) return '';
-  const cmd = 'python scan_index.py --diag ' + id;
-  return `<section class="${card} p-4 mb-4 border-amber-300 dark:border-amber-700"><h3 class="font-bold text-sm mb-2">👉 現在要做什麼</h3><ol class="list-decimal pl-5 text-sm space-y-1.5">${st.map(s => `<li>${s}</li>`).join('')}</ol>${t.state !== 'ok' ? `<div class="mt-3 flex flex-wrap items-center gap-2"><code class="text-xs rounded bg-slate-100 dark:bg-slate-800 px-2 py-1 break-all">${cmd}</code><button onclick="auCopy(this.dataset.t)" data-t="${cmd}" class="${btn} border border-slate-300 dark:border-slate-700 !py-1 !px-2 text-xs">複製指令</button></div>` : ''}</section>`;
+  return `<section class="${card} p-4 mb-4 border-amber-300 dark:border-amber-700"><h3 class="font-bold text-sm mb-2">👉 現在要做什麼</h3><ol class="list-decimal pl-5 text-sm space-y-1.5">${st.map(s => `<li>${s}</li>`).join('')}</ol></section>`;
 }
 function renderMaintItem() {
   const x = find(cur.w, cur.d);
@@ -1267,12 +1266,12 @@ function renderAudioAdmin() {
   const fb = (k, t) => `<button onclick="setAudF('${k}')" class="${btn} !py-1.5 text-xs ${f === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
   const tmTodo = tmMiss.map(x => `${idOf(x)}.mp3 | timing ${TM_LABEL[tmInfo(x).state]}`).join('\n');
   let h = `<header class="mb-5"><h2 class="text-xl md:text-2xl font-bold">🎧 音檔／Timing 清單</h2>
-    <p class="mt-2 text-sm">文章 <b>${xs.length}</b> 篇　${AU.idx ? `<span class="text-emerald-600 dark:text-emerald-400">有 mp3 <b>${xs.length - mpMiss.length}</b></span>　<span class="${mpMiss.length ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">缺 mp3 <b>${mpMiss.length}</b></span>` : '<span class="text-amber-600 dark:text-amber-400 text-xs">尚未讀到 audio/index.json（先執行 Scan總表與音檔.py；雙擊 file:// 開啟也讀不到）</span>'}　<span class="text-emerald-600 dark:text-emerald-400">timing 完成 <b>${xs.length - tmMiss.length}</b></span>　<span class="${tmMiss.length ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">未完成 <b>${tmMiss.length}</b></span></p>
+    <p class="mt-2 text-sm">文章 <b>${xs.length}</b> 篇　${AU.idx ? `<span class="text-emerald-600 dark:text-emerald-400">有 mp3 <b>${xs.length - mpMiss.length}</b></span>　<span class="${mpMiss.length ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">缺 mp3 <b>${mpMiss.length}</b></span>` : '<span class="text-amber-600 dark:text-amber-400 text-xs">尚未讀到 audio/index.json（先執行 scan_audio_更新音檔索引.py；雙擊 file:// 開啟也讀不到）</span>'}　<span class="text-emerald-600 dark:text-emerald-400">timing 完成 <b>${xs.length - tmMiss.length}</b></span>　<span class="${tmMiss.length ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">未完成 <b>${tmMiss.length}</b></span></p>
     <div class="flex flex-wrap gap-2 mt-3">${fb('all', '全部')}${fb('mp3', `缺 mp3（${mpMiss.length}）`)}${fb('tm', `timing 未完成（${tmMiss.length}）`)}
       <button onclick="recheckAudio()" class="${sb}">重新檢查</button>
       ${mpMiss.length && AU.idx ? `<button onclick="auCopy(this.dataset.t)" data-t="${esc(mpMiss.map(x => '【' + audioPath(x).split('/').pop() + '】\n' + spkParen(x.passage)).join('\n\n'))}" class="${sb}">複製缺的 mp3（檔名＋全文）</button>` : ''}
       ${tmMiss.length ? `<button onclick="auCopy(this.dataset.t)" data-t="${esc(tmTodo)}" class="${sb}">複製 timing 待辦</button>` : ''}</div>
-    <p class="text-xs text-slate-500 mt-2">mp3 放 audio/daily/，檔名 w{週}d{天}.mp3；放好後執行 Scan總表與音檔.py 與 daily_timestamps.py，再重新整理。</p></header>`;
+    <p class="text-xs text-slate-500 mt-2">mp3 放 audio/daily/，檔名 w{週}d{天}.mp3；放好後執行 scan_audio_更新音檔索引.py 與 daily_timestamps_文章對時.py，再重新整理。</p></header>`;
   if (orph.length) h += `<div class="${card} p-3 mb-4 text-xs text-amber-600 dark:text-amber-400">⚠ audio/daily 內有不屬於任何文章的檔案（檔名打錯？）：${orph.map(esc).join('、')}</div>`;
   if (!list.length) return main.innerHTML = h + `<div class="${card} p-8 text-center text-sm text-slate-500">${xs.length ? '這個條件下沒有項目 ✔' : '目前沒有文章'}</div>`;
   main.innerHTML = h + list.map(x => `<details class="${card} p-3 mb-2"><summary class="cursor-pointer flex flex-wrap items-center gap-2"><b class="text-sm">W${x.week} · D${dShow(x)}</b>${stChips(x)}<code class="text-xs text-slate-500">${esc(audioPath(x).split('/').pop())}</code><span class="text-xs text-slate-500 truncate flex-1 min-w-0">${esc(x.tag || '')}</span>${x.level ? `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${lvColor(x.level.score)}">${x.level.score}</span>` : ''}</summary>
@@ -2038,7 +2037,7 @@ function dyPanel(x) {
   const first = (pass.split(/\n+/).map(t => t.trim()).find(Boolean)) || '';
   return `<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><p class="text-xs font-bold">🔊 音檔 ${has ? '1/1（完整，播放用 mp3）' : '0/1（缺，播放改用機器發音）'}${AU.idx ? '' : ' · 尚未讀到 audio/index.json'}</p>${has ? '' : cp(fn + ' | ' + spkParen(pass), '複製缺的（檔名 | 全文）')}</div>
     <div class="text-xs py-0.5 min-w-0"><div class="flex items-center gap-2 min-w-0"><span class="${has ? 'text-emerald-600' : 'text-rose-500'}">${has ? '✔' : '✖'}</span><code class="min-w-0 break-all">${esc(fn)}</code></div><p class="truncate text-slate-500 my-1">${esc(first)}</p><div class="flex flex-wrap gap-1.5">${cp(fn, '檔名')}${cp(path, '路徑')}${cp(spkParen(pass), '全文')}</div></div>
-    <p class="text-[0.6875rem] text-slate-400 mt-1">放到 ${esc(path.slice(0, path.lastIndexOf('/') + 1))}，再執行 Scan總表與音檔.py 並重新整理本頁。</p></div>`;
+    <p class="text-[0.6875rem] text-slate-400 mt-1">放到 ${esc(path.slice(0, path.lastIndexOf('/') + 1))}，再執行 scan_audio_更新音檔索引.py 並重新整理本頁。</p></div>`;
 }
 const dyHead = '音檔總覽';
 
@@ -2070,7 +2069,7 @@ function renderGen() {
 
   <section class="${card} p-4 md:p-6 mb-5">
     <h3 class="font-bold mb-1">① 檔名</h3>
-    <p class="text-xs text-slate-500 mb-3 leading-relaxed">把 AI 回覆的 JSON 存成這個檔名，再用 json_merge.py 合併進 daily.json。</p>
+    <p class="text-xs text-slate-500 mb-3 leading-relaxed">把 AI 回覆的 JSON 存成這個檔名，再用 json_merge_合併JSON.py 合併進 daily.json。</p>
     <div class="flex flex-wrap items-center gap-2 mb-2">
       <code id="gen-fn" class="rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-2 text-sm font-mono">${g.id}.json</code>
       <button onclick="copyEl('gen-fn',this)" class="${sb}">複製</button>
@@ -2240,8 +2239,8 @@ function toggleDark() {
 const side = document.getElementById('side'), main = document.getElementById('main');
 
 /* ===== Trash（刪除的文章）=====
-   網頁只負責「顯示」與「清理這台瀏覽器的學習紀錄」；移到 Trash、還原、永久刪除都由 daily_trash.py 處理（瀏覽器不能刪檔）。
-   資料來源：trash-index.json（daily_trash.py 每次變動後重建，只放描述資料）。 */
+   網頁只負責「顯示」與「清理這台瀏覽器的學習紀錄」；移到 Trash、還原、永久刪除都由 daily_trash_刪除文章.py 處理（瀏覽器不能刪檔）。
+   資料來源：trash-index.json（daily_trash_刪除文章.py 每次變動後重建，只放描述資料）。 */
 const TR = { idx: null };
 async function trLoad() {
   try { const r = await fetch('trash-index.json', { cache: 'no-store' }); const j = r.ok ? await r.json() : null; TR.idx = j && Array.isArray(j.items) ? j : null; }

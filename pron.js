@@ -394,12 +394,12 @@ const PR_FILES = [
   { id: 'hetero', nm: () => 'hetero.js', ds: '同字不同音（名詞／動詞念法不同）：偵測、🔊 專屬音檔、標題下的念法一覽。', get: () => prFFetch('hetero.js') },
   { id: 'pron', nm: () => 'pron.js', ds: '🎙 發音練習視窗、分數與播放次數的顏色、快捷鍵、本「📦 資料」面板。', get: () => prFFetch('pron.js') },
   { id: 'css', nm: () => 'style.css', ds: '詳解頁樣式（按鈕大小、顏色條、行距）。', get: () => prFFetch('style.css') },
-  { id: 'aspeech', nm: () => 'auto-speech.py', ds: '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音、voices-log.json 的文字紀錄）。改音檔相關時給。', get: () => prFFetch('auto-speech.py') },
+  { id: 'aspeech', nm: () => 'auto_speech_產生語音mp3.py', ds: '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音、voices-log.json 的文字紀錄）。改音檔相關時給。', get: () => prFFetch('auto_speech_產生語音mp3.py') },
   { id: 'daily', nm: () => 'daily.js', ds: '主程式（存檔 S、頁面切換、讀取 daily.json）。改到頁面流程或資料結構時給。', get: () => prFFetch('daily.js') },
   { g: '程式（改測驗／AI 題庫）', id: 'quizjs', nm: () => 'quiz.js', ds: '綜合測驗＋單字小測驗：題目來源（電腦題／AI 題／深入詳解題）、題庫來源選擇、考點 cov 計算、給 AI 的出題提示詞。', get: () => prFFetch('quiz.js') },
   { id: 'quizart', nm: () => 'quizart.js', ds: '綜合測驗的出題與顯示（quiz.js 的輔助）。', get: () => prFFetch('quizart.js') },
   { id: 'deepjs', nm: () => 'deep.js', ds: '深入詳解頁與資料（word_deep.json）；提供深入詳解練習題給題庫使用。', get: () => prFFetch('deep.js') },
-  { id: 'jsonmerge', nm: () => 'json_merge.py', ds: '合併 AI 回傳的檔案：「綜合測驗題」會驗證 cov、retired、字庫 w0d1。改驗證規則時給。', get: () => prFFetch('json_merge.py') },
+  { id: 'jsonmerge', nm: () => 'json_merge_合併JSON.py', ds: '合併 AI 回傳的檔案：「綜合測驗題」會驗證 cov、retired、字庫 w0d1。改驗證規則時給。', get: () => prFFetch('json_merge_合併JSON.py') },
 ];
 async function prFilesDl(id, btn) {
   const F = PR_FILES.find(f => f.id === id); if (!F) return;
@@ -426,7 +426,7 @@ function prFilesPanel() { // 詳解頁底部補上「📦 資料」面板（整�
   el.innerHTML = `<details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"><summary class="cursor-pointer select-none list-none px-4 py-3 text-sm font-bold">📦 資料 <span class="font-normal text-slate-500">· 要修改「${esc(D.e.text)}」的詳解，要給 AI 哪些檔案</span></summary><div class="px-4 pb-4">
     <p class="text-xs text-slate-500 leading-relaxed">依要改的東西挑著下載，當附件給 AI（可一次附多個）。<b>完整的 daily.json 太大，不用整份給</b>，用上面的「這個字的資料」；字有多種發音／詞性時加上「同字的所有資料」。</p>
     ${rows}
-    <p class="text-xs text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">AI 回傳的 JSON 存成 w{週}d{天}_extra.json，用電腦上的 json_merge.py 合併進 daily.json，再執行 Scan總表與音檔.py 並重新上傳（這兩支在電腦資料夾裡，網頁讀不到，需要時自己從資料夾給）。AI 題庫則是存成 w{週}d{天}_quiz.json，用 json_merge.py 選「綜合測驗題」合併。</p></div></details>`;
+    <p class="text-xs text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">AI 回傳的 JSON 存成 w{週}d{天}_extra.json，用電腦上的 json_merge_合併JSON.py 合併進 daily.json，再執行 scan_audio_更新音檔索引.py 並重新上傳（這兩支在電腦資料夾裡，網頁讀不到，需要時自己從資料夾給）。AI 題庫則是存成 w{週}d{天}_quiz.json，用 json_merge_合併JSON.py 選「綜合測驗題」合併。</p></div></details>`;
   main.appendChild(el);
 }
 (function () {

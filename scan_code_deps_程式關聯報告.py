@@ -18,7 +18,7 @@ IGNORE_DIRS = {
     'audio', '_trash', '1-Tiktok 下載', 'archive',
 }
 IGNORE_FILES = {
-    'scan_project.py', 'scan_code_deps.py',
+    'scan_project_專案檔案總覽.py', 'scan_code_deps_程式關聯報告.py',
     'project_summary.txt', 'code_deps_report.txt',
     'tailwindcss.exe', '.DS_Store', 'Thumbs.db',
 }

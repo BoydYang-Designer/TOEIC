@@ -7,7 +7,7 @@
    ② 語音練習頁       cur.view === 'speak'：「一句一句」與「整篇」兩種模式
                      錄音＋語音辨識＋逐字比對的做法沿用 quiz.js（MediaRecorder＋SpeechRecognition＋LCS）
    ③ 麥克風重置       手機錄幾次之後收不到聲音時，按「🔧 重置麥克風」把辨識、錄音、麥克風、AudioContext 全部關掉重來（skReset）
-   ④ 重音顯示與比對   一句一句模式的「重音」開關：句子重音字大寫粗體、單字重音在母音上方畫撇；錄完音後多一個「重音 xx%」（你有沒有把原音加重的字念重）。資料來自 daily.json 該天 timing 的 stress／acc（由 daily_timestamps.py 產生） */
+   ④ 重音顯示與比對   一句一句模式的「重音」開關：句子重音字大寫粗體、單字重音在母音上方畫撇；錄完音後多一個「重音 xx%」（你有沒有把原音加重的字念重）。資料來自 daily.json 該天 timing 的 stress／acc（由 daily_timestamps_文章對時.py 產生） */
 
 /* ================= ① timing 完成度：已搬到 timing.js（tmInfo／tmBadge／TM_LABEL／TM_COLOR），HTML 需先載入 timing.js ================= */
 
@@ -1200,10 +1200,10 @@ function skResultH(r, wordsH, sc) { // r：本次結果；wordsH：已上色的�
 }
 
 /* ================= 音高／音量資料 =================
-   x.prosody＝{hop, f0:[Hz…], vol:[0–100…]}：整個 mp3 每 hop 秒一個點（daily_timestamps.py 產生）。
+   x.prosody＝{hop, f0:[Hz…], vol:[0–100…]}：整個 mp3 每 hop 秒一個點（daily_timestamps_文章對時.py 產生）。
    現在不再畫曲線；這份資料只用來把你的錄音和原音對齊（錄音比對重音位置）。 */
 const skPros = x => { const p = x && x.prosody; return p && p.hop > 0 && Array.isArray(p.f0) && p.f0.length > 3 ? p : null; };
-/* ===== 分析錄音的音高與音量（做法與 daily_timestamps.py 的 analyze_prosody 相同，所以可以和原音直接比） ===== */
+/* ===== 分析錄音的音高與音量（做法與 daily_timestamps_文章對時.py 的 analyze_prosody 相同，所以可以和原音直接比） ===== */
 const SKP = { SR: 16000, HOP: 800, WIN: 1024, FMIN: 65, FMAX: 420, VOICED: 0.38, GATE: 40 };
 const skMedian = a => { if (!a.length) return 0; const b = Array.from(a).sort((p, q) => p - q), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 function skPClean(f) { // 去掉單獨亂跳的點、修正差八度的點、5 點中位數平滑
@@ -1306,7 +1306,7 @@ function skStressPick(toks, wt, scoreOf) {
   return out;
 }
 /* ===== 錄音的重音比對 =====
-   做法與 daily_timestamps.py 的 annotate_stress 相同：內容字各算「響度、每音節長度、音高」三項，標準化後加權（SK_W），取前幾名。
+   做法與 daily_timestamps_文章對時.py 的 annotate_stress 相同：內容字各算「響度、每音節長度、音高」三項，標準化後加權（SK_W），取前幾名。
    原音的重音字已經存在 timing 的 stress；你的錄音先用 DTW 對齊到原音的時間軸，再對每個內容字算同樣三項，取前 N 名（N＝原音重音字數）。
    重音位置分數＝原音的重音字裡，你也念成重音的比例。 */
 const SK_W = { vol: 1, dur: 1, f0: 0.7 };
@@ -1363,7 +1363,7 @@ function skWordsPlain(text) {
 }
 /* ===== 重音顯示 =====
    句子重音＝整個字大寫粗體（.sk-ws，只改顯示，不改原文）；單字重音＝重音母音上方一個撇（.sk-ac，純 CSS，不改原文，所以選取入庫、錄音比對都不受影響）。
-   資料：timing 的 stress（字的起始字元位置）與 acc（[位置, 字元, …]），由 daily_timestamps.py 產生；舊資料沒有 stress 時，句子重音退回用音量即時估（skStressSet），沒有 acc 就沒有撇。 */
+   資料：timing 的 stress（字的起始字元位置）與 acc（[位置, 字元, …]），由 daily_timestamps_文章對時.py 產生；舊資料沒有 stress 時，句子重音退回用音量即時估（skStressSet），沒有 acc 就沒有撇。 */
 function skStressInfo(x, s) { // → {set: Set(第幾個字), acc: Map(第幾個字 → 重音母音在字裡的位置), src: 'json' | 'audio' | null}
   const full = String(x.passage || '').slice(s.from, s.to), base = s.from + (full.length - full.trimStart().length), tk = {};
   [...s.t.matchAll(/\S+/g)].forEach((m, k) => { tk[base + m.index] = k; });
@@ -1448,7 +1448,7 @@ function skStressPanelH(x, s, r) {
   if (!r || S.spkStress !== 1) return ''; // 沒開重音顯示：不顯示重音比對
   const box = 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-left', note = t => `<div class="${box} text-xs text-slate-400">${t}</div>`;
   if (r.stBusy) return note('重音分析中…');
-  if (r.stErr === 'nopros') return note('這一篇還沒有音高資料，沒辦法比對重音。到電腦執行 daily_timestamps.py 補上。');
+  if (r.stErr === 'nopros') return note('這一篇還沒有音高資料，沒辦法比對重音。到電腦執行 daily_timestamps_文章對時.py 補上。');
   if (r.stErr === 'novoice') return note('這次錄音抓不到明顯的音高，沒辦法比對重音（靠近麥克風、念大聲一點再試）。');
   const T = r.st; if (!T) return '';
   const info = skStressInfo(x, s), miss = T.ms.size - [...T.ms].filter(k => T.su.has(k)).length;
@@ -1520,8 +1520,8 @@ function skSentH(x, inl) {
   const body = hidden ? '<span class="text-slate-400">（文字已遮住：先聽原音，再複誦）</span>' : (r && r.words ? skWordsH(r.words) : (stOn ? skStressWordsH(s.t, sInfo, swgPlain) : (swgPlain ? skWordsPlain(s.t) : esc(s.t))));
   const playing = SK.playing === 'model' && SK.pk === i;
   const plain = `<p id="sk-txt" class="text-lg leading-relaxed">${body}</p>`;
-  const stNote = S.spkStress === 1 && s.start != null && !hidden && !stOn ? '<p class="mt-2 text-xs text-slate-400 leading-relaxed">這一篇還沒有重音標註。到電腦執行 daily_timestamps.py（選這篇的 mp3 和 daily.json）會自動補上；上傳 daily.json 後重新整理就會出現。</p>' : '';
-  const stLegend = stOn ? `<div class="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-slate-400 mt-2"><span><b class="sk-ws">ABC</b> 大寫粗體＝句子重音（念最響、最久）</span>${sInfo.acc.size ? '<span>母音上的撇（<span class="sk-ac">a</span>）＝單字重音節</span>' : ''}<span>小寫＝輕輕帶過</span>${sInfo.src === 'audio' ? '<span class="text-amber-500">⚠ 這篇是舊版資料（只靠音量估），重新執行 daily_timestamps.py 會更準</span>' : ''}</div>` : '';
+  const stNote = S.spkStress === 1 && s.start != null && !hidden && !stOn ? '<p class="mt-2 text-xs text-slate-400 leading-relaxed">這一篇還沒有重音標註。到電腦執行 daily_timestamps_文章對時.py（選這篇的 mp3 和 daily.json）會自動補上；上傳 daily.json 後重新整理就會出現。</p>' : '';
+  const stLegend = stOn ? `<div class="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-slate-400 mt-2"><span><b class="sk-ws">ABC</b> 大寫粗體＝句子重音（念最響、最久）</span>${sInfo.acc.size ? '<span>母音上的撇（<span class="sk-ac">a</span>）＝單字重音節</span>' : ''}<span>小寫＝輕輕帶過</span>${sInfo.src === 'audio' ? '<span class="text-amber-500">⚠ 這篇是舊版資料（只靠音量估），重新執行 daily_timestamps_文章對時.py 會更準</span>' : ''}</div>` : '';
   const shown = plain + stNote + stLegend;
   const res = skResultH(r, '', 's') + skStressPanelH(x, s, r) + skSavedH('s'); // 錄音結果放在句子下方；麥克風按鈕放在句子上方，不用滑到最下面
   if (inl) { // 整篇頁面裡就地練這一句：麥克風列（固定在上面）由整篇畫面提供，這裡只放句子卡、結果和簡單的上下句切換

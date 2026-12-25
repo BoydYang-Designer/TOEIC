@@ -1,7 +1,7 @@
 /* Part 6 段落填空：介面依 PART_UI_GUIDE.md 統一為 Part 1 的版型與操作；題庫來自 part6.json（一題＝一篇文章、4 個空格）
    首頁：練習／測驗兩張大卡＋★ 錯題本／⚑ 提報／🛠 維護；選單頁為編號步驟（難度→主題→文章類型→考點→篇數）。
    作答記錄存在 toeicPart6V1（rec／saved／rot／stat，key＝題目id#空格編號，結構與舊版相同；新增 reports／reporter／tests），KEY 只讀寫 dark。
-   音訊：audio/index.json 的 p6.complete 有此題 → 播 audio/p6/{id}.mp3；否則用瀏覽器 TTS（整題缺音檔＝機器發音，仍可作答，不算健檢錯誤）。
+   音訊：audio/index.json 的 p6.complete 有此題 → 播 exam/audio/p6/{id}.mp3；否則用瀏覽器 TTS（整題缺音檔＝機器發音，仍可作答，不算健檢錯誤）。
    與 Part 1 刻意不同（Part 6 是閱讀題）：選項顯示完整文字而非只有 A–D；音檔念的是「填入答案的全文」，所以不自動播放、測驗中不提供音檔。 */
 const KEY = 'toeicCoachV2', PK = 'toeicPart6V1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
@@ -115,7 +115,7 @@ function stop() {
 function speakOnce(x, rate, tok, done) {
   let fin = false; const end = () => { if (fin) return; fin = true; if (tok === P.tok) done(); };
   if (auHas(x)) {
-    const a = P.a; a.onended = end; a.onerror = end; a.src = 'audio/p6/' + x.id + '.mp3';
+    const a = P.a; a.onended = end; a.onerror = end; a.src = 'exam/audio/p6/' + x.id + '.mp3';
     try { a.defaultPlaybackRate = rate; a.playbackRate = rate; a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) {}
     try { const pr = a.play(); if (pr && pr.catch) pr.catch(end); } catch (e) { end(); }
     return;
@@ -201,8 +201,8 @@ function loadWarn() {
   const body = {
     file: `直接雙擊開啟時，瀏覽器不允許自動讀取本機的 json 檔。請選擇同資料夾的 part6.json（本次開啟有效，重新整理後要再選一次）。<br>想要自動載入：在專案資料夾執行 <code class="${code}">python -m http.server 8000</code>，再開 <code class="${code}">http://localhost:8000/part6.html</code>；或上傳到 GitHub Pages。<br><span class="text-xs">備註：用手動選取時讀不到 audio/index.json，所以暫時都用機器發音。</span>`,
     fetch: '請確認 part6.json 與 part6.html 在同一個資料夾、檔名大小寫正確（GitHub Pages 區分大小寫）。也可以先手動選取檔案使用。',
-    bad: 'JSON 解析失敗：' + esc(LMSG) + '。可用 json_merge.py 重新合併，或改選另一個檔案。',
-    empty: '請確認 items 內每篇都有 head、body、zh、questions（4 題）。可用 json_merge.py 合併並驗證題目，或改選另一個檔案。'
+    bad: 'JSON 解析失敗：' + esc(LMSG) + '。可用 json_merge_合併JSON.py 重新合併，或改選另一個檔案。',
+    empty: '請確認 items 內每篇都有 head、body、zh、questions（4 題）。可用 json_merge_合併JSON.py 合併並驗證題目，或改選另一個檔案。'
   }[LERR];
   return `<div class="rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 p-4 mb-4 text-sm leading-relaxed"><b>${ttl}</b><br>${body}<br>${pickBtn()}</div>`;
 }
@@ -612,7 +612,7 @@ function importReports(input) {
   fr.readAsText(f, 'utf-8'); input.value = '';
 }
 
-/* ===================== 資料健檢（auditAll）：規則來自 part6.json 的 _spec.rules 與 json_merge.py 的 Part6.validate()；只讀取、不修改資料 =====================
+/* ===================== 資料健檢（auditAll）：規則來自 part6.json 的 _spec.rules 與 json_merge_合併JSON.py 的 Part6.validate()；只讀取、不修改資料 =====================
    ✖ 錯誤＝會讓題目壞掉或被略過；⚠ 提醒＝不符規格但仍可作答；ℹ 備註＝題目自己寫的 issues。缺音檔不算錯誤。 */
 const ID_RE = /^d([1-7])-(\d{3})-([emh])$/, SUF = { e: 'easy', m: 'medium', h: 'hard' }, WORDS = { e: [80, 110], m: [100, 140], h: [130, 180] };
 const SCORE_RG = { easy: [500, 550], medium: [600, 650], hard: [700, 800] };
@@ -834,7 +834,7 @@ function adminItemH() {
   h += `<p class="text-sm font-bold">${esc(x.tag)}</p><div class="mt-2">${metaH(x)}</div>`;
   if (x.level && x.level.why) h += `<p class="text-xs text-slate-500 mb-3">${esc(x.level.why)}</p>`;
   h += passH(x, pill) + x.questions.map(qh).join('') + zhH(x) + vocabH(x);
-  h += `<div class="${card} p-3 mt-3"><p class="text-xs font-bold mb-2">🔊 音檔 <span class="${has ? 'text-emerald-600' : 'text-rose-600'}">${has ? '✔ 有' : '✖ 缺'}</span>：<code class="${has ? 'text-emerald-600' : 'text-rose-600'}">audio/p6/${esc(x.id)}.mp3</code>（${x.voice === 'M' ? '男聲' : '女聲'}，一篇一檔，朗讀答案填入的整篇）</p>`
+  h += `<div class="${card} p-3 mt-3"><p class="text-xs font-bold mb-2">🔊 音檔 <span class="${has ? 'text-emerald-600' : 'text-rose-600'}">${has ? '✔ 有' : '✖ 缺'}</span>：<code class="${has ? 'text-emerald-600' : 'text-rose-600'}">exam/audio/p6/${esc(x.id)}.mp3</code>（${x.voice === 'M' ? '男聲' : '女聲'}，一篇一檔，朗讀答案填入的整篇）</p>`
     + (!IDX ? `<p class="text-xs text-rose-500 mb-2">尚未讀到 audio/index.json，所以暫時都當作缺音檔。</p>` : '')
     + `<div class="flex flex-wrap items-center gap-2 mb-2"><span data-aud="${esc(x.id)}">${audBtn(x.id)}</span><button onclick="clipText(this.dataset.t,this)" data-t="${esc(x.id + '.mp3')}" class="${btn} ${line} !py-1 text-xs">複製檔名</button><button onclick="clipText(this.dataset.t,this)" data-t="${esc(sayText(x))}" class="${btn} ${line} !py-1 text-xs">複製朗讀稿</button></div>${rateH(x)}</div>`;
   { const rs = reportsOf(x.id); h += `<div class="mt-5"><div class="flex items-center justify-between mb-2"><p class="text-xs font-bold">提報（${rs.length}）</p>${rpBtn(x.id)}</div>${rs.map(reportCardH).join('')}</div>`; }
@@ -911,7 +911,7 @@ function adminNewH() {
   h += `<div class="${card} p-4 mb-3"><div class="flex items-center justify-between gap-2 mb-1"><p class="font-bold text-sm">1. 給 AI 的「寫文本」指令</p><button id="cp0" onclick="copyOut(0)" class="${btn} ${line} !py-1 text-xs shrink-0">複製</button></div>
     <p class="text-xs text-slate-500 mb-2">貼給 AI 即可（約 ${info.text.length.toLocaleString()} 字，已內含精簡規格與已用過的 tag／vocab／首句，不必附 part6.json）。AI 會直接給你一個 p6_${esc(info.ids[0])}_x${A.n}.json 檔案；若無法建檔，它會貼出 json 區塊，再自行存成該檔名。寫不出該難度時它會回傳 skip（不要合併）。</p>
     <pre class="text-xs whitespace-pre-wrap break-words rounded-lg bg-slate-100 dark:bg-slate-800 p-3 max-h-72 overflow-auto">${esc(info.text)}</pre></div>`;
-  h += `<div class="${card} p-4 mb-3"><p class="font-bold text-sm mb-1">2. 存檔與合併</p><p class="text-xs text-slate-500">把 AI 給你的 p6_ 開頭的 .json 下載後（檔名不用改），放到 json_merge.py 同一個資料夾，雙擊執行並勾選合併。合併後重新整理本頁，篇數就會更新。音檔請放進 audio/p6/（{id}.mp3，一篇一檔，朗讀答案填入的整篇），再執行 Scan總表與音檔.py；沒有音檔時網頁會用機器發音。</p></div>`;
+  h += `<div class="${card} p-4 mb-3"><p class="font-bold text-sm mb-1">2. 存檔與合併</p><p class="text-xs text-slate-500">把 AI 給你的 p6_ 開頭的 .json 下載後（檔名不用改），放到 json_merge_合併JSON.py 同一個資料夾，雙擊執行並勾選合併。合併後重新整理本頁，篇數就會更新。音檔請放進 exam/audio/p6/（{id}.mp3，一篇一檔，朗讀答案填入的整篇），再執行 scan_audio_更新音檔索引.py；沒有音檔時網頁會用機器發音。</p></div>`;
   return h;
 }
 
@@ -945,6 +945,6 @@ function loadText(t) {
 function pickJson(input) { const f = input.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => loadText(r.result); r.readAsText(f, 'utf-8'); input.value = ''; }
 (async () => {
   await auInit();
-  try { const res = await fetch('part6.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
+  try { const res = await fetch('exam/part6.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
   catch (e) { LERR = location.protocol === 'file:' ? 'file' : 'fetch'; render(); }
 })();

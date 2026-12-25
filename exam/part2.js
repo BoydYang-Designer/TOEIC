@@ -2,7 +2,7 @@
    題目 id = d{N}-{NNN}-{e|m|h}（N=主題 D1–D7，與 Part 1 相同）；qtype = q1–q6 只是題型標籤。
    題庫格式：q（固定問句）＋ pool（12 句：3 正確＋9 錯誤）；每次作答隨機抽 1 正確＋2 錯誤並排成 A–C。
    練習：可開英文／中文文稿、可重播、答完立即看解析；測驗：音檔只播一次、全程不顯示文字、完成後才檢討。
-   維護：D×難度矩陣 → 該格題目 → 單題頁（12 句、音檔面板、提報）；另有「⚑ 提報」（存在 PK.reports，介面比照 Part 1）；「新增題目」選 D／難度／Q 後產生給 AI 的指令（一次多題，AI 回傳 JSON 陣列，再用 json_merge.py 合併）。 */
+   維護：D×難度矩陣 → 該格題目 → 單題頁（12 句、音檔面板、提報）；另有「⚑ 提報」（存在 PK.reports，介面比照 Part 1）；「新增題目」選 D／難度／Q 後產生給 AI 的指令（一次多題，AI 回傳 JSON 陣列，再用 json_merge_合併JSON.py 合併）。 */
 const KEY = 'toeicCoachV2', PK = 'toeicPart2V1'; // KEY 只讀寫 dark；作答紀錄存在 PK
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 let R = { rec: {}, saved: {}, tests: {} };
@@ -392,7 +392,7 @@ function buildOut(d, t, q, n) {
     `- 輸出方式：請把結果建立成一個檔案，檔名 ${fname}（內容只有一個合法 JSON 陣列、UTF-8、不加程式碼區塊標記），回覆中除了檔案只需一行說明檔名；若無法建檔，才改成只輸出單一 json 程式碼區塊，區塊外不要加任何文字。`,
     '', '【規格：part2.json 的 _spec 精簡版】', lite].filter(s => s !== null).join('\n');
   return [{ title: '給 AI 的「寫題目」指令', note: `不需要上傳 part2.json（約 ${text.length.toLocaleString()} 字，已含規格、已用過的 tag／vocab 與此主題既有問句）。AI 會一次寫 ${n} 題，直接給你 ${fname}。`, text },
-    { title: '存檔與合併', note: `AI 會依指令建立 ${fname}（id ${ids[0]}${n > 1 ? '～' + ids[n - 1] : ''} 是網頁依目前最大流水號算的，已寫在指令裡）。檔名只方便辨識，合併程式看的是檔案內容。下載後放到 json_merge.py 同一個資料夾，執行並選上方的「Part 2 應答」；p2_ 開頭的檔案會自動列出並勾選，其他檔名請按「新增檔案…」。遇到問句雷同或 id 衝突時，程式會列出句子讓你決定合併或拒絕。合併後重新整理本頁，題數就會更新。` }];
+    { title: '存檔與合併', note: `AI 會依指令建立 ${fname}（id ${ids[0]}${n > 1 ? '～' + ids[n - 1] : ''} 是網頁依目前最大流水號算的，已寫在指令裡）。檔名只方便辨識，合併程式看的是檔案內容。下載後放到 json_merge_合併JSON.py 同一個資料夾，執行並選上方的「Part 2 應答」；p2_ 開頭的檔案會自動列出並勾選，其他檔名請按「新增檔案…」。遇到問句雷同或 id 衝突時，程式會列出句子讓你決定合併或拒絕。合併後重新整理本頁，題數就會更新。` }];
 }
 function adminNewH() {
   const on = c => `${btn} !py-1.5 ${c ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
@@ -545,7 +545,7 @@ function loadText(t) {
 function pickJson(input) { const f = input.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => loadText(r.result); r.readAsText(f, 'utf-8'); }
 async function boot() {
   await auLoad();
-  try { const res = await fetch('part2.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
+  try { const res = await fetch('exam/part2.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
   catch (e) { main.innerHTML = `<div class="${card} p-8 text-center"><h3 class="text-lg font-bold mb-2">請選取 part2.json</h3><p class="text-sm text-slate-500 mb-4">直接雙擊開啟時瀏覽器不允許自動讀取。請選擇同資料夾的 part2.json；上傳到 GitHub Pages 或用本機伺服器開啟則會自動載入。</p><label class="${btn} inline-block ${pri}">選取 part2.json<input type="file" accept=".json,application/json" class="hidden" onchange="pickJson(this)"></label></div>`; }
 }
 boot();

@@ -6,7 +6,7 @@
    資料（都存在 localStorage 的 S 裡，與作答紀錄同一份）
      S.reports  回報：{ id, qid:'w1d1', ref:'Q2', kind, note, reporter, status, adminNote, created, updated, snap }
      S.marks    入庫：{ id, qid:'w1d1', text, type:'word|phrase|sentence', ctx, from, to, note, created, updated }
-   寫回主檔（daily.json）的欄位：每篇文章的 extra_vocab 陣列（由 AI 依本頁產生的提示詞回傳，json_merge.py 補丁合併） */
+   寫回主檔（daily.json）的欄位：每篇文章的 extra_vocab 陣列（由 AI 依本頁產生的提示詞回傳，json_merge_合併JSON.py 補丁合併） */
 
 const dnLine = 'border border-slate-300 dark:border-slate-700';
 const dnPri = 'bg-indigo-600 text-white hover:bg-indigo-700';
@@ -234,7 +234,7 @@ function dnGapSec() {
     body = gs.map(([q, l]) => `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnGapTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${DN.gmOpen[q] ? '▾' : '▸'} ${q === '@nw' ? '🆕 新單字' : esc(dnArtLabel(q))} <span class="text-xs font-normal text-slate-400">${l.length}</span></button><button onclick="dnGapGrp('${q}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${DN.gmOpen[q] ? `<div class="mt-1">${l.map(row).join('')}</div>` : ''}</div>`).join('');
   }
   return `<section class="${card} p-4 mb-4">${hd(ws.length)}
-    <p class="text-xs text-slate-500 mt-1 leading-relaxed">這些字已經有詳解、但欄位不完整（缺的項目寫在字下面）。分類後展開，按字旁的「複製」就是只含這個字的補齊提示詞，不用進詳解頁；也能整篇／整個字母一次複製。AI 回傳 <code>w?d?_extra.json</code> → json_merge.py 合併 → 重新整理。</p>
+    <p class="text-xs text-slate-500 mt-1 leading-relaxed">這些字已經有詳解、但欄位不完整（缺的項目寫在字下面）。分類後展開，按字旁的「複製」就是只含這個字的補齊提示詞，不用進詳解頁；也能整篇／整個字母一次複製。AI 回傳 <code>w?d?_extra.json</code> → json_merge_合併JSON.py 合併 → 重新整理。</p>
     <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', 'A–Z')}<span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
 }
 /* ---------- 🎯 AI 考題維護（單字維護區「AI 考題維護」）----------
@@ -318,7 +318,7 @@ function dnQbSec() {
     body = gs.map(([q, l]) => `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnQbTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${DN.qb.open[q] ? '▾' : '▸'} ${q === '@nw' ? '🆕 新單字' : esc(dnArtLabel(q))} <span class="text-xs font-normal text-slate-400">${l.length}</span></button><button onclick="dnQbGrp('${q}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${DN.qb.open[q] ? `<div class="mt-1">${l.map(row).join('')}</div>` : ''}</div>`).join('');
   }
   return `<section class="${card} p-4 mb-4">${hd(ws.length)}
-    <p class="text-xs text-slate-500 mt-1 leading-relaxed">已有詳解、但考點還沒全部有 AI 題涵蓋（或有沒有 cov 的舊題）的字。「出題」＝只新增題目、不動舊題；「更新」＝詳解改過後增量更新（保留舊題、補 cov）。藍色那顆是建議的做法。整篇／整個字母的複製，會依各字的情況自動選出題或更新。AI 回傳 <code>w?d?_quiz.json</code> → json_merge.py 選「綜合測驗題」合併 → 重新整理。</p>
+    <p class="text-xs text-slate-500 mt-1 leading-relaxed">已有詳解、但考點還沒全部有 AI 題涵蓋（或有沒有 cov 的舊題）的字。「出題」＝只新增題目、不動舊題；「更新」＝詳解改過後增量更新（保留舊題、補 cov）。藍色那顆是建議的做法。整篇／整個字母的複製，會依各字的情況自動選出題或更新。AI 回傳 <code>w?d?_quiz.json</code> → json_merge_合併JSON.py 選「綜合測驗題」合併 → 重新整理。</p>
     <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', 'A–Z')}<button onclick="dnQbRefresh()" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs" title="合併新題或改詳解後，重新計算名單">重新計算</button><span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
 }
 function dnRenderQbank() {
@@ -327,7 +327,7 @@ function dnRenderQbank() {
 /* ---------- 🧪 測驗回報（獨立一區；單字維護區的方塊進來）----------
    只放 kind＝quiz 的回報（作答時按「⚑ 回報」記下的題目問題）。詳解／文稿／音檔等回報留在「⚑ 詳解回報」頁。
    可「依文章（W·D）」或「依字（A–Z）」分類；每一筆、每個字、每篇文章都能單獨「複製修復提示詞」（只含那幾筆待處理回報），不用進詳解頁。
-   提示詞沿用 dnRpPrompt(true, 回報編號陣列)；AI 回的 reports-ai-….json 用這裡的「匯入合併 JSON」，{文章}_quiz.json／w?d?_extra.json 用 json_merge.py。 */
+   提示詞沿用 dnRpPrompt(true, 回報編號陣列)；AI 回的 reports-ai-….json 用這裡的「匯入合併 JSON」，{文章}_quiz.json／w?d?_extra.json 用 json_merge_合併JSON.py。 */
 DN.qr = DN.qr || { mode: 'art', open: {}, f: '' };
 const dnQrAll = () => dnReports().filter(r => r.kind === 'quiz').sort((a, b) => b.created - a.created);
 const dnQrWord = r => String((r.snap && r.snap.w) || r.ref || '').trim() || '（未標示）';
@@ -344,7 +344,7 @@ function dnQrGrp(k) { dnQrCopy(dnQrAll().filter(r => (DN.qr.mode === 'art' ? r.q
 function dnQrTog(k) { DN.qr.open[k] = !DN.qr.open[k]; render(); }
 function dnQrMode(m) { DN.qr.mode = m; render(); }
 function dnQrF(v) { DN.qr.f = DN.qr.f === v ? '' : v; render(); }
-/* 回報回覆檔 reports_ai.json（json_merge.py 合併 reports-ai-….json 產生）：打開回報頁時自動套用，不用手動匯入。
+/* 回報回覆檔 reports_ai.json（json_merge_合併JSON.py 合併 reports-ai-….json 產生）：打開回報頁時自動套用，不用手動匯入。
    只更新這個瀏覽器裡已有的回報（同 id），只改狀態與管理員備註；本機的更新時間較新（例如自己標了「已修正」）就不動。 */
 let dnPullAt = 0;
 async function dnPullReports() {
@@ -380,7 +380,7 @@ function dnQrSec() {
     <div class="flex flex-wrap gap-2 mt-3">${Object.keys(DRS).map(k => fb(k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
     <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', '依字（A–Z）')}<span class="ml-auto">${dnCapCtl()}</span></div>
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnQrCopy(dnQrAll(), 'all')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="全部待處理的測驗回報（太多會分批）">🛠 複製全部待處理（${todo.length}${dnCapTag(todo.length)}）</button><button onclick="dnRpExportJs('quiz')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="把待處理測驗回報會用到的 quiz.js 程式碼（出題段落＋共用函式）存成檔案，AI 要看更多程式碼時給它">📄 匯出所需 JS</button><label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
-    <p class="text-xs text-slate-400 mt-2 leading-relaxed">🛠 流程：複製提示詞貼給 AI → AI 產生 reports-ai-….json（每筆回報的狀態＋管理員回覆，這裡「匯入合併 JSON」）；要改內容時另有 {文章}_quiz.json（AI 題庫）或 w?d?_extra.json（詳解），存檔後用 json_merge.py 合併；要改 JS 的，AI 會給修改片段。改完自己標「已修正」。回報只存在這個瀏覽器，手機的回報請先在「⚑ 詳解回報」頁「匯出 JSON」，再到這裡匯入合併。</p></section>
+    <p class="text-xs text-slate-400 mt-2 leading-relaxed">🛠 流程：複製提示詞貼給 AI → AI 產生 reports-ai-….json（每筆回報的狀態＋管理員回覆，這裡「匯入合併 JSON」）；要改內容時另有 {文章}_quiz.json（AI 題庫）或 w?d?_extra.json（詳解），存檔後用 json_merge_合併JSON.py 合併；要改 JS 的，AI 會給修改片段。改完自己標「已修正」。回報只存在這個瀏覽器，手機的回報請先在「⚑ 詳解回報」頁「匯出 JSON」，再到這裡匯入合併。</p></section>
     ${all.length ? (list.length ? body : '<p class="text-sm text-slate-400 text-center py-6">沒有符合篩選的回報。</p>') : '<p class="text-sm text-slate-400 text-center py-10">目前沒有測驗回報。作答時按題目旁的「⚑ 回報」即可記錄。</p>'}`;
 }
 function dnRenderQrep() {
@@ -398,14 +398,14 @@ function dnRenderReports() {
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnRpPrompt(true, 'nq')" ${dnOpenRpN(0, 'nq') ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN(0, 'nq') ? '' : ' opacity-40'}" title="含這個字的詳解 JSON、題目原文、出題程式碼；AI 判斷要改 JSON（你合併）還是改 JS">🛠 複製修復提示詞（${dnOpenRpN(0, 'nq')}）</button><button onclick="dnExportReports('json')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 JSON</button><button onclick="dnExportReports('csv')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 CSV（Excel）</button>
     <label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
     <p class="text-xs text-slate-400 mt-2">回報只存在這個瀏覽器的 localStorage。要彙整時，從手機「匯出 JSON」傳到電腦，再在這裡「匯入合併」（以編號去重，較新的版本優先）。</p>
-    <p class="text-xs text-slate-400 mt-1">🛠 流程：按「複製修復提示詞」貼給 AI（測驗題的回報請到「🧪 測驗回報」處理）→ AI 判斷改 JSON（存檔後用 json_merge.py 合併）還是改 JS（給你修改片段），並產生 JSON（每筆回報的狀態＋管理員回覆）→ 這裡「匯入合併 JSON」。改完自己標「已修正」。</p></div>
+    <p class="text-xs text-slate-400 mt-1">🛠 流程：按「複製修復提示詞」貼給 AI（測驗題的回報請到「🧪 測驗回報」處理）→ AI 判斷改 JSON（存檔後用 json_merge_合併JSON.py 合併）還是改 JS（給你修改片段），並產生 JSON（每筆回報的狀態＋管理員回覆）→ 這裡「匯入合併 JSON」。改完自己標「已修正」。</p></div>
     ${list.length ? `<p class="text-xs text-slate-500 mb-2">共 ${list.length} 筆</p>` + list.map(dnRpCard).join('') : `<p class="text-sm text-slate-400 text-center py-10">${all.length ? '沒有符合篩選的回報。' : '目前沒有回報。閱讀或作答時按「⚑ 回報」即可記錄。'}</p>`}`;
 }
 /* 🤖 回報 → AI 提示詞：只收「待處理／處理中」的回報，每筆附上當時的內容與相關資料（題目快照、這個字目前的詳解、文章原文）。
    AI 回的 JSON＝{ app, v, reports:[{ id, qid, status, adminNote, updated }] }，用「匯入合併 JSON」套用（只更新狀態與管理員備註）。
    要改詳解／題目內容的，另走詳解頁的「重整」（它的提示詞會附上這個字還沒處理的回報），所以這裡不要求 AI 輸出 extra_vocab／quiz_items。 */
 /* 🛠 修復模式（dnRpPrompt(true)）：同一批回報，但提示詞多附「這個字的詳解 JSON、AI 補寫題原文、產生這種自動題的 quiz.js 程式碼」，
-   讓 AI 自己判斷根因在哪、要改 JSON（w?d?_extra.json／{a}_quiz.json，用 json_merge.py 合併）還是改 JS（給 str_replace 式的修改）。 */
+   讓 AI 自己判斷根因在哪、要改 JSON（w?d?_extra.json／{a}_quiz.json，用 json_merge_合併JSON.py 合併）還是改 JS（給 str_replace 式的修改）。 */
 async function dnRpQuizJs() { // 抓 quiz.js 原始碼（給 AI 看出題邏輯）；抓不到回空字串
   try { const r = await fetch('quiz.js', { cache: 'no-store' }); return r.ok ? await r.text() : ''; } catch (e) { return ''; }
 }
@@ -464,7 +464,7 @@ async function dnRpPrompt(fix, sel) { // sel：'quiz'／'nq'／回報編號陣�
     auCopy(`你是 TOEIC 英語教材編輯，也是這個網站（TOEIC Daily Coach，純前端 HTML／JS＋JSON 資料）的維護工程師。下面是使用者回報、還沒處理的問題（共 ${rs.length} 筆），每筆附有回報當時的內容與相關資料。請你找出根因，並直接告訴我「要改 JSON 讓我合併，還是改 JS」，再把修正內容給我。
 
 【網站怎麼運作（讓你判斷改哪裡）】
-・詳解資料在 daily.json 的 extra_vocab；我用 json_merge.py（每日文章）合併你輸出的 w{週}d{天}_extra.json，合併時以 text 為鍵「整筆取代」舊的。
+・詳解資料在 daily.json 的 extra_vocab；我用 json_merge_合併JSON.py（每日文章）合併你輸出的 w{週}d{天}_extra.json，合併時以 text 為鍵「整筆取代」舊的。
 ・單字測驗的題目大部分不是存好的，而是 quiz.js 從詳解即時「自動產生」的（題目鍵＝文章｜字｜題型代碼｜…）。AI 補寫的文法／片語題才存在 quiz_items.json（用 {文章}_quiz.json 合併，同 id 覆蓋）。
 ・所以回報的根因可能在三處：① 詳解內容（改 JSON）② AI 補寫題（改 quiz_items）③ 出題／顯示的程式規則（改 JS）。
 
@@ -784,7 +784,7 @@ function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Li
   }
   render();
 }
-/* ---------- 詳解／例句／含入庫字的句子：優先播 mp3（audio/daily/vocab/，由 daily-auto-speech.py 產生），沒有就用語音合成 ---------- */
+/* ---------- 詳解／例句／含入庫字的句子：優先播 mp3（audio/daily/vocab/，由 auto_speech_產生語音mp3.py 產生），沒有就用語音合成 ---------- */
 const VA = { files: null, v: '' };
 const VW = { files: null, v: '' }; // 共用單字發音庫：audio/daily/words/{單字}.mp3（同一個字不論出現在哪一篇、哪一欄，都只錄一次）
 fetch('audio/daily/words/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null)
@@ -843,7 +843,7 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
   });
   const seen = new Set(); return out.filter(r => { const k = r.dir + r.name + '|' + r.suf + '|' + r.text; if (seen.has(k)) return false; seen.add(k); return true; });
 }
-/* 孤兒檔判斷（與 auto-speech.py 的檔名規則一致）：檔名＝{單字slug}_{後綴}{第幾筆}[x{第幾句}].mp3
+/* 孤兒檔判斷（與 auto_speech_產生語音mp3.py 的檔名規則一致）：檔名＝{單字slug}_{後綴}{第幾筆}[x{第幾句}].mp3
    後綴對應的詳解欄位見 DN_AU_FLD；「共用庫」那幾類現在放 words/，舊的 vocab/ 檔不會再被播放。 */
 const DN_AU_RE = /^(.*?)_(lm|en|cp|cf|cw|c|fx|f|mx|m|dx|d|pw|pe|pr|p|sw|se|sm|sx|s|kw|hp|hs|hf|e)(\d*)(?:x(\d+))?\.mp3$/;
 const DN_AU_FLD = { p: 'pos_uses', pw: 'pos_uses', pe: 'pos_uses', hp: 'pos_uses', s: 'senses', sw: 'senses', se: 'senses', hs: 'senses', hf: 'forms', c: 'collocations', cp: 'collocations', cf: 'confusable', cw: 'confusable', f: 'forms', fx: 'forms', m: 'family', mx: 'family', d: 'derived', dx: 'derived', sm: 'similar', sx: 'similar', kw: 'key_words', pr: 'paraphrase', e: 'examples' };
@@ -869,10 +869,10 @@ async function dnAuMeta(r) { // HEAD 取得檔案大小與修改時間（只有�
   try { const x = await fetch(r.dir + r.name, { method: 'HEAD', cache: 'no-cache' }); if (!x.ok) return x.status === 404 ? { gone: true } : {}; const lm = x.headers.get('Last-Modified'), len = +x.headers.get('Content-Length'); return { size: len || 0, mtime: lm ? new Date(lm).getTime() : 0 }; } catch (e) { return {}; }
 }
 async function dnAuLoadLog() { try { const x = await fetch('voices-log.json', { cache: 'no-cache' }); DN.auLog = x.ok ? ((await x.json()).files || {}) : null; } catch (e) { DN.auLog = null; } return DN.auLog; }
-/* 「文字已更新」判斷：auto-speech.py 錄音時把當時念的文字（text）和檔案大小（size）記在 voices-log.json。
+/* 「文字已更新」判斷：auto_speech_產生語音mp3.py 錄音時把當時念的文字（text）和檔案大小（size）記在 voices-log.json。
    紀錄的文字 ≠ 現在畫面上的文字 → 舊 mp3 會念錯句；但檔案大小和紀錄不同＝你已經手動覆蓋過，改標「已手動覆蓋」。
-   網頁只能讀、不能改紀錄；手動覆蓋的檔要等下次執行 auto-speech.py daily 才會把紀錄補成新的。
-   正規化規則要和 auto-speech.py 的 text_key 一致。 */
+   網頁只能讀、不能改紀錄；手動覆蓋的檔要等下次執行 auto_speech_產生語音mp3.py daily 才會把紀錄補成新的。
+   正規化規則要和 auto_speech_產生語音mp3.py 的 text_key 一致。 */
 const dnAuKey = t => String(t == null ? '' : t).toLowerCase().replace(/[^a-z0-9$%À-ɏ一-鿿]+/g, ' ').trim();
 async function dnAuState(r, log) { // r.state：ok／changed（文字已更新）／replaced（已手動覆蓋）／norec（沒有文字紀錄）／miss（沒有 mp3）
   if (!r.has) { r.state = 'miss'; return; }
@@ -887,8 +887,8 @@ async function dnAuState(r, log) { // r.state：ok／changed（文字已更新�
     try { const x = await fetch(r.dir + r.name, { cache: 'no-store' }); if (x.ok) { const n = (await x.blob()).size; r.size = n; if (n !== rec.size) r.state = 'replaced'; } } catch (e) {}
   }
 }
-/* 深入詳解的舊檔：auto-speech.py 把「為深入詳解錄的句子」記在 deep-audio.json；這個字名下、有 mp3、但深入詳解已不再念的列出來。
-   網頁無法確認文章或其他詳解有沒有共用，真正清理由 auto-speech.py 的「清理深入詳解舊音檔」判斷。 */
+/* 深入詳解的舊檔：auto_speech_產生語音mp3.py 把「為深入詳解錄的句子」記在 deep-audio.json；這個字名下、有 mp3、但深入詳解已不再念的列出來。
+   網頁無法確認文章或其他詳解有沒有共用，真正清理由 auto_speech_產生語音mp3.py 的「清理深入詳解舊音檔」判斷。 */
 async function dnAuDeepOrphans(dp, word, log) {
   let files = {};
   try { const x = await fetch('deep-audio.json', { cache: 'no-cache' }); if (x.ok) files = (await x.json()).files || {}; } catch (e) {}
@@ -942,8 +942,8 @@ function dnAuRender() {
     <h3 class="text-sm font-bold mt-5 mb-1">深入詳解（${A.deep.length}）</h3>
     ${A.deep.length ? `<div class="overflow-x-auto"><table class="w-full text-sm">${thead}<tbody>${drows || '<tr><td colspan="5" class="p-3 text-xs text-slate-400">這一類沒有項目。</td></tr>'}</tbody></table></div>` : '<p class="text-xs text-slate-400">這個字還沒有深入詳解。</p>'}
     <h3 class="text-xs font-bold text-slate-400 mt-3 mb-1">深入詳解舊檔（錄過，但深入詳解已不再念）</h3>
-    ${dorows ? `<ul class="space-y-1">${dorows}</ul><p class="text-xs text-slate-500 mt-1">清理：執行 auto-speech.py → Daily →「清理深入詳解舊音檔」。仍被文章或詳解使用的檔不會移動。</p>` : '<p class="text-xs text-slate-400">沒有。</p>'}
-    <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">修法：刪掉舊 mp3（或直接手動覆蓋）→ 執行 <code>python auto-speech.py daily</code>（缺檔與文字已更新的檔會列出來讓你重錄，手動覆蓋的檔會補記紀錄，並重建 index.json）→ 上傳 mp3、index.json、voices-log.json → 網頁 Ctrl+F5。</p></div>`);
+    ${dorows ? `<ul class="space-y-1">${dorows}</ul><p class="text-xs text-slate-500 mt-1">清理：執行 auto_speech_產生語音mp3.py → Daily →「清理深入詳解舊音檔」。仍被文章或詳解使用的檔不會移動。</p>` : '<p class="text-xs text-slate-400">沒有。</p>'}
+    <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">修法：刪掉舊 mp3（或直接手動覆蓋）→ 執行 <code>python auto_speech_產生語音mp3.py daily</code>（缺檔與文字已更新的檔會列出來讓你重錄，手動覆蓋的檔會補記紀錄，並重建 index.json）→ 上傳 mp3、index.json、voices-log.json → 網頁 Ctrl+F5。</p></div>`);
 }
 function dnAuOnly(k) { const A = DN.au; if (!A) return; dnAuStop(); A.only = k; A.hit = -1; dnAuRender(); }
 /* 搜尋：貼上文字或檔名 → 捲到那一列並框起來。整段貼上含 xxx.mp3 的訊息時，直接用檔名找。 */
@@ -999,7 +999,7 @@ function dnCopyAuName() { const s = DN.sel, a = s && dnSelAudio(s.text, s.type);
 /* ---------- 🚩 標記要重錄的音檔 ----------
    獨立存在 localStorage 'toeicAuRedo'（toeic 開頭 → cloud-sync 會同步）：[{ id:'audio/daily/vocab/xxx.mp3', t:時間(ms), au:1, off?:1 }]，
    手機與電腦的清單依 id 自動合併；取消用 off 記下，才不會被另一台的舊資料帶回來。
-   下載成 audio-redo.json 放到 daily.json 旁邊，auto-speech.py 依此重錄；重錄後 voices-log.json 會記 mark，網頁讀到就自動拿掉標記。 */
+   下載成 audio-redo.json 放到 daily.json 旁邊，auto_speech_產生語音mp3.py 依此重錄；重錄後 voices-log.json 會記 mark，網頁讀到就自動拿掉標記。 */
 const DN_AUKEY = 'toeicAuRedo';
 function dnAuList() { try { const a = JSON.parse(localStorage.getItem(DN_AUKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function dnAuMarks() { const m = {}; dnAuList().forEach(x => { if (!x.off) m[x.id] = x.t; }); return m; } // { 路徑: 標記時間 }
@@ -1457,12 +1457,12 @@ function dnLevelPrompt(x, bi) { // 第 bi 批（0 起算）；回傳提示詞文
 }
 /* ---------- 專有名詞（地名、人名、公司／品牌／機構名）----------
    旗標：詳解（extra_vocab 的一筆）寫 "proper": true ＋ "pk"（place／person／company／other）；type 照常是 word／phrase
-         （json_merge.py 只認 word／phrase／sentence 三種 type，所以不另開 type）。
+         （json_merge_合併JSON.py 只認 word／phrase／sentence 三種 type，所以不另開 type）。
    來源：🆕 新單字勾「專有名詞」（nw.proper）→ 入庫項目 m.proper → dnPrompt 在該項目標「專有名詞」並附上下面的模板；
          已有詳解的字，在詳解頁「🔧 維護」勾「這是專有名詞」重整（dnReviseBox → dnRevisePrompt 的 m.proper）。
    模板只要 ipa／pos／zh／en／en_zh／note／ctx_zh／cefr／2–4 句例句，加上有意義的搭配與 grammar_note；
          沒有 forms、derived、family、pos_uses、senses、confusable、similar。
-   連動：dnGapsOf（未完整詳解）只檢查 en；json_merge.py 不再為這些欄位缺漏跳警告；quiz.js 只出適合專有名詞的題型。 */
+   連動：dnGapsOf（未完整詳解）只檢查 en；json_merge_合併JSON.py 不再為這些欄位缺漏跳警告；quiz.js 只出適合專有名詞的題型。 */
 const DN_PK = { place: '地名', person: '人名', company: '公司／品牌／機構', other: '其他' };
 const dnIsProper = (x, m) => { // m.proper 有明確值（1／0）就以它為準（重整視窗的勾選）；否則看現有詳解有沒有標 proper
   if (!m || m.type === 'sentence') return false;
@@ -1736,7 +1736,7 @@ function dnRenderMarks() {
     <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">${dnCapCtl()}</div>
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnExportMarks()" class="${btn} ${dnLine} !py-1.5 text-xs">匯出入庫 JSON</button>
     <label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportMarks(this)"></label></div>
-    <p class="text-xs text-slate-500 mt-3 leading-relaxed"><b>流程：</b>① 在文稿選字入庫 → ② 這裡按「複製 AI 提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>w{週}d{天}_extra.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge.py（選「每日文章」）合併 → ⑤ 重新整理網頁，該項目就會顯示「詳解已寫回」，點進去看詳解。<br><b>未完整詳解：</b>已寫回、但缺英文解說／搭配例句／詞性變化發音／相關字音標例句／衍生字／易混淆例句的項目。勾選後，在該區「補齊內容」選擇要補哪些，提示詞會連同現有詳解交給 AI，合併時會整筆取代舊的。<br>入庫只存在這個瀏覽器；在手機入庫、電腦合併時，用上面的「匯出／匯入」搬過去。</p></div>`;
+    <p class="text-xs text-slate-500 mt-3 leading-relaxed"><b>流程：</b>① 在文稿選字入庫 → ② 這裡按「複製 AI 提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>w{週}d{天}_extra.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge_合併JSON.py（選「每日文章」）合併 → ⑤ 重新整理網頁，該項目就會顯示「詳解已寫回」，點進去看詳解。<br><b>未完整詳解：</b>已寫回、但缺英文解說／搭配例句／詞性變化發音／相關字音標例句／衍生字／易混淆例句的項目。勾選後，在該區「補齊內容」選擇要補哪些，提示詞會連同現有詳解交給 AI，合併時會整筆取代舊的。<br>入庫只存在這個瀏覽器；在手機入庫、電腦合併時，用上面的「匯出／匯入」搬過去。</p></div>`;
   const coreSec = f === 'todo' ? dnCoreSec('none') : f === 'gap' ? dnCoreSec('gap') : ''; h += coreSec;
   if (f !== 'done' && typeof nwSupSec === 'function') h += nwSupSec(); // 🆕 新單字補充區
   if (f !== 'done' && typeof exSec === 'function') h += exSec(); // ➕ 例句追加待辦（exadd.js）
@@ -1915,8 +1915,8 @@ function dnCfSelfRow(xs, e, ex2, cols) {
 function dnCfWrap(row, html) { return html && row ? html.replace('<ul class="space-y-1.5 text-sm">', m => m + row) : html; }
 /* ---------- 重整這個字的詳解（詳解頁按「⚑ 回報」→ 視窗裡的「🔧 重整…的詳解」）----------
    ⬇ 下載現有詳解：{ week, day, extra_vocab:[這一筆] }，格式和 AI 回傳的 w?d?_extra.json 完全一樣（week／day＝這個字的詳解目前放在哪一篇）。
-   📋 複製重整提示詞：沿用「入庫彙整」那一份提示詞的全部規則，再附上「現有詳解」和你寫的問題；AI 回傳 w?d?_extra.json → json_merge.py 合併，
-      同一個 text 會整筆取代舊的（全題庫同一個字只留一筆）。不需要改 json_merge.py。 */
+   📋 複製重整提示詞：沿用「入庫彙整」那一份提示詞的全部規則，再附上「現有詳解」和你寫的問題；AI 回傳 w?d?_extra.json → json_merge_合併JSON.py 合併，
+      同一個 text 會整筆取代舊的（全題庫同一個字只留一筆）。不需要改 json_merge_合併JSON.py。 */
 function dnReviseCtx() { // → { s: 詳解所在那一篇, ex: 現有詳解, text, type, ctx }；這個字還沒有詳解 → null
   const D = dnDetailData(); if (!D || !D.ex || !D.src) return null;
   const s0 = D.src, ex = D.ex, text = String(ex.text || ex.word || D.e.text || '').trim(); if (!text) return null;
@@ -2071,7 +2071,7 @@ function dnWordBankRows(C, b) { // ⑤ 請 AI 出這個字的題庫　⑥ 更新
   const row = (t, body) => `<div class="mt-3 pt-3 border-t border-indigo-200 dark:border-indigo-900"><p class="text-xs font-semibold text-slate-600 dark:text-slate-300">${t}</p>${body}</div>`;
   let st = ''; try { st = qzCovHtml(C); } catch (e) { console.error(e); }
   return row('⑤ 請 AI 出這個字的題庫（只新增，不動舊題）', `${st}<p class="mt-1 text-xs text-slate-500 leading-relaxed">提示詞含：這個字的完整詳解、所在文章全文、深入詳解、現有 AI 題、考點清單（AI 只能用清單裡的考點 ID 填 cov）。</p><div class="mt-2"><button onclick="qzWordBankCopy('new')" class="${b} ${dnPri} cursor-pointer">複製出題提示詞</button></div>`)
-    + row('⑥ 更新 AI 題庫（增量更新）', `<p class="mt-1 text-xs text-slate-500 leading-relaxed">詳解增加或修改後使用：舊題仍正確就保留原 id；答案或考點實質改變才建新 id 並淘汰舊題；順便幫舊題補上 cov。作答紀錄以 id 為鍵，不會被清掉。</p><div class="mt-2"><button onclick="qzWordBankCopy('update')" class="${b} ${dnPri} cursor-pointer">複製更新提示詞</button></div><p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">AI 回傳存成 w?d?_quiz.json → json_merge.py 選「綜合測驗題」合併 → 重新整理網頁。</p>`);
+    + row('⑥ 更新 AI 題庫（增量更新）', `<p class="mt-1 text-xs text-slate-500 leading-relaxed">詳解增加或修改後使用：舊題仍正確就保留原 id；答案或考點實質改變才建新 id 並淘汰舊題；順便幫舊題補上 cov。作答紀錄以 id 為鍵，不會被清掉。</p><div class="mt-2"><button onclick="qzWordBankCopy('update')" class="${b} ${dnPri} cursor-pointer">複製更新提示詞</button></div><p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">AI 回傳存成 w?d?_quiz.json → json_merge_合併JSON.py 選「綜合測驗題」合併 → 重新整理網頁。</p>`);
 }
 function dnReviseBox() { // 放在「⚑ 回報問題」視窗裡（從詳解頁按回報、而且這個字已有詳解時才有）；上面「描述問題」的內容會一起寫進提示詞
   const C = dnReviseCtx(); if (!C) return '';
@@ -2081,7 +2081,7 @@ function dnReviseBox() { // 放在「⚑ 回報問題」視窗裡（從詳解頁
     <p class="mt-1 text-xs text-slate-500 leading-relaxed">上面「描述問題」寫的內容，加上下面勾選的欄位，會一起放進提示詞；都沒有＝請 AI 全面檢查。這個視窗不用關，也可以同時送出回報。</p>${dnFixBox(C)}
     ${C.type !== 'sentence' ? `<label class="flex items-start gap-1.5 mt-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="dn-rv-proper" ${C.ex && C.ex.proper ? 'checked' : ''} class="h-4 w-4 mt-0.5 shrink-0"><span>🌏 這是專有名詞（地名、人名、公司名）：用專有名詞模板重整，並刪掉用不到的欄位（forms、derived…）</span></label>` : ''}
     <div class="flex flex-wrap gap-2 mt-2"><button onclick="dnReviseCopy()" class="${b} ${dnPri} cursor-pointer">複製重整提示詞（含現有詳解）</button><button onclick="dnReviseDl()" class="${dnSm}">⬇ 下載現有詳解 JSON</button><button onclick="dnReviseCopyJson()" class="${dnSm}">複製現有詳解 JSON</button>${typeof qzWordQuizDl === 'function' ? `<button onclick="qzWordQuizDl()" class="${dnSm}">⬇ 這個字的測驗題</button>` : ''}</div>
-    <p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">流程：複製提示詞 → 貼給 AI → AI 回傳 w${C.s.week}d${C.s.day}_extra.json → 放進 json_merge.py 所在資料夾合併（同一個字整筆取代舊的）。「下載」是把現在這筆存成同格式的檔案，可當附件給 AI 或備份。</p>
+    <p class="mt-2 text-[0.6875rem] text-slate-400 leading-relaxed">流程：複製提示詞 → 貼給 AI → AI 回傳 w${C.s.week}d${C.s.day}_extra.json → 放進 json_merge_合併JSON.py 所在資料夾合併（同一個字整筆取代舊的）。「下載」是把現在這筆存成同格式的檔案，可當附件給 AI 或備份。</p>
     ${dnWordMaintRows(C, b)}${dnWordBankRows(C, b)}</details>`;
 }
 /* 詳解頁「在文章裡」要顯示的所在句：入庫時存的 ctx 若沒有、或只是文章裡那一句的片段（例如只存「caught up」），改用文章裡這個字所在的完整一句。
@@ -2160,7 +2160,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
   h += posCard;
   if (ex && typeof spBanner === 'function') h += spBanner(e);
   if (!ex) {
-    h += `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">這個項目還沒有補充詳解（${D.kind === 'pp' ? '目前只顯示句型卡的中文意思與用法' : D.base ? '目前只顯示核心單字卡的內容' : '待補'}）。${m ? '已在入庫，請到「📌 入庫彙整」複製 AI 提示詞，合併回 daily.json 後就會出現。' : isLib(x) ? '這個字還沒有出現在任何文章裡。按「複製 AI 提示詞」會順便把它加入入庫彙整；貼給 AI → 檔案存成 w0d1_extra.json → json_merge.py 合併 → 重新執行 Scan 腳本，這裡就會有通用詳解。' : '按下面的按鈕入庫，再到「📌 入庫彙整」產生 AI 提示詞。'}
+    h += `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">這個項目還沒有補充詳解（${D.kind === 'pp' ? '目前只顯示句型卡的中文意思與用法' : D.base ? '目前只顯示核心單字卡的內容' : '待補'}）。${m ? '已在入庫，請到「📌 入庫彙整」複製 AI 提示詞，合併回 daily.json 後就會出現。' : isLib(x) ? '這個字還沒有出現在任何文章裡。按「複製 AI 提示詞」會順便把它加入入庫彙整；貼給 AI → 檔案存成 w0d1_extra.json → json_merge_合併JSON.py 合併 → 重新執行 Scan 腳本，這裡就會有通用詳解。' : '按下面的按鈕入庫，再到「📌 入庫彙整」產生 AI 提示詞。'}
       <div class="mt-2 flex flex-wrap gap-2">${(m || D.base || isLib(x)) ? `<button onclick="dnCopyOne()" class="text-xs rounded-lg px-2.5 py-1 ${dnPri} cursor-pointer">複製 AI 提示詞（這個字）</button>` : ''}${m ? `<button onclick="dnNav('marks')" class="${dnSm}">前往 📌 入庫彙整</button>` : D.base ? `<button onclick="${D.kind === 'pp' ? 'dnAddFromPP' : 'dnAddFromVocab'}(${D.i})" class="${dnSm}">＋ 入庫（請 AI 補詳解）</button>` : ''}</div></div>`;
   }
   if (ex && src && src !== x && !isLib(src)) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">這個字已在 ${dnLabel(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。</p>`;
@@ -2512,13 +2512,13 @@ function dnStudyGo(text) {
       手動輸入一句英文，或選「請 AI 新增 N 句」。這兩種都只是先放進待辦（不會直接顯示，因為要先經過 AI 檢查並補中文翻譯）。
    ② 維護區（📌 入庫彙整／🆕 新單字「待補充詳解」）的「➕ 例句追加」：複製或下載提示詞給 AI。
    ③ AI 回傳只追加的 JSON（w?d?_extra.json）：{"text":"surcharge","example_add":[{"block":"pos_uses","pos":"n.","zh":"額外費用、附加費","examples":[{en,zh}]}],"ex_done":[{id,result}]}
-      → json_merge.py 合併（英文句子重複自動略過，沒有數量上限）。
+      → json_merge_合併JSON.py 合併（英文句子重複自動略過，沒有數量上限）。
    ④ 合併後：該用法底下依序顯示「原本那句＋新增的句子」，每句都有 🔊🎙 與中文翻譯。
 
    資料：localStorage 鍵 toeicExAddV1（以 toeic 開頭 → cloud-sync.js 會自動同步；每筆都有 id）
      { id:'x…', text:詳解的 text, block, key:{pos,zh｜phrase｜w[,label]}, lab, mode:'manual|ai', en?（manual）, n?（ai）, created, updated, t }
    寫回主檔（daily.json）：用法底下 extra_examples:[{en,zh}]；examples／paraphrase 直接接在陣列後面（帶 added:1）；extra_vocab 每筆可有 ex_done:[{id,result}]
-   mp3：{字}_{後綴}{第幾筆}x{第幾句}.mp3，例如 surcharge_p1x2.mp3（auto-speech.py 的 MAKE_EXTRA_EX 負責）
+   mp3：{字}_{後綴}{第幾筆}x{第幾句}.mp3，例如 surcharge_p1x2.mp3（auto_speech_產生語音mp3.py 的 MAKE_EXTRA_EX 負責）
    待辦完成的判斷：ex_done 有這個 id；或手動輸入的那句英文已經在該用法裡。 */
 
 const EX_KEY = 'toeicExAddV1';
@@ -2542,7 +2542,7 @@ const exNz = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g
 const exEnKey = s => exNz(String(s == null ? '' : s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"')).replace(/[\s.!?"']+$/, '');
 const exCtx = ex => { EXC = ex ? { text: String(ex.text || ex.word || '') } : null; }; // 詳解頁每次繪製前設定：沒有真正的詳解（只有核心單字資料）就不顯示「＋」
 
-function exKeyOf(blk, o) { // 用法的比對鍵（與 json_merge.py 的 _ex_usage_key 一致）
+function exKeyOf(blk, o) { // 用法的比對鍵（與 json_merge_合併JSON.py 的 _ex_usage_key 一致）
   if (!o || typeof o !== 'object') return {};
   if (blk === 'pos_uses' || blk === 'senses') return { pos: String(o.pos || '').trim(), zh: String(o.zh || '').trim() };
   if (blk === 'collocations' || blk === 'similar' || blk === 'confusable') return { phrase: String(o.phrase || o.p || o.word || '').trim() };
@@ -2617,7 +2617,7 @@ function exOpen(blk, i) {
     <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><label class="block text-sm font-semibold" for="ex-n">或請 AI 新增</label>
       <textarea id="ex-note" rows="2" maxlength="300" class="${dnInp} mt-1" placeholder="${esc(NC ? '（選填）用中文告訴 AI 想要什麼樣的搭配，例如：和採購、報價有關的搭配' : '（選填）用中文告訴 AI 你想要什麼，例如：請寫一句可以取代 ' + (key.w || key.phrase || DN.exDraft.text) + ' 的同義說法的例句')}"></textarea>
       <div class="flex items-center gap-2 mt-1"><select id="ex-n" class="${dnInp} !w-auto">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option value="${n}">${n} ${NC ? '個' : '句'}</option>`).join('')}</select><button onclick="exAddAI()" class="${btn} ${dnLine} flex-1">請 AI 新增 → 加入待辦</button></div></div>
-    <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">這些只會先放進維護區（📌 入庫彙整／🆕 新單字）的「➕ 例句追加」待辦。複製提示詞給 AI、把回傳的 JSON 用 json_merge.py 合併後，${NC ? '新搭配才會顯示（含中文與例句）。' : '句子才會顯示（含中文翻譯）。'}</p></div>`);
+    <p class="text-[0.6875rem] text-slate-400 mt-3 leading-relaxed">這些只會先放進維護區（📌 入庫彙整／🆕 新單字）的「➕ 例句追加」待辦。複製提示詞給 AI、把回傳的 JSON 用 json_merge_合併JSON.py 合併後，${NC ? '新搭配才會顯示（含中文與例句）。' : '句子才會顯示（含中文翻譯）。'}</p></div>`);
   setTimeout(() => { const t = document.getElementById('ex-in'); if (t) t.focus(); }, 60);
 }
 function exPush(extra) {
@@ -2729,7 +2729,7 @@ function exSec() { // 掛在「入庫彙整」頁與「新單字」頁
   if (!gs.length && !lost.length && !done.length) return '';
   const recHtml = r => `<div class="flex items-start gap-1.5 text-xs"><span class="shrink-0">${r.mode === 'manual' ? '✍' : '🤖'}</span><span class="break-words">${r.mode === 'manual' ? `手動輸入：${esc(r.en)}` : `請 AI 新增 ${r.n} ${r.block === 'newcol' ? '個搭配' : '句'}${r.note ? '：' + esc(r.note) : ''}`}</span><button onclick="exDel('${r.id}')" class="shrink-0 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600 text-[0.6875rem] text-slate-500 hover:text-rose-600 hover:border-rose-400" title="刪除這一筆待辦">🗑 刪除</button></div>`;
   let h = `<section class="${card} p-4 mb-4"><h3 class="font-bold text-sm">➕ 例句追加 <span class="text-xs font-normal text-slate-400">${n}</span></h3>
-    <p class="text-xs text-slate-500 mt-1 leading-relaxed">在詳解頁各用法後面按「＋ 例句」加進來的待辦（手動輸入的句子與「請 AI 新增 N 句」）。複製或下載提示詞給 AI：手動輸入的句子由 AI 檢查並補中文翻譯，AI 回傳只追加的 JSON（存成 <code>w?d?_extra.json</code>），用 json_merge.py 合併後，句子就會顯示在該用法底下；英文重複的會自動略過。</p><div class="mt-2">${dnCapCtl()}</div>`;
+    <p class="text-xs text-slate-500 mt-1 leading-relaxed">在詳解頁各用法後面按「＋ 例句」加進來的待辦（手動輸入的句子與「請 AI 新增 N 句」）。複製或下載提示詞給 AI：手動輸入的句子由 AI 檢查並補中文翻譯，AI 回傳只追加的 JSON（存成 <code>w?d?_extra.json</code>），用 json_merge_合併JSON.py 合併後，句子就會顯示在該用法底下；英文重複的會自動略過。</p><div class="mt-2">${dnCapCtl()}</div>`;
   gs.forEach(g => {
     const its = exItems(g);
     h += `<div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><div class="flex flex-wrap items-center justify-between gap-2"><button onclick="dnGoArt('${g.qid}')" class="font-bold text-sm text-indigo-600 dark:text-indigo-400 underline cursor-pointer">${esc(dnArtLabel(g.qid))}</button><div class="flex gap-1.5"><button onclick="exCopy('${g.qid}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">複製 AI 提示詞（${its.length}${dnCapTag(its.length)}）</button><button onclick="exDownload('${g.qid}')" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs">下載提示詞</button></div></div>
@@ -2741,7 +2741,7 @@ function exSec() { // 掛在「入庫彙整」頁與「新單字」頁
 }
 
 /* ======================= ＋ 自訂發音（不用 AI） =======================
-   詳解頁標題的「＋」：輸入想念的文字 → 下載 JSON → json_merge.py 合併（say_add）→ extra_vocab 那一筆的 says:[{say}]。
+   詳解頁標題的「＋」：輸入想念的文字 → 下載 JSON → json_merge_合併JSON.py 合併（say_add）→ extra_vocab 那一筆的 says:[{say}]。
    音檔：audio/daily/words/{dnSlug(文字)}.mp3（共用發音庫，檔名只看文字，增減項目不會改名）。 */
 const SAY_KEY = 'toeicSayV1';
 let SAY_OPEN = '';

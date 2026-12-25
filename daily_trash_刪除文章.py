@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""daily_trash.py — Daily 文章刪除與 Trash 清理（雙擊 daily_trash.bat 使用）
+"""daily_trash_刪除文章.py — Daily 文章刪除與 Trash 清理（雙擊 daily_trash.bat 使用）
 
-放在網站根目錄（與 daily.json、json_merge.py 同一個資料夾）。雙擊後只有兩個功能：
+放在網站根目錄（與 daily.json、json_merge_合併JSON.py 同一個資料夾）。雙擊後只有兩個功能：
 
 1＝刪除指定文章：把某一篇從 daily.json 拿掉，整筆資料先移到 _trash/（可選：音檔要不要一併刪除）。
     · 刪之前會先備份 daily.json（backup/）。
@@ -34,11 +34,11 @@ INDEX = os.path.join(BASE, 'trash-index.json')
 DEFAULT_MP3 = 'audio/daily/%s.mp3'
 
 
-# ───────────────────────── 載入 json_merge.py 的現成函式 ─────────────────────────
+# ───────────────────────── 載入 json_merge_合併JSON.py 的現成函式 ─────────────────────────
 def load_jm():
-    p = os.path.join(BASE, 'json_merge.py')
+    p = os.path.join(BASE, 'json_merge_合併JSON.py')
     if not os.path.isfile(p):
-        sys.exit('找不到 json_merge.py，請把 daily_trash.py 放在它同一個資料夾。')
+        sys.exit('找不到 json_merge_合併JSON.py，請把 daily_trash_刪除文章.py 放在它同一個資料夾。')
     spec = importlib.util.spec_from_file_location('json_merge', p)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
@@ -184,12 +184,12 @@ def read_entry(jm, name):
 
 
 def rebuild_index(jm):
-    """重建 trash-index.json。實作放在 json_merge.py（文稿補丁的版本備份也用同一份），這裡只是呼叫。"""
+    """重建 trash-index.json。實作放在 json_merge_合併JSON.py（文稿補丁的版本備份也用同一份），這裡只是呼叫。"""
     return jm.trash_rebuild_index(BASE)
 
 
 def run_scan(jm):
-    p = os.path.join(BASE, getattr(jm, 'SCAN_NAME', 'Scan總表與音檔.py'))
+    p = os.path.join(BASE, getattr(jm, 'SCAN_NAME', 'scan_audio_更新音檔索引.py'))
     if not os.path.isfile(p):
         print('找不到 %s，請之後自行執行。' % os.path.basename(p))
         return
@@ -201,10 +201,10 @@ def run_scan(jm):
 
 
 def offer_scan(jm):
-    if yes('\n要接著執行 Scan總表與音檔.py（更新 audio/index.json、vocab_index.json）嗎？'):
+    if yes('\n要接著執行 scan_audio_更新音檔索引.py（更新 audio/index.json、vocab_index.json）嗎？'):
         run_scan(jm)
     else:
-        print('記得之後執行 Scan總表與音檔.py，網頁才會更新音檔與單字清單。')
+        print('記得之後執行 scan_audio_更新音檔索引.py，網頁才會更新音檔與單字清單。')
 
 
 def collect_files(x, k):

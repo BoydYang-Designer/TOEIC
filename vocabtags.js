@@ -5,7 +5,7 @@
    資料：vocab_tags.json（放在 daily.json 同一個資料夾，要用 http 開網頁；file:// 讀不到）
      { _spec: { topics, ctx, reg, rules, example … }, items: [ { word, topic, ctx[], cross[], reg, cefr, why, review } ] }
      · 分類資料與 daily.json 分開：其他網站（例如 Small Talk）只要讀這個檔案，不必依賴 TOEIC 專用的 daily.json
-     · 本頁只「讀」這個檔案；寫入一律由 json_merge.py（選「單字分類」）合併 AI 回傳的 *_tags.json
+     · 本頁只「讀」這個檔案；寫入一律由 json_merge_合併JSON.py（選「單字分類」）合併 AI 回傳的 *_tags.json
      · 主題、情境、語域的代碼表與判斷規則都放在 _spec，提示詞從那裡讀；要調整規則只改 vocab_tags.json 的 _spec
    要分類的字：① daily.json 所有詳解（extra_vocab，不含句子）② TSL 清單裡還沒有詳解的字 ③ 文章核心單字裡不在詳解的字
    對外函式：vtGet(單字) → 該字的分類（沒有就 null）、vtTopicName(代碼) */
@@ -13,7 +13,7 @@
 const VT_CAPS = [30, 60, 100, 150];
 const VT = { spec: null, map: new Map(), loaded: false, loading: false, err: '', f: 'todo', src: 'all', topic: '', q: '', show: 100, cb: {}, items: null, sig: '' };
 
-const vtKey = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '); // 與 json_merge.py 的 _nz 同一套：不去重音符號，résumé 與 resume 是兩個字
+const vtKey = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '); // 與 json_merge_合併JSON.py 的 _nz 同一套：不去重音符號，résumé 與 resume 是兩個字
 const vtGet = t => VT.map.get(vtKey(t)) || null;
 const vtTopicName = c => (VT.spec && VT.spec.topics && VT.spec.topics[c] && VT.spec.topics[c].zh) || c;
 const vtCap = () => { let v = NaN; try { v = parseInt(localStorage.getItem('vtCap')); } catch (e) {} return VT_CAPS.includes(v) ? v : 60; }; // 每批字數：存在這台裝置（分類很輕量，所以和詳解提示詞的上限分開設定）
@@ -111,7 +111,7 @@ function vtPrompt(its) {
     '{"words":{\n' + Object.keys(ex).map(k => '  ' + JSON.stringify(k) + ': ' + JSON.stringify(ex[k])).join(',\n') + '\n}}',
     '```',
     `輸出前自我檢查：① 清單每個詞條都有回傳，沒有多也沒有少 ② topic、ctx、cross、reg 都是上面列出的代碼 ③ cross 沒有包含 topic ④ 用 AL 的都有 cross；用 UC 的 review 都是 true ⑤ cefr 沒有自己編造 ⑥ 合法 JSON（雙引號、不含註解、不含結尾逗號）。`,
-    `輸出後請建議存成檔名：${fn}（放在 json_merge.py 同一個資料夾）。`,
+    `輸出後請建議存成檔名：${fn}（放在 json_merge_合併JSON.py 同一個資料夾）。`,
     ``,
     `【單字清單】共 ${its.length} 個。欄位：單字 | 詞性 | 中文釋義 | CEFR（- 表示沒有）` + (redo ? ' | 目前分類（請重新判斷，可維持或修正）' : ''),
     its.map(vtWordLine).join('\n')
@@ -162,7 +162,7 @@ function vtRender() {
   let h = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🏷 單字分類</h2>${dnBackBtn()}</header>`;
   if (VT.err) {
     h += `<div class="${card} p-4 mb-4 border-amber-400"><p class="text-sm font-bold text-amber-700 dark:text-amber-300">讀不到 vocab_tags.json（${esc(VT.err)}）</p>
-      <p class="text-xs text-slate-500 mt-2 leading-relaxed">請把 <code>vocab_tags.json</code> 放在 daily.json 同一個資料夾，並用 http 開網頁（file:// 讀不到）。第一次也可以先執行 json_merge.py、選「單字分類」，它會自動建立。</p>
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed">請把 <code>vocab_tags.json</code> 放在 daily.json 同一個資料夾，並用 http 開網頁（file:// 讀不到）。第一次也可以先執行 json_merge_合併JSON.py、選「單字分類」，它會自動建立。</p>
       <button onclick="vtLoad(true)" class="${btn} ${dnLine} !py-1.5 text-xs mt-2">重新載入</button></div>`;
   } else if (!VT.loaded) {
     h += `<p class="text-sm text-slate-500">讀取 vocab_tags.json…</p>`;
@@ -185,6 +185,6 @@ function vtRender() {
   const shown = list.slice(0, VT.show);
   h += `<section class="${card} px-3">${shown.length ? shown.map(vtRow).join('') : `<p class="py-6 text-center text-sm text-slate-500">${VT.f === 'todo' && cn.all ? '沒有符合的未分類字 🎉' : '沒有符合條件的字'}</p>`}</section>`;
   if (list.length > shown.length) h += `<div class="mt-3 text-center"><button onclick="vtMore()" class="${btn} ${dnLine} !py-1.5 text-xs">再顯示 100 項（還有 ${list.length - shown.length}）</button></div>`;
-  h += `<p class="mt-4 text-[0.6875rem] text-slate-400 leading-relaxed"><b>流程：</b>① 篩出「未分類」→ 按「複製 AI 提示詞」貼給 AI → ② AI 回傳的 JSON 存成 <code>vt…_tags.json</code>，放在 json_merge.py 同資料夾 → ③ 執行 json_merge.py，上方選「單字分類」，先「模擬合併」確認，再「合併」（寫入 vocab_tags.json，自動備份）→ ④ 回到這裡按「重新載入」，已分類的字就會從「未分類」消失；AI 標了「待確認」的字會列在「待確認」，可以再複製提示詞請 AI 重新判斷。<br>分類存在獨立的 vocab_tags.json，不會動 daily.json 的詳解與音檔；其他網站只要讀這個檔案就能用同一套分類。</p>`;
+  h += `<p class="mt-4 text-[0.6875rem] text-slate-400 leading-relaxed"><b>流程：</b>① 篩出「未分類」→ 按「複製 AI 提示詞」貼給 AI → ② AI 回傳的 JSON 存成 <code>vt…_tags.json</code>，放在 json_merge_合併JSON.py 同資料夾 → ③ 執行 json_merge_合併JSON.py，上方選「單字分類」，先「模擬合併」確認，再「合併」（寫入 vocab_tags.json，自動備份）→ ④ 回到這裡按「重新載入」，已分類的字就會從「未分類」消失；AI 標了「待確認」的字會列在「待確認」，可以再複製提示詞請 AI 重新判斷。<br>分類存在獨立的 vocab_tags.json，不會動 daily.json 的詳解與音檔；其他網站只要讀這個檔案就能用同一套分類。</p>`;
   main.innerHTML = h;
 }

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-daily_timestamps.py — 為 TOEIC Daily Coach 的 mp3 產生「句子時間戳記」並寫入 daily.json
+daily_timestamps_文章對時.py — 為 TOEIC Daily Coach 的 mp3 產生「句子時間戳記」並寫入 daily.json
 
 使用方式：雙擊執行 → 選擇 mp3（可複選，檔名如 w1d1.mp3）→ 選擇 daily.json
-          也可由 json_merge.py 的「執行對時」帶參數開啟：daily_timestamps.py --json daily.json a.mp3 b.mp3
+          也可由 json_merge_合併JSON.py 的「執行對時」帶參數開啟：daily_timestamps_文章對時.py --json daily.json a.mp3 b.mp3
           （有帶參數就不再跳出選檔視窗，直接處理）
 原理：用 faster-whisper 聽出每個字的時間，再與 daily.json 裡該天的 passage 對齊，
       只在對應那一天新增／更新 "timing" 欄位，其他資料一律不動。
@@ -777,7 +777,7 @@ def main():
     root = tk.Tk(); root.withdraw(); root.attributes("-topmost", True)
     here = os.path.dirname(os.path.abspath(__file__))
 
-    # 命令列參數：--json 路徑 + 一或多個 mp3（由 json_merge.py 帶入）；--retime＝已有 timing 也重新對時；沒帶 mp3 就照舊跳選檔視窗
+    # 命令列參數：--json 路徑 + 一或多個 mp3（由 json_merge_合併JSON.py 帶入）；--retime＝已有 timing 也重新對時；沒帶 mp3 就照舊跳選檔視窗
     argv, jpath, mp3s, retime = sys.argv[1:], None, [], RETIME_EXISTING
     k = 0
     while k < len(argv):
@@ -818,7 +818,7 @@ def main():
         m = re.search(r"w(\d+)d(\d+)(?:-(\d+))?", name, re.I)
         if m:
             week, day = int(m.group(1)), int(m.group(2))
-            if day == 8 and m.group(3):          # D8 專案：w1d8-2 ＝ Week 1 Day 9（d8-N ＝ day 7+N，和 json_merge.py、網頁一致）
+            if day == 8 and m.group(3):          # D8 專案：w1d8-2 ＝ Week 1 Day 9（d8-N ＝ day 7+N，和 json_merge_合併JSON.py、網頁一致）
                 day = 7 + int(m.group(3))
         elif len(mp3s) == 1:
             # 只選一個檔案時，才跳出視窗讓你手動輸入

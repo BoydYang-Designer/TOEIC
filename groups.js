@@ -199,14 +199,14 @@ function gpRender() {
       <div class="flex flex-wrap gap-2 mt-3">${done ? '' : `<button onclick="gpCopy('${esc(t.id)}')" class="${btn} ${dnPri} !py-1.5 text-xs">複製提示詞</button>`}<button onclick="gpEdit('${esc(t.id)}')" class="${btn} ${dnLine} !py-1.5 text-xs">編輯</button><button onclick="gpDel('${esc(t.id)}')" class="${btn} text-rose-500 !py-1.5 text-xs">移除</button></div></div>`;
   }).join('');
   main.innerHTML = `<div class="flex items-start justify-between gap-2 mb-3"><div><h2 class="text-xl font-bold">🔗 深入詳解</h2><p class="text-xs text-slate-500 mt-1">待生成 ${c.todo}・已完成 ${c.done}</p></div><button onclick="up()" class="${btn} ${dnLine} !py-1.5 text-xs">← 返回</button></div>
-    <p class="text-xs text-slate-500 leading-relaxed mb-4"><b>流程：</b>① 在字的詳解頁按「加入深入詳解」建立待辦 → ② 這裡按「複製提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>{id}_group.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge.py 合併 → ⑤ 重新整理網頁，待辦就會變成「已完成」，可以按「移除」清掉。</p>
+    <p class="text-xs text-slate-500 leading-relaxed mb-4"><b>流程：</b>① 在字的詳解頁按「加入深入詳解」建立待辦 → ② 這裡按「複製提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>{id}_group.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge_合併JSON.py 合併 → ⑤ 重新整理網頁，待辦就會變成「已完成」，可以按「移除」清掉。</p>
     ${rows || `<div class="${card} p-8 text-center text-sm text-slate-500">還沒有待辦。到任何一個字的詳解頁，在「深入詳解」列按「加入深入詳解」。</div>`}`;
 }
 
 /* ======================= ＋ 新增易混淆字（詳解頁「易混淆」標題旁的 ＋）=======================
    不新增補丁類型：沿用「新單字備註」流程。按 ＋ → 輸入要加的字，或按「🤖 請 AI 找易混淆字」（不輸入字，由 AI 依 5 類判斷）
    → 建一筆新單字（text＝目前這個字，附備註，cf:1、cfw:[字]；純 AI 尋找時 cfw 是空陣列、cfai:1）。
-   到「🆕 新單字 → 待補充詳解」複製提示詞給 AI → 回傳存成 w{週}d{天}_extra.json → json_merge.py 合併（和原本的新單字補充一模一樣）。
+   到「🆕 新單字 → 待補充詳解」複製提示詞給 AI → 回傳存成 w{週}d{天}_extra.json → json_merge_合併JSON.py 合併（和原本的新單字補充一模一樣）。
    AI 處理完會回 nw_done，這筆就變「已更新」，待補充標示自然消失；AI 找不到合適的字時回 covered，同樣算處理完成。
    5 類（DN_KIND，定義在 notes.js）：spell 形似／sound 音似／meaning 義近／root 同字根／zhsame 中文同義。 */
 const cfOwnText = e => String((e && (e.at || e.text)) || '').trim(); // 詳解那一筆的字（變化形詳解就是變化形本身）
@@ -230,7 +230,7 @@ function cfOpen(kind) { // kind＝從哪一個分類區按的 ＋ → 先勾好�
     <p class="text-xs text-slate-500 mb-1">這些字和它的關係（選填，可複選；不確定就不勾，讓 AI 判斷。按「🤖 請 AI 找易混淆字」時，勾哪幾類就只找那幾類，都不勾＝找相關字以外的 6 類）</p>
     <div class="flex flex-wrap gap-x-4 gap-y-1 mb-3 text-sm">${Object.keys(DN_KIND).map(k => `<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-cfk="${k}" class="w-4 h-4">${DN_KIND[k]}</label>`).join('')}</div>
     <label class="block text-xs text-slate-500 mb-1">備註（選填，例如想特別釐清哪裡）</label><textarea id="cf-n" rows="3" class="${dnInp} mb-3"></textarea>
-    <p class="text-xs text-slate-500 leading-relaxed mb-4">按「加入」或「🤖 請 AI 找」後，到「🆕 新單字 → 待補充詳解」複製 AI 提示詞，AI 回傳存成 <code>w{週}d{天}_extra.json</code>，再用 json_merge.py 合併。AI 會照分類去想，沒有合適的字就不會硬加。</p>
+    <p class="text-xs text-slate-500 leading-relaxed mb-4">按「加入」或「🤖 請 AI 找」後，到「🆕 新單字 → 待補充詳解」複製 AI 提示詞，AI 回傳存成 <code>w{週}d{天}_extra.json</code>，再用 json_merge_合併JSON.py 合併。AI 會照分類去想，沒有合適的字就不會硬加。</p>
     <div class="flex flex-wrap justify-end gap-2"><button onclick="cfSave(1)" class="${btn} ${dnLine}" title="不用輸入字，請 AI 依勾選的類別（沒勾＝相關字以外的 6 類）找；沒有就不加">🤖 請 AI 找易混淆字</button><button onclick="cfSave()" class="${btn} ${dnPri}">加入</button></div></div>`);
   const box = kind && document.querySelector(`[data-cfk="${kind}"]`); if (box) box.checked = true;
   setTimeout(() => { const el = document.getElementById('cf-w'); if (el) el.focus(); }, 50);
@@ -280,7 +280,7 @@ function cfSave(ai) { // ai＝1：請 AI 依 5 類自己找（可以不輸入字
 
 /* ======================= ＋ 補充詳解區塊（詳解頁「字」旁的 ＋）=======================
    和「易混淆」的 ＋ 同一套做法，不新增補丁類型：按 ＋ → 看這個字「缺哪些區塊」→ 勾要補的 → 建一筆新單字待辦（備註＝要 AI 補哪些區塊，sup:1、supk:[區塊]）。
-   到「🆕 新單字 → 待補充詳解」複製提示詞給 AI → 回傳存成 w{週}d{天}_extra.json → json_merge.py 合併。AI 回 nw_done 後這筆就變「已更新」。
+   到「🆕 新單字 → 待補充詳解」複製提示詞給 AI → 回傳存成 w{週}d{天}_extra.json → json_merge_合併JSON.py 合併。AI 回 nw_done 後這筆就變「已更新」。
    缺的區塊只是列出來給你選，預設都不勾；不需要的（例如某個字本來就不需要文法說明）不勾就好。
    狀態：1＝有內容；2＝欄位存在但是空陣列（AI 當時已確認「沒有」）；0＝沒有這個欄位。 */
 const spArr = f => e => { const a = e[f]; return Array.isArray(a) ? (a.length ? 1 : 2) : 0; };
@@ -330,7 +330,7 @@ function spOpen() {
     ${sub('AI 當時已確認「沒有」的區塊（想要仍可勾，請 AI 重新評估）', conf, 'c', false)}
     ${sub('已有的區塊（想補強、再多加幾筆時勾）', have, 'h', false)}
     <label class="block text-xs text-slate-500 mb-1">備註（選填，例如想特別釐清哪裡）</label><textarea id="sp-n" rows="3" class="${dnInp} mb-3"></textarea>
-    <p class="text-xs text-slate-500 leading-relaxed mb-4">按「加入待辦」後，到「🆕 新單字 → 待補充詳解」複製 AI 提示詞，AI 回傳存成 <code>w{週}d{天}_extra.json</code>，再用 json_merge.py 合併。原有內容一律保留，只會新增。</p>
+    <p class="text-xs text-slate-500 leading-relaxed mb-4">按「加入待辦」後，到「🆕 新單字 → 待補充詳解」複製 AI 提示詞，AI 回傳存成 <code>w{週}d{天}_extra.json</code>，再用 json_merge_合併JSON.py 合併。原有內容一律保留，只會新增。</p>
     <div class="flex justify-end gap-2"><button onclick="dnClose()" class="${btn} ${dnLine}">取消</button><button onclick="spSave()" class="${btn} ${dnPri}">加入待辦</button></div></div>`);
 }
 function spNote(own, picks, remark) {

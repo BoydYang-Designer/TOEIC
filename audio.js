@@ -1,7 +1,7 @@
 /* audio.js — Part 1／Part 2 共用音檔模組
-   路徑：audio/p1/{id}-s01..s12.mp3；audio/p2/{id}-q.mp3 與 {id}-s01..s12.mp3（編號＝pool 順序，從 01 起，請勿打亂既有題目的 pool 順序）
+   路徑：exam/audio/p1/{id}-s01..s12.mp3；exam/audio/p2/{id}-q.mp3 與 {id}-s01..s12.mp3（編號＝pool 順序，從 01 起，請勿打亂既有題目的 pool 順序）
    規則：整題（Part 2 含問句＋全部回答句）到齊才用 mp3，否則整題用機器發音。
-   哪些題目到齊由 audio/index.json（Scan總表與音檔.py 產生）決定，開頁時讀一次，播放時不再逐檔探測。讀不到清單（含雙擊開啟 file://）就全部用機器發音。 */
+   哪些題目到齊由 audio/index.json（scan_audio_更新音檔索引.py 產生）決定，開頁時讀一次，播放時不再逐檔探測。讀不到清單（含雙擊開啟 file://）就全部用機器發音。 */
 /* 按鈕回饋：點 🔊 時按鈕脈動，直到播完／失敗（要在點擊事件同步呼叫；回傳「結束脈動」的函式） */
 function spkBtn() {
   const ev = window.event, b = ev && ev.target && ev.target.closest ? ev.target.closest('button') : null;
@@ -21,14 +21,14 @@ function auSetSpeed(v) {
   auApply(); if (typeof P !== 'undefined' && P && P.au) auApply(P.au); if (typeof paintAudio === 'function') paintAudio(); // 播放中的 mp3 立即生效；機器發音從下一句起生效
 }
 const auSpeedSel = () => `<span class="inline-flex items-center gap-1"><span class="text-xs text-slate-500">語速</span>${AU_SPEEDS.map(v => `<button onclick="auSetSpeed(${v})" class="${btn} !py-1.5 !px-2.5 text-xs ${v === AU.speed ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${v}×</button>`).join('')}</span>`;
-/* 選項字母音檔：audio/A.mp3 … audio/E.mp3（全站共用，不分題）。播放時在每個選項句前面先播字母。
+/* 選項字母音檔：exam/audio/A.mp3 … E.mp3（全站共用，不分題）。播放時在每個選項句前面先播字母。
    audio/index.json 的 letters 列出已有的字母；本題需要的字母（Part 1 = A–D、Part 2 = A–C）到齊才使用，否則只播句子。 */
 const AU_LET = 'ABCDE', AU_LGAP = 500;
 async function auLoad() { try { const r = await fetch('audio/index.json', { cache: 'no-store' }); if (r.ok) AU.idx = await r.json(); } catch (e) {} }
 const auNames = (part, x) => ({ q: part === 'p2' ? x.id + '-q' : null, s: (x._pool || []).map((_, i) => x.id + '-s' + String(i + 1).padStart(2, '0')) });
-const auSrc = (part, name) => 'audio/' + part + '/' + name + '.mp3' + (AU.idx && AU.idx.v ? '?v=' + AU.idx.v : '');
+const auSrc = (part, name) => 'exam/audio/' + part + '/' + name + '.mp3' + (AU.idx && AU.idx.v ? '?v=' + AU.idx.v : '');
 const auLetterOk = n => !AU.noLet && !!(AU.idx && Array.isArray(AU.idx.letters)) && AU_LET.slice(0, n).split('').every(c => AU.idx.letters.includes(c));
-const auLetterSrc = k => 'audio/' + AU_LET[k] + '.mp3' + (AU.idx && AU.idx.v ? '?v=' + AU.idx.v : '');
+const auLetterSrc = k => 'exam/audio/' + AU_LET[k] + '.mp3' + (AU.idx && AU.idx.v ? '?v=' + AU.idx.v : '');
 /* 組出播放清單：[lead(問句)] + 每個選項「字母 → 句子」；sentSrcs＝依抽到順序排好的句子網址，gapS＝句子後的停頓 */
 function auSeq(sentSrcs, gapS, lead) {
   const let_ = auLetterOk(sentSrcs.length), srcs = [], gaps = [];
@@ -63,7 +63,7 @@ function auPanel(part, x) {
   const n = auNames(part, x), rows = (n.q ? [{ name: n.q, text: x.q.t }] : []).concat(x._pool.map((p, i) => ({ name: n.s[i], text: p.t })));
   const I = (AU.idx && AU.idx[part]) || {}, full = (I.complete || []).includes(x.id), ms = (I.partial || {})[x.id], has = r => full || !!(ms && !ms.includes(r.name));
   const got = rows.filter(has).length, miss = rows.filter(r => !has(r));
-  const lt = AU.idx && Array.isArray(AU.idx.letters) ? AU.idx.letters : [], ltLine = `<p class="text-[0.6875rem] text-slate-500 mb-2">🔤 選項字母 audio/A–E.mp3：${AU_LET.split('').map(c => `<span class="${lt.includes(c) ? 'text-emerald-600' : 'text-rose-500'}">${c}${lt.includes(c) ? '✔' : '✖'}</span>`).join(' ')}（本題需 ${AU_LET.slice(0, part === 'p1' ? 4 : 3)}；沒到齊就只播句子，不報字母）</p>`;
+  const lt = AU.idx && Array.isArray(AU.idx.letters) ? AU.idx.letters : [], ltLine = `<p class="text-[0.6875rem] text-slate-500 mb-2">🔤 選項字母 exam/audio/A–E.mp3：${AU_LET.split('').map(c => `<span class="${lt.includes(c) ? 'text-emerald-600' : 'text-rose-500'}">${c}${lt.includes(c) ? '✔' : '✖'}</span>`).join(' ')}（本題需 ${AU_LET.slice(0, part === 'p1' ? 4 : 3)}；沒到齊就只播句子，不報字母）</p>`;
   return `<div class="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 p-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><p class="text-xs font-bold">🔊 音檔 ${got}/${rows.length}${got === rows.length ? '（完整，播放用 mp3）' : '（未到齊，整題用機器發音）'}${AU.idx ? '' : ' · 尚未讀到 audio/index.json'}</p>${miss.length ? `<button onclick="auCopy(this.dataset.t)" data-t="${esc(miss.map(r => r.name + '.mp3 | ' + r.text).join('\n'))}" class="${btn} ${line} !py-1 text-xs">複製缺的（檔名 | 句子）</button>` : ''}</div>${ltLine}`
     + rows.map(r => `<div class="flex items-center gap-2 text-xs py-0.5"><span class="${has(r) ? 'text-emerald-600' : 'text-rose-500'}">${has(r) ? '✔' : '✖'}</span><code class="shrink-0">${r.name}.mp3</code><span class="truncate flex-1 text-slate-500">${esc(r.text)}</span><button onclick="auCopy(this.dataset.t)" data-t="${esc(r.name + '.mp3')}" class="${btn} ${line} !py-0.5 !px-2 text-xs">檔名</button><button onclick="auCopy(this.dataset.t)" data-t="${esc(r.text)}" class="${btn} ${line} !py-0.5 !px-2 text-xs">句子</button></div>`).join('') + '</div>';
 }

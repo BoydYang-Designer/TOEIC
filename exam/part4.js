@@ -1,6 +1,6 @@
 /* Part 4 簡短獨白：依 PART_UI_GUIDE 以 Part 1 為準重構。
    一組＝一段獨白＋3題四選一；練習／測驗／錯題本／提報／維護。
-   音訊：audio/index.json 的 p4.complete 有此題 → 播 audio/p4/{id}.mp3；否則瀏覽器 TTS。
+   音訊：audio/index.json 的 p4.complete 有此題 → 播 exam/audio/p4/{id}.mp3；否則瀏覽器 TTS。
    localStorage：PK=toeicPart4V1（不改）；共用鍵 toeicCoachV2 只讀寫 dark。 */
 const KEY = 'toeicCoachV2', PK = 'toeicPart4V1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
@@ -114,7 +114,7 @@ function say(x, idx, tok, next) {
   speechSynthesis.speak(u);
 }
 function playWhole(x, tok, cb) {
-  const a = new Audio('audio/p4/' + x.id + '.mp3'); P.a = a;
+  const a = new Audio('exam/audio/p4/' + x.id + '.mp3'); P.a = a;
   const lens = x.script.map(l => l.t.length), tot = lens.reduce((s, v) => s + v, 0) || 1;
   a.ontimeupdate = () => {
     if (tok !== P.tok || !a.duration) return;
@@ -858,7 +858,7 @@ function adminItemH() {
         <button id="ca-${esc(x.id)}" onclick="clip(find('${esc(x.id)}').script.map(l=>l.t).join(' '),'ca-${esc(x.id)}')" class="${btn} ${line} !py-1 text-xs">複製錄音稿</button>
       </span>
     </div>
-    <p class="text-xs text-slate-500 mb-1">整段獨白錄成一個檔，存成 audio/p4/<b class="font-mono">${esc(auName(x))}</b>（${gOf(x) === 'F' ? '女聲' : '男聲'}）。放好後執行 Scan總表與音檔.py。</p>
+    <p class="text-xs text-slate-500 mb-1">整段獨白錄成一個檔，存成 exam/audio/p4/<b class="font-mono">${esc(auName(x))}</b>（${gOf(x) === 'F' ? '女聲' : '男聲'}）。放好後執行 scan_audio_更新音檔索引.py。</p>
     <p class="text-xs rounded bg-white dark:bg-slate-900 p-2 leading-relaxed">${esc(x.script.map(l => l.t).join(' '))}</p>
   </div>`;
   // 提報
@@ -895,7 +895,7 @@ function adminNewH() {
       <button id="cp" onclick="copyOut()" class="${btn} ${line} !py-1 text-xs">複製</button>
     </div>
     <pre class="text-xs whitespace-pre-wrap break-words rounded-lg bg-slate-100 dark:bg-slate-800 p-3 max-h-72 overflow-auto">${esc(tx)}</pre>
-    <p class="text-xs text-slate-500 mt-2">AI 回傳的檔案（p4_ 開頭）放到 json_merge.py 同資料夾，選「Part 4 獨白」合併；合併後到維護矩陣點該格即可複製錄音稿與檔名。音檔放 audio/p4/ 後執行 Scan總表與音檔.py。</p>
+    <p class="text-xs text-slate-500 mt-2">AI 回傳的檔案（p4_ 開頭）放到 json_merge_合併JSON.py 同資料夾，選「Part 4 獨白」合併；合併後到維護矩陣點該格即可複製錄音稿與檔名。音檔放 exam/audio/p4/ 後執行 scan_audio_更新音檔索引.py。</p>
   </div>`;
   return h;
 }
@@ -962,7 +962,7 @@ function pickJson(i) {
 async function boot() {
   await auLoad();
   try {
-    const res = await fetch('part4.json', { cache: 'no-store' });
+    const res = await fetch('exam/part4.json', { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     loadText(await res.text());
   } catch (e) {

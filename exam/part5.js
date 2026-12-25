@@ -1,7 +1,7 @@
 /* Part 5 句子填空：首頁分「練習」與「測驗」＋錯題本／提報／維護；版型與操作以 Part 1 為準（見 PART_UI_GUIDE.md）。
    題庫 part5.json（一題＝一個句子＋1 正解＋11 干擾項）。記錄存在 toeicPart5V1（rec／saved／rot／stat／tests／reports），KEY 只讀寫 dark。
    選項：每次作答「正解＋從 11 個干擾項抽 3 個」共 4 個再洗牌（bag 輪替、至少 1 個 near、wordform 優先同字根、正解位置不與上次相同）。
-   音訊：audio/index.json 的 p5.complete 有此題 → 播 audio/p5/{id}.mp3；否則用瀏覽器 TTS（依 voice 選男女聲）。自成一體，不依賴 audio.js。
+   音訊：audio/index.json 的 p5.complete 有此題 → 播 exam/audio/p5/{id}.mp3；否則用瀏覽器 TTS（依 voice 選男女聲）。自成一體，不依賴 audio.js。
    練習：依難度／主題／考點隨機抽題，不計分；作答後立即看解析。測驗：隨機抽 TESTN 題，按選項立刻跳下一題，不顯示對錯，完成後一次檢討。
    無圖片：維護頁沒有缺圖檢查；矩陣＝難度 × 主題，達標＝每格 ≥ TARGET 題。 */
 const KEY = 'toeicCoachV2', PK = 'toeicPart5V1';
@@ -102,7 +102,7 @@ function stop() {
 function speakOnce(x, rate, tok, done) {
   let fin = false; const end = () => { if (fin) return; fin = true; if (tok === P.tok) done(); };
   if (AU.has(x.id)) {
-    const a = P.a; a.onended = end; a.onerror = end; a.src = 'audio/p5/' + x.id + '.mp3';
+    const a = P.a; a.onended = end; a.onerror = end; a.src = 'exam/audio/p5/' + x.id + '.mp3';
     try { a.defaultPlaybackRate = rate; a.playbackRate = rate; a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) {}
     try { const pr = a.play(); if (pr && pr.catch) pr.catch(end); } catch (e) { end(); }
     return;
@@ -537,9 +537,9 @@ function promptText(d, t, pts, n) {
 function buildOut(d, t, pts, n) {
   const ids = nextIds(d, t, n), text = promptText(d, t, pts, n);
   return [
-    { title: '題目編號', note: `這一批新題會依序使用這些 id（同一「主題＋難度」內最大編號 + 1）。音檔請存成 audio/p5/{id}.mp3，一題一檔。`, text: ids.join('\n') },
+    { title: '題目編號', note: `這一批新題會依序使用這些 id（同一「主題＋難度」內最大編號 + 1）。音檔請存成 exam/audio/p5/{id}.mp3，一題一檔。`, text: ids.join('\n') },
     { title: '給 AI 的「寫題目」指令', note: `直接貼給 AI（約 ${text.length.toLocaleString()} 字，已內含精簡規格與已用過的 tag／vocab／句子，不必附 part5.json）。AI 會給你一個 p5_ 開頭的 JSON 檔；若 AI 無法建檔，它會貼出 json 區塊，再自行存成同名檔案。`, text },
-    { title: '存檔與合併', note: `把 AI 給你的 p5_ 開頭檔案放到 json_merge.py 同一個資料夾，雙擊執行並選「Part 5 填空」合併。合併後重新整理本頁，題數就會更新；再到上方矩陣點該格，展開題目即可複製檔名與句子，音檔放 audio/p5/ 後執行 Scan總表與音檔.py。` }
+    { title: '存檔與合併', note: `把 AI 給你的 p5_ 開頭檔案放到 json_merge_合併JSON.py 同一個資料夾，雙擊執行並選「Part 5 填空」合併。合併後重新整理本頁，題數就會更新；再到上方矩陣點該格，展開題目即可複製檔名與句子，音檔放 exam/audio/p5/ 後執行 scan_audio_更新音檔索引.py。` }
   ];
 }
 function adminNewH() {
@@ -704,7 +704,7 @@ function pickJson(input) { const f = input.files[0]; if (!f) return; const r = n
 async function boot() {
   main.innerHTML = '<p class="text-sm text-slate-500 text-center py-16">載入中…</p>';
   await auLoad();
-  try { const res = await fetch('part5.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
+  try { const res = await fetch('exam/part5.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
   catch (e) {
     main.innerHTML = `<div class="${card} p-8 text-center"><h3 class="text-lg font-bold mb-2">請選取 part5.json</h3><p class="text-sm text-slate-500 mb-4">直接雙擊開啟時瀏覽器不允許自動讀取；上傳到 GitHub Pages 或用本機伺服器則會自動載入。</p><label class="${btn} inline-block ${pri}">選取 part5.json<input type="file" accept=".json,application/json" class="hidden" onchange="pickJson(this)"></label></div>`;
   }

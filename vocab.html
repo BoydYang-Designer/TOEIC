@@ -208,14 +208,14 @@ document.addEventListener('click', e => {
 });
 document.getElementById('q').addEventListener('input', e => { F.q = e.target.value; paint(); });
 
-/* 載入：優先讀 vocab_index.json（Scan總表與音檔.py 產生的小檔，只有已收錄的字）；沒有才退回讀整份 daily.json */
+/* 載入：優先讀 vocab_index.json（scan_audio_更新音檔索引.py 產生的小檔，只有已收錄的字）；沒有才退回讀整份 daily.json */
 const getJ = async u => { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 async function boot() {
   paint();
   const ix = IX = await getJ('vocab_index.json');
   if (ix && ix.tsl) {
     LEARNED = new Map(Object.entries(ix.tsl).map(([k, v]) => [k, { w: v[0], d: v[1], s: v[2] }]));
-    SRC = `已收錄資料：vocab_index.json（掃描於 ${new Date(ix.v * 1000).toLocaleString('zh-TW', { hour12: false })}）。新增單字後請重新執行 Scan總表與音檔.py 並上傳。`;
+    SRC = `已收錄資料：vocab_index.json（掃描於 ${new Date(ix.v * 1000).toLocaleString('zh-TW', { hour12: false })}）。新增單字後請重新執行 scan_audio_更新音檔索引.py 並上傳。`;
   } else {
     const j = await getJ('daily.json');
     if (j) {
@@ -225,7 +225,7 @@ async function boot() {
         (x.extra_vocab || []).forEach(e => { if (!e.type || e.type === 'word') { add(e.text, x.week, x.day); (e.forms || []).forEach(f => add(f.w, x.week, x.day)); } });
       });
       LEARNED = m;
-      SRC = '找不到 vocab_index.json，已改為即時讀取整份 daily.json（流量較大）。執行 Scan總表與音檔.py 產生 vocab_index.json 後會改讀小檔。';
+      SRC = '找不到 vocab_index.json，已改為即時讀取整份 daily.json（流量較大）。執行 scan_audio_更新音檔索引.py 產生 vocab_index.json 後會改讀小檔。';
     } else {
       SRC = '讀不到 vocab_index.json 與 daily.json（可能是直接雙擊開啟）。請從網站網址開啟；目前全部顯示為「還缺」。';
     }

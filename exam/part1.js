@@ -156,7 +156,7 @@ function playQ() {
   unlockTTS(); // 必須在點擊當下同步執行
   const tok = ++P.tok; P.playing = true;
   if (!x._legacy && auFull('p1', x.id)) { mp3Play(x, tok); paintAudio(); return; }
-  const src = x._legacy ? (x.audio || `audio/${x.id}.mp3`) : null; // pool 題目選項會隨機，不使用整題 mp3
+  const src = x._legacy ? (x.audio || `exam/audio/${x.id}.mp3`) : null; // pool 題目選項會隨機，不使用整題 mp3
   if (!src || P.bad[src]) { ttsPlay(x, tok); paintAudio(); return; }
   const au = new Audio(src); P.au = au; auApply(au); let fell = false;
   const fb = () => { if (fell || tok !== P.tok) return; fell = true; P.bad[src] = 1; P.au = null; ttsPlay(x, tok); };
@@ -382,7 +382,7 @@ function nextCode(d, t) {
 const tcol = n => n >= TARGET ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400' : n ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400';
 
 /* ---------- 資料健檢（auditAll）＋圖片檢查（checkImages）---------- */
-/* 規則來自 part1.json 的 _spec.rules.self_check 與 json_merge.py 的 validate()；只讀取、不修改資料。
+/* 規則來自 part1.json 的 _spec.rules.self_check 與 json_merge_合併JSON.py 的 validate()；只讀取、不修改資料。
    ✖ 錯誤＝會讓題目壞掉或被略過；⚠ 提醒＝不符規格但仍可作答；ℹ 備註＝題目自己寫的 issues。 */
 const ID_RE = /^d([1-7])-(\d{3})-([emh])$/, SUF = { e: 'easy', m: 'medium', h: 'hard' };
 const OLD_F = ['set', 'no', 'ans', 'statements', 'zh', 'why', 'traps', 'audio'];
@@ -512,7 +512,7 @@ const recheckImages = () => { checkImages(true); checkOrphans(true); render(); }
 function orphanH() {
   if (!ORPH.found.length) return '';
   return `<div class="${card} p-4 mb-4 !border-sky-300 dark:!border-sky-800"><p class="text-sm font-bold text-sky-700 dark:text-sky-300">🖼 有 ${ORPH.found.length} 張圖片還沒有題目</p>`
-    + `<p class="text-xs text-slate-500 mt-1">圖片已經放在 images 資料夾，但 part1.json 還沒有對應的題目，所以不會算進下面的格子。若已經請 AI 寫好文本，請把 AI 給你的 <b>檔名.json</b> 放到 json_merge.py 同一個資料夾合併，再重新整理本頁；還沒寫的，按下面的按鈕取得「寫文本」指令。</p>`
+    + `<p class="text-xs text-slate-500 mt-1">圖片已經放在 images 資料夾，但 part1.json 還沒有對應的題目，所以不會算進下面的格子。若已經請 AI 寫好文本，請把 AI 給你的 <b>檔名.json</b> 放到 json_merge_合併JSON.py 同一個資料夾合併，再重新整理本頁；還沒寫的，按下面的按鈕取得「寫文本」指令。</p>`
     + `<div class="flex flex-wrap gap-2 mt-2">${ORPH.found.map(id => `<button onclick="adminOrph('${id}')" class="${btn} ${line} !py-1 text-xs">${esc(id)} → 取得寫文本指令</button>`).join('')}</div></div>`;
 }
 const missImgs = () => DATA.filter(x => IMG.st[x.id] === 'missing');
@@ -691,7 +691,7 @@ function buildOut(d, t) {
     { title: '圖片檔名', note: '生好的圖片請存成這個檔名，放進 images 資料夾。每題一張獨立的圖，不與其他題目共用。', text: id + '.jpg' },
     { title: '出圖 prompt（直接貼給生圖 AI）', reroll: !!seed, note: `不用附 part1.json。${seed ? '情境：' + seed + '。不喜歡可按「換情境」。' : '（part1.json 沒有這個主題的 seeds，請自行指定情境。）'}${same.length ? '此格已有：' + same.join('；') + '。' : ''}生好圖後先檢查有沒有怪手指、文字或商標，再存成上面的檔名。`, text: ip },
     { title: '給 AI 的「寫文本」指令', note: lite ? `只要上傳圖片，再貼這段（約 ${text.length.toLocaleString()} 字，已內含精簡規格與已用過的 tag／vocab，不必附 part1.json）。AI 會依圖片實際內容寫出完整題目，並直接給你一個 ${id}.json 檔案（檔名已對應圖片）；若 AI 無法建檔，它會貼出 json 區塊，再自行存成 ${id}.json。圖片若不適合這個難度，它會回傳 skip（不會給檔案）。` : '（找不到 part1.json 的 _spec，所以這份指令不含規格，請把圖片與 part1.json 一起上傳給 AI。）AI 會依圖片實際內容寫出完整題目，並直接給你一個 ${id}.json 檔案（檔名已對應圖片）；若 AI 無法建檔，它會貼出 json 區塊，再自行存成 ${id}.json。圖片若不適合這個難度，它會回傳 skip（不會給檔案）。', text },
-    { title: '存檔與合併', note: `把 AI 給你的 ${id}.json 下載後（檔名不用改），放到 json_merge.py 同一個資料夾，雙擊執行並勾選合併。合併後重新整理本頁，題數就會更新。若 AI 回傳的是 skip，就不要合併。` }
+    { title: '存檔與合併', note: `把 AI 給你的 ${id}.json 下載後（檔名不用改），放到 json_merge_合併JSON.py 同一個資料夾，雙擊執行並勾選合併。合併後重新整理本頁，題數就會更新。若 AI 回傳的是 skip，就不要合併。` }
   ];
 }
 
@@ -857,7 +857,7 @@ function pickJson(input) { const f = input.files[0]; if (!f) return; const r = n
 async function boot() {
   await auLoad();
   try {
-    const res = await fetch('part1.json', { cache: 'no-store' });
+    const res = await fetch('exam/part1.json', { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     loadText(await res.text());
   } catch (e) {

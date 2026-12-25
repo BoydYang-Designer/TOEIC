@@ -4,7 +4,7 @@
   const KEY = 'toeicDeepV1';
   const TYPE = { grammar: '文法', usage: '意思／用法', compare: '單字比較', story: '印象短文' };
   const CHIPS = { grammar: ['這裡為什麼用這個介系詞？', '這個字在這句是什麼詞性？', '為什麼用 the／a？', '為什麼用這個時態？'], usage: ['這是什麼意思？', '這裡為什麼這樣用？', '幫我拆解這一句', '還有哪些常見用法？'], compare: ['什麼時候用哪一個？', '能不能互換？', '搭配差在哪？'] };
-  let sel = { text: '', ctx: '' }, draft = null, FILE = []; // FILE＝word_deep.json（json_merge.py 合併出來的回答）
+  let sel = { text: '', ctx: '' }, draft = null, FILE = []; // FILE＝word_deep.json（json_merge_合併JSON.py 合併出來的回答）
   async function pull() {
     try {
       const res = await fetch('word_deep.json', { cache: 'no-store' }); if (!res.ok) return;
@@ -121,11 +121,11 @@
   };
 
   /* 搭配字塊：刻意不用 <button> 也不把 onclick 寫成 vplay(…)，避免被全站「播放鈕」樣式（圓形圖示）與 pron.js（自動加 🎙）改掉外觀。
-     發音規則和詳解的「搭配片語」(_cp) 完全相同：共用單字庫 words/{slug}.mp3（詳解已經錄過的直接沿用）→ 沒有就機器發音；缺的由 auto-speech.py 補錄到同一個位置。 */
+     發音規則和詳解的「搭配片語」(_cp) 完全相同：共用單字庫 words/{slug}.mp3（詳解已經錄過的直接沿用）→ 沒有就機器發音；缺的由 auto_speech_產生語音mp3.py 補錄到同一個位置。 */
   const collChip = (en, zh) => `<span role="button" tabindex="0" onclick="dpSay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dpSay(this)}" data-w="${esc(en)}" aria-label="播放" class="dp-coll indent-0 inline-flex items-baseline gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 mr-2 mb-2 text-base leading-snug cursor-pointer hover:border-indigo-400"><span>${esc(en)}</span><span class="text-sm text-slate-500">${esc(zh)}</span></span>`;
   window.dpSay = el => { try { vplay('', 'deep', '_cp0', el.dataset.w); } catch (e) {} };
 
-  /* 🔧 音檔修復用：這個字的深入詳解會念到的每一項（規則與畫面上的 🔊、auto-speech.py 的 deep_jobs 一致）。
+  /* 🔧 音檔修復用：這個字的深入詳解會念到的每一項（規則與畫面上的 🔊、auto_speech_產生語音mp3.py 的 deep_jobs 一致）。
      回傳 { slots: 和 dnAuSlots 同格式, used: 全部深入詳解用到的句子檔名 } */
   const speakables = r => {
     const a = r.a || {}, out = [];
@@ -321,7 +321,7 @@
       <ul>${listHtml(shown, word)}</ul>${shown.length ? '' : '<p class="text-xs text-slate-500 mt-3">這一類還沒有內容。</p>'}
       <div class="dp-foot"><div class="flex flex-wrap gap-2">${add}${rewrite}${b('dpSuggest()', sugLabel(filter)) + b('dpSugHelp()', '❔ 建議範圍')}</div>
       <p class="text-xs text-slate-500 mt-2">在詳解裡圈選單字、片語或句子，再按底部的「＋ 文法／意思／用法／單字比較／印象短文」。</p>
-      <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}${L.some(r => r.a) ? b('dpDl()', '⬇ 下載目前深入詳解（JSON）') : ''}</div>${L.some(r => r.a) ? '<p class="text-xs text-slate-500 mt-2">下載的 JSON 已附上給 AI 的修改指示：把它和你的修改要求一起交給 AI，AI 回傳的 JSON 再用 json_merge.py 合併。</p>' : ''}</div></div></details>`;
+      <div class="flex flex-wrap gap-2 mt-3">${wait ? b('dpCopy()', `複製提示詞（${wait}）`, dnPri) : ''}${L.some(r => r.a) ? b('dpDl()', '⬇ 下載目前深入詳解（JSON）') : ''}</div>${L.some(r => r.a) ? '<p class="text-xs text-slate-500 mt-2">下載的 JSON 已附上給 AI 的修改指示：把它和你的修改要求一起交給 AI，AI 回傳的 JSON 再用 json_merge_合併JSON.py 合併。</p>' : ''}</div></div></details>`;
   }
 
   function mount() {
@@ -423,7 +423,7 @@
   window.dpDel = id => { if (confirm('刪除這一題？')) { save(load().filter(r => r.id !== id)); refresh(); } };
 
   /* ⬇ 下載目前深入詳解：把這個字頁面上「已經有回答」的每一題（含和別的字共用的）匯出成一個 JSON，檔案裡附給 AI 的修改指示。
-     格式沿用「整頁重寫」：每題一筆新 id＋replaces＝[舊 id]，old＝目前內容 → AI 照樣回 {"items":[…]}，json_merge.py 合併後新的取代舊的（舊的仍留在 word_deep.json），和 dpCopy 的流程一致。 */
+     格式沿用「整頁重寫」：每題一筆新 id＋replaces＝[舊 id]，old＝目前內容 → AI 照樣回 {"items":[…]}，json_merge_合併JSON.py 合併後新的取代舊的（舊的仍留在 word_deep.json），和 dpCopy 的流程一致。 */
   window.dpDl = () => {
     const D = data(); if (!D) return;
     const word = D.e.text, L = mine(word).filter(r => r.a);
@@ -488,10 +488,10 @@
       return `<tr style="${on ? 'background:rgba(251,191,36,.18)' : ''}"><td style="${td}white-space:nowrap;font-weight:600">${name}${on ? '<br><span style="font-size:0.6875rem;font-weight:400">目前頁籤</span>' : ''}</td><td style="${td}">${sugLabel(k)}</td><td style="${td}">${what}</td></tr>`;
     }).join('');
     const th = 'text-align:left;padding:4px;border-bottom:2px solid rgba(148,163,184,.6)';
-    modal('✨ 請 AI 建議：各頁籤的範圍', `<div style="max-height:60vh;overflow:auto"><table class="text-sm" style="width:100%;border-collapse:collapse"><thead><tr><th style="${th}">頁籤</th><th style="${th}">按鈕文字</th><th style="${th}">AI 會建議什麼</th></tr></thead><tbody>${rows}</tbody></table></div><p class="text-xs text-slate-500 mt-2">AI 會先列出建議；你回覆編號後，它才產生 JSON，再用 json_merge.py 合併。</p>`, 'dnClose()', '知道了');
+    modal('✨ 請 AI 建議：各頁籤的範圍', `<div style="max-height:60vh;overflow:auto"><table class="text-sm" style="width:100%;border-collapse:collapse"><thead><tr><th style="${th}">頁籤</th><th style="${th}">按鈕文字</th><th style="${th}">AI 會建議什麼</th></tr></thead><tbody>${rows}</tbody></table></div><p class="text-xs text-slate-500 mt-2">AI 會先列出建議；你回覆編號後，它才產生 JSON，再用 json_merge_合併JSON.py 合併。</p>`, 'dnClose()', '知道了');
   };
 
-  /* ✨ 請 AI 建議：範圍跟著目前的頁籤（全部＝四類都評估；單一頁籤＝只建議那一類）。AI 先列候選，我回覆編號後才產生 JSON（格式同 dpCopy，json_merge.py 照常合併）。 */
+  /* ✨ 請 AI 建議：範圍跟著目前的頁籤（全部＝四類都評估；單一頁籤＝只建議那一類）。AI 先列候選，我回覆編號後才產生 JSON（格式同 dpCopy，json_merge_合併JSON.py 照常合併）。 */
   window.dpSuggest = () => {
     const D = data(); if (!D) return;
     const word = D.e.text, score = (D.x && D.x.level && D.x.level.score) || 600;
@@ -543,6 +543,6 @@ ${RULES}
 id、word、type、words、quote、q 照抄下面的題目；用不到的回答欄位省略。
 
 ${JSON.stringify(list, null, 2)}`);
-    dnToast('已複製，AI 給的 JSON 用 json_merge.py 合併');
+    dnToast('已複製，AI 給的 JSON 用 json_merge_合併JSON.py 合併');
   };
 })();

@@ -5,7 +5,7 @@ from datetime import datetime
 # 要忽略的系統或套件資料夾（避免報告太長）
 IGNORE_DIRS = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', '.vscode', '.idea', 'dist', 'build'}
 # 要忽略的檔案（包含這支腳本自己和產出的報告）
-IGNORE_FILES = {'scan_project.py', 'project_summary.txt', '.DS_Store', 'Thumbs.db'}
+IGNORE_FILES = {'scan_project_專案檔案總覽.py', 'project_summary.txt', '.DS_Store', 'Thumbs.db'}
 # 會計算程式碼行數的純文字副檔名
 TEXT_EXTS = {'.py', '.js', '.html', '.css', '.json', '.md', '.txt', '.yml', '.yaml', '.xml', '.csv', '.bat', '.sh'}
 

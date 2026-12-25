@@ -1,6 +1,6 @@
 /* Part 7 閱讀理解（階段 1–3：練習、錯題本、模擬測驗、結果頁、提報、維護頁）。版型以 Part 1 為準（PART_UI_GUIDE.md），題組格式見 part7_設計指引.md。
    題庫 part7.json（一組＝1–3 份文件＋2–5 題）。記錄存在 toeicPart7V1（rec／saved／rot／stat／tests／reports），KEY 只讀寫 dark。
-   key＝「組id#n」。音訊：audio/index.json 的 p7.complete 含「{id}-d{k}」→ 播 audio/p7/{id}-d{k}.mp3，否則瀏覽器 TTS。自成一體，不依賴 audio.js。
+   key＝「組id#n」。音訊：audio/index.json 的 p7.complete 含「{id}-d{k}」→ 播 exam/audio/p7/{id}-d{k}.mp3，否則瀏覽器 TTS。自成一體，不依賴 audio.js。
    畫面：home／practice／book／run／result／test／reports／maint／maintCell／maintItem／maintNew。模擬測驗的作答資料先放在 run.ans，交卷時才一次寫進 rec／saved／stat／rot／tests。 */
 const KEY = 'toeicCoachV2', PK = 'toeicPart7V1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
@@ -70,7 +70,7 @@ function playDoc(id, k) {
   stop(); const tok = P.tok; P.cur = cur; paintAudio();
   const fin = () => { if (tok === P.tok) { P.cur = null; paintAudio(); } };
   if (AU.has(dkey(x, k))) {
-    const a = P.a; a.onended = fin; a.onerror = fin; a.src = 'audio/p7/' + dkey(x, k) + '.mp3';
+    const a = P.a; a.onended = fin; a.onerror = fin; a.src = 'exam/audio/p7/' + dkey(x, k) + '.mp3';
     try { a.defaultPlaybackRate = P.rate; a.playbackRate = P.rate; a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
     try { const pr = a.play(); if (pr && pr.catch) pr.catch(fin); } catch (e) { fin(); }
     return;
@@ -566,7 +566,7 @@ function maintNewH() {
   const n = nSets(d, t).length, ids = nextIds(d, t, A.nn), text = promptText(); A.out = [text];
   h += `<p class="text-sm mb-4">${esc(domLabel(d))} · ${TIER[t]}（${tScore(t)}）目前 <b>${n}</b> 組${n < TARGET ? `，未達目標 ${TARGET} 組` : '，已達標'}。這批新題組的 id：<b>${esc(ids.join('、'))}</b></p>`;
   h += `<div class="${card} p-4 mb-3"><div class="flex items-center justify-between gap-2 mb-1"><p class="font-bold text-sm">1. 給 AI 的「寫題目」指令</p><button id="cp0" onclick="copyOut(0)" class="${btn} ${line} !py-1 text-xs shrink-0">複製</button></div><p class="text-xs text-slate-500 mb-2">約 ${text.length.toLocaleString()} 字，已內含精簡規格與已用過的 vocab／tag／文件標頭，不必另外附 part7.json。AI 會直接給你一個 p7_${esc(ids[0])}_x${A.nn}.json 檔案（單一 JSON 陣列）；若 AI 無法建檔，它會貼出 json 區塊，再自行存成這個檔名。寫不出該規格時它會回傳 skip（不要合併）。</p><pre class="text-xs whitespace-pre-wrap break-words rounded-lg bg-slate-100 dark:bg-slate-800 p-3 max-h-72 overflow-auto">${esc(text)}</pre></div>`;
-  h += `<div class="${card} p-4 mb-3"><p class="font-bold text-sm mb-1">2. 存檔與合併</p><p class="text-xs text-slate-500">把 AI 給你的 p7_${esc(ids[0])}_x${A.nn}.json 下載後，合併進 part7.json 的 items（你平常合併題庫的方式，例如 json_merge.py 能選 part7.json 就直接用）；合併後重新整理本頁，組數就會更新。若 AI 回傳的是 skip，就不要合併。有朗讀的文件錄好後，依本格「複製缺的音檔清單」的檔名放進 audio/p7/，再重新執行 Scan總表與音檔.py。</p></div>`;
+  h += `<div class="${card} p-4 mb-3"><p class="font-bold text-sm mb-1">2. 存檔與合併</p><p class="text-xs text-slate-500">把 AI 給你的 p7_${esc(ids[0])}_x${A.nn}.json 下載後，合併進 part7.json 的 items（你平常合併題庫的方式，例如 json_merge_合併JSON.py 能選 part7.json 就直接用）；合併後重新整理本頁，組數就會更新。若 AI 回傳的是 skip，就不要合併。有朗讀的文件錄好後，依本格「複製缺的音檔清單」的檔名放進 exam/audio/p7/，再重新執行 scan_audio_更新音檔索引.py。</p></div>`;
   return h;
 }
 function copyOut(i) {
@@ -589,7 +589,7 @@ function pickJson(input) { const f = input.files[0]; if (!f) return; const r = n
 async function boot() {
   main.innerHTML = '<p class="text-sm text-slate-500 text-center py-16">載入中…</p>';
   await auLoad();
-  try { const res = await fetch('part7.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
+  try { const res = await fetch('exam/part7.json', { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status); loadText(await res.text()); }
   catch (e) {
     main.innerHTML = `<div class="${card} p-8 text-center"><h3 class="text-lg font-bold mb-2">請選取 part7.json</h3><p class="text-sm text-slate-500 mb-4">直接雙擊開啟時瀏覽器不允許自動讀取；上傳到 GitHub Pages 或用本機伺服器則會自動載入。</p><label class="${btn} inline-block ${pri}">選取 part7.json<input type="file" accept=".json,application/json" class="hidden" onchange="pickJson(this)"></label></div>`;
   }

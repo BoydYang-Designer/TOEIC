@@ -14,7 +14,7 @@ const DAI_FILES = [
   [DAI_ART, '只有「目前這一篇」的資料（含 _spec 規格），檔名會是這篇的編號，例如 w1d1.json。改這篇的詳解、翻譯、題目時給這個就夠，比整份 daily.json 小很多。'],
   ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁；文章頁「📄 本篇文章／🔗 詳解延伸」的入庫分類在 dyLibItems）。改頁面流程或資料結構時給。很大。'],
   ['notes.js', '回報、入庫、選字面板（圈選後跳出的入庫列 dnBar）、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
-  ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps.py 一致）。'],
+  ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps_文章對時.py 一致）。'],
   ['audio.js', '音檔載入與 auCopy 複製（audio/index.json）。'],
   ['speak.js', '語音練習（一句一句）。'],
   ['speechmatch.js', '語音辨識結果與目標句的比對（依檔名推測，用途請自行確認）。'],
@@ -32,9 +32,9 @@ const DAI_FILES = [
   ['daily.html', 'Daily 頁的外殼（載入哪些腳本、各檔的版本參數 ?v=）。'],
   ['cloud-sync.js', '雲端同步：localStorage 鍵名以 toeic 開頭的資料會自動同步。'],
   ['tw-check.js', '（依檔名推測，用途請自行確認）。'],
-  ['daily-auto-speech.py', '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音）。'],
-  ['Scan總表與音檔.py', '掃描音檔與詳解狀態，產生 audio/index.json、vocab_index.json（index.html 總覽頁的資料來源）。若網頁讀不到，請從電腦資料夾自己給。'],
-  ['json_merge.py', '合併補丁進 daily.json 的程式與驗證規則（含「綜合測驗題」合併 quiz_items.json：cov 考點驗證、retired 淘汰題、字庫 w0d1）。若網頁讀不到，請從電腦資料夾自己給。'],
+  ['auto_speech_產生語音mp3.py', '產生詳解／例句 mp3 的程式（檔名規則、哪些項目要錄音）。'],
+  ['scan_audio_更新音檔索引.py', '掃描音檔與詳解狀態，產生 audio/index.json、vocab_index.json（index.html 總覽頁的資料來源）。若網頁讀不到，請從電腦資料夾自己給。'],
+  ['json_merge_合併JSON.py', '合併補丁進 daily.json 的程式與驗證規則（含「綜合測驗題」合併 quiz_items.json：cov 考點驗證、retired 淘汰題、字庫 w0d1）。若網頁讀不到，請從電腦資料夾自己給。'],
   ['quiz_items.json', 'AI 題庫（AI 補寫的選擇題；欄位含 cov 考點、retired 淘汰標記；這裡的題一律是 AI 題）。改 AI 題或更新題庫時給；題目會越來越多，檔案會變大。'],
   ['word_deep.json', '深入詳解資料（文法、用法、比較、短文，和它自己附的練習題）。出題或更新 AI 題庫時，AI 要對照它。'],
   ['daily.json', '完整題庫（含 _spec 規格、所有文章與詳解）。非常大，只在需要整份資料時才給。']
@@ -43,11 +43,11 @@ const DAI_FILES = [
 const DAI_SETS = [
   ['改文章頁畫面', ['daily.js', 'notes.js', 'style.css', 'daily.html']],
   ['改語音／發音', ['speak.js', 'pron.js', 'speechmatch.js', 'homophones.js', 'audio.js', 'timing.js']],
-  ['改詳解／入庫', ['notes.js', 'newwords.js', 'daily.js', 'style.css', 'groups.js', 'deep.js', 'json_merge.py']],
-  ['改這篇的資料', [DAI_ART, 'notes.js', 'json_merge.py']],
-  ['改綜合測驗', ['quiz.js', 'quizart.js', 'daily.js', 'notes.js', 'deep.js', 'json_merge.py']],
-  ['改 AI 題庫／考點', [DAI_ART, 'quiz.js', 'deep.js', 'notes.js', 'json_merge.py', 'quiz_items.json', 'word_deep.json']],
-  ['改音檔／合併', ['daily-auto-speech.py', 'Scan總表與音檔.py', 'json_merge.py', 'audio.js']]
+  ['改詳解／入庫', ['notes.js', 'newwords.js', 'daily.js', 'style.css', 'groups.js', 'deep.js', 'json_merge_合併JSON.py']],
+  ['改這篇的資料', [DAI_ART, 'notes.js', 'json_merge_合併JSON.py']],
+  ['改綜合測驗', ['quiz.js', 'quizart.js', 'daily.js', 'notes.js', 'deep.js', 'json_merge_合併JSON.py']],
+  ['改 AI 題庫／考點', [DAI_ART, 'quiz.js', 'deep.js', 'notes.js', 'json_merge_合併JSON.py', 'quiz_items.json', 'word_deep.json']],
+  ['改音檔／合併', ['auto_speech_產生語音mp3.py', 'scan_audio_更新音檔索引.py', 'json_merge_合併JSON.py', 'audio.js']]
 ];
 const DAI_BIG = { 'daily.json': 1, [DAI_ART]: 1 }; // 不預先讀取（太大），按下載時才讀
 const daiKB = n => n >= 1024 * 1024 ? (n / 1048576).toFixed(1) + ' MB' : n >= 10240 ? Math.round(n / 1024) + ' KB' : (n / 1024).toFixed(1) + ' KB';
@@ -158,7 +158,7 @@ function daiMaintHtml(x) {
       <p class="text-sm font-semibold">補評單字等級（CEFR）</p>
       <p class="text-xs text-slate-500 leading-relaxed mt-1">${done ? '這篇所有詞條與延伸字都已經有自己的 CEFR，不需要更新。' : `請 AI 依每個字「本身」的實際難度標 CEFR（不是文章的程度）。共 ${td.length} 個詞條要處理，分成 ${nb} 批（每批約 ${DN_LV_SIZE} 個詞條）；依序按下面的按鈕複製、貼給 AI。`}</p>
       <div class="mt-2 flex flex-wrap items-center gap-2">${done ? '' : Array.from({ length: nb }, (_, i) => `<button onclick="daiLvCopy(${i})" class="${i === 0 ? btn + ' ' + dnPri + ' !py-1.5 text-xs' : dnSm}">${nb > 1 ? `複製第 ${i + 1}／${nb} 批` : '複製提示詞'}</button>`).join('')}</div>
-      <p class="text-[0.6875rem] text-slate-400 mt-2 leading-relaxed"><b>流程：</b>① 複製一批提示詞貼給 AI → ② AI 回傳 <code>w${x.week}d${x.day}_extra.json</code>（只含 cefr 與 level_set）→ ③ 放進 json_merge.py 所在資料夾，選「每日文章」合併（確認視窗會列出每個字的等級變動）→ ④ 重新整理網頁。<b>分批時請一批合併完，再貼下一批</b>（每批的檔名相同）。合併後這裡的數字會減少，詳解頁每個字旁邊會出現自己的 CEFR 小標籤。</p>
+      <p class="text-[0.6875rem] text-slate-400 mt-2 leading-relaxed"><b>流程：</b>① 複製一批提示詞貼給 AI → ② AI 回傳 <code>w${x.week}d${x.day}_extra.json</code>（只含 cefr 與 level_set）→ ③ 放進 json_merge_合併JSON.py 所在資料夾，選「每日文章」合併（確認視窗會列出每個字的等級變動）→ ④ 重新整理網頁。<b>分批時請一批合併完，再貼下一批</b>（每批的檔名相同）。合併後這裡的數字會減少，詳解頁每個字旁邊會出現自己的 CEFR 小標籤。</p>
     </div>`;
 }
 function daiTab(k) { DAI.tab = k; daiRepaint(); }

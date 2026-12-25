@@ -1,5 +1,5 @@
 /* timing.js — Daily 的 timing 檢查（daily.html、speak.js、index.html 共用）
-   切句規則與 daily_timestamps.py 的 split_sentences() 完全一致：
+   切句規則與 daily_timestamps_文章對時.py 的 split_sentences() 完全一致：
    腳本怎麼切、timing 就該長怎樣；文稿被改過或 timing 是舊的，這裡就會判成「異常」。 */
 const TM_LABEL = { ok: '完成', partial: '部分', bad: '異常', none: '未做' };
 const TM_COLOR = {

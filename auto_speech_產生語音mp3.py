@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾選要補錄的項目，產生缺少的 mp3
+auto_speech_產生語音mp3.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾選要補錄的項目，產生缺少的 mp3
 
 用法：把這支檔案放在「有 part1.json…part7.json、daily.json 的資料夾」（或 audio 資料夾裡），直接雙擊執行。
   ・雙擊：直接進 Daily；要做 Part 1～7 按「切換題庫」（沒有 daily.json 時才先跳出選擇視窗）
-  ・指定題庫：python auto-speech.py part3        （也可寫 3、p3、photo、daily）
-  ・json_merge.py 合併完成後，會自動用這個方式啟動對應的題庫
+  ・指定題庫：python auto_speech_產生語音mp3.py part3        （也可寫 3、p3、photo、daily）
+  ・json_merge_合併JSON.py 合併完成後，會自動用這個方式啟動對應的題庫
 
   1. 讀題庫 json，檢查 audio/ 底下對應的 mp3 是否存在（存在且大於 1000 bytes 才算有）
   2. 視窗列出有缺的項目，勾選這次要做的（可一次勾前 N 題、依前綴勾 d1 / d2-001、依難度勾 -e / -m / -h）
   3. 按「開始產生」，用 Azure Speech（REST + SSML）錄製並存到正確位置
-  4. 做完清單會自動更新，下次再勾下一批；全部做完可執行 Scan總表與音檔.py 更新 index.json
+  4. 做完清單會自動更新，下次再勾下一批；全部做完可執行 scan_audio_更新音檔索引.py 更新 index.json
 
-各題庫的檔名規則（必須和網頁與 Scan總表與音檔.py 一致，所以只在 CFG／各 plan_* 函式裡維護一份）：
-  part1  audio/p1/{id}-sNN.mp3（pool 順序）＋ audio/A.mp3…E.mp3
-  part2  audio/p2/{id}-q.mp3、{id}-sNN.mp3 ＋ audio/A.mp3…E.mp3
-  part3  audio/p3/{id}-sNN.mp3（每句對話一檔）
-  part4  audio/p4/{id}.mp3（整段獨白一檔）
-  part5  audio/p5/{id}.mp3（朗讀答案填入的完整句）
-  part6  audio/p6/{id}.mp3（朗讀答案填入的整篇）
-  part7  audio/p7/{id}-d{k}.mp3（每份需朗讀的文件一檔）
+各題庫的檔名規則（必須和網頁與 scan_audio_更新音檔索引.py 一致，所以只在 CFG／各 plan_* 函式裡維護一份）：
+  part1  exam/audio/p1/{id}-sNN.mp3（pool 順序）＋ exam/audio/A.mp3…E.mp3
+  part2  exam/audio/p2/{id}-q.mp3、{id}-sNN.mp3 ＋ exam/audio/A.mp3…E.mp3
+  part3  exam/audio/p3/{id}-sNN.mp3（每句對話一檔）
+  part4  exam/audio/p4/{id}.mp3（整段獨白一檔）
+  part5  exam/audio/p5/{id}.mp3（朗讀答案填入的完整句）
+  part6  exam/audio/p6/{id}.mp3（朗讀答案填入的整篇）
+  part7  exam/audio/p7/{id}-d{k}.mp3（每份需朗讀的文件一檔）
   daily  audio/daily/w1d1.mp3 ＋ audio/daily/vocab/（詳解項目；做完會重建 vocab/index.json）
          詳解項目的檔名（不含文章 id，詳解搬到別篇或文章被刪都不會變孤兒；舊的 {文章id}-… 檔名請先用 migrate_vocab_names.py 轉換）：
           ‧ 跟著單字：{單字slug}{後綴}.mp3；‧ 跟著句子內容：入庫的整句與「所在句」＝{句子slug}.mp3（無後綴，同一句只錄一次）
@@ -46,8 +46,8 @@ auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾�
 引擎切換：預設用 DEFAULT_ENGINE；命令列加 --azure／--edge／--kokoro 可臨時改；視窗模式的「引擎」下拉選單也能切換。
   azure＝Azure Speech（動用 $200 點數）；edge-tts＝微軟 Edge 免費語音（2026-10-10 起因微軟改版常回 403，修好前請用 azure）；
   kokoro＝本機離線免費語音（Kokoro-82M，不用網路、不用金鑰、沒有額度；音質接近 HD，但沒有澳式口音，澳式聲音改用英式聲音代替）。
-  Kokoro 試用：python auto-speech.py --check-kokoro   （安裝套件並把每個聲音念一句，存到 kokoro-test/ 試聽，不會動到正式音檔）
-  Kokoro 套用：python auto-speech.py part3 --kokoro　或　在視窗的「引擎」下拉選單選 Kokoro（只補缺檔；要把舊檔換成 Kokoro 才加 --redo）
+  Kokoro 試用：python auto_speech_產生語音mp3.py --check-kokoro   （安裝套件並把每個聲音念一句，存到 kokoro-test/ 試聽，不會動到正式音檔）
+  Kokoro 套用：python auto_speech_產生語音mp3.py part3 --kokoro　或　在視窗的「引擎」下拉選單選 Kokoro（只補缺檔；要把舊檔換成 Kokoro 才加 --redo）
   Kokoro 選聲音：視窗模式切到 Kokoro 後會出現「🎙 Kokoro 聲音：試聽／選擇／輪流…」按鈕——可逐一試聽 28 個英文聲音，
     勾「輪流」讓多個聲音交錯使用（女聲、男聲各自輪流），字母 A～E 和 Daily 詳解單字各自單選一個；選擇存在 kokoro-voices.json，
     文字模式也會沿用。（設定區的 KOKORO_VOICE_MAP 只是「還沒選過」時的預設對應。）
@@ -55,15 +55,15 @@ auto-speech.py  ——  補錄音檔（Part 1～Part 7、Daily 共用）：勾�
 
 Azure 設定：金鑰與區域只從 Windows 環境變數讀取（絕不寫進程式或專案資料夾）：
   setx SPEECH_KEY "你的金鑰"      setx SPEECH_REGION "eastasia"（小寫、無空格），設定後重開終端機／重新登入
-  python auto-speech.py --check-azure   檢查金鑰、區域，並逐一測試每個聲音的 高→低 各級是否可用（只合成幾個字元），告訴你實際會用到哪一級
+  python auto_speech_產生語音mp3.py --check-azure   檢查金鑰、區域，並逐一測試每個聲音的 高→低 各級是否可用（只合成幾個字元），告訴你實際會用到哪一級
 
 參數：--cli 強制使用文字模式（沒有 tkinter 時會自動使用）；--dry 只列清單不產生；--manifest 只重建 daily 的 vocab/index.json；
   --clean-orphans（舊名 --clean-deep）把 vocab/ 裡現在沒有任何詳解用到的孤兒 mp3 移到 audio-backup/orphans/（視窗按鈕「清理孤兒音檔」）。
 
 文字紀錄：voices-log.json 也記每個 mp3 念的文字與檔案大小。文稿改過的檔會自動列入補錄清單（↻）；手動覆蓋的檔下次執行時自動更新紀錄。
-  舊檔沒有文字紀錄：確定現有 mp3 都正確時執行一次 python auto-speech.py daily --stamp --dry 建立基準（要在下一次 json_merge.py 之前）。
+  舊檔沒有文字紀錄：確定現有 mp3 都正確時執行一次 python auto_speech_產生語音mp3.py daily --stamp --dry 建立基準（要在下一次 json_merge_合併JSON.py 之前）。
 標記重錄：網頁詳解圈選後按「🚩 標記」，再到「🔧 音檔修復」下載 audio-redo.json 放到 daily.json 旁邊；
-  視窗按「🚩 重錄已標記」，或執行 python auto-speech.py --marked。
+  視窗按「🚩 重錄已標記」，或執行 python auto_speech_產生語音mp3.py --marked。
 版本紀錄：每個產生成功的 mp3 會記到 voices-log.json（放在題庫 json 同一層：聲音、語速、引擎、日期）。
   --redo      除了缺檔，也把「紀錄的聲音／語速和目前設定不同」的檔列入重錄
   --redo-all  再加上「沒有紀錄的舊檔」（這支程式加入紀錄功能之前做的檔）
@@ -290,7 +290,8 @@ def swap_voice(job):
 
 def rel_key(path):
     try:
-        return Path(path).relative_to(STATE["root"]).as_posix()
+        k = Path(path).relative_to(STATE["root"]).as_posix()
+        return k[5:] if k.startswith("exam/audio/") else k   # 紀錄鍵維持舊格式（不含 exam/），搬進 exam/ 後舊紀錄仍對得上
     except (ValueError, TypeError):
         return Path(path).as_posix()
 
@@ -457,8 +458,20 @@ def select_by_words(groups, text):
     return sorted(chosen)
 
 
+def bank_path(root, fname) -> Path:
+    """題庫位置：先找根目錄，沒有再找 exam/（多益考題區 part1～7.json 收在那裡）。"""
+    p, q = Path(root) / fname, Path(root) / "exam" / fname
+    return q if not p.exists() and q.exists() else p
+
+
+def part_audio(root) -> Path:
+    """Part 1～7 與字母 A～E 的音檔資料夾：exam/audio；還沒搬時沿用 audio。"""
+    p = Path(root) / "exam" / "audio"
+    return p if p.is_dir() else Path(root) / "audio"
+
+
 def load_items(root: Path, fname):
-    data = json.loads((root / fname).read_text(encoding="utf-8-sig"))
+    data = json.loads(bank_path(root, fname).read_text(encoding="utf-8-sig"))
     return data["items"] if isinstance(data, dict) else data
 
 
@@ -493,7 +506,7 @@ def plan_part1(root: Path):
     C = CFG["part1"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if it.get("skip") or not it.get("pool"):
@@ -528,7 +541,7 @@ def plan_part2(root: Path):
     C = CFG["part2"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if it.get("skip") or not it.get("pool") or not (it.get("q") or {}).get("t"):
@@ -574,7 +587,7 @@ def plan_part3(root: Path):
     C = CFG["part3"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if not isinstance(it, dict) or it.get("skip") or not it.get("id") or not it.get("dialogue"):
@@ -607,7 +620,7 @@ def plan_part4(root: Path):
     C = CFG["part4"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if (not isinstance(it, dict) or it.get("skip") or not it.get("id")
@@ -641,7 +654,7 @@ def plan_part5(root: Path):
     BLANK = C["blank"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if (not isinstance(it, dict) or it.get("skip") or not it.get("id")
@@ -676,7 +689,7 @@ def plan_part6(root: Path):
     C = CFG["part6"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if not isinstance(it, dict) or it.get("skip") or not it.get("id") or not isinstance(it.get("body"), list) or not it["body"]:
@@ -738,7 +751,7 @@ def plan_part7(root: Path):
     C = CFG["part7"]
     begin(root)
     items = load_items(root, C["file"])
-    audio = root / "audio"
+    audio = part_audio(root)
     groups = []
     for it in items:
         if not isinstance(it, dict) or it.get("skip") or not it.get("id") or not isinstance(it.get("docs"), list):
@@ -1409,8 +1422,8 @@ class Spec:
         if self.daily:
             return f"專案：{root}　　文章：{root / 'audio' / 'daily'}　　詳解：{root / VOCAB_SUB}"
         if self.letters:
-            return f"專案：{root}　　句子存放：{root / 'audio' / self.sub}　　字母存放：{root / 'audio'}"
-        return f"專案：{root}　　句子存放：{root / 'audio' / self.sub}"
+            return f"專案：{root}　　句子存放：{part_audio(root) / self.sub}　　字母存放：{part_audio(root)}"
+        return f"專案：{root}　　句子存放：{part_audio(root) / self.sub}"
 
 
 SPECS = {
@@ -1444,15 +1457,15 @@ def resolve_part(name):
 
 
 def build_plan(part, root: Path):
-    """給 json_merge.py 的手動錄製清單使用：part 可以是 part1…part7、daily（photo 也行）。"""
-    sync_voices(Path(root))   # 被 json_merge.py 匯入使用時，也要套用 Kokoro 的聲音選擇
+    """給 json_merge_合併JSON.py 的手動錄製清單使用：part 可以是 part1…part7、daily（photo 也行）。"""
+    sync_voices(Path(root))   # 被 json_merge_合併JSON.py 匯入使用時，也要套用 Kokoro 的聲音選擇
     return SPECS[resolve_part(part)].plan(Path(root))
 
 
 def find_root(spec=None):
     files = [spec.file] if spec else [s.file for s in SPECS.values()]
     for d in (HERE, HERE.parent, Path.cwd()):
-        if any((d / f).exists() for f in files):
+        if any(bank_path(d, f).exists() for f in files):
             return d
     return None
 
@@ -1599,7 +1612,7 @@ def ensure_kokoro(log):
         log("    winget install Python.Python.3.12")
         log("    py -3.12 -m venv kokoro-env")
         log("    kokoro-env\\Scripts\\python -m pip install \"kokoro>=0.9.4\" soundfile \"misaki[en]\" lameenc")
-        log("    kokoro-env\\Scripts\\python auto-speech.py --kokoro")
+        log("    kokoro-env\\Scripts\\python auto_speech_產生語音mp3.py --kokoro")
         return False
     if not have_kokoro():
         log("正在安裝 Kokoro（含 PyTorch，第一次要下載較久，請耐心等）…")
@@ -1994,7 +2007,7 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
             return
         if not have_kokoro():
             messagebox.showerror("沒有安裝 Kokoro", "目前這個 Python 沒有安裝 Kokoro，無法試聽。\n"
-                                 "請改用 Kokoro 專用環境的 python 啟動本程式（例如 D:\\kokoro-env\\Scripts\\python auto-speech.py --kokoro）。",
+                                 "請改用 Kokoro 專用環境的 python 啟動本程式（例如 D:\\kokoro-env\\Scripts\\python auto_speech_產生語音mp3.py --kokoro）。",
                                  parent=dlg)
             return
         busy["v"] = True
@@ -2487,12 +2500,12 @@ def check_azure():
 
 
 def run_scan(root: Path, log):
-    scan = root / "Scan總表與音檔.py"
+    scan = root / "scan_audio_更新音檔索引.py"
     if not scan.exists():
-        log("（找不到 Scan總表與音檔.py，請自行更新 index.json）")
+        log("（找不到 scan_audio_更新音檔索引.py，請自行更新 index.json）")
         return
     r = subprocess.run([sys.executable, str(scan)], cwd=str(scan.parent), capture_output=True, text=True, input="\n")
-    log((r.stdout or "") + (r.stderr or "") or "Scan總表與音檔.py 已執行。")
+    log((r.stdout or "") + (r.stderr or "") or "scan_audio_更新音檔索引.py 已執行。")
 
 
 # ------------------------------- 視窗模式 -------------------------------
@@ -2627,7 +2640,7 @@ def run_gui(root: Path, spec: Spec):
             for j in g["jobs"]:
                 detail.insert("end", f" {'↻' if j.get('redo') else ' '}{j['name']:<34} {j['text'][:70].replace(chr(10), ' ')}\n")
             return
-        folder = (root / "audio") if g["key"] == "letters" else (root / "audio" / spec.sub)
+        folder = part_audio(root) if g["key"] == "letters" else (part_audio(root) / spec.sub)
         detail.insert("end", f"{g['key']}　聲音 {g['voice']}　存到 {folder}\n")
         for j in g["jobs"]:
             body = f"{j['sp']}: {j['text']}" if (spec.detail_sp and "sp" in j) else j["text"]
@@ -2762,9 +2775,9 @@ def run_gui(root: Path, spec: Spec):
         if spec.daily:
             write_manifest(root, log)
         reload_plan()
-        if ok and (root / "Scan總表與音檔.py").exists():
-            tip = ("要順便執行 Scan總表與音檔.py 更新 audio/index.json 嗎？\n（文章整篇 mp3 有新增時才需要；網頁之後按 Ctrl+F5 重新整理）"
-                   if spec.daily else "要順便執行 Scan總表與音檔.py 更新 index.json 嗎？\n（網頁之後按 Ctrl+F5 重新整理）")
+        if ok and (root / "scan_audio_更新音檔索引.py").exists():
+            tip = ("要順便執行 scan_audio_更新音檔索引.py 更新 audio/index.json 嗎？\n（文章整篇 mp3 有新增時才需要；網頁之後按 Ctrl+F5 重新整理）"
+                   if spec.daily else "要順便執行 scan_audio_更新音檔索引.py 更新 index.json 嗎？\n（網頁之後按 Ctrl+F5 重新整理）")
             if messagebox.askyesno("更新 index.json", tip):
                 run_scan(root, log)
 
@@ -2800,7 +2813,7 @@ def run_gui(root: Path, spec: Spec):
     ttk.Button(act, text="重新掃描", command=lambda: None if S["running"] else reload_plan()).pack(side="left")
     switch_btn = ttk.Button(act, text="切換題庫", command=go_switch)
     switch_btn.pack(side="left", padx=6)
-    ttk.Button(act, text="執行 Scan總表與音檔.py", command=lambda: run_scan(root, log)).pack(side="right")
+    ttk.Button(act, text="執行 scan_audio_更新音檔索引.py", command=lambda: run_scan(root, log)).pack(side="right")
     if spec.daily:
         ttk.Button(act, text="重建 vocab/index.json", command=lambda: write_manifest(root, log)).pack(side="right", padx=4)
         ttk.Button(act, text="清理孤兒音檔", command=lambda: log("執行中，請等這一輪做完再清理。") if S["running"] else clean_orphans(root, lambda m: messagebox.askyesno("清理孤兒音檔", m), log)).pack(side="right", padx=4)
@@ -2886,7 +2899,7 @@ def run_gui(root: Path, spec: Spec):
 
 def part_status(root: Path, spec: Spec):
     """題庫選擇用：回傳 (可用?, 說明文字)。"""
-    if not (root / spec.file).exists():
+    if not bank_path(root, spec.file).exists():
         return False, f"（找不到 {spec.file}）"
     try:
         n = sum(len(g["jobs"]) for g in spec.plan(root))
@@ -2973,9 +2986,9 @@ def run_cli(root: Path, spec: Spec, dry: bool):
     if spec.daily:
         print(f"文章存放   : {root / 'audio' / 'daily'}\n詳解存放   : {root / VOCAB_SUB}\n缺 {total} 個檔")
     else:
-        print(f"句子存放   : {root / 'audio' / spec.sub}")
+        print(f"句子存放   : {part_audio(root) / spec.sub}")
         if spec.letters:
-            print(f"字母存放   : {root / 'audio'}")
+            print(f"字母存放   : {part_audio(root)}")
         print(f"語速 {spec.cfg['rate']}　缺 {total} 個檔")
     if ENGINE == "azure":
         print(f"字元估算   : 全部缺的檔共約 {all_chars:,} 字元（約 US${all_cost:.3f}，HD 聲音以 US${PRICE_HD_USD_PER_M_CHARS:.0f}/百萬字元估算，僅供參考）")
@@ -3017,8 +3030,8 @@ def run_cli(root: Path, spec: Spec, dry: bool):
     print(f"\n完成：成功 {ok}，失敗 {bad}。")
     if spec.daily:
         write_manifest(root)
-    if ok and (root / "Scan總表與音檔.py").exists():
-        tip = "要順便執行 Scan總表與音檔.py 更新 audio/index.json 嗎？(Y/n) " if spec.daily else "要順便執行 Scan總表與音檔.py 更新 index.json 嗎？(Y/n) "
+    if ok and (root / "scan_audio_更新音檔索引.py").exists():
+        tip = "要順便執行 scan_audio_更新音檔索引.py 更新 audio/index.json 嗎？(Y/n) " if spec.daily else "要順便執行 scan_audio_更新音檔索引.py 更新 index.json 嗎？(Y/n) "
         if input(tip).strip().lower() not in ("n", "no"):
             run_scan(root, print)
     print("網頁請按 Ctrl+F5 重新整理。再次執行本程式可以做下一批。")
@@ -3072,7 +3085,7 @@ def main():
     if pos:
         key = resolve_part(pos[0])
         if not key:
-            print("用法：python auto-speech.py [part1|part2|part3|part4|part5|part6|part7|daily] [--cli] [--dry] [--manifest] [--azure|--edge|--kokoro]")
+            print("用法：python auto_speech_產生語音mp3.py [part1|part2|part3|part4|part5|part6|part7|daily] [--cli] [--dry] [--manifest] [--azure|--edge|--kokoro]")
             return
         spec = SPECS[key]
     elif "--manifest" in flags or "--clean-orphans" in flags or "--clean-deep" in flags:

@@ -5,5 +5,5 @@ if not exist "D:\kokoro-env\Scripts\python.exe" (
   pause
   exit /b 1
 )
-"D:\kokoro-env\Scripts\python.exe" auto-speech.py --kokoro
+for %%F in (auto_speech_*.py) do "D:\kokoro-env\Scripts\python.exe" "%%F" --kokoro
 if errorlevel 1 pause
