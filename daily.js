@@ -596,15 +596,50 @@ function topicSections() { // 題材模式：每個 D 的小主題清單（✔ �
       }).join('') + '</ul></section>';
   }).join('') + '</div>';
 }
+/* ===== 每篇文章的三種學習進度（文章總表用；只讀現有紀錄，不寫入，也不改紀錄格式） =====
+   🎧 文章語音：S.spk[文章]，句子達標數／總句數；達標標準與 speak.js 的 skDone 相同（每句都 ≥80，或整篇 ≥80）
+   📝 測驗：隨堂測驗（S.ans）與最近一次綜合測驗的單字測驗（quiz.js 的 qzLast），取較高的
+   🔤 單字語音：核心單字的「詳解語音總分」（pron.js 的 prDetailPct，和單字卡右上角的數字相同）達門檻的字數／核心單字數
+   三項都達標＝已完成；都沒有紀錄＝未開始；其他＝學習中。要調整標準改 PG_QUIZ、PG_WORD、PG_WORDS 就好 */
+const PG_QUIZ = 80;   // 測驗達標（%）
+const PG_WORD = 60;   // 單字詳解語音總分達標（%），與「單字練習」今日推薦的預設門檻相同
+const PG_WORDS = 0.8; // 核心單字要有幾成達標
+function pgOf(x) {
+  const id = idOf(x), r = (S.spk || {})[id] || {}, wk = r.wk || {}, sc = r.s || {};
+  const sn = skBuild(x).length, sok = Math.min(sn, Object.keys(sc).filter(k => sc[k] >= SK_PASS && !wk[k]).length);
+  const voice = { n: sn, ok: sok, whole: r.w || 0, done: skDone(x), on: (r.w || 0) > 0 || Object.keys(sc).some(k => sc[k] > 0) };
+  const a = S.ans[id], qn = (x.questions || []).length, l = typeof qzLast === 'function' ? qzLast(id) : null;
+  const daily = a && a.done && qn ? Math.round(a.score / qn * 100) : null, full = l && l.n ? Math.round(l.ok / l.n * 100) : null;
+  const best = daily === null && full === null ? null : Math.max(daily === null ? 0 : daily, full === null ? 0 : full);
+  const quiz = { daily, full, pct: best, done: best !== null && best >= PG_QUIZ, on: best !== null || !!(a && (a.sel || []).some(v => v !== null)) };
+  const ws = (x.vocab || []).map((v, i) => (typeof prDetailPct === 'function' && prDetailPct(id, i)) || { pct: 0, done: 0 });
+  const wok = ws.filter(o => o.pct >= PG_WORD).length;
+  const word = { n: ws.length, ok: wok, avg: ws.length ? Math.round(ws.reduce((t, o) => t + o.pct, 0) / ws.length) : 0, done: ws.length > 0 && wok >= Math.ceil(ws.length * PG_WORDS), on: wok > 0 || (x.vocab || []).some(v => typeof prBest === 'function' && prBest(prNorm(v.word)) > 0) }; // 練過單字本身才算開始（例句、搭配詞會和別篇共用紀錄，只有那些不算）
+  /* bar＝進度條長度 0–100：滿格就是達標（不是滿分） */
+  const bar = (g, v) => { g.bar = g.done ? 100 : g.on ? Math.max(8, Math.min(95, Math.round(v * 100))) : 0; };
+  bar(voice, Math.max(sn ? sok / sn : 0, voice.whole / 100));
+  bar(quiz, (best || 0) / PG_QUIZ);
+  bar(word, ws.length ? ws.reduce((t, o) => t + Math.min(1, o.pct / PG_WORD), 0) / ws.length : 0);
+  return { voice, quiz, word, st: voice.done && quiz.done && word.done ? 'done' : voice.on || quiz.on || word.on ? 'doing' : 'new' };
+}
+const PG_ST = { done: ['已完成', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'], doing: ['學習中', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'], new: ['未開始', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'] };
+function pgLines(g) { // 格子裡的三條進度條：灰＝還沒開始、黃＝進行中、綠（滿格）＝達標
+  return [['🎧', g.voice], ['📝', g.quiz], ['🔤', g.word]].map(([ic, o]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span><span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span></span>`).join('');
+}
+function pgTip(g) { // 滑鼠停留時的說明
+  const v = g.voice, q = g.quiz, w = g.word, p = n => n === null ? '未測驗' : n + '%';
+  return `\n【${PG_ST[g.st][0]}】\n🎧 文章語音：句子達標 ${v.ok}/${v.n}${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n📝 測驗：隨堂 ${p(q.daily)}、綜合 ${p(q.full)}\n🔤 單字語音：${w.ok}/${w.n} 個達標，平均 ${w.avg}%`;
+}
+
 const MX = {
   progress: {
     label: '📖 進度', weeks: mxWeeks,
-    rowSub: w => `${weekDone(w)}/7`,
-    cell(x) {
-      const a = S.ans[idOf(x)], done = a && a.done, started = a && a.sel.some(v => v !== null);
-      return { title: mxTitle(x), cls: 'text-sm font-semibold ' + (done ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300'),
-        html: (done ? `✓<span class="block text-[0.625rem] font-normal leading-3">${Math.round(a.score / x.questions.length * 100)}%${skDone(x) ? ' 🎤' : ''}</span>` : started ? '<span class="text-xs">進行中</span>' : '<span class="text-xs">開始</span>')
-          + (x.project ? `<span class="block text-[0.5625rem] font-normal leading-3 opacity-70 truncate px-0.5">📁${esc(String(x.project).slice(0, 5))}</span>` : x.subtopic ? `<span class="block text-[0.5625rem] font-normal leading-3 opacity-70 truncate px-0.5">${esc(stAbbr(x.subtopic))}</span>` : '') };
+    h: '4.75rem', // 格子高度（三條進度條＋小主題）
+    rowSub: (w, ctx) => { let n = 0; for (let d = 1; d <= CORE_DAYS; d++) { const x = find(w, d); if (x && (ctx[idOf(x)] = pgOf(x)).st === 'done') n++; } return `${n}/7`; }, // D1–D7 三項都達標的篇數
+    cell(x, w, d, ctx) {
+      const g = ctx[idOf(x)] || pgOf(x), sub = x.project ? '📁' + String(x.project).slice(0, 5) : x.subtopic ? stAbbr(x.subtopic) : '';
+      return { title: mxTitle(x) + pgTip(g), cls: PG_ST[g.st][1],
+        html: pgLines(g) + (sub ? `<span class="block text-[0.5625rem] font-normal leading-3 opacity-70 truncate px-0.5">${esc(sub)}</span>` : '') };
     },
     top() {
       const last = S.last && find(S.last.w, S.last.d);
@@ -613,7 +648,7 @@ const MX = {
       <span class="block font-semibold">W${last.week} · D${dShow(last)} ${thName(last)}</span>
       <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
     },
-    legend: () => '點格子進入當天內容 · 左右滑動可查看更多天；格子下方小字是子題材'
+    legend: () => '🎧 文章語音　📝 測驗　🔤 單字語音<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容，左右滑動可查看更多天。'
   },
   media: {
     label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
@@ -668,10 +703,10 @@ function renderMatrix() {
   h += `<div class="flex gap-1 mb-3">${modes.map(m => `<button onclick="mxSet('${m}')" class="${btn} !py-1.5 text-xs ${m === mode ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${MX[m].label}</button>`).join('')}</div>` + (C.top ? C.top() : '');
   h += `<div class="${card} overflow-hidden mb-2"><div class="overflow-x-auto"><table class="border-separate border-spacing-0 text-center"><thead><tr><th class="sticky left-0 z-10 w-14 min-w-[3.5rem] bg-white dark:bg-slate-900 border-b border-r ${edge}"></th>${THEMES.map((t, i) => `<th title="${esc(t)}" class="min-w-[5.5rem] px-1 py-2 border-b ${edge}"><span class="block text-sm font-bold">D${i + 1}</span><span class="block text-[0.625rem] font-normal text-slate-500 truncate max-w-[5.5rem]">${t}</span></th>`).join('')}</tr></thead><tbody>`;
   for (let w = 1; w <= NW; w++) {
-    h += `<tr><th class="sticky left-0 z-10 px-2 py-2 bg-white dark:bg-slate-900 border-r border-b ${edge} text-sm font-bold text-indigo-600 dark:text-indigo-400">W${w}${C.rowSub ? `<span class="block text-[0.6875rem] font-normal text-slate-500">${C.rowSub(w)}</span>` : ''}</th>`;
+    h += `<tr><th class="sticky left-0 z-10 px-2 py-2 bg-white dark:bg-slate-900 border-r border-b ${edge} text-sm font-bold text-indigo-600 dark:text-indigo-400">W${w}${C.rowSub ? `<span class="block text-[0.6875rem] font-normal text-slate-500">${C.rowSub(w, ctx)}</span>` : ''}</th>`;
     for (let d = 1; d <= THEMES.length; d++) {
       const x = find(w, d), e = !x && C.empty && C.empty(w, d);
-      if (x) { const c = C.cell(x, w, d, ctx); h += `<td class="p-1 ${bd}"><button onclick="openFromMatrix(${w},${d})" title="${esc(c.title)}" class="w-full h-14 px-1 rounded-lg cursor-pointer overflow-hidden ${c.cls}">${c.html}</button></td>`; }
+      if (x) { const c = C.cell(x, w, d, ctx); h += `<td class="p-1 ${bd}"><button onclick="openFromMatrix(${w},${d})" title="${esc(c.title)}" ${C.h ? `style="height:${C.h}" ` : ''}class="w-full h-14 px-1 rounded-lg cursor-pointer overflow-hidden ${c.cls}">${c.html}</button></td>`; }
       else if (e) h += `<td class="p-1 ${bd}"><button onclick="${e.onclick}" class="w-full h-14 rounded-lg cursor-pointer ${e.cls}">${e.html}</button></td>`;
       else h += `<td class="p-1 ${bd}"><div class="h-14 rounded-lg flex items-center justify-center text-slate-300 dark:text-slate-700">—</div></td>`;
     }
@@ -1174,7 +1209,7 @@ const sdGear = cls => { const M = SEC === 'maint', t = M ? '回到學習' : '維
 function dayNav(nw, M) {
   const mw = Math.max(4, ...DATA.map(x => x.week)) + (M ? 1 : 0);
   let h = `<div class="sd-wk">${Array.from({ length: mw }, (_, i) => i + 1).map(w => `<button onclick="setNavWeek(${w})" class="${nw == w ? 'on' : ''}">W${w}</button>`).join('')}</div>
-  <button onclick="toggleNav()" aria-expanded="${NAVOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${NAVOPEN ? '▾' : '▸'} Week ${nw} · 7 大主題輪動${THEMES.length > CORE_DAYS ? '＋專案' : ''}</span>${M ? '' : `<span class="shrink-0">${weekDone(nw)}/7</span>`}</button><nav class="space-y-1${NAVOPEN ? '' : ' hidden'}">`;
+  <button onclick="toggleNav()" aria-expanded="${NAVOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${NAVOPEN ? '▾' : '▸'} Week ${nw} · 7 大主題輪動${THEMES.length > CORE_DAYS ? '＋專案' : ''}</span>${M ? '' : `<span class="shrink-0">測驗 ${weekDone(nw)}/7</span>`}</button><nav class="space-y-1${NAVOPEN ? '' : ' hidden'}">`;
   const rows = THEMES.map((t, i) => i + 1); // D8 之後若有 day 9、10…（W1 的 D8-2、D8-3…）也一併列出
   const ex = DATA.filter(x => x.week == nw && x.day > THEMES.length).map(x => x.day).sort((a, b) => a - b);
   ex.forEach(d => rows.push(d));
@@ -1224,7 +1259,7 @@ function renderSide() {
   <div class="cs-slot sd-sync empty:hidden" data-bp="md"></div>` + (SEC === 'learn' && !isMobile() ? wsBox() : '') + (typeof dnTrailSide === 'function' ? dnTrailSide() : ''); // 學習軌跡（桌機）
   if (SEC === 'learn') {
     h += `<div class="sd-list">`
-      + sdItem("enterSec('learn')", 'grid', '文章總表', `${DATA.filter(x => (S.ans[idOf(x)] || {}).done).length}/${DATA.length}`, v === 'home')
+      + sdItem("enterSec('learn')", 'grid', '文章總表', `測驗 ${DATA.filter(x => (S.ans[idOf(x)] || {}).done).length}/${DATA.length}`, v === 'home')
       + sdItem("dnNav('bank')", 'book', '單字總覽', dnBankItems(true).length, v === 'bank')
       + sdItem('openBook()', 'star', '生詞本／錯題本', n, v === 'book')
       + sdItem('pwOpen()', 'mic', '我的錄音', null, false, 'pw-side')
