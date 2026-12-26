@@ -1,0 +1,1875 @@
+{
+ "week": 9,
+ "day": 8,
+ "extra_vocab": [
+  {
+   "text": "uncover",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/ʌnˈkʌvər/",
+   "pos": "v.",
+   "zh": "查出、揭露（隱藏的事物或真相）",
+   "en": "to find or make known something that was hidden or secret",
+   "en_zh": "發現或公開原本被隱藏或保密的事物",
+   "note": "文章說 \"Authorities have uncovered a possible illegal biological lab in someone's home.\"，uncovered 的主詞是 Authorities（當局），受詞是疑似非法的生物實驗室。用 uncover 而不只用 find，表示這東西原本是藏起來的，經查才曝光，是新聞常見的語感。",
+   "ctx_zh": "當局在一間民宅中查獲一處疑似非法的生物實驗室。",
+   "grammar_note": "【用法】uncover 多用於「被藏起來的」事情，如詐欺、證據、陰謀。\n✓ The audit uncovered a serious accounting problem.\n✗ I uncovered my keys under the sofa.（找回一般物品用 found）\n\n【文法】uncover 是及物動詞，後面直接接受詞，不加 about。\n✓ Reporters uncovered the truth.\n✗ Reporters uncovered about the truth.（不可加 about）",
+   "forms": [
+    {
+     "w": "uncovers",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "查出",
+     "ipa": "/ʌnˈkʌvərz/",
+     "example": {
+      "en": "The annual audit often uncovers small errors in expense reports.",
+      "zh": "年度稽核常查出費用報告裡的小錯誤。"
+     }
+    },
+    {
+     "w": "uncovered",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "查出了",
+     "ipa": "/ʌnˈkʌvərd/",
+     "example": {
+      "en": "Our team uncovered the cause of the billing problem yesterday.",
+      "zh": "我們團隊昨天查出帳單問題的原因。"
+     }
+    },
+    {
+     "w": "uncovering",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在查出",
+     "ipa": "/ʌnˈkʌvərɪŋ/",
+     "example": {
+      "en": "Investigators are uncovering more details about the missing company funds.",
+      "zh": "調查人員正查出更多公司資金短缺的細節。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "uncover evidence",
+     "cefr": "B2",
+     "zh": "查出證據【正式】",
+     "example": {
+      "en": "The review team may uncover evidence of false travel claims.",
+      "zh": "審查小組可能查出虛假差旅申報的證據。"
+     }
+    },
+    {
+     "phrase": "uncover fraud",
+     "cefr": "B2+",
+     "zh": "揭發詐欺【正式・商業】",
+     "example": {
+      "en": "A careful accountant helped uncover fraud at the branch office.",
+      "zh": "一位細心的會計協助揭發分公司的詐欺。"
+     }
+    },
+    {
+     "phrase": "uncover the truth",
+     "cefr": "B2",
+     "zh": "查明真相【正式】",
+     "example": {
+      "en": "The manager interviewed everyone to uncover the truth about the delay.",
+      "zh": "經理訪談了每個人，以查明延誤的真相。"
+     }
+    },
+    {
+     "phrase": "uncover a problem",
+     "cefr": "B2",
+     "zh": "發現潛在問題【商業】",
+     "example": {
+      "en": "Regular testing can uncover a problem before customers notice it.",
+      "zh": "定期測試能在顧客察覺前發現問題。"
+     }
+    },
+    {
+     "phrase": "uncover a plot",
+     "cefr": "C1",
+     "zh": "揭發陰謀【正式】",
+     "example": {
+      "en": "Police say they uncovered a plot to steal company data.",
+      "zh": "警方表示他們揭發了一起竊取公司資料的陰謀。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "稽核",
+     "en": "The auditors uncovered several unpaid bills from last year.",
+     "zh": "稽核人員查出去年的幾筆未付帳單。"
+    },
+    {
+     "tag": "市場調查",
+     "en": "The survey helped us uncover what customers really want.",
+     "zh": "這項調查幫我們找出顧客真正想要什麼。"
+    },
+    {
+     "tag": "新聞",
+     "en": "Journalists uncovered a safety issue at the old factory.",
+     "zh": "記者揭露了舊工廠的安全問題。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "recover",
+     "cefr": "B2",
+     "diff": "recover 是找回失去的東西或恢復健康，不是揭露祕密。",
+     "zh": "找回、恢復",
+     "kind": [
+      "spell",
+      "sound",
+      "root"
+     ],
+     "example": {
+      "en": "The technician managed to recover the deleted files this morning.",
+      "zh": "技術人員今天早上成功救回刪掉的檔案。"
+     },
+     "ipa": "/rɪˈkʌvər/"
+    },
+    {
+     "word": "discover",
+     "cefr": "B1",
+     "diff": "discover 泛指首次發現；uncover 強調把隱藏的事查出來。",
+     "zh": "發現",
+     "kind": [
+      "spell",
+      "meaning",
+      "root"
+     ],
+     "example": {
+      "en": "You will discover many useful features in the new software.",
+      "zh": "你會在新軟體中發現許多實用功能。"
+     },
+     "ipa": "/dɪˈskʌvər/"
+    },
+    {
+     "word": "conceal",
+     "cefr": "C1",
+     "diff": "conceal 是隱藏，和 uncover 意思相反。",
+     "zh": "隱藏、隱瞞",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "The seller tried to conceal the damage from the buyer.",
+      "zh": "賣家試圖向買家隱瞞損壞情況。"
+     },
+     "ipa": "/kənˈsiːl/"
+    }
+   ],
+   "similar": [
+    {
+     "word": "reveal",
+     "cefr": "B2",
+     "diff": "reveal 是把資訊公開說出或顯示出來，不一定經過調查。",
+     "zh": "透露、顯示",
+     "example": {
+      "en": "The company will reveal its new product at Friday's event.",
+      "zh": "公司將在週五的活動公開新產品。"
+     },
+     "ipa": "/rɪˈviːl/"
+    },
+    {
+     "word": "expose",
+     "cefr": "B2+",
+     "diff": "expose 常指公開揭發壞事，批評意味較強。",
+     "zh": "揭發",
+     "example": {
+      "en": "The report exposed poor working conditions at the supplier.",
+      "zh": "這份報告揭發了供應商惡劣的工作環境。"
+     },
+     "ipa": "/ɪkˈspoʊz/"
+    }
+   ],
+   "family": [
+    {
+     "w": "detect",
+     "ipa": "/dɪˈtekt/",
+     "cefr": "B2",
+     "pos": "v.",
+     "zh": "偵測、察覺",
+     "example": {
+      "en": "The new system can detect unusual payments very quickly.",
+      "zh": "新系統能很快偵測到異常付款。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "cover",
+     "ipa": "/ˈkʌvər/",
+     "cefr": "A2",
+     "pos": "v.",
+     "zh": "覆蓋；支付",
+     "link": "uncover 的詞幹；un- 表示相反，去掉 un- 就是「蓋住」",
+     "example": {
+      "en": "Our insurance will cover the cost of the repairs.",
+      "zh": "我們的保險會支付維修費用。"
+     }
+    },
+    {
+     "w": "coverage",
+     "ipa": "/ˈkʌvərɪdʒ/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "保險範圍；報導",
+     "link": "cover + -age，變成名詞，像 package、storage",
+     "example": {
+      "en": "The new plan offers better health coverage for employees.",
+      "zh": "新方案提供員工更好的健康保險保障。"
+     }
+    },
+    {
+     "w": "uncovered",
+     "ipa": "/ʌnˈkʌvərd/",
+     "cefr": "B2",
+     "pos": "adj.",
+     "zh": "沒有遮蓋的；未獲保障的",
+     "link": "uncover + -ed，當形容詞表示「沒蓋住的」",
+     "example": {
+      "en": "Please do not leave food uncovered in the office kitchen.",
+      "zh": "請不要把食物不加蓋留在辦公室廚房。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "sample",
+   "type": "word",
+   "cefr": "B1",
+   "ipa": "/ˈsæmpəl/",
+   "pos": "n.",
+   "zh": "樣本、檢體；（商品的）樣品、試用品",
+   "en": "a small amount of something that is tested, or a free or example product that shows what something is like",
+   "en_zh": "用來檢驗的少量東西，或用來展示商品特色的樣品或試用品",
+   "note": "文章中的 \"Not only did they find over 1,000 samples of unknown substances\"，samples of 後面接 unknown substances，指不明物質的檢體，是科學與鑑定用法。這句後面說這些檢體必須送驗。",
+   "ctx_zh": "他們不僅發現超過一千份不明物質的樣本，必須送出化驗；屋主這名中國籍人士，還曾在 2023 年因在遙遠的加州經營另一間生物實驗室而被捕。",
+   "grammar_note": "【文法】sample 是可數名詞，常用 a sample of + 名詞。\n✓ Please send us a sample of the fabric.\n✗ Please send us sample of the fabric.（單數要加 a）\n\n【用法】sample 是實際的一小份；example 是用來說明的「例子」。\n✓ a free sample（免費試用品）\n✗ for sample（「例如」要說 for example）",
+   "forms": [
+    {
+     "w": "samples",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "樣品（複數）",
+     "ipa": "/ˈsæmpəlz/",
+     "example": {
+      "en": "The supplier mailed three samples to our design department.",
+      "zh": "供應商寄了三份樣品到設計部門。"
+     }
+    },
+    {
+     "w": "samples",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "抽驗、試吃",
+     "ipa": "/ˈsæmpəlz/",
+     "example": {
+      "en": "The inspector samples products from every batch before shipping.",
+      "zh": "檢驗員出貨前會從每批產品抽樣。"
+     }
+    },
+    {
+     "w": "sampled",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "試吃過、抽驗過",
+     "ipa": "/ˈsæmpəld/",
+     "example": {
+      "en": "Visitors sampled our new drinks at the trade show yesterday.",
+      "zh": "訪客昨天在商展試喝了我們的新飲料。"
+     }
+    },
+    {
+     "w": "sampling",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在抽驗",
+     "ipa": "/ˈsæmplɪŋ/",
+     "example": {
+      "en": "The lab is sampling water from all five factory sites.",
+      "zh": "實驗室正在對五個廠區的水抽樣。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "free sample",
+     "cefr": "A2+",
+     "zh": "免費試用品【口語・商業】",
+     "example": {
+      "en": "The store gives a free sample to every new customer.",
+      "zh": "這家店送每位新顧客一份免費試用品。"
+     }
+    },
+    {
+     "phrase": "product sample",
+     "cefr": "B1+",
+     "zh": "產品樣品【商業】",
+     "example": {
+      "en": "Our sales staff will bring a product sample to the meeting.",
+      "zh": "業務人員會帶產品樣品去開會。"
+     }
+    },
+    {
+     "phrase": "blood sample",
+     "cefr": "B1+",
+     "zh": "血液檢體【正式】",
+     "example": {
+      "en": "The clinic took a blood sample during my annual checkup.",
+      "zh": "診所在年度健檢時抽了我的血液檢體。"
+     }
+    },
+    {
+     "phrase": "collect samples",
+     "cefr": "B2",
+     "zh": "採集樣本【正式】",
+     "example": {
+      "en": "Engineers collect samples from the river every Monday morning.",
+      "zh": "工程師每週一早上到河邊採樣。"
+     }
+    },
+    {
+     "phrase": "random sample",
+     "cefr": "B2+",
+     "zh": "隨機樣本【正式・商業】",
+     "example": {
+      "en": "We surveyed a random sample of two hundred loyal customers.",
+      "zh": "我們調查了兩百名忠實顧客的隨機樣本。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "檢驗",
+     "en": "The samples were sent to a laboratory for further testing.",
+     "zh": "這些樣本被送到實驗室做進一步檢驗。"
+    },
+    {
+     "tag": "採購",
+     "en": "Could you send a sample before we place a large order?",
+     "zh": "在我們大量下單前，可以先寄樣品嗎？"
+    },
+    {
+     "tag": "展覽",
+     "en": "Please set out the samples on the table near the entrance.",
+     "zh": "請把樣品擺在入口附近的桌上。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "example",
+     "cefr": "A1",
+     "diff": "example 是說明用的例子；sample 是實際的一小份。",
+     "zh": "例子",
+     "kind": [
+      "spell",
+      "sound",
+      "meaning"
+     ],
+     "example": {
+      "en": "The trainer gave an example of good customer service.",
+      "zh": "培訓講師舉了一個優良客服的例子。"
+     },
+     "ipa": "/ɪɡˈzæmpəl/"
+    },
+    {
+     "word": "simple",
+     "cefr": "A1",
+     "diff": "simple 是形容詞「簡單的」，母音和 sample 不同。",
+     "zh": "簡單的",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The new booking process is simple and saves time.",
+      "zh": "新的預訂流程很簡單，又省時間。"
+     },
+     "ipa": "/ˈsɪmpəl/"
+    }
+   ],
+   "similar": [
+    {
+     "word": "specimen",
+     "cefr": "C1",
+     "diff": "specimen 多用於科學或醫療檢體，比 sample 專業。",
+     "zh": "標本、檢體",
+     "example": {
+      "en": "The nurse labeled each specimen before sending it to the lab.",
+      "zh": "護理師在送驗前為每份檢體貼標籤。"
+     },
+     "ipa": "/ˈspesəmən/"
+    }
+   ],
+   "family": [
+    {
+     "w": "substance",
+     "ipa": "/ˈsʌbstəns/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "物質",
+     "example": {
+      "en": "Workers must wear gloves when handling this substance.",
+      "zh": "員工處理這種物質時必須戴手套。"
+     }
+    },
+    {
+     "w": "laboratory",
+     "ipa": "/ˈlæbrəˌtɔːri/",
+     "cefr": "B1+",
+     "pos": "n.",
+     "zh": "實驗室",
+     "example": {
+      "en": "The laboratory will email the test results on Friday.",
+      "zh": "實驗室週五會用電子郵件寄出檢驗結果。"
+     }
+    }
+   ],
+   "derived": [],
+   "pos_uses": [
+    {
+     "pos": "n.",
+     "ipa": "/ˈsæmpəl/",
+     "zh": "樣本、樣品",
+     "en": "a small amount that shows what the whole thing is like",
+     "en_zh": "能呈現整體樣貌的一小份",
+     "example": {
+      "en": "The buyer asked for a sample of each color.",
+      "zh": "買家要求每個顏色各一份樣品。"
+     },
+     "in_passage": true
+    },
+    {
+     "pos": "v.",
+     "ipa": "/ˈsæmpəl/",
+     "zh": "試吃、抽樣檢驗",
+     "en": "to try or test a small amount of something",
+     "en_zh": "試用或檢驗某物的一小部分",
+     "example": {
+      "en": "Guests may sample the menu before booking the banquet.",
+      "zh": "賓客可以在訂宴席前先試菜。"
+     }
+    }
+   ],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/ˈsæmpəl/",
+     "zh": "樣本、檢體",
+     "en": "a small amount taken to be tested",
+     "en_zh": "取來檢驗的少量東西",
+     "in_passage": true,
+     "example": {
+      "en": "The technician took a sample of the water for testing.",
+      "zh": "技術人員取了水樣做檢驗。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/ˈsæmpəl/",
+     "zh": "樣品、試用品",
+     "en": "a small free product or an example of goods",
+     "en_zh": "免費的小份商品或貨物範例",
+     "distinguish": "和 free、product、order 等字一起出現時，多指樣品。",
+     "example": {
+      "en": "Each guest received a sample of our new hand cream.",
+      "zh": "每位來賓都收到我們新護手霜的試用品。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "allegedly",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/əˈledʒɪdli/",
+   "pos": "adv.",
+   "zh": "據稱、涉嫌",
+   "en": "used to say that something is claimed to be true but has not been proved",
+   "en_zh": "用來表示某事有人如此聲稱，但尚未獲得證實",
+   "note": "文章中的 \"that lab, which allegedly received funding from Chinese banks\"，allegedly 修飾 received，表示「接受資金」這件事只是指控、尚未證實。新聞常用它保持謹慎，避免把指控寫成事實。",
+   "ctx_zh": "而那間據稱接受中國的銀行資助的實驗室，裡面的樣本貼有非常令人擔憂的標籤，包括 HIV、瘧疾、肺結核、新冠病毒，甚至伊波拉。",
+   "grammar_note": "【用法】allegedly 表示「尚未證實」，已確認的事實不能用。\n✓ The driver allegedly ignored the warning.（還在指控階段）\n✗ The sun allegedly rises in the east.（事實不需要用）\n\n【詞性】修飾動詞用副詞 allegedly；修飾名詞用形容詞 alleged。\n✓ the alleged theft\n✗ the allegedly theft（名詞前要用形容詞）\n\n【發音】字中的 -ed- 要念成 /ɪd/，共四個音節：/əˈledʒɪdli/。",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "allegedly stole",
+     "cefr": "C1",
+     "zh": "涉嫌竊取【正式】",
+     "example": {
+      "en": "A former clerk allegedly stole money from the company account.",
+      "zh": "一名前職員涉嫌盜取公司帳戶的錢。"
+     }
+    },
+    {
+     "phrase": "allegedly received",
+     "cefr": "C1",
+     "zh": "據稱收受【正式】",
+     "example": {
+      "en": "The official allegedly received gifts from several local suppliers.",
+      "zh": "該官員據稱收受幾家當地供應商的禮物。"
+     }
+    },
+    {
+     "phrase": "allegedly failed to",
+     "cefr": "C1",
+     "zh": "據稱未能【正式】",
+     "example": {
+      "en": "The landlord allegedly failed to repair the broken heating system.",
+      "zh": "房東據稱未修理故障的暖氣系統。"
+     }
+    },
+    {
+     "phrase": "allegedly involved in",
+     "cefr": "C1",
+     "zh": "涉嫌參與【正式】",
+     "example": {
+      "en": "Two employees were allegedly involved in the false sales records.",
+      "zh": "兩名員工涉嫌參與偽造銷售紀錄。"
+     }
+    },
+    {
+     "phrase": "allegedly violated",
+     "cefr": "C1",
+     "zh": "涉嫌違反【正式・商業】",
+     "example": {
+      "en": "The firm allegedly violated safety rules at its main warehouse.",
+      "zh": "該公司涉嫌在主要倉庫違反安全規定。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "新聞",
+     "en": "The manager allegedly changed the numbers in the sales report.",
+     "zh": "該經理涉嫌竄改銷售報告中的數字。"
+    },
+    {
+     "tag": "法律",
+     "en": "The company allegedly sold products without the required license.",
+     "zh": "該公司涉嫌在沒有必要執照下販售產品。"
+    },
+    {
+     "tag": "客訴",
+     "en": "The package was allegedly delivered, but nobody has seen it.",
+     "zh": "包裹據稱已送達，但沒有人看到。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "allergy",
+     "cefr": "B1+",
+     "diff": "allergy 是名詞「過敏」，重音在第一音節。",
+     "zh": "過敏",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "Please tell the caterer if you have a food allergy.",
+      "zh": "如果你有食物過敏，請告訴外燴業者。"
+     },
+     "ipa": "/ˈælərdʒi/",
+     "usage": "allergy 是名詞，allegedly 是副詞。"
+    }
+   ],
+   "similar": [
+    {
+     "word": "reportedly",
+     "cefr": "C1",
+     "diff": "reportedly 是「據報導」，不一定含有指控做錯事的意思。",
+     "zh": "據報導",
+     "example": {
+      "en": "The company will reportedly open two new stores next year.",
+      "zh": "據報導，公司明年將開兩家新店。"
+     },
+     "ipa": "/rɪˈpɔːrtɪdli/"
+    },
+    {
+     "word": "supposedly",
+     "cefr": "B2+",
+     "diff": "supposedly 較口語，常帶有說話者懷疑的語氣。",
+     "zh": "據說、照理說",
+     "example": {
+      "en": "This printer is supposedly faster, but I see no difference.",
+      "zh": "據說這台印表機比較快，但我看不出差別。"
+     },
+     "ipa": "/səˈpoʊzɪdli/"
+    }
+   ],
+   "family": [
+    {
+     "w": "suspect",
+     "ipa": "/səˈspekt/",
+     "cefr": "B2",
+     "pos": "v.",
+     "zh": "懷疑",
+     "example": {
+      "en": "We suspect that the invoice was sent to the wrong address.",
+      "zh": "我們懷疑發票寄錯地址了。"
+     }
+    },
+    {
+     "w": "accuse",
+     "ipa": "/əˈkjuːz/",
+     "cefr": "B2",
+     "pos": "v.",
+     "zh": "指控",
+     "example": {
+      "en": "The customer may accuse us of charging him twice.",
+      "zh": "顧客可能指控我們向他重複收費。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "allege",
+     "ipa": "/əˈledʒ/",
+     "cefr": "C1",
+     "pos": "v.",
+     "zh": "聲稱、指控",
+     "link": "allegedly 的詞幹動詞",
+     "example": {
+      "en": "Some workers allege that overtime hours were not paid.",
+      "zh": "部分員工指稱加班時數未獲給薪。"
+     }
+    },
+    {
+     "w": "alleged",
+     "ipa": "/əˈledʒd/",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "被指控的、聲稱的",
+     "link": "allege + -d，當形容詞放在名詞前",
+     "example": {
+      "en": "The board will discuss the alleged misuse of company funds.",
+      "zh": "董事會將討論涉嫌濫用公司資金一事。"
+     }
+    },
+    {
+     "w": "allegation",
+     "ipa": "/ˌæləˈɡeɪʃən/",
+     "cefr": "C1",
+     "pos": "n.",
+     "zh": "指控",
+     "link": "allege 的名詞，-ation 表示動作或結果，像 information",
+     "example": {
+      "en": "The company strongly denied the allegation in a written statement.",
+      "zh": "公司以書面聲明強烈否認這項指控。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "investigation",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/ɪnˌvestəˈɡeɪʃən/",
+   "pos": "n.",
+   "zh": "（正式的）調查",
+   "en": "a careful search for facts about a crime, a problem, or an event",
+   "en_zh": "針對犯罪、問題或事件仔細查明事實",
+   "note": "文章中的 \"the items found and described in the California lab investigation\"，California lab 放在 investigation 前面說明調查的對象，指「加州實驗室那次調查」。investigation 語氣正式，常指警方或公司的正式調查。",
+   "ctx_zh": "警方表示（引述）：週六在這間拉斯維加斯實驗室發現的樣本，外觀上與加州實驗室調查中發現並描述的物品一致。",
+   "grammar_note": "【搭配】調查「某事」用 investigation into，警方調查中是 under investigation。\n✓ an investigation into the accident\n✗ an investigation of about the accident（介系詞不能疊用）\n\n【文法】under investigation 是固定片語，不加冠詞。\n✓ The case is under investigation.\n✗ The case is under an investigation.（片語中不加 an）",
+   "forms": [
+    {
+     "w": "investigations",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "多項調查",
+     "ipa": "/ɪnˌvestəˈɡeɪʃənz/",
+     "example": {
+      "en": "The agency completed five investigations into customer complaints last month.",
+      "zh": "該機構上月完成五件顧客投訴調查。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "conduct an investigation",
+     "cefr": "B2+",
+     "zh": "進行調查【正式・商業】",
+     "example": {
+      "en": "The company will conduct an investigation after the factory accident.",
+      "zh": "工廠事故後公司將進行調查。"
+     }
+    },
+    {
+     "phrase": "under investigation",
+     "cefr": "B2",
+     "zh": "正在接受調查【正式】",
+     "example": {
+      "en": "The missing payment is still under investigation by our bank.",
+      "zh": "這筆遺失的款項銀行仍在調查。"
+     }
+    },
+    {
+     "phrase": "launch an investigation",
+     "cefr": "B2+",
+     "zh": "展開調查【正式】",
+     "example": {
+      "en": "Officials will launch an investigation into the water supply problem.",
+      "zh": "官員將就供水問題展開調查。"
+     }
+    },
+    {
+     "phrase": "investigation into",
+     "cefr": "B2",
+     "zh": "對…的調查【正式】",
+     "example": {
+      "en": "An investigation into the delay found a software error.",
+      "zh": "對延誤的調查發現了軟體錯誤。"
+     }
+    },
+    {
+     "phrase": "thorough investigation",
+     "cefr": "B2+",
+     "zh": "徹底調查【正式】",
+     "example": {
+      "en": "The customer demanded a thorough investigation of the double charge.",
+      "zh": "顧客要求徹底調查重複收費。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "公告",
+     "en": "The investigation will take about two weeks to complete.",
+     "zh": "這項調查大約需要兩週完成。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "We will share the results once the investigation is finished.",
+     "zh": "調查結束後，我們會分享結果。"
+    },
+    {
+     "tag": "客服",
+     "en": "Your complaint has been passed to our team for investigation.",
+     "zh": "您的投訴已轉交我們團隊調查。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "investment",
+     "cefr": "B1+",
+     "diff": "investment 是投資，只有開頭和 investigation 相同。",
+     "zh": "投資",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The new equipment was a wise investment for our business.",
+      "zh": "新設備是我們公司明智的投資。"
+     },
+     "ipa": "/ɪnˈvestmənt/"
+    },
+    {
+     "word": "invitation",
+     "cefr": "B1",
+     "diff": "invitation 是邀請，字尾相似但意思無關。",
+     "zh": "邀請、邀請函",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "Thank you for your invitation to the opening ceremony.",
+      "zh": "感謝您邀請我參加開幕典禮。"
+     },
+     "ipa": "/ˌɪnvəˈteɪʃən/"
+    }
+   ],
+   "similar": [
+    {
+     "word": "inquiry",
+     "cefr": "B2+",
+     "diff": "inquiry 可指正式調查，也常指一般詢問。",
+     "zh": "詢問、調查",
+     "example": {
+      "en": "We received an inquiry about our bulk order discounts.",
+      "zh": "我們收到一則關於大量訂購折扣的詢問。"
+     },
+     "ipa": "/ˈɪnkwəri/"
+    },
+    {
+     "word": "probe",
+     "cefr": "C1",
+     "diff": "probe 是新聞用語，多指對不法行為的調查。",
+     "zh": "追查",
+     "example": {
+      "en": "The news reported a probe into the bank's lending practices.",
+      "zh": "新聞報導了對該銀行放款做法的追查。"
+     },
+     "ipa": "/proʊb/"
+    }
+   ],
+   "family": [
+    {
+     "w": "evidence",
+     "ipa": "/ˈevədəns/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "證據",
+     "example": {
+      "en": "There is no evidence that the package was damaged here.",
+      "zh": "沒有證據顯示包裹是在這裡受損的。"
+     }
+    },
+    {
+     "w": "audit",
+     "ipa": "/ˈɔːdɪt/",
+     "cefr": "B2+",
+     "pos": "n.",
+     "zh": "稽核",
+     "example": {
+      "en": "The finance team is preparing for next week's audit.",
+      "zh": "財務團隊正為下週稽核做準備。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "investigate",
+     "ipa": "/ɪnˈvestəˌɡeɪt/",
+     "cefr": "B2",
+     "pos": "v.",
+     "zh": "調查",
+     "link": "investigation 的動詞原形，-ate 是動詞字尾",
+     "example": {
+      "en": "Our manager will investigate the cause of the late shipment.",
+      "zh": "經理將調查出貨延遲的原因。"
+     }
+    },
+    {
+     "w": "investigator",
+     "ipa": "/ɪnˈvestəˌɡeɪtər/",
+     "cefr": "B2+",
+     "pos": "n.",
+     "zh": "調查員",
+     "link": "investigate + -or，做事的人，像 visitor、actor",
+     "example": {
+      "en": "An insurance investigator visited the damaged office this morning.",
+      "zh": "保險調查員今早到受損的辦公室查看。"
+     }
+    },
+    {
+     "w": "investigative",
+     "ipa": "/ɪnˈvestəˌɡeɪtɪv/",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "調查性的",
+     "link": "investigate + -ive，變成形容詞，像 active",
+     "example": {
+      "en": "She won an award for her investigative report on housing.",
+      "zh": "她以住宅問題的調查報導獲獎。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "consistent in appearance with",
+   "type": "phrase",
+   "cefr": "B2+",
+   "zh": "外觀與…一致、看起來與…相符",
+   "en": "looking the same as or matching something else",
+   "en_zh": "看起來和另一事物相同或相符",
+   "note": "文章引述 \"consistent in appearance with the items found and described in the California lab investigation\"，接在 were 後面描述 samples。這是官方謹慎的說法：只說外觀相符，並沒有證實內容物相同。",
+   "ctx_zh": "警方表示（引述）：週六在這間拉斯維加斯實驗室發現的樣本，外觀上與加州實驗室調查中發現並描述的物品一致。",
+   "pattern": "be consistent in appearance with + N",
+   "grammar_note": "【搭配】consistent 表示「與…一致」時用 with。\n✓ The color is consistent with our brand guide.\n✗ The color is consistent to our brand guide.（多半不用 to）\n\n【用法】in appearance 限定只比「外觀」，不代表成分或品質相同。\n\n【詞性】be 動詞後用形容詞 consistent，不用副詞或名詞。\n✓ The design is consistent with the sample.\n✗ The design is consistently with the sample.（不能用副詞）",
+   "examples": [
+    {
+     "tag": "品管",
+     "en": "The new labels are consistent in appearance with the approved design.",
+     "zh": "新標籤外觀與核准的設計一致。"
+    },
+    {
+     "tag": "採購",
+     "en": "These parts are consistent in appearance with the originals we ordered.",
+     "zh": "這些零件外觀與我們訂的原廠品一致。"
+    },
+    {
+     "tag": "保險",
+     "en": "The damage is consistent in appearance with water from a leak.",
+     "zh": "損壞的外觀與漏水造成的情況相符。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "similar in appearance to",
+     "cefr": "B2",
+     "diff": "similar 指相像但不必完全相符，後面接 to。",
+     "zh": "外觀與…相似",
+     "example": {
+      "en": "The fake ticket is similar in appearance to the real one.",
+      "zh": "假票外觀和真票很像。"
+     }
+    },
+    {
+     "phrase": "identical to",
+     "cefr": "B2+",
+     "diff": "identical to 指完全相同，程度比 consistent 更強。",
+     "zh": "與…完全相同",
+     "example": {
+      "en": "The replacement screen is identical to the one that broke.",
+      "zh": "替換的螢幕和壞掉的那片完全相同。"
+     }
+    },
+    {
+     "word": "match",
+     "cefr": "B1",
+     "diff": "match 是動詞，直接接受詞，語氣較日常。",
+     "zh": "相符、相配",
+     "example": {
+      "en": "The delivered chairs do not match the photos online.",
+      "zh": "送來的椅子和網路照片不符。"
+     },
+     "ipa": "/mætʃ/"
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "consist of",
+     "cefr": "B2",
+     "diff": "consist of 是「由…組成」，和「一致」無關。",
+     "zh": "由…組成",
+     "kind": [
+      "spell",
+      "root"
+     ],
+     "example": {
+      "en": "The starter kit will consist of a manual and two cables.",
+      "zh": "入門組合包含一本手冊和兩條線。"
+     },
+     "usage": "consist of 是動詞片語；consistent 是形容詞。"
+    },
+    {
+     "word": "constant",
+     "cefr": "B2",
+     "diff": "constant 是持續不斷或固定不變，不表示和別的東西相符。",
+     "zh": "持續的、固定的",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "The constant noise from the construction site disturbed our meeting.",
+      "zh": "工地持續的噪音干擾了我們開會。"
+     },
+     "ipa": "/ˈkɑːnstənt/"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "uncover": [
+   {
+    "cov": [
+     "collocations:1"
+    ],
+    "stem": "The new documents could ______ evidence that the contract was changed.",
+    "opts": [
+     "uncover",
+     "unpack",
+     "undo",
+     "unload"
+    ],
+    "ans": 0,
+    "why": "uncover evidence 表示查出證據。unpack 是打開行李，undo 是取消，unload 是卸貨。"
+   },
+   {
+    "cov": [
+     "collocations:2",
+     "note:1"
+    ],
+    "stem": "An internal review helped ______ fraud that had been hidden for years.",
+    "opts": [
+     "uncover",
+     "uncoil",
+     "unfold",
+     "undress"
+    ],
+    "ans": 0,
+    "why": "揭發原本隱藏的詐欺用 uncover。uncoil 是解開線圈，unfold 是展開，undress 是脫衣。"
+   },
+   {
+    "cov": [
+     "collocations:3",
+     "grammar_note:2"
+    ],
+    "stem": "The committee is determined to ______ the truth about the budget shortage.",
+    "opts": [
+     "uncover",
+     "uncover about",
+     "uncover of",
+     "uncover to"
+    ],
+    "ans": 0,
+    "why": "uncover 是及物動詞，直接接受詞，不加介系詞。"
+   },
+   {
+    "cov": [
+     "collocations:4",
+     "grammar_note:1"
+    ],
+    "stem": "A careful inspection may ______ a problem hidden inside the machine.",
+    "opts": [
+     "uncover",
+     "undress",
+     "upload",
+     "unpack"
+    ],
+    "ans": 0,
+    "why": "查出藏在內部的問題用 uncover。upload 是上傳，unpack 是拆箱，undress 是脫衣。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "Security officers managed to uncover a ______ to steal customer records.",
+    "opts": [
+     "plot",
+     "plate",
+     "plug",
+     "plum"
+    ],
+    "ans": 0,
+    "why": "uncover a plot 表示揭發陰謀。plate 是盤子，plug 是插頭，plum 是李子。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "It took the patient several weeks to ______ from the operation.",
+    "opts": [
+     "recover",
+     "uncover",
+     "discover",
+     "conceal"
+    ],
+    "ans": 0,
+    "why": "從手術中康復用 recover from。其他選項不能表示恢復健康。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "Try the free lessons, and you will ______ how easy our new booking system is.",
+    "opts": [
+     "discover",
+     "recover",
+     "conceal",
+     "uncover from"
+    ],
+    "ans": 0,
+    "why": "首次學到、發現某事用 discover。recover 是找回，conceal 是隱藏，uncover 不接 from。"
+   },
+   {
+    "cov": [
+     "confusable:3"
+    ],
+    "stem": "The company did not try to ______ the delay; it informed every customer immediately.",
+    "opts": [
+     "conceal",
+     "uncover",
+     "recover",
+     "discover"
+    ],
+    "ans": 0,
+    "why": "後句說立刻通知，可知沒有「隱瞞」，用 conceal。uncover 意思相反。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "The mayor will ______ the design of the new library at a public event.",
+    "opts": [
+     "reveal",
+     "recover",
+     "conceal from",
+     "uncover about"
+    ],
+    "ans": 0,
+    "why": "公開宣布、展示用 reveal。recover 是找回，其他兩者句型或意思不符。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "The newspaper article ______ the company's illegal dumping of waste.",
+    "opts": [
+     "exposed",
+     "recovered",
+     "concealed from",
+     "uncovered about"
+    ],
+    "ans": 0,
+    "why": "expose 指公開揭發壞事。recover 是找回，uncover 不加 about，conceal from 缺少受詞。"
+   },
+   {
+    "cov": [
+     "derived:1"
+    ],
+    "stem": "Does the warranty ______ damage caused by water?",
+    "opts": [
+     "cover",
+     "coverage",
+     "uncovered",
+     "covering"
+    ],
+    "ans": 0,
+    "why": "助動詞 Does 後接原形動詞 cover。coverage 是名詞。"
+   },
+   {
+    "cov": [
+     "derived:2"
+    ],
+    "stem": "Employees can choose a plan with wider dental ______.",
+    "opts": [
+     "coverage",
+     "cover up",
+     "uncover",
+     "uncovered"
+    ],
+    "ans": 0,
+    "why": "形容詞 wider 後需名詞 coverage（保障範圍）。其他是動詞或形容詞。"
+   },
+   {
+    "cov": [
+     "derived:3"
+    ],
+    "stem": "Medical costs that remain ______ by insurance must be paid by the patient.",
+    "opts": [
+     "uncovered",
+     "uncover",
+     "coverage",
+     "uncovers"
+    ],
+    "ans": 0,
+    "why": "remain 後接形容詞 uncovered（未獲保障的）。"
+   }
+  ],
+  "sample": [
+   {
+    "cov": [
+     "collocations:1",
+     "confusable:1"
+    ],
+    "stem": "Shoppers were offered a free ______ of the new shampoo.",
+    "opts": [
+     "sample",
+     "example",
+     "simple",
+     "sampled"
+    ],
+    "ans": 0,
+    "why": "免費試用品是 free sample。example 是例子，simple 是形容詞。"
+   },
+   {
+    "cov": [
+     "collocations:2",
+     "senses:2"
+    ],
+    "stem": "Before the factory begins full production, the client must approve a product ______.",
+    "opts": [
+     "sample",
+     "simple",
+     "sampling to",
+     "example of"
+    ],
+    "ans": 0,
+    "why": "供客戶核可的實物樣品是 product sample。simple 是形容詞，其他句型不成立。"
+   },
+   {
+    "cov": [
+     "collocations:3",
+     "senses:1",
+     "note:1"
+    ],
+    "stem": "The doctor sent a blood ______ to the laboratory for testing.",
+    "opts": [
+     "sample",
+     "example",
+     "simple",
+     "sampler"
+    ],
+    "ans": 0,
+    "why": "血液檢體是 blood sample。example 是例子，sampler 不指檢體。"
+   },
+   {
+    "cov": [
+     "collocations:4",
+     "similar:1"
+    ],
+    "stem": "The scientist will ______ samples from ten different locations.",
+    "opts": [
+     "collect",
+     "correct",
+     "connect",
+     "collapse"
+    ],
+    "ans": 0,
+    "why": "collect samples 表示採集樣本。correct 是改正，connect 是連接，collapse 是倒塌。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "In the medical report, each tissue ______ was given an identification code.",
+    "opts": [
+     "specimen",
+     "example",
+     "simple",
+     "sampled"
+    ],
+    "ans": 0,
+    "why": "醫療或科學檢體可用正式的 specimen。example 是例子，其他詞性不符。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "The researchers chose a ______ sample of employees so that everyone had an equal chance.",
+    "opts": [
+     "random",
+     "rapid",
+     "rough",
+     "rare"
+    ],
+    "ans": 0,
+    "why": "random sample 是隨機樣本。其他形容詞不表示機會均等的抽樣。"
+   },
+   {
+    "cov": [
+     "grammar_note:1"
+    ],
+    "stem": "Could you mail us ______ the new packaging material?",
+    "opts": [
+     "a sample of",
+     "sample of",
+     "a sample for",
+     "samples a"
+    ],
+    "ans": 0,
+    "why": "a sample of + 名詞表示某物的樣品，單數要加 a。"
+   },
+   {
+    "cov": [
+     "grammar_note:2",
+     "confusable:1"
+    ],
+    "stem": "Some products, for ______, printers and scanners, include a one-year warranty.",
+    "opts": [
+     "example",
+     "sample",
+     "simple",
+     "specimen"
+    ],
+    "ans": 0,
+    "why": "「例如」是 for example，不能用 sample 或 specimen。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "The instructions are so ______ that new staff can follow them easily.",
+    "opts": [
+     "simple",
+     "sample",
+     "sampled",
+     "example"
+    ],
+    "ans": 0,
+    "why": "so 後接形容詞 simple（簡單的）。sample、example 是名詞。"
+   },
+   {
+    "cov": [
+     "pos_uses:1"
+    ],
+    "stem": "Please keep one ______ from each shipment for our records.",
+    "opts": [
+     "sample",
+     "sampled",
+     "sampling to",
+     "samples a"
+    ],
+    "ans": 0,
+    "why": "one 後接單數可數名詞 sample。其他詞形或句型錯誤。"
+   },
+   {
+    "cov": [
+     "pos_uses:2"
+    ],
+    "stem": "Visitors are invited to ______ several kinds of local tea at the fair.",
+    "opts": [
+     "sample",
+     "example",
+     "simple",
+     "specimen"
+    ],
+    "ans": 0,
+    "why": "此處需動詞，sample 表示試喝。其他是名詞或形容詞。"
+   }
+  ],
+  "allegedly": [
+   {
+    "cov": [
+     "collocations:1",
+     "note:1"
+    ],
+    "stem": "The former cashier ______ stole several thousand dollars, but no court has confirmed this.",
+    "opts": [
+     "allegedly",
+     "alleged",
+     "allegation",
+     "allege"
+    ],
+    "ans": 0,
+    "why": "修飾動詞 stole 用副詞 allegedly，表示尚未證實。其他詞性不符。"
+   },
+   {
+    "cov": [
+     "collocations:2"
+    ],
+    "stem": "The inspector ______ received cash from a builder, a claim he firmly denies.",
+    "opts": [
+     "allegedly",
+     "allergy",
+     "allege",
+     "allegation"
+    ],
+    "ans": 0,
+    "why": "他否認指控，用 allegedly received（據稱收受）。其他詞性不符。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "The contractor allegedly failed ______ safety equipment to its workers.",
+    "opts": [
+     "to provide",
+     "providing",
+     "provide",
+     "provided"
+    ],
+    "ans": 0,
+    "why": "allegedly failed 後接 to V。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "Police are questioning a man allegedly involved ______ the theft of company laptops.",
+    "opts": [
+     "in",
+     "at",
+     "on",
+     "to"
+    ],
+    "ans": 0,
+    "why": "be involved in 表示參與、涉入。其他介系詞不能這樣搭配。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "The airline allegedly ______ consumer protection rules by hiding extra fees.",
+    "opts": [
+     "violated",
+     "visited",
+     "voted",
+     "valued"
+    ],
+    "ans": 0,
+    "why": "違反規定用 violate。其他動詞不能表示違規。"
+   },
+   {
+    "cov": [
+     "grammar_note:1"
+    ],
+    "stem": "The supplier ______ shipped faulty goods, although this has not been proved.",
+    "opts": [
+     "allegedly",
+     "certainly",
+     "obviously",
+     "undoubtedly"
+    ],
+    "ans": 0,
+    "why": "尚未證實只能用 allegedly；其他三字都表示確定無疑，和後句矛盾。"
+   },
+   {
+    "cov": [
+     "grammar_note:2",
+     "derived:2"
+    ],
+    "stem": "The manager refused to comment on the ______ theft.",
+    "opts": [
+     "alleged",
+     "allegedly",
+     "allege",
+     "allegation of"
+    ],
+    "ans": 0,
+    "why": "名詞 theft 前用形容詞 alleged。allegedly 是副詞。"
+   },
+   {
+    "cov": [
+     "grammar_note:3"
+    ],
+    "stem": "Which word has four syllables: \"The man ______ left early\"?",
+    "opts": [
+     "allegedly",
+     "quickly",
+     "alone",
+     "already"
+    ],
+    "ans": 0,
+    "why": "allegedly 念 /əˈledʒɪdli/，有四個音節；quickly、alone 為兩個，already 為三個。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "Because of her nut ______, Ms. Park always checks the menu carefully.",
+    "opts": [
+     "allergy",
+     "allegedly",
+     "allegation",
+     "alleged"
+    ],
+    "ans": 0,
+    "why": "食物過敏是名詞 allergy。其他選項都和指控有關。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "The two banks are ______ planning to merge, according to a business newspaper.",
+    "opts": [
+     "reportedly",
+     "reported",
+     "report",
+     "reporting of"
+    ],
+    "ans": 0,
+    "why": "修飾 planning 用副詞 reportedly（據報導）。其他詞形不能放在此處。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "This software is ______ easy to use, but I have been struggling with it all day.",
+    "opts": [
+     "supposedly",
+     "supposed",
+     "suppose",
+     "supposing"
+    ],
+    "ans": 0,
+    "why": "修飾形容詞 easy 用副詞 supposedly，帶有懷疑語氣。其他詞形不能如此修飾。"
+   },
+   {
+    "cov": [
+     "derived:1"
+    ],
+    "stem": "Several tenants ______ that the owner kept their deposits without reason.",
+    "opts": [
+     "allege",
+     "allegedly",
+     "allegation",
+     "alleged of"
+    ],
+    "ans": 0,
+    "why": "主詞 Several tenants 後需動詞 allege。"
+   },
+   {
+    "cov": [
+     "derived:3"
+    ],
+    "stem": "The director will respond to the ______ at tomorrow's press conference.",
+    "opts": [
+     "allegation",
+     "allege",
+     "allegedly",
+     "allegeable"
+    ],
+    "ans": 0,
+    "why": "the 後需名詞 allegation（指控）。其他是動詞、副詞或非常用詞形。"
+   }
+  ],
+  "investigation": [
+   {
+    "cov": [
+     "collocations:1"
+    ],
+    "stem": "The airline will ______ an investigation into why the baggage was lost.",
+    "opts": [
+     "conduct",
+     "make up",
+     "act",
+     "behave"
+    ],
+    "ans": 0,
+    "why": "conduct an investigation 表示進行調查。make up 是捏造，act、behave 不接此受詞。"
+   },
+   {
+    "cov": [
+     "collocations:2",
+     "grammar_note:2"
+    ],
+    "stem": "The cause of the fire is still under ______.",
+    "opts": [
+     "investigation",
+     "investigate",
+     "investigator",
+     "investigative"
+    ],
+    "ans": 0,
+    "why": "under investigation 是固定片語，需名詞且不加冠詞。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "The city government decided to ______ an investigation after receiving many complaints.",
+    "opts": [
+     "launch",
+     "lend",
+     "lift",
+     "lean"
+    ],
+    "ans": 0,
+    "why": "launch an investigation 表示展開調查。其他動詞不能這樣搭配。"
+   },
+   {
+    "cov": [
+     "collocations:4",
+     "grammar_note:1"
+    ],
+    "stem": "The report is based on a six-month investigation ______ workplace accidents.",
+    "opts": [
+     "into",
+     "onto",
+     "to",
+     "at"
+    ],
+    "ans": 0,
+    "why": "investigation into 表示對某事的調查。其他介系詞不能這樣使用。"
+   },
+   {
+    "cov": [
+     "collocations:5",
+     "note:1"
+    ],
+    "stem": "Only a ______ investigation, one that checks every record, can explain the missing funds.",
+    "opts": [
+     "thorough",
+     "through",
+     "though",
+     "throughout"
+    ],
+    "ans": 0,
+    "why": "thorough investigation 是徹底調查。其他三字拼法相近但不是形容詞「徹底的」。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "Buying the new building was a long-term ______ for the company.",
+    "opts": [
+     "investment",
+     "investigation",
+     "invitation",
+     "investigator"
+    ],
+    "ans": 0,
+    "why": "投入資金以求長期收益是 investment。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "We sent each client an ______ to our anniversary dinner.",
+    "opts": [
+     "invitation",
+     "investigation",
+     "investment",
+     "investigator"
+    ],
+    "ans": 0,
+    "why": "寄給客戶參加晚宴的是 invitation（邀請函）。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "Thank you for your ______ about our office cleaning services; a price list is attached.",
+    "opts": [
+     "inquiry",
+     "probe",
+     "audit",
+     "investigation"
+    ],
+    "ans": 0,
+    "why": "一般顧客詢問用 inquiry。probe、investigation 指對問題或不法的調查，audit 是稽核。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "The newspaper headline read, \"Police ______ into bank fraud widens.\"",
+    "opts": [
+     "probe",
+     "inquire",
+     "investigate",
+     "invest"
+    ],
+    "ans": 0,
+    "why": "此處需名詞，probe 是新聞常用的「追查」。其他是動詞。"
+   },
+   {
+    "cov": [
+     "derived:1"
+    ],
+    "stem": "We have asked the IT department to ______ the repeated system errors.",
+    "opts": [
+     "investigate",
+     "investigation",
+     "investigative",
+     "investigator"
+    ],
+    "ans": 0,
+    "why": "ask someone to 後接原形動詞 investigate。"
+   },
+   {
+    "cov": [
+     "derived:2"
+    ],
+    "stem": "The insurance company sent an ______ to examine the damaged vehicle.",
+    "opts": [
+     "investigator",
+     "investigate",
+     "investigative",
+     "investigation into"
+    ],
+    "ans": 0,
+    "why": "派去查看的是「人」，用 investigator。"
+   },
+   {
+    "cov": [
+     "derived:3"
+    ],
+    "stem": "The magazine is known for its ______ journalism.",
+    "opts": [
+     "investigative",
+     "investigate",
+     "investigator",
+     "investigates"
+    ],
+    "ans": 0,
+    "why": "名詞 journalism 前用形容詞 investigative（調查性的）。"
+   }
+  ],
+  "consistent in appearance with": [
+   {
+    "cov": [
+     "pattern:1",
+     "grammar_note:1"
+    ],
+    "stem": "The replacement tiles are consistent in appearance ______ the original floor.",
+    "opts": [
+     "with",
+     "to",
+     "of",
+     "at"
+    ],
+    "ans": 0,
+    "why": "consistent ... with 表示與…一致，介系詞用 with。"
+   },
+   {
+    "cov": [
+     "note:1",
+     "grammar_note:2"
+    ],
+    "stem": "The report says the powder is consistent in ______ with flour, but laboratory tests are still needed to confirm it.",
+    "opts": [
+     "appearance",
+     "taste testing",
+     "ingredient proof",
+     "appear"
+    ],
+    "ans": 0,
+    "why": "只比較外觀、尚待化驗確認，用 in appearance。appear 是動詞，其他詞組不合此句型。"
+   },
+   {
+    "cov": [
+     "grammar_note:3",
+     "pattern:1"
+    ],
+    "stem": "The handwriting on the form is ______ in appearance with her earlier signatures.",
+    "opts": [
+     "consistent",
+     "consistently",
+     "consistency",
+     "consist"
+    ],
+    "ans": 0,
+    "why": "be 動詞後用形容詞 consistent。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "The new logo is similar in appearance ______ the old one, but the color is brighter.",
+    "opts": [
+     "to",
+     "with",
+     "as",
+     "than"
+    ],
+    "ans": 0,
+    "why": "similar 搭配 to。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "The copy is ______ to the original; even experts cannot find any difference.",
+    "opts": [
+     "identical",
+     "identity",
+     "identify",
+     "identically"
+    ],
+    "ans": 0,
+    "why": "完全相同用形容詞 identical，接 to。其他是名詞、動詞或副詞。"
+   },
+   {
+    "cov": [
+     "similar:3"
+    ],
+    "stem": "The color of the curtains does not ______ the sample we chose.",
+    "opts": [
+     "match",
+     "consist",
+     "similar",
+     "identical"
+    ],
+    "ans": 0,
+    "why": "does not 後接原形動詞 match，直接接受詞。consist 需加 of，其他是形容詞。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "The interview process will ______ a written test and two meetings.",
+    "opts": [
+     "consist of",
+     "consistent with",
+     "constant in",
+     "consist with"
+    ],
+    "ans": 0,
+    "why": "「由…組成」用 consist of。其他組合詞性或意思不符。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "Workers complained about the ______ interruptions during the system upgrade.",
+    "opts": [
+     "constant",
+     "consistent with",
+     "consist",
+     "constantly"
+    ],
+    "ans": 0,
+    "why": "名詞 interruptions 前用形容詞 constant（不斷的）。constantly 是副詞。"
+   }
+  ]
+ },
+ "words": {
+  "uncover": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "SP"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "多指查出詐欺、證據等隱情",
+   "review": false
+  },
+  "sample": {
+   "topic": "BO",
+   "ctx": [
+    "biz",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "HM"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "最常見於商品樣品與品管抽樣",
+   "review": false
+  },
+  "allegedly": {
+   "topic": "FL",
+   "ctx": [
+    "formal"
+   ],
+   "cross": [
+    "SP"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "用於尚未證實的指控",
+   "review": false
+  },
+  "investigation": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "work",
+    "exam"
+   ],
+   "cross": [
+    "SP"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "指對犯罪或問題的正式調查",
+   "review": false
+  },
+  "consistent in appearance with": {
+   "topic": "AL",
+   "ctx": [
+    "formal"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "比對外觀是否相符的抽象表達",
+   "review": false
+  }
+ }
+}

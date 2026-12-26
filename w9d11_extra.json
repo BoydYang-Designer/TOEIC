@@ -1,0 +1,1019 @@
+{
+ "week": 9,
+ "day": 11,
+ "extra_vocab": [
+  {
+   "text": "respond",
+   "type": "word",
+   "cefr": "B1",
+   "ipa": "/rɪˈspɑːnd/",
+   "pos": "v.",
+   "zh": "回應、回覆；採取行動應對；（對治療等）產生反應",
+   "en": "to reply to something, or to take action because of it, or to get better after a treatment",
+   "en_zh": "回覆某事，或因某事採取行動，也指接受治療後好轉",
+   "note": "文章裡的 “last night he even responded because of how viral these claims have gone” 指 Bill Gates 對爆紅的說法公開做出回應。這裡沒有接受詞；respond 比 answer 正式，常用於新聞中的公開回應。",
+   "ctx_zh": "這一位很值得注意，因為他不只在這些 Epstein 檔案中被點名，昨晚他甚至因為這些說法瘋傳而出面回應。",
+   "grammar_note": "【文法】respond 後面接對象要加 to；沒有對象時可單獨使用。\n✓ respond to an email\n✗ respond an email（少了 to）\n\n【辨義】respond 是動詞，response 是名詞。\n✓ Please respond by Friday.\n✓ We are waiting for your response.\n✗ We are waiting for your respond.（要用名詞）",
+   "forms": [
+    {
+     "w": "responds",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "回應",
+     "ipa": "/rɪˈspɑːndz/",
+     "example": {
+      "en": "Our help desk usually responds within one business day.",
+      "zh": "我們的服務台通常一個工作天內回覆。"
+     }
+    },
+    {
+     "w": "responded",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "回應了",
+     "ipa": "/rɪˈspɑːndɪd/",
+     "example": {
+      "en": "More than 200 customers responded to the online survey.",
+      "zh": "超過兩百位顧客回覆了線上問卷。"
+     }
+    },
+    {
+     "w": "responding",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在回應",
+     "ipa": "/rɪˈspɑːndɪŋ/",
+     "example": {
+      "en": "Thank you for responding so quickly to our request.",
+      "zh": "感謝您這麼快回覆我們的要求。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "respond to",
+     "cefr": "B1",
+     "zh": "回覆、回應…【商業・口語】",
+     "example": {
+      "en": "Please respond to this invitation by next Monday.",
+      "zh": "請在下星期一前回覆這份邀請。"
+     }
+    },
+    {
+     "phrase": "respond promptly",
+     "cefr": "B2",
+     "zh": "迅速回覆【正式・商業】",
+     "example": {
+      "en": "Good sales staff respond promptly when clients ask questions.",
+      "zh": "好的業務人員在客戶提問時會迅速回覆。"
+     }
+    },
+    {
+     "phrase": "respond in writing",
+     "cefr": "B2",
+     "zh": "以書面回覆【正式・商業】",
+     "example": {
+      "en": "Tenants must respond in writing within fourteen days.",
+      "zh": "房客必須在十四天內以書面回覆。"
+     }
+    },
+    {
+     "phrase": "respond positively",
+     "cefr": "B2",
+     "zh": "做出正面回應【商業】",
+     "example": {
+      "en": "Investors responded positively to the company's expansion plan.",
+      "zh": "投資人對公司的擴張計畫反應正面。"
+     }
+    },
+    {
+     "phrase": "respond to demand",
+     "cefr": "B2+",
+     "zh": "因應需求【商業】",
+     "example": {
+      "en": "The factory added a shift to respond to demand.",
+      "zh": "工廠增加一個班次以因應需求。"
+     }
+    },
+    {
+     "phrase": "decline to respond",
+     "cefr": "B2+",
+     "zh": "拒絕回應【正式・非直覺：decline 在此是「婉拒」，不是「下降」】",
+     "example": {
+      "en": "A company spokesperson declined to respond to the report.",
+      "zh": "公司發言人拒絕回應該報導。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "電子郵件",
+     "en": "I will respond to your message after the meeting.",
+     "zh": "會議後我會回覆您的訊息。"
+    },
+    {
+     "tag": "公開聲明",
+     "en": "The firm has not yet responded to the complaints.",
+     "zh": "該公司尚未回應這些投訴。"
+    },
+    {
+     "tag": "緊急應變",
+     "en": "Our security team can respond quickly to any alarm.",
+     "zh": "我們的保全團隊能迅速應對任何警報。"
+    },
+    {
+     "tag": "健康",
+     "en": "The patient did not respond well to the new medicine.",
+     "zh": "病人對新藥的反應不佳。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "correspond",
+     "ipa": "/ˌkɔːrəˈspɑːnd/",
+     "cefr": "C1",
+     "diff": "correspond 是「相符」或「通信」，不是針對某事回覆。",
+     "zh": "相符；通信",
+     "kind": [
+      "root",
+      "spell"
+     ],
+     "usage": "常接 with 或 to，表示兩者相符。",
+     "example": {
+      "en": "The invoice amount does not correspond with our purchase order.",
+      "zh": "發票金額和我們的採購單不符。"
+     }
+    },
+    {
+     "word": "response",
+     "ipa": "/rɪˈspɑːns/",
+     "cefr": "B1",
+     "diff": "response 是名詞「回應」，只差字尾一個音。",
+     "zh": "回應、答覆",
+     "kind": [
+      "spell",
+      "sound",
+      "root"
+     ],
+     "usage": "respond 是動詞，response 是名詞。",
+     "example": {
+      "en": "We received a positive response from the new supplier.",
+      "zh": "我們收到新供應商的正面回覆。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "reply",
+     "ipa": "/rɪˈplaɪ/",
+     "cefr": "B1",
+     "diff": "reply 多指用文字或話語回覆；respond 也可指用行動回應。",
+     "zh": "回覆",
+     "example": {
+      "en": "Please reply to all so everyone receives the update.",
+      "zh": "請回覆全部，讓大家都收到更新。"
+     }
+    },
+    {
+     "word": "answer",
+     "ipa": "/ˈænsər/",
+     "cefr": "A1",
+     "diff": "answer 較口語，可直接接受詞，不需要 to。",
+     "zh": "回答、接聽",
+     "example": {
+      "en": "Could someone answer the phone at the front desk?",
+      "zh": "有人能接一下櫃台的電話嗎？"
+     }
+    },
+    {
+     "word": "react",
+     "ipa": "/riˈækt/",
+     "cefr": "B1+",
+     "diff": "react 強調受刺激後的即時反應，常帶情緒；respond 較理性。",
+     "zh": "反應",
+     "example": {
+      "en": "Employees may react badly if the news comes suddenly.",
+      "zh": "消息若來得突然，員工可能反應很差。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "acknowledge",
+     "ipa": "/əkˈnɑːlɪdʒ/",
+     "cefr": "B2+",
+     "pos": "v.",
+     "zh": "告知已收到；承認",
+     "example": {
+      "en": "Please acknowledge receipt of this contract by email.",
+      "zh": "請以電子郵件確認收到此合約。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "response",
+     "ipa": "/rɪˈspɑːns/",
+     "cefr": "B1",
+     "pos": "n.",
+     "zh": "回應",
+     "link": "respond 把 d 改成 se，變名詞",
+     "example": {
+      "en": "Her quick response solved the customer's billing problem right away.",
+      "zh": "她迅速的回應解決了顧客的問題。"
+     }
+    },
+    {
+     "w": "respondent",
+     "ipa": "/rɪˈspɑːndənt/",
+     "cefr": "C1",
+     "pos": "n.",
+     "zh": "（問卷）受訪者",
+     "link": "respond + -ent，做這件事的人，像 student",
+     "example": {
+      "en": "Each respondent will receive a small gift card.",
+      "zh": "每位受訪者都會收到一張小額禮物卡。"
+     }
+    },
+    {
+     "w": "responsive",
+     "ipa": "/rɪˈspɑːnsɪv/",
+     "cefr": "B2+",
+     "pos": "adj.",
+     "zh": "反應迅速的",
+     "link": "response 去 e 加 -ive，像 active",
+     "example": {
+      "en": "The supplier is very responsive to our urgent requests.",
+      "zh": "這家供應商對我們的緊急要求反應很快。"
+     }
+    },
+    {
+     "w": "responsiveness",
+     "ipa": "/rɪˈspɑːnsɪvnəs/",
+     "cefr": "C1",
+     "pos": "n.",
+     "zh": "回應速度、反應力",
+     "link": "responsive + -ness，變名詞，像 kindness",
+     "example": {
+      "en": "Customers praised the responsiveness of our support team.",
+      "zh": "顧客稱讚我們支援團隊的回應速度。"
+     }
+    },
+    {
+     "w": "unresponsive",
+     "ipa": "/ˌʌnrɪˈspɑːnsɪv/",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "沒有反應的",
+     "link": "un-（不）+ responsive",
+     "example": {
+      "en": "The screen became unresponsive after the software update.",
+      "zh": "軟體更新後螢幕就沒有反應了。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "v.",
+     "ipa": "/rɪˈspɑːnd/",
+     "zh": "回應、回覆",
+     "en": "to say or write something as an answer",
+     "en_zh": "用說或寫的方式作答",
+     "in_passage": true,
+     "example": {
+      "en": "The manager responded to my email this morning.",
+      "zh": "經理今天早上回了我的電子郵件。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/rɪˈspɑːnd/",
+     "zh": "採取行動應對",
+     "en": "to take action because something has happened",
+     "en_zh": "因某事發生而採取行動",
+     "distinguish": "後面常接 by + V-ing 說明採取什麼行動。",
+     "example": {
+      "en": "The city responded to the flood by opening shelters.",
+      "zh": "市政府開設避難所來應對水災。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/rɪˈspɑːnd/",
+     "zh": "（對治療等）產生反應",
+     "en": "to change or get better because of a treatment",
+     "en_zh": "因接受治療而出現變化或好轉",
+     "distinguish": "主詞是病人或病症，後面接 to + 治療。",
+     "example": {
+      "en": "Most patients at the clinic respond well to this treatment.",
+      "zh": "多數病人對這種療法反應良好。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "severance",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ˈsevərəns/",
+   "pos": "n.",
+   "zh": "資遣費、遣散；（關係的）中斷",
+   "en": "money paid to a worker who loses a job, or the act of ending a relationship",
+   "en_zh": "付給失去工作者的錢，也指終止某種關係的行為",
+   "note": "文章裡的 “asking for things like two-year severance” 指要求相當於兩年的資遣費。severance 在這裡是 severance pay 的簡稱，屬於人資與合約用語。",
+   "ctx_zh": "舉例來說，這些郵件抱怨 Bill 結束了他們的友誼、把他解僱，並要求像是兩年資遣費之類的東西，甚至還談到他們之間一份價值一億美元的投資合約。",
+   "grammar_note": "【搭配】多益最常見 severance pay 和 severance package。\n✓ receive severance pay\n✓ offer a severance package\n\n【文法】指資遣費時多半不可數，不加 a；說「一套方案」要用 a severance package。\n✓ three months of severance\n✗ a severance（要說 a severance payment 或 package）\n\n【拼字】severance 來自 sever（切斷），不要和 severe（嚴重的）搞混。",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "severance pay",
+     "cefr": "C1",
+     "zh": "資遣費【正式・商業】",
+     "example": {
+      "en": "Laid-off workers will receive severance pay next month.",
+      "zh": "被裁員工下個月會領到資遣費。"
+     }
+    },
+    {
+     "phrase": "severance package",
+     "cefr": "C1",
+     "zh": "資遣方案【商業・非直覺：package 不是包裹，而是一整套給付與福利】",
+     "example": {
+      "en": "The severance package includes six months of health insurance.",
+      "zh": "資遣方案包含六個月的健康保險。"
+     }
+    },
+    {
+     "phrase": "severance agreement",
+     "cefr": "C1",
+     "zh": "離職協議書【正式・商業】",
+     "example": {
+      "en": "Please read the severance agreement carefully before signing it.",
+      "zh": "簽名前請仔細閱讀離職協議書。"
+     }
+    },
+    {
+     "phrase": "severance payment",
+     "cefr": "C1",
+     "zh": "資遣給付款項【正式・商業】",
+     "example": {
+      "en": "The severance payment was sent directly to his bank account.",
+      "zh": "資遣款項直接匯入他的銀行帳戶。"
+     }
+    },
+    {
+     "phrase": "negotiate severance",
+     "cefr": "C1",
+     "zh": "協商資遣條件【商業】",
+     "example": {
+      "en": "She hired a lawyer to help her negotiate severance.",
+      "zh": "她聘請律師協助協商資遣條件。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "人資",
+     "en": "The company offered two months of severance to each employee.",
+     "zh": "公司提供每位員工兩個月的資遣費。"
+    },
+    {
+     "tag": "合約",
+     "en": "Severance is based on how long you have worked here.",
+     "zh": "資遣費依你在此任職的年資計算。"
+    },
+    {
+     "tag": "外交",
+     "en": "The dispute led to the severance of trade relations.",
+     "zh": "這場爭端導致貿易關係中斷。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "severe",
+     "ipa": "/səˈvɪr/",
+     "cefr": "B2",
+     "diff": "severe 是形容詞「嚴重的」，拼法相近但重音與意思不同。",
+     "zh": "嚴重的",
+     "kind": [
+      "spell"
+     ],
+     "usage": "severe 是形容詞，severance 是名詞。",
+     "example": {
+      "en": "The storm caused severe damage to our main warehouse.",
+      "zh": "暴風雨對我們的主倉庫造成嚴重損害。"
+     }
+    },
+    {
+     "word": "several",
+     "ipa": "/ˈsevərəl/",
+     "cefr": "A2",
+     "diff": "several 是「幾個」，前兩個音節和 severance 相同。",
+     "zh": "幾個",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "several 是限定詞，接可數名詞複數。",
+     "example": {
+      "en": "Several employees asked questions about the new policy.",
+      "zh": "幾位員工對新政策提出問題。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "redundancy pay",
+     "cefr": "C1",
+     "diff": "英式英語常用，特指因職位裁撤而發的資遣費。",
+     "zh": "裁員補償金",
+     "example": {
+      "en": "UK staff with two years of service may get redundancy pay.",
+      "zh": "任職滿兩年的英國員工可能可領裁員補償金。"
+     }
+    },
+    {
+     "phrase": "termination pay",
+     "cefr": "C1",
+     "diff": "termination pay 泛指終止僱用時的給付，用詞較偏法律文件。",
+     "zh": "終止僱用給付",
+     "example": {
+      "en": "The contract explains how termination pay is calculated.",
+      "zh": "合約說明終止僱用給付如何計算。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "layoff",
+     "ipa": "/ˈleɪˌɔːf/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "裁員",
+     "example": {
+      "en": "The company announced a layoff of fifty factory workers.",
+      "zh": "公司宣布裁掉五十名工廠員工。"
+     }
+    },
+    {
+     "w": "pension",
+     "ipa": "/ˈpenʃən/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "退休金",
+     "example": {
+      "en": "Mr. Cole will receive a pension after he retires.",
+      "zh": "Cole 先生退休後會領退休金。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "sever",
+     "ipa": "/ˈsevər/",
+     "cefr": "C1",
+     "pos": "v.",
+     "zh": "切斷、斷絕",
+     "link": "severance 的動詞原形；sever + -ance 變名詞",
+     "example": {
+      "en": "The firm decided to sever ties with the dishonest supplier.",
+      "zh": "公司決定和那家不誠實的供應商斷絕往來。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/ˈsevərəns/",
+     "zh": "資遣費、遣散",
+     "en": "money that a company pays when a job ends",
+     "en_zh": "工作終止時公司支付的錢",
+     "in_passage": true,
+     "example": {
+      "en": "He received a year of severance after the merger.",
+      "zh": "合併後他領到一年份的資遣費。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/ˈsevərəns/",
+     "zh": "（關係的）中斷",
+     "en": "the act of ending a relationship or connection",
+     "en_zh": "終止某段關係或聯繫的行為",
+     "distinguish": "常接 of + 關係類名詞，如 ties、relations。",
+     "example": {
+      "en": "The severance of the partnership surprised many investors.",
+      "zh": "合作關係的終止讓許多投資人意外。"
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "respond": [
+   {
+    "cov": [
+     "collocations:1",
+     "grammar_note:1"
+    ],
+    "stem": "All department heads are asked to ______ to the survey by Thursday.",
+    "opts": [
+     "respond",
+     "answer",
+     "response",
+     "complete"
+    ],
+    "ans": 0,
+    "why": "respond to 表示回覆；answer、complete 不加 to，response 是名詞。"
+   },
+   {
+    "cov": [
+     "collocations:2"
+    ],
+    "stem": "Our agents are trained to respond ______ so that callers do not wait.",
+    "opts": [
+     "promptly",
+     "prompt",
+     "promptness",
+     "prompting"
+    ],
+    "ans": 0,
+    "why": "修飾動詞 respond 用副詞 promptly。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "Applicants who wish to appeal the decision must respond in ______.",
+    "opts": [
+     "writing",
+     "written",
+     "write",
+     "writer"
+    ],
+    "ans": 0,
+    "why": "固定片語 in writing 表示以書面方式。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "Shoppers responded ______ to the redesigned store, and sales rose.",
+    "opts": [
+     "positively",
+     "positive",
+     "positivity",
+     "positives"
+    ],
+    "ans": 0,
+    "why": "修飾動詞 responded 用副詞 positively。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "To respond to ______, the bakery now opens two hours earlier.",
+    "opts": [
+     "demand",
+     "demanding",
+     "demandingly",
+     "demandable"
+    ],
+    "ans": 0,
+    "why": "respond to demand 指因應需求，需用名詞。"
+   },
+   {
+    "cov": [
+     "collocations:6"
+    ],
+    "stem": "When asked about the lawsuit, the director ______ to respond.",
+    "opts": [
+     "declined",
+     "reduced",
+     "lowered",
+     "dropped"
+    ],
+    "ans": 0,
+    "why": "decline to respond 指婉拒回應；reduced、lowered、dropped 只有「下降」等義。"
+   },
+   {
+    "cov": [
+     "grammar_note:2",
+     "derived:1"
+    ],
+    "stem": "We sent the proposal on Monday but have not received a ______.",
+    "opts": [
+     "response",
+     "respond",
+     "responsive",
+     "responded"
+    ],
+    "ans": 0,
+    "why": "冠詞後需要名詞 response。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "The serial number on the box does not ______ with the one on the receipt.",
+    "opts": [
+     "correspond",
+     "respond",
+     "response",
+     "responsive"
+    ],
+    "ans": 0,
+    "why": "表示兩者相符用 correspond with。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "Management's ______ to the request was faster than expected.",
+    "opts": [
+     "response",
+     "respond",
+     "responding to",
+     "responsive"
+    ],
+    "ans": 0,
+    "why": "所有格後需要名詞 response。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "Please click \"______ all\" so that the whole team sees your message.",
+    "opts": [
+     "Reply",
+     "Respond",
+     "Answer to",
+     "React"
+    ],
+    "ans": 0,
+    "why": "郵件功能固定說 Reply all。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "Could you ______ the door? A delivery driver is waiting outside.",
+    "opts": [
+     "answer",
+     "respond",
+     "reply",
+     "react"
+    ],
+    "ans": 0,
+    "why": "應門是 answer the door；respond、reply、react 需接 to，且不用於應門。"
+   },
+   {
+    "cov": [
+     "similar:3"
+    ],
+    "stem": "Some customers may ______ angrily when they hear about the price increase.",
+    "opts": [
+     "react",
+     "reaction",
+     "reactive",
+     "reactor"
+    ],
+    "ans": 0,
+    "why": "may 後接原形動詞 react，常用於情緒性的即時反應。"
+   },
+   {
+    "cov": [
+     "derived:2"
+    ],
+    "stem": "Every ______ to the questionnaire will be entered into a prize drawing.",
+    "opts": [
+     "respondent",
+     "response",
+     "responsive",
+     "respond"
+    ],
+    "ans": 0,
+    "why": "能參加抽獎的是人，用 respondent（受訪者）。"
+   },
+   {
+    "cov": [
+     "derived:3"
+    ],
+    "stem": "We chose this vendor because it is highly ______ to client needs.",
+    "opts": [
+     "responsive",
+     "response",
+     "respond",
+     "respondent"
+    ],
+    "ans": 0,
+    "why": "highly 後接形容詞 responsive。"
+   },
+   {
+    "cov": [
+     "derived:4"
+    ],
+    "stem": "The hotel is known for its ______ to guest requests.",
+    "opts": [
+     "responsiveness",
+     "responsive",
+     "respond",
+     "responsively"
+    ],
+    "ans": 0,
+    "why": "所有格 its 後需要名詞 responsiveness。"
+   },
+   {
+    "cov": [
+     "derived:5"
+    ],
+    "stem": "If the app becomes ______, close it and open it again.",
+    "opts": [
+     "unresponsive",
+     "unresponsively",
+     "unresponsiveness",
+     "unrespond"
+    ],
+    "ans": 0,
+    "why": "become 後接形容詞 unresponsive。"
+   },
+   {
+    "cov": [
+     "senses:1"
+    ],
+    "stem": "Ms. Han has not yet ______ to my question about the schedule.",
+    "opts": [
+     "responded",
+     "corresponded with",
+     "reacted on",
+     "answered to"
+    ],
+    "ans": 0,
+    "why": "回覆問題用 respond to。"
+   },
+   {
+    "cov": [
+     "senses:2"
+    ],
+    "stem": "The airline ______ to the strike by adding extra buses for passengers.",
+    "opts": [
+     "responded",
+     "replied that",
+     "answered",
+     "corresponded"
+    ],
+    "ans": 0,
+    "why": "因事件採取行動用 respond to … by + V-ing。"
+   },
+   {
+    "cov": [
+     "senses:3"
+    ],
+    "stem": "The doctor was pleased that the patient ______ well to the therapy.",
+    "opts": [
+     "responded",
+     "replied",
+     "answered",
+     "corresponded"
+    ],
+    "ans": 0,
+    "why": "對治療產生反應固定用 respond to。"
+   },
+   {
+    "cov": [
+     "note:1"
+    ],
+    "stem": "After the news went viral, the chief executive was forced to ______ publicly.",
+    "opts": [
+     "respond",
+     "response",
+     "respondent",
+     "responsive"
+    ],
+    "ans": 0,
+    "why": "to 後接原形動詞 respond，指公開回應。"
+   }
+  ],
+  "severance": [
+   {
+    "cov": [
+     "collocations:1",
+     "grammar_note:1"
+    ],
+    "stem": "Employees whose positions are eliminated are entitled to severance ______.",
+    "opts": [
+     "pay",
+     "fare",
+     "fee",
+     "toll"
+    ],
+    "ans": 0,
+    "why": "資遣費固定說 severance pay；fare 是車資，fee 是服務費，toll 是通行費。"
+   },
+   {
+    "cov": [
+     "collocations:2"
+    ],
+    "stem": "The manager accepted a generous severance ______ that included job-search support.",
+    "opts": [
+     "package",
+     "parcel",
+     "packet of",
+     "luggage"
+    ],
+    "ans": 0,
+    "why": "severance package 指整套資遣方案。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "Before leaving the firm, Mr. Ng signed a severance ______ prepared by the legal team.",
+    "opts": [
+     "agreement",
+     "agreeable",
+     "agree",
+     "agreeably"
+    ],
+    "ans": 0,
+    "why": "severance agreement 是離職協議書；冠詞後需要名詞。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "Her final severance ______ will arrive together with her last paycheck.",
+    "opts": [
+     "payment",
+     "payable",
+     "payer",
+     "paying to"
+    ],
+    "ans": 0,
+    "why": "severance payment 指資遣款項。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "An employment lawyer can help you ______ severance with your former company.",
+    "opts": [
+     "negotiate",
+     "bargaining",
+     "discussion",
+     "talk"
+    ],
+    "ans": 0,
+    "why": "help you 後接原形動詞；talk 不能直接接 severance。"
+   },
+   {
+    "cov": [
+     "grammar_note:2"
+    ],
+    "stem": "Staff who have worked here for five years receive four months of ______.",
+    "opts": [
+     "severance",
+     "a severance",
+     "severances of",
+     "severe"
+    ],
+    "ans": 0,
+    "why": "指資遣費時多半不可數，不加 a。"
+   },
+   {
+    "cov": [
+     "grammar_note:3",
+     "confusable:1"
+    ],
+    "stem": "Due to ______ weather, the outdoor training session has been canceled.",
+    "opts": [
+     "severe",
+     "severance",
+     "several",
+     "sever"
+    ],
+    "ans": 0,
+    "why": "形容天氣嚴重用形容詞 severe。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "The company has opened ______ new branches in the region this year.",
+    "opts": [
+     "several",
+     "severance",
+     "severe",
+     "sever"
+    ],
+    "ans": 0,
+    "why": "複數名詞前表示「幾個」用 several。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "In British offices, money paid when a job is cut is often called ______ pay.",
+    "opts": [
+     "redundancy",
+     "redundant",
+     "reduction of",
+     "refund"
+    ],
+    "ans": 0,
+    "why": "英式用法是 redundancy pay。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "The handbook states that ______ pay is given when the company ends a contract early.",
+    "opts": [
+     "termination",
+     "terminate",
+     "terminal",
+     "terminable"
+    ],
+    "ans": 0,
+    "why": "termination pay 指終止僱用給付。"
+   },
+   {
+    "cov": [
+     "derived:1"
+    ],
+    "stem": "The board voted to ______ all business ties with the agency.",
+    "opts": [
+     "sever",
+     "severance",
+     "severe",
+     "several"
+    ],
+    "ans": 0,
+    "why": "vote to 後接原形動詞 sever（切斷）。"
+   },
+   {
+    "cov": [
+     "senses:1",
+     "note:1"
+    ],
+    "stem": "After losing her job, Ms. Ruiz used her ______ to cover living costs while job hunting.",
+    "opts": [
+     "severance",
+     "tuition",
+     "deposit slip",
+     "admission"
+    ],
+    "ans": 0,
+    "why": "失去工作時公司給的錢是 severance。"
+   },
+   {
+    "cov": [
+     "senses:2"
+    ],
+    "stem": "The ______ of relations between the two firms ended a decade of cooperation.",
+    "opts": [
+     "severance",
+     "severity",
+     "severe",
+     "several"
+    ],
+    "ans": 0,
+    "why": "關係的中斷用 severance of；severity 是嚴重程度。"
+   }
+  ]
+ },
+ "words": {
+  "respond": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "email",
+    "exam"
+   ],
+   "cross": [
+    "TC"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "最常見於職場回覆信件與要求",
+   "review": false
+  },
+  "severance": {
+   "topic": "BW",
+   "ctx": [
+    "biz",
+    "work",
+    "formal"
+   ],
+   "cross": [
+    "FL"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "指離職資遣給付，屬人事薪資範疇",
+   "review": false
+  }
+ }
+}

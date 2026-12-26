@@ -1,0 +1,989 @@
+{
+ "week": 9,
+ "day": 10,
+ "extra_vocab": [
+  {
+   "text": "accomplice",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/əˈkɑːmplɪs/",
+   "pos": "n.",
+   "zh": "共犯、同謀",
+   "en": "a person who helps someone do something wrong or illegal",
+   "en_zh": "幫助別人做壞事或違法行為的人",
+   "note": "文章裡的 “Epstein's accomplice, Ghislaine Maxwell” 用 accomplice 作為 Maxwell 的身分說明，兩者是同位語，表示她是 Epstein 犯行的共犯。這個字帶有明確的負面與法律色彩，多見於新聞和法庭報導。",
+   "ctx_zh": "這些檔案也包括一份 FBI 對 Epstein 某位受害者的訪談，她表示 Epstein 的共犯 Ghislaine Maxwell 曾在一場派對上把她介紹給 Trump，而且據她所說，Ghislaine 很明白地向 Trump 表示這個女孩是他可以接近的對象。",
+   "grammar_note": "【用法】accomplice 指一起做壞事的人，不能用來稱呼一般工作夥伴。\n✓ The thief and his accomplice were arrested.（小偷和共犯）\n✗ My accomplice and I finished the sales report.（正常工作要用 partner 或 colleague）\n\n【搭配】「某人的共犯」用 accomplice of 或所有格；「某件犯罪的共犯」多半用 accomplice to 或 in。\n✓ an accomplice to the fraud\n✓ his accomplice in the theft\n✗ an accomplice for the fraud（介系詞不用 for）",
+   "forms": [
+    {
+     "w": "accomplices",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "共犯（複數）",
+     "ipa": "/əˈkɑːmplɪsɪz/",
+     "example": {
+      "en": "Police are still looking for two accomplices in the warehouse theft.",
+      "zh": "警方仍在尋找倉庫竊案的兩名共犯。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "an accomplice to",
+     "cefr": "C1",
+     "zh": "…的共犯【正式】",
+     "example": {
+      "en": "The former clerk was charged as an accomplice to fraud.",
+      "zh": "那名前職員被控為詐欺共犯。"
+     }
+    },
+    {
+     "phrase": "an accomplice in",
+     "cefr": "C1",
+     "zh": "在…中的同謀【正式】",
+     "example": {
+      "en": "She denied being an accomplice in the billing scheme.",
+      "zh": "她否認自己是那起帳務騙局的同謀。"
+     }
+    },
+    {
+     "phrase": "act as an accomplice",
+     "cefr": "C1",
+     "zh": "充當共犯【正式】",
+     "example": {
+      "en": "The guard was accused of agreeing to act as an accomplice.",
+      "zh": "那名警衛被指控同意充當共犯。"
+     }
+    },
+    {
+     "phrase": "alleged accomplice",
+     "cefr": "C1",
+     "zh": "涉嫌共犯【正式・非直覺：alleged 指被指控但尚未證實】",
+     "example": {
+      "en": "The alleged accomplice has not yet appeared in court.",
+      "zh": "那名涉嫌共犯尚未出庭。"
+     }
+    },
+    {
+     "phrase": "an unwitting accomplice",
+     "cefr": "C2",
+     "zh": "不知情的幫兇【正式・非直覺：不是故意參與，而是在不知情下幫了忙】",
+     "example": {
+      "en": "The bank employee became an unwitting accomplice to the scam.",
+      "zh": "那名銀行行員在不知情下成了詐騙幫兇。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "新聞",
+     "en": "The manager and his accomplice stole money from the company.",
+     "zh": "那名經理和他的共犯偷了公司的錢。"
+    },
+    {
+     "tag": "法律",
+     "en": "Anyone who hides the evidence may be treated as an accomplice.",
+     "zh": "任何藏匿證據的人都可能被視為共犯。"
+    },
+    {
+     "tag": "稽核",
+     "en": "The auditor suspected that the cashier had an accomplice.",
+     "zh": "稽核員懷疑那名出納有同謀。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "accomplish",
+     "ipa": "/əˈkɑːmplɪʃ/",
+     "cefr": "B2",
+     "diff": "accomplish 是動詞「完成、達成」，只有前半部拼法和發音相同。",
+     "zh": "完成、達成",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "accomplish 是動詞，accomplice 是指人的名詞。",
+     "example": {
+      "en": "Our team worked hard to accomplish the yearly sales goal.",
+      "zh": "我們團隊努力達成年度銷售目標。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "partner in crime",
+     "cefr": "B2",
+     "diff": "較口語，常開玩笑指一起做事的好搭檔；accomplice 是嚴肅的法律用法。",
+     "zh": "犯罪同夥；好搭檔",
+     "example": {
+      "en": "Leo is my partner in crime at every company party.",
+      "zh": "每次公司派對，Leo 都是我的好搭檔。"
+     }
+    },
+    {
+     "word": "accessory",
+     "ipa": "/əkˈsesəri/",
+     "cefr": "C1",
+     "diff": "accessory 在法律上多指事前或事後協助、但未必親自犯案的人。",
+     "zh": "（法律）從犯",
+     "example": {
+      "en": "The driver was charged as an accessory after the robbery.",
+      "zh": "那名司機在搶案後以從犯身分被起訴。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "suspect",
+     "ipa": "/ˈsʌspekt/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "嫌疑人",
+     "example": {
+      "en": "The police questioned a suspect about the missing funds.",
+      "zh": "警方就失蹤的款項訊問一名嫌疑人。"
+     }
+    },
+    {
+     "w": "complicit",
+     "ipa": "/kəmˈplɪsət/",
+     "cefr": "C2",
+     "pos": "adj.",
+     "zh": "串通的、有份參與的",
+     "example": {
+      "en": "Several managers were complicit in hiding the losses.",
+      "zh": "幾位經理串通隱瞞虧損。"
+     }
+    }
+   ],
+   "derived": [],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "substantiate",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/səbˈstænʃieɪt/",
+   "pos": "v.",
+   "zh": "證實、提出證據支持",
+   "en": "to show that something is true by giving facts or proof",
+   "en_zh": "用事實或證據證明某件事是真的",
+   "note": "文章裡的 “none of these allegations can be substantiated” 用被動式，表示這些指控無法獲得證實。這是調查報告常見的正式措辭：它說的是「缺乏證據支持」。",
+   "ctx_zh": "但重點是，在文件本身裡，FBI 表示這些指控沒有一項能獲得證實，而且這些說法也沒有可供進一步追查的佐證。",
+   "grammar_note": "【用法】受詞多半是需要證據的說法，如 claim、allegation、argument，不是人或物品。\n✓ substantiate a claim\n✗ substantiate the new employee（要確認身分用 verify）\n\n【文法】substantiate 是及物動詞，後面直接接受詞，常用被動。\n✓ The complaint could not be substantiated.\n✗ substantiate about the complaint（不加介系詞）",
+   "forms": [
+    {
+     "w": "substantiates",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "證實",
+     "ipa": "/səbˈstænʃieɪts/",
+     "example": {
+      "en": "The receipt substantiates her request for a travel refund.",
+      "zh": "收據證實了她的差旅退款申請。"
+     }
+    },
+    {
+     "w": "substantiated",
+     "label": "過去式／過去分詞",
+     "pos": "v.",
+     "zh": "證實了",
+     "ipa": "/səbˈstænʃieɪtɪd/",
+     "example": {
+      "en": "The inspector substantiated the complaint after visiting the factory.",
+      "zh": "稽查員走訪工廠後證實了該投訴。"
+     }
+    },
+    {
+     "w": "substantiating",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在證實",
+     "ipa": "/səbˈstænʃieɪtɪŋ/",
+     "example": {
+      "en": "We are still substantiating the figures in the annual report.",
+      "zh": "我們仍在核實年度報告中的數字。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "substantiate a claim",
+     "cefr": "C1",
+     "zh": "證實主張或索賠【正式・商業】",
+     "example": {
+      "en": "Please attach photos to substantiate a claim for damaged goods.",
+      "zh": "請附上照片以佐證貨物損壞的索賠。"
+     }
+    },
+    {
+     "phrase": "substantiate an allegation",
+     "cefr": "C1",
+     "zh": "證實指控【正式】",
+     "example": {
+      "en": "Investigators found nothing to substantiate an allegation of bribery.",
+      "zh": "調查員找不到任何能證實賄賂指控的資料。"
+     }
+    },
+    {
+     "phrase": "substantiate an argument",
+     "cefr": "C1",
+     "zh": "用證據支持論點【正式】",
+     "example": {
+      "en": "Use recent sales data to substantiate an argument for hiring.",
+      "zh": "用近期銷售資料支持增聘人手的論點。"
+     }
+    },
+    {
+     "phrase": "fully substantiated",
+     "cefr": "C1",
+     "zh": "完全獲得證實【正式】",
+     "example": {
+      "en": "The complaint was fully substantiated by the security video.",
+      "zh": "監視影片完全證實了這項投訴。"
+     }
+    },
+    {
+     "phrase": "fail to substantiate",
+     "cefr": "C1",
+     "zh": "未能證實【正式・商業】",
+     "example": {
+      "en": "The supplier failed to substantiate its reasons for the delay.",
+      "zh": "供應商未能提出證據支持延誤理由。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "理賠",
+     "en": "Customers need original receipts to substantiate their travel expenses.",
+     "zh": "顧客需要收據來證明支出。"
+    },
+    {
+     "tag": "會議",
+     "en": "Can you substantiate that estimate with any market data?",
+     "zh": "你能用市場資料支持那個估計嗎？"
+    },
+    {
+     "tag": "報告",
+     "en": "None of the rumors about the merger have been substantiated.",
+     "zh": "關於合併的傳言沒有一則獲得證實。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "substitute",
+     "ipa": "/ˈsʌbstɪtuːt/",
+     "cefr": "B2",
+     "diff": "substitute 是「代替、替代品」，只有開頭拼法和發音相近。",
+     "zh": "代替；替代品",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "example": {
+      "en": "We had to substitute a different material for the order.",
+      "zh": "我們必須為這筆訂單改用別的材料。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "verify",
+     "ipa": "/ˈverɪfaɪ/",
+     "cefr": "B2",
+     "diff": "verify 是查核是否正確；substantiate 強調拿出證據支持某個說法。",
+     "zh": "查證、核實",
+     "example": {
+      "en": "Please verify your email address before placing an order.",
+      "zh": "下單前請先驗證您的電子郵件地址。"
+     }
+    },
+    {
+     "word": "confirm",
+     "ipa": "/kənˈfɜːrm/",
+     "cefr": "B1",
+     "diff": "confirm 較常用、語氣較中性，也可用於確認預約或出席。",
+     "zh": "確認",
+     "example": {
+      "en": "Please confirm your attendance at the meeting by Friday.",
+      "zh": "請在星期五前確認是否出席會議。"
+     }
+    },
+    {
+     "phrase": "back up",
+     "cefr": "B2",
+     "diff": "較口語的「支持、佐證」說法；substantiate 較正式。",
+     "zh": "佐證、支持",
+     "example": {
+      "en": "Do you have any numbers to back up your idea?",
+      "zh": "你有數據可以佐證你的想法嗎？"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "evidence",
+     "ipa": "/ˈevɪdəns/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "證據",
+     "example": {
+      "en": "There is clear evidence that the new system saves time.",
+      "zh": "有明確證據顯示新系統能節省時間。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "substance",
+     "ipa": "/ˈsʌbstəns/",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "物質；實質內容",
+     "link": "substantiate 的字族基礎字，指「實在的東西」",
+     "example": {
+      "en": "The proposal sounds nice but has little real substance.",
+      "zh": "這份提案聽起來不錯，但沒什麼實質內容。"
+     }
+    },
+    {
+     "w": "substantial",
+     "ipa": "/səbˈstænʃəl/",
+     "cefr": "B2",
+     "pos": "adj.",
+     "zh": "大量的、重大的",
+     "link": "substance 加 -ial 變形容詞，「很有分量的」",
+     "example": {
+      "en": "The new contract will bring a substantial increase in revenue.",
+      "zh": "新合約將帶來大幅的營收成長。"
+     }
+    },
+    {
+     "w": "substantially",
+     "ipa": "/səbˈstænʃəli/",
+     "cefr": "B2+",
+     "pos": "adv.",
+     "zh": "大幅地",
+     "link": "substantial + -ly，變副詞，像 usually",
+     "example": {
+      "en": "Shipping costs have fallen substantially since last spring.",
+      "zh": "運費自去年春天以來大幅下降。"
+     }
+    },
+    {
+     "w": "substantiation",
+     "ipa": "/səbˌstænʃiˈeɪʃən/",
+     "cefr": "C2",
+     "pos": "n.",
+     "zh": "證明、佐證",
+     "link": "substantiate + -ion，動作變名詞，像 creation",
+     "example": {
+      "en": "The claim was rejected for lack of proper substantiation.",
+      "zh": "該索賠因缺乏適當佐證而被駁回。"
+     }
+    },
+    {
+     "w": "unsubstantiated",
+     "ipa": "/ˌʌnsəbˈstænʃieɪtɪd/",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "未經證實的",
+     "link": "un-（不）+ substantiated，像 unconfirmed",
+     "example": {
+      "en": "The company ignored the unsubstantiated rumors about layoffs.",
+      "zh": "公司不理會未經證實的裁員傳言。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": []
+  },
+  {
+   "text": "follow up on",
+   "type": "phrase",
+   "cefr": "B2",
+   "zh": "追蹤、跟進（進一步處理或查證）",
+   "en": "to take more action about something, or to check it again later",
+   "en_zh": "針對某件事採取進一步行動，或稍後再次確認",
+   "note": "文章裡的 “no supporting evidence to follow up on further” 表示沒有可供繼續追查的佐證。這裡的 follow up on 指調查上的「往下追」；在職場信件中則常指跟進先前的討論或要求。",
+   "ctx_zh": "但重點是，在文件本身裡，FBI 表示這些指控沒有一項能獲得證實，而且這些說法也沒有可供進一步追查的佐證。",
+   "pattern": "follow up on + N（事項／要求／線索）",
+   "grammar_note": "【用法】on 後面接要跟進的「事情」；要接聯絡的「人」多半用 follow up with。\n✓ follow up on your request\n✓ follow up with the client\n\n【文法】on 是介系詞，後面接名詞、代名詞或 V-ing，受詞放在 on 後面。\n✓ follow up on it\n✗ follow up it on（不能把受詞放在中間）",
+   "examples": [
+    {
+     "tag": "電子郵件",
+     "en": "I am writing to follow up on my job application.",
+     "zh": "我寫信是想追蹤我的求職申請進度。"
+    },
+    {
+     "tag": "會議",
+     "en": "Who will follow up on the issues raised this morning?",
+     "zh": "今天早上提出的問題由誰跟進？"
+    },
+    {
+     "tag": "客服",
+     "en": "Our staff will follow up on your complaint within two days.",
+     "zh": "我們的員工會在兩天內跟進您的投訴。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "look into",
+     "cefr": "B2",
+     "diff": "look into 重點是調查原因；follow up on 是接續先前的事往下處理。",
+     "zh": "調查",
+     "example": {
+      "en": "The technician will look into the cause of the error.",
+      "zh": "技術人員會調查錯誤的原因。"
+     }
+    },
+    {
+     "phrase": "check on",
+     "cefr": "B1+",
+     "diff": "check on 是查看目前狀況，語氣較口語，不一定有後續行動。",
+     "zh": "查看狀況",
+     "example": {
+      "en": "Let me check on the status of your order.",
+      "zh": "讓我查看一下您訂單的狀態。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "phrase": "keep up with",
+     "cefr": "B2",
+     "diff": "keep up with 是「跟上」速度或消息，不是針對某事採取後續行動。",
+     "zh": "跟上",
+     "kind": [
+      "meaning",
+      "zhsame"
+     ],
+     "example": {
+      "en": "It is hard to keep up with new technology these days.",
+      "zh": "如今要跟上新科技並不容易。"
+     }
+    },
+    {
+     "phrase": "follow through on",
+     "cefr": "C1",
+     "diff": "follow through on 是把承諾或計畫「做到底」，不是追問或查證。",
+     "zh": "貫徹、兌現",
+     "kind": [
+      "spell",
+      "meaning"
+     ],
+     "example": {
+      "en": "The director promised to follow through on the pay increase.",
+      "zh": "主任承諾會兌現加薪。"
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "accomplice": [
+   {
+    "cov": [
+     "collocations:1",
+     "grammar_note:2"
+    ],
+    "stem": "The former accountant was named as an accomplice ______ the tax fraud.",
+    "opts": [
+     "to",
+     "for",
+     "with",
+     "at"
+    ],
+    "ans": 0,
+    "why": "某件犯罪的共犯用 accomplice to 或 in，不用 for、with、at。"
+   },
+   {
+    "cov": [
+     "collocations:2"
+    ],
+    "stem": "Mr. Dale insisted that he had never been an accomplice ______ the theft.",
+    "opts": [
+     "in",
+     "on",
+     "at",
+     "from"
+    ],
+    "ans": 0,
+    "why": "accomplice in + 犯行，表示在其中擔任同謀。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "The clerk refused to ______ as an accomplice and reported the plan to the police.",
+    "opts": [
+     "act",
+     "do",
+     "make",
+     "perform"
+    ],
+    "ans": 0,
+    "why": "act as 表示「充當」；do、make、perform 不能接 as an accomplice 表示此義。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "Because nothing has been proven yet, the report refers to him as an ______ accomplice.",
+    "opts": [
+     "alleged",
+     "allowed",
+     "allocated",
+     "allied"
+    ],
+    "ans": 0,
+    "why": "尚未證實的用 alleged accomplice；allowed 是被允許的，allocated 是被分配的，allied 是結盟的。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "By forwarding the fake invoice without knowing, the assistant became an ______ accomplice.",
+    "opts": [
+     "unwitting",
+     "unwilling to",
+     "unwritten",
+     "unworthy of"
+    ],
+    "ans": 0,
+    "why": "不知情的幫兇是 unwitting accomplice；unwilling to、unworthy of 放在名詞前不合文法，unwritten 是不成文的。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "We need everyone's help to ______ this project before the deadline.",
+    "opts": [
+     "accomplish",
+     "accomplice",
+     "accomplished",
+     "accomplishment"
+    ],
+    "ans": 0,
+    "why": "to 後接原形動詞 accomplish；accomplice 是指人的名詞。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "At office parties, Sam jokingly calls his planning buddy his partner in ______.",
+    "opts": [
+     "crime",
+     "law",
+     "guilt",
+     "theft"
+    ],
+    "ans": 0,
+    "why": "口語固定說法是 partner in crime，常用來開玩笑指好搭檔。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "The man who hid the stolen goods afterward was charged as an ______ after the fact.",
+    "opts": [
+     "accessory",
+     "access",
+     "accessible",
+     "accession"
+    ],
+    "ans": 0,
+    "why": "accessory after the fact 是法律上的事後從犯；其他字意思不符。"
+   },
+   {
+    "cov": [
+     "grammar_note:1"
+    ],
+    "stem": "Ms. Ito thanked her ______ for helping her prepare the client presentation.",
+    "opts": [
+     "colleague",
+     "accomplice",
+     "suspect",
+     "offender"
+    ],
+    "ans": 0,
+    "why": "一般工作夥伴用 colleague；accomplice、offender 是做壞事的人，suspect 是嫌疑人。"
+   },
+   {
+    "cov": [
+     "note:1"
+    ],
+    "stem": "The court report described the man who helped plan the robbery as the thief's ______.",
+    "opts": [
+     "accomplice",
+     "colleague",
+     "client",
+     "successor"
+    ],
+    "ans": 0,
+    "why": "協助犯罪者是 accomplice（共犯），常見於法律與新聞報導。"
+   }
+  ],
+  "substantiate": [
+   {
+    "cov": [
+     "collocations:1",
+     "grammar_note:1"
+    ],
+    "stem": "Policyholders must provide documents to ______ a claim for water damage.",
+    "opts": [
+     "substantiate",
+     "substitute",
+     "substantial",
+     "substance"
+    ],
+    "ans": 0,
+    "why": "substantiate a claim 指提出證據支持索賠；substitute 是代替，其他是形容詞或名詞。"
+   },
+   {
+    "cov": [
+     "collocations:2",
+     "note:1"
+    ],
+    "stem": "The committee closed the case because there was no proof to substantiate the ______.",
+    "opts": [
+     "allegation",
+     "allocation",
+     "allowance",
+     "alliance"
+    ],
+    "ans": 0,
+    "why": "需要證據證實的是 allegation（指控）；其他字是分配、津貼、聯盟。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "She quoted two recent studies to substantiate her ______ for flexible working hours.",
+    "opts": [
+     "argument",
+     "arrangement of",
+     "argue",
+     "arguable"
+    ],
+    "ans": 0,
+    "why": "substantiate an argument 指支持論點；her 後需要名詞 argument。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "The customer's account of the accident was ______ substantiated by three witnesses.",
+    "opts": [
+     "fully",
+     "full",
+     "fill",
+     "fullness"
+    ],
+    "ans": 0,
+    "why": "修飾 substantiated 要用副詞 fully。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "If you fail ______ your travel expenses, the company may not repay you.",
+    "opts": [
+     "to substantiate",
+     "substantiating",
+     "substantiate",
+     "substantiated"
+    ],
+    "ans": 0,
+    "why": "fail 後接 to + 原形動詞。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "When butter is unavailable, the bakery will ______ vegetable oil in the recipe.",
+    "opts": [
+     "substitute",
+     "substantiate",
+     "substance",
+     "substantial"
+    ],
+    "ans": 0,
+    "why": "用別的東西代替是 substitute；substantiate 是證實。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "Please ______ your phone number by entering the code we sent you.",
+    "opts": [
+     "verify",
+     "substantiate",
+     "back up to",
+     "argue"
+    ],
+    "ans": 0,
+    "why": "查核號碼是否正確用 verify；substantiate 用於拿證據支持說法。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "Could you ______ your reservation by replying to this message?",
+    "opts": [
+     "confirm",
+     "substantiate",
+     "back up",
+     "prove of"
+    ],
+    "ans": 0,
+    "why": "確認預約用 confirm；substantiate 與 back up 是佐證說法，不用於預約。"
+   },
+   {
+    "cov": [
+     "similar:3"
+    ],
+    "stem": "Do you have any figures to back ______ your proposal?",
+    "opts": [
+     "up",
+     "on",
+     "out of",
+     "into"
+    ],
+    "ans": 0,
+    "why": "back up 表示佐證、支持。"
+   },
+   {
+    "cov": [
+     "derived:1"
+    ],
+    "stem": "The speech was long, but it had very little ______.",
+    "opts": [
+     "substance",
+     "substantial",
+     "substantially",
+     "substantiate"
+    ],
+    "ans": 0,
+    "why": "little 後需要名詞 substance（實質內容）。"
+   },
+   {
+    "cov": [
+     "derived:2"
+    ],
+    "stem": "The factory made a ______ investment in new equipment last year.",
+    "opts": [
+     "substantial",
+     "substantially",
+     "substance",
+     "substantiate"
+    ],
+    "ans": 0,
+    "why": "名詞 investment 前用形容詞 substantial。"
+   },
+   {
+    "cov": [
+     "derived:3"
+    ],
+    "stem": "Online orders have increased ______ since the website was redesigned.",
+    "opts": [
+     "substantially",
+     "substantial",
+     "substance",
+     "substantiation"
+    ],
+    "ans": 0,
+    "why": "修飾動詞 increased 用副詞 substantially。"
+   },
+   {
+    "cov": [
+     "derived:4"
+    ],
+    "stem": "Requests submitted without written ______ will be returned to the applicant.",
+    "opts": [
+     "substantiation",
+     "substantiate",
+     "substantial",
+     "substantially"
+    ],
+    "ans": 0,
+    "why": "written 後需要名詞 substantiation（佐證）。"
+   },
+   {
+    "cov": [
+     "derived:5"
+    ],
+    "stem": "The manager warned staff not to repeat ______ rumors about the merger.",
+    "opts": [
+     "unsubstantiated",
+     "unsubstantial of",
+     "substantiate",
+     "substantiation of"
+    ],
+    "ans": 0,
+    "why": "名詞 rumors 前用形容詞 unsubstantiated（未經證實的）。"
+   },
+   {
+    "cov": [
+     "grammar_note:2"
+    ],
+    "stem": "The auditor could not ______ the figures listed in the report.",
+    "opts": [
+     "substantiate",
+     "substantiate about",
+     "substantiate for",
+     "substantiate with to"
+    ],
+    "ans": 0,
+    "why": "substantiate 是及物動詞，直接接受詞。"
+   }
+  ],
+  "follow up on": [
+   {
+    "cov": [
+     "pattern:1",
+     "grammar_note:2"
+    ],
+    "stem": "I'd like to follow ______ the quotation I sent you last week.",
+    "opts": [
+     "up on",
+     "on up",
+     "up to on",
+     "upon to"
+    ],
+    "ans": 0,
+    "why": "follow up on + 事項，表示跟進；其他語序錯誤。"
+   },
+   {
+    "cov": [
+     "grammar_note:1"
+    ],
+    "stem": "After the trade show, please follow up ______ every visitor who left a business card.",
+    "opts": [
+     "with",
+     "on",
+     "in",
+     "for"
+    ],
+    "ans": 0,
+    "why": "跟進的對象是人時，多半用 follow up with。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "Engineers will look ______ why the machine stopped during the night shift.",
+    "opts": [
+     "into",
+     "up",
+     "after",
+     "over"
+    ],
+    "ans": 0,
+    "why": "look into 表示調查原因；look up 是查資料，look after 是照顧，look over 是瀏覽文件，不接 why 子句。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "I'll just check ______ the new intern to see how she is doing.",
+    "opts": [
+     "on",
+     "to",
+     "at",
+     "of"
+    ],
+    "ans": 0,
+    "why": "check on 表示查看某人或某事目前的狀況。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "Sales staff read industry news to keep ______ market trends.",
+    "opts": [
+     "up with",
+     "up on to",
+     "on with to",
+     "out of"
+    ],
+    "ans": 0,
+    "why": "keep up with 表示跟上趨勢。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "The mayor announced a plan, but voters doubt she will follow ______ on it.",
+    "opts": [
+     "through",
+     "along",
+     "over",
+     "out of"
+    ],
+    "ans": 0,
+    "why": "follow through on 指把承諾或計畫做到底。"
+   },
+   {
+    "cov": [
+     "note:1"
+    ],
+    "stem": "The police received a useful tip and promised to ______ it.",
+    "opts": [
+     "follow up on",
+     "follow up with to",
+     "keep up with",
+     "follow on up"
+    ],
+    "ans": 0,
+    "why": "針對線索進一步追查用 follow up on。"
+   }
+  ]
+ },
+ "words": {
+  "accomplice": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "SP"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "指犯罪的共犯，最典型在法律情境",
+   "review": false
+  },
+  "substantiate": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "acad",
+    "biz"
+   ],
+   "cross": [
+    "AL"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "多用於以證據支持主張、索賠或指控",
+   "review": false
+  },
+  "follow up on": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "email",
+    "biz"
+   ],
+   "cross": [],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "職場最常指跟進事項與信件",
+   "review": false
+  }
+ }
+}
