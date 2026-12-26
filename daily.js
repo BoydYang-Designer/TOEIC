@@ -677,11 +677,11 @@ function pgOf(x) {
 }
 const PG_ST = { done: ['已完成', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'], doing: ['學習中', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'], new: ['未開始', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'] };
 function pgLines(g) { // 格子裡的三條進度條：灰＝還沒開始、黃＝進行中、綠（滿格）＝達標
-  return [['🎧', g.voice], ['📝', g.quiz], ['🔤', g.word]].map(([ic, o]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span><span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span></span>`).join('');
+  return [['🎧', g.voice], ['🔤', g.word], ['📝', g.quiz]].map(([ic, o]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span><span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span></span>`).join('');
 }
 function pgTip(g) { // 滑鼠停留時的說明
   const v = g.voice, q = g.quiz, w = g.word;
-  return `\n【${PG_ST[g.st][0]}】\n🎧 文章語音：句子達標 ${v.ok}/${v.n}${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n📝 綜合測驗掌握度 ${q.pct}%：考過 ${q.tried} 題、最近答對 ${q.ok} 題，${q.full}/${q.words} 個字已掌握\n🔤 單字語音：${w.ok}/${w.n} 個達標，平均 ${w.avg}%`;
+  return `\n【${PG_ST[g.st][0]}】\n🎧 文章語音：句子達標 ${v.ok}/${v.n}${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n🔤 單字語音：${w.ok}/${w.n} 個達標，平均 ${w.avg}%\n📝 綜合測驗掌握度 ${q.pct}%：考過 ${q.tried} 題、最近答對 ${q.ok} 題，${q.full}/${q.words} 個字已掌握`;
 }
 
 const MX = {
@@ -701,7 +701,7 @@ const MX = {
       <span class="block font-semibold">W${last.week} · D${dShow(last)} ${thName(last)}</span>
       <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
     },
-    legend: () => '🎧 文章語音　📝 綜合測驗掌握度　🔤 單字語音（核心單字＋詳解延伸）<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容，左右滑動可查看更多天。'
+    legend: () => '🎧 文章語音　🔤 單字語音（核心單字＋詳解延伸）　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容，左右滑動可查看更多天。'
   },
   media: {
     label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
