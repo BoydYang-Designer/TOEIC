@@ -5,7 +5,8 @@
 
    資料（都存在 localStorage 的 S 裡，與作答紀錄同一份）
      S.reports  回報：{ id, qid:'w1d1', ref:'Q2', kind, note, reporter, status, adminNote, created, updated, snap }
-     S.marks    入庫：{ id, qid:'w1d1', text, type:'word|phrase|sentence', ctx, from, to, note, created, updated }
+     S.marks    入庫：{ id, qid:'w1d1', text, type:'word|phrase|sentence', ctx, from, to, note, created, updated, form? }
+                form＝圈選的是變化形、但用原形入庫時，文章裡實際的拼法（text:'leave', form:'left'）；舊紀錄沒有這個欄位，照舊可用
    寫回主檔（daily.json）的欄位：每篇文章的 extra_vocab 陣列（由 AI 依本頁產生的提示詞回傳，json_merge_合併JSON.py 補丁合併） */
 
 const dnLine = 'border border-slate-300 dark:border-slate-700';
@@ -758,6 +759,32 @@ function dnRelated(text) { // 找「同一個字的另一種變化形」已入�
   const m = dnMarks().find(q => dnArt(q.qid) && hit(q.text));
   return m ? { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) } : null;
 }
+/* ---- 在文章圈選變化形（left、applied…）----
+     · 原形已在本篇（入庫／核心單字／詳解）→ 維持圈選的字，入庫列顯示「原形已在本篇」，可以另外入庫這個變化形（之後點它就開它自己的詳解）
+     · 原形完全沒入庫 → 改用原形入庫，文章裡的拼法記在 form；沒把握的（left、building…，或有兩種可能）、或原形已在別篇入庫的，先讓使用者選
+     結果寫回 DN.sel：text＝要入庫的字、form＝文章裡的拼法、rel＝本篇的原形、opts＝等使用者選的清單 */
+function dnSelForm(s) {
+  if (!s || s.wf || s.src === 'detail' || s.type !== 'word' || typeof wfBases !== 'function') return; s.wf = 1;
+  const w = s.text, x = dnArt(s.qid); if (!x || !/^[A-Za-z][a-z]+$/.test(w)) return;
+  const inArt = t => { const k = dnKey(t), i = (x.vocab || []).findIndex(v => dnKey(v.word) === k); if (i >= 0) return { text: x.vocab[i].word, where: 'vocab', qid: s.qid, i }; const m = dnMarksOf(s.qid).find(q => q.type !== 'sentence' && dnKey(q.text) === k); return m || dnFindExtra(x, t) ? { text: t, where: dnExtraSrc(x, t) ? 'extra' : 'mark', qid: s.qid } : null; };
+  const old = dnMarksOf(s.qid).find(m => m.type !== 'sentence' && m.src !== 'detail' && dnKey(m.text) === dnKey(w));
+  if (old && !old.form && !dnMerged(old) && old.text.toLowerCase() === w.toLowerCase()) { const b = wfBases(w), bs = b ? b.list.filter(t => !inArt(t) || dnKey(t) === dnKey(w)) : []; if (bs.length) s.conv = { id: old.id, bases: bs }; } // 以前用變化形入庫、還沒有詳解：可以改成原形
+  if (inArt(w)) return; // 這個拼法自己已經在本篇
+  const pre = String(x.passage || '').slice(0, s.from), mid = /^[A-Z]/.test(w) && !/(^|[.!?:\n"“])\s*$/.test(pre); // 句子中間的大寫：可能是名字
+  if (mid && typeof PN !== 'undefined' && PN.isName(w)) return;
+  const B = wfBases(w); if (!B) return;
+  s.form = w; const r = B.list.map(inArt).find(Boolean); if (r) { s.rel = r; return; }
+  const key = [s.qid, s.from, w].join('|'); s.fk = key; s.bases = B.list; s.sure = B.sure && !mid;
+  if (DN.wfPick && DN.wfPick.k === key) s.text = DN.wfPick.t; // 剛選過（手機點按鈕會重新讀一次選取）
+  else if (B.sure && !mid && !dnBanked(B.list[0])) s.text = B.list[0];
+  else s.opts = B.list.concat(w);
+}
+function dnWfUse(t) { const s = DN.sel; if (!s || !s.fk) return; DN.wfPick = { k: s.fk, t }; s.text = t; s.opts = null; dnBar(); }
+function dnWfConv(t) { // 舊的入庫（strayed）改成原形（stray）：同一筆紀錄，只換 text，原本的拼法記在 form
+  const s = DN.sel, m = s && s.conv && dnMarks().find(q => q.id === s.conv.id); if (!m) return;
+  m.form = m.text; m.text = t; m.updated = Date.now(); dnPvReset(); save(); dnSelClear(); dnToast(`已改成用原形 ${t} 入庫`); render();
+}
+const dnFormOf = s => s.form && s.src !== 'detail' && s.form !== s.text ? { form: s.form } : {}; // 入庫紀錄要多存的欄位
 const dnRelWhere = r => r.where === 'vocab' ? '是核心單字' : r.where === 'extra' ? '已有詳解' : '已入庫';
 function dnRelAsk(text) { // 要入庫前：有變化形已在庫就問一下；回傳 true＝照樣入庫
   if (dnBanked(text)) return true;
@@ -768,6 +795,7 @@ function dnBar() {
   let el = document.getElementById('dn-bar');
   if (!DN.sel) { if (el) el.style.display = 'none'; return; }
   if (!el) { el = document.createElement('div'); el.id = 'dn-bar'; document.body.appendChild(el); }
+  dnSelForm(DN.sel);
   const S_ = DN.sel, det = S_.src === 'detail', bk = det ? dnBanked(S_.text) : null;
   // 核心單字（x.vocab）：本篇優先、其次別篇；單複數視為同一個字（magnets ＝ magnet）
   const vk = dnKey(S_.text), vOwn = det ? -1 : ((dnArt(S_.qid) || {}).vocab || []).findIndex(v => dnKey(v.word) === vk);
@@ -777,8 +805,8 @@ function dnBar() {
   const ownM = det ? null : dnMarks().find(m => m.own && m.qid === S_.qid && dnKey(m.text) === dnKey(S_.text)), two = !det && !dup && !!(el2 && el2.merged) && S_.type !== 'sentence', upg = !!(ownM && el2 && el2.merged && S_.type !== 'sentence'); // two＝別篇已有詳解：讓使用者選「補充詳解」或「本篇入庫（複習）」
   const xs0 = det ? (bk && bk.where === 'extra' ? dnArt(bk.qid) : null) : dnExtraSrc(dnArt(S_.qid) || {}, S_.text), xq = xs0 ? idOf(xs0) : ''; // 這個字已有詳解（本篇或別篇）→ 顯示「看詳解」
   const chip = bk ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${bk.where === 'vocab' ? '已是核心單字' : bk.where === 'extra' ? '已有詳解' : (bk.where === 'mark' && !dnArts().some(a => dnFindExtra(a, S_.text)) ? '已入庫・待補詳解' : '已在入庫清單')}</span>` : el2 ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 ${el2.merged ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}">已在 ${el2.label} 入庫${el2.merged ? '，沿用詳解' : '（詳解待補）'}</span>` : vh ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${vh.own ? '已是核心單字' : '核心單字（' + dnLabel(vh.a) + '）'}</span>` : '';
-  const rel = (!bk && !el2 && !vh && !xq && !dup) ? dnRelated(S_.text) : null; // 變化形已在庫
-  const relChip = rel ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${esc(rel.text)} ${dnRelWhere(rel)}</span>` : '';
+  const rel = S_.rel || ((!bk && !el2 && !vh && !xq && !dup) ? dnRelated(S_.text) : null); // 變化形已在庫（S_.rel＝原形就在本篇）
+  const relChip = rel ? ` <span class="ml-1 text-[0.6875rem] rounded px-1.5 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">${esc(rel.text)} ${S_.rel ? '已在本篇' : dnRelWhere(rel)}</span>` : '';
   const relBtn = rel && rel.where === 'vocab' ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-i="${rel.i}" class="dnb-b see">📖 ${esc(rel.text)}</button>`
     : rel && (rel.where === 'extra' || rel.merged) ? `<button onmousedown="event.preventDefault()" onclick="dnGoExtra(this)" data-q="${esc(rel.qid)}" data-t="${esc(rel.text)}" class="dnb-b see">📖 ${esc(rel.text)}</button>` : '';
   el.style.display = '';
@@ -802,7 +830,7 @@ function dnBar() {
     : vh ? mb('see', 'dnGoExtra(this)', `📖 ${esc(S_.text)}`, ` data-q="${esc(idOf(vh.a))}" data-i="${vh.i}"`)
     : (det && bk && dnStudyTarget(S_.text)) ? mb('see', 'dnStudyGo(this.dataset.t)', `📖 ${esc(S_.text)}${bk.where === 'mark' && !dnArts().some(a => dnFindExtra(a, S_.text)) ? '（待補）' : ''}`, ` data-t="${esc(S_.text)}"`) : '';
   const mainB = dup ? mb('ok', 'dnAddMark()', '✓ ' + (ownM ? '已入庫（本篇複習）' : '已入庫'), ' title="按一下進入這個字的學習頁"')
-    : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
+    : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : S_.rel ? `＋ 另外入庫 ${esc(S_.text)}` : S_.fk ? `＋ 入庫 ${esc(S_.text)}` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
   const auS = dnSelAudio(S_.text, S_.type); // 圈選的這段有 mp3，或詳解頁上還沒錄的 🔊（todo）→ 出現「複製檔名」
   const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="${auS.todo ? '還沒錄音。複製之後錄音會用的檔名：' : '複製音檔檔名：'}${esc(auS.name)}（${esc(auS.dir)}）">📋 檔名${auS.todo ? '（未錄）' : ''}</button>` : '';
@@ -814,9 +842,17 @@ function dnBar() {
   const seeRow = `${seeB}${relBtn}${relSolo}`; // 「看詳解」獨立一列、放最大最明顯
   const acts = two ? `${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}${myB}`
     : `${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}${myB}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
+  const wfRow = S_.opts ? `<div class="dnb-row dnb-wf"><span>${S_.sure ? `「${esc(S_.form)}」是 ${esc(S_.bases[0])} 的變化形，${esc(S_.bases[0])} 在別篇已經有了` : `「${esc(S_.form)}」可能是 ${S_.bases.map(esc).join('／')} 的變化形，也可能是獨立的字`}。要用哪一個入庫？</span></div><div class="dnb-row dnb-act">${S_.opts.map(t => mb('sec', 'dnWfUse(this.dataset.t)', `${esc(t)}${t === S_.form ? '（照文章）' : '（原形）'}`, ` data-t="${esc(t)}"`)).join('')}</div>`
+    : S_.rel && !dup ? `<div class="dnb-row dnb-wf"><span>原形 ${esc(S_.rel.text)} 已在本篇。要讓 ${esc(S_.text)} 有自己的詳解，再按「另外入庫」。</span></div>`
+    : S_.fk ? `<div class="dnb-row dnb-wf"><span>${S_.text === S_.form ? '照文章的拼法入庫' : `文章裡是 ${esc(S_.form)}，會以原形入庫`}</span> ${S_.bases.concat(S_.form).filter(t => t !== S_.text).map(t => `<button onmousedown="event.preventDefault()" onclick="dnWfUse(this.dataset.t)" data-t="${esc(t)}" class="dnb-tp">改用 ${esc(t)}</button>`).join(' ')}</div>`
+    : S_.conv ? `<div class="dnb-row dnb-wf"><span>這筆是用 ${esc(S_.text)} 入庫，還沒有自己的詳解。</span> ${S_.conv.bases.map(t => `<button onmousedown="event.preventDefault()" onclick="dnWfConv(this.dataset.t)" data-t="${esc(t)}" class="dnb-tp">改成原形 ${esc(t)}</button>`).join(' ')}</div>` : '';
+  if (S_.opts) { // 還沒選用哪個字：只顯示選項
+    el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.form)}</b></p><button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>${wfRow}<div class="dnb-row dnb-act">${myB}</div></div>`;
+    return;
+  }
   /* 版面：整個面板包在「第一個 div」（.dnb-main）裡，由上到下：標題列（已選＋狀態＋×）→ 第 1 列 單字／片語／句子 → 第 2 列 看詳解／入庫／加到詳解延伸 → 最下面接 deep.js 的「加到深入詳解」（它接在第一個 div 的最後面，所以會落在最底） */
   el.innerHTML = `<div class="dnb-main"><div class="dnb-head"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(S_.text)}</b>${chip || relChip}</p>${keyB}${keyB && auS ? '<span aria-hidden="true" style="width:1px;align-self:stretch;margin:4px 2px;background:currentColor;opacity:.2"></span>' : ''}${mkB}${auB}<button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>
-    ${seeRow ? `<div class="dnb-row dnb-see">${seeRow}</div>` : ''}<div class="dnb-row dnb-act">${acts}</div></div>`;
+    ${wfRow}${seeRow ? `<div class="dnb-row dnb-see">${seeRow}</div>` : ''}<div class="dnb-row dnb-act">${acts}</div></div>`;
 }
 function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Listening 標籤共用）
   cur.mk = !cur.mk;
@@ -1205,13 +1241,14 @@ function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補�
   const exM = dnMarks().find(m => m.qid === s.qid && dnKey(m.text) === dnKey(s.text));
   if (exM && !(exM.own && mode === 'sup')) { if (!dnAskStudy(s.text)) dnToast(exM.own ? '這個已經在本篇入庫（複習用）了' : '這個已經入庫了'); return; }
   if (((dnArt(s.qid) || {}).vocab || []).some(v => dnKey(v.word) === dnKey(s.text))) { dnToast('這是本篇的核心單字，不用入庫（按「看詳解」）'); return; }
-  if (!exM && !dnRelAsk(s.text)) return;
+  if (s.opts) return; // 還沒選要用原形還是照文章的拼法
+  if (!exM && !s.rel && !s.fk && !dnRelAsk(s.text)) return; // s.rel／s.fk：入庫列已經說明原形的狀況，不用再問一次
   const x = dnArt(s.qid), p = String(x ? x.passage : '');
   const now = Date.now();
   const el = dnElsewhere(s.qid, s.text), cx = s.type === 'sentence' ? s.text : dnCtxOf(p, s.from, s.to, s.text);
   const own = mode === 'own' && !!(el && el.merged) && s.type !== 'sentence'; // 別篇已有詳解、只想在本篇複習：不補詳解
   if (exM) { delete exM.own; exM.updated = now; } // 本篇複習 → 改為補充詳解
-  else dnMarks().push({ id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: cx, from: s.from, to: s.to, note: '', ...(own ? { own: true } : {}), created: now, updated: now });
+  else dnMarks().push({ id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: cx, from: s.from, to: s.to, note: '', ...dnFormOf(s), ...(own ? { own: true } : {}), created: now, updated: now });
   const sup = !own && !!(el && el.merged && s.type !== 'sentence' && typeof nwAddSupplement === 'function' && nwAddSupplement(s, cx, x)); // 別篇已有詳解：把這篇的句子交給「新單字」流程，請 AI 判斷要不要補充用法
   save(); dnSelClear();
   dnToast(own ? `已在本篇入庫（複習用），沿用 ${el.label} 的詳解，不補充詳解` : el && el.merged ? (sup ? `已入庫，沿用 ${el.label} 的詳解；這句已加進「新單字」，會請 AI 判斷要不要補充用法` : `已入庫，沿用 ${el.label} 的詳解`) : `已入庫（${DNT[s.type]}）`); render();
@@ -1221,14 +1258,14 @@ function dnKeyMark(text) { // 這個字已收藏的那一筆；沒有＝undefine
   const k = dnKey(text); return dnMarks().find(m => dnKey(m.text) === k && S.saved && S.saved[dnSaveKey(m)]);
 }
 function dnToggleKey() {
-  const s = DN.sel; if (!s || s.type === 'sentence') return;
+  const s = DN.sel; if (!s || s.type === 'sentence' || s.opts) return;
   const on = dnKeyMark(s.text);
   if (on) { toggleSave(dnSaveKey(on)); save(); dnSelClear(); dnToast('已取消重點單字（入庫紀錄保留）'); render(); return; }
   const k = dnKey(s.text);
   let m = dnMarks().find(q => q.qid === s.qid && dnKey(q.text) === k) || dnMarks().find(q => dnKey(q.text) === k && /^[\w-]+$/.test(String(q.id)));
   if (!m) {
     const det = s.src === 'detail', x = dnArt(s.qid), now = Date.now();
-    m = { id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: det ? (s.ctx || s.text) : dnCtxOf(String(x ? x.passage : ''), s.from, s.to, s.text), from: det ? 0 : s.from, to: det ? 0 : s.to, note: '', created: now, updated: now };
+    m = { id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: det ? (s.ctx || s.text) : dnCtxOf(String(x ? x.passage : ''), s.from, s.to, s.text), from: det ? 0 : s.from, to: det ? 0 : s.to, note: '', ...dnFormOf(s), created: now, updated: now };
     if (det) Object.assign(m, { src: 'detail', head: s.head || '' });
     if (dnBanked(s.text)) m.own = true; // 已有詳解／核心單字：只供複習，不再請 AI 補
     dnMarks().push(m);
@@ -1238,7 +1275,8 @@ function dnToggleKey() {
 
 /* 文稿上畫底線：事後在 DOM 上把對應的文字包起來（不影響排版、不影響 timing 句子的 span） */
 function dnLocate(p, m) {
-  if (p.slice(m.from, m.to) === m.text) return { from: m.from, to: m.to };
+  if (p.slice(m.from, m.to) === m.text || (m.form && p.slice(m.from, m.to) === m.form)) return { from: m.from, to: m.to };
+  if (m.form) { const j = p.toLowerCase().indexOf(String(m.form).toLowerCase()); if (j >= 0) return { from: j, to: j + m.form.length }; }
   const i = p.toLowerCase().indexOf(String(m.text).toLowerCase());
   return i < 0 ? null : { from: i, to: i + m.text.length };
 }
@@ -1606,7 +1644,7 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
   const x = dnArt(qid); if (!x) return '';
   const its0 = dnPromptItems(qid, only, fillAll).concat(extraIts || []), its = rng ? its0.slice(rng[0], rng[1]) : its0, lv = x.level || {}, sc = lv.score || 600, isAdd = o => !!(o.fill && o.fill.includes('nwnote') && typeof nwCfOnly === 'function' && nwCfOnly(o.m)), hasAdd = its.some(isAdd), hasFill = its.some(o => o.fill && !isAdd(o)), hasNw = typeof nwNotesFor === 'function' && its.some(o => nwNotesFor(o.m).length), hasProper = its.some(o => !isAdd(o) && dnIsProper(x, o.m));
   const items = its.map(({ m, fill }, i) => {
-    let t = `${i + 1}. ` + (isAdd({ m, fill }) ? '【只追加】' : fill ? '【補齊】' : '') + `type=${m.type}｜text="${m.text}"` + (dnIsProper(x, m) ? '｜專有名詞' : '') + (m.type === 'sentence' || !m.ctx ? '' : `｜所在句："${m.ctx}"`) + (typeof nwNoteTxt === 'function' ? nwNoteTxt(m) : (m.note ? `｜我的備註：${m.note}` : ''));
+    let t = `${i + 1}. ` + (isAdd({ m, fill }) ? '【只追加】' : fill ? '【補齊】' : '') + `type=${m.type}｜text="${m.text}"` + (m.form ? `（文章裡的形式：${m.form}；text 仍寫原形 ${m.text}）` : '') + (dnIsProper(x, m) ? '｜專有名詞' : '') + (m.type === 'sentence' || !m.ctx ? '' : `｜所在句："${m.ctx}"`) + (typeof nwNoteTxt === 'function' ? nwNoteTxt(m) : (m.note ? `｜我的備註：${m.note}` : ''));
     if (isAdd({ m, fill })) { // 「＋新增易混淆字」：不附整筆現有詳解，只附現有項目的字（避免重複），AI 只回新增的
       const e0 = dnFindExtraAny(x, m.text) || {}, ws = a => dnArr(a).map(o => typeof o === 'string' ? o : (o && (o.word || o.phrase))).filter(Boolean).join('、') || '（無）';
       t += `\n   本字：${[e0.ipa, e0.pos, e0.zh].filter(Boolean).join(' ')}\n   現有易混淆（不要重複，也不要改動）：${ws(e0.confusable)}\n   現有近義片語（不要重複）：${ws(e0.similar)}\n   現有相關字（不要重複）：${dnArr(e0.family).map(o => o && o.w).filter(Boolean).join('、') || '（無）'}`;
@@ -1911,9 +1949,9 @@ function dnImportMarks(input) {
       let add = 0, upd = 0;
       arr.forEach(r => {
         if (!r || typeof r.id !== 'string' || typeof r.qid !== 'string' || !r.text) return;
-        const n = { id: r.id, qid: r.qid, text: String(r.text), type: DNT[r.type] ? r.type : 'word', ctx: String(r.ctx || r.text), from: +r.from || 0, to: +r.to || 0, note: String(r.note || ''), ...(r.nw ? { nw: String(r.nw) } : {}), ...(r.own ? { own: true } : {}), created: +r.created || Date.now(), updated: +r.updated || +r.created || Date.now() };
+        const n = { id: r.id, qid: r.qid, text: String(r.text), type: DNT[r.type] ? r.type : 'word', ctx: String(r.ctx || r.text), from: +r.from || 0, to: +r.to || 0, note: String(r.note || ''), ...(r.nw ? { nw: String(r.nw) } : {}), ...(r.own ? { own: true } : {}), ...(r.form ? { form: String(r.form) } : {}), created: +r.created || Date.now(), updated: +r.updated || +r.created || Date.now() };
         const o = dnMarks().find(q => q.id === n.id) || dnMarks().find(q => q.qid === n.qid && dnKey(q.text) === dnKey(n.text));
-        if (!o) { dnMarks().push(n); dnPvReset(); add++; } else if (n.updated > (o.updated || 0)) { n.id = o.id; Object.assign(o, n); if (!n.own) delete o.own; dnPvReset(); upd++; }
+        if (!o) { dnMarks().push(n); dnPvReset(); add++; } else if (n.updated > (o.updated || 0)) { n.id = o.id; Object.assign(o, n); if (!n.own) delete o.own; if (!n.form) delete o.form; dnPvReset(); upd++; }
       });
       save(); dnToast(`匯入完成：新增 ${add}、更新 ${upd}`); render();
     } catch (e) { alert('匯入失敗：' + e.message); }
@@ -1983,7 +2021,7 @@ function dnDetailData() {
 function dnHiCtx(ctx, text, x) { // 詳解頁「在文章裡」：本字黃底；傳入 x（所在文章）時，同一句裡本篇已入庫的片語另外畫紫色底線，點一下開該片語詳解
   const c = String(ctx), lc = c.toLowerCase(), i = lc.indexOf(String(text).toLowerCase());
   const ph = x ? dnCtxPhrases(c, text, x) : [];
-  const main = i < 0 ? null : { a: i, b: i + String(text).length };
+  const wf = i < 0 && typeof wfFindIn === 'function' ? wfFindIn(c, text) : null, main = i >= 0 ? { a: i, b: i + String(text).length } : wf ? { a: wf.i, b: wf.i + wf.w.length } : null; // 句子裡是變化形（left）：標那個字
   if (!ph.length) return main ? esc(c.slice(0, main.a)) + `<b class="bg-amber-100 dark:bg-amber-400/20 rounded">${esc(c.slice(main.a, main.b))}</b>` + esc(c.slice(main.b)) : esc(c);
   const cuts = new Set([0, c.length]); ph.forEach(p => { cuts.add(p.a); cuts.add(p.b); }); if (main) { cuts.add(main.a); cuts.add(main.b); }
   const pts = [...cuts].sort((a, b) => a - b); let out = '';
@@ -2206,7 +2244,8 @@ function dnInPassage(x, text) {
   const p = String((x && x.passage) || ''), t = String(text || '').trim(); if (!p || !t) return -1;
   if (/\s/.test(t)) return p.toLowerCase().indexOf(t.toLowerCase());
   const mm = new RegExp('\\b' + t.replace(/e$/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*', 'i').exec(p);
-  return mm ? mm.index : -1;
+  if (mm) return mm.index;
+  const f = typeof wfFindIn === 'function' ? wfFindIn(p, t) : null; return f ? f.i : -1; // 文章裡只有變化形（leave → left）
 }
 const dnMkInArt = q => { const a = dnArt(q.qid); return !!a && q.src !== 'detail' && dnInPassage(a, q.text) >= 0; }; // 這筆入庫真的是從那篇文章選出來的
 function dnFullCtx(x, text, m, T) {
@@ -2214,7 +2253,7 @@ function dnFullCtx(x, text, m, T) {
   // 所在句一律從「這篇文章的原文」找：字不在文章裡就回傳空字串（從詳解頁入庫的字，存的 ctx 只是字本身或別處的例句，不能當成文章裡的句子）
   const p = String(x.passage || ''), lt = String(text).toLowerCase(), i0 = dnInPassage(x, text);
   if (i0 < 0) return '';
-  const i = m && m.to > m.from && p.toLowerCase().slice(m.from, m.to) === lt ? m.from : i0;
+  const i = m && m.to > m.from && [lt, String(m.form || lt).toLowerCase()].includes(p.toLowerCase().slice(m.from, m.to)) ? m.from : i0;
   let full = dnCtxOf(p, i, i + String(text).length, text);
   if (full.length <= String(text).length) { // 切句函式沒有切到（回傳的只有字本身）→ 自己用標點切出這一句
     const a = Math.max(p.lastIndexOf('.', i - 1), p.lastIndexOf('?', i - 1), p.lastIndexOf('!', i - 1), p.lastIndexOf('\n', i - 1)) + 1, r = /[.!?]+(?=\s|$)|\n/.exec(p.slice(i)), b = r ? i + r.index + (r[0] === '\n' ? 0 : r[0].length) : p.length;

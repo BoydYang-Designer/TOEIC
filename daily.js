@@ -953,7 +953,7 @@ function dfPpDiff(a, b) { // 簡報句型逐項：以 phrase 當身分
 /* 單字是否出現在文稿（與 json_merge_合併JSON.py／passageHtml 同規則：片語須完整，單字容許字尾變化） */
 const dfHas = (p, w) => { w = String(w || '').trim(); if (!w) return false; const s = /\s/.test(w) ? w : w.replace(/e$/i, ''); return new RegExp('\\b' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(p); };
 const mkSpan = m => m.src !== 'detail' && m.to > m.from;
-const mkLostIn = (x, p) => dnMarksOf(idOf(x)).filter(m => mkSpan(m) && !String(p).toLowerCase().includes(String(m.text).toLowerCase()));
+const mkLostIn = (x, p) => dnMarksOf(idOf(x)).filter(m => mkSpan(m) && ![m.text, m.form].some(t => t && String(p).toLowerCase().includes(String(t).toLowerCase())));
 
 /* 入庫標註重新對位：文稿被補丁改過後，位置（from／to）可能不對。找最近的同字重新對上；找不到的不動（網頁只是不畫底線，不會壞） */
 function mkRelink() {
@@ -961,9 +961,9 @@ function mkRelink() {
   dnMarks().forEach(m => {
     if (!mkSpan(m)) return;
     const x = dnArt(m.qid); if (!x) return;
-    const p = String(x.passage || ''), t = String(m.text || '').toLowerCase(); if (!t) return;
+    const p = String(x.passage || ''), L = p.toLowerCase(), t = [m.form, m.text].map(v => String(v || '').toLowerCase()).find(v => v && L.includes(v)); if (!t) return; // form＝用原形入庫時，文章裡實際的拼法（left → leave）
     if (p.slice(m.from, m.to).toLowerCase() === t) return;
-    const L = p.toLowerCase(); let best = -1, i = L.indexOf(t);
+    let best = -1, i = L.indexOf(t);
     while (i >= 0) { if (best < 0 || Math.abs(i - m.from) < Math.abs(best - m.from)) best = i; i = L.indexOf(t, i + 1); }
     if (best < 0) return;
     m.from = best; m.to = best + t.length;
@@ -2126,7 +2126,8 @@ function zhHtml(x) { // 中文翻譯：播放時中英文同一句一起亮，�
   return out;
 }
 function passageChunker(x) { // 英文文字 → HTML（逃逸＋依「標示單字」開關標出本篇的核心單字、新增詳解的單字／片語、入庫的單字／片語）
-  let re = null; const idx = new Map(), ex = new Map(); // idx：標示字（小寫字幹）→ 核心單字序號；ex：標示字 → 本篇新增字詞原文（點了開它的詳解）
+  let re = null; const idx = new Map(), ex = new Map(), fm = new Map(); // fm：變化形 → 原形
+   // idx：標示字（小寫字幹）→ 核心單字序號；ex：標示字 → 本篇新增字詞原文（點了開它的詳解）
   if (cur.hl !== false) {
     const esc_ = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), stemOf = w => /\s/.test(w) ? w.replace(/\s+/g, ' ') : w.replace(/e$/i, '');
     const ents = x.vocab.map((v, i) => ({ w: String(v.word || '').trim(), i })).filter(o => o.w)
@@ -2142,11 +2143,21 @@ function passageChunker(x) { // 英文文字 → HTML（逃逸＋依「標示單
       const st = stemOf(w), k = st.toLowerCase(); if (idx.has(k) || ex.has(k)) return;
       ex.set(k, w); ents.push({ e: esc_(st).replace(/ /g, '\\s+'), k, i: null });
     });
-    ents.sort((a, b) => b.e.length - a.e.length);
+    /* 變化形：原形在庫，文章裡是 left／applied／children 這種「開頭和原形不一樣」的也標，點了開原形；變化形自己也入庫的（ex／idx 已有）不蓋掉，點了開它自己的 */
+    if (typeof wfForms === 'function') {
+      const own = new Set(ents.map(o => dnKey(o.k)).concat([...ex.values()].map(dnKey), x.vocab.map(v => dnKey(v.word))));
+      const put = (f, base, i, sure) => { const k = f.toLowerCase(); if (idx.has(stemOf(k)) || ex.has(stemOf(k)) || own.has(dnKey(k)) || fm.has(k)) return; fm.set(k, { w: base, i, sure }); ents.push({ e: esc_(k) + '(?![a-z])', k, i: null }); };
+      if (typeof dnMarksOf === 'function') dnMarksOf(idOf(x)).forEach(m => { if (m && m.form && m.type !== 'sentence' && /^[a-z]+$/i.test(m.form)) put(m.form, m.text, idx.get(stemOf(m.text).toLowerCase()), true); });
+      const each = (w, i) => { w = String(w || '').trim(); if (!/^[a-z]{2,}$/i.test(w) || (/^[A-Z]/.test(w) && PN.isName(w))) return; const st = stemOf(w).toLowerCase(), adj = /[^aeiou]y$/i.test(w) && /\badj/i.test(String((i != null ? x.vocab[i] : dnFindExtraAny(x, w) || {}).pos || '')); wfForms(w, adj).forEach(f => { if (!f.startsWith(st)) put(f, w, i, false); }); };
+      x.vocab.forEach((v, i) => each(v.word, i)); [...ex.values()].forEach(w => each(w));
+    }
+    ents.sort((a, b) => b.k.length - a.k.length);
     if (ents.length) re = new RegExp('\\b(' + ents.map(o => o.e).join('|') + ')[a-z]*', 'gi');
   }
-  return str => { const t = esc(str); return re ? t.replace(re, (m, g) => {
-    const k = String(g).toLowerCase().replace(/\s+/g, ' '), i = idx.get(k);
+  return str => { const t = esc(str); return re ? t.replace(re, (m, g, off) => {
+    let k = String(g).toLowerCase().replace(/\s+/g, ' '); const f = fm.get(k);
+    if (f) { if (!f.sure && wfSkip(t, off, m)) return m; if (f.i == null) return `<mark class="hl" data-vx="${esc(f.w)}" style="cursor:pointer" title="${esc(f.w)} 的變化形：點一下看 ${esc(f.w)} 的詳解" onclick="hlOpenX(event,this.dataset.vx)">${m}</mark>`; }
+    const i = f ? f.i : idx.get(k);
     if (i != null) return `<mark class="hl" data-vi="${i}" style="cursor:pointer" title="點一下看詳解" onclick="hlOpen(event,${i})">${m}</mark>`;
     const w = ex.get(k); if (w == null) return `<mark class="hl">${m}</mark>`;
     return `<mark class="hl" data-vx="${esc(w)}" style="cursor:pointer" title="點一下看詳解" onclick="hlOpenX(event,this.dataset.vx)">${m}</mark>`; }) : t; };

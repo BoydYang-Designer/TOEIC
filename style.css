@@ -398,6 +398,9 @@ body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[da
 #dn-bar .dnb-b.pri .dnb-tag.wait{background:rgba(255,255,255,.9);color:#b45309}
 .dark #dn-bar .dnb-tag.wait{background:rgba(251,191,36,.2);color:#fcd34d}
 .dark #dn-bar .dnb-tag.use{background:rgba(16,185,129,.2);color:#6ee7b7}
+/* 圈選到變化形時的說明列（原形／照文章的拼法） */
+#dn-bar .dnb-wf{font-size:.8125rem;line-height:1.5;color:#475569}
+.dark #dn-bar .dnb-wf{color:#cbd5e1}
 /* 面板最後面接的其他區塊（例如 deep.js 的「加到深入詳解」）：固定排在最底、獨立一列、整列寬 */
 #dn-bar .dnb-main>:not(.dnb-head):not(.dnb-row){order:99;flex:none;width:100%;margin:0}
 @media (max-width:767px){
