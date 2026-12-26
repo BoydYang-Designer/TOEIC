@@ -288,6 +288,57 @@
       "review": false
     },
     {
+      "word": "a stack of",
+      "topic": "EP",
+      "ctx": [
+        "exam",
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "BO",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "辦公文件、Part 1 照片與餐盤",
+      "review": false
+    },
+    {
+      "word": "a variety of",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "飯店房型、商店與健康飲食",
+      "review": false
+    },
+    {
+      "word": "a wide range of",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "EP",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "產品廣告、徵才與服務",
+      "review": false
+    },
+    {
       "word": "abide",
       "topic": "FL",
       "ctx": [
@@ -964,6 +1015,23 @@
       "review": false
     },
     {
+      "word": "acquire",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "HM"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "公司併購、履歷與口味",
+      "review": false
+    },
+    {
       "word": "across the board",
       "topic": "AL",
       "ctx": [
@@ -1069,6 +1137,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "電源轉接器最典型，也指產品轉接座",
+      "review": false
+    },
+    {
+      "word": "additional",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "EC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "費用、資訊與人力",
       "review": false
     },
     {
@@ -1403,6 +1488,23 @@
       "review": false
     },
     {
+      "word": "advice",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "職場建議、醫囑與求助",
+      "review": false
+    },
+    {
       "word": "advisable",
       "topic": "AL",
       "ctx": [
@@ -1516,6 +1618,23 @@
       "review": false
     },
     {
+      "word": "afford",
+      "topic": "SC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "購物、客戶與房價",
+      "review": false
+    },
+    {
       "word": "affordable",
       "topic": "DC",
       "ctx": [
@@ -1610,6 +1729,22 @@
       "cefr": "B1",
       "why": "對照反對靠著，多義介系詞",
       "review": true
+    },
+    {
+      "word": "against the grain",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "HM",
+        "AE"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "個性、藝術與創意",
+      "review": false
     },
     {
       "word": "agent",
@@ -2115,6 +2250,39 @@
       "review": false
     },
     {
+      "word": "aloud",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "EP",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "課堂朗讀、自言自語與提醒",
+      "review": false
+    },
+    {
+      "word": "alter",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "DC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "服飾修改、行程與策略",
+      "review": false
+    },
+    {
       "word": "alternate",
       "topic": "AL",
       "ctx": [
@@ -2161,6 +2329,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "提出替代選項的連接副詞",
+      "review": false
+    },
+    {
+      "word": "altitude",
+      "topic": "TT",
+      "ctx": [
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "GP",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "機上廣播、登山與地理",
       "review": false
     },
     {
@@ -2452,6 +2636,23 @@
       "review": false
     },
     {
+      "word": "analyze",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "資料分析、實驗與運動",
+      "review": false
+    },
+    {
       "word": "anchor",
       "topic": "BO",
       "ctx": [
@@ -2480,6 +2681,23 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "歷史遺跡與古文明",
+      "review": false
+    },
+    {
+      "word": "and so on",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "EC",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "物品清單、說明與日常",
       "review": false
     },
     {
@@ -2927,6 +3145,22 @@
       "review": false
     },
     {
+      "word": "appetite",
+      "topic": "FL",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "看病、用餐與投資比喻",
+      "review": false
+    },
+    {
       "word": "appetizer",
       "topic": "DC",
       "ctx": [
@@ -3329,6 +3563,23 @@
       "review": true
     },
     {
+      "word": "arises",
+      "topic": "PI",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "EC",
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "合約、職場支援與法律",
+      "review": false
+    },
+    {
       "word": "aroma",
       "topic": "FL",
       "ctx": [
@@ -3499,6 +3750,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "自我介紹、家人與老店",
+      "review": false
+    },
+    {
+      "word": "as part of",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B1+",
+      "why": "特賣公告、旅遊行程與工作",
       "review": false
     },
     {
@@ -3849,6 +4117,56 @@
       "review": false
     },
     {
+      "word": "at first glance",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "商品比較、報告與購屋",
+      "review": false
+    },
+    {
+      "word": "at immediate risk of",
+      "topic": "MD",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "GP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "醫療急症、建築安全與公司財務",
+      "review": false
+    },
+    {
+      "word": "at least",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "MD",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "機場公告、健康與安慰",
+      "review": false
+    },
+    {
       "word": "at no cost",
       "topic": "BO",
       "ctx": [
@@ -3894,6 +4212,23 @@
       "reg": "formal",
       "cefr": "B1+",
       "why": "表示目前時間點的時間副詞片語",
+      "review": false
+    },
+    {
+      "word": "at random",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "acad"
+      ],
+      "cross": [
+        "SC",
+        "PI"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "抽獎、問卷與安檢",
       "review": false
     },
     {
@@ -5076,6 +5411,23 @@
       "review": false
     },
     {
+      "word": "based on",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "acad"
+      ],
+      "cross": [
+        "BO",
+        "AE"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "徵才薪資、電影與報告",
+      "review": false
+    },
+    {
       "word": "baseless",
       "topic": "AL",
       "ctx": [
@@ -5523,6 +5875,22 @@
       "reg": "formal",
       "cefr": null,
       "why": "on behalf of 用於代表他人，商務書信常見",
+      "review": false
+    },
+    {
+      "word": "behind the curve",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "EP"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "科技、教育與市場趨勢",
       "review": false
     },
     {
@@ -6346,6 +6714,22 @@
       "reg": "neutral",
       "cefr": "A1",
       "why": "飲料、回收與藥瓶",
+      "review": false
+    },
+    {
+      "word": "bottleneck",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "TT",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "生產線、交通與審核",
       "review": false
     },
     {
@@ -8270,6 +8654,23 @@
       "review": true
     },
     {
+      "word": "certain",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "特價公告、確認與合約",
+      "review": false
+    },
+    {
       "word": "certainly",
       "topic": "EC",
       "ctx": [
@@ -8369,6 +8770,23 @@
       "review": false
     },
     {
+      "word": "chain reaction",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "GP"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "新聞、訂單延誤與交通",
+      "review": false
+    },
+    {
       "word": "chairperson",
       "topic": "BW",
       "ctx": [
@@ -8446,6 +8864,23 @@
       "reg": "neutral",
       "cefr": "A1",
       "why": "改期、轉車與找零",
+      "review": false
+    },
+    {
+      "word": "channel",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "銷售通路、電視與影音",
       "review": false
     },
     {
@@ -8908,6 +9343,23 @@
       "review": false
     },
     {
+      "word": "citizen",
+      "topic": "PI",
+      "ctx": [
+        "formal",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "TT",
+        "HM"
+      ],
+      "reg": "formal",
+      "cefr": "B1+",
+      "why": "票價、簽證與報稅",
+      "review": false
+    },
+    {
       "word": "city council",
       "topic": "SP",
       "ctx": [
@@ -9000,6 +9452,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "說明釐清的溝通動詞，無特定領域",
+      "review": false
+    },
+    {
+      "word": "clarity",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "TC",
+        "EC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "會議、螢幕與溝通",
       "review": false
     },
     {
@@ -9604,6 +10073,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "形容物品色彩豐富",
+      "review": false
+    },
+    {
+      "word": "column",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "acad"
+      ],
+      "cross": [
+        "AE",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "試算表、報紙專欄與建築",
       "review": false
     },
     {
@@ -10323,6 +10809,23 @@
       "review": false
     },
     {
+      "word": "complement",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "FL",
+        "DC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "餐酒搭配、公司合作與穿搭",
+      "review": false
+    },
+    {
       "word": "complementary",
       "topic": "AL",
       "ctx": [
@@ -10336,6 +10839,23 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "互補，抽象評價詞",
+      "review": false
+    },
+    {
+      "word": "completely",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "飯店、免費優惠與同意",
       "review": false
     },
     {
@@ -10353,6 +10873,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "完成完工的泛用抽象名詞",
+      "review": false
+    },
+    {
+      "word": "complex",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "DC",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "合約、園區與軟體",
       "review": false
     },
     {
@@ -10541,6 +11078,23 @@
       "review": false
     },
     {
+      "word": "comprehensive",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B2+",
+      "why": "保險、報告與指南",
+      "review": false
+    },
+    {
       "word": "compromise",
       "topic": "ER",
       "ctx": [
@@ -10588,6 +11142,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "概念構想的通用抽象名詞",
+      "review": false
+    },
+    {
+      "word": "concerned",
+      "topic": "ER",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "EC",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "客服反映、醫療與家人",
       "review": false
     },
     {
@@ -10669,6 +11240,23 @@
       "reg": "neutral",
       "cefr": "B2+",
       "why": "計畫與例子的「具體」，本義是混凝土",
+      "review": false
+    },
+    {
+      "word": "condition",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "MD",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "二手商品、合約與工作環境",
       "review": false
     },
     {
@@ -11143,6 +11731,23 @@
       "review": false
     },
     {
+      "word": "consequence",
+      "topic": "EP",
+      "ctx": [
+        "formal",
+        "biz",
+        "acad"
+      ],
+      "cross": [
+        "PI",
+        "ER"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "警告、責任與新聞影響",
+      "review": false
+    },
+    {
       "word": "consider",
       "topic": "BO",
       "ctx": [
@@ -11400,6 +12005,23 @@
       "review": false
     },
     {
+      "word": "consumer",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "GP",
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "市調、消費權益與環保",
+      "review": false
+    },
+    {
       "word": "consumption",
       "topic": "CE",
       "ctx": [
@@ -11479,6 +12101,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "對現狀感到滿足，注意重音位置",
+      "review": false
+    },
+    {
+      "word": "contents",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "包裹、目錄與訊息",
       "review": false
     },
     {
@@ -12095,6 +12734,23 @@
       "review": false
     },
     {
+      "word": "corporate",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "企業文化、公司活動與飯店優惠",
+      "review": false
+    },
+    {
       "word": "correct",
       "topic": "EC",
       "ctx": [
@@ -12328,6 +12984,23 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "日常最常指店家櫃檯與廚房檯面",
+      "review": false
+    },
+    {
+      "word": "counterfeit",
+      "topic": "PI",
+      "ctx": [
+        "formal",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "SC",
+        "AE"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "偽鈔、仿冒包包與藝術品",
       "review": false
     },
     {
@@ -12692,6 +13365,23 @@
       "review": false
     },
     {
+      "word": "crisis",
+      "topic": "PI",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "GP"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "能源短缺、金融與管理",
+      "review": false
+    },
+    {
       "word": "criteria",
       "topic": "AL",
       "ctx": [
@@ -12738,6 +13428,23 @@
       "reg": "academic",
       "cefr": null,
       "why": "教育與學術重視的思考能力",
+      "review": false
+    },
+    {
+      "word": "criticism",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "AE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "職場意見、新聞與影評",
       "review": false
     },
     {
@@ -13098,6 +13805,23 @@
       "review": false
     },
     {
+      "word": "customer",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "商店、客服與滿意度",
+      "review": false
+    },
+    {
       "word": "customer appreciation sale",
       "topic": "BO",
       "ctx": [
@@ -13191,6 +13915,23 @@
       "cefr": null,
       "why": "海關與國際貿易規定",
       "review": true
+    },
+    {
+      "word": "cut back on",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "健康飲食、公司節流與外食",
+      "review": false
     },
     {
       "word": "cutout",
@@ -13518,6 +14259,23 @@
       "review": false
     },
     {
+      "word": "decade",
+      "topic": "TQ",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "BO",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "公司歷史、新聞與友誼",
+      "review": false
+    },
+    {
       "word": "decide",
       "topic": "BW",
       "ctx": [
@@ -13566,6 +14324,23 @@
       "cefr": null,
       "why": "甲板、露臺、簡報等多義，領域分散",
       "review": true
+    },
+    {
+      "word": "declare",
+      "topic": "TT",
+      "ctx": [
+        "formal",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "PI",
+        "SC"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "海關申報、報稅與宣布",
+      "review": false
     },
     {
       "word": "decline",
@@ -14431,6 +15206,23 @@
       "review": false
     },
     {
+      "word": "desire",
+      "topic": "ER",
+      "ctx": [
+        "formal",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "AL"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "職涯目標、飯店服務與徵才",
+      "review": false
+    },
+    {
       "word": "desktop",
       "topic": "TC",
       "ctx": [
@@ -14663,6 +15455,23 @@
       "cefr": null,
       "why": "軟體開發人員，亦指房地產開發商",
       "review": true
+    },
+    {
+      "word": "device",
+      "topic": "TC",
+      "ctx": [
+        "exam",
+        "biz",
+        "conv"
+      ],
+      "cross": [
+        "TT",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "機上規定、手機與醫療儀器",
+      "review": false
     },
     {
       "word": "devoted",
@@ -15604,6 +16413,23 @@
       "review": false
     },
     {
+      "word": "distinguish",
+      "topic": "EP",
+      "ctx": [
+        "formal",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "AL"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "商品真偽、貴賓與辨別",
+      "review": false
+    },
+    {
       "word": "distract",
       "topic": "PB",
       "ctx": [
@@ -15714,6 +16540,23 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "航班或車輛改道，屬交通異動",
+      "review": false
+    },
+    {
+      "word": "divide",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "料理、分攤費用與分組",
       "review": false
     },
     {
@@ -16797,6 +17640,23 @@
       "review": false
     },
     {
+      "word": "efficiency",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "GP"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "工廠、家電標示與辦公室管理",
+      "review": false
+    },
+    {
       "word": "efficiently",
       "topic": "AL",
       "ctx": [
@@ -16966,6 +17826,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "電工屬施工維修",
+      "review": false
+    },
+    {
+      "word": "electricity",
+      "topic": "GP",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "電費、省電與停電",
       "review": false
     },
     {
@@ -17526,6 +18403,23 @@
       "review": true
     },
     {
+      "word": "enjoy",
+      "topic": "ER",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "TT",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "A1",
+      "why": "餐廳、飯店與休閒",
+      "review": false
+    },
+    {
       "word": "enjoyable",
       "topic": "ER",
       "ctx": [
@@ -17694,6 +18588,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "描述做事熱情的態度",
+      "review": false
+    },
+    {
+      "word": "entire",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "TQ"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "訂單、合約與日常生活",
       "review": false
     },
     {
@@ -17970,6 +18881,23 @@
       "review": false
     },
     {
+      "word": "escape",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "TT",
+        "GP"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "火災、新聞與放鬆",
+      "review": false
+    },
+    {
       "word": "escort",
       "topic": "TT",
       "ctx": [
@@ -18207,6 +19135,21 @@
       "review": false
     },
     {
+      "word": "every now and then",
+      "topic": "TQ",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "HM",
+        "FL"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "健行、零食與在家工作",
+      "review": false
+    },
+    {
       "word": "everyday",
       "topic": "DC",
       "ctx": [
@@ -18321,6 +19264,23 @@
       "review": true
     },
     {
+      "word": "exact",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "零錢、金額與測量",
+      "review": false
+    },
+    {
       "word": "exam",
       "topic": "EC",
       "ctx": [
@@ -18333,6 +19293,23 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "最典型為學校與證照考試",
+      "review": false
+    },
+    {
+      "word": "examination",
+      "topic": "MD",
+      "ctx": [
+        "exam",
+        "formal",
+        "biz"
+      ],
+      "cross": [
+        "TQ",
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "健檢、考試與查帳",
       "review": false
     },
     {
@@ -18397,6 +19374,23 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "營業時間、評論與例外",
+      "review": false
+    },
+    {
+      "word": "exception",
+      "topic": "AL",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "EC",
+        "PI"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "客服破例、營業公告與規定",
       "review": false
     },
     {
@@ -18600,6 +19594,22 @@
       "review": true
     },
     {
+      "word": "exhausted",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "長途飛行、忙碌工作與搬家",
+      "review": false
+    },
+    {
       "word": "exhaustion",
       "topic": "HM",
       "ctx": [
@@ -18793,6 +19803,23 @@
       "review": false
     },
     {
+      "word": "expensive",
+      "topic": "SC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "A1",
+      "why": "購物、餐廳與設備",
+      "review": false
+    },
+    {
       "word": "experience",
       "topic": "BO",
       "ctx": [
@@ -18807,6 +19834,23 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "徵才條件、體驗與面試",
+      "review": false
+    },
+    {
+      "word": "experiment",
+      "topic": "TQ",
+      "ctx": [
+        "acad",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "TC",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "科學、料理與嘗試新事物",
       "review": false
     },
     {
@@ -18968,6 +20012,23 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "意外事故與數量激增",
+      "review": false
+    },
+    {
+      "word": "exposure",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "MD",
+        "GP"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "品牌曝光、防曬與接觸客戶",
       "review": false
     },
     {
@@ -19245,6 +20306,23 @@
       "review": false
     },
     {
+      "word": "failure",
+      "topic": "PI",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "TC",
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "停電公告、合約與學習",
+      "review": false
+    },
+    {
       "word": "faint",
       "topic": "AL",
       "ctx": [
@@ -19306,6 +20384,22 @@
       "cefr": "A2",
       "why": "下降掉落的通用動作，多領域共用",
       "review": true
+    },
+    {
+      "word": "fall asleep",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "失眠、日常與行車安全",
+      "review": false
     },
     {
       "word": "fall short",
@@ -19937,6 +21031,23 @@
       "review": true
     },
     {
+      "word": "fill out",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "TT",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "飯店、求職與醫院表格",
+      "review": false
+    },
+    {
       "word": "fill up",
       "topic": "DC",
       "ctx": [
@@ -20132,6 +21243,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "煙火表演",
+      "review": false
+    },
+    {
+      "word": "firmly",
+      "topic": "AL",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "HM",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "安全握把、信念與拒絕",
       "review": false
     },
     {
@@ -20574,6 +21702,23 @@
       "review": false
     },
     {
+      "word": "follow through",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "承諾、計畫執行與個人習慣",
+      "review": false
+    },
+    {
       "word": "follow up on",
       "topic": "BW",
       "ctx": [
@@ -20898,6 +22043,23 @@
       "review": false
     },
     {
+      "word": "format",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "DC",
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "檔案、節目與考試",
+      "review": false
+    },
+    {
       "word": "formation",
       "topic": "HM",
       "ctx": [
@@ -20945,6 +22107,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "公式與方法，跨數學、產品與比喻",
+      "review": false
+    },
+    {
+      "word": "formulate",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "銷售計畫、政策與回應",
       "review": false
     },
     {
@@ -21009,6 +22188,23 @@
       "cefr": null,
       "why": "促進培養的通用動詞，另有寄養之義",
       "review": true
+    },
+    {
+      "word": "foundation",
+      "topic": "EP",
+      "ctx": [
+        "formal",
+        "biz",
+        "acad"
+      ],
+      "cross": [
+        "DC",
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "地基、基金會與學術基礎",
+      "review": false
     },
     {
       "word": "founder",
@@ -21179,6 +22375,22 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "班次、常客與發生頻率",
+      "review": false
+    },
+    {
+      "word": "fresh start",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "HM",
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "新年、搬家與換工作",
       "review": false
     },
     {
@@ -21712,6 +22924,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "一般來說的邏輯副詞",
+      "review": false
+    },
+    {
+      "word": "generally speaking",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "SC",
+        "MD"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "銷售趨勢、交通與健康",
       "review": false
     },
     {
@@ -22258,6 +23487,23 @@
       "reg": "informal",
       "cefr": null,
       "why": "閒話八卦屬人際往來",
+      "review": false
+    },
+    {
+      "word": "govern",
+      "topic": "PI",
+      "ctx": [
+        "formal",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "政治新聞、合約與規定",
       "review": false
     },
     {
@@ -24516,6 +25762,23 @@
       "review": false
     },
     {
+      "word": "identical",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "acad"
+      ],
+      "cross": [
+        "SC",
+        "HM"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "商品比較、雙胞胎與檢驗",
+      "review": false
+    },
+    {
       "word": "identification",
       "topic": "SP",
       "ctx": [
@@ -24981,6 +26244,23 @@
       "review": false
     },
     {
+      "word": "improvement",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "考績、產品改良與裝修",
+      "review": false
+    },
+    {
       "word": "improvisation",
       "topic": "EP",
       "ctx": [
@@ -25026,6 +26306,22 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "連勝、連續成長與天氣",
+      "review": false
+    },
+    {
+      "word": "in a split second",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "安全提醒、運動與意外",
       "review": false
     },
     {
@@ -25234,6 +26530,23 @@
       "review": false
     },
     {
+      "word": "in other words",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "EC",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "解釋規定、說明商業情況",
+      "review": false
+    },
+    {
       "word": "in particular",
       "topic": "AL",
       "ctx": [
@@ -25345,6 +26658,23 @@
       "review": false
     },
     {
+      "word": "in the evening",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "HM",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "A1",
+      "why": "散步、課程與營業時間",
+      "review": false
+    },
+    {
       "word": "in the first place",
       "topic": "AL",
       "ctx": [
@@ -25419,6 +26749,23 @@
       "reg": "informal",
       "cefr": "B1+",
       "why": "日常口語指東西擋路，也可引申為妨礙",
+      "review": false
+    },
+    {
+      "word": "in theory",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "AL",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "計畫評估、交通與技術",
       "review": false
     },
     {
@@ -25545,6 +26892,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "南韓城市地名，也是機場所在地",
+      "review": false
+    },
+    {
+      "word": "incident",
+      "topic": "PI",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "TT",
+        "MD"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "職安通報、新聞與飛行",
       "review": false
     },
     {
@@ -26450,6 +27814,23 @@
       "review": false
     },
     {
+      "word": "insist",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "客氣付錢、品質與爭執",
+      "review": false
+    },
+    {
       "word": "inspect",
       "topic": "BO",
       "ctx": [
@@ -26608,6 +27989,23 @@
       "reg": "formal",
       "cefr": null,
       "why": "主管指示員工最典型，也指教學",
+      "review": false
+    },
+    {
+      "word": "instruction",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "TC",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "說明書、醫囑與教學",
       "review": false
     },
     {
@@ -26804,6 +28202,40 @@
       "review": false
     },
     {
+      "word": "intense",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "HM",
+        "GP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "市場競爭、天氣與工作壓力",
+      "review": false
+    },
+    {
+      "word": "intention",
+      "topic": "EP",
+      "ctx": [
+        "formal",
+        "biz",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "ER"
+      ],
+      "reg": "formal",
+      "cefr": "B1+",
+      "why": "離職、道歉與展店",
+      "review": false
+    },
+    {
       "word": "intentionally",
       "topic": "PB",
       "ctx": [
@@ -26831,6 +28263,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "專注的行為方式",
+      "review": false
+    },
+    {
+      "word": "interact",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "TC",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "服務業、互動地圖與藥物作用",
       "review": false
     },
     {
@@ -26991,6 +28440,23 @@
       "review": false
     },
     {
+      "word": "interpret",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "TC"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "口譯、數據與溝通誤會",
+      "review": false
+    },
+    {
       "word": "interpretation",
       "topic": "AL",
       "ctx": [
@@ -27130,6 +28596,23 @@
       "review": false
     },
     {
+      "word": "introduce",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "社交、產品上市與會議",
+      "review": false
+    },
+    {
       "word": "introductory",
       "topic": "BO",
       "ctx": [
@@ -27222,6 +28705,22 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "庫存與盤點，屬供應鏈管理",
+      "review": false
+    },
+    {
+      "word": "invert",
+      "topic": "EP",
+      "ctx": [
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "DC",
+        "AE"
+      ],
+      "reg": "formal",
+      "cefr": "C2",
+      "why": "設計、料理與文法",
       "review": false
     },
     {
@@ -27321,6 +28820,22 @@
       "review": false
     },
     {
+      "word": "invisible",
+      "topic": "DC",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "AE",
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "細菌、設計與被忽視感",
+      "review": false
+    },
+    {
       "word": "invoice",
       "topic": "FL",
       "ctx": [
@@ -27353,6 +28868,23 @@
       "review": false
     },
     {
+      "word": "involves",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "PI",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "徵才、專案與事故新聞",
+      "review": false
+    },
+    {
       "word": "irregular",
       "topic": "AL",
       "ctx": [
@@ -27381,6 +28913,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "表示無關的評價詞",
+      "review": false
+    },
+    {
+      "word": "irresponsible",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "HM",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "安全、駕駛與職場規定",
       "review": false
     },
     {
@@ -27428,6 +28977,22 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "指個別事件，也形容孤立的人或地方",
+      "review": false
+    },
+    {
+      "word": "isolation",
+      "topic": "HM",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "ER"
+      ],
+      "reg": "formal",
+      "cefr": "B2+",
+      "why": "隔離、遠距工作與分析",
       "review": false
     },
     {
@@ -27916,6 +29481,22 @@
       "review": false
     },
     {
+      "word": "kick in",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "MD",
+        "SC"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "藥效、折扣生效與運動",
+      "review": false
+    },
+    {
       "word": "kicked off",
       "topic": "EP",
       "ctx": [
@@ -28225,6 +29806,23 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "電腦硬體設備",
+      "review": false
+    },
+    {
+      "word": "largely",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "業績報告、新聞與原因分析",
       "review": false
     },
     {
@@ -28850,6 +30448,22 @@
       "review": false
     },
     {
+      "word": "leverage",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "TC"
+      ],
+      "reg": "formal",
+      "cefr": "C2",
+      "why": "商業策略、談判與科技",
+      "review": false
+    },
+    {
       "word": "liable",
       "topic": "FL",
       "ctx": [
@@ -29240,6 +30854,23 @@
       "review": false
     },
     {
+      "word": "load",
+      "topic": "HM",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "TT",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "工作量、物流與家事",
+      "review": false
+    },
+    {
       "word": "loaf",
       "topic": "FL",
       "ctx": [
@@ -29286,6 +30917,23 @@
       "review": false
     },
     {
+      "word": "local",
+      "topic": "GP",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "TT",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "旅遊美食、在地商家與機上廣播",
+      "review": false
+    },
+    {
       "word": "locally",
       "topic": "GP",
       "ctx": [
@@ -29315,6 +30963,23 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "飯店位置、找檔案與公司介紹",
+      "review": false
+    },
+    {
+      "word": "location",
+      "topic": "TT",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "房產、分店與定位",
       "review": false
     },
     {
@@ -30293,6 +31958,22 @@
       "review": false
     },
     {
+      "word": "make time for",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "HM",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "家庭、運動與工作通話",
+      "review": false
+    },
+    {
       "word": "make up for",
       "topic": "AL",
       "ctx": [
@@ -30402,6 +32083,23 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "評價事情可應付的通用形容詞",
+      "review": false
+    },
+    {
+      "word": "management",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "HM",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "公司公告、時間管理與高階主管",
       "review": false
     },
     {
@@ -30810,6 +32508,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "有意義的評價詞",
+      "review": false
+    },
+    {
+      "word": "meaningless",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "EP",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "承諾、會議與語言",
       "review": false
     },
     {
@@ -31888,6 +33602,23 @@
       "review": false
     },
     {
+      "word": "modified",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "FL",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "改版商品、基改食品與合約",
+      "review": false
+    },
+    {
       "word": "moisture",
       "topic": "CE",
       "ctx": [
@@ -32559,6 +34290,23 @@
       "review": false
     },
     {
+      "word": "neighborhood",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "A2+",
+      "why": "找房子、附近店家與社區",
+      "review": false
+    },
+    {
       "word": "nerdy fact",
       "topic": "ER",
       "ctx": [
@@ -32762,6 +34510,23 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "表示時間截止點的片語",
+      "review": false
+    },
+    {
+      "word": "no longer",
+      "topic": "TQ",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "網購庫存、離職與習慣",
       "review": false
     },
     {
@@ -33354,6 +35119,23 @@
       "review": false
     },
     {
+      "word": "occupied",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "TT",
+        "TQ"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "飛機廁所、飯店與育兒",
+      "review": false
+    },
+    {
       "word": "occupy",
       "topic": "AL",
       "ctx": [
@@ -33430,6 +35212,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "海洋動物，亦為食材",
+      "review": false
+    },
+    {
+      "word": "odds",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "行銷、比賽勝算與醫療",
       "review": false
     },
     {
@@ -33743,6 +35542,23 @@
       "reg": "informal",
       "cefr": "C1",
       "why": "餐飲店家招待的說法",
+      "review": false
+    },
+    {
+      "word": "on the lookout for",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "PI",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "徵才、警方協尋與購物",
       "review": false
     },
     {
@@ -34195,6 +36011,23 @@
       "review": false
     },
     {
+      "word": "origin",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "TQ"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "商品產地、字源與歷史",
+      "review": false
+    },
+    {
       "word": "original",
       "topic": "SC",
       "ctx": [
@@ -34241,6 +36074,22 @@
       "review": false
     },
     {
+      "word": "out of luck",
+      "topic": "SC",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "TT",
+        "FL"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "賣完、客滿與日常幽默",
+      "review": false
+    },
+    {
       "word": "out of no where",
       "topic": "AL",
       "ctx": [
@@ -34268,6 +36117,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "描述事件突然發生",
+      "review": false
+    },
+    {
+      "word": "out of sight",
+      "topic": "DC",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "貴重物品、零食與描寫",
       "review": false
     },
     {
@@ -35867,6 +37732,23 @@
       "review": false
     },
     {
+      "word": "peculiar",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "房間異味、習慣與地方特色",
+      "review": false
+    },
+    {
       "word": "pedestrian",
       "topic": "TT",
       "ctx": [
@@ -36326,6 +38208,23 @@
       "review": false
     },
     {
+      "word": "phase",
+      "topic": "TQ",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "DC",
+        "HM"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "工程分期、淘汰舊款與成長",
+      "review": false
+    },
+    {
       "word": "philosophical",
       "topic": "EP",
       "ctx": [
@@ -36709,6 +38608,23 @@
       "review": true
     },
     {
+      "word": "platform",
+      "topic": "TT",
+      "ctx": [
+        "exam",
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "TC",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "車站廣播、網路平台與演講",
+      "review": false
+    },
+    {
       "word": "plausible",
       "topic": "AL",
       "ctx": [
@@ -36910,6 +38826,23 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "照片描述、指路與會議發言",
+      "review": false
+    },
+    {
+      "word": "points it out",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "AL",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "校稿、會議與顧客提醒",
       "review": false
     },
     {
@@ -37240,6 +39173,23 @@
       "review": false
     },
     {
+      "word": "possession",
+      "topic": "TT",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "HM",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "機場、房產與新聞",
+      "review": false
+    },
+    {
       "word": "possibility",
       "topic": "AL",
       "ctx": [
@@ -37271,6 +39221,23 @@
       "cefr": "B1",
       "why": "職位為職場義；貼文為網路義，多義",
       "review": true
+    },
+    {
+      "word": "post office",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "TT",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "A1",
+      "why": "寄信、地址與問路",
+      "review": false
     },
     {
       "word": "postage",
@@ -37397,6 +39364,22 @@
       "review": false
     },
     {
+      "word": "poverty",
+      "topic": "PI",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "SC"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "新聞、公益與社會",
+      "review": false
+    },
+    {
       "word": "power",
       "topic": "TC",
       "ctx": [
@@ -37491,6 +39474,23 @@
       "reg": "formal",
       "cefr": null,
       "why": "描述務實的處事態度",
+      "review": false
+    },
+    {
+      "word": "praise",
+      "topic": "ER",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "EC",
+        "AE"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "員工鼓勵、評論與教養",
       "review": false
     },
     {
@@ -38082,6 +40082,23 @@
       "review": false
     },
     {
+      "word": "primary",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "MD",
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "公司目標、醫療與學校",
+      "review": false
+    },
+    {
       "word": "prime",
       "topic": "AL",
       "ctx": [
@@ -38240,6 +40257,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "公司規定與作業流程的多益高頻字",
+      "review": false
+    },
+    {
+      "word": "proceed",
+      "topic": "TT",
+      "ctx": [
+        "exam",
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "BO",
+        "SC"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "機場廣播、會議與結帳",
       "review": false
     },
     {
@@ -39024,6 +41058,23 @@
       "review": false
     },
     {
+      "word": "provide you with",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "飯店、商業信與客服",
+      "review": false
+    },
+    {
       "word": "provided that",
       "topic": "AL",
       "ctx": [
@@ -39199,6 +41250,23 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "學校、法律新聞與管理",
+      "review": false
+    },
+    {
+      "word": "purchase",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "EC",
+        "TC"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "收據、網購與採購",
       "review": false
     },
     {
@@ -39810,6 +41878,23 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "罕見事物與牛排熟度",
+      "review": false
+    },
+    {
+      "word": "rarely",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "HM",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "日常習慣、辦公室與錯誤",
       "review": false
     },
     {
@@ -40563,6 +42648,23 @@
       "reg": "formal",
       "cefr": null,
       "why": "問題或症狀反覆出現",
+      "review": false
+    },
+    {
+      "word": "recurring",
+      "topic": "TQ",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "扣款、問題與夢",
       "review": false
     },
     {
@@ -41738,6 +43840,23 @@
       "review": false
     },
     {
+      "word": "remind",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "日常提醒、商業信與回憶",
+      "review": false
+    },
+    {
       "word": "reminder",
       "topic": "BW",
       "ctx": [
@@ -42049,6 +44168,23 @@
       "review": false
     },
     {
+      "word": "replace",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "維修、換貨與職務接替",
+      "review": false
+    },
+    {
       "word": "replacement",
       "topic": "BO",
       "ctx": [
@@ -42247,6 +44383,23 @@
       "review": false
     },
     {
+      "word": "researcher",
+      "topic": "EP",
+      "ctx": [
+        "acad",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "MD",
+        "TC"
+      ],
+      "reg": "formal",
+      "cefr": "B1+",
+      "why": "研究報告、市調與醫學",
+      "review": false
+    },
+    {
       "word": "resemble",
       "topic": "AL",
       "ctx": [
@@ -42439,6 +44592,23 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "引起共鳴的情感；迴響為次義",
+      "review": false
+    },
+    {
+      "word": "resource",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "GP",
+        "TC"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "人資、環保與學習",
       "review": false
     },
     {
@@ -42757,6 +44927,23 @@
       "reg": "formal",
       "cefr": "B2+",
       "why": "最常見於員工與顧客留任",
+      "review": false
+    },
+    {
+      "word": "retirement",
+      "topic": "HM",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "理財、歡送會與人生規劃",
       "review": false
     },
     {
@@ -43273,6 +45460,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "數量或價格上升的變化",
+      "review": false
+    },
+    {
+      "word": "risk",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "MD",
+        "GP"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "標示、健康與創業",
       "review": false
     },
     {
@@ -44307,6 +46511,23 @@
       "review": false
     },
     {
+      "word": "scientist",
+      "topic": "EP",
+      "ctx": [
+        "acad",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "MD",
+        "GP"
+      ],
+      "reg": "formal",
+      "cefr": "B1",
+      "why": "科學新聞、職業與環境研究",
+      "review": false
+    },
+    {
       "word": "scope",
       "topic": "AL",
       "ctx": [
@@ -44999,6 +47220,38 @@
       "review": true
     },
     {
+      "word": "set in stone",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "BO",
+        "TT"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "時程、價格與旅遊計畫",
+      "review": false
+    },
+    {
+      "word": "set out",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "TT",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "活動佈置、出發與立志",
+      "review": false
+    },
+    {
       "word": "setback",
       "topic": "AL",
       "ctx": [
@@ -45459,6 +47712,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "一般消費者購物的人",
+      "review": false
+    },
+    {
+      "word": "short on",
+      "topic": "HM",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "SC"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "人手不足、時間與金錢",
       "review": false
     },
     {
@@ -46147,6 +48417,23 @@
       "review": false
     },
     {
+      "word": "situation",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "EP",
+        "PI"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "客服、會議與緊急情況",
+      "review": false
+    },
+    {
       "word": "size",
       "topic": "TQ",
       "ctx": [
@@ -46601,6 +48888,23 @@
       "review": false
     },
     {
+      "word": "social",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "EC",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "社群媒體、公司聯誼與社交",
+      "review": false
+    },
+    {
       "word": "sock",
       "topic": "DC",
       "ctx": [
@@ -46697,6 +49001,23 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "商品或票券售罄，屬銷售與庫存",
+      "review": false
+    },
+    {
+      "word": "solution",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "TC",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "會議、軟體與實驗",
       "review": false
     },
     {
@@ -47687,6 +50008,23 @@
       "review": false
     },
     {
+      "word": "status",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "訂單、表格與會議",
+      "review": false
+    },
+    {
       "word": "stay",
       "topic": "TT",
       "ctx": [
@@ -48124,6 +50462,23 @@
       "review": false
     },
     {
+      "word": "strategy",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "SC",
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "行銷、考試與管理",
+      "review": false
+    },
+    {
       "word": "streamline",
       "topic": "BW",
       "ctx": [
@@ -48325,6 +50680,23 @@
       "reg": "technical",
       "cefr": null,
       "why": "建築或產品的結構",
+      "review": false
+    },
+    {
+      "word": "structure",
+      "topic": "DC",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "BO",
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "公司組織、建築與寫作",
       "review": false
     },
     {
@@ -49660,6 +52032,23 @@
       "review": false
     },
     {
+      "word": "take advantage of",
+      "topic": "SC",
+      "ctx": [
+        "biz",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "TT",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "特賣、飯店設施與人際",
+      "review": false
+    },
+    {
       "word": "take attendance",
       "topic": "EC",
       "ctx": [
@@ -49673,6 +52062,22 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "課堂或會議中的點名",
+      "review": false
+    },
+    {
+      "word": "take away from",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "TT",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "景點、餐廳評論與設計",
       "review": false
     },
     {
@@ -49720,6 +52125,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "不珍惜他人或事物的態度與關係",
+      "review": false
+    },
+    {
+      "word": "take off",
+      "topic": "TT",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "HM",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "安檢、飛行與熱賣",
       "review": false
     },
     {
@@ -50118,6 +52540,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "銀行櫃台職務，屬金融服務",
+      "review": false
+    },
+    {
+      "word": "template",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "辦公文書、網站與履歷",
       "review": false
     },
     {
@@ -51001,6 +53439,22 @@
       "review": false
     },
     {
+      "word": "time and again",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "EC",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "品牌、抱怨與新聞",
+      "review": false
+    },
+    {
       "word": "timeline",
       "topic": "BW",
       "ctx": [
@@ -51586,6 +54040,23 @@
       "review": false
     },
     {
+      "word": "train",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "A2+",
+      "why": "新人培訓、運動與寵物",
+      "review": false
+    },
+    {
       "word": "trainee",
       "topic": "BW",
       "ctx": [
@@ -52090,6 +54561,22 @@
       "review": false
     },
     {
+      "word": "trial and error",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "FL",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "料理、定價與產品開發",
+      "review": false
+    },
+    {
       "word": "trial period",
       "topic": "BO",
       "ctx": [
@@ -52120,6 +54607,23 @@
       "reg": "informal",
       "cefr": "B1",
       "why": "生活訣竅、魔術與防詐騙",
+      "review": false
+    },
+    {
+      "word": "trigger",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "exam",
+        "formal"
+      ],
+      "cross": [
+        "MD",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "警報、過敏與市場新聞",
       "review": false
     },
     {
@@ -52302,6 +54806,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "飲食食材",
+      "review": false
+    },
+    {
+      "word": "tune out",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "EP",
+        "EC"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "專注工作、考試與聽人說話",
       "review": false
     },
     {
@@ -53565,6 +56085,23 @@
       "review": true
     },
     {
+      "word": "urge",
+      "topic": "ER",
+      "ctx": [
+        "conv",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "購物衝動、政府呼籲與健康",
+      "review": false
+    },
+    {
       "word": "urgency",
       "topic": "TQ",
       "ctx": [
@@ -53644,6 +56181,23 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "通用的名詞搭配，無特定領域",
+      "review": false
+    },
+    {
+      "word": "used to",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "BO",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "工作壓力、搬家與天氣",
       "review": false
     },
     {
@@ -54086,6 +56640,23 @@
       "review": false
     },
     {
+      "word": "verbally",
+      "topic": "EC",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "口頭協議、警告與出門檢查",
+      "review": false
+    },
+    {
       "word": "verify",
       "topic": "AL",
       "ctx": [
@@ -54277,6 +56848,23 @@
       "reg": "neutral",
       "cefr": "A1",
       "why": "拜訪客戶與參觀景點",
+      "review": false
+    },
+    {
+      "word": "visitor",
+      "topic": "TT",
+      "ctx": [
+        "exam",
+        "biz",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "MD"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "遊客中心、公司訪客與醫院",
       "review": false
     },
     {
@@ -54935,6 +57523,23 @@
       "review": false
     },
     {
+      "word": "well known for",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "TT",
+        "AE"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "觀光小鎮、品牌與人物介紹",
+      "review": false
+    },
+    {
       "word": "well-equipped",
       "topic": "CE",
       "ctx": [
@@ -55318,6 +57923,22 @@
       "review": false
     },
     {
+      "word": "wipe",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "餐廳清潔、家事與雨刷",
+      "review": false
+    },
+    {
       "word": "wireless",
       "topic": "TC",
       "ctx": [
@@ -55407,6 +58028,22 @@
       "review": false
     },
     {
+      "word": "without fail",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "HM",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "固定習慣、交件與營業",
+      "review": false
+    },
+    {
       "word": "witness",
       "topic": "FL",
       "ctx": [
@@ -55419,6 +58056,23 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "證人為法律情境最典型；目擊義為日常",
+      "review": false
+    },
+    {
+      "word": "wonder",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "AL",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "禮貌請求、日常納悶與旅遊",
       "review": false
     },
     {
@@ -55686,6 +58340,23 @@
       "review": false
     },
     {
+      "word": "worth noting",
+      "topic": "EP",
+      "ctx": [
+        "biz",
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "TT"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "報告、旅遊提醒與商品說明",
+      "review": false
+    },
+    {
       "word": "worth the wait",
       "topic": "AL",
       "ctx": [
@@ -55807,6 +58478,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "日常配件",
+      "review": false
+    },
+    {
+      "word": "write down",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "exam",
+        "biz"
+      ],
+      "cross": [
+        "EP",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "A2",
+      "why": "電話、會議紀錄與筆記",
       "review": false
     },
     {
