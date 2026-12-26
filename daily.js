@@ -496,11 +496,12 @@ function backToVocab() {
 function up() { // 往上一層
   const v = cur.view, m = isMobile();
   if (v === 'launch') return;
+  if (v === 'day' && cur.dp) { dpDrop(); return; } // 便利貼視窗開著：返回＝先關視窗
   const fromBk = v === 'detail' && !!((cur.stk || [])[(cur.stk || []).length - 1] || {}).bk;
   if (dnUp()) { if (fromBk) { BKOPEN = true; renderBook(); } else if (vFrom()) backToVocab(); return; } // 入庫彙整／回報彙整／詳解頁：回到上一層並還原捲動位置（從 vocab.html 進來則直接回總表）
   if ((v === 'day' || v === 'mitem') && tFrom()) return backToMatrix();
   if (v === 'day' && vFrom()) return backToVocab();
-  if (v === 'speak') { cur.view = 'day'; render(); return; }
+  if (v === 'speak') { cur.view = 'day'; render(); window.scrollTo({ top: SPY, behavior: 'instant' }); return; }
   if (v === 'maint' && WM) { location.href = 'index.html'; return; } // 單字維護區：返回＝回首頁
   if (SEC === 'maint') { if (v === 'maint') return showLaunch(); cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); return; }
   if (v === 'home' || (v === 'day' && !m)) return showLaunch();
@@ -520,7 +521,7 @@ function enterSec(s) {
 }
 function openAudio() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'audio' }); push(); render(); window.scrollTo({ top: 0 }); }
 function openItem(w, d) { TBACK = TKEEP; TKEEP = null; SEC = 'maint'; cur = { w, d, nw: w, view: 'mitem' }; push(); render(); window.scrollTo({ top: 0 }); }
-function goSpeak(w, d) { SEC = 'learn'; cur = { w, d, nw: w, view: 'speak' }; S.last = { w, d }; save(); push(); render(); window.scrollTo({ top: 0 }); }
+function goSpeak(w, d) { SEC = 'learn'; cur = { w, d, nw: w, view: 'speak' }; SPY = 0; S.last = { w, d }; save(); push(); render(); window.scrollTo({ top: 0 }); }
 async function recheckAudio() { await auLoad(); render(); }
 
 /* ===== 狀態小標籤：mp3／timing ===== */
@@ -1441,7 +1442,7 @@ function dayNav(nw, M) {
 function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${thName({ week: cur.w, day: cur.d })}`;
+  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${esc(thName(find(cur.w, cur.d) || { week: cur.w, day: cur.d }))}`;
   const dk = `<button onclick="toggleDark()" class="nv nv-2 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
@@ -1642,12 +1643,9 @@ function dyGroup(x, label, arr, extra) {
   return `<div class="flex items-center gap-2 flex-wrap mb-2"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${label}（${arr.length}）</p>${extra || ''}</div>
     <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">${arr.map(o => dyItemHtml(x, o)).join('')}</div>`;
 }
-function dyZone(x, key, title, hint, g, tools) {
-  const n = dyCnt(g), open = cur['z' + key] === true;
-  const sum = n ? `<span class="text-xs font-normal text-slate-500 dark:text-slate-400">　單字 ${g.word.length}・片語 ${g.phrase.length}・句子 ${g.sentence.length}</span>` : '';
-  let h = `<div class="flex items-center justify-between ${open ? 'mb-3' : 'mb-6'} gap-2 flex-wrap"><button onclick="dyToggleZone('${key}')" class="font-bold text-lg cursor-pointer text-left">${open ? '▾' : '▸'} ${title}（${n}）${sum}</button>${tools || ''}</div>`;
-  if (!open) return h;
-  if (!n) return h + `<p class="text-xs text-slate-400 mb-8">${hint}</p>`;
+function dyZone(x, key, hint, g, tools) { // 視窗裡的內容（標題在 renderDayPop）
+  const n = dyCnt(g), h = tools ? `<div class="mb-3">${tools}</div>` : '';
+  if (!n) return h + `<p class="text-sm text-slate-500">${hint}</p>`;
   const miss = key === 'art' && typeof dnPPMissing === 'function' ? dnPPMissing(x).length : 0;
   const ppBtn = miss ? `<button onclick="dnPPCopy('${idOf(x)}')" class="${btn} !py-1 !px-2.5 text-xs border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">複製 AI 提示詞（${miss} 句還沒有詳解）</button>` : '';
   const f = cur['zf' + key] || 'all', T = [['all', '全部', n], ['word', '單字', g.word.length], ['phrase', '片語', g.phrase.length], ['sentence', '句子', g.sentence.length]];
@@ -1656,13 +1654,12 @@ function dyZone(x, key, title, hint, g, tools) {
   return h + chips + dySortBar(key) + (show('word') ? dyGroup(x, '單字', so('word')) : '') + (show('phrase') ? dyGroup(x, '片語', so('phrase')) : '') + (show('sentence') ? dyGroup(x, '句子', so('sentence'), ppBtn) : '') + '<div class="mb-2"></div>';
 }
 function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
-function dyToggleZone(k) { cur['z' + k] = cur['z' + k] !== true; render(); }
 /* ===== 移除延伸詳解：勾選本篇「🔗 詳解延伸」的單字／片語 → 從本篇拿掉、移到「🆕 新單字」 =====
    只動兩份現有紀錄：S.marks（拿掉那幾筆入庫）與 toeicNewWordsV1（加入，帶 mv＝來源文章）。daily.json 的詳解、S.pron 的練習紀錄都不動。
    句子不能放進新單字，所以不列出。EXR＝{ id 文章, sel 勾選的入庫 id, undo 上一次移除的內容（只在重新整理前有效） } */
 let EXR = null, EXR_UNDO = null;
 const exrList = x => { const { ext } = dyLibItems(x); return ['word', 'phrase'].flatMap(k => dySorted(x, 'ext', ext[k])).map(o => o.m); };
-const exrTop = () => { const e = document.getElementById('exr'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - (isMobile() ? 130 : 16) }); };
+const exrTop = dpTop;
 function exrOpen() { EXR = { id: idOf(find(cur.w, cur.d)), sel: new Set() }; render(); exrTop(); }
 function exrClose() { EXR = null; render(); exrTop(); }
 function exrTog(id, on) { if (!EXR) return; EXR.sel[on ? 'add' : 'delete'](id); exrCount(); }
@@ -1706,93 +1703,60 @@ function exrPanel(x) {
   return `<div id="exr" class="${card} p-4 mb-6"><h3 class="font-bold mb-1">移除延伸詳解</h3><p class="text-xs text-slate-500 mb-3">勾選不想留在這一篇的字，按「移除」後會移到「🆕 新單字」。詳解內容和練習紀錄都會保留。</p>
     <div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="exrPick('all')" class="${sb}">全選</button><button onclick="exrPick('new')" class="${sb}">只選沒練過的</button><button onclick="exrPick('none')" class="${sb}">全不選</button></div>
     <div class="divide-y divide-slate-100 dark:divide-slate-800">${L.map(row).join('')}</div>
-    <div class="flex items-center justify-between gap-2 py-3" style="position:sticky;bottom:${isMobile() ? '4.5rem' : '0'};background:inherit"><button onclick="exrClose()" class="${sb}">取消</button>${go}</div></div>`;
+    <div class="flex items-center justify-between gap-2 py-3" style="position:sticky;bottom:0;background:inherit"><button onclick="exrClose()" class="${sb}">取消</button>${go}</div></div>`;
 }
-function dyLibSec(x) { // 兩個並列區塊：本篇文章（文章裡的字句）／詳解延伸（在詳解頁看到後才入庫的）
+function dyLibSec(x, key) { // key：art 本篇文章（文章裡的字句）／ext 詳解延伸（在詳解頁看到後才入庫的）
   const { art, ext } = dyLibItems(x);
   const tools = `<div class="flex gap-2 flex-wrap"><button onclick="toggleHl()" class="${btn} ${cur.hl !== false ? 'bg-amber-100 text-slate-900 dark:bg-amber-400/30 dark:text-slate-100' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">${cur.hl !== false ? '取消標示單字' : '🔍 標示單字'}</button></div>`;
   const id = idOf(x), rmN = ext.word.length + ext.phrase.length, u = EXR_UNDO && EXR_UNDO.id === id ? EXR_UNDO : null;
   if (EXR && (EXR.id !== id || !rmN)) EXR = null;
   const exTools = `<div class="flex gap-2 flex-wrap">${u ? `<button onclick="exrUndo()" class="${btn} !py-1.5 text-xs bg-slate-100 dark:bg-slate-800">↩ 復原剛才移除的 ${u.marks.length} 個</button>` : ''}${rmN ? `<button onclick="exrOpen()" class="${btn} !py-1.5 text-xs bg-slate-100 dark:bg-slate-800">移除延伸詳解</button>` : ''}</div>`;
-  return dyZone(x, 'art', '📄 本篇文章', '這篇文章還沒有核心單字、句型或選字入庫的項目。', art, tools)
-    + (EXR ? exrPanel(x) : `<div id="exr">${dyZone(x, 'ext', '🔗 詳解延伸', '在詳解頁選取英文字、片語或句子按「＋ 入庫」，會出現在這裡。', ext, exTools)}</div>`);
+  if (key === 'art') return dyZone(x, 'art', '這篇文章還沒有核心單字、句型或選字入庫的項目。', art, tools);
+  return EXR ? exrPanel(x) : dyZone(x, 'ext', '在詳解頁選取英文字、片語或句子按「＋ 入庫」，會出現在這裡。', ext, u || rmN ? exTools : '');
 }
 
-function renderDay() {
-  const x = find(cur.w, cur.d);
-  if (!x) {
-    main.innerHTML = emptySlot(cur.w, cur.d, true);
-    return;
+/* ===== 文章頁的五個便利貼視窗：本篇文章（art）／詳解延伸（ext）／隨堂測驗（quiz）／語音練習（speak）／綜合測驗（qz） =====
+   外觀和生詞本相同（style.css 的 .note-pop／.bk-note）。前三個記在 cur.dp，頁面仍是 day；語音練習的頁面是 speak（麥克風、選字都靠它判斷），
+   只是把畫面放進視窗（speak.js skRender 寫進 #sk-box），文章留在後面；綜合測驗也一樣（頁面是 quiz，quiz.js／quizart.js 用 qzMain() 寫進 #qz-box），從詳解頁開的單字小測驗則維持整頁。視窗放在 #main 裡，每次 render() 一起重畫；DPTOP 記捲動位置，開詳解再返回會回到原處 */
+const DP_T = { art: '📄 本篇文章', ext: '🔗 詳解延伸', quiz: '📝 隨堂測驗', speak: '🎙 語音練習', qz: '🧪 綜合測驗' };
+let DPTOP = { k: '', y: 0 }, SPY = 0; // SPY＝開語音練習前，文章的捲動位置
+const qzInPop = () => cur.view === 'quiz' && (((cur.stk || []).slice(-1)[0] || {}).v === 'day') && !!find(cur.w, cur.d); // 從文章頁開的綜合測驗
+const qzMain = () => document.getElementById('qz-box') || main;
+function qzTop() { if (document.getElementById('qz-box')) dpTop(); else window.scrollTo({ top: 0 }); }
+const qzBusy = () => QZ.st === 'run' || (typeof QA !== 'undefined' && QA.st === 'run');
+const dpKind = () => qzInPop() ? 'qz' : cur.view === 'speak' ? 'speak' : cur.view === 'day' && DP_T[cur.dp] ? cur.dp : '';
+const dpKey = k => k + cur.w + '-' + cur.d;
+function dpOpen(k) { if (k === 'speak') { openSpeak(); return; } cur.dp = k; DPTOP = { k: '', y: 0 }; push(); render(); }
+function dpClose() {
+  if (cur.view === 'speak') { skBack(); return; }
+  if (cur.view === 'quiz') {
+    if (qzBusy() && !confirm('關閉測驗？已作答的題目會保留紀錄，但這一回不會計入成績。')) return;
+    try { qmCancel(); skKeepFree(); qzStopAudio(); } catch (e) {}
   }
-
+  goBack();
+} // 走 goBack：手機的返回鍵也是關視窗
+function dpDrop() { delete cur.dp; EXR = null; DPTOP = { k: '', y: 0 }; render(); }
+function dpKeep() { const b = document.getElementById('dp-body'); if (b) DPTOP = { k: b.dataset.k, y: b.scrollTop }; } // 重畫前記住捲動位置
+function dpTop() { const b = document.getElementById('dp-body'); if (b) b.scrollTop = 0; }
+function dayBtnsHtml(x, r) {
+  const { art, ext } = dyLibItems(x), n = x.questions.length;
+  const sum = g => dyCnt(g) ? `單字 ${g.word.length}・片語 ${g.phrase.length}・句子 ${g.sentence.length}` : '目前沒有';
+  const b = (k, c, sub) => `<button onclick="dpOpen('${k}')" aria-haspopup="dialog"><b>${DP_T[k]}${c}</b><span>${sub}</span></button>`;
+  return `<div class="dp-btns">${b('art', `（${dyCnt(art)}）`, sum(art))}${b('ext', `（${dyCnt(ext)}）`, sum(ext))}${b('quiz', `（${n}）`, !n ? '還沒有題目' : r.done ? `得分 ${r.score} / ${n}` : `已作答 ${r.sel.filter(v => v !== null).length}/${n}`)}${b('speak', '', skSummary(x))}${typeof qzEntry === 'function' ? qzEntry(x) : ''}</div>`;
+}
+function renderDayPop() {
+  const k = dpKind(), x = k && find(cur.w, cur.d); if (!x) { if (cur.view === 'day') DPTOP = { k: '', y: 0 }; return; }
+  const pop = document.createElement('div'); pop.id = 'day-pop'; pop.className = 'note-pop';
+  pop.onclick = ev => { if (ev.target === pop && (k === 'speak' ? SK.st === 'idle' : k !== 'qz' || !qzBusy())) dpClose(); }; // 點視窗外面也可關閉（錄音中、綜合測驗作答中不關）
+  pop.innerHTML = `<div class="bk-note dp-note" role="dialog" aria-label="${DP_T[k]}"><div class="flex items-center justify-between gap-3 mb-3"><h2 class="text-xl md:text-2xl font-bold">${DP_T[k]}</h2><button class="bk-close" onclick="dpClose()" aria-label="關閉" title="關閉">✕</button></div><div id="dp-body" data-k="${dpKey(k)}">${k === 'speak' ? '<div id="sk-box"></div>' : k === 'qz' ? '<div id="qz-box"></div>' : k === 'quiz' ? dayQuizHtml(x) : dyLibSec(x, k)}</div></div>`;
+  main.appendChild(pop);
+  if (k === 'speak') skRender(); else if (k === 'qz') qzRender();
+  if (DPTOP.k === dpKey(k)) document.getElementById('dp-body').scrollTop = DPTOP.y;
+}
+function dayQuizHtml(x) { // 隨堂測驗的內容（視窗裡）
+  if (!x.questions.length) return '<p class="text-sm text-slate-500">這篇還沒有隨堂測驗。到維護頁按「複製補內容提示詞」請 AI 補上。</p>';
   const r = rec(x), id = idOf(x), done = r.done;
-  const isListening = x.type === 'Listening';
-  const dflt = defOpen(x, r);
-  const enOpen = cur.enOpen !== undefined ? cur.enOpen : dflt.en;
-  const zhOpen = cur.zhOpen !== undefined ? cur.zhOpen : dflt.zh;
-  const txMode = textModeOf(x).eff; // 'en' | 'zh' | 'pair' | ''（收合）
-  const qOpen = !!cur.quizOpen; // 預設收合
-
-  let h = `<header class="mb-6">
-    ${nextBtnHtml(x)}
-    <div class="flex items-center gap-2">
-      <h2 class="text-xl md:text-2xl font-bold">${d8n(x) ? wdLab(x) : 'Day ' + x.day} ${esc(thName(x))}</h2>
-    </div>
-    ${projChipsHtml(x)}
-    <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">${d8n(x) ? '' : `Week ${x.week} · `}${x.tag}</span>
-    ${x.project ? `<span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-medium" title="專案">📁 ${esc(x.project)}</span>` : ''}
-    ${x.subtopic ? `<span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 font-medium" title="子題材">🏷 ${esc(x.subtopic)}</span>` : ''}
-    ${lvBadge(x) ? ` ${lvBadge(x).replace('inline-block', 'inline-block mt-2')}` : ''}
-    ${x.level && x.level.why ? `<p class="mt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">難度：${esc(x.level.why)}（範圍 ${esc(x.level.range || '')}，為預估值）</p>` : ''}
-    <div class="mt-3 flex flex-wrap gap-2">${dnRpBtn(id, '', 'other')}</div>
-  </header>
-
-
-  <!-- 短文/聽力卡片 -->
-  <section class="${card} p-4 md:p-6 mb-5 md:mb-6">
-    ${isListening ? '<p class="mb-2 text-xs text-indigo-600 dark:text-indigo-400">建議先聽聲音作答</p>' : ''}
-    <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-      <button onclick="dnToggleMk()" aria-pressed="${!!cur.mk}" aria-label="${cur.mk ? '標註模式中' : '標註模式'}" title="${x.type}｜${cur.mk ? '標註中：點一下回到播放模式' : '點一下進入標註模式（選字不再播放音檔，並標示核心單字）'}" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-base cursor-pointer transition ${cur.mk ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">✏️</button>
-      <div class="inline-flex flex-1 md:flex-none rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700" role="group" aria-label="文稿顯示">${[['en', '英文'], ['zh', '中文'], ['pair', '對照']].map(([m, lb]) => `<button onclick="setTextMode('${m}')" aria-pressed="${txMode === m}" class="flex-1 md:flex-none h-9 md:h-8 px-3 text-xs font-semibold transition cursor-pointer ${txMode === m ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700'}">${lb}</button>`).join('')}</div>
-      <div id="sp-ctl" data-id="${id}" class="w-full md:w-auto md:flex-1 min-w-0 md:min-w-[18rem]">${spHtml(id)}</div>
-    </div>`;
-
-  const hintTxt = cur.mk ? '✏️ 標註模式：選取不懂的字、片語或句子，按「＋ 入庫」；點底線可加備註或看詳解。入庫的標示：黃底＝單字（與核心單字同色）、紫色實線＝片語、綠色點線＝句子。再按左上角按鈕回到播放模式。' : '💡 點句子會播放該句音檔（預設播完該句就暫停；按「繼續」或 空白鍵 往下聽，← → 倒轉／快轉 4 秒，↑ ↓ 重播本句／上一句／下一句；播放列的「單句／連播」可切換）。要標註入庫，請先按上方的 ✏️ 按鈕切換到標註模式。';
-  const enBlock = `<p id="passage-text" class="${cur.mk ? 'annot ' : ''}${tmOk(x) ? '' : 'whitespace-pre-line '}leading-relaxed text-slate-700 dark:text-slate-300 font-sans">${passageHtml(x)}</p>
-      <p class="mt-3 text-[0.6875rem] text-slate-400">${hintTxt}</p>`;
-  const zhBlock = top => `<div class="${top ? 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-800' : ''}">
-      <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">全文繁體中文翻譯</p>
-      <p id="zh-text" class="whitespace-pre-line leading-relaxed text-sm text-slate-600 dark:text-slate-400">${zhHtml(x)}</p>
-    </div>`;
-  if (txMode === 'en') h += enBlock;
-  else if (txMode === 'zh') h += zhBlock(false);
-  else if (txMode === 'pair') {
-    const pr = pairHtml(x);
-    h += pr
-      ? `<div id="pair-text"${cur.mk ? ' class="annot"' : ''}>${pr}</div><p class="mt-4 text-[0.6875rem] text-slate-400">${cur.mk ? '✏️ 標註模式（中英對照）：在英文句子上選取不懂的字、片語或句子，按「＋ 入庫」；中文句子不能標註。點底線可加備註或看詳解。入庫的標示：黃底＝單字（與核心單字同色）、紫色實線＝片語、綠色點線＝句子。再按左上角按鈕回到播放模式。' : '💡 中英對照：點英文或中文句子都會播放該句（預設播完就暫停，空白鍵繼續），播放時兩句一起亮並自動捲動追蹤。要標註入庫，請按上方的 ✏️ 按鈕。'}</p>`
-      : enBlock + (x.zh ? zhBlock(true) : '') + `<p class="mt-3 text-[0.6875rem] text-amber-600 dark:text-amber-400">這篇還沒有對時（timing）資料，所以中英對照暫以上下並列顯示，無法逐句追蹤。</p>`;
-  } else {
-    h += `<div class="p-8 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-dashed border-slate-300 dark:border-slate-700">
-      <p class="text-sm text-slate-500 mb-3">${isListening && !done ? '🎧 聽力練習模式中：點擊上方播放語音作答' : '文稿已收合'}</p>
-      <button onclick="setTextMode('en')" class="text-xs text-indigo-600 dark:text-indigo-400 underline">顯示英文文稿</button>
-    </div>`;
-  }
-  h += `</section>`;
-
-  // 單字・片語・句子（核心單字＋入庫＋簡報句型）
-  h += dyLibSec(x);
-
-
-  // 我的入庫（選字入庫）
-  h += mySection(x);
-
-  // 隨堂測驗
-  if (x.questions.length) { // 還沒有題目（只搬了原文）就不顯示隨堂測驗
-  h += qStaleBanner(x);
-  const answered = r.sel.filter(v => v !== null).length;
-  h += `<div class="flex items-center justify-between ${qOpen ? 'mb-3' : 'mb-4'} gap-2"><button onclick="toggleSec('quiz')" class="font-bold text-lg cursor-pointer">${qOpen ? '▾' : '▸'} 隨堂測驗（${x.questions.length} 題）</button>
-    <span class="text-sm text-slate-500">${done ? `得分 ${r.score} / ${x.questions.length}` : `已作答 ${answered}/${x.questions.length}`}</span></div>`;
-  if (qOpen) {
+  let h = qStaleBanner(x);
   h += `<div class="space-y-4">`;
   x.questions.forEach((q, qi) => {
     const k = `q:${id}:${qi}`, s = r.sel[qi], ok = s === q.ans;
@@ -1849,11 +1813,71 @@ function renderDay() {
     <button onclick="retry()" class="${btn} border border-slate-300 dark:border-slate-700">重做本日</button>
     <button onclick="dnAllWhy(true)" class="${btn} border border-slate-300 dark:border-slate-700 !px-3 text-xs">展開全部解析</button><button onclick="dnAllWhy(false)" class="${btn} border border-slate-300 dark:border-slate-700 !px-3 text-xs">收合</button>`;
   }
-  h += `</div>`;
+  return h + `</div>`;
+}
+
+function renderDay() {
+  const x = find(cur.w, cur.d);
+  if (!x) {
+    main.innerHTML = emptySlot(cur.w, cur.d, true);
+    return;
   }
-  } else h += `<p class="mb-4 text-sm text-slate-500">這篇還沒有隨堂測驗。到維護頁按「複製補內容提示詞」請 AI 補上。</p>`;
-  h += skEntryHtml(x);
-  h += typeof qzEntry === 'function' ? qzEntry(x) : ''; // 🧪 綜合測驗入口（quiz.js）：放在語音練習下方
+
+  const r = rec(x), id = idOf(x), done = r.done;
+  const isListening = x.type === 'Listening';
+  const dflt = defOpen(x, r);
+  const enOpen = cur.enOpen !== undefined ? cur.enOpen : dflt.en;
+  const zhOpen = cur.zhOpen !== undefined ? cur.zhOpen : dflt.zh;
+  const txMode = textModeOf(x).eff; // 'en' | 'zh' | 'pair' | ''（收合）
+
+  const ttl = `${d8n(x) ? wdLab(x) : 'Day ' + x.day} ${esc(thName(x))}`;
+  let h = `<div id="day-hd" class="day-hd"><div class="day-nav">${nextBtnHtml(x)}<h2 title="${ttl}">${ttl}</h2></div>${projChipsHtml(x)}</div>
+  <header class="mb-6">
+    <h2 class="md:hidden text-xl font-bold">${ttl}</h2>
+    <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">${d8n(x) ? '' : `Week ${x.week} · `}${x.tag}</span>
+    ${x.project ? `<span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-medium" title="專案">📁 ${esc(x.project)}</span>` : ''}
+    ${x.subtopic ? `<span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 font-medium" title="子題材">🏷 ${esc(x.subtopic)}</span>` : ''}
+    ${lvBadge(x) ? ` ${lvBadge(x).replace('inline-block', 'inline-block mt-2')}` : ''}
+    <div class="mt-3 flex flex-wrap gap-2">${dnRpBtn(id, '', 'other')}</div>
+  </header>
+
+
+  <!-- 短文/聽力卡片 -->
+  <section class="${card} p-4 md:p-6 mb-5 md:mb-6">
+    ${isListening ? '<p class="mb-2 text-xs text-indigo-600 dark:text-indigo-400">建議先聽聲音作答</p>' : ''}
+    <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <button onclick="dnToggleMk()" aria-pressed="${!!cur.mk}" aria-label="${cur.mk ? '標註模式中' : '標註模式'}" title="${x.type}｜${cur.mk ? '標註中：點一下回到播放模式' : '點一下進入標註模式（選字不再播放音檔，並標示核心單字）'}" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-base cursor-pointer transition ${cur.mk ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">✏️</button>
+      <div class="inline-flex flex-1 md:flex-none rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700" role="group" aria-label="文稿顯示">${[['en', '英文'], ['zh', '中文'], ['pair', '對照']].map(([m, lb]) => `<button onclick="setTextMode('${m}')" aria-pressed="${txMode === m}" class="flex-1 md:flex-none h-9 md:h-8 px-3 text-xs font-semibold transition cursor-pointer ${txMode === m ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700'}">${lb}</button>`).join('')}</div>
+      <div id="sp-ctl" data-id="${id}" class="w-full md:w-auto md:flex-1 min-w-0 md:min-w-[18rem]">${spHtml(id)}</div>
+    </div>`;
+
+  const hintTxt = cur.mk ? '✏️ 標註模式：選取不懂的字、片語或句子，按「＋ 入庫」；點底線可加備註或看詳解。入庫的標示：黃底＝單字（與核心單字同色）、紫色實線＝片語、綠色點線＝句子。再按左上角按鈕回到播放模式。' : '💡 點句子會播放該句音檔（預設播完該句就暫停；按「繼續」或 空白鍵 往下聽，← → 倒轉／快轉 4 秒，↑ ↓ 重播本句／上一句／下一句；播放列的「單句／連播」可切換）。要標註入庫，請先按上方的 ✏️ 按鈕切換到標註模式。';
+  const enBlock = `<p id="passage-text" class="${cur.mk ? 'annot ' : ''}${tmOk(x) ? '' : 'whitespace-pre-line '}leading-relaxed text-slate-700 dark:text-slate-300 font-sans">${passageHtml(x)}</p>
+      <p class="mt-3 text-[0.6875rem] text-slate-400">${hintTxt}</p>`;
+  const zhBlock = top => `<div class="${top ? 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-800' : ''}">
+      <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">全文繁體中文翻譯</p>
+      <p id="zh-text" class="whitespace-pre-line leading-relaxed text-sm text-slate-600 dark:text-slate-400">${zhHtml(x)}</p>
+    </div>`;
+  if (txMode === 'en') h += enBlock;
+  else if (txMode === 'zh') h += zhBlock(false);
+  else if (txMode === 'pair') {
+    const pr = pairHtml(x);
+    h += pr
+      ? `<div id="pair-text"${cur.mk ? ' class="annot"' : ''}>${pr}</div><p class="mt-4 text-[0.6875rem] text-slate-400">${cur.mk ? '✏️ 標註模式（中英對照）：在英文句子上選取不懂的字、片語或句子，按「＋ 入庫」；中文句子不能標註。點底線可加備註或看詳解。入庫的標示：黃底＝單字（與核心單字同色）、紫色實線＝片語、綠色點線＝句子。再按左上角按鈕回到播放模式。' : '💡 中英對照：點英文或中文句子都會播放該句（預設播完就暫停，空白鍵繼續），播放時兩句一起亮並自動捲動追蹤。要標註入庫，請按上方的 ✏️ 按鈕。'}</p>`
+      : enBlock + (x.zh ? zhBlock(true) : '') + `<p class="mt-3 text-[0.6875rem] text-amber-600 dark:text-amber-400">這篇還沒有對時（timing）資料，所以中英對照暫以上下並列顯示，無法逐句追蹤。</p>`;
+  } else {
+    h += `<div class="p-8 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-dashed border-slate-300 dark:border-slate-700">
+      <p class="text-sm text-slate-500 mb-3">${isListening && !done ? '🎧 聽力練習模式中：點擊上方播放語音作答' : '文稿已收合'}</p>
+      <button onclick="setTextMode('en')" class="text-xs text-indigo-600 dark:text-indigo-400 underline">顯示英文文稿</button>
+    </div>`;
+  }
+  h += `</section>`;
+
+  // 本篇文章／詳解延伸／隨堂測驗／語音練習：點了開便利貼視窗
+  h += dayBtnsHtml(x, r);
+
+  // 我的常用句
+  h += mySection(x);
   main.innerHTML = h + `<button onclick="backHome()" class="nv nv-2 nv-end">← 返回 W${x.week} 選擇其他天</button>`;
   dnAfterDay();
 }
@@ -2492,9 +2516,10 @@ function render() {
   Sp.hlIdx = -2;
   document.documentElement.classList.toggle('dark', S.dark);
   document.body.dataset.view = cur.view; // 供 CSS 依頁面調整（例如詳解頁的 🔊／🎙 加大）
-  renderSide();
-  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, pmaint: renderLack, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qrep: typeof dnRenderQrep === 'function' ? dnRenderQrep : renderDay, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, levels: typeof lcRender === 'function' ? lcRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
+  renderSide(); dpKeep();
+  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: renderDay, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, pmaint: renderLack, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qrep: typeof dnRenderQrep === 'function' ? dnRenderQrep : renderDay, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, levels: typeof lcRender === 'function' ? lcRender : renderDay, quiz: typeof qzRender === 'function' && !qzInPop() ? qzRender : renderDay };
   (V[cur.view] || renderDay)();
+  renderDayPop(); dayHdFit();
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
   ldSave();
@@ -2509,16 +2534,25 @@ function projChipsHtml(x, maint) { // maint＝維護頁：點了開該篇的維�
   const sib = DATA.filter(y => y.week == x.week && y.day > CORE_DAYS).sort((a, b) => a.week - b.week || a.day - b.day);
   const pj = String(x.project || '').trim() || String((sib.find(y => String(y.project || '').trim()) || {}).project || '').trim();
   if (sib.length < 2) return '';
-  /* 篇數很多的專案（例如一本書）：只先列出這一篇前後各 4 篇，其餘按「全部」展開 */
-  const at = sib.findIndex(y => y.day == x.day), near = y => { const i = sib.indexOf(y); return i >= at - 4 && i <= at + 4; }, big = sib.length > 24;
+  /* 篇數很多的專案（例如一本書）：只先列出這一篇前後各 4 篇，其餘按「全部」展開。文章頁固定在上方，位置有限，所以超過 12 篇就這樣做 */
+  const at = sib.findIndex(y => y.day == x.day), near = y => { const i = sib.indexOf(y); return i >= at - 4 && i <= at + 4; }, big = sib.length > (maint ? 24 : 12);
   const chip = y => {
     const cur_ = y.week == x.week && y.day == x.day, a = S.ans[idOf(y)], done = a && a.done;
     const cls = cur_ ? 'bg-sky-600 text-white border-sky-600' : 'border-sky-400 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950 cursor-pointer';
     return `<button ${cur_ ? 'disabled aria-current="true"' : `onclick="${maint ? 'openItemNext' : 'goNext'}(${y.week},${y.day})"`} title="${esc(y.tag || '')}" class="text-xs font-semibold rounded-lg px-3 py-1.5 border ${cls}">${wdLab(y)}${done ? ' ✓' : ''}</button>`;
   };
+  if (!maint) return `<div class="day-ch${cur.allCh ? ' all' : ''}"><span class="day-pj">📁 ${esc(projName(x) || pj)} 共 ${sib.length} 篇</span><div class="day-cl">${sib.filter(y => !big || cur.allCh || near(y)).map(chip).join('')}</div>${big ? `<button onclick="cur.allCh=!cur.allCh;render()" aria-expanded="${!!cur.allCh}" class="day-all">${cur.allCh ? '收合 ▴' : `全部 ${sib.length} ▾`}</button>` : ''}</div>`;
   const chips = sib.filter(y => !big || near(y)).map(chip).join('') + (big ? `<details class="w-full"><summary class="text-xs text-indigo-600 dark:text-indigo-400 cursor-pointer">全部 ${sib.length} 篇</summary><div class="flex flex-wrap gap-2 mt-2">${sib.map(chip).join('')}</div></details>` : '');
   return `<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-xs text-slate-500 dark:text-slate-400 shrink-0">📁 ${esc(projName(x) || pj)} 共 ${sib.length} 篇</span>${chips}</div>`;
 }
+/* 文章頁固定在上方的那一塊（#day-hd：切換按鈕＋標題＋篇號）：高度寫進 --day-h，播放列就貼在它下面；篇號列捲到目前這一篇 */
+function dayHdFit() {
+  const e = document.getElementById('day-hd'), rs = document.documentElement.style;
+  rs.setProperty('--side-h', (isMobile() ? side.offsetHeight : 0) + 'px'); rs.setProperty('--day-h', (e ? e.offsetHeight : 0) + 'px');
+  const l = e && e.querySelector('.day-cl'), on = l && l.querySelector('[aria-current]');
+  if (on && !cur.allCh) l.scrollLeft = on.offsetLeft - (l.clientWidth - on.offsetWidth) / 2; else if (on) l.scrollTop = on.offsetTop - (l.clientHeight - on.offsetHeight) / 2;
+}
+window.addEventListener('resize', dayHdFit);
 const volArts = x => DATA.filter(a => volOf(a) === volOf(x)); // 上一篇／下一篇只在同一本裡切換
 function neighborOf(x, step) {
   const xs = volArts(x).sort(volCmp);
@@ -2535,9 +2569,9 @@ function weekNeighbor(x, step) {
 /* 文章頁最上方的導覽按鈕（樣式在 style.css 的 .dnv）：dnv-1＝主要（上一篇／下一篇）、dnv-2＝次要（回文章總表、上一週／下一週）。
    要換主從，改按鈕上的 dnv-1／dnv-2 即可。沒有上一篇／下一週時顯示淡色、不能按，其他按鈕不會跑位 */
 const dnvBtn = (cls, lb, n, fn) => n ? `<button onclick="${fn}(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${cls}">${lb}</button>` : `<button disabled class="${cls}">${lb}</button>`;
-const weekBtnHtml = (x, step, fn) => dnvBtn('dnv-2 dnv-w', (step < 0 ? '↑ 上一' : '↓ 下一') + (d8n(x) ? '專案' : '週'), weekNeighbor(x, step), fn);
+const weekBtnHtml = (x, step, fn) => dnvBtn('dnv-2 dnv-w', (step < 0 ? '↑&nbsp;<span class="dx">上一</span>' : '↓&nbsp;<span class="dx">下一</span>') + (d8n(x) ? '專案' : '週'), weekNeighbor(x, step), fn);
 const navBtnHtml = (x, step, fn) => dnvBtn('dnv-1', step < 0 ? '← 上一篇' : '下一篇 →', neighborOf(x, step), fn);
-const backBtnHtml = () => tFrom() ? `<button onclick="goBack()" class="dnv-2 dnv-b">← ${tLabel()}</button>` : '';
+const backBtnHtml = () => tFrom() ? `<button onclick="goBack()" class="dnv-2 dnv-b">←&nbsp;<span class="dx">${tLabel().slice(0, -2)}</span>${tLabel().slice(-2)}</button>` : '';
 function nextBtnHtml(x, maint, noBack) { // 回總表 上一週 上一篇 下一篇 下一週；maint＝單篇維護頁（切換後仍留在維護頁）；noBack＝頁尾那一組，不放「回…」
   const fn = maint ? 'openItemNext' : 'goNext', bk = noBack ? '' : backBtnHtml();
   return `<nav class="dnv${bk ? ' dnv-5' : ''}" aria-label="文章切換">${bk}${weekBtnHtml(x, -1, fn)}${navBtnHtml(x, -1, fn)}${navBtnHtml(x, 1, fn)}${weekBtnHtml(x, 1, fn)}</nav>`;
@@ -2573,8 +2607,7 @@ function submit() {
   });
   
   save();
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render(); dpTop();
 }
 
 function retry() {

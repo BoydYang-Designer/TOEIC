@@ -554,7 +554,8 @@ function skgStep(ts) {
   const lastB = tl[tl.length - 1].b;
   const els = skgEls(), e0 = els[k]; if (!e0) { SKG.raf = requestAnimationFrame(skgStep); return; }
   // 連續捲動：「閱讀游標」在第 k 句頂端與第 k+1 句頂端之間，依時間比例滑動；畫面再用低通濾波追過去
-  const top = el => el.getBoundingClientRect().top + window.scrollY;
+  const sc = document.getElementById('dp-body'); if (!sc) { SKG.run = false; return; } // 便利貼視窗裡會捲動的那一塊
+  const top = el => el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
   const t0 = top(e0), e1 = els[k + 1], t1 = e1 ? top(e1) : t0 + e0.getBoundingClientRect().height;
   const nextA = k + 1 < tl.length ? tl[k + 1].a : tl[k].b + 1;
   const p = Math.max(0, Math.min(1, (SKG.t - tl[k].a) / Math.max(0.2, nextA - tl[k].a)));
@@ -562,15 +563,15 @@ function skgStep(ts) {
   const stk = document.getElementById('sk-stk');
   let topPad = 0; if (stk) { topPad = (parseFloat(getComputedStyle(stk).top) || 0) + stk.offsetHeight; }
   const lh = parseFloat(getComputedStyle(e0).lineHeight) || 30;
-  const off = Math.max(window.innerHeight * 0.3, topPad + lh * 3);
+  const off = Math.max(sc.clientHeight * 0.3, topPad + lh * 3);
   const target = Math.max(0, t0 + p * (t1 - t0) - off);
   const now = Date.now();
-  if (SKG.set != null && Math.abs(window.scrollY - SKG.set) > 4) SKG.man = now; // 有人（手指、滾輪、捲軸）自己捲了畫面
-  if (now - SKG.man < 2500) { SKG.sy = window.scrollY; SKG.set = null; }      // 使用者手動捲動後暫停自動捲動 2.5 秒，再順順地接回去
+  if (SKG.set != null && Math.abs(sc.scrollTop - SKG.set) > 4) SKG.man = now; // 有人（手指、滾輪、捲軸）自己捲了畫面
+  if (now - SKG.man < 2500) { SKG.sy = sc.scrollTop; SKG.set = null; }      // 使用者手動捲動後暫停自動捲動 2.5 秒，再順順地接回去
   else {
-    if (!SKG.set) SKG.sy = window.scrollY;
+    if (!SKG.set) SKG.sy = sc.scrollTop;
     SKG.sy += (target - SKG.sy) * (1 - Math.exp(-dt * 4));
-    SKG.set = SKG.sy; window.scrollTo(0, SKG.sy);
+    SKG.set = SKG.sy; sc.scrollTop = SKG.sy;
   }
   const bar = document.getElementById('skg-bar'); if (bar) bar.style.width = (Math.min(1, SKG.t / lastB) * 100).toFixed(1) + '%';
   if (SKG.t >= lastB + 0.8) { SKG.run = false; skgRefreshBtn(); return; } // 念完最後一句
@@ -1052,8 +1053,8 @@ function skGo(i) { skStopAll(); skDrop('sent'); SK.i = Math.max(0, Math.min(SK.s
 function skRate(r) { SK.rate = r; if (SK.au) SK.au.playbackRate = r; skRender(); }
 function skHide() { SK.hide = !SK.hide; skRender(); }
 function skRetry(sc) { skStopAll(); sc = sc || (skIsSent() ? 's' : 'w'); if (sc === 's') { const o = SK.res[SK.i]; if (o && o.url) URL.revokeObjectURL(o.url); delete SK.res[SK.i]; } else { if (SK.wres && SK.wres.url) URL.revokeObjectURL(SK.wres.url); SK.wres = null; } skRender(); }
-function skBack() { skStopAll(); skKeepFree(); SK.inl = false; skDrop('sent'); skDrop('whole'); SK.bufs = {}; cur.view = 'day'; render(); window.scrollTo({ top: 0 }); }
-function openSpeak() { cur.view = 'speak'; push(); render(); window.scrollTo({ top: 0 }); }
+function skBack() { skStopAll(); skKeepFree(); SK.inl = false; skDrop('sent'); skDrop('whole'); SK.bufs = {}; goBack(); } // 關掉視窗，回到文章（daily.js up）
+function openSpeak() { SPY = window.scrollY; delete cur.dp; cur.view = 'speak'; push(); render(); } // 便利貼視窗：daily.js renderDayPop
 document.addEventListener('visibilitychange', () => { skLog('visibility ' + (document.hidden ? 'hidden' : 'visible')); if (document.hidden) { skStopAll(); skKeepFree(); } });
 window.addEventListener('pagehide', () => { skStopAll(); skKeepFree(); });
 
@@ -1070,10 +1071,6 @@ function skSummary(x) {
   const wk0 = r.wk || {}, ok = Object.keys(r.s || {}).filter(k => r.s[k] >= SK_PASS && !wk0[k]).length, done = skDone(x);
   return (done ? '✅ 完成語音練習 · ' : '') + `句子達標 ${ok}/${n}${r.w ? ' · 整篇最佳 ' + r.w + '%' : ''}` + (done && r.at ? ' · ' + new Date(r.at).toLocaleDateString('zh-TW') : '');
 }
-function skEntryHtml(x) {
-  return `<div class="flex items-center justify-between mt-4 mb-8 gap-2"><button onclick="openSpeak()" class="font-bold text-lg cursor-pointer">▸ 語音練習</button><span class="text-sm ${skDone(x) ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-500'}">${skSummary(x)}</span></div>`;
-}
-
 function skNotes(x) {
   const n = [], t = tmInfo(x);
   if (!window.isSecureContext) n.push('麥克風需要 https 或 localhost；直接雙擊（file://）開啟時無法錄音。');
@@ -1461,7 +1458,7 @@ function skWeakGo() {
   save();
   SK.weak = P.slice(); SK.pend = null;
   skStopAll(); skDrop('sent'); skDrop('whole'); SK.inl = false; SK.mode = 'sent'; S.spkMode = 'sent'; save();
-  SK.i = SK.weak[0].k; SK.err = ''; skRender(); window.scrollTo({ top: 0 });
+  SK.i = SK.weak[0].k; SK.err = ''; skRender(); dpTop();
 }
 function skWeakNo() { SK.pend = null; skRender(); }
 function skSentH(x, inl) {
@@ -1550,8 +1547,8 @@ function skWholeH(x) {
   ${resW.trim() ? `<section class="${card} p-4 md:p-6 mb-4">${resW}</section>` : ''}`;
 }
 
-function skRender() {
-  const x = skX();
+function skRender() { // 畫在便利貼視窗裡（daily.js renderDayPop 的 #sk-box）
+  const x = skX(), main = document.getElementById('sk-box'); if (!main) return;
   if (!x) { main.innerHTML = `<div class="${card} p-8 text-center text-sm text-slate-500">找不到這篇文章。</div>`; return; }
   if (SK.id !== idOf(x)) skInit(x);
   const side = (fn, dis, lb, tip) => `<button onclick="${fn}" ${dis ? 'disabled' : ''} aria-label="${tip}" class="nv nv-1">${lb}</button>`;
@@ -1561,14 +1558,12 @@ function skRender() {
   const prevB = sentTabs ? side(`skGo(${SK.i - 1})`, SK.i <= 0, '← 上一句', '上一句') : side(pv ? `goSpeak(${pv.week},${pv.day})` : '', !pv, '← 上一篇', '上一篇');
   const nextB = sentTabs ? side(`skGo(${SK.i + 1})`, SK.i >= N0 - 1, '下一句 →', '下一句') : side(nx ? `goSpeak(${nx.week},${nx.day})` : '', !nx, '下一篇 →', '下一篇');
   main.innerHTML = `<header class="mb-4">
-      <div class="flex items-center gap-3"><button onclick="skBack()" class="nv nv-2 nv-md">← 回到 ${wdLab(x)} 內文</button><h2 class="text-xl md:text-2xl font-bold">🎙 語音練習</h2></div>
-      <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">${d8n(x) ? wdLab(x) : `Week ${x.week} · Day ${x.day}`} · ${esc(x.tag || '')}</span>
+      <span class="inline-block text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">${d8n(x) ? wdLab(x) : `Week ${x.week} · Day ${x.day}`} · ${esc(x.tag || '')}</span>
     </header>
     ${skNotes(x)}
     <nav class="dnv dnv-sk" aria-label="切換">${prevB}${nextB}<span class="dnv-tabs">${tab('sent', '句子')}${tab('whole', '整篇')}</span></nav>
     ${SK.mode === 'sent' ? skSentH(x) : skWholeH(x) + (SK.inl ? `<div id="sk-inl" style="scroll-margin-top:calc(var(--sk-top,8px) + 5rem)">${skSentH(x, true)}</div>` : '')}
-    ${skLogH()}
-    <button onclick="skBack()" class="nv nv-2 nv-end">← 返回內文</button>`;
+    ${skLogH()}`;
   if (skWholeRec() && SK.lv) { skLiveAlign((SK.final + ' ' + SK.interim).trim()); skLiveSync(); }
   skgSync();
 }

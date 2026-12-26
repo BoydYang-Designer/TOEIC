@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone 11 模擬器</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9eaee;font-family:-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;color:#222;height:100vh;display:flex;flex-direction:column}
+  header{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border-bottom:1px solid #ddd;align-items:center}
+  input[type=text]{flex:1;min-width:220px;padding:8px 12px;border:1px solid #bbb;border-radius:8px;font-size:14px}
+  button{padding:8px 14px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
+  button.primary{background:#0a6cff;border-color:#0a6cff;color:#fff}
+  label{font-size:13px;display:flex;gap:4px;align-items:center}
+  #size{font-size:13px;color:#666}
+  main{flex:1;overflow:hidden;display:flex;justify-content:center;align-items:center}
+  #holder{position:relative}
+  #phone{position:absolute;top:0;left:0;transform-origin:0 0;background:#111;border-radius:62px;padding:18px;box-shadow:0 20px 50px #0004,inset 0 0 0 3px #555}
+  #screen{position:relative;width:414px;height:896px;background:#fff;border-radius:44px;overflow:hidden}
+  iframe{position:absolute;border:0;background:#fff}
+  #notch{position:absolute;background:#111;z-index:3;top:0;left:102px;width:210px;height:30px;border-radius:0 0 22px 22px}
+  #status{position:absolute;top:0;left:0;right:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-weight:600;font-size:15px}
+  #bar{position:absolute;left:0;right:0;bottom:0;background:#f4f4f6;border-top:1px solid #ddd;text-align:center}
+  #addr{margin:8px 16px;background:#fff;border-radius:10px;padding:9px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 4px #0002}
+  #tools{display:flex;justify-content:space-around;color:#0a6cff;font-size:22px}
+  #home{position:absolute;z-index:4;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#000}
+  .land #screen{width:896px;height:414px}
+  .land #notch{top:102px;left:0;width:30px;height:210px;border-radius:0 22px 22px 0}
+  .land #status{display:none}
+  .land #home{width:220px;bottom:6px}
+  #tools span{padding:0 10px}
+  #back,#fwd{cursor:pointer}
+  #note{padding:6px 12px;background:#fff8e1;border-bottom:1px solid #eadfb8;font-size:13px;line-height:1.5}
+  #off{position:fixed;inset:0;z-index:10;background:#e9eaee;display:flex;justify-content:center;align-items:center;padding:20px}
+  #off[hidden]{display:none}
+  #off div{max-width:520px;background:#fff;border-radius:16px;padding:28px;line-height:1.8;box-shadow:0 10px 40px #0002}
+  #off h1{font-size:20px;margin-bottom:10px}
+  #off ol{padding-left:24px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+  <input type="text" id="url" placeholder="輸入網址或檔名，例如 daily.html">
+  <button class="primary" id="go">開啟</button>
+  <button data-page="index.html">首頁</button>
+  <button data-page="daily.html">Daily</button>
+  <button data-page="vocab.html">單字</button>
+  <button data-page="practice.html">練習</button>
+  <button id="reload">重新整理</button>
+  <button id="rotate">旋轉</button>
+  <label><input type="checkbox" id="safari" checked>Safari 工具列</label>
+  <span id="size"></span>
+</header>
+<div id="note">注意：在這裡的操作會寫進你真正的學習紀錄（和平常用的網站同一份）。捲動請用滑鼠滾輪。</div>
+<main>
+  <div id="holder">
+    <div id="phone">
+      <div id="screen">
+        <div id="status"><span id="clock"></span><span>▮▮▮ 🔋</span></div>
+        <div id="notch"></div>
+        <iframe id="view" title="網頁預覽"></iframe>
+        <div id="bar">
+          <div id="addr">尚未開啟網頁</div>
+          <div id="tools"><span id="back" title="上一頁">‹</span><span id="fwd" title="下一頁">›</span><span>⇧</span><span>▢</span><span>⧉</span></div>
+        </div>
+        <div id="home"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="off" hidden><div>
+  <h1>網站還沒啟動</h1>
+  <ol>
+    <li>用 VS Code 打開 TOEIC 資料夾</li>
+    <li>按右下角的「Go Live」</li>
+    <li>回到這一頁，它會自動接上</li>
+  </ol>
+  <button class="primary" id="retry">已經啟動了，直接開啟</button>
+</div></div>
+<script>
+const $ = id => document.getElementById(id);
+let land = false;
+
+// 學習紀錄存在 127.0.0.1:5502 這個網址，模擬器也必須從這裡開，才看得到同一份紀錄
+const SITE = 'http://127.0.0.1:5502/';
+const SELF = SITE + 'iphone11-simulator.html';
+const isFile = location.protocol === 'file:';
+const wrongHost = isFile || location.hostname === 'localhost';
+const alive = () => fetch(wrongHost ? SELF : location.pathname, {mode:'no-cors', cache:'no-store', signal:AbortSignal.timeout(3000)}).then(() => true, () => false);
+
+// 網站有啟動就執行 then；沒有就顯示說明，每 2 秒再試一次
+let waiting = 0;
+async function whenAlive(then){
+  const id = ++waiting;
+  while (!(await alive())) {
+    if (id !== waiting) return;
+    $('off').hidden = false;
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  if (id !== waiting) return;
+  $('off').hidden = true;
+  then();
+}
+
+function layout(){
+  const safari = $('safari').checked;
+  $('phone').classList.toggle('land', land);
+  // 可視區域（CSS px）：直向 414 寬；橫向左右各扣 48 的安全區
+  const box = land
+    ? {left:48, top:safari?50:0, width:800, height:(safari?364:414)-(safari?0:21)}
+    : {left:0, top:48, width:414, height:safari?719:814};
+  for (const k in box) $('view').style[k] = box[k] + 'px';
+
+  const bar = $('bar');
+  bar.style.display = safari ? 'block' : 'none';
+  if (land) {
+    bar.style.top = '0'; bar.style.bottom = 'auto'; bar.style.height = '50px';
+    $('tools').style.display = 'none';
+  } else {
+    bar.style.top = 'auto'; bar.style.bottom = '0'; bar.style.height = '129px';
+    $('tools').style.display = 'flex';
+  }
+  $('size').textContent = `網頁可視範圍 ${box.width} × ${box.height}`;
+
+  const w = (land?896:414) + 36, h = (land?414:896) + 36;
+  const main = document.querySelector('main');
+  const s = Math.min(1, (main.clientWidth-24)/w, (main.clientHeight-24)/h);
+  $('phone').style.transform = `scale(${s})`;
+  $('holder').style.width = w*s + 'px';
+  $('holder').style.height = h*s + 'px';
+}
+
+function open_(){
+  let u = $('url').value.trim();
+  if (!u) return;
+  if (/^(localhost|127\.|192\.168\.)/.test(u)) u = 'http://' + u;
+  else if (/^www\./.test(u)) u = 'https://' + u;
+  u = u.replace(/^http:\/\/localhost:5502/, 'http://127.0.0.1:5502');
+  whenAlive(() => { $('view').src = u; show(u); });
+}
+
+function show(u){
+  $('addr').textContent = u;
+  if (document.activeElement !== $('url')) $('url').value = u;
+  try { localStorage.setItem('sim-url', u); } catch(e) {}
+}
+
+// 目前頁面的視窗；外部網站讀不到，回傳 null
+function inner(){
+  try { const w = $('view').contentWindow; return w.location.href.startsWith(location.origin + '/') ? w : null; } catch(e) { return null; }
+}
+
+// 在模擬器裡點連結後，網址列跟著更新，下次打開會回到同一頁
+setInterval(() => {
+  const w = inner();
+  if (!w) return;
+  const base = new URL('.', location.href).href, href = w.location.href;
+  const u = href.startsWith(base) ? href.slice(base.length) : href;
+  if (u && u !== $('addr').textContent) show(u);
+}, 700);
+
+// 手機沒有佔寬度的捲軸，藏起來版面才會是 414 寬
+$('view').onload = () => {
+  const w = inner();
+  if (!w) return;
+  const st = w.document.createElement('style');
+  st.textContent = '::-webkit-scrollbar{display:none!important}html{scrollbar-width:none}';
+  w.document.head.appendChild(st);
+  w.dispatchEvent(new w.Event('resize'));
+};
+
+const nav = back => {
+  const n = inner() && inner().navigation;
+  if (n && (back ? n.canGoBack : n.canGoForward)) back ? n.back() : n.forward();
+};
+$('back').onclick = () => nav(true);
+$('fwd').onclick = () => nav(false);
+document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => { $('url').value = b.dataset.page; open_(); });
+$('retry').onclick = () => { location.href = wrongHost ? SELF : location.href; };
+$('go').onclick = open_;
+$('url').onkeydown = e => { if (e.key === 'Enter') { $('url').blur(); open_(); } };
+$('reload').onclick = () => whenAlive(() => { const w = inner(); if (w) w.location.reload(); else $('view').src = $('view').src; });
+$('rotate').onclick = () => { land = !land; layout(); };
+$('safari').onchange = layout;
+window.onresize = layout;
+
+const tick = () => $('clock').textContent = new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
+tick(); setInterval(tick, 10000);
+layout();
+if (wrongHost) whenAlive(() => location.replace(SELF));
+else {
+  let last = '';
+  try { last = localStorage.getItem('sim-url') || ''; } catch(e) {}
+  $('url').value = last && !last.startsWith('iphone11-simulator') ? last : 'index.html';
+  open_();
+}
+</script>
+</body>
+</html>
