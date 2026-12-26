@@ -1596,6 +1596,20 @@
       "review": false
     },
     {
+      "word": "allege",
+      "topic": "FL",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "新聞與法律中未經證實的指控",
+      "review": false
+    },
+    {
       "word": "allegedly",
       "topic": "FL",
       "ctx": [
@@ -2776,6 +2790,22 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "與亞洲地區有關的地理與族群形容詞",
+      "review": false
+    },
+    {
+      "word": "aside from",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "表示例外或附加的邏輯連接語",
       "review": false
     },
     {
@@ -4149,6 +4179,22 @@
       "review": false
     },
     {
+      "word": "be aware of",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "email",
+        "exam"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "表示知道或留意，公告與郵件常見",
+      "review": false
+    },
+    {
       "word": "be due to",
       "topic": "AL",
       "ctx": [
@@ -4239,6 +4285,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "日常飲食中的豆類食材，亦為農作物",
+      "review": false
+    },
+    {
+      "word": "before and after",
+      "topic": "TQ",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "BO",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "行銷與簡報常用的對照呈現方式",
       "review": false
     },
     {
@@ -4501,6 +4563,22 @@
       "review": false
     },
     {
+      "word": "biological",
+      "topic": "AE",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "HM",
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "生物學用語，也用來指血緣關係",
+      "review": false
+    },
+    {
       "word": "biology",
       "topic": "EC",
       "ctx": [
@@ -4527,6 +4605,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "日常生活與社交場合",
+      "review": false
+    },
+    {
+      "word": "blackmail",
+      "topic": "FL",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "犯罪與法律領域的名詞",
       "review": false
     },
     {
@@ -4784,6 +4876,22 @@
       "review": true
     },
     {
+      "word": "bound to",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "TQ"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "表示高度確定的推測用語",
+      "review": false
+    },
+    {
       "word": "brainstorm",
       "topic": "BW",
       "ctx": [
@@ -4845,6 +4953,22 @@
       "cefr": "B2",
       "why": "多義：故障、明細、破裂，跨多領域",
       "review": true
+    },
+    {
+      "word": "breaking news",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "SP",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "新聞媒體的常用說法，偏媒體節目",
+      "review": false
     },
     {
       "word": "breakthrough",
@@ -5768,6 +5892,22 @@
       "review": false
     },
     {
+      "word": "carry out",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "執行工作與調查的多益高頻片語",
+      "review": false
+    },
+    {
       "word": "carrying case",
       "topic": "DC",
       "ctx": [
@@ -5887,6 +6027,21 @@
       "reg": "neutral",
       "cefr": null,
       "why": "零售店的收銀人員",
+      "review": false
+    },
+    {
+      "word": "cashing in",
+      "topic": "FL",
+      "ctx": [
+        "informal",
+        "biz"
+      ],
+      "cross": [
+        "BO"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "趁機賺錢或兌現的口語說法",
       "review": false
     },
     {
@@ -6233,6 +6388,23 @@
       "reg": "formal",
       "cefr": null,
       "why": "主持會議的職務稱謂",
+      "review": false
+    },
+    {
+      "word": "challenge",
+      "topic": "FL",
+      "ctx": [
+        "formal",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "BW",
+        "SC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "對決定提出異議，也泛指挑戰",
       "review": false
     },
     {
@@ -6896,6 +7068,21 @@
       "review": false
     },
     {
+      "word": "clutter",
+      "topic": "DC",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "TC",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "居家與版面的雜亂都可用",
+      "review": false
+    },
+    {
       "word": "coal",
       "topic": "CE",
       "ctx": [
@@ -6942,6 +7129,22 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "職場與團隊合作最典型",
+      "review": false
+    },
+    {
+      "word": "collapse",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "FL",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "建築倒塌為典型，也指經濟或人倒下",
       "review": false
     },
     {
@@ -7029,6 +7232,22 @@
       "cefr": null,
       "why": "梳子為主，亦有仔細搜尋之義，無詳解",
       "review": true
+    },
+    {
+      "word": "comb through",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "FL",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "仔細搜查文件資料的說法",
+      "review": false
     },
     {
       "word": "combine",
@@ -7232,6 +7451,23 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "組織內的委員會",
+      "review": false
+    },
+    {
+      "word": "commodity",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "FL",
+        "AF"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "經濟與貿易上的大宗物資",
       "review": false
     },
     {
@@ -7503,6 +7739,23 @@
       "reg": "formal",
       "cefr": null,
       "why": "彙整資料與報告，亦用於程式編譯",
+      "review": false
+    },
+    {
+      "word": "complaint",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "email",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "客服情境的多益高頻字，也指正式申訴",
       "review": false
     },
     {
@@ -8132,6 +8385,22 @@
       "review": false
     },
     {
+      "word": "conscious",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "PB",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "本義是清醒的醫療狀態，也引申為意識到",
+      "review": false
+    },
+    {
       "word": "consecutive",
       "topic": "TQ",
       "ctx": [
@@ -8258,6 +8527,22 @@
       "review": false
     },
     {
+      "word": "consistency",
+      "topic": "PB",
+      "ctx": [
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "BO",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "形容持續與穩定，品質與習慣都用",
+      "review": false
+    },
+    {
       "word": "consistent in appearance with",
       "topic": "AL",
       "ctx": [
@@ -8315,6 +8600,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "表示頻率的副詞",
+      "review": false
+    },
+    {
+      "word": "constraint",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "AL",
+        "EC"
+      ],
+      "reg": "formal",
+      "cefr": "B2+",
+      "why": "專案規劃中的預算、時間等條件",
       "review": false
     },
     {
@@ -8395,6 +8697,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "參加比賽或節目競賽的人",
+      "review": false
+    },
+    {
+      "word": "context",
+      "topic": "AL",
+      "ctx": [
+        "acad",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "說明事情背景的抽象名詞",
       "review": false
     },
     {
@@ -9805,6 +10123,20 @@
       "review": true
     },
     {
+      "word": "death toll",
+      "topic": "SP",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "災難與意外新聞的固定用語",
+      "review": false
+    },
+    {
       "word": "debit",
       "topic": "FL",
       "ctx": [
@@ -10096,6 +10428,39 @@
       "review": false
     },
     {
+      "word": "degrade",
+      "topic": "TC",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "CE",
+        "BO"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "說明產品性能與材料劣化",
+      "review": false
+    },
+    {
+      "word": "delay",
+      "topic": "TT",
+      "ctx": [
+        "work",
+        "exam",
+        "conv"
+      ],
+      "cross": [
+        "BO",
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "交通與物流的多益高頻字",
+      "review": false
+    },
+    {
       "word": "delegate",
       "topic": "BW",
       "ctx": [
@@ -10263,6 +10628,21 @@
       "review": true
     },
     {
+      "word": "dementia",
+      "topic": "HM",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "腦部疾病的醫學名稱",
+      "review": false
+    },
+    {
       "word": "demolish",
       "topic": "CE",
       "ctx": [
@@ -10314,6 +10694,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "牙科醫師",
+      "review": false
+    },
+    {
+      "word": "deny",
+      "topic": "FL",
+      "ctx": [
+        "work",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BW",
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "常用於回應指控與拒絕申請",
       "review": false
     },
     {
@@ -10402,6 +10799,37 @@
       "reg": "formal",
       "cefr": null,
       "why": "依賴可指藥物、人際或能源依賴",
+      "review": false
+    },
+    {
+      "word": "depict",
+      "topic": "EC",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "描述圖畫、影像與作品內容的用語",
+      "review": false
+    },
+    {
+      "word": "deploy",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "MD",
+        "BW"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "原為軍事用語，現常指科技與人力的投入",
       "review": false
     },
     {
@@ -10926,6 +11354,20 @@
       "review": false
     },
     {
+      "word": "diplomatic",
+      "topic": "PI",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "本義是外交領域，也形容處世圓融",
+      "review": false
+    },
+    {
       "word": "direct report",
       "topic": "BW",
       "ctx": [
@@ -11071,6 +11513,21 @@
       "reg": "neutral",
       "cefr": null,
       "why": "丟棄不要的物品",
+      "review": false
+    },
+    {
+      "word": "discharge",
+      "topic": "HM",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "BW",
+        "CE"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "出院的醫療用語，也指解職與排放",
       "review": false
     },
     {
@@ -11506,6 +11963,23 @@
       "cefr": "C1",
       "why": "本義屬宗教文化，口語讚美用法較舊式",
       "review": true
+    },
+    {
+      "word": "diving into",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "work",
+        "informal"
+      ],
+      "cross": [
+        "BW",
+        "EP"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "簡報與影片開場的口語說法",
+      "review": false
     },
     {
       "word": "dock",
@@ -13221,6 +13695,22 @@
       "review": false
     },
     {
+      "word": "estate",
+      "topic": "FL",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "不動產與遺產，偏財產法律面",
+      "review": false
+    },
+    {
       "word": "estimate",
       "topic": "FL",
       "ctx": [
@@ -13371,6 +13861,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "描述日常生活的形容詞",
+      "review": false
+    },
+    {
+      "word": "evidence",
+      "topic": "FL",
+      "ctx": [
+        "formal",
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "SP",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "法律、稽核與研究都常用",
       "review": false
     },
     {
@@ -14467,6 +14974,23 @@
       "review": false
     },
     {
+      "word": "figure it out",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "informal",
+        "work"
+      ],
+      "cross": [
+        "PB",
+        "EC"
+      ],
+      "reg": "informal",
+      "cefr": "B1+",
+      "why": "動腦解決問題的口語高頻片語",
+      "review": false
+    },
+    {
       "word": "figures",
       "topic": "TQ",
       "ctx": [
@@ -14955,6 +15479,22 @@
       "review": false
     },
     {
+      "word": "follow in his footsteps",
+      "topic": "BW",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "ER",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "效法前輩或繼承家業的說法",
+      "review": false
+    },
+    {
       "word": "follow up on",
       "topic": "BW",
       "ctx": [
@@ -15334,6 +15874,22 @@
       "review": false
     },
     {
+      "word": "friction",
+      "topic": "TC",
+      "ctx": [
+        "work",
+        "biz"
+      ],
+      "cross": [
+        "ER",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "設計領域指使用阻礙，也指人際不和",
+      "review": false
+    },
+    {
       "word": "frustrate",
       "topic": "ER",
       "ctx": [
@@ -15451,6 +16007,21 @@
       "reg": "formal",
       "cefr": null,
       "why": "為房屋配置家具，也指提供",
+      "review": false
+    },
+    {
+      "word": "gains traction",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "work"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "商業上形容想法或產品漸受歡迎",
       "review": false
     },
     {
@@ -15584,6 +16155,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "一般來說的邏輯副詞",
+      "review": false
+    },
+    {
+      "word": "generate",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "創造營收與產生電力的商業高頻字",
       "review": false
     },
     {
@@ -16107,6 +16695,22 @@
       "review": false
     },
     {
+      "word": "groundbreaking",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "EC",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "多形容研究與科技上的突破",
+      "review": false
+    },
+    {
       "word": "groupthink",
       "topic": "PB",
       "ctx": [
@@ -16439,6 +17043,21 @@
       "reg": "informal",
       "cefr": null,
       "why": "口語形容日常物品方便好用",
+      "review": false
+    },
+    {
+      "word": "harass",
+      "topic": "BW",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "PB",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "職場政策與法律常見的騷擾行為",
       "review": false
     },
     {
@@ -17410,6 +18029,22 @@
       "review": false
     },
     {
+      "word": "illusion",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "EC",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "看似真實的錯覺，抽象概念",
+      "review": false
+    },
+    {
       "word": "illusions",
       "topic": "ER",
       "ctx": [
@@ -17670,6 +18305,20 @@
       "review": false
     },
     {
+      "word": "in critical condition",
+      "topic": "HM",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "描述病人或傷者狀況的醫療用語",
+      "review": false
+    },
+    {
       "word": "in force",
       "topic": "FL",
       "ctx": [
@@ -17683,6 +18332,21 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "法規施行中為主要用法，另有大批地之意",
+      "review": false
+    },
+    {
+      "word": "in hindsight",
+      "topic": "TQ",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "事後檢討時的常用開頭",
       "review": false
     },
     {
@@ -17729,6 +18393,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "表示就某方面的邏輯連接片語",
+      "review": false
+    },
+    {
+      "word": "in the first place",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "TQ"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "質疑起因或列舉理由的連接語",
       "review": false
     },
     {
@@ -18230,6 +18909,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "沒效率的評價詞",
+      "review": false
+    },
+    {
+      "word": "inevitable",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "TQ"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "表示必然性的評價形容詞",
       "review": false
     },
     {
@@ -18880,6 +19575,23 @@
       "review": false
     },
     {
+      "word": "intellectual property",
+      "topic": "FL",
+      "ctx": [
+        "biz",
+        "formal",
+        "email"
+      ],
+      "cross": [
+        "TC",
+        "EC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "合約與專利相關的法律用語",
+      "review": false
+    },
+    {
       "word": "intelligence",
       "topic": "MD",
       "ctx": [
@@ -19108,6 +19820,22 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "核心是親密的關係與氛圍",
+      "review": false
+    },
+    {
+      "word": "intimidating",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "形容使人緊張的人或事物",
       "review": false
     },
     {
@@ -19376,6 +20104,22 @@
       "review": false
     },
     {
+      "word": "isolated",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "conv"
+      ],
+      "cross": [
+        "ER",
+        "GP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "指個別事件，也形容孤立的人或地方",
+      "review": false
+    },
+    {
       "word": "issued",
       "topic": "FL",
       "ctx": [
@@ -19419,6 +20163,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "帳單與明細的逐項列出",
+      "review": false
+    },
+    {
+      "word": "iteration",
+      "topic": "TC",
+      "ctx": [
+        "work",
+        "acad"
+      ],
+      "cross": [
+        "EC",
+        "BO"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "設計與軟體開發的專業用語",
       "review": false
     },
     {
@@ -19731,6 +20491,23 @@
       "review": false
     },
     {
+      "word": "kicked off",
+      "topic": "EP",
+      "ctx": [
+        "work",
+        "conv",
+        "informal"
+      ],
+      "cross": [
+        "SC",
+        "BW"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "活動、會議開始的口語說法",
+      "review": false
+    },
+    {
       "word": "kilogram",
       "topic": "TQ",
       "ctx": [
@@ -19832,6 +20609,22 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "商品標籤，屬產品包裝與銷售",
+      "review": false
+    },
+    {
+      "word": "labor conditions",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "SP",
+        "FL"
+      ],
+      "reg": "formal",
+      "cefr": "B2+",
+      "why": "勞工待遇與工作環境的議題用語",
       "review": false
     },
     {
@@ -20556,6 +21349,21 @@
       "review": false
     },
     {
+      "word": "likeness",
+      "topic": "FL",
+      "ctx": [
+        "formal",
+        "biz"
+      ],
+      "cross": [
+        "EP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "肖像授權的合約用語，也指相似",
+      "review": false
+    },
+    {
       "word": "likewise",
       "topic": "AL",
       "ctx": [
@@ -20717,6 +21525,21 @@
       "reg": "technical",
       "cefr": "C1",
       "why": "機構零件名稱，屬產品製造用語",
+      "review": false
+    },
+    {
+      "word": "lodge",
+      "topic": "FL",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "TT",
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "正式提出申訴或上訴的用語",
       "review": false
     },
     {
@@ -21472,6 +22295,21 @@
       "review": true
     },
     {
+      "word": "make sense",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "評價事情是否合理的日常說法",
+      "review": false
+    },
+    {
       "word": "make the most of",
       "topic": "AL",
       "ctx": [
@@ -21549,6 +22387,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "消費者逛街的購物中心",
+      "review": false
+    },
+    {
+      "word": "manage",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "管理團隊與事務的職場基本字",
       "review": false
     },
     {
@@ -21729,6 +22584,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "按摩屬保健與生活服務",
+      "review": false
+    },
+    {
+      "word": "match up with",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "FL",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "表示資料或說法相符，常用於核對",
       "review": false
     },
     {
@@ -22319,6 +23190,22 @@
       "review": false
     },
     {
+      "word": "mindset",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "EC",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "描述人的思考習慣與態度",
+      "review": false
+    },
+    {
       "word": "mineral",
       "topic": "AE",
       "ctx": [
@@ -22394,6 +23281,20 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "最低量或最低額的度量概念",
+      "review": false
+    },
+    {
+      "word": "misconduct",
+      "topic": "BW",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "職場與專業人員違反規範的正式用語",
       "review": false
     },
     {
@@ -22621,6 +23522,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "昆蟲，亦與疾病有關",
+      "review": false
+    },
+    {
+      "word": "motive",
+      "topic": "PB",
+      "ctx": [
+        "formal",
+        "conv"
+      ],
+      "cross": [
+        "SP",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "說明人做事的原因，常見於犯罪新聞",
       "review": false
     },
     {
@@ -23771,6 +24688,22 @@
       "review": true
     },
     {
+      "word": "on duty",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "SP",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "輪班與值勤的職場用語",
+      "review": false
+    },
+    {
       "word": "on exhibit",
       "topic": "BO",
       "ctx": [
@@ -23784,6 +24717,21 @@
       "cefr": "B2",
       "why": "展覽展出中，展覽活動歸營運；藝術展亦可",
       "review": true
+    },
+    {
+      "word": "on the first try",
+      "topic": "AL",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "TQ",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "描述一次成功的日常說法",
+      "review": false
     },
     {
       "word": "on the house",
@@ -24268,6 +25216,23 @@
       "review": false
     },
     {
+      "word": "outcome",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BW",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "泛指事情結束後的結果",
+      "review": false
+    },
+    {
       "word": "outdated",
       "topic": "AL",
       "ctx": [
@@ -24387,6 +25352,21 @@
       "reg": "neutral",
       "cefr": null,
       "why": "前景展望，也指天氣預測與郵件軟體",
+      "review": false
+    },
+    {
+      "word": "outnumber",
+      "topic": "TQ",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "比較數量多寡的動詞",
       "review": false
     },
     {
@@ -25965,6 +26945,22 @@
       "review": true
     },
     {
+      "word": "pitch",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "work"
+      ],
+      "cross": [
+        "SC",
+        "EP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "商業提案與推銷最常用",
+      "review": false
+    },
+    {
       "word": "pivot",
       "topic": "BW",
       "ctx": [
@@ -26671,6 +27667,23 @@
       "review": false
     },
     {
+      "word": "precise",
+      "topic": "TQ",
+      "ctx": [
+        "work",
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "AL",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "多用於測量與數據的精細程度",
+      "review": false
+    },
+    {
       "word": "precisely",
       "topic": "AL",
       "ctx": [
@@ -27154,6 +28167,23 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "描述解決問題的能力與方式",
+      "review": false
+    },
+    {
+      "word": "procedure",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "HM",
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "公司規定與作業流程的多益高頻字",
       "review": false
     },
     {
@@ -28948,6 +29978,21 @@
       "review": false
     },
     {
+      "word": "redact",
+      "topic": "FL",
+      "ctx": [
+        "formal",
+        "email"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "technical",
+      "cefr": "C2",
+      "why": "公開法律或政府文件前的處理用語",
+      "review": false
+    },
+    {
       "word": "redecorate",
       "topic": "CE",
       "ctx": [
@@ -29738,6 +30783,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "簡短評論的抽象名詞",
+      "review": false
+    },
+    {
+      "word": "remarkable",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "PB",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "正面評價用的形容詞",
       "review": false
     },
     {
@@ -30638,6 +31699,21 @@
       "review": false
     },
     {
+      "word": "reunite",
+      "topic": "ER",
+      "ctx": [
+        "formal",
+        "conv"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "家人朋友分開後再相聚",
+      "review": false
+    },
+    {
       "word": "reuse",
       "topic": "CE",
       "ctx": [
@@ -30667,6 +31743,22 @@
       "reg": "neutral",
       "cefr": "B2+",
       "why": "泛指改造整頓，對象不限",
+      "review": false
+    },
+    {
+      "word": "reveal",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BW",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "說明資訊由隱藏到公開",
       "review": false
     },
     {
@@ -31095,6 +32187,21 @@
       "review": false
     },
     {
+      "word": "rose to fame",
+      "topic": "EP",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "介紹名人經歷的常用片語",
+      "review": false
+    },
+    {
       "word": "rotate",
       "topic": "AL",
       "ctx": [
@@ -31155,6 +32262,23 @@
       "review": false
     },
     {
+      "word": "routine",
+      "topic": "DC",
+      "ctx": [
+        "conv",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "BW",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "日常作息與例行工作",
+      "review": false
+    },
+    {
       "word": "rubber",
       "topic": "CE",
       "ctx": [
@@ -31181,6 +32305,21 @@
       "reg": "neutral",
       "cefr": null,
       "why": "家居地毯",
+      "review": false
+    },
+    {
+      "word": "ruling",
+      "topic": "FL",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "SP",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "法院與主管機關的正式決定",
       "review": false
     },
     {
@@ -32085,6 +33224,22 @@
       "review": false
     },
     {
+      "word": "sequence",
+      "topic": "TQ",
+      "ctx": [
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "BO",
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "事物的先後次序，常見於製程",
+      "review": false
+    },
+    {
       "word": "serial",
       "topic": "BO",
       "ctx": [
@@ -32843,6 +33998,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "相似性的抽象名詞",
+      "review": false
+    },
+    {
+      "word": "simplicity",
+      "topic": "EC",
+      "ctx": [
+        "formal",
+        "work"
+      ],
+      "cross": [
+        "TC",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "常用來評價設計與介面的特質",
       "review": false
     },
     {
@@ -33752,6 +34923,22 @@
       "review": false
     },
     {
+      "word": "staggering",
+      "topic": "TQ",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "AL",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "多用來強調數量與金額之大",
+      "review": false
+    },
+    {
       "word": "stamp",
       "topic": "SP",
       "ctx": [
@@ -33980,6 +35167,22 @@
       "cefr": null,
       "why": "引導轉向，可指駕駛或帶領",
       "review": true
+    },
+    {
+      "word": "stepped in",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "SP",
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "出面處理問題，新聞與職場都常用",
+      "review": false
     },
     {
       "word": "stereo",
@@ -34307,6 +35510,22 @@
       "review": false
     },
     {
+      "word": "struggle",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "描述吃力與困境，生活與商業都用",
+      "review": false
+    },
+    {
       "word": "subject",
       "topic": "FL",
       "ctx": [
@@ -34591,6 +35810,21 @@
       "review": false
     },
     {
+      "word": "suction",
+      "topic": "TC",
+      "ctx": [
+        "biz"
+      ],
+      "cross": [
+        "DC",
+        "BO"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "吸塵器與機械的性能用語",
+      "review": false
+    },
+    {
       "word": "sudden",
       "topic": "AL",
       "ctx": [
@@ -34633,6 +35867,22 @@
       "cefr": "B2",
       "why": "遭受受苦，可指疾病或損失，領域不定",
       "review": true
+    },
+    {
+      "word": "suggest",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "email",
+        "exam"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "會議提議與解讀數據都常用",
+      "review": false
     },
     {
       "word": "suitable",
@@ -34969,6 +36219,23 @@
       "review": false
     },
     {
+      "word": "sustainable",
+      "topic": "CE",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "環保永續為典型，也指成果可持續",
+      "review": false
+    },
+    {
       "word": "swap",
       "topic": "AL",
       "ctx": [
@@ -35009,6 +36276,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "服飾類毛衣",
+      "review": false
+    },
+    {
+      "word": "sweeping",
+      "topic": "PI",
+      "ctx": [
+        "formal",
+        "acad"
+      ],
+      "cross": [
+        "AL",
+        "BW"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "多形容政策與改革的影響範圍",
       "review": false
     },
     {
@@ -35058,6 +36341,21 @@
       "cefr": "C2",
       "why": "多用於旋轉椅等器物，領域不明確",
       "review": true
+    },
+    {
+      "word": "symptom",
+      "topic": "HM",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "醫療情境中最典型，也比喻問題徵兆",
+      "review": false
     },
     {
       "word": "synthesis",
@@ -35296,6 +36594,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "佔用、開始從事、接受，多義抽象片語",
+      "review": false
+    },
+    {
+      "word": "takeaway",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "DC"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "簡報與會議總結的常用說法，另指外帶",
       "review": false
     },
     {
@@ -35726,6 +37039,35 @@
       "review": false
     },
     {
+      "word": "testify",
+      "topic": "FL",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "SP",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "法庭與國會聽證的法律用語",
+      "review": false
+    },
+    {
+      "word": "testimony",
+      "topic": "FL",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "SP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "法庭上的證詞，法律用語",
+      "review": false
+    },
+    {
       "word": "textbook",
       "topic": "EC",
       "ctx": [
@@ -35763,6 +37105,21 @@
       "reg": "informal",
       "cefr": null,
       "why": "慣用語表示兩全其美，通用評價",
+      "review": false
+    },
+    {
+      "word": "the likes of",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "informal"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "舉知名人物為例的口語表達",
       "review": false
     },
     {
@@ -36047,6 +37404,23 @@
       "review": true
     },
     {
+      "word": "tighten",
+      "topic": "PI",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "規定、預算、安檢的收緊都用它",
+      "review": false
+    },
+    {
       "word": "tile",
       "topic": "CE",
       "ctx": [
@@ -36122,6 +37496,21 @@
       "reg": "neutral",
       "cefr": null,
       "why": "交通班次或行程時間表",
+      "review": false
+    },
+    {
+      "word": "tipped off",
+      "topic": "SP",
+      "ctx": [
+        "informal",
+        "conv"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "警方與新聞中「密報」的說法",
       "review": false
     },
     {
@@ -37563,6 +38952,23 @@
       "review": false
     },
     {
+      "word": "unprecedented",
+      "topic": "AL",
+      "ctx": [
+        "formal",
+        "acad",
+        "biz"
+      ],
+      "cross": [
+        "TQ",
+        "PI"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "強調史上首次的評價形容詞",
+      "review": false
+    },
+    {
       "word": "unreadable",
       "topic": "AL",
       "ctx": [
@@ -38702,6 +40108,21 @@
       "review": false
     },
     {
+      "word": "wander",
+      "topic": "DC",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "TT",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "日常走動的動作，也用於走失情境",
+      "review": false
+    },
+    {
       "word": "ward",
       "topic": "HM",
       "ctx": [
@@ -39510,6 +40931,22 @@
       "reg": "formal",
       "cefr": "B1+",
       "why": "書面授權的文件面",
+      "review": false
+    },
+    {
+      "word": "wrongdoing",
+      "topic": "FL",
+      "ctx": [
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BW",
+        "SP"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "法律與新聞中對違法行為的統稱",
       "review": false
     },
     {
