@@ -2001,7 +2001,7 @@ class Daily(Profile):
         for k in ('week', 'day'):
             if not isinstance(e.get(k), int) or isinstance(e.get(k), bool):
                 er.append('%s 必須是整數' % k)
-        if isinstance(e.get('day'), int) and not 1 <= e['day'] <= 99:
+        if isinstance(e.get('day'), int) and not 1 <= e['day'] <= 499:   # 書切成小段後，一個專案可以超過 100 篇
             er.append('day 必須 ≥ 1（1–7 一般主題；8 以上＝D8 專案的第 1、2、3… 篇）')
         if e.get('project') is not None and not str(e.get('project')).strip():
             er.append('project 若有填，不可是空字串')

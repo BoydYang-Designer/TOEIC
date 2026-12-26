@@ -11,7 +11,7 @@ const PROJ_VOLS = [
 /* 自己按「＋」新增的本：localStorage toeicBooksV1（會雲端同步）。代號：存過的照用，沒存過的依新增順序給還沒用過的字母 */
 const VOL_KEY = 'toeicBooksV1';
 /* 本改名：舊名 → 新名。瀏覽器／雲端裡存的舊名照新名顯示，不用改瀏覽器資料；daily.json 文章的 book.name 要一起改成新名 */
-const VOL_RENAME = { 'Dylan Page 專頁': '影音專頁' };
+const VOL_RENAME = { 'Dylan Page 專頁': '影音專頁', 'GreybearDesign': 'Design 專頁' };
 const volName = n => { n = String(n || '').trim(); return VOL_RENAME[n] || n; };
 function volMine() {
   let a = []; try { a = JSON.parse(localStorage.getItem(VOL_KEY) || '[]'); } catch (e) {}

@@ -2495,11 +2495,14 @@ function projChipsHtml(x, maint) { // maint＝維護頁：點了開該篇的維�
   const sib = DATA.filter(y => y.week == x.week && y.day > CORE_DAYS).sort((a, b) => a.week - b.week || a.day - b.day);
   const pj = String(x.project || '').trim() || String((sib.find(y => String(y.project || '').trim()) || {}).project || '').trim();
   if (sib.length < 2) return '';
-  const chips = sib.map(y => {
+  /* 篇數很多的專案（例如一本書）：只先列出這一篇前後各 4 篇，其餘按「全部」展開 */
+  const at = sib.findIndex(y => y.day == x.day), near = y => { const i = sib.indexOf(y); return i >= at - 4 && i <= at + 4; }, big = sib.length > 24;
+  const chip = y => {
     const cur_ = y.week == x.week && y.day == x.day, a = S.ans[idOf(y)], done = a && a.done;
     const cls = cur_ ? 'bg-sky-600 text-white border-sky-600' : 'border-sky-400 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950 cursor-pointer';
     return `<button ${cur_ ? 'disabled aria-current="true"' : `onclick="${maint ? 'openItemNext' : 'goNext'}(${y.week},${y.day})"`} title="${esc(y.tag || '')}" class="text-xs font-semibold rounded-lg px-3 py-1.5 border ${cls}">${wdLab(y)}${done ? ' ✓' : ''}</button>`;
-  }).join('');
+  };
+  const chips = sib.filter(y => !big || near(y)).map(chip).join('') + (big ? `<details class="w-full"><summary class="text-xs text-indigo-600 dark:text-indigo-400 cursor-pointer">全部 ${sib.length} 篇</summary><div class="flex flex-wrap gap-2 mt-2">${sib.map(chip).join('')}</div></details>` : '');
   return `<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-xs text-slate-500 dark:text-slate-400 shrink-0">📁 ${esc(projName(x) || pj)} 共 ${sib.length} 篇</span>${chips}</div>`;
 }
 const volArts = x => DATA.filter(a => volOf(a) === volOf(x)); // 上一篇／下一篇只在同一本裡切換
