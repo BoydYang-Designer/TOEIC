@@ -23,6 +23,9 @@ auto_speech_產生語音mp3.py  ——  補錄音檔（Part 1～Part 7、Daily �
   part7  exam/audio/p7/{id}-d{k}.mp3（每份需朗讀的文件一檔）
   daily  audio/daily/w1d1.mp3 ＋ audio/daily/vocab/（詳解項目；做完會重建 vocab/index.json）
          詳解項目的檔名（不含文章 id，詳解搬到別篇或文章被刪都不會變孤兒；舊的 {文章id}-… 檔名請先用 migrate_vocab_names.py 轉換）：
+          ★ 2026-12-26 起「新錄的句子」一律用新檔名：{重點字}-{12碼識別碼}.mp3（見下方 new_name；去除哪些字由「檔名去除字表.txt」決定）。
+            識別碼由完整原句算出，網頁和工具只認識別碼；同一句只有一個檔。單字、英文解說（_en／_pe／_se）、同字不同音（_hp／_hs／_hf）的檔名不變。
+            已經有的舊檔名（下面兩種）不改名、不重錄，照樣使用；句子改過要重錄時才會改用新檔名。
           ‧ 跟著單字：{單字slug}{後綴}.mp3；‧ 跟著句子內容：入庫的整句與「所在句」＝{句子slug}.mp3（無後綴，同一句只錄一次）
           詳解項目的檔名後綴：（無）整句或所在句、_e 例句、_cp／_c 搭配與其例句、_f 屈折變化的字、_fx 屈折變化的例句、_m／_mx 相關字與例句、_cf 易混淆例句（易混淆的字本身走共用庫 words/）、
           _sm／_sx 近義片語與例句、_en／_en2 英文解說、_pr 句子的同義改寫、_kw 句中值得注意的字、_d 衍生字、_pw／_p 多詞性的單字與例句、_hp／_hs／_hf 同字不同音（名詞／動詞念法不同；多詞性／多義／屈折變化）的專屬發音、_sw／_s 多義的單字與例句、_pe 多詞性每個詞性的英文解說、_se 多義每個意思的英文解說
@@ -803,6 +806,132 @@ def slug(text):
     return s[:40].rstrip("-") + ("-" if s else "") + fnv6(k)
 
 
+# ------------------------------- 句子音檔的新檔名（2026-12-26 起） -------------------------------
+# 檔名＝{重點字}-{識別碼}.mp3。識別碼 sent_id 必須與 notes.js 的 dnSentId、practice.html、json_merge 完全一致，不要改；
+# 前面的英文只給人看，規則寫在「檔名去除字表.txt」，可以隨時修改，只影響之後新錄的檔。
+NAME_MAX = 60                                   # 重點字部分最多幾個字元（不含識別碼）
+NAME_RULES = "檔名去除字表.txt"
+SENT_FILE = re.compile(r"-([0-9a-f]{12})\.mp3$")
+OLD_KEEP = re.compile(r"_(?:en|en2|(?:pe|se|hp|hs|hf)\d+)\.mp3$")   # 英文解說、同字不同音：維持原檔名
+
+
+def sent_id(text):
+    """完整原句 → 12 碼識別碼（FNV-1a 64 位元；忽略大小寫、多餘空白與彎引號的差別）。"""
+    k = norm(text).replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    h = 0xCBF29CE484222325
+    for b in k.encode("utf-8"):
+        h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"[:12]
+
+
+def load_name_rules(root):
+    """讀「檔名去除字表.txt」→ dict(groups=[set…], keep=set, rank={字: 名次})。讀不到就只在太長時從後面截斷。"""
+    out = dict(groups=[], keep={"not", "no", "never", "without", "before", "after"}, rank={})
+    try:
+        lines = (Path(root) / NAME_RULES).read_text(encoding="utf-8-sig").splitlines()
+    except (OSError, UnicodeDecodeError) as ex:
+        print(f"⚠ 讀不到 {NAME_RULES}，新檔名暫時不去除小字（不影響播放）：{ex}")
+        return out
+    words, ranking = lambda s: [w for w in re.split(r"[\s,，、]+", s.lower().replace("\u2019", "'")) if w], False
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[常用字排名]"):
+            ranking = True
+            continue
+        if ranking:
+            for w in words(line):
+                out["rank"].setdefault(w, len(out["rank"]))
+            continue
+        head, sep, body = line.replace("：", ":").partition(":")
+        if sep and head.strip() == "永遠保留":
+            out["keep"] |= set(words(body))
+        elif sep and re.match(r"\d", head.strip()):
+            out["groups"].append(set(words(body)))
+    return out
+
+
+def new_name(text, keep=()):
+    """句子 → 新檔名。60 個字元以內整句保留；太長才照字表一組一組去除，再從最普通的字去除。keep＝產生這一句的單字（永遠保留）。"""
+    R = STATE.get("names") or dict(groups=[], keep=set(), rank={})
+    toks = []   # [原字（小寫，含撇號）, 放進檔名的寫法]
+    for w in re.findall(r"[a-z0-9]+(?:'[a-z]+)*", norm(text).replace("\u2019", "'").replace("\u2018", "'")):
+        s = w[:-2] if w.endswith("'s") and w[:-2] not in ("it", "he", "she", "that", "there", "let", "what", "who", "here") else w
+        toks.append((s, s.replace("'", "")))
+    locked = set()
+    for k in keep:
+        ks = re.findall(r"[a-z0-9]+", norm(k))
+        if len(ks) > 1:   # 片語：整段照原樣保留；句子裡找不到整段時，只保留片語裡的重點字
+            hit = [i for i in range(len(toks) - len(ks) + 1) if [x[1] for x in toks[i:i + len(ks)]] == ks]
+            if hit:
+                locked |= {i + j for i in hit for j in range(len(ks))}
+                continue
+            ks = [w for w in ks if not any(w in g for g in R["groups"])]
+        for w in ks:
+            stem = w[:-1] if len(w) > 4 and w[-1] in "ey" else w
+            locked |= {i for i, (_, s) in enumerate(toks) if s == w or (len(stem) >= 4 and s.startswith(stem) and len(s) - len(stem) <= 4)}
+    locked |= {i for i, (w, _) in enumerate(toks) if w in R["keep"] or w == "cannot" or w.endswith("n't")}
+    left = list(range(len(toks)))
+    size = lambda: len("-".join(toks[i][1] for i in left))
+    for g in R["groups"]:
+        if size() <= NAME_MAX:
+            break
+        left = [i for i in left if i in locked or toks[i][0] not in g]
+    while size() > NAME_MAX:   # 還是太長：從最普通的字開始去除；只剩一定要保留的字時才從後面截斷
+        free = [i for i in left if i not in locked]
+        if not free:
+            left.pop()
+            continue
+        far = len(R["rank"])
+        worst = toks[min(free, key=lambda i: (R["rank"].get(toks[i][0], far), -i))][0]
+        left = [i for i in left if i in locked or toks[i][0] != worst]
+    return ("-".join(toks[i][1] for i in left) or "s") + "-" + sent_id(text) + ".mp3"
+
+
+def scan_sents(root: Path):
+    """plan_daily 開始時呼叫：讀字表，列出 vocab/ 現有的檔，建立「識別碼 → 檔名」。"""
+    vdir = root / VOCAB_SUB
+    have = set()
+    if vdir.is_dir():
+        with os.scandir(vdir) as it:
+            have = {f.name for f in it if f.name.endswith(".mp3") and f.stat().st_size > 1000}
+    ids, said = {}, {}
+    for n in sorted(have):   # 兩台電腦各錄一次時可能有兩個檔：固定用排在最前面的（網頁相同）
+        m = SENT_FILE.search(n)
+        if m and m.group(1) not in ids:
+            ids[m.group(1)] = n
+            rec = STATE["log"].get(rel_key(vdir / n)) or {}
+            if rec.get("text"):
+                said[m.group(1)] = text_key(rec["text"])
+    STATE.update(names=load_name_rules(root), have=have, ids=ids, said=said)
+
+
+def sent_path(vdir: Path, old, text, keep=()):
+    """這一句要用哪個檔：① 已有新檔名的檔 ② 內容相符的舊檔名 ③ 都沒有（或舊檔念的是改過之前的句子）→ 新檔名。
+    old＝舊規則的檔名。回傳 Path；撞號（不同句子算出同一個識別碼）回傳 None。"""
+    legacy = vdir / old
+    if OLD_KEEP.search(old):
+        return legacy
+    sid, key = sent_id(text), text_key(text)
+    if STATE["said"].setdefault(sid, key) != key:
+        print(f"⚠ 識別碼相同但句子不同，這一句先不錄（請改一個字後再執行）：{text}")
+        return None
+    good = old in STATE["have"] and not check_text(legacy, text)
+    if good and STATE.get("wanted") is not None:
+        STATE["wanted"].add(legacy)   # 清理孤兒檔時：內容相符的舊檔一律不動
+    name = STATE["ids"].get(sid)
+    if good and name not in STATE["have"]:
+        return legacy
+    if STATE.get("wanted") is None and is_marked(legacy):   # 舊檔被標記重錄，但這一句會改用新檔名：舊標記到此為止
+        k = rel_key(legacy)
+        STATE["log"].setdefault(k, {})["mark"] = STATE["marks"][k]
+        STATE["dirty"] += 1
+    if not name:
+        name = STATE["ids"][sid] = new_name(text, keep)
+    return vdir / name
+
+
 # 切句（與 speak.js 的 splitSent 相同）
 ABBR = re.compile(r"\b(Mr|Mrs|Ms|Dr|Prof|Inc|Ltd|Co|Corp|St|No|vs|etc)\.$")
 SENT_END = re.compile(r"[.!?]+[\"')\]]*\s+(?=[\"'(\[]?[A-Z0-9])")
@@ -956,6 +1085,8 @@ DAILY_MAX = 4
 def daily_cat(path, text):
     """依檔案位置與檔名後綴分類。words/＝單字（含空格的是片語）；vocab/ 沒有後綴的整句、所在句與同義改寫 _pr＝其他。"""
     p = Path(path)
+    if SENT_FILE.search(p.name):   # 新檔名看不出種類（只有標記重錄會走到這裡）
+        return "例句"
     if p.parent.name == "words":
         return "片語" if " " in str(text).strip() else "單字"
     m = re.search(r"_(pw|sw|hp|hs|hf|pe|se|en|pr|cf|fx|mx|dx|sx|e|c|p|s)\d*(?:x\d+)?$", p.stem)
@@ -1029,14 +1160,20 @@ def deep_jobs(root: Path, items, vdir, wdir, seen):
         sents.append(str(r.get("en") or "").strip())
         found = [have[norm(w)] for w in words if norm(w) in have]
         want = [(wdir / f"{slug(t)}.mp3", speak_text(t)) for t in terms]
-        want += [(vdir / f"{slug(t)}.mp3", t) for t in sents if t and not (found and all(key(t) in s for s in found))]
+        olds = {}   # 實際檔案 → 舊規則檔名（挑聲音用）
+        for t in sents:
+            if t and not (found and all(key(t) in s for s in found)):
+                p = sent_path(vdir, f"{slug(t)}.mp3", t, words)
+                if p:
+                    olds.setdefault(p, vdir / f"{slug(t)}.mp3")
+                    want.append((p, t))
         want = list(dict(want).items())   # 同一個檔只算一次（說明裡的例句與 examples 相同時）
         for p, t in want:
             if p.parent == vdir:
                 made[p.name] = dict(text=t, words=words)
         jobs = []
         for p, t in want:
-            voice = daily_voice(p, t, "例句" if p.parent == vdir else None)
+            voice = daily_voice(olds.get(p, p), t, "例句" if p.parent == vdir else None)
             state = need(p, voice, VOCAB_RATE, t)
             if not state or p in seen:
                 continue
@@ -1171,8 +1308,10 @@ def plan_daily(root: Path):
         legacy = [f.name for f in vdir.glob("*.mp3") if re.match(r"w\d+d\d+-", f.name)] if vdir.is_dir() else []
         if legacy:
             print(f"⚠ vocab/ 還有 {len(legacy)} 個舊檔名（{legacy[0]} …）。請先執行 migrate_vocab_names.py，否則下面會把它們當成「缺檔」重錄一次。")
+        scan_sents(root)
         shared = lambda t: f"@{slug(t)}.mp3"   # 「@」開頭＝共用發音庫 words/ 的檔
         for e in collect_entries(root, items):
+            own = [e["text"], e.get("lemma") or ""] + [f["w"] for f in e.get("forms") or [] if isinstance(f, dict) and isinstance(f.get("w"), str)]   # 新檔名永遠保留的字：主單字與它的變化形（want 第三欄＝這一筆自己的字，也保留）
             base = slug(e["text"])   # 不含文章 id：例句等跟著單字；整句與所在句另用「句子本身」的 slug（見下）
             want = []
             if MAKE_VOCAB:
@@ -1218,7 +1357,7 @@ def plan_daily(root: Path):
                         want.append((shared(g["w"]), speak_text(g["w"])))
                     en = (g.get("example") or {}).get("en") if isinstance(g.get("example"), dict) else None
                     if isinstance(en, str) and en.strip():
-                        want.append((f"{base}_mx{k}.mp3", en.strip()))
+                        want.append((f"{base}_mx{k}.mp3", en.strip(), g.get("w")))
             if MAKE_DERIVED:
                 for k, d in enumerate(e["derived"], 1):
                     w = d.get("w") if isinstance(d, dict) else None
@@ -1228,7 +1367,7 @@ def plan_daily(root: Path):
                 for k, d in enumerate(e["derived"], 1):
                     en = (d.get("example") or {}).get("en") if isinstance(d, dict) and isinstance(d.get("example"), dict) else None
                     if isinstance(en, str) and en.strip():
-                        want.append((f"{base}_dx{k}.mp3", en.strip()))
+                        want.append((f"{base}_dx{k}.mp3", en.strip(), d.get("w")))
             if MAKE_CONFUSABLE:
                 for k, c in enumerate(e.get("confusable") or [], 1):  # 易混淆：該字／片語本身發音（共用庫）＋ 例句 _cf{k}，與 notes.js 的 🔊 一致
                     cw = (c.get("word") or c.get("phrase")) if isinstance(c, dict) else None
@@ -1236,7 +1375,7 @@ def plan_daily(root: Path):
                         want.append((shared(cw), speak_text(cw)))
                     en = (c.get("example") or {}).get("en") if isinstance(c, dict) and isinstance(c.get("example"), dict) else None
                     if isinstance(en, str) and en.strip():
-                        want.append((f"{base}_cf{k}.mp3", en.strip()))
+                        want.append((f"{base}_cf{k}.mp3", en.strip(), cw))
             if MAKE_EN and e.get("en"):   # 英文解說整句：逐篇存放，檔名 _en，與 notes.js 的 🔊 一致
                 want.append((f"{base}_en.mp3", str(e["en"]).strip()))
             if MAKE_EN and e.get("en2"):  # 英文解說的第二句（第二個意思）：檔名 _en2，與 notes.js 的 🔊 一致
@@ -1260,7 +1399,7 @@ def plan_daily(root: Path):
                         want.append((shared(sw), speak_text(sw)))
                     en = (c.get("example") or {}).get("en") if isinstance(c.get("example"), dict) else None
                     if isinstance(en, str) and en.strip():
-                        want.append((f"{base}_sx{k}.mp3", en.strip()))
+                        want.append((f"{base}_sx{k}.mp3", en.strip(), sw))
             for on, key, wsuf, esuf in ((MAKE_POS, "pos_uses", "pw", "p"), (MAKE_SENSE, "senses", "sw", "s")):
                 if not on:
                     continue
@@ -1286,9 +1425,9 @@ def plan_daily(root: Path):
                         for j, x in enumerate(o.get("extra_examples") or [], 1):
                             en = x.get("en") if isinstance(x, dict) else (x if isinstance(x, str) else None)
                             if isinstance(en, str) and en.strip():
-                                want.append((f"{base}_{esuf}{k}x{j}.mp3", en.strip()))
+                                want.append((f"{base}_{esuf}{k}x{j}.mp3", en.strip(), (o.get("w") or o.get("word") or o.get("phrase")) if fld != "collocations" else None))
             jobs = []
-            for n, t in want:
+            for n, t, *own1 in want:
                 if n.startswith("@"):   # 單字類：共用庫；已存在、或這次已排進別的項目就不重複
                     p = wdir / n[1:]
                     voice = daily_voice(p, t)
@@ -1297,8 +1436,10 @@ def plan_daily(root: Path):
                         continue
                     seen.add(p)
                 else:                   # 例句、所在句、句子：放 vocab/；同一句（所在句／整句／兩個字同一句）只排一次
-                    p = vdir / n
-                    voice = daily_voice(p, t)
+                    p = sent_path(vdir, n, t, own + [w for w in own1 if isinstance(w, str)])
+                    if not p:
+                        continue
+                    voice = daily_voice(vdir / n, t)   # 聲音照舊規則的檔名挑（類別與輪流方式不變）
                     r = need(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
@@ -1319,8 +1460,10 @@ def plan_daily(root: Path):
                     s = sentence_of(p_, w) if w else None
                     if not s:
                         continue
-                    p = vdir / f"{slug(s)}.mp3"
-                    voice = daily_voice(p, s, "其他")
+                    p = sent_path(vdir, f"{slug(s)}.mp3", s, [w])
+                    if not p:
+                        continue
+                    voice = daily_voice(vdir / f"{slug(s)}.mp3", s, "其他")
                     r = need(p, voice, VOCAB_RATE, s)
                     if not r or p in seen:
                         continue
@@ -1337,8 +1480,10 @@ def plan_daily(root: Path):
                         continue
                     t = speak_text(ph)
                     t = re.sub(r"\s+", " ", t)
-                    p = vdir / f"{slug(t)}.mp3"
-                    voice = daily_voice(p, t, "片語")
+                    p = sent_path(vdir, f"{slug(t)}.mp3", t)
+                    if not p:
+                        continue
+                    voice = daily_voice(vdir / f"{slug(t)}.mp3", t, "片語")
                     r = need(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue

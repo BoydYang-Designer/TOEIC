@@ -26,7 +26,7 @@ const dnTime = t => { const d = new Date(t), p = n => String(n).padStart(2, '0')
 const dnStamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; };
 function dnDownload(name, text, mime) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 const dnArt = qid => DATA.find(d => idOf(d) === qid) || (LIB && idOf(LIB) === qid ? LIB : undefined); // 字庫（LIB）也算一篇，只是沒有內文
-const dnArtLabel = qid => { const x = dnArt(qid); return x ? (isLib(x) ? 'TSL 字庫' : `W${x.week}·D${x.day} ${x.tag || ''}`) : qid; };
+const dnArtLabel = qid => { const x = dnArt(qid); return x ? (isLib(x) ? 'TSL 字庫' : `${wdLab(x, '·')} ${x.tag || ''}`) : qid; };
 /* 比對用的「字鍵」：小寫、空白合併，並把英文單複數視為同一個字（magnet／magnets、company／companies、box／boxes 都同一個）。
    只用來比較、去重、找詳解；畫面顯示與存檔的文字不變。規則很保守：ss／us／is 結尾與少數常見例外（news、series…）不處理。 */
 const DN_SG_STOP = new Set(['news', 'series', 'species', 'this', 'does', 'has', 'was', 'yes', 'its', 'plus', 'thus', 'means', 'always', 'perhaps', 'sometimes', 'whereas', 'physics', 'economics', 'analytics', 'logistics', 'headquarters', 'goods']);
@@ -229,12 +229,12 @@ function dnGapSec() {
   } else {
     const by = new Map(); ws.forEach(w => { const g = dnGapGid(w, nw); if (!by.has(g)) by.set(g, []); by.get(g).push(w); });
     if (by.has('@nw')) by.get('@nw').sort((a, b) => nw.get(dnKey(b.t)) - nw.get(dnKey(a.t)));
-    const gs = Array.from(by.entries()).sort((a, b) => { const A = dnArt(a[0]), B = dnArt(b[0]); return (b[0] === '@nw') - (a[0] === '@nw') || (A && B ? (A.week - B.week) || (A.day - B.day) : 0); });
+    const gs = Array.from(by.entries()).sort((a, b) => { const A = dnArt(a[0]), B = dnArt(b[0]); return (b[0] === '@nw') - (a[0] === '@nw') || (A && B ? artCmp2(A, B) : 0); });
     body = gs.map(([q, l]) => `<div class="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2"><div class="flex items-center gap-2"><button onclick="dnGapTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${DN.gmOpen[q] ? '▾' : '▸'} ${q === '@nw' ? '🆕 新單字' : esc(dnArtLabel(q))} <span class="text-xs font-normal text-slate-400">${l.length}</span></button><button onclick="dnGapGrp('${q}')" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs shrink-0">複製提示詞（${l.length}${dnCapTag(l.length)}）</button></div>${DN.gmOpen[q] ? `<div class="mt-1">${l.map(row).join('')}</div>` : ''}</div>`).join('');
   }
   return `<section class="${card} p-4 mb-4">${hd(ws.length)}
     <p class="text-xs text-slate-500 mt-1 leading-relaxed">這些字已經有詳解、但欄位不完整（缺的項目寫在字下面）。分類後展開，按字旁的「複製」就是只含這個字的補齊提示詞，不用進詳解頁；也能整篇／整個字母一次複製。AI 回傳 <code>w?d?_extra.json</code> → json_merge_合併JSON.py 合併 → 重新整理。</p>
-    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', 'A–Z')}<span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
+    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章')}${mb('abc', 'A–Z')}<span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
 }
 /* ---------- 🎯 AI 考題維護（單字維護區「AI 考題維護」）----------
    名單＝有詳解、而且「考點還沒全部有 AI 題涵蓋」（尚未出題 > 0）或「有沒有 cov 的舊 AI 題」的字；統計邏輯與 quiz.js 的 qzCovStat 相同（這裡先把 QZ_ITEMS 建索引，幾千個字才算得快）。
@@ -296,18 +296,19 @@ function dnQbState(ws) { // → { bs: 全部批次, i: 下一批（全部複製�
   const bs = dnQbBatches(ws), ok = bs.map(b => b.every(dnQbIsDone));
   return { bs, i: ok.indexOf(false), done: ok.filter(Boolean).length };
 }
-function dnQbWs(q) { // 分組代號 → 字：@nw＝新單字、W:1＝第 1 週（W:0＝TSL 字庫）、L:A＝字母、其他＝文章代號
+function dnQbWs(q) { // 分組代號 → 字：@nw＝新單字、W:1＝第 1 週（W:0＝TSL 字庫）、J:5＝專案（數字是檔案的週次）、L:A＝字母、其他＝文章代號
   const nw = dnQbNwMap(), ws = dnQbList();
   if (q.startsWith('L:')) return ws.filter(w => dnQbL(w) === q.slice(2));
   if (q === '@nw') return ws.filter(w => nw.has(dnKey(w.text))).sort((a, b) => nw.get(dnKey(b.text)) - nw.get(dnKey(a.text)));
-  return ws.filter(w => !nw.has(dnKey(w.text)) && (q.startsWith('W:') ? dnQbWk(w) === q.slice(2) : w.aid === q));
+  return ws.filter(w => !nw.has(dnKey(w.text)) && (/^[WJ]:/.test(q) ? dnQbWk(w) === q : w.aid === q));
 }
-const dnQbWk = w => isLib(w.s) ? '0' : String(w.s.week);
-const dnQbNm = q => q === '@nw' ? '🆕 新單字' : q === 'W:0' ? 'TSL 字庫' : q.startsWith('W:') ? 'W' + q.slice(2) : q.startsWith('L:') ? q.slice(2) : dnArtLabel(q);
+const dnQbWk = w => isLib(w.s) ? 'W:0' : (d8n(w.s) ? 'J:' : 'W:') + w.s.week;
+const dnQbArt = q => DATA.find(x => q[0] === 'J' && x.week == q.slice(2) && d8n(x)); // 專案的代表文章
+const dnQbNm = q => q === '@nw' ? '🆕 新單字' : q === 'W:0' ? 'TSL 字庫' : q.startsWith('W:') ? 'W' + q.slice(2) : q.startsWith('J:') ? `${projOf(q.slice(2)).code}${projOf(q.slice(2)).no} ${projName(dnQbArt(q))}` : q.startsWith('L:') ? q.slice(2) : dnArtLabel(q);
 function dnQbCopy(q, prev) { // 複製這一組的下一批；prev＝再複製一次上一批
   const st = dnQbState(dnQbWs(q)), i = prev ? (st.i < 0 ? st.bs.length : st.i) - 1 : st.i; if (!st.bs[i]) return;
   const pick = prev ? st.bs[i] : st.bs[i].filter(w => !dnQbIsDone(w)); // 這一批裡已經從別處複製過的字不重複給
-  const z = v => String(v).padStart(2, '0'), d = new Date(), pre = q === '@nw' ? 'new' : q.startsWith('L:') ? 'az' : q.toLowerCase().replace(':', '');
+  const z = v => String(v).padStart(2, '0'), d = new Date(), pre = q === '@nw' ? 'new' : q.startsWith('L:') ? 'az' : q.startsWith('J:') ? `w${q.slice(2)}d8` : q.toLowerCase().replace(':', '');
   const fname = `${pre}_quiz_${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.json`; // 每次複製都不同名，分批的檔案不會互相蓋掉
   auCopy(pick[0].unc ? qzBatchPrompt(pick.map(dnQbC), fname) : pick.map(w => qzWordBankPrompt(dnQbC(w), 'update')).join('\n\n==================== 下一份（獨立的任務，請另存一個檔案） ====================\n\n'));
   dnQbMark(pick, true); render();
@@ -343,7 +344,7 @@ function dnQbSec() {
   const nw = dnQbNwMap();
   const mb = (m, t) => `<button onclick="dnQbMode('${m}')" class="${btn} !py-1.5 !px-3 text-xs ${DN.qb.mode === m ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`;
   const sub = w => `考點 ${w.n}・已涵蓋 ${w.cov}・尚未出題 ${w.unc}・AI 題 ${w.items}${w.legacy ? `・舊題無 cov ${w.legacy}` : ''}`;
-  const row = w => `<div class="py-2 flex items-start gap-2 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><b class="text-sm break-words">${esc(w.text)}</b><span class="${dnChip} ml-1.5">${DNT[w.type] || w.type}</span>${nw.has(dnKey(w.text)) ? `<span class="${dnChip} ml-1.5">🆕 ${esc(dnLabel(w.s))}</span>` : ''}<p class="text-xs ${w.unc ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500'} mt-0.5 leading-relaxed">${esc(sub(w))}</p></div><button onclick="dnQbView(this)" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${dnSm} shrink-0" title="看詳解">📖</button><button onclick="dnQbOne(this,'new')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnPri : dnLine} !py-1 !px-2.5 text-xs shrink-0" title="只新增題目，不動舊題">出題</button><button onclick="dnQbOne(this,'update')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnLine : dnPri} !py-1 !px-2.5 text-xs shrink-0" title="增量更新：保留舊題、補 cov">更新</button></div>`;
+  const row = w => `<div class="py-2 flex items-start gap-2 border-t border-slate-100 dark:border-slate-800"><div class="min-w-0 flex-1"><b class="text-sm break-words">${esc(w.text)}</b><span class="${dnChip} ml-1.5">${DNT[w.type] || w.type}</span>${nw.has(dnKey(w.text)) ? `<span class="${dnChip} ml-1.5">🆕 ${esc(dnLabV(w.s))}</span>` : ''}<p class="text-xs ${w.unc ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500'} mt-0.5 leading-relaxed">${esc(sub(w))}</p></div><button onclick="dnQbView(this)" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${dnSm} shrink-0" title="看詳解">📖</button><button onclick="dnQbOne(this,'new')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnPri : dnLine} !py-1 !px-2.5 text-xs shrink-0" title="只新增題目，不動舊題">出題</button><button onclick="dnQbOne(this,'update')" data-q="${esc(w.aid)}" data-t="${esc(w.text)}" class="${btn} ${w.unc ? dnLine : dnPri} !py-1 !px-2.5 text-xs shrink-0" title="增量更新：保留舊題、補 cov">更新</button></div>`;
   let body = '';
   if (DN.qb.mode === 'abc') {
     const by = {}; ws.forEach(w => (by[dnQbL(w)] = by[dnQbL(w)] || []).push(w));
@@ -354,24 +355,25 @@ function dnQbSec() {
     else body += '<p class="text-xs text-slate-400 mt-3">點上面的字母，展開那個字母的字。</p>';
   } else {
     const by = new Map(), add = (g, w) => { if (!by.has(g)) by.set(g, []); by.get(g).push(w); };
-    ws.forEach(w => add(nw.has(dnKey(w.text)) ? '@nw' : 'W:' + dnQbWk(w), w));
-    const ord = q => q === '@nw' ? -1 : q === 'W:0' ? 1e6 : +q.slice(2), gs = Array.from(by.keys()).sort((a, b) => ord(a) - ord(b)); // 新單字最前面、W1、W2…、TSL 字庫最後
+    ws.forEach(w => add(nw.has(dnKey(w.text)) ? '@nw' : dnQbWk(w), w));
+    const ord = q => q === '@nw' ? -1 : q === 'W:0' ? 1e6 : q[0] === 'J' ? (dnQbArt(q) ? volIdx(dnQbArt(q)) * 1000 + projOf(q.slice(2)).no : 9e5) : +q.slice(2), gs = Array.from(by.keys()).sort((a, b) => ord(a) - ord(b)); // 新單字最前面、Toeic Daily 的 W1、W2…、各本的專案、TSL 字庫最後
     const grp = (q, inner, box) => { const l = dnQbWs(q), c = dnQbBtns(q, l), op = DN.qb.open[q];
       return `<div class="${box}"><div class="flex items-center gap-2"><button onclick="dnQbTog('${q}')" class="flex-1 min-w-0 text-left font-bold text-sm cursor-pointer">${op ? '▾' : '▸'} ${esc(dnQbNm(q))} <span class="text-xs font-normal text-slate-400">${l.length} 字・缺約 ${dnQbSum(l)} 題</span></button>${c.btn}</div>${c.info}${op ? `<div class="mt-1">${inner(l)}</div>` : ''}</div>`; };
     const rows = l => l.map(row).join(''), day = l => Array.from(new Set(l.map(w => w.aid))).map(a => grp(a, rows, 'py-2 pl-3 border-t border-slate-100 dark:border-slate-800')).join('');
-    body = gs.map(q => grp(q, q === '@nw' || q === 'W:0' ? rows : day, 'mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2')).join('');
+    const vn = q => q === '@nw' || q === 'W:0' ? '' : q[0] === 'J' ? (volList().find(v => dnQbArt(q) && v.id === volOf(dnQbArt(q))) || {}).name || '' : 'Toeic Daily'; let pv = '';
+    body = gs.map(q => { const v = vn(q), hd2 = v && v !== pv ? `<p class="text-xs font-semibold text-slate-500 mt-4">📘 ${esc(v)}</p>` : q === 'W:0' ? '<div class="mt-4"></div>' : ''; pv = v; return hd2 + grp(q, q === '@nw' || q === 'W:0' ? rows : day, 'mt-2 rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2'); }).join('');
   }
   return `<section class="${card} p-4 mb-4">${hd(ws.length)}
     <p class="text-xs text-slate-500 mt-1 leading-relaxed">這些字有詳解，但還有內容沒出題。按「複製第 1 批」→ 貼給 AI → 存下 AI 給的檔案 → 再按一次複製下一批。幾批的檔案可以一起用 json_merge_合併JSON.py 合併，合併後重新整理。</p>
     <p class="text-xs text-slate-500 mt-1 leading-relaxed">每批最多約 ${DN_QB_PTS} 題，避免 AI 的回覆太長被截斷。點開可以看每一天、每個字；單字旁的「出題」只新增題目，「更新」用在詳解改過之後。</p>
-    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依週（W1、W2…）')}${mb('abc', 'A–Z')}<button onclick="dnQbRefresh()" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs" title="合併新題或改詳解後，重新計算名單">重新計算</button><span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
+    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依本（週次／專案）')}${mb('abc', 'A–Z')}<button onclick="dnQbRefresh()" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs" title="合併新題或改詳解後，重新計算名單">重新計算</button><span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
 }
 function dnRenderQbank() {
   main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🎯 AI 考題維護</h2>${dnBackBtn()}</header>` + dnQbSec();
 }
 /* ---------- 🧪 測驗回報（獨立一區；單字維護區的方塊進來）----------
    只放 kind＝quiz 的回報（作答時按「⚑ 回報」記下的題目問題）。詳解／文稿／音檔等回報留在「⚑ 詳解回報」頁。
-   可「依文章（W·D）」或「依字（A–Z）」分類；每一筆、每個字、每篇文章都能單獨「複製修復提示詞」（只含那幾筆待處理回報），不用進詳解頁。
+   可「依文章」或「依字（A–Z）」分類；每一筆、每個字、每篇文章都能單獨「複製修復提示詞」（只含那幾筆待處理回報），不用進詳解頁。
    提示詞沿用 dnRpPrompt(true, 回報編號陣列)；AI 回的 reports-ai-….json 用這裡的「匯入合併 JSON」，{文章}_quiz.json／w?d?_extra.json 用 json_merge_合併JSON.py。 */
 DN.qr = DN.qr || { mode: 'art', open: {}, f: '' };
 const dnQrAll = () => dnReports().filter(r => r.kind === 'quiz').sort((a, b) => b.created - a.created);
@@ -413,7 +415,7 @@ function dnQrSec() {
   const one = r => dnQrTodo([r]).length ? `<button onclick="dnQrOne('${r.id}')" class="${dnSm} ml-auto" title="只複製這一筆回報的修復提示詞">🛠 複製這筆提示詞</button>` : '';
   const by = new Map(); list.forEach(r => { const k = DN.qr.mode === 'art' ? r.qid : dnKey(dnQrWord(r)); if (!by.has(k)) by.set(k, []); by.get(k).push(r); });
   const gs = Array.from(by.entries()).sort((a, b) => {
-    if (DN.qr.mode === 'art') { const A = dnArt(a[0]), B = dnArt(b[0]); return A && B ? (A.week - B.week) || (A.day - B.day) : String(a[0]).localeCompare(String(b[0])); }
+    if (DN.qr.mode === 'art') { const A = dnArt(a[0]), B = dnArt(b[0]); return A && B ? artCmp2(A, B) : String(a[0]).localeCompare(String(b[0])); }
     return String(a[0]).localeCompare(String(b[0]));
   });
   const body = gs.map(([k, l]) => {
@@ -423,7 +425,7 @@ function dnQrSec() {
   return `<section class="${card} p-4 mb-4"><h3 class="font-bold text-sm">🧪 測驗回報 <span class="text-xs font-normal text-slate-400">共 ${all.length} 筆・待處理 ${todo.length}</span></h3>
     <p class="text-xs text-slate-500 mt-1 leading-relaxed">只放「題目／答案／解析」類的回報。按「複製提示詞」貼給 AI（只含那幾筆待處理的回報，附題目快照、這個字的詳解、出題程式碼），AI 會判斷要改詳解 JSON、AI 題庫或 JS。</p>
     <div class="flex flex-wrap gap-2 mt-3">${Object.keys(DRS).map(k => fb(k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
-    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章（W·D）')}${mb('abc', '依字（A–Z）')}<span class="ml-auto">${dnCapCtl()}</span></div>
+    <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章')}${mb('abc', '依字（A–Z）')}<span class="ml-auto">${dnCapCtl()}</span></div>
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnQrCopy(dnQrAll(), 'all')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="全部待處理的測驗回報（太多會分批）">🛠 複製全部待處理（${todo.length}${dnCapTag(todo.length)}）</button><button onclick="dnRpExportJs('quiz')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="把待處理測驗回報會用到的 quiz.js 程式碼（出題段落＋共用函式）存成檔案，AI 要看更多程式碼時給它">📄 匯出所需 JS</button><label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
     <p class="text-xs text-slate-400 mt-2 leading-relaxed">🛠 流程：複製提示詞貼給 AI → AI 產生 reports-ai-….json（每筆回報的狀態＋管理員回覆，這裡「匯入合併 JSON」）；要改內容時另有 {文章}_quiz.json（AI 題庫）或 w?d?_extra.json（詳解），存檔後用 json_merge_合併JSON.py 合併；要改 JS 的，AI 會給修改片段。改完自己標「已修正」。回報只存在這個瀏覽器，手機的回報請先在「⚑ 詳解回報」頁「匯出 JSON」，再到這裡匯入合併。</p></section>
     ${all.length ? (list.length ? body : '<p class="text-sm text-slate-400 text-center py-6">沒有符合篩選的回報。</p>') : '<p class="text-sm text-slate-400 text-center py-10">目前沒有測驗回報。作答時按題目旁的「⚑ 回報」即可記錄。</p>'}`;
@@ -618,14 +620,16 @@ const dnMarksOf = qid => dnMarks().filter(m => m.qid === qid);
 const dnExtraOf = x => Array.isArray(x && x.extra_vocab) ? x.extra_vocab : [];
 const dnFindExtra = (x, text) => dnExtraOf(x).find(e => dnKey(e.text || e.word) === dnKey(text)); // 只找本篇
 /* 同一個字在別篇已有詳解時，沿用那一份：先找本篇，再依週次找其他篇 */
+const artCmp2 = (A, B) => (isLib(B) - isLib(A)) || artCmp(A, B); // 畫面分組的順序：TSL 字庫 → 各本（daily.js 的 artCmp）。下面的 dnArts 決定詳解歸哪一篇，要維持週、天順序，不可以改用這個
 const dnArts = () => (LIB ? [LIB] : []).concat(DATA.slice().sort((a, b) => a.week - b.week || a.day - b.day)); // 字庫（week 0）排最前面：同一個字的詳解一律以字庫那一筆為主
+const dnLabV = a => isLib(a) ? 'TSL 字庫' : wdLab(a, '·'); // 顯示用（專案文章＝P1-1、V1-1）；dnLabel 給 AI 提示詞與比對用，要保留真正的 week／day
 const dnLabel = a => isLib(a) ? 'TSL 字庫' : `W${a.week}·D${a.day}`;
 const dnExtraSrc = (x, text) => dnArts().find(a => dnFindExtra(a, text)) || null; // 全題庫同一個字只有一份詳解：一律取最早（週、天）有的那一篇，資料裡就算還有重複也不會各顯示各的
 const dnFindExtraAny = (x, text) => { const s = x && dnExtraSrc(x, text); return s ? dnFindExtra(s, text) : undefined; };
 function dnElsewhere(qid, text) { // 同一個字在「其他篇」的入庫狀態：{ label, merged } 或 null
-  for (const a of dnArts()) if (idOf(a) !== qid && dnFindExtra(a, text)) return { label: dnLabel(a), merged: true };
+  for (const a of dnArts()) if (idOf(a) !== qid && dnFindExtra(a, text)) return { label: dnLabV(a), merged: true };
   const k = dnKey(text), o = dnMarks().filter(m => m.qid !== qid && dnKey(m.text) === k && dnArt(m.qid)).sort((a, b) => { const A = dnArt(a.qid), B = dnArt(b.qid); return A.week - B.week || A.day - B.day; })[0];
-  return o ? { label: dnLabel(dnArt(o.qid)), merged: false } : null;
+  return o ? { label: dnLabV(dnArt(o.qid)), merged: false } : null;
 }
 /* 同一個字在多篇入庫時只算一份：以最早（週、天）那一篇的入庫為「主」，其他篇只標示「共用」，不重複進提示詞、不重複計數 */
 /* 「同一個字的主要那一筆」：一次掃過全部標記建好對照表（原本每筆都再掃一遍全部標記並排序 → O(n²)）。
@@ -800,10 +804,10 @@ function dnBar() {
   const mainB = dup ? mb('ok', 'dnAddMark()', '✓ ' + (ownM ? '已入庫（本篇複習）' : '已入庫'), ' title="按一下進入這個字的學習頁"')
     : mb(nwOk ? 'lav2' : 'pri', 'dnAddMark()', el2 && el2.merged ? (S_.type === 'sentence' ? '＋ 入庫（沿用詳解）' : '＋ 入庫（補充到詳解）') : (nwOk ? `＋ ${esc(S_.text)} 延伸（補）` : '＋ 入庫'), nwOk && !(el2 && el2.merged) ? ' title="入庫到本篇「🔗 詳解延伸」，之後到「📌 入庫彙整」請 AI 補這個字的詳解"' : '');
   if (DN._tk !== S_.text) { DN._tk = S_.text; DN.typeOpen = false; } // 換了選取 → 類型列收起來
-  const auS = dnSelAudio(S_.text, S_.type); // 圈選的這段有 mp3 才出現「複製檔名」
-  const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="複製音檔檔名：${esc(auS.name)}（${esc(auS.dir)}）">📋 檔名</button>` : '';
+  const auS = dnSelAudio(S_.text, S_.type); // 圈選的這段有 mp3，或詳解頁上還沒錄的 🔊（todo）→ 出現「複製檔名」
+  const auB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnCopyAuName()" class="dnb-tp" title="${auS.todo ? '還沒錄音。複製之後錄音會用的檔名：' : '複製音檔檔名：'}${esc(auS.name)}（${esc(auS.dir)}）">📋 檔名${auS.todo ? '（未錄）' : ''}</button>` : '';
   const auM = !!(auS && dnAuMarks()[auS.dir + auS.name]);
-  const mkB = auS ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 待重錄' : '🚩 重錄'}</button>` : '';
+  const mkB = auS && !auS.todo ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 待重錄' : '🚩 重錄'}</button>` : '';
   const keyOn = !!dnKeyMark(S_.text); // ⭐ 重點單字（＝收藏到生詞本）；句子不收
   const keyB = S_.type === 'sentence' ? '' : `<button onmousedown="event.preventDefault()" onclick="dnToggleKey()" class="dnb-tp" aria-pressed="${keyOn}" title="列為重點單字，並收藏到生詞本"${keyOn ? ' style="background:#f59e0b;color:#fff"' : ''}>${keyOn ? '★ 重點' : '☆ 重點'}</button>`;
   const myB = det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句');
@@ -830,22 +834,83 @@ function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Li
   render();
 }
 /* ---------- 詳解／例句／含入庫字的句子：優先播 mp3（audio/daily/vocab/，由 auto_speech_產生語音mp3.py 產生），沒有就用語音合成 ---------- */
-const VA = { files: null, v: '' };
+const VA = { files: null, v: '', ids: new Map() }; // ids：句子識別碼 → 檔名（新檔名 {重點字}-{12碼識別碼}.mp3，網頁只認識別碼）
 const VW = { files: null, v: '' }; // 共用單字發音庫：audio/daily/words/{單字}.mp3（同一個字不論出現在哪一篇、哪一欄，都只錄一次）
 fetch('audio/daily/words/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null)
   .then(j => { if (j && Array.isArray(j.files)) { VW.files = new Set(j.files); VW.v = j.v || ''; } }).catch(() => {});
 const DN_WORD_SUF = /^(?:_lm|_f\d+|_m\d+|_d\d+|_pw\d+|_sw\d+|_cp\d+|_cw\d+|_sm\d+|_kw\d+)?$/; // 這些後綴的 🔊 念的是「單字／片語本身」→ 走共用發音庫；例句、所在句、整句放在 vocab/，檔名不含文章 id
 fetch('audio/daily/vocab/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null)
-  .then(j => { if (j && Array.isArray(j.files)) { VA.files = new Set(j.files); VA.v = j.v || ''; } }).catch(() => {});
+  .then(j => { if (j && Array.isArray(j.files)) { VA.files = new Set(j.files); VA.v = j.v || ''; j.files.forEach(f => { const m = /-([0-9a-f]{12})\.mp3$/.exec(f); if (m && !VA.ids.has(m[1])) VA.ids.set(m[1], f); }); } }).catch(() => {});
 const dnNorm = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
 function dnFnv6(s) { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0').slice(0, 6); }
 function dnSlug(t) { const k = dnNorm(t), s = k.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return s && s.length <= 40 ? s : s.slice(0, 40).replace(/-+$/, '') + (s ? '-' : '') + dnFnv6(k); }
+function dnSentId(t) { // 完整原句 → 12 碼識別碼（FNV-1a 64 位元）；必須與 auto_speech_產生語音mp3.py 的 sent_id、practice.html 完全一致，不要改
+  const k = dnNorm(t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); let h = 0xcbf29ce484222325n;
+  for (const b of new TextEncoder().encode(k)) h = BigInt.asUintN(64, (h ^ BigInt(b)) * 0x100000001b3n);
+  return h.toString(16).padStart(16, '0').slice(0, 12);
+}
+const dnSentFile = t => (VA.ids.size && t && VA.ids.get(dnSentId(t))) || ''; // 這一句的新檔名 mp3；沒有回空字串（改用舊檔名）
+const DN_SENT_SUF = /^(?:|_ctx|_(?:e|c|fx|mx|dx|cf|sx|p|s|pr)\d+(?:x\d+)?)$/; // 念「整句」的後綴才查新檔名；英文解說（_en／_pe／_se）、同字不同音（_hp／_hs／_hf）、單字維持原檔名
+/* 還沒錄音的句子「之後會用的檔名」：規則與 auto_speech_產生語音mp3.py 的 load_name_rules／new_name 相同（改一邊要改另一邊）。
+   只用來顯示和複製；播放只認最後 12 碼識別碼，所以前面的英文就算不同也不影響。字表＝檔名去除字表.txt */
+const DN_NM = { groups: [], keep: new Set(['not', 'no', 'never', 'without', 'before', 'after']), rank: new Map() };
+function dnNameRules(txt) {
+  const words = s => s.toLowerCase().replace(/\u2019/g, "'").split(/[\s,，、]+/).filter(Boolean); let ranking = false;
+  DN_NM.groups = []; DN_NM.rank = new Map();
+  String(txt || '').replace(/^\ufeff/, '').split(/\r?\n/).forEach(l => {
+    l = l.trim(); if (!l || l[0] === '#') return;
+    if (l.startsWith('[常用字排名]')) { ranking = true; return; }
+    if (ranking) { words(l).forEach(w => { if (!DN_NM.rank.has(w)) DN_NM.rank.set(w, DN_NM.rank.size); }); return; }
+    const s = l.replace(/：/g, ':'), i = s.indexOf(':'); if (i < 0) return;
+    const head = s.slice(0, i).trim(), ws = words(s.slice(i + 1));
+    if (head === '永遠保留') ws.forEach(w => DN_NM.keep.add(w)); else if (/^\d/.test(head)) DN_NM.groups.push(new Set(ws));
+  });
+}
+fetch('檔名去除字表.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(dnNameRules).catch(() => {});
+function dnNewName(text, keep) { // keep＝產生這一句的單字（永遠保留）
+  const R = DN_NM, max = 60;
+  const toks = (dnNorm(text).replace(/[\u2018\u2019]/g, "'").match(/[a-z0-9]+(?:'[a-z]+)*/g) || []).map(w => {
+    const s = w.endsWith("'s") && !['it', 'he', 'she', 'that', 'there', 'let', 'what', 'who', 'here'].includes(w.slice(0, -2)) ? w.slice(0, -2) : w;
+    return [s, s.replace(/'/g, '')];
+  });
+  const locked = new Set(), inG = w => R.groups.some(g => g.has(w));
+  (keep || []).forEach(k => {
+    let ks = dnNorm(k).match(/[a-z0-9]+/g) || [];
+    if (ks.length > 1) {
+      let hit = false;
+      for (let i = 0; i + ks.length <= toks.length; i++) if (ks.every((w, j) => toks[i + j][1] === w)) { hit = true; ks.forEach((_, j) => locked.add(i + j)); }
+      if (hit) return;
+      ks = ks.filter(w => !inG(w));
+    }
+    ks.forEach(w => {
+      const stem = w.length > 4 && /[ey]$/.test(w) ? w.slice(0, -1) : w;
+      toks.forEach(([, s], i) => { if (s === w || (stem.length >= 4 && s.startsWith(stem) && s.length - stem.length <= 4)) locked.add(i); });
+    });
+  });
+  toks.forEach(([w], i) => { if (R.keep.has(w) || w === 'cannot' || w.endsWith("n't")) locked.add(i); });
+  let left = toks.map((_, i) => i);
+  const size = () => left.map(i => toks[i][1]).join('-').length;
+  for (const g of R.groups) { if (size() <= max) break; left = left.filter(i => locked.has(i) || !g.has(toks[i][0])); }
+  while (size() > max) {
+    const free = left.filter(i => !locked.has(i)); if (!free.length) { left.pop(); continue; }
+    const rk = i => R.rank.has(toks[i][0]) ? R.rank.get(toks[i][0]) : R.rank.size;
+    const worst = toks[free.reduce((a, b) => rk(b) < rk(a) || (rk(b) === rk(a) && b > a) ? b : a)][0];
+    left = left.filter(i => locked.has(i) || toks[i][0] !== worst);
+  }
+  return (left.map(i => toks[i][1]).join('-') || 's') + '-' + dnSentId(text) + '.mp3';
+}
+function dnFutureName(e, suf, text) { // 詳解 e 的某一格（suf）還沒有 mp3：之後錄音會用的檔名
+  const keep = [e.text, e.lemma].concat(dnArr(e.forms).map(f => f && f.w)), m = /^_(mx|dx|cf|sx|fx|p|s)(\d+)(x\d+)?$/.exec(suf);
+  if (m && (m[3] || !['p', 's'].includes(m[1]))) { const o = dnArr(e[DN_AU_FLD[m[1]]])[m[2] - 1] || {}; keep.push(o.w || o.word || o.phrase); }
+  return dnNewName(text, keep.filter(w => typeof w === 'string' && w));
+}
 let dnAu = null;
 function vplay(qid, text, suf, fallback) {
   const done = spkBtn(); // 按下立刻脈動，播完／失敗才停
   suf = suf || '';
   /* vocab/ 檔名（不含文章 id，詳解搬家或文章刪除都不受影響）：
      _ctx 所在句、整句（無後綴）→ 依「句子內容」：{句子slug}.mp3（所在句與入庫的整句是同一句時共用一檔）
+     2026-12-26 起新錄的句子 → {重點字}-{識別碼}.mp3，先找這個，找不到才用下面的舊檔名
      例句等（_c1／_e1／_fx1…）→ 依單字：{單字slug}{後綴}.mp3（qid 參數保留給呼叫端，已不參與檔名） */
   const { wf, nf } = dnAuFiles(text, suf, fallback), f = VA.files && VA.files.has(nf) ? nf : ''; // 單字類：先找共用庫 words/，再找 vocab/，最後語音合成（檔名規則在 dnAuFiles）
   try { if (dnAu) { dnAu.pause(); dnAu = null; } } catch (e) {}
@@ -872,18 +937,21 @@ const DN_AUSUF = { '': '單字本身', _lm: '原形', _ctx: '所在句', _en: '�
   _sm: '近義片語', _sx: '近義片語例句', _kw: '值得注意的字', _pr: '同義改寫' };
 function dnAuFiles(text, suf, fallback) { // vplay 與修復面板共用：回傳 { wf: words/ 的檔名（單字類才有）, nf: vocab/ 的檔名 }
   suf = suf || '';
-  return { wf: fallback && DN_WORD_SUF.test(suf) ? `${dnSlug(fallback)}.mp3` : '', nf: suf === '_ctx' ? dnSlug(fallback) + '.mp3' : dnSlug(text) + suf + '.mp3' };
+  return { wf: fallback && DN_WORD_SUF.test(suf) ? `${dnSlug(fallback)}.mp3` : '', nf: (DN_SENT_SUF.test(suf) && dnSentFile(fallback)) || (suf === '_ctx' ? dnSlug(fallback) + '.mp3' : dnSlug(text) + suf + '.mp3') };
 }
 const dnAuLabel = suf => { const m = /^(_[a-z]+)(\d*)(?:x(\d+))?$/.exec(suf || ''); return m ? (DN_AUSUF[m[1]] || m[1]) + (m[2] ? ' #' + m[2] : '') + (m[3] ? '＋追加第 ' + m[3] + ' 句' : '') : '單字本身'; };
 DN.au = null; DN.auLog = null; DN.auPlay = 0;
 function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用者實際按到的完全一致
   const root = document.getElementById('detail-text'); if (!root) return [];
+  let D = null; try { D = dnDetailData(); } catch (e) {}
   const out = [];
   root.querySelectorAll('button[aria-label="發音"]').forEach(b => {
     const m = /vplay\('[^']*',\s*this\.dataset\.(\w),\s*'([^']*)',\s*this\.dataset\.w\)/.exec(b.getAttribute('onclick') || ''); if (!m) return;
     const suf = m[2], t = m[1] === 't' ? b.dataset.t : b.dataset.w, fb = b.dataset.w, f = dnAuFiles(t, suf, fb);
     const inW = f.wf && VW.files && VW.files.has(f.wf), inV = VA.files && VA.files.has(f.nf);
-    const dir = inW ? 'audio/daily/words/' : 'audio/daily/vocab/', name = inW ? f.wf : f.nf, shared = !!f.wf;
+    const isS = D && D.e && D.e.type === 'sentence' && dnNorm(fb) === dnNorm(D.e.text); // 整句詳解：句子本身放 vocab/，不是單字庫
+    const shared = !!f.wf && !isS, dir = inW ? 'audio/daily/words/' : 'audio/daily/vocab/';
+    const name = inW ? f.wf : !inV && !shared && D && D.e && DN_SENT_SUF.test(suf) ? dnFutureName(D.e, suf, fb) : f.nf; // 還沒錄的句子：顯示之後會用的新檔名
     out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3', has: !!(inW || inV) });
   });
   const seen = new Set(); return out.filter(r => { const k = r.dir + r.name + '|' + r.suf + '|' + r.text; if (seen.has(k)) return false; seen.add(k); return true; });
@@ -907,7 +975,7 @@ function dnAuWhy(m, e) { // 為什麼判成孤兒（給人核對用）
 function dnAuOrphans(slots) { // 這個字名下、檔名像 {單字slug}_xx 的 mp3，但目前詳解沒有任何 🔊 會用到它；回傳 [{ name, why }]
   const D = dnDetailData(); if (!D || !VA.files) return [];
   const bases = new Set([dnSlug(D.e.at || D.e.text), dnSlug(D.e.text)]), used = new Set(slots.map(r => r.name)), out = [];
-  VA.files.forEach(f => { const m = DN_AU_RE.exec(f); if (m && bases.has(m[1]) && !used.has(f)) out.push({ name: f, why: dnAuWhy(m, D.e) }); });
+  VA.files.forEach(f => { const m = DN_AU_RE.exec(f); if (m && bases.has(m[1]) && !used.has(f)) { const now = slots.find(r => r.has && r.name !== f && r.suf === f.slice(m[1].length, -4)); out.push({ name: f, why: now ? `【${now.label}】這一句已改用新檔名 ${now.name}，舊檔不再播放` : dnAuWhy(m, D.e) }); } });
   return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 async function dnAuMeta(r) { // HEAD 取得檔案大小與修改時間（只有透過 http 開啟時才有）
@@ -1030,17 +1098,21 @@ function dnGoExtra(el) { // 入庫列的「看詳解」：核心單字（data-i�
   dnOpenExtra(el.dataset.q, el.dataset.t);
 } // 入庫列的「看詳解」：直接跳到該字的詳解頁
 function dnSetType(t) { if (DN.sel) { DN.sel.type = t; DN.typeOpen = false; dnBar(); } }
-function dnSelAudio(t, type) { // 圈選的字／片語 → 共用單字庫 words/；句子 → vocab/（檔名規則與 vplay 相同：dnSlug(文字).mp3）；沒有這個檔回 null
+function dnSelAudio(t, type) { // 圈選的字／片語 → 共用單字庫 words/；句子 → vocab/（檔名規則與 vplay 相同：dnSlug(文字).mp3）；沒有這個檔回 null；詳解頁上有 🔊 但還沒錄的，回傳之後會用的檔名並標 todo
+  let todo = null;
   if (cur.view === 'detail' && typeof dnAuSlots === 'function') { // 詳解頁：例句是「單字＋後綴」命名（delegation_e1.mp3），先對照畫面上每個 🔊 的實際檔案
     try {
-      const q = dnAuKey(t), hit = dnAuSlots().find(r => r.has && (dnAuKey(r.text) === q || dnAuKey(r.base) === q));
+      const q = dnAuKey(t), all = dnAuSlots(), hit = all.find(r => r.has && (dnAuKey(r.text) === q || dnAuKey(r.base) === q));
       if (hit) return { dir: hit.dir, name: hit.name };
+      const no = all.concat(typeof dpAudioSlots === 'function' ? dpAudioSlots().slots : []).filter(r => dnAuKey(r.text) === q), ok = no.find(r => r.has);
+      if (ok) return { dir: ok.dir, name: ok.name };
+      if (no.length && VA.files && VW.files) todo = { dir: no[0].dir, name: no[0].name, todo: true };
     } catch (e) {}
   }
-  const k = dnSlug(t) + '.mp3', w = VW.files && VW.files.has(k) ? { dir: 'audio/daily/words/', name: k } : null, v = VA.files && VA.files.has(k) ? { dir: 'audio/daily/vocab/', name: k } : null;
-  return type === 'sentence' ? (v || w) : (w || v);
+  const k = dnSlug(t) + '.mp3', w = VW.files && VW.files.has(k) ? { dir: 'audio/daily/words/', name: k } : null, s = dnSentFile(t), v = s || (VA.files && VA.files.has(k)) ? { dir: 'audio/daily/vocab/', name: s || k } : null;
+  return (type === 'sentence' ? (v || w) : (w || v)) || todo;
 }
-function dnCopyAuName() { const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a) { dnToast('這段沒有 mp3'); return; } auCopy(a.name); dnToast('已複製檔名：' + a.name + '（' + a.dir + '）'); }
+function dnCopyAuName() { const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a) { dnToast('這段沒有 mp3'); return; } auCopy(a.name); dnToast(a.todo ? '已複製：' + a.name + '（還沒錄音，這是之後錄音會用的檔名）' : '已複製檔名：' + a.name + '（' + a.dir + '）'); }
 /* ---------- 🚩 標記要重錄的音檔 ----------
    獨立存在 localStorage 'toeicAuRedo'（toeic 開頭 → cloud-sync 會同步）：[{ id:'audio/daily/vocab/xxx.mp3', t:時間(ms), au:1, off?:1 }]，
    手機與電腦的清單依 id 自動合併；取消用 off 記下，才不會被另一台的舊資料帶回來。
@@ -1063,7 +1135,7 @@ function dnAuMigrate() { // 上一版標記放在主存檔 S.auRedo：搬到獨�
   } catch (e) {}
 }
 function dnToggleAuMark() {
-  const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a) { dnToast('這段沒有 mp3'); return; }
+  const s = DN.sel, a = s && dnSelAudio(s.text, s.type); if (!a || a.todo) { dnToast('這段沒有 mp3'); return; }
   const k = a.dir + a.name, on = !dnAuMarks()[k];
   dnAuSet([k], on);
   dnToast(on ? '已標記重錄：' + a.name + '（共 ' + Object.keys(dnAuMarks()).length + ' 個）' : '已取消標記：' + a.name);
@@ -1200,7 +1272,7 @@ function dnMarkMenu(id) {
   DN.mk = id;
   const merged = dnMerged(m), own = !!dnFindExtra(dnArt(m.qid) || {}, m.text), srcA = merged ? dnExtraSrc(dnArt(m.qid), m.text) : null;
   dnModal(`<div class="${card} w-full max-w-lg p-4 md:p-5"><div class="flex items-center justify-between mb-3"><h2 class="font-bold">📌 入庫項目</h2><button onclick="dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
-    <p class="text-lg font-bold break-words">${esc(m.text)}</p><p class="text-xs text-slate-500 mt-1 mb-3">${esc(dnArtLabel(m.qid))}　${merged ? `<span class="text-emerald-600">✔ 詳解已寫回${srcA && !own ? '（沿用 ' + dnLabel(srcA) + '）' : ''}</span>` : '待補詳解'}</p>
+    <p class="text-lg font-bold break-words">${esc(m.text)}</p><p class="text-xs text-slate-500 mt-1 mb-3">${esc(dnArtLabel(m.qid))}　${merged ? `<span class="text-emerald-600">✔ 詳解已寫回${srcA && !own ? '（沿用 ' + dnLabV(srcA) + '）' : ''}</span>` : '待補詳解'}</p>
     <label class="block text-xs text-slate-500 mb-1">類型</label><div class="flex gap-1.5 mb-3">${['word', 'phrase', 'sentence'].map(t => `<button onclick="dnMkType('${t}')" id="dn-mt-${t}" data-on="${m.type === t ? 1 : 0}" class="text-xs rounded-lg px-3 py-1.5 cursor-pointer ${m.type === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${DNT[t]}</button>`).join('')}</div>
     <label class="block text-xs text-slate-500 mb-1">我的備註（給 AI 看，例如：不懂為什麼用 on）</label><textarea id="dn-mn" rows="3" class="${dnInp} mb-3">${esc(m.note || '')}</textarea>
     <div class="flex flex-wrap gap-2 justify-between">${own ? '<span class="text-[0.6875rem] text-slate-400 self-center max-w-[14rem]">詳解已寫回 daily.json，無法在這裡刪除。</span>' : `<button onclick="dnDelMark('${m.id}')" class="${btn} text-rose-500">刪除</button>`}<div class="flex gap-2">${merged ? `<button onclick="dnClose();dnOpenExtra('${m.qid}',this.dataset.t)" data-t="${esc(m.text)}" class="${btn} ${dnLine}">看詳解</button>` : ''}<button onclick="dnSaveMark()" class="${btn} ${dnPri}">儲存</button></div></div></div>`);
@@ -1341,7 +1413,7 @@ function dnWithVisOnly(fn) { // 暫時把目前分類看不到的項目設為未
   dnMarks().forEach(m => { if (!vis(m)) { bak[m.id] = DN.chk[m.id]; DN.chk[m.id] = false; } });
   try { return fn(vis); } finally { Object.keys(bak).forEach(id => { if (bak[id] === undefined) delete DN.chk[id]; else DN.chk[id] = bak[id]; }); }
 }
-function dnMgQids(vis) { return Array.from(new Set(dnMarks().filter(vis).map(m => m.qid))).sort((a, b) => { const A = dnArt(a), B = dnArt(b); return A && B ? (A.week - B.week) || (A.day - B.day) : a < b ? -1 : 1; }).filter(q => dnPromptItems(q).length); }
+function dnMgQids(vis) { return Array.from(new Set(dnMarks().filter(vis).map(m => m.qid))).sort((a, b) => { const A = dnArt(a), B = dnArt(b); return A && B ? artCmp2(A, B) : a < b ? -1 : 1; }).filter(q => dnPromptItems(q).length); }
 function dnMgSel() { return dnWithVisOnly(vis => { const q = dnMgQids(vis); return { nArt: q.length, nItems: q.reduce((n, id) => n + dnPromptItems(id).length, 0) }; }); }
 /* 複製提示詞每批上限（存在這台裝置，不同步）：一次交給 AI 的字太多，回傳容易被截斷或變粗糙 → 超過就分批，再按一次複製下一批 */
 const DN_CAPS = [5, 8, 10, 15, 0];
@@ -1763,7 +1835,7 @@ function dnRenderMarks() {
   if (typeof nwAutoMark === 'function') nwAutoMark(); // 非核心的新單字被文章採用 → 自動入庫
   const all = dnMarks(), pri = all.filter(dnIsPrimary), done = pri.filter(dnMerged).length, todo = pri.length - done; // 同一個字只算一次
   const cNone = dnCoreN(dnCoreGaps('none')), cGap = dnCoreN(dnCoreGaps('gap')), f = DN.mf, vis = m => f === 'all' || (f === 'gap' ? dnMerged(m) && dnGapsOf(m).length > 0 : f === 'done' ? dnMerged(m) : !dnMerged(m));
-  const ids = Array.from(new Set(all.filter(vis).map(m => m.qid))).sort((a, b) => { const A = dnArt(a), B = dnArt(b); return A && B ? (A.week - B.week) || (A.day - B.day) : a < b ? -1 : 1; });
+  const ids = Array.from(new Set(all.filter(vis).map(m => m.qid))).sort((a, b) => { const A = dnArt(a), B = dnArt(b); return A && B ? artCmp2(A, B) : a < b ? -1 : 1; });
   DN.artIds = ids;
   const fb = (v, label, n) => `<button onclick="dnSetMf('${v}')" class="${btn} !py-1.5 !px-3 text-xs ${f === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
   let h = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">📌 入庫彙整</h2>${dnBackBtn()}</header>
@@ -2188,7 +2260,7 @@ function dnRenderDetail() {
     const body = [...groups.values()].map(g => `<div class="py-3 first:pt-0 last:pb-0"><div class="flex flex-wrap items-center gap-2">${showPr ? `${g.w ? dnSpk(xs, e, g.ws, g.w, g.zh, g.pos) : ''}${g.w ? `<b class="text-sm">${esc(g.w)}</b>` : ''}${g.ipa ? `<span class="text-sm text-slate-500">${esc(g.ipa)}</span>` : ''}` : ''}${g.pos ? `<span class="text-xs font-bold rounded-md px-2 py-0.5 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(g.pos)}${NAMES[g.k] ? ` ${NAMES[g.k]}` : ''}</span>` : ''}</div>${g.rows.join('')}</div>`).join('');
     return `<div class="${card} p-4 md:p-5 mb-3 divide-y divide-dashed divide-slate-200 dark:divide-slate-700">${body}</div>`;
   })();
-  let h = `<header class="mb-4 flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="${dnChip} ${DNTC[T]}">${DNT[T]}</span><span class="text-xs text-slate-500">${isLib(x) ? 'TSL 字庫（通用詳解）' : `W${x.week} · D${x.day} ${esc(x.tag || '')}`}</span>${T === 'sentence' ? lvBadge(x) : (dnCefr(e).trim() || '<span class="text-[0.6875rem] text-slate-400" title="這個字還沒有自己的 CEFR 等級（到維護區請 AI 補評）">單字等級未標</span>')}</div>
+  let h = `<header class="mb-4 flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="${dnChip} ${DNTC[T]}">${DNT[T]}</span><span class="text-xs text-slate-500">${isLib(x) ? 'TSL 字庫（通用詳解）' : `${wdLab(x)} ${esc(x.tag || '')}`}</span>${T === 'sentence' ? lvBadge(x) : (dnCefr(e).trim() || '<span class="text-[0.6875rem] text-slate-400" title="這個字還沒有自己的 CEFR 等級（到維護區請 AI 補評）">單字等級未標</span>')}</div>
     ${T === 'sentence' ? `<h2 class="dn-en text-lg leading-relaxed font-bold mt-2 break-words"><button onclick="vplay('${idOf(xs)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(e.text)}" data-vq="${idOf(x)}" data-vw="${esc(e.text)}" class="text-slate-400 hover:text-indigo-600 text-xl align-middle" aria-label="發音">🔊</button><div>${esc(e.text)}${ex && typeof spBtn === 'function' ? spBtn(e) : ''}</div></h2>` : `<h2 class="text-2xl font-bold mt-2 break-words">${esc(e.text)} <button onclick="vplay('${idOf(xs)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(e.text)}" data-vq="${idOf(x)}" data-vw="${esc(e.text)}" class="text-slate-400 hover:text-indigo-600 text-xl align-middle" aria-label="發音">🔊</button>${ex && typeof spBtn === 'function' ? spBtn(e) : ''}</h2>`}
     ${posCard ? (e.ipa ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa)}</p>` : '') : `${e.ipa || e.pos ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa || '')} ${e.pos ? `<i>${esc(e.pos)}</i>` : ''}</p>` : ''}
 ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_zh ? `<p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-snug">${esc(e.en_zh)}</p>` : ''}${e.en ? `<div class="dn-en text-sm text-slate-500 italic mt-1 leading-relaxed">${dnSpk(xs, e, '_en', e.en)}<div>${esc(e.en)}</div></div>` : ''}${e.en2 ? `<div class="dn-en text-sm text-slate-500 italic mt-1 leading-relaxed">${dnSpk(xs, e, '_en2', e.en2)}<div>${esc(e.en2)}</div></div>` : ''}`}</div><div class="flex flex-col items-end gap-1.5 shrink-0">${dnBackBtn()}${dnTrailBackBtn()}</div></header>`;
@@ -2198,7 +2270,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
     h += `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">這個項目還沒有補充詳解（${D.kind === 'pp' ? '目前只顯示句型卡的中文意思與用法' : D.base ? '目前只顯示核心單字卡的內容' : '待補'}）。${m ? '已在入庫，請到「📌 入庫彙整」複製 AI 提示詞，合併回 daily.json 後就會出現。' : isLib(x) ? '這個字還沒有出現在任何文章裡。按「複製 AI 提示詞」會順便把它加入入庫彙整；貼給 AI → 檔案存成 w0d1_extra.json → json_merge_合併JSON.py 合併 → 重新執行 Scan 腳本，這裡就會有通用詳解。' : '按下面的按鈕入庫，再到「📌 入庫彙整」產生 AI 提示詞。'}
       <div class="mt-2 flex flex-wrap gap-2">${(m || D.base || isLib(x)) ? `<button onclick="dnCopyOne()" class="text-xs rounded-lg px-2.5 py-1 ${dnPri} cursor-pointer">複製 AI 提示詞（這個字）</button>` : ''}${m ? `<button onclick="dnNav('marks')" class="${dnSm}">前往 📌 入庫彙整</button>` : D.base ? `<button onclick="${D.kind === 'pp' ? 'dnAddFromPP' : 'dnAddFromVocab'}(${D.i})" class="${dnSm}">＋ 入庫（請 AI 補詳解）</button>` : ''}</div></div>`;
   }
-  if (ex && src && src !== x && !isLib(src)) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">這個字已在 ${dnLabel(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。</p>`;
+  if (ex && src && src !== x && !isLib(src)) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">這個字已在 ${dnLabV(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。</p>`;
   const primaryHtml = ctx ? `<div class="flex items-start gap-2">${T === 'sentence' ? '' : `<button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button>`}<div class="flex-1 min-w-0"><p class="text-sm leading-relaxed">${dnHiCtx(ctx, e.text, T === 'sentence' ? null : x)}</p>${T !== 'sentence' && e.ctx_zh ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${esc(e.ctx_zh)}</p>` : ''}</div></div>${T !== 'sentence' && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-1.5 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}` : '';
   { // 其他文章的用法：usages＝AI 依「新單字備註」寫回的各篇所在句＋解說；別篇已入庫、AI 還沒寫回的，先列所在句並標「待 AI 補解說」
     const uk = t => { const mm = /W(\d+)\D+(\d+)/i.exec(String(t || '')); return mm ? mm[1] + '-' + mm[2] : String(t || '').trim(); };
@@ -2209,11 +2281,11 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
     // 「在文章裡」＝本篇那一句，接續其他文章的句子（同一區塊，不再另開「其他文章的用法」）：別篇入庫就自動接在後面；AI 補好的解說（usages）會顯示在該句下面
     const ck = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(), seenC = new Set(ctx ? [ck(ctx)] : []);
     const ord = a => a ? a.week * 100 + a.day : 1e6;
-    const others = us.map(u => { const mm = /W(\d+)\D+(\d+)/i.exec(String(u.src || '')), a = mm ? find(+mm[1], +mm[2]) : null; return { lab: a ? dnLabel(a) : String(u.src || '另一篇'), a, ctx: u.ctx, zh: u.zh, wait: false }; })
-      .concat(pend.map(q => ({ lab: dnLabel(dnArt(q.qid)), a: dnArt(q.qid), ctx: q.ctx, zh: '', wait: true })))
+    const others = us.map(u => { const mm = /W(\d+)\D+(\d+)/i.exec(String(u.src || '')), a = mm ? find(+mm[1], +mm[2]) : null; return { lab: a ? dnLabV(a) : String(u.src || '另一篇'), a, ctx: u.ctx, zh: u.zh, wait: false }; })
+      .concat(pend.map(q => ({ lab: dnLabV(dnArt(q.qid)), a: dnArt(q.qid), ctx: q.ctx, zh: '', wait: true })))
       .filter(o => { const k = ck(o.ctx); if (k && seenC.has(k)) return false; if (k) seenC.add(k); return true; }) // 與前面重複的句子只留一次
       .sort((p, q) => ord(p.a) - ord(q.a));
-    const rows = (ctx && others.length ? [row(dnLabel(x), x, ctx, T !== 'sentence' ? (e.ctx_zh || '') : '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
+    const rows = (ctx && others.length ? [row(dnLabV(x), x, ctx, T !== 'sentence' ? (e.ctx_zh || '') : '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
     h += sec('在文章裡', others.length
       ? `<ul class="space-y-3">${rows.join('')}</ul>${T !== 'sentence' && ctx && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-2 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}`
       : primaryHtml); // 沒有任何句子時 sec 收到空字串 → 整個「在文章裡」區塊不顯示
@@ -2308,7 +2380,7 @@ function dnBankRow(it) {
   }
   return `<div class="py-2 flex items-start gap-2">${spk}${body}${it.merged || (it.core && DN.bk.tab !== 'todo') ? '<span class="text-slate-300 dark:text-slate-600 shrink-0 mt-0.5">›</span>' : ''}</div>`;
 }
-const dnBankArtOrder = (a, b) => { const A = dnArt(a.qid), B = dnArt(b.qid); return A && B ? (A.week - B.week) || (A.day - B.day) : 0; };
+const dnBankArtOrder = (a, b) => { const A = dnArt(a.qid), B = dnArt(b.qid); return A && B ? artCmp2(A, B) : 0; };
 function dnBankFold(key, on) { if (!DN.bk.q) DN.bk.open[key] = !!on; } // 搜尋中是強制展開，不記錄
 function dnBankGroup(title, rows, id, fold) {
   const body = `<div class="divide-y divide-slate-100 dark:divide-slate-800">${rows.map(dnBankRow).join('')}</div>`;
@@ -2517,7 +2589,7 @@ function dnTrail() {
 }
 function dnTrailSave() { try { sessionStorage.setItem(DN_TRAIL_KEY, JSON.stringify(dnTrail())); } catch (e) {} }
 function dnTrailLabel(c) {
-  const x = find(c.w, c.d), wd = `W${c.w}·D${typeof dShow === 'function' ? dShow({ week: c.w, day: c.d }) : c.d}`, v = c.view;
+  const x = find(c.w, c.d), wd = wdLab({ week: c.w, day: c.d }, '·'), v = c.view;
   if (v === 'detail') { const d = c.det || {}, t = d.kind === 'vocab' ? (x && x.vocab && x.vocab[d.i] ? x.vocab[d.i].word : '') : d.text; return '📖 ' + (t || '詳解'); }
   const N = { marks: '📌 入庫彙整', reports: '⚑ 詳解回報', qrep: '🧪 測驗回報', qbank: '🎯 AI 考題維護', nw: '🆕 新單字', bank: '📚 單字總覽', book: '★ 生詞本／錯題本', speak: '🎙 語音練習 ' + wd, home: '▦ 總表', launch: '☰ 選單', maint: '🛠 維護', mitem: '🛠 ' + wd };
   return N[v] || ('📄 ' + wd + (x && x.tag ? ' ' + x.tag : ''));

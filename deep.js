@@ -191,15 +191,15 @@
         const m = /this\.dataset\.(\w),\s*'([^']*)'/.exec(s.getAttribute('onclick') || '') || [];
         ({ wf, nf } = dnAuFiles(m[1] === 'w' ? s.dataset.w : s.dataset.t, m[2], s.dataset.w));
       } else if (o.isWord) wf = dnSlug(o.text) + '.mp3';
-      else nf = dnSlug(o.text) + '.mp3';
+      else nf = dnSentFile(o.text) || dnSlug(o.text) + '.mp3'; // 新檔名優先
       const inW = !!(wf && VW.files && VW.files.has(wf)), inV = !!(nf && VA.files && VA.files.has(nf));
       const useW = inW || (!inV && !!wf), name = useW ? wf : nf, dir = useW ? 'audio/daily/words/' : 'audio/daily/vocab/';
       if (seen.has(dir + name)) return;
       seen.add(dir + name);
-      slots.push({ label: o.label, text: s ? s.dataset.w : o.text, dir, name, has: inW || inV, tag: !(inW || inV) ? '無 mp3' : s ? '沿用詳解音檔' : inW ? '共用單字庫' : '深入詳解例句' });
+      slots.push({ label: o.label, text: s ? s.dataset.w : o.text, dir, name: !(inW || inV) && !useW && !s ? dnNewName(o.text, r.words && r.words.length ? r.words : [r.word]) : name, has: inW || inV, tag: !(inW || inV) ? '無 mp3' : s ? '沿用詳解音檔' : inW ? '共用單字庫' : '深入詳解例句' });
     }));
     const all = FILE.concat(load()), gone = new Set(all.flatMap(v => v.replaces && v.a ? v.replaces : []));
-    const used = new Set(all.filter(r => r.a && !gone.has(r.id)).flatMap(speakables).filter(o => !o.isWord).map(o => dnSlug(o.text) + '.mp3'));
+    const used = new Set(all.filter(r => r.a && !gone.has(r.id)).flatMap(speakables).filter(o => !o.isWord).map(o => dnSentFile(o.text) || dnSlug(o.text) + '.mp3'));
     return { slots, used };
   };
 

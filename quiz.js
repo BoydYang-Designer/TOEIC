@@ -682,7 +682,7 @@ function qzXBar(q) {
 }
 function qzFrame(q, inner) {
   const x = QZ.x, n = QZ.qs.length, si = qzSecInfo(q.sec), bk = QZ.demo ? QZ_BK.demo : (QZ_BK[q.bucket] || QZ_BK.never), done = QZ.picked != null;
-  return qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
+  return qzHead(`${wdLab(x, '·')} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QZ.i + (done ? 1 : 0)) / n * 100)}%"></div></div>
     <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">${QZ.i + 1} / ${n}</span><span class="${dnChip}">${si[1]} ${si[2]}</span><span class="${dnChip}">${esc(q.kind)}</span>${qzSrcChip(q)}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${bk[1]}">${bk[0]}</span></div>${qzXBar(q)}${inner}</div>`;
 }
@@ -1141,7 +1141,7 @@ function qzCatRender() {
   total += QZ_ART_MODES.length;
   const art = `<details open class="${card} p-4 mb-3"><summary class="cursor-pointer select-none font-bold">📖 文章測驗 <span class="text-xs font-normal text-slate-500">${QZ_ART_MODES.length} 種</span></summary><ul class="mt-2">${QZ_ART_MODES.map(([k, nm, d]) => li(nm, d, k)).join('')}</ul><p class="text-[0.6875rem] text-slate-400 mt-2">文章測驗會進到它自己的設定頁，按「開始」才出題；在這裡進去一律是試測，不記錄成績（要記錄請回「測驗設定」的文章測驗）。</p></details>`;
   const chips = [3, 5, 8, 10, 20].map(v => `<button onclick="qzCatSetN(${v})" class="${dnSm} ${N === v ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${v}</button>`).join('') + `<span class="text-xs text-slate-400 ml-1">或自己輸入</span><input type="number" min="1" max="50" value="${N}" onchange="qzCatSetN(this.value)" class="w-16 rounded border border-slate-300 dark:border-slate-700 bg-transparent px-1.5 py-1 text-right text-sm">`;
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} ・ 題型總覽`, `<button onclick="qzCatClose()" class="${btn} ${dnLine} !py-1.5 text-xs">← 回測驗設定</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} ・ 題型總覽`, `<button onclick="qzCatClose()" class="${btn} ${dnLine} !py-1.5 text-xs">← 回測驗設定</button>`)
     + `<div class="${card} p-4 mb-3 text-sm"><p><b>🧭 題型總覽</b>：共 ${total} 種題型，分 4 類。選好題數，每一種題型都能直接測驗（可以作答、播音）。</p>
       <div class="flex flex-wrap items-center gap-2 mt-3"><span>每種題型出</span>${chips}<span>題</span></div>
       <label class="flex items-start gap-2 mt-3 cursor-pointer"><input type="checkbox" ${rec ? 'checked' : ''} onchange="qzCatSetRec(this.checked)" class="mt-1"><span>記錄成績<span class="block text-xs text-slate-400">勾選：每題成績寫進綜合測驗的紀錄（和單字測驗、單字小測驗同一份），這一回另記在題型旁邊的「最近一次測驗」，不影響文章的「最近一次／已通過」。不勾＝試測，什麼都不記。</span></span></label>
@@ -1189,7 +1189,7 @@ function qzSetup() {
   pool.forEach(q => { st[q.sec][qzBucketOf(rm, q)]++; });
   const tot = k => st[k].never + st[k].wrong + st[k].right, on = QZ_SECS.filter(s => QZ.sec[s[0]]), avail = on.reduce((a, s) => a + tot(s[0]), 0), n = avail ? qzSelect(pool, QZ.sec, QZ.n).length : 0; // 試抽一次，算出實際會出幾題（有些題共用同一句，會互斥）
   const l = qzLast(QZ.a);
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + qzTabs() + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">出題範圍</p><div class="flex flex-wrap gap-2">${QZ_SCOPES.map(([k, nm]) => `<button onclick="qzSetScope('${k}')" class="${dnSm} ${QZ.scope === k ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${nm}（${cnt[k]}）</button>`).join('')}</div><p class="text-xs text-slate-400 mt-1.5 mb-4">${QZ_SCOPE_DESC[QZ.scope]}</p>${qzPrUi(x)}<p class="text-sm font-bold mb-2">測驗項目</p><div class="space-y-2">${QZ_SECS.map(([k, ic, nm]) => `<label class="flex items-start gap-3 rounded-lg border ${QZ.sec[k] ? 'border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800'} p-3 cursor-pointer"><input type="checkbox" ${QZ.sec[k] ? 'checked' : ''} ${tot(k) ? '' : 'disabled'} onchange="qzToggle('${k}')" class="mt-1"><span class="flex-1"><b>${ic} ${nm}</b> <span class="text-xs text-slate-500">${tot(k) ? `題庫 ${tot(k)} 題：沒考過 ${st[k].never}・答錯過 ${st[k].wrong}・答對過 ${st[k].right}` : '這篇沒有可出的題'}</span><span class="block text-xs text-slate-400">${{ listen: '聽原文選字、聽詞形、聽音辨字、聽英文解釋選字、聽搭配（題幹只能聽，答完才顯示文字）', vocab: '英文解釋、中文、原文克漏字、原文字義、例句克漏字、詞形、搭配、多義、易混淆、近義、衍生字、字族分類、AI 補寫的重點／片語題', sent: '看中文說英文（口說，附 2–3 個提示字）、聽英文例句選中文（無字幕）、中文排列句子、搭配詞配對；口說題可以跳過（不計分）' }[k]}</span></span></label>`).join('')}</div>
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''}`) + qzTabs() + `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">出題範圍</p><div class="flex flex-wrap gap-2">${QZ_SCOPES.map(([k, nm]) => `<button onclick="qzSetScope('${k}')" class="${dnSm} ${QZ.scope === k ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${nm}（${cnt[k]}）</button>`).join('')}</div><p class="text-xs text-slate-400 mt-1.5 mb-4">${QZ_SCOPE_DESC[QZ.scope]}</p>${qzPrUi(x)}<p class="text-sm font-bold mb-2">測驗項目</p><div class="space-y-2">${QZ_SECS.map(([k, ic, nm]) => `<label class="flex items-start gap-3 rounded-lg border ${QZ.sec[k] ? 'border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800'} p-3 cursor-pointer"><input type="checkbox" ${QZ.sec[k] ? 'checked' : ''} ${tot(k) ? '' : 'disabled'} onchange="qzToggle('${k}')" class="mt-1"><span class="flex-1"><b>${ic} ${nm}</b> <span class="text-xs text-slate-500">${tot(k) ? `題庫 ${tot(k)} 題：沒考過 ${st[k].never}・答錯過 ${st[k].wrong}・答對過 ${st[k].right}` : '這篇沒有可出的題'}</span><span class="block text-xs text-slate-400">${{ listen: '聽原文選字、聽詞形、聽音辨字、聽英文解釋選字、聽搭配（題幹只能聽，答完才顯示文字）', vocab: '英文解釋、中文、原文克漏字、原文字義、例句克漏字、詞形、搭配、多義、易混淆、近義、衍生字、字族分類、AI 補寫的重點／片語題', sent: '看中文說英文（口說，附 2–3 個提示字）、聽英文例句選中文（無字幕）、中文排列句子、搭配詞配對；口說題可以跳過（不計分）' }[k]}</span></span></label>`).join('')}</div>
     <div class="flex flex-wrap gap-2 mt-3"><button onclick="qzPreset('all')" class="${dnSm}">全部</button><button onclick="qzPreset('vocab')" class="${dnSm}">只考單字</button><button onclick="qzPreset('listen')" class="${dnSm}">只考聽力</button><button onclick="qzPreset('sent')" class="${dnSm}">只考句子與搭配</button></div>
     <label class="flex items-start gap-2 mt-3 text-sm cursor-pointer"><input type="checkbox" ${QZ.nomic ? 'checked' : ''} ${typeof qmSupported === 'function' && qmSupported() ? '' : 'disabled'} onchange="qzToggleMic()" class="mt-1"><span>🔇 不出口說題（安靜場合用）<span class="block text-xs text-slate-400">${typeof qmSupported === 'function' && qmSupported() ? '作答時遇到口說題也可以按「跳過」，跳過的不記錄、不計入成績；排列、配對、選擇題不需要麥克風。' : '這個瀏覽器不支援語音辨識，所以不會出口說題。'}</span></span></label>
     <div class="flex flex-wrap items-center gap-2 mt-4 text-sm"><span>題數</span>${[10, 15, 20].map(v => `<button onclick="qzSetN(${v})" class="${dnSm} ${QZ.n === v ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${v}</button>`).join('')}<span class="text-xs text-slate-500">約 ${Math.max(1, Math.round(n * 0.7))} 分鐘</span></div>
@@ -1329,7 +1329,7 @@ function qzGenPrompt(x) {
   L.push(`你是 TOEIC 英語教材編輯。請替文章 ${aid} 下面列出的詳解項目，寫「重點說明／片語句型」選擇題。這些題目會和程式自動出的單字題混在同一個題庫（程式自動出題做不到這類題，因為要判斷哪個選項「也說得通」）。`, '');
   L.push('【出題規則】',
     '1. 每個項目的每個「src」寫 1 題；id、w、src、kind 請照下面的標示原樣填入，不要改。',
-    '2. 每題 4 個選項，單選題只有 1 個正確。選項順序網頁會自動打亂，ans 是正確選項在 opts 裡的位置（從 0 算），放哪個位置都可以。' + QZ_MULTI_RULE,
+    '2. 每題 4 個選項，單選題只有 1 個正確。選項順序網頁會自動打亂，ans 是正確選項在 opts 裡的位置（從 0 算），放哪個位置都可以。' + QZ_CASE_RULE + QZ_MULTI_RULE,
     '3. 考的是 src 內容裡最值得考的重點（用法、搭配、文法、語域、考點等，依內容決定，不要硬套成文法題），不是單字的中文意思（單字意思程式已經會考）。發音、拼字、記法類的重點，能出成答案唯一的筆試題才出，否則列在 skipped。',
     '4. 題幹是自然的多益風格英文句子（商務或日常情境），要考的地方用 ______ 挖空；不要直接抄文章原句。句型類（sentence）可以出理解題（例如問「省略了什麼」），題幹不需要空格。',
     '5. 干擾選項要在文法或用法上「確實錯誤」（常見學習者錯誤：複數或詞形、介系詞、冠詞、詞序、詞性），不可以是放進句子也說得通的近義字或另一種合理寫法。',
@@ -1402,7 +1402,7 @@ async function qzDownFile(b, i) {
 const QZ_REC = { scope: 'this', f: 'all', more: false, sec: 'all', src: 'all', st: 'all', scp: 'all', kind: '', lim: 40, open: {}, glim: {} }; // open＝各個可收闔區塊的展開狀態（id → true／false）；glim＝題庫每一組目前顯示幾題
 const QZ_KINDS = { S: ['🔤', '單字測驗'], az: ['📖', '克漏字'], sb: ['🎤', '口說挖空'], ss: ['🗣️', '跟讀'] };
 const qzKindOf = r => String(r.id).startsWith('S|') ? 'S' : (r.mode || 'az');
-const qzArtName = a => String(a).replace(/^w(\d+)d(\d+)$/i, 'W$1·D$2');
+const qzArtName = a => String(a).replace(/^w(\d+)d8-(\d+)$/i, (m, w, n) => wdLab({ week: +w, day: 7 + Number(n) })).replace(/^w(\d+)d(\d+)$/i, 'W$1·D$2');
 const qzPcTx = p => p >= 80 ? 'text-emerald-600 dark:text-emerald-400' : p >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400';
 const qzPcBg = p => p >= 80 ? 'bg-emerald-500' : p >= 60 ? 'bg-amber-500' : 'bg-rose-500';
 const qzDate = t => new Date(t).toLocaleString('zh-TW', { hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -1482,7 +1482,7 @@ function qzRecView() {
   // ④ 單字：易錯字
   const W = qzWordStats(all ? null : QZ.a), weak = W.filter(o => o.bad > 0 || (o.n >= 2 && o.ok / o.n < 0.6)).sort((p, q) => p.ok / p.n - q.ok / q.n || q.n - p.n).slice(0, 10);
   const words = W.length ? `<p class="text-xs text-slate-500 mb-2">考過 ${W.length} 個字，其中 ${W.filter(o => o.bad > 0).length} 個目前還有答錯的題目面向</p>${weak.length ? weak.map(o => { const p = Math.round(o.ok / o.n * 100); return `<div class="flex items-center gap-2 text-sm py-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0"><span class="flex-1 min-w-0 truncate font-medium">${esc(o.w)}${all ? ` <span class="text-xs text-slate-400">${esc(qzArtName(o.a))}</span>` : ''}</span><span class="text-xs text-slate-500 shrink-0">答對 ${o.ok}/${o.n}</span><span class="w-10 text-right text-xs font-bold ${qzPcTx(p)}">${p}%</span>${o.bad ? `<span class="text-[0.6875rem] rounded px-1.5 py-0.5 bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 shrink-0">待加強</span>` : ''}</div>`; }).join('') : '<p class="text-sm text-emerald-600 dark:text-emerald-400">目前沒有易錯的字 🎉</p>'}` : '';
-  main.innerHTML = qzHead(`測驗紀錄・${all ? '全部文章' : `W${x.week}·D${x.day} ${x.tag || ''}`}`, back)
+  main.innerHTML = qzHead(`測驗紀錄・${all ? '全部文章' : `${wdLab(x, '·')} ${x.tag || ''}`}`, back)
     + `<div class="flex flex-wrap items-center gap-2 mb-3">${chip(!all, "qzRecSet('scope','this')", '這一篇')}${chip(all, "qzRecSet('scope','all')", '全部文章')}<span class="mx-1 text-slate-300">|</span>${chip(QZ_REC.f === 'all', "qzRecSet('f','all')", '全部類型')}${Object.keys(QZ_KINDS).map(k => chip(QZ_REC.f === k, `qzRecSet('f','${k}')`, QZ_KINDS[k][0] + ' ' + QZ_KINDS[k][1])).join('')}</div>`
     + qzRecHelp()
     + (S.length ? qzDet('ov', '<b class="text-sm">📊 成績總覽</b><span class="text-xs text-slate-500 ml-2">各類型最近一次・最佳・趨勢</span>', () => `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">${tiles}</div>` + trend, true)
@@ -1591,7 +1591,7 @@ function qzRun() {
     return `<div class="flex items-center gap-2"><button ${done ? 'disabled' : `onclick="qzAnswer(${i})"`}${multi && !done ? ` aria-pressed="${mine}"` : ''} class="flex-1 text-left rounded-lg border px-4 py-3 md:py-2.5 text-sm ${c}">${box}<span class="text-slate-400 mr-1">${'ABCD'[i]}.</span>${esc(o.t)}${mark}${zh ? `<span class="block text-xs font-normal opacity-80 mt-0.5 ml-5">${esc(zh)}</span>` : ''}</button>${o.au && (!q.lis || done) ? qzSpk(i) : ''}</div>`;
   };
   const ok = done && qzRight(q, picked);
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''}`, `<button onclick="qzExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QZ.i + (done ? 1 : 0)) / n * 100)}%"></div></div>
     <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">${QZ.i + 1} / ${n}</span><span class="${dnChip}">${si[1]} ${si[2]}</span><span class="${dnChip}">${esc(q.kind)}</span>${multi ? `<span class="${dnChip}">☑ 複選</span>` : ''}${qzSrcChip(q)}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${bk[1]}">${bk[0]}</span></div>
     ${done ? qzTopBar((q.sentAu ? `<button type="button" onclick="qzSay('f')" class="${btn} ${dnLine}">🔊 播放整句</button>` : '') + `<button onclick="qzNext()" class="${btn} ${dnPri} flex-1">${QZ.i + 1 >= n ? (QZ.demo ? '回題型總覽' : '看結果') : '下一題 →'}</button>`) : ''}
@@ -1634,7 +1634,7 @@ function qzResult() {
   const bySec = QZ_SECS.map(([k, ic, nm]) => { const r = R.filter(o => o.q.sec === k); return r.length ? `<div class="flex items-center justify-between text-sm py-1"><span>${ic} ${nm}</span><span><b>${r.filter(o => o.ok).length}</b> / ${r.length}</span></div>` : ''; }).join('');
   const byB = ['never', 'wrong', 'right'].map(b => { const r = R.filter(o => o.q.bucket === b); return r.length ? `${QZ_BK[b][0]} ${r.filter(o => o.ok).length}/${r.length}` : ''; }).filter(Boolean).join(' ・ ');
   const bad = R.map((o, ri) => Object.assign({ ri }, o)).filter(o => !o.ok);
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + `<div class="${card} p-5 mb-4 text-center"><div class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</div><div class="text-sm text-slate-500 mt-1">${ok} / ${n} 題${pass ? '・✓ 通過（≥ ' + Math.round(QZ_PASS * 100) + '%）' : '・再加油'}・用時 ${Math.max(1, Math.round((Date.now() - QZ.t0) / 60000))} 分鐘${QZ.skip ? `・跳過 ${QZ.skip} 題（不計分）` : ''}</div>
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''}`) + `<div class="${card} p-5 mb-4 text-center"><div class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</div><div class="text-sm text-slate-500 mt-1">${ok} / ${n} 題${pass ? '・✓ 通過（≥ ' + Math.round(QZ_PASS * 100) + '%）' : '・再加油'}・用時 ${Math.max(1, Math.round((Date.now() - QZ.t0) / 60000))} 分鐘${QZ.skip ? `・跳過 ${QZ.skip} 題（不計分）` : ''}</div>
     <div class="mt-3 text-left max-w-xs mx-auto">${bySec}</div>${byB ? `<p class="text-xs text-slate-500 mt-2">${byB}</p>` : ''}
     ${QZ.cat ? `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="qzCatAgain()" class="${btn} ${dnPri}">再考一回（同題型）</button><button onclick="qzCatOpen()" class="${btn} ${dnLine}">回題型總覽</button></div><p class="text-xs text-slate-500 mt-3">這個題型最近幾回：${qzDrillList().filter(r => r.k === QZ.cat.kind).sort((p, q) => q.t - p.t).slice(0, 5).map(r => r.ok + '/' + r.n).join('・')}</p><p class="text-[0.6875rem] text-slate-400 mt-1">每題成績已同步到綜合測驗的單字測驗紀錄。</p></div>` : QZ.wo ? `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="wqAgain()" class="${btn} ${dnPri}">再考一回</button><button onclick="wqBack()" class="${btn} ${dnLine}">${QZ.wo === '*' ? '回到文章' : QZ.woL ? '回到單字列表' : '回到詳解'}</button></div><p class="text-[0.6875rem] text-slate-400 mt-2">每題成績已同步到綜合測驗的單字測驗紀錄。</p></div>` : `<div class="flex flex-wrap justify-center gap-2 mt-4"><button onclick="qzAgain()" class="${btn} ${dnPri}">再考一回</button><button onclick="QZ.st='setup';QZ.pool=null;render()" class="${btn} ${dnLine}">調整項目</button><button onclick="up()" class="${btn} ${dnLine}">回到文章</button></div></div>`}`
     + (bad.length ? `<button onclick="qzAiOpen()" class="${btn} ${dnPri} mb-3">🤖 AI 建議（錯題解說）</button><h3 class="font-bold text-sm mb-2">答錯的題目（${bad.length}）</h3><div class="space-y-3">${bad.map(o => `<div class="${card} p-4 text-sm"><div class="flex flex-wrap gap-1.5 mb-2"><span class="${dnChip}">${qzSecInfo(o.q.sec)[1]} ${esc(o.q.kind)}</span></div>${o.q.stem}${qzIsX(o.q) ? qzXAns(o) : `<p class="mt-2 text-rose-600 dark:text-rose-400">你選：${esc(qzOptText(o.q, o.i))}</p><p class="text-emerald-700 dark:text-emerald-300">正解：${esc(qzOptText(o.q, o.q.ans))} ${!qzMulti(o.q) && o.q.opts[o.q.ans].au ? qzSpk(o.q.ans, 'text-base align-middle', o.ri) : ''}</p>`}${o.q.au ? `<p class="mt-1">${qzSpk("'a'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放音檔</span></p>` : ''}${o.q.sentAu ? `<p class="mt-1">${qzSpk("'f'", 'text-base align-middle', o.ri)} <span class="text-xs text-slate-400">播放整句</span></p>` : ''}<div class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">${o.q.why}</div>${qzRepHtml(o.q, o.ri)}</div>`).join('')}</div>` : '<p class="text-center text-emerald-600 font-semibold">全對！🎉</p>');
@@ -1668,6 +1668,7 @@ function qzRepBar(q, ri) {
 }
 function qzRepCustom(ri, id) { const el = document.getElementById(id); qzRepGo(ri, 'custom', el ? el.value.trim() : ''); }
 /* 三種出題／修題提示詞共用的複選規則 */
+const QZ_CASE_RULE = '4 個選項的文字要真的不同：不可以只差大小寫、空白或標點（例如 June 和 june），合併工具會當成重複而擋下；考大小寫規則時，改問規則本身，或讓選項在其他地方也不同。';
 const QZ_MULTI_RULE = '複選題（少用，預設仍出單選）：只有當同一題有 2 個以上選項「都明確正確」、而且差異值得一起學（例如兩個近義字放進這句都通）時，才出複選；ans 寫成陣列（例如 [0,2]），至少保留 1 個確實錯誤的選項，why 要說明各個正解的語意或用法差異，以及錯誤選項錯在哪。「勉強可以」或「有爭議」的不算正解，這種題不要出。題幹不要寫有幾個正解，也不用寫「複選」（網頁會自動標示）。';
 /* ===== 詳解考點（cov）：程式從詳解產生考點清單，AI 出題時只能選清單裡的 ID；網頁用「清單 − 現有 AI 題 cov 的聯集」算出還沒出題的內容 =====
    考點 ID 格式「類型:鍵」，鍵取自內容本身（不用順序編號），所以改例句／翻譯、調整順序、在中間插入新項目，既有 ID 都不變：
@@ -1725,7 +1726,7 @@ function qzCovHtml(C) { // 回報視窗 ④⑤ 的統計
 /* 出題品質規則與各考點的出題提示：單字的「出新題／更新」提示詞和詳解提示詞（qzInline）共用 */
 const QZ_RULES = {
   sure: '1. 只出「正解明確、沒有爭議」的選擇題；題目必須符合實際英文用法，題幹和選項要自然、合理。不要為了增加題數而出品質不佳的題。',
-  opts: '3. 每題 4 個選項，單選題只有 1 個正確；不算正解的選項要在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字或另一種合理寫法。選項順序網頁會自動打亂，ans 是正解在 opts 裡的位置（從 0 算；單選寫整數，複選寫陣列）。',
+  opts: '3. 每題 4 個選項，單選題只有 1 個正確；不算正解的選項要在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字或另一種合理寫法。選項順序網頁會自動打亂，ans 是正解在 opts 裡的位置（從 0 算；單選寫整數，複選寫陣列）。' + QZ_CASE_RULE,
   stem: '4. 題幹是自然的多益風格英文句子（商務或日常情境），要考的地方用 ______ 挖空；不要直接抄文章原句或詳解例句。',
   why: '6. why：繁體中文，1–2 句，說明規則，以及其他選項為什麼錯。'
 };
@@ -1923,7 +1924,7 @@ function qzReviseLines(C) {
     const O = ['【這個字的測驗題（綜合測驗）：改詳解時要一起檢查】',
       '- 下面是題庫裡和這個字有關的 AI 補寫題（來自 quiz_items.json），以及還沒處理的題目回報。詳解是題目的根據：你改了 grammar_note／pattern／note 等內容後，若某題的答案、干擾選項或解析跟著不對，或回報指出題目有問題，請「另外」輸出 ' + aid + '_quiz.json（和 ' + aid + '_extra.json 是兩個檔案）：{"a":"' + aid + '","quiz_items":[…]}，只放要修的題；沒有題目要修就不要輸出這個檔案。修題的 id 規則：只改文字、或只是修正干擾選項，而「正確答案和考的規則」都沒變 → id 照原樣（同一個 id 會覆蓋舊題）；正確答案或考的規則實質改變 → 用新 id（編號接在該字現有最大編號之後）輸出新題，並把舊題「原樣抄回再加 "retired": true」（網頁不再出舊題，作答紀錄才不會亂掉）。每題的 cov（考點 ID）原樣保留；若修完後考的考點變了，請省略這一題的 cov、不要自己編（之後用詳解頁的「更新 AI 題庫」補）。',
       '- ' + QZ_MULTI_RULE,
-      '- 題目規則：4 個選項，單選題只有 1 個正確；不算正解的選項必須在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字、family 或 similar 裡的字；why 用繁體中文 1–2 句，說明規則與其他選項為什麼錯；opts 的順序不重要，ans 是正解在 opts 裡的位置（從 0 算）。',
+      '- 題目規則：' + QZ_CASE_RULE + '4 個選項，單選題只有 1 個正確；不算正解的選項必須在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字、family 或 similar 裡的字；why 用繁體中文 1–2 句，說明規則與其他選項為什麼錯；opts 的順序不重要，ans 是正解在 opts 裡的位置（從 0 算）。',
       '- 回報裡 src＝auto 的是「程式自動出的題」（不在 quiz_items.json，AI 不能直接改題目）：請在聊天裡說明問題出在詳解的哪個欄位（例如 en／zh 的寫法讓兩個選項都符合），能靠改詳解解決的就在 ' + aid + '_extra.json 修正，其餘說明即可。'];
     if (items.length) O.push('', '【現有 AI 補寫題（' + items.length + ' 題）】', '```json', JSON.stringify(items.map(it => ({ id: it.id, a: it.a, w: it.w, src: it.src, kind: it.kind, stem: it.stem, opts: it.opts, ans: it.ans, why: it.why, cov: Array.isArray(it.cov) ? it.cov : undefined })), null, 2), '```');
     if (reps.length) { O.push('', '【還沒處理的題目回報（' + reps.length + ' 筆）】'); reps.forEach(r => { const s = r.snap; O.push('- ' + (s.src === 'ai' ? 'AI 補寫題 id＝' : '程式自動題 key＝') + r.ref + '｜' + (s.kind || '') + '｜回報：' + String(r.note || '').replace(/\s+/g, ' '), '  題幹：' + s.q, '  選項：' + (s.opts || []).map((t, i) => 'ABCD'[i] + '. ' + t + (qzHas(s.ans, i) ? '（正解）' : '') + (qzHas(s.sel, i) && !qzHas(s.ans, i) ? '（回報人選）' : '')).join('　')); }); }

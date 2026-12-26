@@ -6,6 +6,7 @@
 <title>單字練習 · TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261225200506">
 <link rel="stylesheet" href="style.css?v=20261225y">
+<script src="projects.js?v=20261226b"></script>
 <script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
 const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
 <script src="tsl.js"></script>
@@ -50,6 +51,7 @@ let NW=new Set();try{JSON.parse(localStorage.getItem('toeicNewWordsV1')||'[]').f
 const pk=t=>String(t==null?'':t).trim().toLowerCase().replace(/\s+/g,' ');
 const loadS=()=>{try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}if(!S||typeof S!=='object')S={}};
 const pronBest=k=>(((S.pron||{})[k])||{}).b||0;
+const frLab=s=>String(s).replace(/^W(\d+)D(\d+)$/,(m,w,d)=>wdLab({week:+w,day:+d},'')); // 專案文章顯示成 P1-1、V1-1
 const artId=it=>`w${it.week}d${it.day>=8?'8-'+(it.day-7):it.day}`; // 與 daily.js 的 idOf 相同
 const DN_STOP=new Set(['news','series','species','this','does','has','was','yes','its','plus','thus','means','always','perhaps','sometimes','whereas','physics','economics','analytics','logistics','headquarters','goods']);
 function dnSg(w){if(w.length<4||DN_STOP.has(w)||!/^[a-z]+$/.test(w))return w;if(/[^aeiou]ies$/.test(w)&&w.length>4)return w.slice(0,-3)+'y';if(/(sses|shes|ches|xes)$/.test(w))return w.slice(0,-2);if(/s$/.test(w)&&!/(ss|us|is)$/.test(w))return w.slice(0,-1);return w}
@@ -84,13 +86,15 @@ const spOf=x=>{const say=(P[x.k]||{}).say||{};let sum=0,done=0,s2=0,d2=0;x.items
 const dnNorm=s=>String(s==null?'':s).trim().toLowerCase().replace(/\s+/g,' ');
 function dnFnv6(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0').slice(0,6)}
 function dnSlug(t){const k=dnNorm(t),s=k.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s&&s.length<=40?s:s.slice(0,40).replace(/-+$/,'')+(s?'-':'')+dnFnv6(k)}
-const VA={files:null,v:''},VW={files:null,v:''};
-fetch('audio/daily/vocab/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VA.files=new Set(j.files);VA.v=j.v||''}}).catch(()=>{});
+const VA={files:null,v:'',ids:new Map()},VW={files:null,v:''};
+fetch('audio/daily/vocab/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VA.files=new Set(j.files);VA.v=j.v||'';j.files.forEach(f=>{const m=/-([0-9a-f]{12})\.mp3$/.exec(f);if(m&&!VA.ids.has(m[1]))VA.ids.set(m[1],f)})}}).catch(()=>{});
 fetch('audio/daily/words/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VW.files=new Set(j.files);VW.v=j.v||''}}).catch(()=>{});
+/* 句子的新檔名 {重點字}-{識別碼}.mp3：只認識別碼，算法與 notes.js 的 dnSentId 完全一致 */
+function dnSentId(t){const k=dnNorm(t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');let h=0xcbf29ce484222325n;for(const b of new TextEncoder().encode(k))h=BigInt.asUintN(64,(h^BigInt(b))*0x100000001b3n);return h.toString(16).padStart(16,'0').slice(0,12)}
 let QA=null;
 function stopQ(){try{if(QA){QA.onerror=null;QA.pause();QA.removeAttribute('src');QA.load();QA=null}speechSynthesis.cancel()}catch(e){}}
 function playUrl(u,fb){stopQ();const a=QA=new Audio(u);a.onerror=()=>speak(fb);a.play().catch(()=>speak(fb))}
-function playQ(x){const q=x&&x.q;if(!q)return;const f=dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
+function playQ(x){const q=x&&x.q;if(!q)return;const f=(q.suf&&VA.ids.size&&VA.ids.get(dnSentId(q.en)))||dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
 function playW(w){const f=dnSlug(w)+'.mp3';if(VW.files&&VW.files.has(f))playUrl('audio/daily/words/'+f+(VW.v?'?v='+VW.v:''),w);else{stopQ();speak(w)}}
 let dh=false;try{dh=localStorage.getItem('practiceDhV1')==='1'}catch(e){}
 const SRC=[['all','全部'],['tsl','TSL'],['bank','入庫（非 TSL）'],['nw','新單字']],MODES=[['flash','閃卡'],['cloze','例句克漏字'],['dict','聽寫'],['say','🎤 聽讀（他說我念）']];
@@ -157,7 +161,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
 async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-cache'})).json()}catch(e){}
   if(!j){document.getElementById('sum').textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return}
-  await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
+  await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);projSet(ALLIT);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;
     const forms=(e.forms||[]).map(f=>f.w).filter(Boolean);
     const x={k,w:e.text,zh:e.zh,en:e.en||'',ipa:e.ipa||'',pos:e.pos||'',ex:(e.examples||[]).map((z,i)=>Object.assign({},typeof z==='string'?{en:z}:z,{suf:'_e'+(i+1)})).filter(z=>z.en),forms,wrong:[...(e.confusable||[]).map(c=>c.word),...(e.similar||[]).map(c=>c.phrase)].filter(Boolean),
@@ -171,7 +175,7 @@ function paint(){
   const L=POOL.filter(match),cnts={all:POOL.length,tsl:POOL.filter(x=>x.tsl).length,bank:POOL.filter(x=>!x.tsl).length,nw:POOL.filter(x=>x.nw).length};
   document.getElementById('sum').textContent=`題庫 ${POOL.length} 字（只含已有詳解的字）${tgSum()}・目前範圍 ${L.length} 字・語音還沒練 ${L.filter(STF.nosp[1]).length}・還沒考過 ${L.filter(STF.nt[1]).length}`;
   document.getElementById('ftab').innerHTML=seg([['today','🎯 今日推薦'],['table','📋 總表'],['quiz','📝 測驗']],tab,'t').replace(/px-3 py-1.5/g,'flex-1 py-2');
-  document.getElementById('fsrc').innerHTML=SRC.map(([v,t])=>`<button data-s="${v}" class="${bd} px-3 py-1.5 ${src===v?'bg-indigo-600 border-indigo-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${t} ${cnts[v]}</button>`).join('')+sel('fart',[['all','全部文章'],...[...new Set(POOL.flatMap(x=>[...x.froms]))].sort((a,b)=>{const f=s=>s.match(/\d+/g).map(Number);return f(a)[0]-f(b)[0]||f(a)[1]-f(b)[1]}).map(v=>[v,v+' 這一篇'])],art)+tgSels();
+  document.getElementById('fsrc').innerHTML=SRC.map(([v,t])=>`<button data-s="${v}" class="${bd} px-3 py-1.5 ${src===v?'bg-indigo-600 border-indigo-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${t} ${cnts[v]}</button>`).join('')+sel('fart',[['all','全部文章'],...[...new Set(POOL.flatMap(x=>[...x.froms]))].sort((a,b)=>{const f=s=>s.match(/\d+/g).map(Number);return f(a)[0]-f(b)[0]||f(a)[1]-f(b)[1]}).map(v=>[v,frLab(v)+' 這一篇'])],art)+tgSels();
   document.getElementById('fsrc').style.display=tab==='today'?'none':'';document.getElementById('view').innerHTML=tab==='table'?table(L):tab==='today'?todayView():quiz(L);
   {const sb=document.getElementById('sbox');if(sb)sb.style.display=((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)?'none':''}
   if((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)card();uiSave()}
@@ -202,7 +206,7 @@ function quiz(L){
   <p class="text-slate-400">範圍內可出題 ${n} 字${mode==='say'?'（需有例句；念完要手動按「念完了」；第一次會跳出麥克風權限）':mode!=='flash'?'（需例句裡出現該字）':''}。建議的順序＝沒考過的先，其中語音練得最多的排最前面；考過的放後面。「正確率低的先」專攻弱點。</p>
   <button data-go="1" ${n?'':'disabled'} class="w-full rounded-lg bg-indigo-600 text-white py-2 disabled:opacity-40">開始測驗</button></div>`}
 function card(){
-  const c=document.getElementById('card');if(!c||!R)return;if(R.dp&&R.dp.plan[R.i])mode=R.dp.plan[R.i];const x=R.q[R.i],head=`<div class="mb-3"><div class="flex justify-between text-xs text-slate-400 mb-1"><span>${R.i+1} / ${R.q.length}・${dpTag()}${x.tsl?'TSL':'入庫'}${x.nw?'・新單字':''}・${x.from}</span><span>答對 ${R.ok}</span></div><div class="h-1.5 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-indigo-500" style="width:${Math.round(R.i/R.q.length*100)}%"></div></div></div>`;
+  const c=document.getElementById('card');if(!c||!R)return;if(R.dp&&R.dp.plan[R.i])mode=R.dp.plan[R.i];const x=R.q[R.i],head=`<div class="mb-3"><div class="flex justify-between text-xs text-slate-400 mb-1"><span>${R.i+1} / ${R.q.length}・${dpTag()}${x.tsl?'TSL':'入庫'}${x.nw?'・新單字':''}・${frLab(x.from)}</span><span>答對 ${R.ok}</span></div><div class="h-1.5 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-indigo-500" style="width:${Math.round(R.i/R.q.length*100)}%"></div></div></div>`;
   if(mode==='flash'){const en=fdir==='en',zh=`<div class="text-xl font-bold">${esc(x.zh)} <span class="text-sm font-normal text-slate-400">${esc(x.pos)}</span></div>`,w=`<div class="text-2xl font-bold">${esc(x.w)} <button data-sw="${esc(x.w)}" class="text-base">🔊</button></div><div class="text-sm text-slate-400">${esc(x.ipa)}</div>`;
     c.innerHTML=head+(en?w:zh)+(shown?`<div class="mt-4">${en?zh:w}</div><p class="mt-2 text-sm italic text-slate-500">${esc(x.en)}</p>${x.ex[0]?`<p class="mt-3">${esc(x.ex[0].en)} <button data-sf="1" class="text-base align-middle" title="播放例句">🔊</button><br><span class="text-sm text-slate-400">${esc(x.ex[0].zh||'')}</span></p>`:''}<div class="grid grid-cols-3 gap-2 mt-4">${[['忘了',0,'border-rose-400 text-rose-600'],['模糊',1,'border-amber-400 text-amber-600'],['記得',2,'border-emerald-400 text-emerald-600']].map(([t,g,cl])=>`<button data-r="${g}" class="rounded-lg border py-2 ${cl}">${t}<span class="ml-1 text-xs opacity-50">${g+1}</span></button>`).join('')}</div>`:`<p class="mt-4 text-slate-400 text-sm">${en?'先想想中文意思，再翻面。':'先在心裡想出英文，再翻面。'}（空白鍵翻面）</p><button data-show="1" class="mt-4 w-full rounded-lg bg-indigo-600 text-white py-2">顯示答案</button>`);return}
   if(mode==='say'){const q=x.q={en:x.ex[0].en,zh:x.ex[0].zh,suf:x.ex[0].suf};
@@ -297,7 +301,7 @@ async function wsSpell(q){ // → {ok:true|false|null, sug:[]}；ok:null＝沒�
 function wsFind(q){const zh=/[\u4e00-\u9fff]/.test(q),sg=dnKey(q),sc=x=>{const w=x.k;if(w===q||dnKey(w)===sg)return 0;if(x.forms.some(f=>norm(f)===q||dnKey(f)===sg))return 1;if(!zh&&w.startsWith(q))return 2;if(!zh&&x.forms.some(f=>norm(f).startsWith(q)))return 3;
     if(zh)return String(x.zh).includes(q)?4:99;return w.includes(q)?5:(String(x.zh).toLowerCase().includes(q)?6:99)};
   return POOL.map(x=>({x,s:sc(x)})).filter(o=>o.s<99).sort((a,b)=>a.s-b.s||a.x.k.localeCompare(b.x.k))}
-const wsRow=x=>{const p=P[x.k]||{},s=x.sp;return `<div class="flex items-center gap-2 ${bd} bg-white dark:bg-slate-900 px-3 py-2 hover:border-indigo-400"><a href="daily.html#vocab=${encodeURIComponent(x.k)}" class="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-0.5"><b>${esc(x.w)}</b><span class="text-slate-400 truncate">${esc(x.zh)}</span><span class="text-[0.7rem] text-slate-400">${x.tsl?'TSL':'入庫'}${x.nw?'·新':''}・${esc(x.from)}</span><span class="ml-auto text-xs ${s.done?'text-emerald-600 dark:text-emerald-400':'text-amber-600 dark:text-amber-400'}">語音 ${s.done?s.pct+'%':'未練'}</span><span class="text-xs ${p.n?(p.c/p.n<.6?'text-rose-500':'text-slate-500'):'text-slate-400'}">測驗 ${p.n?p.n+' 次・'+Math.round(p.c/p.n*100)+'%':'未考'}</span></a><button data-sw="${esc(x.w)}" class="text-base" title="發音">🔊</button></div>`};
+const wsRow=x=>{const p=P[x.k]||{},s=x.sp;return `<div class="flex items-center gap-2 ${bd} bg-white dark:bg-slate-900 px-3 py-2 hover:border-indigo-400"><a href="daily.html#vocab=${encodeURIComponent(x.k)}" class="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-0.5"><b>${esc(x.w)}</b><span class="text-slate-400 truncate">${esc(x.zh)}</span><span class="text-[0.7rem] text-slate-400">${x.tsl?'TSL':'入庫'}${x.nw?'·新':''}・${esc(frLab(x.from))}</span><span class="ml-auto text-xs ${s.done?'text-emerald-600 dark:text-emerald-400':'text-amber-600 dark:text-amber-400'}">語音 ${s.done?s.pct+'%':'未練'}</span><span class="text-xs ${p.n?(p.c/p.n<.6?'text-rose-500':'text-slate-500'):'text-slate-400'}">測驗 ${p.n?p.n+' 次・'+Math.round(p.c/p.n*100)+'%':'未考'}</span></a><button data-sw="${esc(x.w)}" class="text-base" title="發音">🔊</button></div>`};
 function wsSearch(){clearTimeout(wsT);const inp=document.getElementById('wsq'),box=document.getElementById('wsr'),clr=document.getElementById('wsclr');if(!inp||!box)return;
   const raw=inp.value.trim(),q=norm(raw).replace(/\s+/g,' ');clr.classList.toggle('hidden',!raw);const my=++wsTok;
   if(!q){box.innerHTML='';return}
@@ -370,7 +374,7 @@ function dpBuild(ex){let rv=pickReview(DP_RV,ex,false),nw=pickNew(DP_NW,ex);
   if(rv.length<DP_RV)nw=pickNew(Math.min(2*DP_NW,DP_NW+DP_RV-rv.length),ex);
   if(nw.length<DP_NW)rv=pickReview(DP_NW+DP_RV-nw.length,ex,true);
   return{nw:nw.map(x=>x.k),rv:rv.map(x=>x.k)}}
-const nwWhy=x=>[isPart(x)?'未練完':'',(()=>{const t=savedAt(x,stamps());if(!t)return'';const d=Math.floor((Date.now()-t)/DAY);return d<=0?'今天入庫':d+' 天前入庫'})(),x.nw?'新單字':'',x.tsl?'TSL 核心':'',x.froms.size>1?'出現在 '+x.froms.size+' 篇':'',x.from].filter(Boolean).join('・');
+const nwWhy=x=>[isPart(x)?'未練完':'',(()=>{const t=savedAt(x,stamps());if(!t)return'';const d=Math.floor((Date.now()-t)/DAY);return d<=0?'今天入庫':d+' 天前入庫'})(),x.nw?'新單字':'',x.tsl?'TSL 核心':'',x.froms.size>1?'出現在 '+x.froms.size+' 篇':'',frLab(x.from)].filter(Boolean).join('・');
 const rvWhy=x=>{const t=lastSay(x),d=t?Math.floor((Date.now()-t)/DAY):0;return t?d+' 天沒練':'詳解頁語音達標'};
 function todayView(){
   if(R&&R.dp)return R.i>=R.q.length?dpDone():`<div id="card" class="${bd} bg-white dark:bg-slate-900 p-4 md:p-6 min-h-[16rem]"></div>`;

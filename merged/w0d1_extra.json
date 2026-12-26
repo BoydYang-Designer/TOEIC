@@ -1,0 +1,485 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "cumbersome",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/ˈkʌmbərsəm/",
+   "pos": "adj.",
+   "zh": "繁瑣費事的；笨重不便的",
+   "en": "slow and difficult to do or use, or large, heavy, and hard to carry",
+   "en_zh": "做起來或用起來又慢又麻煩，或又大又重、難以搬運",
+   "note": "多益商務情境多用來批評流程、手續或系統太繁瑣、沒效率，也可形容笨重的設備。帶有負面語氣，比 difficult 正式。",
+   "grammar_note": "【用法】看後面的名詞判斷意思：流程、系統是「繁瑣」，設備、箱子是「笨重」。\n✓ a cumbersome process（繁瑣的流程）\n✓ a cumbersome machine（笨重的機器）\n\n【搭配】表示「做起來很麻煩」用 cumbersome to + 原形動詞。\n✓ The form is cumbersome to complete.（to 後接原形）\n✗ The form is cumbersome for complete.（不能用 for + 動詞）\n\n【文法】比較級和最高級用 more、most。\n✓ more cumbersome（正確的比較級）\n✗ cumbersomer（不加 -er）\n\n【拼字】拆成 cumber + some 來記，開頭是 cu，結尾有 e。",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "a cumbersome process",
+     "cefr": "C1",
+     "zh": "繁瑣的流程【正式・商業】",
+     "example": {
+      "en": "Hiring new staff used to be a cumbersome process for us.",
+      "zh": "以前招募新員工對我們來說是很繁瑣的流程。"
+     }
+    },
+    {
+     "phrase": "a cumbersome procedure",
+     "cefr": "C1",
+     "zh": "繁瑣的手續、程序【正式】",
+     "example": {
+      "en": "The bank replaced its cumbersome procedure for opening accounts.",
+      "zh": "銀行汰換了繁瑣的開戶手續。"
+     }
+    },
+    {
+     "phrase": "cumbersome paperwork",
+     "cefr": "C1",
+     "zh": "繁雜的文書作業【商業】",
+     "example": {
+      "en": "Exporters often complain about cumbersome paperwork at the border.",
+      "zh": "出口商常抱怨邊境的文書作業很繁雜。"
+     }
+    },
+    {
+     "phrase": "a cumbersome system",
+     "cefr": "C1",
+     "zh": "不便、沒效率的系統【商業】",
+     "example": {
+      "en": "We need to replace this cumbersome system for tracking orders.",
+      "zh": "我們需要換掉這套不便的訂單追蹤系統。"
+     }
+    },
+    {
+     "phrase": "cumbersome to use",
+     "cefr": "C1",
+     "zh": "使用起來很麻煩【口語・商業】",
+     "example": {
+      "en": "Customers said our old website was cumbersome to use.",
+      "zh": "顧客說我們的舊網站用起來很麻煩。"
+     }
+    },
+    {
+     "phrase": "cumbersome equipment",
+     "cefr": "C1",
+     "zh": "笨重的設備【商業】",
+     "example": {
+      "en": "Workers need a cart to move the cumbersome equipment.",
+      "zh": "工人需要推車來搬運笨重的設備。"
+     }
+    },
+    {
+     "phrase": "become cumbersome",
+     "cefr": "C1",
+     "zh": "變得繁瑣費事【正式】",
+     "example": {
+      "en": "Sharing files by email can become cumbersome for large teams.",
+      "zh": "大型團隊用電子郵件分享檔案可能會變得很麻煩。"
+     }
+    },
+    {
+     "phrase": "overly cumbersome",
+     "cefr": "C2",
+     "zh": "過度繁瑣【正式・商業】",
+     "example": {
+      "en": "The manager said the approval steps were overly cumbersome.",
+      "zh": "經理說核准步驟過度繁瑣。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "會議",
+     "en": "Our current reporting method is cumbersome and wastes too much time.",
+     "zh": "我們目前的回報方式很繁瑣，浪費太多時間。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "I apologize for the cumbersome steps needed to request a refund.",
+     "zh": "申請退款需要繁瑣的步驟，我深感抱歉。"
+    },
+    {
+     "tag": "出差",
+     "en": "A large suitcase can be cumbersome on a crowded train.",
+     "zh": "在擁擠的火車上，大行李箱可能很不方便。"
+    },
+    {
+     "tag": "採購",
+     "en": "The new printer is smaller and less cumbersome than the old one.",
+     "zh": "新印表機比舊的小，也沒那麼笨重。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "troublesome",
+     "ipa": "/ˈtrʌbəlsəm/",
+     "cefr": "B2",
+     "diff": "troublesome 指一直惹麻煩的人或問題；cumbersome 指繁瑣或笨重。",
+     "zh": "麻煩的、惹事的",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The troublesome software error stopped our orders twice this week.",
+      "zh": "那個惱人的軟體錯誤本週讓訂單中斷了兩次。"
+     }
+    },
+    {
+     "word": "convenient",
+     "ipa": "/kənˈviːniənt/",
+     "cefr": "A2+",
+     "diff": "convenient 是「方便的」，和 cumbersome 意思相反。",
+     "zh": "方便的",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "Online payment is convenient for our busy customers.",
+      "zh": "線上付款對忙碌的顧客很方便。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "complicated",
+     "ipa": "/ˈkɑːmpləkeɪtɪd/",
+     "cefr": "B1",
+     "diff": "complicated 強調複雜難懂；cumbersome 強調做起來費時費力。",
+     "zh": "複雜的",
+     "example": {
+      "en": "The contract is too complicated for new employees to understand.",
+      "zh": "這份合約太複雜，新進員工看不懂。"
+     }
+    },
+    {
+     "word": "bulky",
+     "ipa": "/ˈbʌlki/",
+     "cefr": "C1",
+     "diff": "bulky 強調體積大、占空間，只用於實物。",
+     "zh": "龐大占空間的",
+     "example": {
+      "en": "Shipping bulky furniture costs more than shipping small items.",
+      "zh": "運送大型家具的費用比小物品高。"
+     }
+    },
+    {
+     "word": "unwieldy",
+     "ipa": "/ʌnˈwiːldi/",
+     "cefr": "C2",
+     "diff": "unwieldy 強調太大、太複雜而難以掌控，語氣更正式。",
+     "zh": "難操控的、龐雜的",
+     "example": {
+      "en": "The spreadsheet became unwieldy after we added thousands of names.",
+      "zh": "加入數千個名字後，這份試算表變得很難處理。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "tedious",
+     "ipa": "/ˈtiːdiəs/",
+     "cefr": "C1",
+     "pos": "adj.",
+     "zh": "冗長乏味的",
+     "example": {
+      "en": "Entering each receipt by hand is a tedious task.",
+      "zh": "手動輸入每張收據是件乏味的工作。"
+     }
+    },
+    {
+     "w": "streamline",
+     "ipa": "/ˈstriːmlaɪn/",
+     "cefr": "C1",
+     "pos": "v.",
+     "zh": "簡化、使有效率",
+     "example": {
+      "en": "The company plans to streamline its ordering process next month.",
+      "zh": "公司計畫下個月簡化訂購流程。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "cumbersomely",
+     "ipa": "/ˈkʌmbərsəmli/",
+     "cefr": "C2",
+     "pos": "adv.",
+     "zh": "繁瑣地、笨重地",
+     "link": "cumbersome + -ly，變成副詞，像 slow → slowly",
+     "example": {
+      "en": "The old manual is cumbersomely written and hard to follow.",
+      "zh": "舊手冊寫得很囉嗦，難以照著做。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "adj.",
+     "ipa": "/ˈkʌmbərsəm/",
+     "zh": "繁瑣費事的",
+     "en": "slow, difficult, and not efficient",
+     "en_zh": "緩慢、困難且沒效率的",
+     "distinguish": "形容 process、system、rules 等抽象事物。",
+     "example": {
+      "en": "The cumbersome rules delayed our project for two weeks.",
+      "zh": "繁瑣的規定讓我們的專案延誤了兩週。"
+     }
+    },
+    {
+     "pos": "adj.",
+     "ipa": "/ˈkʌmbərsəm/",
+     "zh": "笨重不便的",
+     "en": "large or heavy and hard to carry or move",
+     "en_zh": "又大或又重，難以搬運或移動",
+     "distinguish": "形容 box、machine、equipment 等實物。",
+     "example": {
+      "en": "This cumbersome box will not fit through the office door.",
+      "zh": "這個笨重的箱子進不了辦公室的門。"
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "cumbersome": [
+   {
+    "cov": [
+     "collocations:1",
+     "collocations:2",
+     "senses:1"
+    ],
+    "stem": "The approval ______ is so cumbersome that a simple purchase takes three weeks.",
+    "opts": [
+     "process",
+     "procedure",
+     "product",
+     "producer"
+    ],
+    "ans": [
+     0,
+     1
+    ],
+    "why": "process 和 procedure 都可指核准流程，process 偏整個過程，procedure 偏規定的步驟；product 是產品，producer 是生產者。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "Renting the new office involved cumbersome ______, including six separate forms.",
+    "opts": [
+     "paperwork",
+     "paperweight",
+     "paperback",
+     "wallpaper"
+    ],
+    "ans": 0,
+    "why": "cumbersome paperwork 是繁雜的文書作業；其他是紙鎮、平裝書和壁紙。"
+   },
+   {
+    "cov": [
+     "collocations:4",
+     "note:1"
+    ],
+    "stem": "Our booking ______ is cumbersome, as clerks must type each guest's name three times.",
+    "opts": [
+     "system",
+     "season",
+     "symbol",
+     "signature"
+    ],
+    "ans": 0,
+    "why": "重複輸入造成不便的是訂房系統 system，其他詞意不符。"
+   },
+   {
+    "cov": [
+     "collocations:5",
+     "grammar_note:2"
+    ],
+    "stem": "The old scanner is so cumbersome ______ that most employees avoid it.",
+    "opts": [
+     "to use",
+     "to using",
+     "use",
+     "used"
+    ],
+    "ans": 0,
+    "why": "cumbersome to + 原形動詞表示「使用起來很麻煩」。"
+   },
+   {
+    "cov": [
+     "collocations:6",
+     "senses:2",
+     "grammar_note:1"
+    ],
+    "stem": "Three people were needed to carry the cumbersome camera ______ up the stairs.",
+    "opts": [
+     "equipment",
+     "equipments",
+     "equip",
+     "equipped"
+    ],
+    "ans": 0,
+    "why": "這裡 cumbersome 指實物笨重；equipment 是不可數名詞，不加 s，equip、equipped 詞性不符。"
+   },
+   {
+    "cov": [
+     "collocations:7"
+    ],
+    "stem": "As the company grew, keeping records on paper ______ increasingly cumbersome.",
+    "opts": [
+     "became",
+     "made",
+     "did",
+     "took"
+    ],
+    "ans": 0,
+    "why": "become cumbersome 表示「變得繁瑣」，made、did、took 後面不能這樣只接形容詞。"
+   },
+   {
+    "cov": [
+     "collocations:8"
+    ],
+    "stem": "Managers felt the reporting rules were ______ cumbersome and asked to simplify them.",
+    "opts": [
+     "overly",
+     "over",
+     "overt",
+     "overtime"
+    ],
+    "ans": 0,
+    "why": "修飾形容詞用副詞 overly「過度地」。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "One ______ customer has already called five times today to complain.",
+    "opts": [
+     "troublesome",
+     "cumbersome",
+     "convenient",
+     "streamlined"
+    ],
+    "ans": 0,
+    "why": "惹麻煩的人用 troublesome；cumbersome 用於繁瑣的事或笨重的物。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "The new app is far more ______ than paper forms, so orders take only seconds.",
+    "opts": [
+     "convenient",
+     "cumbersome",
+     "bulky",
+     "tedious"
+    ],
+    "ans": 0,
+    "why": "幾秒就能下單表示方便 convenient；其他三個都是負面意思。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "The new tax rules are so ______ that even our accountant cannot understand them.",
+    "opts": [
+     "complicated",
+     "bulky",
+     "handy",
+     "portable"
+    ],
+    "ans": 0,
+    "why": "難以理解用 complicated；bulky 指體積大，handy 是方便的，portable 是可攜帶的。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "These winter coats are too ______ to fit inside the small staff lockers.",
+    "opts": [
+     "bulky",
+     "complicated",
+     "tedious",
+     "lengthy"
+    ],
+    "ans": 0,
+    "why": "實物體積太大用 bulky；其他指複雜、乏味或時間長。"
+   },
+   {
+    "cov": [
+     "similar:3"
+    ],
+    "stem": "With forty members, the committee has become too ______ to make quick decisions.",
+    "opts": [
+     "unwieldy",
+     "handy",
+     "compact",
+     "tiny"
+    ],
+    "ans": 0,
+    "why": "人數太多而難以運作用 unwieldy；其他指方便或小巧，語意相反。"
+   },
+   {
+    "cov": [
+     "derived:1"
+    ],
+    "stem": "The complaint process is ______ designed, requiring visits to three different offices.",
+    "opts": [
+     "cumbersomely",
+     "cumbersome",
+     "cumbersomeness",
+     "cumber"
+    ],
+    "ans": 0,
+    "why": "修飾分詞 designed 要用副詞 cumbersomely。"
+   },
+   {
+    "cov": [
+     "grammar_note:3"
+    ],
+    "stem": "This year's application steps are even ______ than last year's.",
+    "opts": [
+     "more cumbersome",
+     "cumbersomer",
+     "most cumbersome",
+     "cumbersomely"
+    ],
+    "ans": 0,
+    "why": "有 than 要用比較級 more cumbersome，不加 -er。"
+   },
+   {
+    "cov": [
+     "grammar_note:4"
+    ],
+    "stem": "Many users complain that the old software is slow and ______.",
+    "opts": [
+     "cumbersome",
+     "cumbersom",
+     "combersome",
+     "cumbersum"
+    ],
+    "ans": 0,
+    "why": "正確拼法是 cumbersome（cumber + some），其他都拼錯。"
+   }
+  ]
+ },
+ "words": {
+  "cumbersome": {
+   "topic": "BW",
+   "ctx": [
+    "biz",
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "多形容辦公流程與手續繁瑣，偏正式用語",
+   "review": false
+  }
+ }
+}

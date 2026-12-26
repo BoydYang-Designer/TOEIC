@@ -1556,14 +1556,14 @@ function skRender() {
   if (SK.id !== idOf(x)) skInit(x);
   const side = (fn, dis, lb, tip) => `<button onclick="${fn}" ${dis ? 'disabled' : ''} aria-label="${tip}" class="${skCtl} h-11 shrink-0 !px-4 disabled:opacity-40 disabled:cursor-not-allowed">${lb}</button>`;
   const tab = (m, label) => `<button onclick="skMode('${m}')" class="${skSeg(SK.mode === m)} h-11 flex-1 min-w-0">${label}</button>`;
-  const xs = [...DATA].sort((a, b) => a.week - b.week || a.day - b.day), xi = xs.findIndex(a => idOf(a) === idOf(x)), pv = xs[xi - 1], nx = xs[xi + 1];
+  const pv = neighborOf(x, -1), nx = neighborOf(x, 1); // 只在同一本裡切換
   const sentTabs = SK.mode === 'sent' && !SK.inl, N0 = SK.sents.length;
   const prevB = sentTabs ? side(`skGo(${SK.i - 1})`, SK.i <= 0, '‹ 上句', '上一句') : side(pv ? `goSpeak(${pv.week},${pv.day})` : '', !pv, '‹ 上篇', '上一篇');
   const nextB = sentTabs ? side(`skGo(${SK.i + 1})`, SK.i >= N0 - 1, '下句 ›', '下一句') : side(nx ? `goSpeak(${nx.week},${nx.day})` : '', !nx, '下篇 ›', '下一篇');
   main.innerHTML = `<header class="mb-4">
       <div class="flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🎙 語音練習</h2>
-        <button onclick="skBack()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs hidden md:block">← 回到 Day ${x.day} 內文</button></div>
-      <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">Week ${x.week} · Day ${x.day} · ${esc(x.tag || '')}</span>
+        <button onclick="skBack()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs hidden md:block">← 回到 ${wdLab(x)} 內文</button></div>
+      <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">${d8n(x) ? wdLab(x) : `Week ${x.week} · Day ${x.day}`} · ${esc(x.tag || '')}</span>
     </header>
     ${skNotes(x)}
     <div class="flex items-center gap-2 mb-4">${prevB}${tab('sent', '句子')}${tab('whole', '整篇')}${nextB}</div>
@@ -1651,7 +1651,7 @@ function skRecsRender() {
   };
   const grp = id => {
     const g = G[id].slice().sort((a, b) => ord(a) - ord(b)), x = DATA.find(d => idOf(d) === id);
-    const title = x ? `W${x.week} · D${dShow(x)} ${esc(x.tag || '')}` : `${esc(id)} <span class="text-xs font-normal text-rose-500">（這篇文章已不在 daily.json）</span>`;
+    const title = x ? `${wdLab(x)} ${esc(x.tag || '')}` : `${esc(id)} <span class="text-xs font-normal text-rose-500">（這篇文章已不在 daily.json）</span>`;
     return `<section class="${card} p-4 mb-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><b class="text-sm">${title}</b><span class="text-xs text-slate-500">${g.length} 筆　${skRecsKB(g.reduce((a, r) => a + r.size, 0))}</span></div>${g.map(one).join('')}</section>`;
   };
   main.innerHTML = head + (SKR.err ? `<div class="${card} p-4 mb-3 text-sm text-rose-600">${esc(SKR.err)}</div>` : '') +

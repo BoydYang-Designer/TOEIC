@@ -127,6 +127,32 @@ def _slot_slug(text):
     return s[:40].rstrip('-') + ('-' if s else '') + _slot_fnv6(k)
 
 
+_AU_IDS = {}
+
+
+def _au_name(base, slot, text):
+    """這一句實際的 mp3 檔名（只用在合併前的說明）。已經用新檔名 {重點字}-{識別碼}.mp3 錄過的回傳新檔名，否則回傳舊檔名。
+    識別碼算法與 auto_speech_產生語音mp3.py 的 sent_id 完全一致。"""
+    old = '%s_%s.mp3' % (base, slot.lstrip('_'))
+    if re.match(r'_(en|pe|se|cp)\d*$', slot):
+        return old
+    if 'ids' not in _AU_IDS:
+        _AU_IDS['ids'] = {}
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', 'daily', 'vocab', 'index.json'), encoding='utf-8-sig') as f:
+                for fn in json.load(f).get('files') or []:
+                    m = re.search(r'-([0-9a-f]{12})\.mp3$', fn)
+                    if m:
+                        _AU_IDS['ids'].setdefault(m.group(1), fn)
+        except (OSError, ValueError, AttributeError):
+            pass
+    k = _slot_norm(text).replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
+    h = 0xCBF29CE484222325
+    for b in k.encode('utf-8'):
+        h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return _AU_IDS['ids'].get(('%016x' % h)[:12], old)
+
+
 def audio_slots(v):
     """一筆詳解 → {mp3 後綴: 句子}（只含「檔名依位置編號」的例句類；單字本身走共用庫 words/，不會位移）。"""
     out = {}
@@ -184,12 +210,12 @@ def audio_slot_report(old_v, new_v):
     key = lambda s: (re.sub(r'\d+$', '', s), int(re.search(r'(\d+)$', s).group(1)) if re.search(r'\d+$', s) else 0)
     lines = []
     for s in sorted(changed, key=key):
-        lines.append('     ✖ %s_%s.mp3：舊「%s」→ 新「%s」（舊 mp3 會念錯句）' % (base, s.lstrip('_'), a[s][:40], b[s][:40]))
+        lines.append('     ✖ %s：舊「%s」→ 新「%s」（要重錄）' % (_au_name(base, s, a[s]), a[s][:40], b[s][:40]))
     for s in sorted(gone, key=key):
-        lines.append('     ✖ %s_%s.mp3：新版已沒有這一筆（舊「%s」），mp3 變孤兒' % (base, s.lstrip('_'), a[s][:40]))
+        lines.append('     ✖ %s：新版已沒有這一筆（舊「%s」），沒有別處使用時會變孤兒檔' % (_au_name(base, s, a[s]), a[s][:40]))
     for s in sorted(fresh, key=key):
-        lines.append('     ＋ %s_%s.mp3：新增「%s」（要錄音）' % (base, s.lstrip('_'), b[s][:40]))
-    stale = ['%s_%s.mp3' % (base, s.lstrip('_')) for s in changed + gone]
+        lines.append('     ＋ %s：新增「%s」（沒錄過的要錄音，檔名依句子自動產生）' % (s.lstrip('_'), b[s][:40]))
+    stale = [_au_name(base, s, a[s]) for s in changed + gone]
     return lines, stale
 
 
@@ -705,7 +731,6 @@ def example_add_applied(v, a):
 def example_add_lines(ov, nv):
     """合併確認視窗：這個 example_add 會新增哪些句子、要錄哪些 mp3。"""
     out = []
-    base = _slot_slug(ov.get('text') or nv.get('text'))
     for a in nv.get('example_add') or []:
         blk, idx, err = resolve_ex_target(ov, a)
         if err:
@@ -718,14 +743,13 @@ def example_add_lines(ov, nv):
                 new.append(x)
         skip = len([x for x in a.get('examples') or [] if isinstance(x, dict)]) - len(new)
         if blk in EX_DIRECT:
-            where, names = blk, ['%s_%s%d.mp3' % (base, EX_DIRECT[blk][1], n0 + j) for j in range(1, len(new) + 1)]
+            where = blk
         else:
             where = '%s「%s」' % (blk, _ex_usage_label(blk, ov[EX_BLOCKS[blk][0]][idx]).strip())
-            names = ['%s_%s%dx%d.mp3' % (base, EX_BLOCKS[blk][2], idx + 1, n0 + j) for j in range(1, len(new) + 1)]
         if new or skip:
             out.append('   「%s」：%s 追加 %d 句%s' % (ov.get('text'), where, len(new), '（另有 %d 句重複，略過）' % skip if skip else ''))
-        if names:
-            out.append('     ＋ 新增例句音檔要錄音：%s；既有的 mp3 編號不變' % '、'.join(names[:6]) + ('…' if len(names) > 6 else ''))
+        if new:
+            out.append('     ＋ 新增 %d 句例句要錄音，檔名依句子自動產生；既有的 mp3 不變' % len(new))
     return out
 
 
@@ -1281,6 +1305,8 @@ class Daily(Profile):
             return
         if old and 'extra_vocab' not in e and old.get('extra_vocab'):
             e['extra_vocab'] = old['extra_vocab']   # 整篇重新合併時，保留已寫回的詳解
+        if old and 'book' not in e and old.get('book'):
+            e['book'] = old['book']   # 整篇重新合併時，仍留在原本那一本
         e.setdefault('timing', [])
         if old and not e['timing'] and old.get('passage') == e.get('passage'):
             e['timing'] = old.get('timing', [])   # 文稿沒變 → 保留舊的對時資料
@@ -1472,9 +1498,8 @@ class Daily(Profile):
                                 n0 = len(ov.get(fld) or [])
                                 blk += ['   「%s」：只追加 %s %d 筆，接在第 %d 筆之後：%s' % (nv.get('text'), fld, len(ws), n0, '、'.join(str(w) for w in ws))]
                                 if fld == 'collocations':
-                                    _b = _slot_slug(ov.get('text') or nv.get('text'))
-                                    _nm = [('%s_cp%d.mp3、%s_c%d.mp3' % (_b, n0 + j, _b, n0 + j)) for j in range(1, len(ws) + 1)]
-                                    blk += ['     ＋ 新搭配的音檔要錄音（搭配＋例句）：%s；既有的 %d 筆 mp3 編號不變' % ('；'.join(_nm[:4]) + ('…' if len(_nm) > 4 else ''), n0)]
+                                    _nm = ['words/%s.mp3' % _slot_slug(w) for w in ws]
+                                    blk += ['     ＋ 新搭配的音檔要錄音：%s，以及各自的例句（檔名依句子自動產生）；既有的 %d 筆 mp3 不變' % ('；'.join(_nm[:4]) + ('…' if len(_nm) > 4 else ''), n0)]
                                 else:
                                     blk += ['     ＋ 新增的例句音檔（第 %s 筆）要錄音；既有的 %d 筆 mp3 編號不變' % (('%d' % (n0 + 1)) if len(ws) == 1 else ('%d–%d' % (n0 + 1, n0 + len(ws))), n0)]
                         blk += example_add_lines(ov, nv)
@@ -1938,6 +1963,21 @@ class Daily(Profile):
                     er.append('「%s」%s 必須是陣列' % (t, lk))
         return er, wa + patch_tags(e)[1] + patch_quiz(e, ctx.get('extras') or {})[1]
 
+    PROJ_LISTED = 8   # 週次 1–8 的專案屬於哪一本寫在 projects.js；之後的看文章的 book 欄位
+
+    def check_book(self, e, ctx, er, wa):
+        """book＝這篇專案文章放在網頁的哪一本：{"id": "speak", "name": "口說練習本", "code": "V", "no": 4}（網頁「新增文章」的提示詞會附上）。"""
+        w, d, b = e.get('week'), e.get('day'), e.get('book')
+        if b is not None:
+            if not (isinstance(b, dict) and re.match(r'^(work|speak|case|b\w+)$', str(b.get('id') or '')) and str(b.get('name') or '').strip()
+                    and re.match(r'^[A-Z]{1,2}$', str(b.get('code') or '')) and isinstance(b.get('no'), int) and not isinstance(b.get('no'), bool) and b['no'] >= 1):
+                er.append('book 格式不對：請把網頁提示詞裡的 book 整個物件原樣貼上（id、name、code、no 四個欄位）')
+            return
+        if not (isinstance(w, int) and isinstance(d, int)) or d < 8 or w <= self.PROJ_LISTED:
+            return
+        if not any(k[0] == w and isinstance(k[1], int) and k[1] >= 8 and o.get('book') for k, o in (ctx.get('olds') or {}).items() if isinstance(k[0], int)):
+            wa.append('沒有 book 欄位（AI 漏掉了），這篇會被放進「工作專案本」。要放別本：取消合併，把提示詞裡「・book：」後面的 {…} 補進 JSON 再合併')
+
     def validate(self, e, ctx):
         er, wa = [], []
         if not isinstance(e, dict):
@@ -1968,6 +2008,7 @@ class Daily(Profile):
             pool = ((ctx.get('subtopics') or {}).get('D%s' % min(e.get('day'), 8)))
             if pool and e['subtopic'] not in pool:
                 wa.append('subtopic「%s」不在 D%s 的子題材清單內' % (e['subtopic'], e.get('day')))
+        self.check_book(e, ctx, er, wa)
         if e.get('type') not in ('Reading', 'Listening'):
             er.append("type 必須是 'Reading' 或 'Listening'")
         for k in ('passage', 'zh'):

@@ -54,6 +54,8 @@
       <p class="text-xs text-slate-400"><a href="daily.html#nw" class="underline">開啟完整的「🆕 新單字」清單 →</a></p>
     </div>
   </section>
+
+  <section id="grid2" class="mt-4"></section>
 </div>
 
 <script src="cloud-sync.js?v=20261225zb"></script>
@@ -63,16 +65,21 @@ const KEY = 'toeicCoachV2'; // 與 Daily practice 共用，深淺色設定會同
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 
+// 首頁主要功能：照這裡的順序顯示
 const ITEMS = [
   { icon: '📅', title: 'Daily practice', sub: '每日一篇 · 單字 · 隨堂測驗', href: 'daily.html' },
-  { icon: '🔧', title: '單字維護區', sub: '入庫彙整 · 新單字 · 單字分類 · 等級檢查 · 深入詳解 · AI 考題維護 · 詳解回報 · 測驗回報', href: 'daily.html#wmaint' },
-  { icon: '🧠', title: '單字練習', sub: 'TSL · 入庫 · 新單字 · 閃卡複習／克漏字／聽寫', href: 'practice.html' },
+  { icon: '📖', title: 'Story', off: '準備中' }, // 內容還沒決定；頁面做好後把 off 改成 href: '檔名'
+  { icon: '🧠', title: '單字練習區', sub: 'TSL · 入庫 · 新單字 · 閃卡複習／克漏字／聽寫', href: 'practice.html' },
   { icon: '📚', title: 'TSL 單字總表', sub: 'New TOEIC Service List 1250 字', href: 'vocab.html' },
+  { icon: '🔧', title: '單字維護區', sub: '入庫彙整 · 新單字 · 單字分類 · 等級檢查 · 深入詳解 · AI 考題維護 · 詳解回報 · 測驗回報', href: 'daily.html#wmaint', wide: 1 }
+];
+// 暫停使用的功能：放在首頁最下面
+const PAUSED = [
   { icon: '🎯', title: '多益考題區', sub: 'Part 1 – Part 7', off: '暫停使用' } // 檔案收在 exam/；要重新啟用：把 off: '暫停使用' 改成 href: 'exam/toeic.html'
 ];
 
 const base = 'rounded-xl border p-4 md:p-5 flex items-center gap-4 ';
-document.getElementById('grid').innerHTML = ITEMS.map(x => {
+const homeCard = x => {
   const inner = `
     <div class="text-3xl shrink-0 w-12 h-12 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800">${x.icon}</div>
     <div class="flex-1 min-w-0">
@@ -81,9 +88,11 @@ document.getElementById('grid').innerHTML = ITEMS.map(x => {
       ${x.sub ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${x.sub}</div>` : ''}
     </div>`;
   return x.href
-    ? `<a href="${x.href}" class="${base} border-indigo-400 bg-white dark:bg-slate-900 ring-1 ring-indigo-300 dark:ring-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 transition">${inner}<span class="text-indigo-600 dark:text-indigo-400 text-xl shrink-0">→</span></a>`
+    ? `<a href="${x.href}"${x.wide ? ' style="grid-column:1/-1"' : ''} class="${base} border-indigo-400 bg-white dark:bg-slate-900 ring-1 ring-indigo-300 dark:ring-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 transition">${inner}<span class="text-indigo-600 dark:text-indigo-400 text-xl shrink-0">→</span></a>`
     : `<div class="${base} border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 opacity-60 cursor-not-allowed" aria-disabled="true">${inner}<span class="text-xs rounded-full px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">${x.off || '即將推出'}</span></div>`;
-}).join('');
+};
+document.getElementById('grid').innerHTML = ITEMS.map(homeCard).join('');
+document.getElementById('grid2').innerHTML = PAUSED.map(homeCard).join('');
 
 function paint() {
   document.documentElement.classList.toggle('dark', !!S.dark);

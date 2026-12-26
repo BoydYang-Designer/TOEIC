@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="tailwind.css?v=20261225200506">
 <link rel="stylesheet" href="style.css">
 <script src="cloud-sync.js?v=20261225zb"></script>
+<script src="projects.js?v=20261226b"></script>
 <script>
 /* 字級：4 段（小／標準／大／特大），存在這台裝置（不跨裝置同步）。第一次使用時手機預設「大」 */
 var FONT_LV=[14,16,18,20],FONT_NM=['小','標準','大','特大'];
@@ -76,9 +77,9 @@ const TSLSET = new Set(TSL_WORDS.map(norm));
 let LEARNED = new Map(); // norm word -> { w, d, s }　s＝詳解狀態：2 有詳解、1 含在其他字詳解內、0 缺詳解、undefined 未知（舊版 index）
 const gap = x => { if (x.o) return x.s === 0; const h = LEARNED.get(x.n); return !!h && h.s === 0; };
 /* 來源標示：W0D1＝TSL 字庫（沒有文章的字的通用詳解） */
-const wdLabel = (w, d) => w ? 'W' + w + 'D' + d : 'TSL 字庫';
+const wdLabel = (w, d) => w ? wdLab({ week: w, day: d }, '') : 'TSL 字庫';
 const fromOf = h => h.from || wdLabel(h.w, h.d);
-const qidWD = q => { const m = /^w(\d+)d(\d+)/.exec(q || ''); return m ? [+m[1], +m[2]] : [0, 0]; };
+const qidWD = q => { const m = /^w(\d+)d(\d+)(?:-(\d+))?/.exec(q || ''); return m ? [+m[1], +m[2] + (m[3] ? +m[3] - 1 : 0)] : [0, 0]; };
 /* 入庫但還沒寫回 daily.json 的字（存在這個瀏覽器的 S.marks）：TSL 單字 → 算「已收錄、缺詳解」 */
 function mergeMarks() {
   (S.marks || []).forEach(m => {

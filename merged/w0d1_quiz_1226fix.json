@@ -1,0 +1,100 @@
+{
+ "quiz_items": [
+  {
+   "id": "w0d1-june-n-3",
+   "a": "w0d1",
+   "w": "June",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The new equipment is expected to arrive sometime in ______.",
+   "opts": [
+    "June",
+    "June 5",
+    "a June",
+    "the June"
+   ],
+   "ans": 0,
+   "why": "月份名稱前不加冠詞，所以不用 a 或 the；in 後面接月份，有日期的 June 5 要用 on。",
+   "cov": [
+    "note:main"
+   ]
+  },
+  {
+   "id": "w0d1-incheon-n-3",
+   "a": "w0d1",
+   "w": "Incheon",
+   "src": "note",
+   "kind": "重點",
+   "stem": "The pilot announced, “We will soon be landing at ______ International Airport, just west of Seoul.”",
+   "opts": [
+    "Incheon",
+    "Incheons",
+    "an Incheon",
+    "Incheon's"
+   ],
+   "ans": 0,
+   "why": "仁川國際機場是 Incheon International Airport；專有名詞前面不加 an，也不用所有格或複數。",
+   "cov": [
+    "note:main"
+   ]
+  },
+  {
+   "id": "w0d1-tokyo-g-1",
+   "a": "w0d1",
+   "w": "Tokyo",
+   "src": "grammar_note",
+   "kind": "文法",
+   "stem": "This year's shareholders' meeting will be held in ______.",
+   "opts": [
+    "Tokyo",
+    "the Tokyo",
+    "Tokyo's",
+    "a Tokyo"
+   ],
+   "ans": 0,
+   "why": "城市名稱是專有名詞，前面不加 the 或 a；這裡指地點，也不用所有格。",
+   "cov": [
+    "gn:the trade fair will be held"
+   ]
+  },
+  {
+   "id": "w0d1-seoul-g-1",
+   "a": "w0d1",
+   "w": "Seoul",
+   "src": "grammar_note",
+   "kind": "文法",
+   "stem": "The company's main research center is located in ______.",
+   "opts": [
+    "Seoul",
+    "the Seoul",
+    "Seoul's",
+    "a Seoul"
+   ],
+   "ans": 0,
+   "why": "城市名稱 Seoul 前面不加 the 或 a；這裡指地點，也不用所有格。",
+   "cov": [
+    "gn:our asian headquarters is in seoul"
+   ]
+  },
+  {
+   "id": "w0d1-london-g-1",
+   "a": "w0d1",
+   "w": "London",
+   "src": "grammar_note",
+   "kind": "文法",
+   "stem": "The bank recently moved its European headquarters to ______.",
+   "opts": [
+    "London",
+    "the London",
+    "London's",
+    "a London"
+   ],
+   "ans": 0,
+   "why": "城市名稱 London 前面不加冠詞；這裡指地點，也不用所有格。",
+   "cov": [
+    "gn:we opened a new office in"
+   ]
+  }
+ ],
+ "skipped": []
+}
