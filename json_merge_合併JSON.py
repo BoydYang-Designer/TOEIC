@@ -35,7 +35,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      合併前驗證切句（daily_timestamps_文章對時.py 與網頁 timing.js 一致；有 node 才能真正比對），不一致就擋下不寫入。
      舊 mp3 與改之前的整筆資料會先複製到 _trash/w1d3-edit-時間/（版本備份，meta.kind='version'），主檔寫成功後才移走舊 mp3。
      之後接既有流程：自動語音／手動錄音 → daily_timestamps_文章對時.py 對時 → scan_audio_更新音檔索引.py。
-  3c. 修正補丁 w1d3_fix.json（網頁維護頁「複製調整提示詞」給 AI，AI 回傳）：{week, day, fix:{zh, vocab:{upsert,remove}, extra_vocab:{upsert,remove},
+  3c. 修正補丁 w1d3_fix.json（網頁維護頁「複製調整提示詞」給 AI，AI 回傳）：{week, day, fix:{zh, level?, vocab:{upsert,remove}, extra_vocab:{upsert,remove},
      questions, presentation_phrases, changes}}。空字串／空陣列／省略＝不改；questions、presentation_phrases 有內容就整組取代；
      vocab、extra_vocab 依 word／text 做 upsert、remove；changes 只給人看。合併前把補丁套到舊文章上，用整篇驗證檢查結果；
      成功後清除 review_pending（欄位全空的 fix 也一樣，只清旗標）。確認視窗會逐題顯示 questions 新舊對照。
@@ -1137,7 +1137,7 @@ class Daily(Profile):
     # 修正補丁  w1d1_fix.json    ：{week, day, fix:{zh, vocab:{upsert,remove}, extra_vocab:{upsert,remove}, questions, presentation_phrases, changes}}
     #           （也接受把這些欄位平鋪在最外層、並加上 "fix": true 的寫法）
     TEXT_PATCH_KEYS = ('week', 'day', 'passage', 'presentation_phrases')
-    FIX_FIELDS = ('zh', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases', 'changes')
+    FIX_FIELDS = ('zh', 'level', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases', 'changes')
 
     @staticmethod
     def fix_body(e):
@@ -1186,6 +1186,8 @@ class Daily(Profile):
         f, m = self.fix_body(e), copy.deepcopy(old)
         if isinstance(f.get('zh'), str) and f['zh'].strip():
             m['zh'] = f['zh']
+        if isinstance(f.get('level'), dict) and f['level']:
+            m['level'] = copy.deepcopy(f['level'])
         for fld, kf in (('vocab', self.wkey), ('extra_vocab', self.xkey)):
             ch = f.get(fld)
             if not isinstance(ch, dict) or not (ch.get('upsert') or ch.get('remove')):
@@ -1250,7 +1252,7 @@ class Daily(Profile):
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
             f = self.fix_body(e)
-            names = [k for k in ('zh', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases') if f.get(k)]
+            names = [k for k in ('zh', 'level', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases') if f.get(k)]
             return '修正補丁（%s）' % ('、'.join(names) if names else '只清除 review_pending')
         if isinstance(e, dict) and self.is_text_patch(e):
             return '文稿補丁（英文 %d 字%s）' % (len(re.findall(r"[A-Za-z0-9']+", str(e.get('passage') or ''))),
@@ -1414,6 +1416,10 @@ class Daily(Profile):
                 er.append('fix 裡不認得的欄位「%s」（可用：%s）' % (k, '、'.join(self.FIX_FIELDS)))
         if 'zh' in f and not isinstance(f['zh'], str):
             er.append('zh 必須是字串（不改請留空字串或省略）')
+        if 'level' in f and not isinstance(f['level'], dict):
+            er.append('level 必須是物件（score、range、cefr、why；不改請省略）')
+        elif f.get('level') and (not isinstance(f['level'].get('score'), int) or isinstance(f['level'].get('score'), bool)):
+            er.append('level.score 必須是整數')
         if 'changes' in f and not (isinstance(f['changes'], str) or (isinstance(f['changes'], list) and all(isinstance(c, str) for c in f['changes']))):
             er.append('changes 必須是字串或字串陣列（只給人看，不會寫進主檔）')
         for fld, label in (('vocab', 'word'), ('extra_vocab', 'text')):
@@ -1459,7 +1465,7 @@ class Daily(Profile):
             er3, wa3 = self.validate_patch({'week': old['week'], 'day': old['day'], 'extra_vocab': ups}, ctx)
             er += er3
             wa += wa3
-        if not any(f.get(k) for k in ('zh', 'questions', 'presentation_phrases')) \
+        if not any(f.get(k) for k in ('zh', 'level', 'questions', 'presentation_phrases')) \
                 and not any((f.get(k) or {}).get('upsert') or (f.get(k) or {}).get('remove') for k in ('vocab', 'extra_vocab')):
             wa.append('所有欄位都是空的：合併後只會清除 review_pending，其他欄位不動')
         return self._dedupe(er), self._dedupe(wa)
@@ -1548,7 +1554,9 @@ class Daily(Profile):
                         up = [str(o.get('word') or o.get('text')) for o in c.get('upsert') or []]
                         out.append('  • %s：更新／新增 %s；移除 %s' % (name, '、'.join(up) or '—', '、'.join(c.get('remove') or []) or '—'))
                 if f.get('zh'):
-                    out.append('  • 中文翻譯：整篇取代')
+                    out.append('  • 中文翻譯：整篇取代' if old.get('zh') else '  • 中文翻譯：新增')
+                if f.get('level'):
+                    out.append('  • 難度：%s → %s' % ((old.get('level') or {}).get('score') or '無', f['level'].get('score')))
                 if f.get('presentation_phrases'):
                     out.append('  • 簡報句型：整組取代（%d → %d 句）' % (len(old.get('presentation_phrases') or []), len(f['presentation_phrases'])))
                 if f.get('questions'):

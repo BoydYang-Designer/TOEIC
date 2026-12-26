@@ -10,9 +10,12 @@ const PROJ_VOLS = [
 ];
 /* 自己按「＋」新增的本：localStorage toeicBooksV1（會雲端同步）。代號：存過的照用，沒存過的依新增順序給還沒用過的字母 */
 const VOL_KEY = 'toeicBooksV1';
+/* 本改名：舊名 → 新名。瀏覽器／雲端裡存的舊名照新名顯示，不用改瀏覽器資料；daily.json 文章的 book.name 要一起改成新名 */
+const VOL_RENAME = { 'Dylan Page 專頁': '影音專頁' };
+const volName = n => { n = String(n || '').trim(); return VOL_RENAME[n] || n; };
 function volMine() {
   let a = []; try { a = JSON.parse(localStorage.getItem(VOL_KEY) || '[]'); } catch (e) {}
-  a = (Array.isArray(a) ? a : []).filter(b => b && b.name && /^b\w+$/.test(b.id)).sort((x, y) => (x.t || 0) - (y.t || 0));
+  a = (Array.isArray(a) ? a : []).filter(b => b && b.name && /^b\w+$/.test(b.id)).map(b => Object.assign({}, b, { name: volName(b.name) })).sort((x, y) => (x.t || 0) - (y.t || 0));
   const used = new Set(['W', 'D', ...PROJ_VOLS.map(v => v.code), ...a.map(b => b.code), ...Object.values(PROJ_MAP).map(m => m.id !== 'work' && m.code)]);
   return a.map(b => { if (b.code) return b; const m = Object.values(PROJ_MAP).find(q => q.id === b.id && q.code), c = m ? m.code : [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(k => !used.has(k)) || 'X'; used.add(c); return Object.assign({}, b, { code: c }); });
 }
@@ -24,13 +27,14 @@ function projSet(items) { // 讀到 daily.json 後呼叫
   const M = {}, first = {}, used = {}, take = (id, no) => { const u = used[id] = used[id] || new Set((PROJ_VOLS.find(v => v.id === id) || { list: [] }).list.map((a, i) => i + 1)); while (u.has(no)) no++; u.add(no); return no; };
   items.filter(x => x.day >= 8 && !projListed(x.week)).sort((a, b) => a.week - b.week || a.day - b.day).forEach(x => { if (!first[x.week] || (!projBookOk(first[x.week]) && projBookOk(x.book))) first[x.week] = x.book || 1; });
   const ws = Object.keys(first).map(Number).sort((a, b) => a - b);
-  ws.filter(w => projBookOk(first[w])).forEach(w => { const b = first[w]; M[w] = { id: b.id, name: String(b.name || ''), code: /^[A-Z]{1,2}$/.test(b.code || '') ? b.code : 'X', no: take(b.id, Math.floor(Number(b.no))) }; });
+  const mine = volMine(), vid = b => { const m = !mine.some(a => a.id === b.id) && mine.find(a => a.name === volName(b.name)); return m ? m.id : b.id; }; // 文章寫的本和這台自己按「＋」新增的本同名 → 視為同一本（不會變成兩本）
+  ws.filter(w => projBookOk(first[w])).forEach(w => { const b = first[w], id = vid(b); M[w] = { id, name: volName(b.name), code: /^[A-Z]{1,2}$/.test(b.code || '') ? b.code : 'X', no: take(id, Math.floor(Number(b.no))) }; });
   ws.filter(w => !M[w]).forEach(w => { M[w] = { id: 'work', no: take('work', 1) }; });
   PROJ_MAP = M; try { localStorage.setItem('projMapV1', JSON.stringify(M)); } catch (e) {}
 }
 function projVols() { // 所有的本 { id, name, code }：內建 → 自己新增的 → 只出現在文章裡的（例如還沒同步到這台的本）
   const L = PROJ_VOLS.map(v => ({ id: v.id, name: v.name, code: v.code })), mine = volMine().filter(b => !L.some(a => a.name === b.name));
-  mine.forEach(b => L.push({ id: b.id, name: b.name, code: b.code }));
+  mine.forEach(b => { if (!L.some(a => a.name === b.name)) L.push({ id: b.id, name: b.name, code: b.code }); }); // 同名只列一本
   Object.values(PROJ_MAP).forEach(m => { if (!L.some(a => a.id === m.id)) L.push({ id: m.id, name: m.name || '其他', code: m.code }); });
   return L;
 }

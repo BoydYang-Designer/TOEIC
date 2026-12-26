@@ -531,7 +531,7 @@ function stChips(x) {
   const m = mp3State(x), t = tmInfo(x).state;
   return chip('♪' + (m === 'ok' ? '✔' : m === 'unk' ? '?' : '✖'), m, m === 'ok' ? '有 mp3' : m === 'unk' ? '尚未讀到 audio/index.json' : '缺 mp3')
     + chip('⏱' + (t === 'ok' ? '✔' : t === 'partial' ? '△' : '✖'), t === 'none' ? 'bad' : t, 'timing：' + TM_LABEL[t])
-    + (x.review_pending ? chip('✎待檢查', 'partial', '文稿改過，翻譯／單字／題目待檢查') : '');
+    + (x.review_pending ? chip('✎待檢查', 'partial', '文稿改過，翻譯／單字／題目待檢查') : '') + (lackOf(x).length ? chip('🧩待補', 'partial', '還缺：' + lackOf(x).join('、')) : '');
 }
 const itemOk = x => mp3State(x) === 'ok' && tmInfo(x).state === 'ok';
 function todoOf(x) { // 這篇還缺什麼
@@ -541,6 +541,7 @@ function todoOf(x) { // 這篇還缺什麼
   else if (t === 'bad') r.push('timing 異常');
   else if (t === 'partial') r.push('timing 只涵蓋部分句子');
   if (x.review_pending) r.push('文稿已改，待檢查翻譯／單字／題目');
+  const lk = lackOf(x); if (lk.length) r.push('缺' + lk.join('、'));
   return r;
 }
 function nextEmpty() { const mw = Math.max(4, ...DATA.map(x => x.week)); for (let w = 1; w <= mw + 1; w++) for (let d = 1; d <= CORE_DAYS; d++) if (!find(w, d)) return { w, d }; return { w: mw + 1, d: 1 }; }
@@ -576,7 +577,7 @@ const mxTitle = x => (x.project ? '📁' + x.project + '｜' : '') + (x.subtopic
 const mxMedia = () => { // 維護模式用的統計
   const xs = [...DATA].sort(artCmp), tm = { ok: 0, partial: 0, bad: 0, none: 0 };
   xs.forEach(x => tm[tmInfo(x).state]++);
-  return { xs, N: xs.length, mpOk: xs.filter(x => mp3State(x) === 'ok').length, tm, todo: xs.filter(x => !itemOk(x) || x.review_pending), ne: nextEmpty() };
+  return { xs, N: xs.length, mpOk: xs.filter(x => mp3State(x) === 'ok').length, tm, todo: xs.filter(x => !itemOk(x) || x.review_pending || lackOf(x).length), ne: nextEmpty() };
 };
 function topicSections() { // 題材模式：每個 D 的小主題清單（✔ 已用／未用）
   const U = topicUse();
@@ -1241,6 +1242,36 @@ function dfSection(x) {
   return h + '</section>';
 }
 
+/* ===== 補內容：先只搬原文與 mp3 進來的文章（沒有中文、難度、核心單字、題目）=====
+   維護頁「🧩 補內容」複製提示詞給 AI，AI 回 fix 補丁（w9d8-1_fix.json），用 json_merge 合併；詳解照舊走入庫彙整 */
+const lackOf = x => [[!String(x.zh || '').trim(), '中文翻譯'], [!x.level, '難度'], [!(x.vocab || []).length, '核心單字'], [!(x.questions || []).length, '題目']].filter(a => a[0]).map(a => a[1]);
+function lackPrompt(x) {
+  const id = idOf(x), p = String(x.passage || ''), n = (p.match(/[A-Za-z0-9']+/g) || []).length, need = lackOf(x), has = k => need.includes(k), L = [];
+  const used = [...new Set(DATA.filter(y => y !== x).flatMap(y => (y.vocab || []).map(v => String(v.word || '').trim())))].filter(w => w && dfHas(p, w)); // 已是別篇核心單字、又出現在這篇的
+  const fix = {}; if (has('難度')) fix.level = { score: 700, range: '650-750', cefr: 'B2', why: '繁體中文 1–2 句，說明難度依據' };
+  if (has('中文翻譯')) fix.zh = '整篇繁體中文翻譯，段落用 \n\n 分隔';
+  if (has('核心單字')) fix.vocab = { upsert: [{ word: '單字或片語', ipa: '/美式音標/', pos: 'v. / n. / adj. / adv. / phr.', col: '搭配詞一 / 搭配詞二', zh: '繁體中文意思' }], remove: [] };
+  if (has('題目')) fix.questions = [{ kind: 'context', q: '英文題目', opts: ['A', 'B', 'C', 'D'], ans: 0, why: ['正解：……', '……', '……', '……'] }];
+  if (!dfPpOf(x).length) fix.presentation_phrases = [{ phrase: '英文句型，可替換處用 ...', meaning: '中文意思', usage: '什麼時候用' }];
+  fix.changes = ['給人看的說明：例如文稿裡疑似聽寫錯誤的地方'];
+  L.push(`請幫我補齊 TOEIC 學習文章 ${id}「${x.tag || ''}」的內容：${need.join('、')}。英文文稿附在最下面，不需要其他檔案。`,
+    '文稿是影片的聽寫稿，請不要改寫，也不要輸出文稿。如果發現疑似聽寫錯誤（例如人名、同音字），寫在 changes 讓我自己決定；翻譯與出題請依正確的意思。', '', '【要產生的內容】');
+  if (has('難度')) L.push('・level：依文稿實際難度評估。score 是多益分數（50 的倍數），range 為 score ±50，cefr：≤550 A2+、600 B1、650 B1+、700–750 B2、800 B2+、≥850 C1。');
+  if (has('中文翻譯')) L.push('・zh：全文繁體中文（台灣用語）翻譯，段落數和順序與文稿相同，逐句對應，不要合併或省略句子。');
+  if (has('核心單字')) L.push('・vocab：3–6 個，優先選多益常見、在一般新聞與職場也用得到的字。必須出現在文稿中：單字用原形，且文稿裡是原形或只加 -s／-es／-d／-ed／-ing；片語要與文稿寫法完全一致。' + (used.length ? `這些字已經是別篇的核心單字，請不要選：${used.join('、')}。` : ''));
+  if (has('題目')) L.push(`・questions：${n < 120 ? '4 題' : n <= 250 ? '5–6 題' : '6–10 題'}。先排 context（依文稿的理解題）、再排 part5（句子填空，空格用 ______，不看文稿也能作答，不要直接挖文稿的句子），約各一半。題目與選項用英文；opts 剛好 4 個；ans 是正解位置 0–3，要分散；why 剛好 4 句繁體中文、順序和選項一致，正解那句以「正解：」開頭。選項不可以只差大小寫。`);
+  if (!dfPpOf(x).length) L.push('・presentation_phrases：6–8 句從這篇學得到、口語或簡報用得上的句型。');
+  L.push('', '【輸出】只輸出 JSON，放在單一 json 程式碼區塊內，格式如下（這是格式示範，內容請換成真的）：', '```json', JSON.stringify({ week: x.week, day: x.day, fix }, null, 2), '```', `・檔名我會存成 ${dfFile(x, 'fix')}。`, '', '【英文文稿】', p);
+  return L.join('\n');
+}
+function lackCopy(w, d) { const x = find(w, d); if (x) auCopy(lackPrompt(x)); }
+function lackSec(x) {
+  const n = lackOf(x); if (!n.length) return '';
+  return `<section class="${card} p-4 md:p-6 mb-4 border-indigo-300 dark:border-indigo-700"><h3 class="font-bold text-sm mb-2">🧩 補內容 · ${idOf(x)}</h3><p class="text-sm">這篇目前只有英文原文，還缺：<b>${n.join('、')}</b></p>
+    <ol class="list-decimal pl-5 mt-2 text-xs text-slate-500 leading-relaxed space-y-1"><li>按下面的按鈕，把提示詞貼給 AI（文稿已經附在裡面，不用另外給檔案）。</li><li>複製 AI 的回覆，在「單字維護區」工具按「② 貼上並存檔」，檔名會是 <code>${dfFile(x, 'fix')}</code>。</li><li>用合併工具合併，再重新整理網頁。</li></ol>
+    <button onclick="lackCopy(${x.week},${x.day})" class="${btn} mt-3 bg-indigo-600 text-white !py-1.5 text-xs">複製補內容提示詞</button></section>`;
+}
+
 /* ===== 單篇維護：資料／mp3／timing ===== */
 function timingPanel(x) {
   const id = idOf(x), t = tmInfo(x), p = String(x.passage || ''), tm = x.timing || [];
@@ -1276,7 +1307,7 @@ function renderMaintItem() {
   main.innerHTML = `<header class="mb-5">${tFrom() ? `<button onclick="goBack()" class="block text-xs text-indigo-600 dark:text-indigo-400 hover:underline mb-1 cursor-pointer">← ${tLabel()}</button>` : ''}<h2 class="text-xl md:text-2xl font-bold">🛠 ${wdLab(x)} ${esc(x.tag || '')}</h2>
     <div class="flex flex-wrap items-center gap-2 mt-2"><span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">${x.type}</span>${lvBadge(x)}${stChips(x)}</div>
     <p class="mt-2 text-sm ${todo.length ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${todo.length ? '待處理：' + todo.join('、') : '✔ mp3 與 timing 都完成'}</p>${projChipsHtml(x, true)}<div class="flex flex-wrap gap-2 mt-3">${mActions(x)}</div></header>
-  ${qStaleBanner(x)}${fixHint(x)}<section class="${sec}"><h3 class="font-bold text-sm mb-2">📄 資料 · ${id}</h3><p class="text-sm text-slate-600 dark:text-slate-400">daily.json ✔　英文 ${words} 字　單字 ${x.vocab.length} 個　題目 ${x.questions.length} 題${pp ? `　簡報句型 ${pp} 句` : ''}${x.edited ? `　文稿修改於 ${esc(x.edited)}${x.review_pending ? '（待檢查）' : ''}` : ''}</p></section>
+  ${qStaleBanner(x)}${lackSec(x)}${fixHint(x)}<section class="${sec}"><h3 class="font-bold text-sm mb-2">📄 資料 · ${id}</h3><p class="text-sm text-slate-600 dark:text-slate-400">daily.json ✔　英文 ${words} 字　單字 ${x.vocab.length} 個　題目 ${x.questions.length} 題${pp ? `　簡報句型 ${pp} 句` : ''}${x.edited ? `　文稿修改於 ${esc(x.edited)}${x.review_pending ? '（待檢查）' : ''}` : ''}</p></section>
   <section class="${sec}"><h3 class="font-bold text-sm mb-3">🔊 音檔 · ${id}</h3>${dyPanel(x)}</section>
   <section class="${sec}"><h3 class="font-bold text-sm mb-3">⏱ Timing · ${id}</h3>${timingPanel(x)}</section>
   ${dfSection(x)}
@@ -1684,6 +1715,7 @@ function renderDay() {
   h += mySection(x);
 
   // 隨堂測驗
+  if (x.questions.length) { // 還沒有題目（只搬了原文）就不顯示隨堂測驗
   h += qStaleBanner(x);
   const answered = r.sel.filter(v => v !== null).length;
   h += `<div class="flex items-center justify-between ${qOpen ? 'mb-3' : 'mb-4'} gap-2"><button onclick="toggleSec('quiz')" class="font-bold text-lg cursor-pointer">${qOpen ? '▾' : '▸'} 隨堂測驗（${x.questions.length} 題）</button>
@@ -1747,6 +1779,7 @@ function renderDay() {
   }
   h += `</div>`;
   }
+  } else h += `<p class="mb-4 text-sm text-slate-500">這篇還沒有隨堂測驗。到維護頁按「複製補內容提示詞」請 AI 補上。</p>`;
   h += skEntryHtml(x);
   h += typeof qzEntry === 'function' ? qzEntry(x) : ''; // 🧪 綜合測驗入口（quiz.js）：放在語音練習下方
   main.innerHTML = h + `<button onclick="backHome()" class="${btn} md:hidden w-full mt-6 border border-slate-300 dark:border-slate-700">← 返回 W${x.week} 選擇其他天</button>`;

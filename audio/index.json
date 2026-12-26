@@ -1,5 +1,5 @@
 {
- "v": 1798265249,
+ "v": 1798266249,
  "letters": [
   "A",
   "B",
@@ -560,19 +560,132 @@
    "w10d2",
    "w10d3",
    "w10d4",
-   "w10d5"
+   "w10d5",
+   "w9d8-1",
+   "w9d8-2",
+   "w9d8-3",
+   "w9d8-4",
+   "w9d8-5",
+   "w9d8-6",
+   "w9d8-7",
+   "w9d8-8",
+   "w9d8-9",
+   "w9d8-10",
+   "w9d8-11",
+   "w9d8-12",
+   "w9d8-13",
+   "w9d8-14",
+   "w9d8-15",
+   "w9d8-16"
   ],
   "partial": {},
   "orphans": [],
-  "total": 106
+  "total": 122
  },
  "timing": {
-  "total": 106,
+  "total": 122,
   "ok": 106,
   "partial": 0,
   "bad": 0,
-  "none": 0,
-  "todo": []
+  "none": 16,
+  "todo": [
+   {
+    "id": "w9d8-1",
+    "tag": "Bro what do they need with Ebola in Vegas",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-2",
+    "tag": "Epstein Files part 0",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-3",
+    "tag": "Epstein Files part 1",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-4",
+    "tag": "Epstein Files part 2",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-5",
+    "tag": "Epstein Files part 3",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-6",
+    "tag": "Epstein Files part 4",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-7",
+    "tag": "Epstein Files part 5",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-8",
+    "tag": "Epstein Files part 6",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-9",
+    "tag": "Australia gun shooting",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-10",
+    "tag": "Convenience stores in Japan are so much more than just stores!",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-11",
+    "tag": "Good law or is it bound to fail in Australia",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-12",
+    "tag": "I hope this helps Nana’s family get some answers",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-13",
+    "tag": "Is this really the future for content creators",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-14",
+    "tag": "Japans Wandering Crisis",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-15",
+    "tag": "Olympic pinis injections",
+    "s": "none",
+    "why": "尚未對時"
+   },
+   {
+    "id": "w9d8-16",
+    "tag": "The Nickelodeon Curse",
+    "s": "none",
+    "why": "尚未對時"
+   }
+  ]
  },
  "warn": []
 }
