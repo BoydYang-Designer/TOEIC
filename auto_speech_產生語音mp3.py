@@ -2648,9 +2648,27 @@ def run_scan(root: Path, log):
     scan = root / "scan_audio_更新音檔索引.py"
     if not scan.exists():
         log("（找不到 scan_audio_更新音檔索引.py，請自行更新 index.json）")
-        return
-    r = subprocess.run([sys.executable, str(scan)], cwd=str(scan.parent), capture_output=True, text=True, input="\n")
+        return False
+    r = subprocess.run([sys.executable, str(scan)], cwd=str(scan.parent), capture_output=True, text=True, input="\n",
+                       encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
     log((r.stdout or "") + (r.stderr or "") or "scan_audio_更新音檔索引.py 已執行。")
+    return r.returncode == 0
+
+
+def update_lists(root: Path, log):
+    """Daily 的「更新音檔清單」：一次更新 ① 單字與句子（vocab、words 的 index.json）② 文章整篇 mp3（執行 scan_audio）。一份失敗不影響另一份。"""
+    res = []
+    try:
+        write_manifest(root, log)
+        res.append("✓ 單字與句子的清單已更新")
+    except Exception as ex:
+        res.append(f"✗ 單字與句子的清單更新失敗：{ex}")
+    try:
+        ok = run_scan(root, log)
+        res.append("✓ 文章音檔的清單已更新" if ok else "✗ 文章音檔的清單更新失敗，原因見上面的訊息")
+    except Exception as ex:
+        res.append(f"✗ 文章音檔的清單更新失敗：{ex}")
+    log("—— 更新音檔清單 ——\n" + "\n".join(res) + "\n網頁按 Ctrl+F5 重新整理。")
 
 
 # ------------------------------- 視窗模式 -------------------------------
@@ -2958,9 +2976,10 @@ def run_gui(root: Path, spec: Spec):
     ttk.Button(act, text="重新掃描", command=lambda: None if S["running"] else reload_plan()).pack(side="left")
     switch_btn = ttk.Button(act, text="切換題庫", command=go_switch)
     switch_btn.pack(side="left", padx=6)
-    ttk.Button(act, text="執行 scan_audio_更新音檔索引.py", command=lambda: run_scan(root, log)).pack(side="right")
-    if spec.daily:
-        ttk.Button(act, text="重建 vocab/index.json", command=lambda: write_manifest(root, log)).pack(side="right", padx=4)
+    if not spec.daily:
+        ttk.Button(act, text="執行 scan_audio_更新音檔索引.py", command=lambda: run_scan(root, log)).pack(side="right")
+    else:
+        ttk.Button(act, text="更新音檔清單", command=lambda: log("執行中，請等這一輪做完再更新。") if S["running"] else update_lists(root, log)).pack(side="right", padx=4)
         ttk.Button(act, text="清理孤兒音檔", command=lambda: log("執行中，請等這一輪做完再清理。") if S["running"] else clean_orphans(root, lambda m: messagebox.askyesno("清理孤兒音檔", m), log)).pack(side="right", padx=4)
 
     REDO_CHOICES = ["只補缺的檔", "補缺 ＋ 聲音／語速和目前設定不同的檔", "補缺 ＋ 不同的檔 ＋ 沒有紀錄的舊檔"]

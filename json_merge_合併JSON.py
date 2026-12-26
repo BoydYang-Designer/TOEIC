@@ -6011,7 +6011,7 @@ def list_candidates(P, folder, main_path):
 
 
 # ---------- 自動判斷副檔種類：檔名和內容都對得上才算確定 ----------
-SITE_JSON = {'audio_check_cache.json', 'azure-usage.json', 'deep-audio.json', 'kokoro-voices.json', 'site_files.json',
+SITE_JSON = {'audio_check_cache.json', 'audio-renames.json', 'azure-usage.json', 'deep-audio.json', 'kokoro-voices.json', 'site_files.json',
              'trash-index.json', 'vocab_index.json', 'voices-log.json'}   # 網站自己用的檔案，不是副檔
 
 

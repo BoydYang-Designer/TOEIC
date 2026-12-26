@@ -1141,7 +1141,15 @@ function dnToggleAuMark() {
   dnToast(on ? '已標記重錄：' + a.name + '（共 ' + Object.keys(dnAuMarks()).length + ' 個）' : '已取消標記：' + a.name);
   dnBar();
 }
+async function dnAuMarkMove() { // 標記的檔後來被 rename_audio_句子檔名改新.py 改名（或還原）：標記跟著換到現在的檔名
+  const dir = 'audio/daily/vocab/', m = dnAuMarks(), lost = Object.keys(m).filter(k => k.startsWith(dir) && VA.files && !VA.files.has(k.slice(dir.length)));
+  if (!lost.length) return;
+  const x = await fetch('audio-renames.json', { cache: 'no-cache' }); if (!x.ok) return;
+  const to = new Map(); ((await x.json()).batches || []).forEach(b => { (b.items || []).forEach(i => to.set(i.old, i.new)); (b.undone || []).forEach(i => to.set(i.new, i.old)); });
+  lost.forEach(k => { const n = to.get(k.slice(dir.length)); if (n && VA.files.has(n)) { dnAuSet([dir + n], true, m[k]); dnAuSet([k], false); } });
+}
 async function dnAuMarkPrune() { // 拿掉已經重錄完成的標記
+  try { await dnAuMarkMove(); } catch (e) {}
   try {
     const m = dnAuMarks(); if (!Object.keys(m).length) return;
     const log = await dnAuLoadLog(); if (!log) return;
