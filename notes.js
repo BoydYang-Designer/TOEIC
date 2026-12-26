@@ -1100,7 +1100,7 @@ function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
   const now = Date.now();
-  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(PN.isName(t) ? { proper: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); dnSelClear(); dnToast('已加入新單字（不綁週次）'); render();
 }
 function dnAddRelSolo() { // 詳解頁選到變化形（stranded）、原形（strand）已在庫：把「原形」加到本篇詳解延伸（own＝複習用，沿用原本詳解；所在句＝選到的這一句）
@@ -2378,23 +2378,18 @@ function dnBankLangToggle() {
   document.querySelectorAll('[data-bklang]').forEach(b => { b.textContent = n === 'en-US' ? 'EN' : '中'; });
   dnToast(n === 'en-US' ? '搜尋語音：English' : '搜尋語音：中文');
 }
-function dnBankMic(btnEl) { // 再按一次＝停止
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { dnToast('這個瀏覽器不支援語音輸入，可改用手機鍵盤上的麥克風'); return; }
-  if (BK_REC) { try { BK_REC.stop(); } catch (e) {} return; }
+function dnBankMic(btnEl) { // 再按一次＝停止；麥克風用 quizart.js 的 qmStart（和發音練習同一套，避免卡麥）
+  if (BK_REC) { BK_REC.stop(); return; }
+  if (typeof qmStart !== 'function' || !qmSupported()) { dnToast('這個瀏覽器不支援語音輸入，可改用手機鍵盤上的麥克風'); return; }
   const el = document.getElementById('bank-q'); if (!el) return;
-  try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); if (typeof NW_REC !== 'undefined' && NW_REC) NW_REC.stop(); speechSynthesis.cancel(); } catch (e) {}
-  const r = new SR();
-  r.lang = dnBankLang(); r.interimResults = true; r.continuous = false;
-  const rest = () => { BK_REC = null; if (btnEl) { btnEl.textContent = '🎤'; btnEl.classList.remove('animate-pulse', 'text-rose-600'); } };
-  r.onstart = () => { if (btnEl) { btnEl.textContent = '⏹'; btnEl.classList.add('animate-pulse', 'text-rose-600'); } };
-  r.onresult = ev => {
-    const t = String(ev.results[ev.results.length - 1][0].transcript || '').trim().replace(/[.,!?。，！？]+$/, '');
-    el.value = t; dnBankQ(t);
-  };
-  r.onerror = ev => { const m = { 'not-allowed': '麥克風權限被拒絕，請到瀏覽器設定允許', 'service-not-allowed': '麥克風權限被拒絕，請到瀏覽器設定允許', 'no-speech': '沒聽到聲音，再按一次麥克風', 'audio-capture': '找不到麥克風', 'network': '語音辨識需要網路' }[ev.error]; if (m) dnToast(m); };
-  r.onend = rest;
-  BK_REC = r; try { r.start(); } catch (e) { rest(); }
+  const me = { stop: () => { if (BK_REC === me) qmStop(); } };
+  const ok = qmStart((heard, err) => { if (!heard) dnToast(err || '沒聽到聲音，再按一次麥克風'); }, {
+    lang: dnBankLang(), once: true,
+    onText: s => { const t = s.trim().replace(/[.,!?。，！？]+$/, ''); if (!el.isConnected) return; el.value = t; dnBankQ(t); },
+    live: () => { if (btnEl) { btnEl.textContent = '⏹'; btnEl.classList.add('animate-pulse', 'text-rose-600'); } },
+    done: () => { if (BK_REC === me) BK_REC = null; if (btnEl) { btnEl.textContent = '🎤'; btnEl.classList.remove('animate-pulse', 'text-rose-600'); } }
+  });
+  if (ok && QM.st !== 'idle') { BK_REC = me; if (btnEl && !QM.live) btnEl.textContent = '⏳'; } // ⏳＝麥克風準備中，變成 ⏹ 再開始說
 }
 function dnBankQ(v) { DN.bk.q = v; const el = document.getElementById('bank-list'); if (el) el.innerHTML = dnBankList(); } // 只更新清單，輸入框不重繪（才不會每打一個字就失去焦點）
 function dnBankTabSet(t) { DN.bk.tab = t; render(); window.scrollTo({ top: 0 }); }
@@ -2451,7 +2446,7 @@ function wsAddNw() {
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
   const now = Date.now();
-  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(PN.isName(t) ? { proper: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); WS.q = ''; WS_IDX = null; dnToast(`已加入新單字「${t}」（不綁週次）`); render();
 }
 function wsOpen(i) {

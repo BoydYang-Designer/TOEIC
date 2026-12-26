@@ -1014,13 +1014,6 @@ async function prRemove(ids) { // 雲端清單＝標記刪除（其他裝置才�
   prRender();
 }
 async function prDelRec(id) { if (confirm('刪除這筆錄音？刪除後無法在網頁復原。')) await prRemove([id]); }
-async function prDelCurrent() { // 剛錄完的這一次：有存檔就連存檔一起刪
-  const b = PR.blob; if (!b || b._saved === 'busy') return;
-  const id = b._saved === 'ok' ? b._id : '';
-  if (!confirm(id ? '刪除此錄音？存檔也會一起刪除。' : '刪除此錄音？')) return;
-  prMineDrop();
-  if (id) await prRemove([id]); else prRender();
-}
 async function prDlRec(id) {
   const o = prRecAll().find(q => q.id === id); if (!o) return;
   try {
@@ -1112,7 +1105,7 @@ function prOwnPos(src, text) {
 
 function prRender() {
   const ov = document.getElementById('pron-ov'); if (!ov) { if (typeof pwRender === 'function') pwRender(); return; } // 沒開練習視窗時，回放狀態改變要更新「我的錄音」視窗
-  const nv = prNavInfo();
+  const nv = prNavInfo(), mob = prMob(), old = ov.querySelector('.pr-sheet'), top0 = old && ov.dataset.k === PR.key && PR.st !== 'prep' ? old.scrollTop : 0; // 重畫後保留捲動位置，文字才不會跳；開始錄音時回到最上面（看得到要念的句子）
   const rec = PR.st === 'rec', prep = PR.st === 'prep', proc = PR.st === 'proc', r = PR.res, rc = (S.pron || {})[PR.key] || {}, long = prWc(PR.text) > 3;
   const warn = [];
   if (!window.isSecureContext) warn.push('麥克風需要 https 或 localhost；直接雙擊（file://）開啟時無法錄音。');
@@ -1120,13 +1113,18 @@ function prRender() {
   const busy = prep || proc || SK.mineRel || prPlaying() || PR.ex !== ''; // 回放中（含關閉中）不能錄音：和 speak.js 的 skMineBusy 一樣，要先按「停止回放」
   const micCls = rec ? 'bg-rose-600 text-white animate-pulse' : busy ? 'bg-slate-300 dark:bg-slate-700 text-slate-500' : 'bg-indigo-600 hover:bg-indigo-700 text-white';
   const lbl = rec ? (long ? '🔴 錄音中…念完再點一次停止' : '🔴 請念出來…') : prep ? '⏳ 準備麥克風…' : (SK.mineRel || PR.ex === 'settle') ? '⏳ 正在關閉播放音檔…完成後即可錄音' : PR.ex === 'play' ? '🔊 範例播放中…請先按「⏹ 停止」，音檔關閉後才能錄音' : prPlaying() ? '🔊 播放錄音中…請先按「⏹ 停止回放」，音檔關閉後才能錄音' : proc ? '⏳ 辨識中…' : PR.dead ? '⚠ 麥克風被系統卡住了，請看下方說明' : '點麥克風開始（或按 P 鍵）';
+  const lblM = rec ? (long ? '🔴 錄音中…念完再點一次' : '🔴 請念出來…') : prep ? '⏳ 準備麥克風…' : (SK.mineRel || PR.ex === 'settle') ? '⏳ 正在關閉音檔…' : PR.ex === 'play' ? '🔊 範例播放中' : prPlaying() ? '🔊 播放我的錄音' : proc ? '⏳ 辨識中…' : PR.dead ? '⚠ 麥克風卡住，看下方說明' : '點麥克風開始'; // 手機：短句，固定高度
   let res = '';
   if (r) {
     if (r.none) res = '<p class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</p>';
     else if (r.az) res = prAzResH(r);
     else res = prBrResH(r);
   }
-  if (PR.blob) res += `<div class="flex flex-wrap items-center gap-2 mt-3"><button onclick="prPlayMine()" title="鍵盤 O" ${SK.mineRel ? 'disabled' : ''} class="${skCtl} ${SK.mineRel ? 'opacity-50' : ''}">${SK.mineRel ? '⏳ 關閉中…' : prPlaying() && !PR.playId ? '⏹ 停止回放' : '▶ 聽我的錄音'}</button><button onclick="prSaveRec()" ${PR.blob._saved ? 'disabled' : ''} class="${skCtl} ${PR.blob._saved ? 'opacity-50' : ''}">${PR.blob._saved === 'ok' ? '✓ 已存檔' : PR.blob._saved ? '⏳ 存檔中…' : '💾 存檔'}</button><button onclick="prDelCurrent()" ${PR.blob._saved === 'busy' ? 'disabled' : ''} class="${skCtl}">🗑 刪除此錄音</button>${!(PR.res && PR.res.az) && PR.st === 'idle' && PR.ex === '' && navigator.onLine && window.isSecureContext && prAzLeft() > 0 ? `<button onclick="prAzStart(PR.blob)" class="${skCtl}">☁ 用 Azure 評這段</button>` : ''}<span class="text-[0.6875rem] text-slate-400">沒存檔的錄音，關閉視窗就刪除</span></div>`;
+  if (PR.blob) { // 剛錄好的這一次：聽我／Azure 評我／存檔（三顆位置固定，不能按時變灰，不會忽然消失）
+    const pl = prPlaying() && !PR.playId, azd = !!(r && r.az), azOk = !azd && PR.st === 'idle' && PR.ex === '' && !prPlaying() && !SK.mineRel && navigator.onLine && window.isSecureContext && prAzLeft() > 0, sv = PR.blob._saved;
+    const b3 = (fn, on, t, tt) => `<button onclick="${fn}" ${on ? '' : 'disabled'} title="${tt}" class="${skCtl} ${on ? '' : 'opacity-50'}">${t}</button>`;
+    res += `<div class="pr-b3 mt-3">${b3('prPlayMine()', !SK.mineRel && PR.ex === '', SK.mineRel ? '⏳ 關閉中' : pl ? '⏹ 停止' : '▶ 聽我', '聽我的錄音（鍵盤 O）')}${b3('prAzStart(PR.blob)', azOk, azd ? '☁ Azure 已評' : '☁ Azure 評我', '把這段錄音送 Azure 評分')}${b3('prSaveRec()', !sv, sv === 'ok' ? '✓ 已存檔' : sv ? '⏳ 存檔中' : '💾 存檔', '存到「我的錄音」')}</div><p class="mt-1.5 text-[0.6875rem] text-slate-400">沒存檔的錄音，關閉視窗就刪除</p>`;
+  }
   const hot = PR.dead || PR.fail >= 2 || !!PR.err; // 平常是不顯眼的小字；麥克風全靜音、連續沒收到聲音或出錯時變成明顯的橘色提示
   const reset = hot
     ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${PR.dead ? 'iPhone 的麥克風被系統卡住了（錄到的是全靜音），這個狀態在這個頁面裡救不回來。' : PR.fail >= 2 ? '連續 ' + PR.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(PR.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<p>請按「重新載入頁面」；還是不行，請把 App 從多工畫面上滑關掉再開。</p><button onclick="location.reload()" class="${skCtl} mt-2">🔄 重新載入頁面</button></div>`
@@ -1136,24 +1134,37 @@ function prRender() {
     ? `<div class="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 p-3"><div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="skLogCopy()" class="${skCtl}">📋 複製</button><button onclick="skLogClear()" class="${skCtl}">清除</button><button onclick="prDbg()" class="${skCtl}">收起</button></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">常駐麥克風</span><button onclick="prKeepSet(1)" class="${skSeg(prKeepOn())} !py-1">開</button><button onclick="prKeepSet(0)" class="${skSeg(!prKeepOn())} !py-1">關</button><span class="text-slate-400">開＝和語音練習一樣，整頁只開一次麥克風</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">錄音檔</span><button onclick="prRecSet(1)" class="${skSeg(prRecOn())} !py-1">開</button><button onclick="prRecSet(0)" class="${skSeg(!prRecOn())} !py-1">關</button><span class="text-slate-400">關＝只用語音辨識、不開 getUserMedia（沒有回放，對照測試用）</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">評分</span><button onclick="prStrictSet(0)" class="${skSeg(!prStrictOn())} !py-1">寬鬆</button><button onclick="prStrictSet(1)" class="${skSeg(prStrictOn())} !py-1">嚴格</button><span class="text-slate-400">寬鬆＝5 個候選取最高分；嚴格＝只看引擎第 1 候選</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">直接重播</span><button onclick="prReplaySet(1)" class="${skSeg(prReplayOn())} !py-1">開</button><button onclick="prReplaySet(0)" class="${skSeg(!prReplayOn())} !py-1">關</button><span class="text-slate-400">開＝播放中按 Enter 或頁面的 🔊 立刻從頭播；關＝原本做法（按一下停止，關閉完才能再播）</span></div><pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-60 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre></div>`
     : `<div class="mt-3 text-center"><button onclick="prDbg()" class="text-xs text-slate-400 underline underline-offset-2 cursor-pointer">🎙 麥克風測試紀錄</button></div>`;
   ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)prClose()">
-    <div class="w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
+    <div class="pr-sheet w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
       ${PR.back ? `<p class="mb-2"><button onclick="prBackSent()" class="${skCtl} !py-1 text-xs">← 回到原句：${esc(PR.back.text.length > 38 ? PR.back.text.slice(0, 38) + '…' : PR.back.text)}</button></p>` : ''}${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text) || PR.ipa; return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
-      <div class="flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>${PR.refUrl && PR.refKey === PR.key && PR.st === 'idle' && PR.ex === '' && navigator.onLine && window.isSecureContext && prAzLeft() > 0 ? `<button onclick="prRefEval()" class="${skCtl}">☁ 評範例</button>` : ''}
+      <div class="pr-tools flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>${(() => { const has = PR.refUrl && PR.refKey === PR.key && navigator.onLine && window.isSecureContext && prAzLeft() > 0, on = has && PR.st === 'idle' && PR.ex === ''; return on || mob ? `<button onclick="prRefEval()" ${on ? '' : 'disabled'} title="先聽一次範例，才能評範例" class="${skCtl} ${on ? '' : 'opacity-50'}">☁ 評範例</button>` : ''; })()}
         <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
-      <section class="sticky top-0 z-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md px-3 py-2 mb-2"><div class="flex items-center gap-3">
+      <section class="pr-mic-box sticky top-0 z-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md px-3 py-2 mb-2"><div class="flex items-center gap-3">
         <button onclick="prToggle()" ${busy ? 'disabled' : ''} class="h-12 w-12 shrink-0 rounded-full text-xl shadow ${micCls}" aria-label="錄音">${rec ? '⏹' : '🎙'}</button>
-        <div class="min-w-0 flex-1"><p class="text-xs text-slate-500 leading-snug">${lbl}</p>
-          <p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p></div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div></section>
+        <div class="min-w-0 flex-1"><p class="pr-lbl text-xs text-slate-500 leading-snug">${mob ? lblM : lbl}</p>
+          ${mob ? '' : `<p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p>`}</div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div>${mob ? '<p id="pr-heard" class="pr-live" aria-live="off"></p>' : ''}</section>
       <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
       ${prRefH()}
       ${dbg}
       <p class="mt-3 text-[0.6875rem] text-slate-400 text-center">快捷鍵：P＝錄音／停止，O＝聽我的錄音，Enter＝聽範例${prReplayOn() ? '（播放中再按＝從頭播）' : ''}，↑／↓＝上一句／下一句，←＝英文顯示／隱藏，→＝中文顯示／隱藏，Esc＝關閉<br>選取上面的英文字、片語或句子，下方會跳出「＋ 入庫」</p>
     </div></div>`;
+  ov.dataset.k = PR.key;
+  if (top0) ov.querySelector('.pr-sheet').scrollTop = top0;
+  if (mob) prHeardSet();
+}
+const prMob = () => !!(window.matchMedia && matchMedia('(max-width:767px)').matches);
+function prHeardSet() { // 即時文字。手機：固定高度的一行，只放最新的 3～5 個字；字太長放不下就減到 1～3 個。電腦：照原本顯示全部
+  const el = document.getElementById('pr-heard'); if (!el) return;
+  const t = (PR.final + ' ' + PR.interim).trim();
+  if (!el.classList.contains('pr-live')) { el.textContent = t || '…'; return; }
+  const on = PR.st === 'rec' || PR.st === 'proc', W = on && t ? t.split(/\s+/) : [];
+  el.classList.toggle('pr-ph', !W.length);
+  if (!W.length) { el.textContent = on ? '…' : '你念的字會顯示在這裡'; return; }
+  for (let k = Math.min(5, W.length); k >= 1; k--) { el.textContent = W.slice(-k).join(' '); if (el.scrollWidth <= el.clientWidth + 1) break; }
 }
 function prZhToggle() { S.prZh = !S.prZh; save(); prRender(); }
 function prEnToggle() { S.prEn = S.prEn ? 0 : 1; save(); prRender(); } // 手動隱藏英文（含音標），只靠聽來練習；存在 S.prEn
@@ -1216,7 +1227,7 @@ function prSrNew(tk, fresh) { // 每次（含重啟）都建新的辨識物件�
       else itm += ' ' + q[0].transcript;
     }
     PR.interim = itm.trim();
-    const el = document.getElementById('pr-heard'); if (el) el.textContent = (PR.final + ' ' + PR.interim).trim() || '…';
+    prHeardSet();
     if (few && PR.alts.length) prStop(); // 單字／短詞：辨識到一句就自動結束
   };
   r.onerror = e => {
@@ -1523,11 +1534,11 @@ async function prAzStart(file) { // file＝拿剛錄好的聲音重評（不開�
     const sdk = window.SpeechSDK, few = prWc(PR.text) <= 3;
     const { rec, notes, blind } = prAzSetup(sdk, t, file ? sdk.AudioConfig.fromWavFileInput(new File([wav], 'rec.wav', { type: 'audio/wav' })) : sdk.AudioConfig.fromDefaultMicrophoneInput());
     PR_AZ.blind = blind; PR_AZ.notes = notes; PR_AZ.pros = prProsOn(); PR_AZ.rec = rec;
-    rec.recognizing = (s, e) => { if (tk !== PR.tk) return; PR.interim = (e.result && e.result.text) || ''; const el = document.getElementById('pr-heard'); if (el) el.textContent = (PR.final + ' ' + PR.interim).trim() || '…'; };
+    rec.recognizing = (s, e) => { if (tk !== PR.tk) return; PR.interim = (e.result && e.result.text) || ''; prHeardSet(); };
     rec.recognized = (s, e) => {
       if (tk !== PR.tk || !e.result || e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
       PR_AZ.segs.push(e.result); PR.final = (PR.final + ' ' + e.result.text).trim(); PR.interim = '';
-      const el = document.getElementById('pr-heard'); if (el) el.textContent = PR.final;
+      prHeardSet();
       if (few && !file) prAzStop(); // 單字／短詞：辨識到一句就自動結束
     };
     let ended = false;
@@ -1888,7 +1899,7 @@ function prPracText(text) {
 function prAzRowH() { // 視窗下方：瀏覽器辨識／Azure 兩個按鈕（Azure 附本月用量）；Azure 模式下面才有盲測、韻律
   const u = prAzUse(), min = Math.round(u.sec / 6) / 10, cap = PR_AZ.free, on = prAzOn(), out = prAzLeft() <= 0, hot = u.sec >= cap * 60 * 0.9;
   const sw = (label, fn) => `<button onclick="${fn}" class="underline underline-offset-2 cursor-pointer">${label}</button>`;
-  return `<div class="mt-2 flex flex-wrap justify-center items-center gap-2 text-xs"><button onclick="prAzSet(1)" class="${skSeg(on)} !py-1">Azure 本月約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘</button><button onclick="prAzSet(0)" class="${skSeg(!on)} !py-1">瀏覽器辨識</button></div>`
+  return `<div class="pr-eng mt-2 flex flex-wrap justify-center items-center gap-2 text-xs"><button onclick="prAzSet(1)" class="${skSeg(on)} !py-1">Azure 本月約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘</button><button onclick="prAzSet(0)" class="${skSeg(!on)} !py-1">瀏覽器辨識</button></div>`
     + (out ? '<p class="mt-1 text-[0.6875rem] text-center text-amber-600">Azure 免費額度已用完，已自動改用瀏覽器</p>' : '')
     + (on ? `<p class="mt-1 text-[0.6875rem] text-slate-400 text-center">${sw('盲測：' + (prBlindOn() ? '開' : '關'), `prBlindSet(${prBlindOn() ? 0 : 1})`)} · ${sw('韻律：' + (prProsOn() ? '開' : '關'), `prProsSet(${prProsOn() ? 0 : 1})`)}</p>` : '');
 }

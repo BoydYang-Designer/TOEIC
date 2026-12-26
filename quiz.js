@@ -737,16 +737,7 @@ function qzSvNext() {
   const q = QZ.qs[QZ.i], X = QZ.X; if (!q || !X || X.q !== q || !X.res || QM.st !== 'idle') return;
   qzRecord(q, X.res.ok); QZ.res.push({ q, i: -1, ok: X.res.ok, mine: '（口說，' + X.res.pct + '%）' + (X.res.heard || '') }); QZ.picked = -1; qzNext();
 }
-async function qzSvReset() { // 收不到聲音時：把辨識、音訊、常駐麥克風全部放掉，再試開一次
-  try { qmCancel(); } catch (e) {}
-  try { if (typeof skAudioSession === 'function') skAudioSession('auto'); if (typeof skStopAll === 'function') skStopAll(); if (typeof skKeepFree === 'function') skKeepFree(); if (typeof skReleaseAudio === 'function') skReleaseAudio(); } catch (e) {}
-  let msg = '已重置，請再按一次 🎤';
-  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); }
-    catch (e) { msg = e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '已重置，但還是取不到麥克風：請先關掉通話、錄音、語音助理等佔用麥克風的 App。'; }
-  }
-  dnToast(msg); if (QZ.st === 'run') qzRun();
-}
+async function qzSvReset() { const m = await qmFix(); dnToast(m); if (QZ.st === 'run') qzRun(); } // 收不到聲音時重置（做法在 quizart.js 的 qmFix）
 
 /* 單字拼音 */
 function qzRunSp(q, X) {
@@ -780,7 +771,7 @@ function qzRunRp(q, X) {
   return `${q.stem}
     <div class="flex gap-2 mt-3"><button type="button" onclick="qzRpPlay()" ${X.played || rec || proc ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${X.played ? '已播放（只播一次）' : '▶ 播放（只播一次）'}</button></div>
     <div class="flex gap-2 mt-2">${rec ? `<button onclick="qzRpMic()" class="${btn} ${dnPri} flex-1">⏹ 說完了（停止）</button>` : `<button onclick="qzRpMic()" ${can && X.played && !proc ? '' : 'disabled'} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${proc ? '辨識中…' : '🎤 聽完後按這裡跟讀'}</button>`}</div>
-    ${rec ? '<p class="text-sm mt-3 text-slate-500">錄音中…請說出剛剛聽到的句子。</p>' : ''}
+    ${rec ? '<p id="qm-st" class="text-sm mt-3 text-slate-500">⏳ 準備麥克風…</p>' : ''}
     ${!rec && !proc && X.msg ? `<p class="text-sm text-rose-600 dark:text-rose-400 mt-3">${esc(X.msg)}</p>` : ''}
     <div class="flex flex-wrap gap-2 mt-4"><button onclick="qzSkip()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnLine} disabled:opacity-40">🔇 現在不方便說話，跳過</button><button onclick="qzSvReset()" class="${dnSm} ml-auto">🔧 重置麥克風</button></div>
     <p class="text-xs text-slate-400 mt-2">跳過的題不記錄、不計入成績；沒辨識到聲音可以重錄，辨識到就直接判分。</p>`;
@@ -1023,22 +1014,26 @@ function qzSelect(pool, secs, n) {
 
 /* ===== 播放（整篇／單句 mp3；解釋與單字走詳解頁同一套 vplay）===== */
 let QT = 0;
-function qzStopAudio() { QT++; try { if (typeof dnAu !== 'undefined' && dnAu) dnAu.pause(); } catch (e) {} try { if (typeof qmCancel === 'function') qmCancel(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); } catch (e) {} }
+function qzStopAudio() { QT++; try { if (typeof PR !== 'undefined' && PR.ex === 'play') prExFinish(true); } catch (e) {} try { if (typeof dnAu !== 'undefined' && dnAu) dnAu.pause(); } catch (e) {} try { if (typeof qmCancel === 'function') qmCancel(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); } catch (e) {} }
 function qzTts(text) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text)); if (typeof setVoice === 'function') setVoice(u); else u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { dnToast('這個瀏覽器不支援語音朗讀'); } }
+function qzVplay(text, suf, fb) { // iPhone：用 <audio> 播過之後語音辨識會聽不到，所以借用 pron.js「聽範例」的 Web Audio 播法；其他裝置照原本的 vplay
+  try { if (prKeepOn() && S.prGate !== 0) { if (PR.ex !== '') prExAbort(); if (prCanPlay()) { PR.text = fb || text; prExBegin(false); } } } catch (e) {}
+  vplay(QZ.a, text, suf, fb);
+}
 function qzPlayPassage(sp) { // 原文的一句：有 timing 播文章 mp3 的那一段，沒有就機器發音
   if (typeof skPlay === 'function') skPlay(QZ.x, sp.seg, 'qz' + sp.seg.from); else qzTts(sp.fb);
 }
 function qzPlay() { // 聽力題的「▶ 播放」：用詳解頁同一套 mp3（單字、英文解釋、例句、搭配例句），沒有檔案就機器發音
   const q = QZ.qs[QZ.i], sp = q && q.au; if (!sp) return;
   qzStopAudio(); if (sp.kind === 'passage') return qzPlayPassage(sp);
-  if (typeof vplay === 'function') vplay(QZ.a, sp.text, sp.suf, sp.fb); else qzTts(sp.fb || sp.text);
+  if (typeof vplay === 'function') qzVplay(sp.text, sp.suf, sp.fb); else qzTts(sp.fb || sp.text);
 }
 function qzSay(which, q) { // q 省略＝目前這一題（結果頁會指定那一題）
   q = q || QZ.qs[QZ.i]; if (!q) return;
   const sp = which === 's' ? q.stemAu : which === 'f' ? q.sentAu : which === 'n' ? q.ansAu : which === 'a' ? q.au : (q.opts[which] && q.opts[which].au); if (!sp) return;
   qzStopAudio();
   if (sp.kind === 'passage') return qzPlayPassage(sp);
-  if (sp.kind === 'vplay' && typeof vplay === 'function') vplay(QZ.a, sp.text, sp.suf, sp.fb); else qzTts(sp.text);
+  if (sp.kind === 'vplay' && typeof vplay === 'function') qzVplay(sp.text, sp.suf, sp.fb); else qzTts(sp.text);
 }
 const qzSpk = (arg, cls, ri) => `<button type="button" onclick="event.stopPropagation();qzSay(${arg}${ri == null ? '' : ',QZ.res[' + ri + '].q'})" class="${cls || 'text-slate-400 hover:text-indigo-600 text-lg shrink-0'}" aria-label="發音">🔊</button>`;
 

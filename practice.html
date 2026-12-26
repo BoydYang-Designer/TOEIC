@@ -9,6 +9,7 @@
 <script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
 const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
 <script src="tsl.js"></script>
+<script src="propernoun.js?v=20261226b"></script>
 <script src="timing.js"></script>
 <script src="speechmatch.js"></script>
 <script src="cloud-sync.js?v=20261225zb"></script>
@@ -87,7 +88,7 @@ const VA={files:null,v:''},VW={files:null,v:''};
 fetch('audio/daily/vocab/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VA.files=new Set(j.files);VA.v=j.v||''}}).catch(()=>{});
 fetch('audio/daily/words/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VW.files=new Set(j.files);VW.v=j.v||''}}).catch(()=>{});
 let QA=null;
-function stopQ(){try{if(QA){QA.onerror=null;QA.pause();QA=null}speechSynthesis.cancel()}catch(e){}}
+function stopQ(){try{if(QA){QA.onerror=null;QA.pause();QA.removeAttribute('src');QA.load();QA=null}speechSynthesis.cancel()}catch(e){}}
 function playUrl(u,fb){stopQ();const a=QA=new Audio(u);a.onerror=()=>speak(fb);a.play().catch(()=>speak(fb))}
 function playQ(x){const q=x&&x.q;if(!q)return;const f=dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
 function playW(w){const f=dnSlug(w)+'.mp3';if(VW.files&&VW.files.has(f))playUrl('audio/daily/words/'+f+(VW.v?'?v='+VW.v:''),w);else{stopQ();speak(w)}}
@@ -222,18 +223,21 @@ function stopL(){STOP=true;if(SRO){const r=SRO;SRO=null;r.onresult=r.onend=r.one
 function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,fb=document.getElementById('fb'),mic=document.getElementById('mic');
   if(SRO){STOP=true;try{SRO.stop()}catch(e){}return}if(done)return;
   if(!SR){fb.textContent='這個瀏覽器不支援語音辨識（iPhone 用 Safari、Android 用 Chrome）。';return}
-  try{speechSynthesis.cancel()}catch(e){}
-  STOP=false;let acc='',cur='',err='',n=0,alts=[],curAlts=[];
+  const wt=QA||speechSynthesis.speaking?600:0;stopQ(); // 先把例句音檔關掉，隔一下再開麥克風（不然手機容易收不到聲音）
+  STOP=false;let wd=0,acc='',cur='',err='',n=0,alts=[],curAlts=[];
   const fin=()=>{SRO=null;mic.textContent='🎤 開始念';judge(acc,alts)},bad=m=>{SRO=null;mic.textContent='🎤 開始念';fb.textContent=m};
-  const run=()=>{const r=SRO=new SR();cur='';r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
-    r.onresult=e=>{cur=Array.from(e.results).map(z=>z[0].transcript).join(' ');curAlts=Array.from(e.results).filter(z=>z.isFinal).map(z=>Array.from(z).map(a=>a.transcript));fb.textContent='聽到：'+(acc+' '+cur).trim()};
+  const run=()=>{const r=SRO=new SR();let up=false,dn=false;cur='';r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+    r.onstart=()=>{if(!acc&&!cur)fb.textContent='聆聽中…念完整句後，按「念完了」才會評分'};r.onsoundstart=r.onspeechstart=()=>{up=true};
+    r.onresult=e=>{up=true;cur=Array.from(e.results).map(z=>z[0].transcript).join(' ');curAlts=Array.from(e.results).filter(z=>z.isFinal).map(z=>Array.from(z).map(a=>a.transcript));fb.textContent='聽到：'+(acc+' '+cur).trim()};
     r.onerror=e=>{err=e.error};
-    r.onend=()=>{if(SRO!==r)return;acc=(acc+' '+cur).trim();cur='';alts=alts.concat(curAlts);curAlts=[];
+    r.onend=()=>{if(SRO!==r||dn)return;dn=true;acc=(acc+' '+cur).trim();cur='';alts=alts.concat(curAlts);curAlts=[];
       if(err==='not-allowed'||err==='service-not-allowed')return bad('麥克風被擋住了。請在瀏覽器設定允許這個網站使用麥克風。');
       if(STOP||n++>=30)return fin();
       setTimeout(()=>{if(SRO!==r)return;if(STOP)return fin();try{run()}catch(e){bad('語音辨識中斷了，請再按 🎤。')}},250)};
-    try{r.start()}catch(e){bad('語音辨識沒有啟動，請稍等一下再按 🎤。')}};
-  run();mic.textContent='⏹ 念完了';fb.textContent='聆聽中…念完整句後，按「念完了」才會評分'}
+    try{r.start()}catch(e){return bad('語音辨識沒有啟動，請稍等一下再按 🎤。')}
+    setTimeout(()=>{if(SRO!==r||up||dn||STOP||wd>=2)return;wd++;try{r.abort()}catch(e){}setTimeout(()=>{if(SRO===r&&r.onend)r.onend()},1200)},6000)}; // 6 秒都沒收到聲音＝麥克風卡住，自動重開（最多 2 次）
+  mic.textContent='⏹ 念完了';fb.textContent='⏳ 準備麥克風…';
+  if(!wt)run();else{const w=SRO={stop(){},abort(){}};setTimeout(()=>{if(SRO!==w)return;if(STOP)return fin();run()},wt)}}
 function judge(heard,alts){const x=R.q[R.i],fb=document.getElementById('fb');
   if(!skToks(heard).length){fb.textContent='沒有聽到聲音。請靠近麥克風再念一次。';return}
   const b=skScoreHeard([{t:x.q.en}],heard,alts),c=b.c,sc=c.pct,ok=sc>=80; // 評分在 speechmatch.js（同音字、數字、縮寫等放寬規則；同音字清單也在 speechmatch.js）
@@ -276,7 +280,7 @@ document.addEventListener('keydown',e=>{if((tab!=='quiz'&&tab!=='today')||!R||R.
 
 /* ===== 單字搜尋：查題庫（英文單字／變化形／中文），查無且沒拼錯 → 問要不要存入「新單字」（toeicNewWordsV1，與 daily 的新單字頁同一份資料） ===== */
 const NWK='toeicNewWordsV1';
-const nwNormText=t=>{t=String(t||'').trim().replace(/\s+/g,' ');return /^[A-Z][a-z'’-]+$/.test(t)?t.toLowerCase():t};
+const nwNormText=t=>PN.fix(t); // 同 newwords.js（propernoun.js：認得的名字改成正確大小寫）
 const lev=(a,b,max)=>{if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){const v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));c[j]=v;if(v<mn)mn=v}if(mn>max)return max+1;p=c}return p[b.length]};
 let wsTok=0,wsT=0;
 function wsLocalSim(q){const max=q.length<=3?0:q.length<=6?1:2;if(!max)return[];const seen=new Set(),out=[];
@@ -317,7 +321,7 @@ const wsAsk=(w,msg,inTS)=>`<div class="${bd} bg-white dark:bg-slate-900 px-3 py-
 function wsSave(text){const t=nwNormText(text),box=document.getElementById('wsr');if(!t||!/[A-Za-z]/.test(t)||/[\u4e00-\u9fff]/.test(t)||t.length>80)return;
   let L=[];try{L=JSON.parse(localStorage.getItem(NWK)||'[]')}catch(e){}if(!Array.isArray(L))L=[];
   if(L.some(n=>n&&dnKey(n.text||n.word||n.w)===dnKey(t))){box.innerHTML=`<p class="${bd} bg-white dark:bg-slate-900 px-3 py-2">「${esc(t)}」已經在新單字清單裡。</p>`;return}
-  const now=Date.now();L.push({id:'n'+now.toString(36)+Math.random().toString(36).slice(2,6),text:t,type:/\s/.test(t)?'phrase':'word',note:'',created:now,updated:now,t:now,base:ALLIT.map(artId)});
+  const now=Date.now();L.push({id:'n'+now.toString(36)+Math.random().toString(36).slice(2,6),text:t,type:/\s/.test(t)?'phrase':'word',note:'',...(PN.isName(t)?{proper:1}:{}),created:now,updated:now,t:now,base:ALLIT.map(artId)});
   try{localStorage.setItem(NWK,JSON.stringify(L))}catch(e){box.innerHTML=`<p class="text-rose-600 px-3 py-2">存檔失敗（瀏覽器儲存空間不足或被封鎖）。</p>`;return}
   NW.add(norm(t));
   box.innerHTML=`<p class="${bd} bg-emerald-50 dark:bg-emerald-950 border-emerald-400 px-3 py-2 text-emerald-700 dark:text-emerald-300">✔ 已存入新單字：<b>${esc(t)}</b>。之後到 Daily「🛠 維護 → 單字維護區 → 🆕 新單字」可以加備註，並請 AI 補詳解。</p>`}
