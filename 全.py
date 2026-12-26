@@ -115,6 +115,46 @@ def passage_patches():
     return [p for p in pending_files() if re.search(r'_passage', os.path.basename(p), re.I)]
 
 
+def web_labels(items):
+    """網頁上的文章編號：一般 W1D3；專案 P1-1、V1-1…（本、代號、順序讀 projects.js 的 PROJ_VOLS，之後新增的看文章的 book 欄位）。
+    回傳 {(week, day): (排序用, 本, 編號)}。算法和 projects.js 的 projSet 相同。"""
+    vols, listed = [], {}
+    try:
+        with open(os.path.join(BASE, 'projects.js'), encoding='utf-8-sig') as f:
+            src = f.read()
+        for m in re.finditer(r"\{ id: '(\w+)', name: '([^']*)', code: '(\w+)', list: \[(.*?)\] \}", src):
+            vols.append([m.group(1), m.group(2), m.group(3)])
+            for n, k in enumerate(re.findall(r"\[(\d+),", m.group(4)), 1):
+                listed[int(k)] = (m.group(1), n)
+    except OSError:
+        pass
+    proj, used, late = dict(listed), set(listed.values()), []
+    for w in sorted({int(x['week']) for x in items if int(x['day']) >= 8} - set(listed)):
+        b = next((x['book'] for x in sorted(items, key=lambda x: int(x['day'])) if int(x['week']) == w and int(x['day']) >= 8 and isinstance(x.get('book'), dict)), None)
+        if not b or not str(b.get('no') or '').isdigit():
+            late.append(w)
+            continue
+        if b.get('id') not in [v[0] for v in vols]:
+            vols.append([b.get('id'), b.get('name') or '其他', b.get('code') or 'X'])
+        n = int(b['no'])
+        while (b['id'], n) in used:
+            n += 1
+        proj[w] = (b['id'], n)
+        used.add(proj[w])
+    for w in late:
+        n = 1
+        while ('work', n) in used:
+            n += 1
+        proj[w] = ('work', n)
+        used.add(proj[w])
+    order, out = {v[0]: k for k, v in enumerate(vols, 1)}, {}
+    for x in items:
+        w, d = int(x['week']), int(x['day'])
+        v = next((v for v in vols if d >= 8 and v[0] == proj[w][0]), None)
+        out[(w, d)] = ((order[v[0]], proj[w][1], d), v[1], '%s%d-%d' % (v[2], proj[w][1], d - 7)) if v else ((0, w, d), 'Toeic Daily' if w else 'TSL 字庫', did(w, d).upper())
+    return out
+
+
 def load_rows():
     """daily.json 每一篇的狀態（給總覽與文章狀態表用）。"""
     with open(MAIN, encoding='utf-8-sig') as f:
@@ -140,7 +180,10 @@ def load_rows():
                          pending=bool(x.get('review_pending')), edited=str(x.get('edited') or ''),
                          prosody=bool(x.get('prosody')), n_vocab=len(x.get('vocab') or []),
                          n_q=len(x.get('questions') or [])))
-    rows.sort(key=lambda r: (r['w'], r['d']))
+    lab = web_labels(items)
+    for r in rows:
+        r['ord'], r['book'], r['web'] = lab[(r['w'], r['d'])]
+    rows.sort(key=lambda r: r['ord'])   # 照網頁的順序：Toeic Daily → 工作專案本 → 口說練習本 → …
     return rows
 
 
@@ -684,11 +727,11 @@ class Hub(tk.Tk):
         mkbtn(bar, '重新整理', self.show_status, 'plain', pad=(10, 4)).pack(side='left', padx=10)
         self.st_sum = tk.Label(bar, text='', font=F['s'], fg=C['mute'], bg=C['bg'])
         self.st_sum.pack(side='right')
-        cols = ('id', 'tag', 'mp3', 'timing', 'pending', 'edited')
+        cols = ('id', 'web', 'book', 'tag', 'mp3', 'timing', 'pending', 'edited')
         wrap = tk.Frame(fr, bg=C['bg'])
         wrap.pack(fill='both', expand=True, padx=28, pady=(0, 20))
         self.tv = ttk.Treeview(wrap, columns=cols, show='headings', selectmode='browse')
-        for c, t, w in (('id', '編號', 90), ('tag', '標題', 420), ('mp3', 'mp3', 70), ('timing', 'timing', 90),
+        for c, t, w in (('id', '檔案編號', 90), ('web', '網頁編號', 80), ('book', '本', 110), ('tag', '標題', 360), ('mp3', 'mp3', 70), ('timing', 'timing', 90),
                         ('pending', '待檢查', 80), ('edited', '文稿修改日', 110)):
             self.tv.heading(c, text=t)
             self.tv.column(c, width=w, anchor='w' if c == 'tag' else 'center', stretch=(c == 'tag'))
@@ -722,7 +765,7 @@ class Hub(tk.Tk):
             n_bad += 1 if (bad or warn) else 0
             if self.only_bad.get() and not (bad or warn):
                 continue
-            self.tv.insert('', 'end', values=(r['id'].upper(), r['tag'], '✔' if r['mp3'] else '✗ 缺', tmt,
+            self.tv.insert('', 'end', values=(r['id'].upper(), r['web'], r['book'], r['tag'], '✔' if r['mp3'] else '✗ 缺', tmt,
                                               '✎ 待檢查' if r['pending'] else '', r['edited']),
                            tags=('bad',) if not r['mp3'] else ('warn',) if (bad or warn) else ())
         self.st_sum.configure(text='共 %d 篇，其中 %d 篇需要處理（timing 狀態是依句子涵蓋範圍估算，正式結果以「更新索引」為準）' % (len(rows), n_bad))

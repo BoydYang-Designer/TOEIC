@@ -27,7 +27,7 @@
    C 跟讀（QA.mode='c'）
      畫面：一次一句，依「句子紀錄」70/25/5 隨機抽（沒練過／上次沒到 80／到過 80），不照順序。🔊 播 mp3 的那一句（skPlay；最多聽 3 次，念完後可不限次聽原音）
            → 🎤 跟讀一次 → 評分；可重念，按「下一句」時以最後一次結果記錄。可選擇遮住／顯示句子文字（qzPrefV1 的 ctxt）。
-   麥克風：quizart.js 自己的小型辨識器 QM（qmStart／qmStop／qmCancel；continuous＋說完停頓 2.2 秒自動結束），不走 speak.js 的 SK 錄音流程（那套綁死語音練習頁）。
+   麥克風：quizart.js 的辨識器 QM（qmStart／qmStop／qmCancel；做法和 pron.js 發音練習同一套，說完停頓 2.2 秒自動結束；新單字、單字總覽的 🎤 語音輸入也用它），不走 speak.js 的 SK 錄音流程（那套綁死語音練習頁）。
            iPhone 需要常駐麥克風時，用 skKeepGet 取得、skKeepFree 釋放，所以 speak.js 的定時釋放要放行（qaNeedMic）。
    記錄的一回：{ id:'A|w1d1|<ts>', a, n, ok, t, mode:'az'|'sb'|'ss' }。 */
 
@@ -170,7 +170,7 @@ const qaInfoBtn = () => `<button onclick="qzShowInfo()" class="${dnSm} ml-auto">
 const qaDenH = lb => `<div class="flex flex-wrap items-center gap-2 mt-3 text-sm"><span>${lb}</span>${QA_DEN.map(([n], i) => `<button onclick="qaSetDen(${i})" class="${dnSm} ${QA.den === i ? '!bg-indigo-600 !text-white !border-indigo-600' : ''}">${n}</button>`).join('')}${qaInfoBtn()}</div>`;
 function qaSetup() {
   const x = QZ.x; qzReload(); QA.x = x; QA.a = idOf(x);
-  main.innerHTML = qaTabsHead(`W${x.week}·D${x.day} ${x.tag || ''}`) + qaModeBar() + ({ a: qaSetupA, b: qbSetupBody, c: qcSetupBody }[QA.mode] || qaSetupA)(x);
+  main.innerHTML = qaTabsHead(`${wdLab(x, '·')} ${x.tag || ''}`) + qaModeBar() + ({ a: qaSetupA, b: qbSetupBody, c: qcSetupBody }[QA.mode] || qaSetupA)(x);
 }
 function qaSetupA(x) {
   const lex = qaLex(x), rm = qzRecMap(), aid = idOf(x), st = { never: 0, wrong: 0, right: 0 }, seen = new Set();
@@ -225,17 +225,17 @@ function qaRun() {
     }).join('');
     bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${okN}/${n}</p><ul class="space-y-2">${li}</ul></div>`;
   }
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="nv nv-2">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.pi + (P.done ? 1 : 0)) / np * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="${btn} ${dnPri} flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${n} 個空格</span>${P.done ? '' : '<span class="text-xs text-slate-500">點空格 → 點下方球標</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
+    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="nv nv-1 flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${n} 個空格</span>${P.done ? '' : '<span class="text-xs text-slate-500">點空格 → 點下方球標</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
 }
 function qaResultA() {
   const x = QZ.x, n = QA.res.length, ok = QA.res.filter(r => r.ok).length, pc = n ? Math.round(ok / n * 100) : 0, pass = n && ok / n >= QZ_PASS, bad = QA.res.filter(r => !r.ok);
   const li = bad.map(r => { const P = QA.pages[r.p], b = r.b, s = qaSent(P.text, b); return `<li class="rounded-lg border border-rose-300 dark:border-rose-800 p-3 text-sm"><p class="text-slate-600 dark:text-slate-300">${esc(s.pre)}<b class="text-indigo-600 dark:text-indigo-400">${esc(b.surf)}</b>${esc(s.post)}</p><p class="text-xs text-slate-500 mt-1">${r.ball ? `你選：${esc(qaShow(b, r.ball))}　` : '沒填　'}<b>${esc(b.lex.e.text)}</b>${b.lex.e.zh ? ' — ' + esc(b.lex.e.zh) : ''}</p></li>`; }).join('');
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">回設定</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="nv nv-2">回設定</button>`)
     + `<div class="${card} p-5 text-center mb-4"><p class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</p><p class="text-sm text-slate-500 mt-1">${ok} / ${n} 空格答對${pass ? '　✓ 通過' : `　（${Math.round(QZ_PASS * 100)}% 通過）`}</p></div>`
     + (bad.length ? `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">答錯的空格</p><ul class="space-y-2">${li}</ul></div>` : '')
-    + `<div class="flex gap-2"><button onclick="qaAgain()" class="${btn} ${dnPri} flex-1">再測一次</button><button onclick="qaExit()" class="${btn} ${dnLine} flex-1">回設定</button></div>`;
+    + `<div class="flex gap-2"><button onclick="qaAgain()" class="nv nv-1 flex-1">再測一次</button><button onclick="qaExit()" class="nv nv-2 flex-1">回設定</button></div>`;
 }
 function qaResult() { if (QA.mode === 'a') return qaResultA(); return qaResultBC(); }
 function qaRender() {
@@ -298,61 +298,145 @@ function qaSay(i, sent) { // 🔊 單字（詳解的 mp3，沒有就機器發音
   if (typeof vplay === 'function') vplay(QA.a, b.lex.e.text, '', b.lex.e.text); else qzTts(b.surf);
 }
 
-/* ================= 麥克風：B、C 共用的小型語音辨識 =================
-   不走 speak.js 的 SK 錄音流程（那套綁死「語音練習」頁，結束時會重畫那一頁）。這裡只用 SpeechRecognition：
-   continuous＋interim；每次有新結果就重設「說完停頓 2.2 秒自動結束」；開始 9 秒沒聲音、或 45 秒上限也會結束。
-   iPhone 需要常駐麥克風（skKeepOn）時，開始辨識後呼叫 skKeepGet（和 speak.js 同樣的順序：先 start、再要麥克風）。 */
-const QM = { st: 'idle', r: null, final: '', interim: '', alts: [], lastAlts: [], lastHeard: '', err: '', tk: 0, cb: null, t1: null, t2: null, t3: null }; // alts＝每個定稿片段的候選（maxAlternatives＝5）；lastAlts／lastHeard＝剛結束那一次，給 qaScore 用
+/* ================= 麥克風：測驗口說題（B、C、看中文說英文、你說我念）與 🎤 語音輸入（新單字、單字總覽搜尋）共用 =================
+   做法和「發音練習」視窗（pron.js 的 PR）同一套，避免卡麥：
+   ① 開麥克風前先放掉所有播放資源（prRelease），等音檔真的關閉，並和上一次收麥克風隔一小段時間。
+   ② 辨識自己斷線就用「新物件」接回去；6 秒內沒有 soundstart／speechstart／result 就重開辨識（最多 2 次）。
+   ③ iPhone 用常駐麥克風（skKeepGet，整頁重用同一條串流，用完保留 10 分鐘），並量音量：全靜音＝串流死了，直接講清楚。
+   停頓 2.2 秒自動結束；20 秒沒有任何字、或 45 秒上限也會結束。這裡不錄音檔，只做辨識。
+   qmStart(cb, opt)：opt.lang 語言；opt.once＝語音輸入（說完一段就結束）；opt.onText(文字)；opt.live()＝麥克風真的開了；opt.done()＝結束或取消都會呼叫。 */
+const QM = { st: 'idle', r: null, final: '', interim: '', alts: [], lastAlts: [], lastHeard: '', err: '', tk: 0, cb: null, opt: null, t1: null, t2: null, t3: null, wd: null, mt: null, m: null, up: false, live: false, wdN: 0, rsT: [], pk: 0, blk: 0, fail: 0, dead: false }; // alts＝每個定稿片段的候選（maxAlternatives＝5）；lastAlts／lastHeard＝剛結束那一次，給 qaScore 用
+const QM_DEAD = '麥克風被系統卡住了（收到的是全靜音）。請按「🔧 重置麥克風」再試；還是不行，請重新載入頁面。';
 const qmSupported = () => typeof skSR === 'function' && !!skSR();
-function qmTimers() { clearTimeout(QM.t1); clearTimeout(QM.t2); clearTimeout(QM.t3); QM.t1 = QM.t2 = QM.t3 = null; }
-function qmCancel() { QM.tk++; qmTimers(); const r = QM.r; QM.r = null; if (r) { r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) {} } QM.st = 'idle'; QM.cb = null; }
-function qmStart(cb) { // cb(heard, err)；回傳 false＝沒辦法開始
-  const SRc = qmSupported() && skSR();
-  if (!SRc) { dnToast('這個瀏覽器不支援語音辨識（請用 Chrome、Edge 或 iPhone 的 Safari）'); return false; }
+const qmOn = tk => tk === QM.tk && QM.st === 'rec';
+const qmText = () => (QM.final + ' ' + QM.interim).trim();
+function qmTimers() { ['t1', 't2', 't3', 'wd', 'mt'].forEach(k => { clearTimeout(QM[k]); QM[k] = null; }); }
+function qmRelease() { // 收掉辨識、音量計、計時器
+  qmTimers(); const r = QM.r, m = QM.m; QM.r = null; QM.m = null;
+  if (r || m) SK.lastEnd = Date.now();
+  if (r) { r.onresult = r.onend = r.onerror = r.onstart = r.onsoundstart = r.onspeechstart = null; try { r.abort(); } catch (e) {} }
+  if (m) { try { m.stop(); } catch (e) {} }
+}
+function qmDone() { const o = QM.opt; QM.opt = null; if (o && o.done) { try { o.done(); } catch (e) { console.error(e); } } }
+function qmCancel() { QM.tk++; qmRelease(); QM.st = 'idle'; QM.cb = null; qmDone(); }
+function qmLbl() { // 等麥克風真的開了才提示開始說（太早說會漏掉前面的字）
+  if (QM.st !== 'rec') return;
+  const el = document.getElementById('qa-heard'), s = document.getElementById('qm-st');
+  if (el && !qmText()) el.textContent = QM.live ? '🔴 請開始說…' : '⏳ 準備麥克風…';
+  if (s) s.textContent = QM.live ? '🔴 錄音中…請說出剛剛聽到的句子。' : '⏳ 準備麥克風…';
+}
+function qmStart(cb, opt) { // cb(heard, err)；回傳 false＝沒辦法開始
+  if (!qmSupported()) { dnToast('這個瀏覽器不支援語音辨識（請用 Chrome、Edge 或 iPhone 的 Safari）'); return false; }
   qmCancel();
-  try { if (typeof skAudioSession === 'function') skAudioSession('play-and-record'); if (typeof skReleaseAudio === 'function') skReleaseAudio(); } catch (e) {}
-  const tk = QM.tk; QM.st = 'rec'; QM.final = ''; QM.interim = ''; QM.alts = []; QM.err = ''; QM.cb = cb;
-  const r = new SRc(); QM.r = r; r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 5; // 5 個候選：qaScore → skScoreHeard 在「只有一個定稿片段」時各算一次取最高分
+  try { if (PR.ex === 'play') prExFinish(true); if (PR.st !== 'idle') prCancel(); } catch (e) {}
+  let busy = false; try { busy = !!(SK.playing || SK.ctx || (typeof dnAu !== 'undefined' && dnAu) || speechSynthesis.speaking); } catch (e) {}
+  try { skStopAll(); prRelease(); } catch (e) {}
+  const keep = prKeepOn(), wait = Math.max(typeof S.spkWait === 'number' ? S.spkWait : QM.fail ? 700 : SK_MOB ? 350 : 0, keep ? 0 : 400);
+  if (busy) SK.lastEnd = Date.now(); // 剛剛還在播音檔：也要隔一下才開麥克風
+  prKeepTouch(); skAudioSession('play-and-record');
+  const tk = QM.tk;
+  Object.assign(QM, { st: 'rec', final: '', interim: '', alts: [], err: '', cb, opt: opt || null, up: false, live: false, dead: false, wdN: 0, rsT: [], pk: 0, blk: 0 });
+  skLog('QM 準備錄音');
+  const go = n => {
+    if (!qmOn(tk)) return;
+    if ((PR.ex !== '' || SK.mineRel) && n < 30) { setTimeout(() => go(n + 1), 100); return; } // 音檔還在關閉
+    const w = wait - (Date.now() - (SK.lastEnd || 0)); if (w > 0) { setTimeout(() => go(n), w); return; }
+    qmOpen(tk, 0);
+    if (keep && qmOn(tk)) qmMeter(tk); // 順序和發音練習一樣：先開辨識，再要麥克風
+    QM.t1 = setTimeout(() => { if (qmOn(tk) && !qmText()) { QM.err = '沒有聽到聲音。靠近麥克風再試一次。'; qmFinish(tk); } }, 20000);
+    QM.t3 = setTimeout(() => { if (qmOn(tk)) qmStop(); }, 45000);
+  };
+  setTimeout(qmLbl, 0);
+  go(0); // 不用等的時候會同步開始（保留使用者手勢，iPhone 需要）
+  return true;
+}
+function qmOpen(tk, n) { // 每次（含重開）都建新的辨識物件；start 失敗（上一個還沒完全結束）就等一下再試
+  if (!qmOn(tk)) return;
+  const r = new (skSR())(), o = QM.opt || {}; QM.r = r;
+  r.lang = o.lang || 'en-US'; r.continuous = !o.once; r.interimResults = true; r.maxAlternatives = 5;
+  r.onstart = () => { if (r !== QM.r) return; if (!QM.live) { QM.live = true; if (o.live) o.live(); } qmLbl(); };
+  r.onsoundstart = r.onspeechstart = () => { if (r === QM.r) QM.up = true; };
   r.onresult = e => {
-    if (tk !== QM.tk) return;
+    if (r !== QM.r || tk !== QM.tk) return;
+    QM.up = true; QM.rsT = [];
     let fin = '', itm = '';
     for (let k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) { fin += ' ' + e.results[k][0].transcript; QM.alts.push(Array.from(e.results[k]).map(a => a.transcript)); } else itm += ' ' + e.results[k][0].transcript; }
     if (fin.trim()) QM.final = (QM.final + ' ' + fin).trim();
     QM.interim = itm.trim();
-    const el = document.getElementById('qa-heard'); if (el) el.textContent = (QM.final + ' ' + QM.interim).trim() || '…';
-    clearTimeout(QM.t1); clearTimeout(QM.t2); QM.t2 = setTimeout(() => { if (tk === QM.tk) qmStop(); }, 2200);
+    const t = qmText(), el = document.getElementById('qa-heard'); if (el && t) el.textContent = t;
+    if (o.onText && t) o.onText(t);
+    clearTimeout(QM.t2); if (t && QM.st === 'rec') QM.t2 = setTimeout(() => { if (qmOn(tk)) qmStop(); }, 2200);
   };
   r.onerror = e => {
-    if (tk !== QM.tk || e.error === 'no-speech' || e.error === 'aborted') return;
+    skLog('QM ERROR ' + e.error);
+    if (r !== QM.r || e.error === 'no-speech' || e.error === 'aborted') return;
     QM.err = ({ 'not-allowed': '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。', 'service-not-allowed': '此瀏覽器不允許語音辨識服務。', 'audio-capture': '找不到麥克風，或被其他程式佔用。', network: '語音辨識需要網路連線。' })[e.error] || ('語音辨識錯誤（' + e.error + '），請再試一次。');
     qmFinish(tk);
   };
-  r.onend = () => { if (tk === QM.tk) qmFinish(tk); };
-  try { r.start(); } catch (e) { QM.err = '語音辨識沒有啟動成功，請按「🔧 重置麥克風」再試。'; qmFinish(tk); return false; }
-  if (typeof skKeepOn === 'function' && skKeepOn()) skKeepGet().catch(() => {});
-  QM.t1 = setTimeout(() => { if (tk === QM.tk && !QM.final && !QM.interim) { QM.err = '沒有聽到聲音。靠近麥克風再試一次；一直這樣的話按「🔧 重置麥克風」。'; qmFinish(tk); } }, 9000);
-  QM.t3 = setTimeout(() => { if (tk === QM.tk) qmStop(); }, 45000);
-  return true;
+  r.onend = () => {
+    if (r !== QM.r || tk !== QM.tk) return;
+    if (QM.st !== 'rec') { qmFinish(tk); return; }
+    if (QM.interim) { QM.final = qmText(); QM.interim = ''; }
+    if (o.once && QM.final) { qmFinish(tk); return; }
+    const now = Date.now(); QM.rsT = QM.rsT.filter(t => now - t < 8000); QM.rsT.push(now);
+    if (QM.rsT.length > 6) { if (!QM.final) QM.err = '語音辨識一直中斷，請再按一次 🎤。'; qmFinish(tk); return; } // 8 秒內連續斷 6 次以上才放棄
+    skLog('QM 自動重開辨識'); setTimeout(() => { if (r === QM.r) qmOpen(tk, 0); }, 60);
+  };
+  try { r.start(); }
+  catch (e) {
+    skLog('QM start() 失敗 ' + (e && e.name));
+    if (n < 8) { setTimeout(() => { if (r === QM.r) qmOpen(tk, n + 1); }, 250); return; }
+    QM.err = '語音辨識沒有啟動成功，請再按一次 🎤；還是不行請重新載入頁面。'; qmFinish(tk); return;
+  }
+  clearTimeout(QM.wd); if (QM.up) return;
+  QM.wd = setTimeout(() => { // 看門狗：麥克風沒真正收到聲音
+    if (r !== QM.r || !qmOn(tk) || QM.up) return;
+    const k = ++QM.wdN; skLog('QM 看門狗：6 秒內沒有收到聲音（第 ' + k + ' 次）');
+    if (k > 2) { QM.err = '一直沒有聽到聲音。請靠近麥克風再試一次。'; qmFinish(tk); return; }
+    r.onresult = r.onend = r.onerror = r.onstart = r.onsoundstart = r.onspeechstart = null; try { r.abort(); } catch (e) {}
+    setTimeout(() => { if (r === QM.r) qmOpen(tk, 0); }, 300 * k);
+  }, 6000);
 }
-function qmStop() { if (QM.st !== 'rec') return; QM.st = 'proc'; clearTimeout(QM.t1); clearTimeout(QM.t2); clearTimeout(QM.t3); const tk = QM.tk; try { QM.r && QM.r.stop(); } catch (e) {} QM.t3 = setTimeout(() => { if (tk === QM.tk) qmFinish(tk); }, 1500); }
+async function qmMeter(tk) { // iPhone 常駐麥克風＋音量計（真的麥克風連環境雜音都不會是精確的 0）
+  let st; try { st = await skKeepGet(); } catch (e) { skLog('QM 取不到常駐麥克風 ' + (e && e.name)); return; }
+  if (!qmOn(tk) || !skPcmOk()) return;
+  try {
+    const m = new SkPcmRec(st);
+    m.proc.onaudioprocess = e => { const d = e.inputBuffer.getChannelData(0); let p = 0; for (let i = 0; i < d.length; i += 8) { const v = Math.abs(d[i]); if (v > p) p = v; } if (p > QM.pk) QM.pk = p; QM.blk++; }; // 只量音量，不存聲音
+    m.start(); QM.m = m;
+    QM.mt = setTimeout(() => { if (qmOn(tk) && !qmText() && !(QM.blk > 0 && QM.pk > 0.0001)) { skLog('QM 麥克風全靜音 blocks=' + QM.blk); QM.dead = true; QM.err = QM_DEAD; qmFinish(tk); } }, 1800);
+  } catch (e) { skLog('QM 音量計失敗 ' + (e && (e.name || e.message))); }
+}
+function qmStop() {
+  if (QM.st !== 'rec') return;
+  const tk = QM.tk; QM.st = 'proc'; qmTimers();
+  if (!QM.r) { setTimeout(() => qmFinish(tk), 0); return; } // 麥克風還沒開就按停止
+  try { QM.r.stop(); } catch (e) {}
+  QM.t3 = setTimeout(() => { if (tk === QM.tk) qmFinish(tk); }, 1500);
+}
 function qmFinish(tk) {
   if (tk !== QM.tk || QM.st === 'idle') return;
-  const heard = (QM.final + ' ' + QM.interim).trim(), err = QM.err, cb = QM.cb, r = QM.r;
-  qmTimers(); QM.r = null; QM.st = 'idle'; QM.cb = null; QM.tk++;
+  const heard = qmText(), err = QM.err, cb = QM.cb;
+  qmRelease(); QM.st = 'idle'; QM.cb = null; QM.tk++;
+  QM.fail = heard ? 0 : QM.fail + 1; if (heard) QM.dead = false;
+  if (QM.dead) { PR.holdUntil = 0; skKeepFree(); } // 放掉死掉的串流，下次再按會重新取
   QM.lastAlts = QM.alts.slice(); QM.lastHeard = heard; // cb 裡呼叫 qaScore(t, heard) 時用得到（heard 一致才採用）
-  if (r) { r.onresult = r.onend = r.onerror = null; try { r.abort(); } catch (e) {} }
+  qmDone();
   if (typeof cb === 'function') cb(heard, err);
 }
-async function qmReset() { // 🔧 收不到聲音時：把辨識、音訊、常駐麥克風全部放掉，再試開一次麥克風（只重畫本頁，不碰語音練習頁）
-  qmCancel(); QA.rec = null;
-  try { if (typeof skAudioSession === 'function') skAudioSession('auto'); if (typeof skStopAll === 'function') skStopAll(); if (typeof skKeepFree === 'function') skKeepFree(); if (typeof skReleaseAudio === 'function') skReleaseAudio(); } catch (e) {}
-  let msg = '已重置，請再按一次 🎤';
+async function qmFix() { // 🔧 重置：回傳要顯示的訊息。iPhone 上「放掉再重取」反而會變成全靜音，所以常駐麥克風還正常時就留著，只重開辨識與播放
+  qmCancel(); try { if (PR.ex === 'play') prExFinish(true); skStopAll(); prRelease(); } catch (e) {}
+  const keep = prKeepOn(), t = SK.keepSt && SK.keepSt.getAudioTracks()[0], dead = QM.dead; QM.dead = false;
+  if (keep && !dead && t && t.readyState === 'live' && !t.muted) return '已重置，請再按一次 🎤';
+  PR.holdUntil = 0; skKeepFree(); skAudioSession('play-and-record');
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); }
-    catch (e) { msg = e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '已重置，但還是取不到麥克風：請先關掉通話、錄音、語音助理等佔用麥克風的 App。'; }
+    try { if (keep) { await skKeepGet(); prKeepTouch(); } else { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(x => x.stop()); SK.lastEnd = Date.now(); } }
+    catch (e) { return e && e.name === 'NotAllowedError' ? '麥克風權限被拒絕：請點網址列左邊的圖示（🔒 或 ⚙）→「麥克風」→ 允許，然後重新整理頁面。' : '已重置，但還是取不到麥克風：請先關掉通話、錄音、語音助理等佔用麥克風的 App。'; }
   }
-  dnToast(msg); qaRender();
+  return dead ? '已重新取得麥克風，請再按一次 🎤；還是沒聲音請重新載入頁面' : '已重置，請再按一次 🎤';
 }
+async function qmReset() { QA.rec = null; dnToast(await qmFix()); qaRender(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && QM.st !== 'idle') { const tk = QM.tk; if (!qmText()) QM.err = '切到別的畫面，錄音已停止，請再按一次 🎤。'; qmFinish(tk); } });
 
 /* ---------- B、C 共用：句子清單、評分、原音 ---------- */
 const qaSents = x => skBuild(x).map((s, i) => Object.assign({ idx: i, wc: skWc(s.t) }, s)); // 和語音練習頁同一份句子（編號一致，剪裁微調也一樣）
@@ -372,7 +456,7 @@ function qaPlaySeg(s) { // 播這一句的原音（skPlay：有 mp3＋timing 播
   qaRender();
 }
 const qaPlaying = s => typeof SK !== 'undefined' && SK.playing === 'model' && SK.pk === s.idx;
-const qaExitBtn = () => `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`; // 要用函式：btn、dnLine 是 daily.js 的，載入 quizart.js 時還沒有
+const qaExitBtn = () => `<button onclick="qaExit()" class="nv nv-2">離開</button>`; // 要用函式：btn、dnLine 是 daily.js 的，載入 quizart.js 時還沒有
 
 /* ================= B 口說挖空 ================= */
 function qbBuild(x) {
@@ -430,9 +514,9 @@ function qbRun() {
     const li = bs.map(s => { const ok = qbSentOk(s), e = s.blank.lex.e; return `<li class="rounded-lg border p-3 ${ok ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800'}"><div class="flex flex-wrap items-center gap-2 mb-1"><span class="${dnChip}">${qbNo(P, s)}</span><span class="font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}">${ok ? '✓' : '✗'}</span>${s.res ? `<span class="rounded-full px-2 py-0.5 text-xs font-bold ${skPctCls(s.res.pct)}">${s.res.pct}%</span><span class="text-xs">空格字${qbBlankOk(s) ? '念對' : '沒念對'}</span>` : '<span class="text-xs text-slate-500">沒念</span>'}<button type="button" onclick="qbSay(${s.idx},1)" class="ml-auto text-slate-400 hover:text-indigo-600 text-lg" aria-label="聽原音">${qaPlaying(s.seg) ? '⏹' : '🔊'}</button></div><p class="text-sm leading-relaxed mb-1">${s.res ? skWordsH(s.res.words) : esc(s.t)}</p><div class="text-sm space-y-0.5">${qzWhyWord(e)}</div></li>`; }).join('');
     bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${bs.filter(qbSentOk).length}/${bs.length}</p><ul class="space-y-2">${li}</ul></div>`;
   }
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 口說挖空`, qaExitBtn())
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 口說挖空`, qaExitBtn())
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.pi + (P.done ? 1 : 0)) / np * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="${btn} ${dnPri} flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${bs.length} 句要念</span>${P.done ? '' : '<span class="text-xs text-slate-500">點有底色的句子 → 🎤 念整句</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
+    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="nv nv-1 flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${bs.length} 句要念</span>${P.done ? '' : '<span class="text-xs text-slate-500">點有底色的句子 → 🎤 念整句</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
 }
 function qbSel(i) {
   const P = QA.pages[QA.pi]; if (!P || P.done || !P.sents[i] || !P.sents[i].blank) return;
@@ -468,10 +552,10 @@ function qcRun() {
   const x = QZ.x, it = QA.cq[QA.ci], n = QA.cq.length, rec = QM.st === 'rec', proc = QM.st === 'proc', playing = qaPlaying(it.s), left = Math.max(0, 3 - it.plays), show = QA.ctxt || it.res;
   const listen = `<button onclick="qcPlay()" ${rec || proc || (!playing && !it.res && left <= 0) ? 'disabled' : ''} class="${btn} ${dnLine} flex-1 disabled:opacity-40">${playing ? '⏹ 停止' : it.res ? '🔊 聽原音' : `🔊 聽（剩 ${left} 次）`}</button>`;
   const mic = rec ? `<button onclick="qcMic()" class="${btn} ${dnPri} flex-1">⏹ 念完了（停止）</button>` : proc ? `<button disabled class="${btn} ${dnPri} flex-1 opacity-40">辨識中…</button>` : `<button onclick="qcMic()" ${playing ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">🎤 ${it.res ? '重念' : '開始跟讀'}</button>`;
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · 跟讀`, qaExitBtn())
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 跟讀`, qaExitBtn())
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.ci + (it.res ? 1 : 0)) / n * 100)}%"></div></div>
     <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.ci + 1} / ${n} 句</span><button onclick="qcTxt(1)" class="${dnSm}">文字：${QA.ctxt ? '顯示' : '遮住'}</button><button onclick="qmReset()" class="${dnSm} ml-auto">🔧 重置麥克風</button></div>
-    ${it.res ? qzTopBar(listen.replace(' flex-1', '') + `<button onclick="qcNext()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${QA.ci < n - 1 ? '下一句' : '看成績'}</button>`) : ''}
+    ${it.res ? qzTopBar(listen.replace(`${btn} ${dnLine} flex-1 disabled:opacity-40`, 'nv nv-2') + `<button onclick="qcNext()" ${rec || proc ? 'disabled' : ''} class="nv nv-1 flex-1">${QA.ci < n - 1 ? '下一句' : '看成績'}</button>`) : ''}
     <p class="text-lg leading-8 mb-4 whitespace-pre-line ${show ? '' : 'text-slate-400'}">${show ? esc(it.s.t) : '🙈 文字已遮住：先聽，再跟著念'}</p>
     <div class="flex gap-2">${it.res ? '' : listen}${mic}</div>
     ${rec ? '<p id="qa-heard" class="text-sm min-h-[1.5rem] mt-3 text-slate-600 dark:text-slate-300">…</p>' : ''}
@@ -505,8 +589,8 @@ function qaResultBC() {
   const x = QZ.x, n = QA.res.length, ok = QA.res.filter(r => r.ok).length, pc = n ? Math.round(ok / n * 100) : 0, pass = n && ok / n >= QZ_PASS, isB = QA.mode === 'b';
   const avg = n ? Math.round(QA.res.reduce((a, r) => a + r.pct, 0) / n) : 0, bad = QA.res.filter(r => !r.ok);
   const li = bad.map(r => { const w = r.res && r.res.words; return `<li class="rounded-lg border border-rose-300 dark:border-rose-800 p-3 text-sm"><div class="flex items-center gap-2 mb-1"><span class="rounded-full px-2 py-0.5 text-xs font-bold ${skPctCls(r.pct)}">${r.pct}%</span>${isB ? `<span class="text-xs text-slate-500">空格：<b>${esc(r.s.blank.surf)}</b>${r.res ? (qbBlankOk(r.s) ? '（念對）' : '（沒念對）') : '（沒念）'}</span>` : ''}</div><p class="leading-relaxed">${w ? skWordsH(w) : esc(r.s.t)}</p></li>`; }).join('');
-  main.innerHTML = qzHead(`W${x.week}·D${x.day} ${x.tag || ''} · ${isB ? '口說挖空' : '跟讀'}`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">回設定</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · ${isB ? '口說挖空' : '跟讀'}`, `<button onclick="qaExit()" class="nv nv-2">回設定</button>`)
     + `<div class="${card} p-5 text-center mb-4"><p class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</p><p class="text-sm text-slate-500 mt-1">${ok} / ${n} ${isB ? '個空格題答對' : '句達標'}${pass ? '　✓ 通過' : `　（${Math.round(QZ_PASS * 100)}% 通過）`}</p><p class="text-xs text-slate-500 mt-1">平均相符率 ${avg}%（單句 ≥ ${qaPassS()}% 算達標）</p></div>`
     + (bad.length ? `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">${isB ? '沒過的空格題' : '還要再練的句子'}</p><ul class="space-y-2">${li}</ul></div>` : '')
-    + `<div class="flex gap-2"><button onclick="qaAgain()" class="${btn} ${dnPri} flex-1">再測一次</button><button onclick="qaExit()" class="${btn} ${dnLine} flex-1">回設定</button></div>`;
+    + `<div class="flex gap-2"><button onclick="qaAgain()" class="nv nv-1 flex-1">再測一次</button><button onclick="qaExit()" class="nv nv-2 flex-1">回設定</button></div>`;
 }

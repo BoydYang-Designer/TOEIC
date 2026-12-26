@@ -7,6 +7,7 @@
      { id:'n…', text, type:'word|phrase', note, created, updated, t, base:[建立當下已有的文章 id], noauto?, own?, proper? }
      proper＝1：專有名詞（地名、人名、公司名）。新增時勾「🌏 專有名詞」→ 保留大小寫（不會把 Tokyo 轉成 tokyo）；被文章採用後入庫項目也帶 proper:1，
      提示詞（notes.js dnPrompt）改用專有名詞模板，AI 寫回的詳解多 proper:true＋pk（json_merge_合併JSON.py 驗證）
+     mv＝'w1d1'：從那一篇的「🔗 詳解延伸」移過來的（daily.js 的 exrMove）。原本的詳解與練習紀錄都還在，但不因為「已有詳解」就算已採用：維持「待採用」，等之後的新文章（不在 base 裡的）用到
      own＝1：想讓這個字獨立產生詳解，不要當成「收在別的字的屈折變化／衍生字裡」。它維持「待採用」，等新文章採用後才入庫（掛在那篇新文章底下）
    寫回主檔（daily.json）的欄位：extra_vocab 每筆可加 nw_done:[{ id, result:'added|covered|unclear', fix? }]
      → 由「入庫彙整」產生的 AI 提示詞要求 AI 回傳；網頁看到 nw_done 含該 id，就把這個新單字標為「已更新、可移除」。
@@ -77,7 +78,7 @@ function nwRe(text, proper) {
 function nwFindArt(n) { // 這個新單字被哪一篇文章採用：核心單字／詳解（一律算）、文稿裡出現（只算建立之後才有的文章）
   const k = dnKey(n.text), base = new Set(n.base || []);
   for (const a of dnArts()) {
-    if (isLib(a)) continue; // 字庫（通用詳解）不算被文章採用
+    if (isLib(a) || (n.mv && base.has(idOf(a)))) continue; // 字庫（通用詳解）不算被文章採用；從詳解延伸移過來的（mv）只看之後的新文章
     if ((a.vocab || []).some(v => dnKey(v.word) === k)) return { x: a, via: 'vocab' };
     if (dnFindExtra(a, n.text)) return { x: a, via: 'extra' };
   }
@@ -94,15 +95,15 @@ function nwCovered(text, noLib) { // 這個拼法已收在別的字詳解的屈�
   return null;
 }
 function nwBanked(n) { // 已在庫（掛在文章底下）：入庫清單／核心單字／詳解，或收在別的字的屈折變化。字庫（TSL 字庫＝通用詳解）不算：沒有文章採用，新單字仍留在「待採用」
-  const lid = nwLibId(), k = dnKey(n.text);
+  const lid = nwLibId(), k = dnKey(n.text), old = n.mv ? new Set(n.base || []) : null;
   const mk = dnMarks().find(q => q.qid !== lid && dnKey(q.text) === k); if (mk) return { where: 'mark', qid: mk.qid };
   for (const a of dnArts()) {
-    if (isLib(a)) continue;
+    if (isLib(a) || (old && old.has(idOf(a)))) continue;
     if (dnFindExtra(a, n.text)) return { where: 'extra', qid: idOf(a) };
     if ((a.vocab || []).some(v => dnKey(v.word) === k)) return { where: 'vocab', qid: idOf(a) };
   }
   const m = dnMarks().find(q => q.nw === n.id && q.qid !== lid); if (m) return { where: 'mark', qid: m.qid };
-  const c = n.own ? null : nwCovered(n.text, true); if (c) return { where: 'forms', qid: idOf(c.a), lemma: c.e.text };
+  const c = n.own || n.mv ? null : nwCovered(n.text, true); if (c) return { where: 'forms', qid: idOf(c.a), lemma: c.e.text };
   return null;
 }
 const nwDoneRec = n => { for (const a of dnArts()) for (const e of dnExtraOf(a)) { const o = dnArr(e.nw_done).find(q => q && q.id === n.id); if (o) return { a, e, o }; } return null; };
@@ -118,12 +119,13 @@ function nwEntry(n) { // 這個新單字對應的詳解：{ a: 詳解所在文�
 function nwStatus(n) {
   const ent = nwEntry(n), art = nwFindArt(n), bk = nwBanked(n), rec = nwDoneRec(n), note = nwHasNote(n), lm = nwLibMark(n);
   const libEnt = !!(ent && isLib(ent.a)); // 詳解在「TSL 字庫」＝通用詳解（沒有文章）
-  const adopted = !!(art || bk || (ent && !libEnt)); // 只有字庫的通用詳解／入庫，不算被文章採用：維持「待採用」，之後新文章還是會優先帶入
+  const mvEnt = !!(n.mv && ent && [ent.e.text || ent.e.word, ent.e.lemma].some(t => t && dnKey(t) === dnKey(n.text))); // 從詳解延伸移過來、已經有自己的詳解 → 不用再請 AI 寫
+  const adopted = !!(art || bk || (ent && !libEnt && !n.mv)); // 只有字庫的通用詳解／入庫，不算被文章採用：維持「待採用」，之後新文章還是會優先帶入
   let st, supp = false;
   if (!adopted) { st = 'pending'; supp = !!(note && libEnt && !rec); } // supp：通用詳解已有、但備註還沒被 AI 處理 → 也列進「待補充詳解」
   else if (note) st = ent ? (rec ? 'updated' : 'supplement') : 'waitdetail';
   else st = 'removable';
-  return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt ? 'done' : (lm ? 'wait' : ''), tsl: n.proper ? null : nwTslHit(n.text) };
+  return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt || mvEnt ? 'done' : (lm ? 'wait' : ''), tsl: n.proper ? null : nwTslHit(n.text) };
 }
 const nwIsDone = n => !!nwDoneRec(n);
 
@@ -135,7 +137,7 @@ const nwIsDone = n => !!nwDoneRec(n);
 /* 每批數量跟「每批最多 N 個字」設定走（dnCopyMax，預設 8）。這裡只「偷看」下一次按會複製第幾批（不會推進批次），給按鈕顯示用；
    sig 必須和 nwLibCopy 裡 dnBatchPick 的一致。 */
 function nwLibBatchInfo() {
-  const list = nwLibEligible(), total = list.length, N = dnCopyMax();
+  const list = nwLibEligible(), total = list.length, N = dnNewMax();
   if (!N || total <= N) return { nb: 1, i: 0, n: total, total };
   const nb = Math.ceil(total / N), st = DN.cb['nwlib'], i = st && st.sig === list.map(n => n.id).join(',') ? st.i % nb : 0;
   return { nb, i, n: Math.min(N, total - i * N), total };
@@ -179,7 +181,7 @@ function nwLibCopy(ids) { // ids：單一 id 字串，或 id 陣列；省略＝�
   if (!nwLibOn()) { dnToast('daily.json 裡沒有「TSL 字庫」項目（library:true），無法產生通用詳解'); return; }
   let ns = ids ? [].concat(ids).map(id => nwList().find(q => q.id === id)).filter(Boolean) : nwLibEligible();
   if (!ns.length) { dnToast('沒有需要通用詳解的新單字'); return; }
-  const bt = dnBatchPick('nwlib', ns.map(n => n.id).join(','), ns.length); ns = ns.slice(bt.lo, bt.hi); // 連按會依序換第 1、2、3… 批
+  const bt = dnBatchPick('nwlib', ns.map(n => n.id).join(','), ns.length, dnNewMax()); ns = ns.slice(bt.lo, bt.hi); // 連按會依序換第 1、2、3… 批
   const keys = new Set();
   ns.forEach(n => {
     const m = nwLibMark(n) || dnLibMark(LIB, n.text);
@@ -277,7 +279,7 @@ function nwPoolKeys() { return new Set(nwPending().map(o => tslNz(o.n.text))); }
 function nwGenLines() {
   const ps = nwPending(); if (!ps.length) return [];
   const L = ['【我的新單字（優先採用）】', `・以下是使用者自己遇到、想學的新單字／片語（${ps.length} 個，依加入順序）。原則上請用 2–5 個自然地寫進本篇 passage（不是硬性規定，可依文章情境增加或減少），優先順序高於下方的 TSL 候選單字，目標是與 TSL 候選字大約各占一半：`];
-  ps.forEach(({ n, s }, i) => L.push(`  ${i + 1}. ${n.text}（${n.type === 'phrase' ? '片語' : '單字'}｜${s.tsl ? 'TSL 核心單字 #' + s.tsl.r : '非 TSL 核心單字'}${s.lib === 'done' ? '｜已有通用詳解（字庫）' : ''}）` + (nwHasNote(n) ? `｜備註：${String(n.note).trim().replace(/\s+/g, ' ')}` : '') + (n.own ? '｜獨立詳解：請當成獨立項目，lemma 用它自己，不併進其他字' : '')
+  ps.forEach(({ n, s }, i) => L.push(`  ${i + 1}. ${n.text}（${n.type === 'phrase' ? '片語' : '單字'}｜${s.tsl ? 'TSL 核心單字 #' + s.tsl.r : '非 TSL 核心單字'}${s.lib === 'done' ? (n.mv ? '｜已有詳解' : '｜已有通用詳解（字庫）') : ''}）` + (nwHasNote(n) ? `｜備註：${String(n.note).trim().replace(/\s+/g, ' ')}` : '') + (n.own ? '｜獨立詳解：請當成獨立項目，lemma 用它自己，不併進其他字' : '')
     + (n.proper ? '｜專有名詞（地名／人名／公司名）：passage 裡必須保留原本的大小寫與拼法，不要改成小寫、不要加變化形、不要放進 vocab' : '')));
   L.push('・情境真的放不進本篇主題的字可以跳過，不要硬塞（沒用到的會留給之後的文章）；單字可用原形或自然的屈折變化，片語要照原樣出現在 passage 裡。',
     '・標「TSL 核心單字」的字：除了寫進 passage，也要放進 vocab（算在 vocab 總數 3–6 個之內，並優先於 TSL 候選單字）。',
@@ -305,27 +307,22 @@ function nwLangToggle() {
 }
 const nwNoteMic = (id, cls) => `<div class="flex flex-col gap-1.5 shrink-0"><button onclick="nwMic('${id}',nwLang(),this)" class="${cls}" aria-label="語音輸入">🎤</button><button onclick="nwLangToggle()" data-nwlang class="${cls} !text-xs !font-semibold" aria-label="切換語音語言（中／EN）">${nwLangLbl()}</button></div>`;
 const nwCleanWord = t => String(t || '').toLowerCase().replace(/[.,!?;:"“”()]+/g, ' ').replace(/\s+/g, ' ').trim();
-function nwMic(id, lang, btnEl) { // 再按一次＝停止
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { dnToast('這個瀏覽器不支援語音輸入，可改用手機鍵盤上的麥克風'); return; }
-  if (NW_REC) { try { NW_REC.stop(); } catch (e) {} return; }
+function nwMic(id, lang, btnEl) { // 再按一次＝停止；麥克風用 quizart.js 的 qmStart（和發音練習同一套，避免卡麥）
+  if (NW_REC) { NW_REC.stop(); return; }
+  if (typeof qmStart !== 'function' || !qmSupported()) { dnToast('這個瀏覽器不支援語音輸入，可改用手機鍵盤上的麥克風'); return; }
   const el = document.getElementById(id); if (!el) return;
-  try { if (typeof spStop === 'function') spStop(); if (typeof skStopAll === 'function') skStopAll(); speechSynthesis.cancel(); } catch (e) {}
-  const isW = el.tagName === 'INPUT', keep = isW ? '' : el.value, r = new SR(), alt = document.getElementById('nw-alt');
-  r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
-  const rest = () => { NW_REC = null; if (btnEl) { btnEl.textContent = '🎤'; btnEl.classList.remove('animate-pulse', 'text-rose-600'); } };
-  r.onstart = () => { if (btnEl) { btnEl.textContent = '⏹'; btnEl.classList.add('animate-pulse', 'text-rose-600'); } if (alt && isW) alt.innerHTML = ''; };
-  r.onresult = ev => {
-    const res = ev.results[ev.results.length - 1], t = String(res[0].transcript || '');
-    if (isW) {
-      el.value = nwCleanWord(t);
-      if (res.isFinal && alt && el.id === 'nw-w') { const seen = new Set([el.value]), opts = []; for (let i = 1; i < res.length; i++) { const c = nwCleanWord(res[i].transcript); if (c && !seen.has(c)) { seen.add(c); opts.push(c); } } alt.innerHTML = opts.length ? `<span class="text-xs text-slate-500 self-center">其他可能：</span>` + opts.map(c => `<button onclick="nwPickAlt(this.dataset.w)" data-w="${esc(c)}" class="${dnSm}">${esc(c)}</button>`).join('') : ''; }
-    } else el.value = (keep ? keep.replace(/\s+$/, '') + ' ' : '') + t.trim();
-    nwDraftSync(); nwHint();
-  };
-  r.onerror = ev => { const m = { 'not-allowed': '麥克風權限被拒絕，請到瀏覽器設定允許', 'service-not-allowed': '麥克風權限被拒絕，請到瀏覽器設定允許', 'no-speech': '沒聽到聲音，再按一次麥克風', 'audio-capture': '找不到麥克風', 'network': '語音辨識需要網路' }[ev.error]; if (m) dnToast(m); };
-  r.onend = rest;
-  NW_REC = r; try { r.start(); } catch (e) { rest(); }
+  const isW = el.tagName === 'INPUT', keep = isW ? '' : el.value, alt = document.getElementById('nw-alt');
+  const me = { stop: () => { if (NW_REC === me) qmStop(); } };
+  const set = t => { if (!el.isConnected) return; if (isW) NW_HEARD = String(t || '').replace(/[.,!?;:"“”()]+/g, ' ').replace(/\s+/g, ' ').trim(); el.value = isW ? PN.fix(nwCleanWord(t)) : (keep ? keep.replace(/\s+$/, '') + ' ' : '') + t.trim(); nwDraftSync(); nwHint(); };
+  const ok = qmStart((heard, err) => {
+    if (!heard) { dnToast(err || '沒聽到聲音，再按一次麥克風'); return; }
+    if (isW && alt && el.id === 'nw-w' && el.isConnected) { const seen = new Set([el.value]), opts = []; (QM.lastAlts.length === 1 ? QM.lastAlts[0].slice(1) : []).forEach(s => { const c = nwCleanWord(s); if (c && !seen.has(c)) { seen.add(c); opts.push(c); } }); alt.innerHTML = opts.length ? `<span class="text-xs text-slate-500 self-center">其他可能：</span>` + opts.map(c => `<button onclick="nwPickAlt(this.dataset.w)" data-w="${esc(c)}" class="${dnSm}">${esc(c)}</button>`).join('') : ''; }
+  }, {
+    lang, once: true, onText: set,
+    live: () => { if (btnEl) { btnEl.textContent = '⏹'; btnEl.classList.add('animate-pulse', 'text-rose-600'); } if (alt && isW) alt.innerHTML = ''; },
+    done: () => { if (NW_REC === me) NW_REC = null; if (btnEl) { btnEl.textContent = '🎤'; btnEl.classList.remove('animate-pulse', 'text-rose-600'); } }
+  });
+  if (ok && QM.st !== 'idle') { NW_REC = me; if (btnEl && !QM.live) btnEl.textContent = '⏳'; } // ⏳＝麥克風準備中，變成 ⏹ 再開始說
 }
 function nwPickAlt(w) { const el = document.getElementById('nw-w'); if (!el) return; el.value = w; const a = document.getElementById('nw-alt'); if (a) a.innerHTML = ''; nwDraftSync(); nwHint(); }
 
@@ -354,14 +351,18 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) nwSw
 
 /* ---------- 新增／編輯／移除 ---------- */
 DN.nwDraft = DN.nwDraft || { w: '', n: '', p: 0 }; DN.nwTab = DN.nwTab || 'all';
-function nwDraftSync() { const w = document.getElementById('nw-w'), n = document.getElementById('nw-n'), p = document.getElementById('nw-p'); if (w) DN.nwDraft.w = w.value; if (n) DN.nwDraft.n = n.value; if (p) DN.nwDraft.p = p.checked ? 1 : 0; }
+function nwDraftSync() { const w = document.getElementById('nw-w'), n = document.getElementById('nw-n'), p = document.getElementById('nw-p'); if (w) { if (nwCleanText(w.value).toLowerCase() !== nwCleanText(DN.nwDraft.w).toLowerCase()) { DN.nwDraft.x = null; DN.nwDraft.pu = 0; } DN.nwDraft.w = w.value; } // 換了字：上一個字的選擇作廢
+  if (n) DN.nwDraft.n = n.value; if (p) DN.nwDraft.p = p.checked ? 1 : 0; }
 const nwCleanText = t => String(t || '').trim().replace(/\s+/g, ' '); // 專有名詞（地名、人名、公司名）：只整理空白，保留大小寫（nwNormText 會把首字大寫的單字轉小寫，Tokyo 會變 tokyo）
-const nwNormText = t => { t = String(t || '').trim().replace(/\s+/g, ' '); return /^[A-Z][a-z'’-]+$/.test(t) ? t.toLowerCase() : t; };
+const nwNormText = t => PN.fix(t); // 認得的名字、月份、國籍改成正確大小寫（tokyo → Tokyo）；其他首字大寫的單字轉小寫（propernoun.js）
+let NW_HEARD = ''; // 🎤 最後聽到的原文（保留大小寫），用來問「這是名字嗎？」
+function nwPick(b) { const D = DN.nwDraft; nwDraftSync(); D.x = { k: nwCleanText(D.w).toLowerCase(), t: b.dataset.t, p: +b.dataset.p }; D.pu = 0; nwHint(); }
+function nwPnTouch() { const D = DN.nwDraft; D.pu = 1; D.x = null; nwDraftSync(); nwHint(); }
 function nwHint() {
   const el = document.getElementById('nw-w'), h = document.getElementById('nw-hint'); if (!el || !h) return;
-  const pc = document.getElementById('nw-p'), isP = !!(pc && pc.checked), t = isP ? nwCleanText(el.value) : nwNormText(el.value); if (!t || !/[A-Za-z]/.test(t)) { h.innerHTML = ''; return; }
+  const pc = document.getElementById('nw-p'), D = DN.nwDraft, R = PN.resolve(D), isP = !!R.p, t = R.t; if (pc) pc.checked = isP; D.p = R.p; if (!t || !/[A-Za-z]/.test(t)) { h.innerHTML = ''; return; }
   const row = (c, s) => `<span class="block ${c}">${s}</span>`, out = [], tsl = isP ? null : nwTslHit(t);
-  if (!isP && /^[A-Z][a-z'’-]+$/.test(String(el.value).trim())) out.push(row('text-sky-600 dark:text-sky-400', 'ℹ 首字大寫的單字會自動轉成小寫；如果是地名、人名或公司名，請勾下面的「專有名詞」。'));
+  const Q = PN.ask(D, NW_HEARD); if (Q) out.push(row('text-sky-700 dark:text-sky-300 mb-1', '🌏 ' + esc(Q.msg) + Q.btns.map(b => ` <button type="button" onclick="nwPick(this)" data-t="${esc(b.t)}" data-p="${b.p}" class="${dnSm} ml-1">${esc(b.label)}</button>`).join('')));
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) out.push(row('text-amber-600 dark:text-amber-400', '⚠ 這個字已經在新單字清單裡（有不同的備註才能再加一筆）'));
   const bk = dnBanked(t), cv = nwCovered(t);
   if (bk) out.push(row('text-emerald-600 dark:text-emerald-400', `✔ 已是入庫單字：${bk.where === 'vocab' ? '文章核心單字' : bk.where === 'extra' ? '已有詳解' : '在入庫清單'}（${esc(dnArtLabel(bk.qid))}）。仍可加入，備註會用來請 AI 補充詳解。`));
@@ -370,7 +371,7 @@ function nwHint() {
   h.innerHTML = out.join('');
 }
 function nwAdd() {
-  nwDraftSync(); const isP = !!DN.nwDraft.p, t = isP ? nwCleanText(DN.nwDraft.w) : nwNormText(DN.nwDraft.w), note = String(DN.nwDraft.n || '').trim();
+  nwDraftSync(); const R = PN.resolve(DN.nwDraft), isP = !!R.p, t = R.t, note = String(DN.nwDraft.n || '').trim();
   if (!t) { dnToast('請先輸入單字'); return; }
   if (!/[A-Za-z]/.test(t) || /[\u4e00-\u9fff]/.test(t)) { dnToast('請輸入英文單字或片語'); return; }
   if (!note && dnBanked(t) && dnAskStudy(t)) return; // 已在庫、又沒有備註要補：問要不要進去學習（有備註就照舊加入，備註會用來請 AI 補詳解）
@@ -381,7 +382,7 @@ function nwAdd() {
   nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note, ...(isP ? { proper: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); DN.nwDraft = { w: '', n: '', p: 0 };
   const s = nwStatus(nwList()[nwList().length - 1]);
-  dnToast(s.st === 'pending' ? '已加入新單字' : '已加入（這個字已在庫' + (nwHasNote(nwList()[nwList().length - 1]) ? '，備註會用來補充詳解）' : '）'));
+  dnToast(s.st === 'pending' ? `已加入新單字：${t}${isP ? '（🌏 專有名詞）' : ''}` : '已加入（這個字已在庫' + (nwHasNote(nwList()[nwList().length - 1]) ? '，備註會用來補充詳解）' : '）'));
   render();
 }
 function nwDel(id) {
@@ -406,11 +407,11 @@ function nwEdit(id) {
 }
 function nwEditSave() {
   const n = nwList().find(q => q.id === DN.nwEd); if (!n) return dnClose();
-  const ep = !!(document.getElementById('nw-ep') || {}).checked, rawW = (document.getElementById('nw-ew') || {}).value, t = ep ? nwCleanText(rawW) : nwNormText(rawW), note = String((document.getElementById('nw-en') || {}).value || '').trim();
+  const ep = !!(document.getElementById('nw-ep') || {}).checked, rawW = (document.getElementById('nw-ew') || {}).value, raw0 = nwCleanText(rawW), t = raw0 === n.text || /[A-Z]/.test(raw0) ? raw0 : PN.resolve({ w: raw0, pu: ep ? 1 : 0, p: ep ? 1 : 0 }).t, note = String((document.getElementById('nw-en') || {}).value || '').trim();
   if (!t || !/[A-Za-z]/.test(t) || /[\u4e00-\u9fff]/.test(t)) { dnToast('請輸入英文單字或片語'); return; }
   if (note !== String(n.note || '').trim()) { const old = n.id; n.id = dnId('n'); dnMarks().forEach(m => { if (m.nw === old) m.nw = n.id; }); save(); } // 備註改了 → 換新 id，舊的「已更新」紀錄就不再算數
   if (nwLibOn() && dnKey(t) !== dnKey(n.text)) { const lid = idOf(LIB), idn = n.id; dnMarks().forEach(m => { if (m.qid === lid && [].concat(m.nw || []).includes(idn)) m.text = t; }); save(); } // 字庫的入庫項目跟著改
-  n.text = t; n.type = /\s/.test(t) ? 'phrase' : 'word'; n.note = note; if (ep) n.proper = 1; else delete n.proper; nwTouch(n); nwSave(); dnClose(); render();
+  const n0 = n.text; n.text = t; n.type = /\s/.test(t) ? 'phrase' : 'word'; n.note = note; if (ep || (t !== n0 && !/[A-Z]/.test(raw0) && PN.isName(t))) n.proper = 1; else delete n.proper; nwTouch(n); nwSave(); dnClose(); render();
 }
 function nwTab(t) { DN.nwTab = t; nwRefresh(); }
 
@@ -436,7 +437,7 @@ function nwCounts() {
   nwList().forEach(n => { const o = nwStatus(n), s = o.st; c.all++; if (nwSoloOpen(n)) c.own++; if (s === 'pending') c.pending++; else if (s !== 'waitdetail' && s !== 'supplement') c.rem++; if (nwNeedDetail(o)) c.todo++; });
   return c;
 }
-const nwMobBtn = () => `<button onclick="dnNav('nw')" class="${btn} ${dnLine} !py-1.5" aria-label="新單字">🆕</button>`;
+const nwMobBtn = () => `<button onclick="dnNav('nw')" class="nv nv-2" aria-label="新單字">🆕</button>`;
 function nwWhere(s) {
   if (s.art) return `${s.art.via === 'vocab' ? '文章核心單字' : s.art.via === 'extra' ? '已有詳解' : '文稿裡用到'}：<button onclick="dnGoArt('${idOf(s.art.x)}')" class="underline cursor-pointer">${esc(dnArtLabel(idOf(s.art.x)))}</button>`;
   if (s.bk) return s.bk.where === 'forms' ? `收在「${esc(s.bk.lemma)}」詳解的屈折變化／衍生字` : `在庫：<button onclick="dnGoArt('${s.bk.qid}')" class="underline cursor-pointer">${esc(dnArtLabel(s.bk.qid))}</button>`;
@@ -470,7 +471,7 @@ function nwRow(n) {
     updated: s.rec ? esc(NW_RES[s.rec.o.result] || '已處理') + (s.rec.o.fix ? `（AI 判斷備註有誤字：${esc(s.rec.o.fix)}）` : '') : '',
     removable: '已被文章採用或已在庫'
   }[s.st] + (n.own && s.st === 'pending' ? '<br>獨立詳解：等新文章採用後入庫，不併入其他字的詳解' : '')
-    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge_合併JSON.py 合併' : '')
+    + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' && n.mv ? `<br>從 ${esc(String(n.mv).toUpperCase().replace('D', '·D'))} 的詳解延伸移過來；原本的詳解和練習紀錄都還在` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge_合併JSON.py 合併' : '')
     + (nwWordFix(n) ? `<br><span class="text-amber-600 dark:text-amber-400">⚠ AI 判斷這個字拼錯了，應該是 <b>${esc(nwWordFix(n))}</b></span> <button onclick="nwFixWord('${n.id}')" class="${dnSm}">改正</button>` : ''), wh = nwWhere(s);
   return `<div class="py-3 flex items-start gap-2">
     <button onclick="speak(this.dataset.t)" data-t="${esc(n.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0 mt-0.5" aria-label="發音">🔊</button>
@@ -484,7 +485,7 @@ function nwListHtml() {
   const tb = ([t, n, k]) => `<button onclick="nwTab('${t}')" class="${btn} !py-1.5 !px-3 text-xs ${tab === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${k ? '' : ' opacity-50'}">${n} <span class="opacity-70">${k}</span></button>`;
   const rows = nwList().slice().sort((a, b) => (b.created || 0) - (a.created || 0)).filter(n => { const o = nwStatus(n), s = o.st; return tab === 'all' || (tab === 'pending' ? s === 'pending' : tab === 'todo' ? nwNeedDetail(o) : tab === 'own' ? nwSoloOpen(n) : s === 'removable' || s === 'updated'); });
   return `<div class="flex flex-wrap items-center gap-2 mb-3">${T.map(tb).join('')}${c.rem ? `<button onclick="nwRemoveDone()" class="${btn} !py-1.5 !px-3 text-xs ml-auto bg-emerald-600 text-white hover:bg-emerald-700">移除全部可移除（${c.rem}）</button>` : ''}</div>`
-    + (nwLibEligible().length ? `<div class="${card} p-3 mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-slate-500 leading-relaxed flex-1 min-w-[12rem]"><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_extra.json）。寫完這個字仍留在待採用，之後文章用到時會補「本篇用法」。</p><div class="flex flex-col items-end gap-1"><button onclick="nwLibCopy()" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">${(bi => bi.nb > 1 ? `複製 AI 提示詞（第 ${bi.i + 1}／${bi.nb} 批・${bi.n} 個）` : `複製 AI 提示詞（${bi.total}）`)(nwLibBatchInfo())}</button>${(bi => bi.nb > 1 ? `<span class="text-[0.6875rem] text-slate-400">共 ${bi.total} 個字，分 ${bi.nb} 批；貼完再按一次就換下一批</span>` : '')(nwLibBatchInfo())}</div></div>` : '')
+    + (nwLibEligible().length ? `<div class="${card} p-3 mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-slate-500 leading-relaxed flex-1 min-w-[12rem]"><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_extra.json）。寫完這個字仍留在待採用，之後文章用到時會補「本篇用法」。</p><div class="w-full">${dnQzCtl()}</div><div class="flex flex-col items-end gap-1"><button onclick="nwLibCopy()" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">${(bi => bi.nb > 1 ? `複製 AI 提示詞（第 ${bi.i + 1}／${bi.nb} 批・${bi.n} 個）` : `複製 AI 提示詞（${bi.total}）`)(nwLibBatchInfo())}</button>${(bi => bi.nb > 1 ? `<span class="text-[0.6875rem] text-slate-400">共 ${bi.total} 個字，分 ${bi.nb} 批；貼完再按一次就換下一批</span>` : '')(nwLibBatchInfo())}</div></div>` : '')
     + (tab === 'todo' ? nwSupSec() + (typeof exSec === 'function' ? exSec() : '') : '')
     + (rows.length ? `<div class="${card} px-4 divide-y divide-slate-100 dark:divide-slate-800">${rows.map(nwRow).join('')}</div>` : `<p class="text-sm text-slate-400 text-center py-8">${c.all ? (tab === 'own' ? '目前沒有可單獨入庫、還沒建詳解的字。' : '這個分類沒有項目。') : '還沒有新單字。在上面輸入或按 🎤 說出一個單字。'}</p>`);
 }
@@ -493,11 +494,11 @@ function nwRender() {
   nwAutoMark();
   const D = DN.nwDraft, sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const mic = (id, lang) => sr ? `<button onclick="nwMic('${id}','${lang}',this)" class="${btn} ${dnLine} !px-3 shrink-0" aria-label="語音輸入">🎤</button>` : '';
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🆕 新單字</h2>${dnBackBtn()}</header>
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🆕 新單字</h2></header>
     <div class="${card} p-4 mb-4">
       <label class="block text-xs text-slate-500 mb-1">新單字／片語（英文）</label>
       <div class="flex gap-2"><input id="nw-w" value="${esc(D.w)}" oninput="nwDraftSync();nwHint()" onkeydown="if(event.key==='Enter'){event.preventDefault();nwAdd()}" placeholder="輸入，或按 🎤 說出單字" autocapitalize="none" autocomplete="off" spellcheck="false" class="${dnInp} flex-1">${mic('nw-w', 'en-US')}</div>
-      <label class="flex items-start gap-1.5 mt-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="nw-p" ${D.p ? 'checked' : ''} onchange="nwDraftSync();nwHint()" class="h-4 w-4 mt-0.5 shrink-0"><span>🌏 專有名詞（地名、人名、公司名：保留大小寫，詳解用專有名詞模板，不寫詞形變化、衍生字等）</span></label>
+      <label class="flex items-start gap-1.5 mt-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="nw-p" ${D.p ? 'checked' : ''} onchange="nwPnTouch()" class="h-4 w-4 mt-0.5 shrink-0"><span>🌏 專有名詞（常見地名、公司名會自動勾；人名或沒認出來的名字再自己勾）</span></label>
       <div id="nw-alt" class="flex flex-wrap gap-1.5 mt-2"></div>
       <div id="nw-hint" class="text-xs mt-2 leading-relaxed"></div>
       <label class="block text-xs text-slate-500 mt-3 mb-1">備註（選填，主要給 AI 補詳解用；例如：不懂為什麼用 on、和 affect 有什麼不同）</label>

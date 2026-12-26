@@ -1,0 +1,221 @@
+# 檔名去除字表：句子 mp3 的檔名太長時，要先去除哪些字
+# 用記事本修改後存檔即可。只影響「之後新錄的」句子，已經錄好的檔案照樣能播。
+#
+# ‧ 句子在 60 個字元以內：整句保留，不去除任何字。
+# ‧ 超過 60 個字元：從第 1 組開始，一組一組去除，放得下就停。
+# ‧ 七組都去除後還是太長：依最下面的排名，從最普通的字開始去除。
+# ‧ 產生這一句的單字、否定縮寫（don't、can't…）一定保留，不用寫在這裡。
+# ‧ 字和字之間用逗號隔開；# 開頭的行是說明。
+
+永遠保留: not, no, never, without, before, after
+
+1 冠詞: a, an, the
+2 be 動詞、助動詞: am, is, are, was, were, be, been, being, do, does, did, have, has, had, will, would, shall, should, can, could, may, might, must
+3 代名詞、所有格: i, you, he, she, it, we, they, me, him, her, us, them, my, your, his, its, our, their, i'm, you're, he's, she's, it's, we're, they're, i've, you've, we've, they've, i'll, you'll, he'll, she'll, it'll, we'll, they'll, i'd, you'd, he'd, she'd, we'd, they'd
+4 指示詞、連接詞: this, that, these, those, there, here, which, who, whom, whose, and, or, but, so, as, than, then, because, if, when, while, that's, there's, here's, who's
+5 介系詞: of, to, in, on, at, for, with, by, from, into, about, over, under, during, through, between
+6 語氣、程度字: very, really, just, also, too, quite, only, even, still, already, please, some, any, all, each, every, many, much, more, most, such
+7 很普通的動詞、名詞: get, make, take, give, go, come, put, let, let's, want, need, know, think, say, tell, use, thing, people, way, time, day, new, good
+
+# 下面是依你題庫裡的句子算出的常用程度，越前面越普通、越先去除。通常不用改。
+[常用字排名]
+company, team, two, something, sales, meeting, staff, office, year, next, customers, one, manager, plan, work
+last, report, small, month, week, customer, contract, room, product, three, first, hotel, project, system, up
+delivery, check, price, morning, order, friday, client, service, send, training, costs, made, employees, supplier, business
+budget, factory, person, store, out, several, ten, old, online, place, main, schedule, days, job, safety
+someone, monday, long, how, money, keep, large, end, show, free, machine, short, design, change, five
+desk, prices, today, used, guests, pay, late, years, firm, near, problem, workers, open, part, quarter
+software, call, cost, payment, building, shows, shipping, city, gave, rules, asked, strong, clients, hours, within
+bank, offers, early, board, event, until, form, local, back, things, clear, leave, department, help, orders
+offer, phone, products, email, received, review, working, market, managers, delay, sent, warehouse, like, visitors, often
+data, everyone, what, whole, goods, percent, front, sign, travel, parts, start, other, seat, final, helps
+both, date, different, extra, needs, quickly, receive, number, tomorrow, conference, plans, results, important, quality, another
+finish, now, takes, floor, move, starts, off, printer, arrive, full, makes, hard, test, where, lower
+launch, car, left, dollars, deadline, see, fee, request, list, noon, group, trade, amount, flight, line
+lunch, members, process, airport, well, same, trip, heavy, meet, sells, signed, easy, position, down, food
+program, employee, again, paper, set, right, took, director, high, minutes, six, thank, works, afternoon, better
+find, helped, ms, read, door, policy, support, ask, shop, website, repair, follow, refund, area, buy
+hold, spring, gives, includes, equipment, look, lot, invoice, annual, package, away, shipment, card, companies, found
+reduce, questions, box, files, higher, marketing, model, second, weeks, act, months, monthly, stay, night, changes
+hundred, power, approved, information, train, visit, around, presentation, thirty, name, paid, hall, reply, survey, big
+join, lobby, production, reach, center, file, boxes, bring, season, account, confirm, water, caused, decided, decision
+dinner, mr, restaurant, screen, truck, course, cover, cut, suppliers, yesterday, entrance, discount, low, fifty, nine
+space, turn, arrived, checked, together, fair, session, update, available, carry, enter, june, rule, soon, best
+due, experience, ship, station, table, close, fast, using, engineers, held, showed, stores, twenty, usually, wear
+error, problems, proposal, brand, park, stop, agreement, busy, changed, choose, once, outside, return, special, campaign
+holiday, book, page, parking, young, speaker, across, bought, carefully, copy, avoid, case, few, firms, damage
+delayed, feel, finance, fresh, ideas, simple, stroller, talk, agreed, closed, hired, industry, coffee, deal, meetings
+notice, share, approval, ceo, looking, press, guide, idea, increase, tax, items, laptop, moved, offices, opening
+road, save, security, chose, computer, handle, clean, improve, lead, period, receipt, sale, written, app, hour
+always, enough, faster, storage, insurance, key, making, ready, real, rose, weather, charge, total, workshop, attend
+expected, interview, sell, size, teams, answer, bad, comes, keeps, manual, reports, serious, branch, moving, quick
+site, award, committee, great, shared, sold, times, uses, wait, checks, explain, inside, law, march, metal
+submit, against, attach, break, country, daily, figures, light, news, public, useful, done, finished, forward, goal
+offered, taipei, top, cause, guest, instead, records, repairs, waiting, address, behind, credit, health, materials, regular
+technician, tuesday, bag, contact, damaged, details, happen, legal, region, airline, letter, party, speech, wrong, button
+demand, growth, home, stock, thousand, traffic, video, buyers, frame, later, machines, message, plant, port, add
+longer, mistake, present, school, documents, less, slow, vendor, bill, cancel, investors, item, lock, mail, patent
+write, air, become, covers, known, menu, safe, asia, feedback, four, needed, official, shift, since, skills
+started, subject, tool, worked, downtown, easily, evening, fix, learn, opened, passengers, rise, side, step, storm
+certain, holds, larger, ordered, overseas, said, terms, ticket, true, application, complaints, ends, energy, kitchen, logo
+wall, went, among, attached, chairs, complete, countries, current, lee, member, rent, rooms, stopped, third, weekend
+calls, driver, gift, kept, requires, summer, announced, hiring, planning, required, samples, toward, try, cheaper, head
+level, opens, others, release, result, tokyo, audit, careful, complaint, fill, friendly, label, pass, point, welcome
+profit, tonight, accept, began, booked, merger, packaging, plane, purchase, study, wants, added, base, deliver, government
+hand, loan, own, runs, walk, control, explains, salary, speak, whether, arrives, broken, businesses, correct, delays
+inspection, material, run, drivers, goes, lost, management, popular, street, sure, worker, assistant, booking, cars, effect
+leaves, major, outdoor, permission, rain, raise, rate, thinking, transport, ahead, bags, discuss, feeling, issue, looks
+media, numbers, question, rising, seats, term, users, applicants, attention, battery, begins, bonus, called, came, latest
+mistakes, possible, sides, thursday, updated, warranty, advertising, apply, customs, document, gate, network, record, register, sudden
+built, buyer, code, given, half, hire, planned, plastic, reached, seven, tour, vote, attract, changing, counter
+draft, drive, fixed, hope, include, past, raised, situation, soft, success, words, writing, ad, approach, approve
+cash, chart, engineer, felt, fire, printed, understand, weekly, win, begin, court, directly, honest, leader, risk
+transfer, yet, able, build, class, cold, device, difficult, else, flat, lab, poor, prefer, saves, services
+access, audience, eight, fell, fits, forced, interest, medicine, progress, quiet, statement, supervisor, supply, trucks, weak
+based, folder, instructions, little, museum, protect, remove, reported, shelf, smaller, state, supplies, twice, winter, accounting
+chair, chef, clinic, discussion, display, doctor, doing, famous, lists, replaced, role, version, won, care, charges
+chen, deposit, designer, effort, expenses, financial, fuel, grew, having, lawyer, performance, piece, registration, research, booth
+candidates, cleaning, emails, explained, goals, happy, panel, positive, selling, singapore, view, window, fees, flights, forecast
+hear, host, life, live, payments, photos, prize, retail, running, senior, server, sharply, shops, social, students
+testing, twelve, unit, value, allowed, cable, clerk, communication, easier, elevator, excellent, expect, furniture, going, lin
+officially, profits, says, taking, tested, abroad, agenda, bus, buying, clearly, enjoy, estimate, international, joined, limited
+listed, meal, replace, speed, target, tools, agency, along, balance, growing, handlebar, license, overall, personal, teamwork
+track, valid, visitor, weight, accepted, adjust, agent, became, candidate, click, departments, expensive, facts, hr, magazine
+maintenance, outlet, reception, rest, separate, standard, sum, surprised, trial, vehicle, why, asian, badge, brought, catalog
+closes, decide, errors, expense, fit, internet, lease, least, library, points, receives, route, signing, advice, basic
+connect, face, fall, lets, pays, presence, private, reservation, shopping, strict, tickets, upon, wrote, automatically, claim
+contracts, electric, flexible, folding, improved, invited, jobs, meets, met, passport, reviewed, saved, signs, sound, starting
+talks, waste, chance, dropped, feature, force, freight, fully, future, got, included, means, missing, pick, promise
+pull, resume, surface, anyone, billing, completely, coupon, designed, direction, gets, increased, invoices, provides, reason, requests
+revised, sample, sending, tasks, trust, charity, checkout, competitor, computers, empty, events, groups, limit, mobile, noise
+oil, option, owner, portal, promotion, rejected, related, renew, stops, town, travelers, trips, units, urgent, wide
+yearly, almost, attendance, auditor, benefits, biggest, breakfast, cabinet, caught, choosing, construction, deliveries, depends, electricity, far
+features, focus, forty, hands, hospital, impressed, note, original, per, rival, sorry, upgrade, venue, whenever, worth
+assembly, concern, dish, draw, drink, drop, ended, funds, giving, grow, happening, installation, land, led, meals
+onto, overtime, polite, prepare, protects, regional, revenue, seminar, seoul, served, tried, advantage, advertisement, agree, bigger
+blue, brochure, checking, condition, earlier, edition, entry, extend, film, getting, heat, id, ordering, phones, post
+receptionist, reliable, remain, slowly, stand, steps, technology, above, affect, appointment, arrange, bright, colors, english, installed
+loss, method, models, parents, password, photo, plug, print, rental, returned, round, shape, shown, soup, steel
+tag, task, throughout, tight, trend, volume, believe, buildings, camera, carries, chamber, children, cities, commercial, competitive
+conditions, conduct, december, delivered, departure, exactly, exhibit, failure, family, finally, fruit, highway, hit, hurt, mark
+nobody, opinion, penalty, reduced, saturday, shortage, status, steady, story, successful, switch, told, usual, vacation, warm
+word, answered, appreciate, caf, canceled, coming, contest, dispute, duty, everything, exhibition, factories, gym, hot, inspector
+install, located, normal, placed, practice, satisfaction, showing, stored, summary, tablet, van, watch, accountant, baggage, basis
+bridge, carbon, choice, compare, connected, extension, finishing, glass, impact, landlord, lasts, loading, location, measure, passed
+provide, sends, shoppers, spoke, sports, standards, stronger, systems, termination, thanks, thin, university, user, warning, body
+border, cabin, confirmed, container, cutting, drinks, lowered, loyal, medical, missed, music, picture, pressure, proof, section
+simply, spend, strategy, text, vehicles, advance, arrival, automatic, bulk, cast, common, confirmation, crew, eat, especially
+europe, executive, exit, failed, firmly, fold, formal, forms, gallery, language, leaders, lift, modern, moves, narrow
+nearly, pack, parcel, partners, play, practical, praised, printing, projector, projects, reference, regularly, remote, renewal, replacement
+serves, setup, shuttle, signature, similar, stays, stress, technical, temporary, voted, weekends, winning, worried, accounts, alarm
+aluminum, cafeteria, cargo, closing, club, comfortable, competitors, deadlines, delivers, difference, doubt, earn, january, joining, kind
+letters, looked, lose, manage, mind, newsletter, offset, passenger, purpose, recommend, remember, requirements, risks, savings, single
+spent, stage, thousands, traditional, trying, turned, upset, visits, accident, action, announcement, bread, buys, cafe, ceremony
+certificate, compact, compared, concerns, copies, degree, detail, directory, dry, echo, essential, fact, families, former, including
+lack, leaving, lighter, map, mechanism, minute, older, owns, paying, promised, push, recent, response, revision, reward
+sharing, shipped, slightly, solve, strength, summit, sunday, wheel, applicant, benefit, boss, catch, cheap, concept, constant
+contains, covered, dessert, economy, engine, exam, expand, expert, hallway, healthy, issued, mall, notes, owners, partner
+patient, perspective, pictures, professional, property, prototype, rates, reminder, representative, seller, shelves, solution, updates, wednesday, according
+activity, article, batch, bid, branches, charger, commitment, completed, compliment, contractor, convenient, courier, entire, evaluate, experienced
+game, grand, ground, happened, judge, likely, log, loud, magnet, markets, natural, nearby, object, patience, pilot
+rather, require, revise, salad, shares, source, toe, tubes, union, visa, withdraw, age, anniversary, authority, beside
+cancellation, colleague, color, concert, connection, continue, courses, create, desks, experts, fiber, founder, garage, height, house
+housing, ingredients, inspect, introduce, inventory, lasted, latch, laws, layout, living, locked, logistics, london, recall, red
+refused, renovation, responsible, reverse, reviews, secure, slides, slowed, suddenly, tests, world, ability, active, allow, applications
+applies, attended, backrest, bold, books, brake, calendar, career, cart, consultant, copier, decisions, designs, dock, double
+exact, except, familiar, fifth, foreign, grant, grown, guard, handled, hires, hotels, investment, lights, nice, ones
+organization, permit, picnic, places, portable, praise, prorated, provided, quote, reading, receipts, recipe, released, revolution, rotate
+saw, scheduled, sector, seems, signal, stayed, straight, suitable, tough, transportation, visiting, wheels, yourself, alternative, although
+anything, appear, appeared, asking, associate, baby, bakery, breaks, clothes, comments, coverage, despite, detailed, edit, entering
+filter, flexibility, funding, happens, index, ink, launched, link, luggage, match, national, nothing, opposite, outdated, packages
+pharmacy, posted, prepared, prevent, ran, rarely, regulations, satellite, sheet, shorter, stranded, subscription, tenant, valuable, wood
+workplace, younger, alert, allows, apologize, appearance, argument, art, bottom, broke, cards, casual, chairperson, crowded, differ
+direct, directors, discussed, dress, everyday, expire, fabric, festival, figure, filed, filled, finding, fine, fish, guidelines
+handling, harbor, hopes, innovation, insert, intern, magnetic, magnets, moment, needing, negotiation, newspaper, overnight, platform, pricing
+putting, redirect, reviewing, saying, sea, separately, ships, sit, skill, skilled, slide, style, subway, surcharge, topic
+trained, tv, waited, absence, absolutely, achieve, allowance, announce, answers, apartment, areas, authorized, bar, breakdown, challenge
+comment, council, coworker, created, critical, cross, currently, designers, destination, either, equal, exchange, exclusive, falling, fund
+general, grill, habits, headquarters, helmet, highest, history, holidays, immediately, income, initial, interested, interesting, joint, keynote
+length, lowest, midnight, newest, novel, officer, organize, packed, paint, path, pocket, premise, premium, promising, quarterly
+relevant, remaining, removed, reserved, retain, risen, roads, sandwich, screening, seemed, self, serve, snacks, southeast, strike
+thanked, tone, turns, visited, wholesale, worry, affects, apology, archive, arranged, assets, attempt, auto, backward, banks
+banquet, cables, cashier, clause, commission, complimentary, confident, costly, coworkers, discounts, drill, encourage, expansion, expiration, field
+filing, flowers, following, further, guarantee, harm, ice, jacket, keeping, knowledge, laptops, largest, maintain, million, movement
+nurse, overhaul, particular, peak, police, prescription, president, prime, published, radio, reaching, resources, rivals, roof, sat
+sharp, shifts, spare, speaking, square, stamp, suspension, tired, tracking, turnover, unpaid, unused, vegetables, waiter, wet
+alternate, analysts, assignment, attracted, below, belt, buses, calm, capacity, chain, chicken, cleaner, colleagues, college, comply
+conditioner, confidence, corridor, dates, decline, dishes, eager, economic, efficient, emergency, extent, fitness, garden, gas, green
+guess, handed, however, intimate, kim, lay, lever, lines, matter, membership, messages, options, paperwork, preserve, raw
+realistic, repaired, reserve, residential, respect, salesperson, seen, sensor, shipments, shoes, shoot, sideways, smoking, smooth, spa
+suite, supports, targets, teaches, technicians, tender, thick, touch, tourists, trainee, tube, unexpected, unhappy, unnecessary, upright
+visible, vital, web, winner, accent, adding, ads, amounts, angry, applied, appreciation, audition, black, boarding, cake
+carried, carrier, carrying, charged, collect, compromise, crucial, cushion, cuts, delegation, doubled, dust, envelope, establish, exercise
+existing, false, farms, fault, ferry, frequent, genuine, helpful, holding, image, industrial, investor, involved, japan, load
+loose, lounge, north, northern, overview, passage, patents, payroll, presented, priority, promote, proposals, qualified, recovery, rents
+rice, river, routine, rush, schedules, shorten, sight, smoothly, strain, strategic, studio, suitcase, taken, taxi, title
+traveling, twist, unfair, voice, voucher, welcomed, accidentally, accurate, adapter, affected, arrangement, asks, attracts, authorization, backup
+bug, convention, cook, cooking, cream, delegate, development, dial, digital, distance, driving, duplicate, earned, eligibility, employment
+escort, faulty, floors, illness, inspectors, interns, leads, lies, lives, loop, mayor, mean, monitor, outlets, overdue
+pain, participant, personnel, plays, plot, poster, postpone, preparing, procedure, processing, produced, reasonable, reasons, receiving, reform
+repeated, restaurants, retention, roughly, screws, showroom, soap, socket, solved, stable, stairs, steadily, strictly, submitted, suspect
+tenants, trainer, trains, transit, transition, type, unavailable, unclear, underground, unless, upwards, walls, war, wave, ways
+weekdays, wire, yield, accommodate, additional, alone, analysis, angle, animals, auction, awards, band, bored, bottle, breakthrough
+capital, carton, caterer, chicago, collection, commit, competent, competition, cool, cups, custom, database, defect, differentiate, disagreement
+doors, eligible, entered, evidence, example, fewer, folded, franchise, gifts, grilled, handbook, handles, ideal, improvement, insufficient
+interviews, invitation, itinerary, itself, lie, lightweight, locking, love, matters, mountain, opinions, osaka, overlook, owe, partnership
+perfect, pet, pole, potential, printers, race, railway, rear, recycling, reduces, rehearsal, relationship, relaxation, repel, restroom
+retailer, returns, revolutionary, rights, safely, schools, significantly, south, specifications, spending, spokesperson, startup, strongly, surprise, tea
+tech, tells, tidy, tuition, upstairs, validate, vary, vegetarian, volunteers, waive, weigh, willing, workload, accessible, ambitious
+amendment, appropriate, assumption, azure, behavior, brands, cashback, central, checkup, chosen, circle, classes, closely, cloth, compliments
+component, consent, convenience, conventional, cord, corner, crisis, criteria, cue, dedicated, defects, defer, developer, devices, displays
+donation, edge, eleven, estimated, execute, expectations, explanation, fails, flow, foam, followed, forum, heater, hidden, highly
+human, improvisation, indifferent, infant, introduced, lamp, leading, longevity, losing, meat, memo, mentality, mentor, microphone, miss
+names, neutralize, noticed, observe, obtain, offline, outrage, pages, panels, participate, participation, pin, precisely, preview, privacy
+programs, quotation, recorded, reduction, reputation, rough, scope, screenshot, seating, seem, selection, sessions, shortcut, sick, skin
+slot, solar, sounds, speakers, spin, stadium, statistics, suggest, tall, theory, thought, toner, transaction, trap, tray
+tunnel, uncomfortable, vacuum, vendors, white, wireless, aboard, actor, advisory, affordable, amateur, amazed, approximately, assess, author
+avenue, ban, bargain, baseless, bed, beginning, bicycle, broker, budgets, cases, casting, category, cloud, coal, commentary
+commerce, community, compatibility, compatible, compensation, connects, consensus, constantly, continues, correctly, declined, deference, deferral, delicate, depend
+describe, district, divine, drawing, dull, durable, duties, electrical, employs, encounter, engage, entity, equipped, ever, exceeded
+expired, facing, finger, fixing, flag, follows, forget, global, gloves, graduates, gravity, grit, handy, heard, highlight
+hosts, hotline, inform, innocent, integration, invest, issues, japanese, july, keys, kilograms, leadership, leather, lifetime, limits
+liquid, locks, mass, meaningful, merge, meters, methods, middle, millions, mini, orbit, packing, painting, papers, paralyzed
+parked, plants, previous, probably, processed, productive, prospective, protective, publish, pursue, qualifications, range, re, rebate, recognition
+refrain, registered, repeat, reschedule, reuse, ride, sauce, scanner, series, snack, socks, solving, stability, stands, strive
+structure, student, swivel, tables, tailor, taiwan, takeoff, taste, taxes, throw, treat, trunk, umbrella, undue, unpleasant
+usage, vacancy, validity, widely, wool, absorb, accessory, actors, adjustment, alike, amplify, analogy, apart, appeal, architect
+assign, assist, attendant, attendees, auditorium, authentic, badges, barbecue, basketball, bathroom, batteries, beginners, blame, boat, borrow
+bottles, briefly, butter, calling, campus, captain, celebrate, certification, chief, circuit, clock, clothing, compliance, compliant, conformity
+connectors, cooler, copyright, crowd, dashboard, dealership, delete, dental, description, dimensions, dissent, diverted, donated, earns, earth
+electronics, engagement, enroll, ensure, estate, exceptional, exhausted, expects, facilities, feels, fi, fifteen, finishes, folds, fridays
+fun, generic, glasses, habit, harder, harness, hearing, hike, homeward, hourly, import, incheon, increases, independent, knows
+labor, lasting, learning, legitimate, listing, mainstream, massage, mechanic, nationwide, necessary, nimble, noisy, pan, parallel, partial
+parties, patients, physical, pickup, pieces, plate, pleased, poles, poorly, postponed, pressing, projection, promptly, provider, pulled
+puts, readily, recover, rectangular, references, remainder, retrieve, revamp, risky, scale, sentimental, settings, snow, sofa, sometimes
+specific, spot, stack, stuck, suffer, suggested, sun, thankful, tonality, tons, trailer, transferable, underline, unload, unlock
+values, verify, walkway, wash, weekday, wi, wooden, wore, worldwide, yes, absent, accepts, addition, adhesive, advocate
+aims, airlines, anchor, animal, apparently, approves, arm, arriving, assigned, assurance, attractive, beforehand, bills, block, bookstore
+brakes, breaking, cage, careless, caution, child, chronic, cited, claims, cleaned, clearer, climate, collected, comparison, compensate
+complained, complicated, concerning, connector, consistently, contour, core, cosmetic, courtesy, crane, creative, culture, cupboard, debt, deck
+defective, deleted, depending, desktop, develop, disagree, distributor, dose, earthquake, ease, effective, elicitation, enjoyed, enrollment, european
+exempt, expires, exploring, fail, falls, farm, fasten, fastest, favorable, fragile, gained, groupthink, hang, hardship, heads
+helmets, helping, humidity, imported, incentive, inclusive, installment, integrated, internal, interviewer, investigate, lake, learned, lid, listen
+login, losses, loyalty, magic, mediocre, mentioned, mileage, milestone, minimum, miserable, morale, motivation, neatly, newly, ninety
+obsolete, obstacle, ongoing, operate, operational, organized, oven, overcharge, pad, participants, permanent, pharmacist, photography, planner, portfolio
+productivity, rallied, recipient, reducing, regions, regulation, relocate, remains, renovate, rented, replying, resist, resort, responsibility, revolves
+rewards, rewrite, scan, scarcity, secret, senate, setback, sets, shadow, sheets, shutdown, sizes, slogan, somewhere, spaces
+spam, stick, struck, studied, submission, substitute, suspended, swap, swipe, temperature, thoroughly, thrive, timetable, tower, translation
+transpired, trapped, understanding, unlimited, unusual, upcoming, vertical, wish, withdrawal, witness, worse, wu, abide, accuracy, adds
+administrative, admission, airplane, aisle, akin, analyst, appears, applying, appraisal, asleep, asset, baker, bend, billed, blocked
+boardroom, bound, brief, briefcase, brings, bulb, bulletin, cab, canopy, cartons, centimeters, chairman, charging, circulation, clap
+coast, coat, committed, commute, compete, composure, consultation, consumption, contain, count, creates, creativity, cycle, danger, dangerous
+dealt, debit, dedication, describes, dispatch, disruption, divide, download, elegant, embassy, entr, evolution, excessive, eye, fan
+fans, feasible, flaw, flip, flood, fog, forgot, forklift, formally, fourth, freighter, function, geneva, gently, glad
+gold, gone, gonna, granted, graphics, grateful, handout, hinge, hole, honestly, iata, identified, ignore, imports, improves
+incredulous, influential, injury, innovative, institute, journey, kindly, knew, laboratory, languages, layover, lean, liable, likes, lite
+loudly, manufacturer, meaning, meant, measures, medal, microwave, mild, moisture, mornings, movie, naive, named, naturally, nav
+normally, october, outgoing, paraphrase, particularly, pedestrian, performer, photographer, pivot, pledge, plumber, politely, preliminary, presenter, principle
+produce, promises, pushed, qualify, quotes, raising, rang, reader, recline, recycle, recycled, refundable, relax, remained, resign
+resigned, resistance, respond, rigid, rude, runners, safer, setting, shareholders, shorthand, shortlisted, simpler, simplify, smell, speaks
+spreadsheet, states, steer, stressed, string, suit, sunny, superior, survive, switched, talent, talking, teaching, technological, television
+telling, theft, throttle, timeline, tooling, trainees, transporter, travels, tries, unreadable, upload, urgently, vacate, verbal, volleyball

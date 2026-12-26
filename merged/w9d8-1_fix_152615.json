@@ -1,0 +1,443 @@
+[
+  {
+    "week": 9,
+    "day": 19,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "敘事依時間順序展開，句型多半直白，但包含不少法律、醫療與外交用語，例如 alleged、discharged、autopsy 和 diplomatic channels。"
+      },
+      "zh": "這名 18 歲的迦納學生在歐洲留學期間，是否只因為是黑人就遭到謀殺？他的家人深信如此，並要求得到答案。但警方判定是自殺。\n\n而好幾個月過去了，仍然沒有人被捕，也幾乎沒有任何國際媒體報導這件事。事情是這樣的，Nana Agyei 原本在拉脫維亞的一所大學攻讀電機工程。但他連第一年都還沒讀完，就從五樓窗戶墜落身亡。\n\n而事情的蹊蹺之處在於，Nana 的家人表示，他遭受同學的種族霸凌長達數月。而就在他過世前三天，他被下毒了。他傳了一則語音訊息給家人，說有幾個同學給他喝了某種東西，而那東西被下了藥。\n\n而在當時，並沒有公開的證實顯示這件事確實發生過。直到 Nana 的姊妹流出一份附有正式印章和簽名的醫療報告。他的醫院文件明確記載，他遭不明物質中毒。\n\n這證實了 Nana 確實曾因中毒接受醫療照護。文件顯示，他在病情穩定後於當天出院。但就在幾天後的 6 月 2 日凌晨約 2 點 50 分，Nana 被人發現陳屍在他位於里加的公寓大樓外。拉脫維亞警方表示，他從五樓窗戶墜落，而本案最初被當作意外或自殺處理。但 Nana 的家人主張，這個說法完全不合理。\n\n他們表示，Nana 遭到先前一直騷擾他的那群人毆打，並被丟出大樓。他們也指稱，大樓內的監視攝影機當天被關閉。而且他的驗屍報告沒有提供給他們。\n\n如今，拉脫維亞警方已證實，針對此事的調查已經展開。而家屬正急切地追問。他們已經有六個月的時間了。\n\n他們還需要多少個月？迦納外交部終於正式介入，表示非常嚴肅看待家屬對於可能是謀殺的主張。該部也將透過外交管道與拉脫維亞當局交涉。\n\n如果能見度是僅剩的施壓手段，那麼這起案件需要的就是能見度。所以請務必分享這支影片，讓 Nana 的家人終於能得到他們應得的答案。",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "allege",
+            "ipa": "/əˈlɛdʒ/",
+            "pos": "v.",
+            "col": "allege that / allege misconduct",
+            "zh": "指稱、聲稱（尚未經證實）"
+          },
+          {
+            "word": "investigation",
+            "ipa": "/ɪnˌvɛstəˈɡeɪʃən/",
+            "pos": "n.",
+            "col": "open an investigation / conduct an investigation",
+            "zh": "調查"
+          },
+          {
+            "word": "discharge",
+            "ipa": "/dɪsˈtʃɑrdʒ/",
+            "pos": "v.",
+            "col": "discharge a patient / be discharged from hospital",
+            "zh": "准許出院；解除（職務）"
+          },
+          {
+            "word": "harass",
+            "ipa": "/həˈræs/",
+            "pos": "v.",
+            "col": "harass a coworker / be harassed by",
+            "zh": "騷擾"
+          },
+          {
+            "word": "diplomatic",
+            "ipa": "/ˌdɪpləˈmætɪk/",
+            "pos": "adj.",
+            "col": "diplomatic channels / diplomatic relations",
+            "zh": "外交的；圓融得體的"
+          },
+          {
+            "word": "stepped in",
+            "ipa": "/stɛpt ɪn/",
+            "pos": "phr.",
+            "col": "the government stepped in / stepped in to help",
+            "zh": "介入、出面干預（step in 的過去式）"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "What is the main purpose of the speaker's message?",
+          "opts": [
+            "To advertise an engineering program in Latvia",
+            "To draw public attention to an unresolved death",
+            "To explain how autopsies are performed",
+            "To announce that several suspects have been arrested"
+          ],
+          "ans": 1,
+          "why": [
+            "文中提到他攻讀電機工程，但沒有替任何課程打廣告。",
+            "正解：說話者最後呼籲分享影片，讓這起尚有爭議的死亡案件受到關注。",
+            "驗屍只被提到報告未提供給家屬，並未說明程序。",
+            "文中明確說目前仍沒有人被捕。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What does the hospital document state?",
+          "opts": [
+            "Nana fell from a fifth-floor window.",
+            "Nana stayed in the hospital for a week.",
+            "Nana was poisoned by an unspecified substance.",
+            "Nana was attacked by his classmates."
+          ],
+          "ans": 2,
+          "why": [
+            "墜樓是拉脫維亞警方的說法，且發生在就醫之後。",
+            "文件顯示他當天就出院了。",
+            "正解：醫院文件明確記載他遭不明物質中毒。",
+            "遭同學攻擊是家屬的主張，不是醫院文件的內容。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Which of the following is a claim made by Nana's family?",
+          "opts": [
+            "The security cameras in the building were turned off.",
+            "Nana had already completed his degree.",
+            "The police shared the autopsy with them immediately.",
+            "Ghana's government refused to get involved."
+          ],
+          "ans": 0,
+          "why": [
+            "正解：家屬指稱大樓的監視攝影機當天被關閉。",
+            "他連第一年都還沒讀完。",
+            "家屬表示驗屍報告沒有提供給他們。",
+            "迦納外交部已經正式介入。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What has Ghana's Ministry of Foreign Affairs said it will do?",
+          "opts": [
+            "Close the case as an accident",
+            "Pay for Nana's medical treatment",
+            "Send CCTV equipment to Riga",
+            "Deal with Latvian authorities through diplomatic channels"
+          ],
+          "ans": 3,
+          "why": [
+            "外交部表示嚴肅看待謀殺的可能性，並未要結案。",
+            "文中沒有提到支付醫療費用。",
+            "文中沒有提到提供任何監視設備。",
+            "正解：將透過外交管道與拉脫維亞當局交涉。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The former employee ______ that the company had failed to pay her for overtime.",
+          "opts": [
+            "alleged",
+            "allowed",
+            "allocated",
+            "allied"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：allege that 表示指稱某事（尚未經證實）。",
+            "allow 是允許，語意不符。",
+            "allocate 是分配，不接這樣的 that 子句。",
+            "ally 是結盟，語意不符。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The airline has opened an ______ into the cause of the baggage system failure.",
+          "opts": [
+            "investigate",
+            "investigative",
+            "investigation",
+            "investigator"
+          ],
+          "ans": 2,
+          "why": [
+            "investigate 是動詞，不能接在 an 後面當受詞。",
+            "investigative 是形容詞，後面還缺名詞。",
+            "正解：open an investigation into 表示對某事展開調查。",
+            "investigator 是調查人員，不能被 open。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The patient was ______ from the hospital after two days of observation.",
+          "opts": [
+            "dismissed of",
+            "discharged",
+            "disposed",
+            "disconnected"
+          ],
+          "ans": 1,
+          "why": [
+            "dismiss of 不是正確用法。",
+            "正解：be discharged from the hospital 表示獲准出院。",
+            "dispose 要接 of，表示處理掉。",
+            "disconnect 是切斷連線，不用於出院。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "When the two departments could not agree on the budget, the director had to step ______.",
+          "opts": [
+            "up to",
+            "over",
+            "off",
+            "in"
+          ],
+          "ans": 3,
+          "why": [
+            "step up to 後面需要接受詞。",
+            "step over 是跨過某物，語意不符。",
+            "step off 是走下或離開某處。",
+            "正解：step in 表示出面介入處理。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "Here's where things get strange: ...",
+          "meaning": "事情奇怪的地方來了：……",
+          "usage": "講述事件時，引出疑點或轉折"
+        },
+        {
+          "phrase": "At the time, there was no public confirmation that ...",
+          "meaning": "當時並沒有公開證實……",
+          "usage": "說明某個時間點資訊尚未獲得確認"
+        },
+        {
+          "phrase": "... claims that that explanation makes no sense.",
+          "meaning": "……主張那個說法不合理",
+          "usage": "轉述某一方對解釋的質疑"
+        },
+        {
+          "phrase": "... has finally formally stepped in.",
+          "meaning": "……終於正式介入",
+          "usage": "報告主管機關或高層出面處理"
+        },
+        {
+          "phrase": "We are taking ... very seriously.",
+          "meaning": "我們非常嚴肅看待……",
+          "usage": "正式回應投訴或重大問題"
+        },
+        {
+          "phrase": "If ... is the only ... left, then ... is what we need.",
+          "meaning": "如果……是僅剩的……，那我們需要的就是……",
+          "usage": "簡報結尾強調唯一可行的做法"
+        },
+        {
+          "phrase": "So make sure to ... so ... can ...",
+          "meaning": "所以請務必……，好讓……能夠……",
+          "usage": "結尾呼籲聽眾採取行動"
+        }
+      ],
+      "changes": [
+        "「And he will be engaging with Latvian authorities」的主詞應指外交部，he 可能是 it（或指某位發言人、部長但文稿未提及），翻譯依「該部」處理。",
+        "人名 Nana Agyei 依文稿保留，建議對照原影片字幕確認拼法。",
+        "本篇涉及尚在爭議中的死亡事件，家屬的說法屬於指控；翻譯與題目都保留了「家屬表示／指稱」的語氣。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 20,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "口語節奏快並夾雜俚語（bro、how the hell），同時出現 intellectual property、behavioral models、mass AI replication 等商業與科技詞彙。"
+      },
+      "zh": "他們打算對 Khaby Lame 做的事相當嚇人。你可能聽說了，這週他把自己的事業賣給一家總部位於香港的公司，價格將近十億美元。而這筆交易包含了 Khaby 的品牌、商業活動，甚至智慧財產權。\n\n但沒有太多人談到的部分是，這筆交易還包括他的臉部識別資料、聲音識別資料，甚至行為模型。這是為了讓這家如今實質上擁有他的公司，能夠打造一個用於製作內容的 AI 數位分身。事實上，他們甚至寫進了這句話：多語言、跨時區的直播電商內容。\n\n所以，這位老兄從一個字都不說，變成全天候不間斷地說各種語言。我是說，這是史無前例的。Khaby 現在是第一位出售自身肖像、供 AI 大量複製的大型創作者。\n\n但嚇人的地方來了。該公司聲稱，透過買下 Khaby 的肖像權，他們每年將能創造超過 40 億美元的銷售額。作為參照，Jimmy 的公司 Beast Industries 預估 2025 年的營收是 8.99 億美元。\n\n而那位老兄是目前全世界遙遙領先的最大創作者。所以這家公司到底打算怎麼賺到那個數字的四倍，讓我很擔心。2026 年我們會被多少 AI 版的 Khaby Lame 洗版？\n\n問題是，是否該有更多創作者趁機變現、簽下這類交易？還是 Khaby 犯了一個大錯？",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "intellectual property",
+            "ipa": "/ˌɪntəˈlɛktʃuəl ˈprɑpərti/",
+            "pos": "phr.",
+            "col": "protect intellectual property / intellectual property rights",
+            "zh": "智慧財產（權）"
+          },
+          {
+            "word": "unprecedented",
+            "ipa": "/ʌnˈprɛsəˌdɛntɪd/",
+            "pos": "adj.",
+            "col": "unprecedented growth / an unprecedented move",
+            "zh": "史無前例的"
+          },
+          {
+            "word": "likeness",
+            "ipa": "/ˈlaɪknəs/",
+            "pos": "n.",
+            "col": "use someone's likeness / name and likeness",
+            "zh": "肖像、形象；相似"
+          },
+          {
+            "word": "revenue",
+            "ipa": "/ˈrɛvəˌnu/",
+            "pos": "n.",
+            "col": "annual revenue / generate revenue",
+            "zh": "營收"
+          },
+          {
+            "word": "generate",
+            "ipa": "/ˈdʒɛnəˌreɪt/",
+            "pos": "v.",
+            "col": "generate sales / generate interest",
+            "zh": "創造、產生"
+          },
+          {
+            "word": "cashing in",
+            "ipa": "/ˈkæʃɪŋ ɪn/",
+            "pos": "phr.",
+            "col": "cashing in on a trend / cashing in on fame",
+            "zh": "趁機獲利、變現"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "What does the speaker say many people are not discussing about the deal?",
+          "opts": [
+            "The company is based in Hong Kong.",
+            "It includes Khaby's face, voice, and behavioral data.",
+            "The price was just under a billion dollars.",
+            "Khaby's brand is part of the sale."
+          ],
+          "ans": 1,
+          "why": [
+            "公司位於香港是開頭就提到的背景資訊。",
+            "正解：說話者指出較少人談到交易還包含臉部、聲音與行為模型。",
+            "價格是一般人可能已經聽說的部分。",
+            "品牌包含在內，但不是說話者強調被忽略的部分。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Why does the speaker mention Beast Industries?",
+          "opts": [
+            "To show that it bought Khaby's business",
+            "To recommend it as a business partner",
+            "To show how ambitious the buyer's sales target is",
+            "To explain how AI digital twins are made"
+          ],
+          "ans": 2,
+          "why": [
+            "買下 Khaby 事業的是一家香港公司。",
+            "說話者沒有推薦任何合作對象。",
+            "正解：用最大創作者的公司營收做對照，凸顯超過 40 億美元的目標有多驚人。",
+            "文中沒有說明數位分身的製作方式。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What is the speaker's attitude toward the deal?",
+          "opts": [
+            "Concerned",
+            "Completely supportive",
+            "Indifferent",
+            "Relieved"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：說話者多次表示這件事嚇人、令人擔心。",
+            "說話者提出疑慮，並未完全支持。",
+            "說話者反應強烈，並非漠不關心。",
+            "文中沒有任何鬆了一口氣的意思。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The pace of change in the industry over the past year has been ______.",
+          "opts": [
+            "precede",
+            "precedent",
+            "unprecedentedly",
+            "unprecedented"
+          ],
+          "ans": 3,
+          "why": [
+            "precede 是動詞，不能直接接在 has been 後面。",
+            "precedent 是名詞「先例」，語意和結構都不合。",
+            "unprecedentedly 是副詞，後面缺少被修飾的形容詞。",
+            "正解：has been 後用形容詞 unprecedented 表示史無前例。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The new online store is expected to ______ more than $2 million in sales this year.",
+          "opts": [
+            "generation",
+            "generate",
+            "generator",
+            "generative"
+          ],
+          "ans": 1,
+          "why": [
+            "generation 是名詞，不能接在 to 後面帶受詞。",
+            "正解：be expected to 後接原形動詞，generate sales 表示創造銷售額。",
+            "generator 是發電機或產生器，詞性不符。",
+            "generative 是形容詞，詞性不符。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "Designers should register their logos to protect their intellectual ______.",
+          "opts": [
+            "priority",
+            "properly",
+            "property",
+            "proposal"
+          ],
+          "ans": 2,
+          "why": [
+            "priority 是優先事項，不與 intellectual 組成固定詞。",
+            "properly 是副詞，詞性不符。",
+            "正解：intellectual property 是智慧財產。",
+            "proposal 是提案，語意不符。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "The part that not enough people are speaking about is that ...",
+          "meaning": "很少人談到的部分是……",
+          "usage": "引出被忽略的重點"
+        },
+        {
+          "phrase": "This is so that ... can ...",
+          "meaning": "這是為了讓……能夠……",
+          "usage": "說明某項安排的目的"
+        },
+        {
+          "phrase": "This is unprecedented.",
+          "meaning": "這是史無前例的。",
+          "usage": "強調事件的重要性或罕見程度"
+        },
+        {
+          "phrase": "But here's the scary part.",
+          "meaning": "但嚇人的地方來了。",
+          "usage": "鋪陳風險或令人擔憂的資訊"
+        },
+        {
+          "phrase": "For context, ...",
+          "meaning": "給個參照：……",
+          "usage": "用比較數字幫聽眾理解規模"
+        },
+        {
+          "phrase": "The question is, should ... or ...?",
+          "meaning": "問題是，應該……還是……？",
+          "usage": "結尾拋出問題、邀請討論"
+        }
+      ],
+      "changes": [
+        "「bro's by far the largest creator in the world」的 bro 指前一句的 Jimmy（MrBeast），不是 Khaby，翻譯依此處理。",
+        "「they even include the sentence」後面引的其實是一個名詞片語，不是完整句子；屬口語說法，未更動。",
+        "交易金額與「超過 40 億美元年銷售額」是影片轉述的說法，未另行查證；如要引用，建議先查原始公告（交易可能是以股票而非現金支付）。"
+      ]
+    }
+  }
+]

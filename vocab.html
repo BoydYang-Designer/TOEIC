@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TSL 單字總表 · TOEIC Daily Coach</title>
-<link rel="stylesheet" href="tailwind.css?v=20261225153000">
-<link rel="stylesheet" href="style.css">
-<script src="cloud-sync.js"></script>
+<link rel="stylesheet" href="tailwind.css?v=20261225200506">
+<link rel="stylesheet" href="style.css?v=20261226r">
+<script src="cloud-sync.js?v=20261225zb"></script>
+<script src="projects.js?v=20261226n"></script>
 <script>
 /* 字級：4 段（小／標準／大／特大），存在這台裝置（不跨裝置同步）。第一次使用時手機預設「大」 */
 var FONT_LV=[14,16,18,20],FONT_NM=['小','標準','大','特大'];
@@ -22,8 +23,8 @@ fontApply();
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-4xl mx-auto p-3 md:p-8 pb-16">
   <header class="mb-4">
-    <a href="index.html" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">← 回首頁</a>
-    <div class="flex items-center justify-between gap-2"><h1 class="text-2xl font-bold mt-1">📚 TSL 單字總表</h1><button onclick="fontCycle()" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm shrink-0" aria-label="調整字級">Aa <span data-fontlbl class="text-xs text-slate-500"></span></button></div>
+    <a href="index.html" class="nv nv-2">← 回首頁</a>
+    <div class="flex items-center justify-between gap-2"><h1 class="text-2xl font-bold mt-2">📚 TSL 單字總表</h1><button onclick="fontCycle()" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm shrink-0" aria-label="調整字級">Aa <span data-fontlbl class="text-xs text-slate-500"></span></button></div>
     <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">New TOEIC Service List 1.2 · 1250 字 · 可依 D1–D7 主題篩選 · 依字母分組，點字母展開；已收錄的字可點開詳解</p>
   </header>
 
@@ -76,9 +77,9 @@ const TSLSET = new Set(TSL_WORDS.map(norm));
 let LEARNED = new Map(); // norm word -> { w, d, s }　s＝詳解狀態：2 有詳解、1 含在其他字詳解內、0 缺詳解、undefined 未知（舊版 index）
 const gap = x => { if (x.o) return x.s === 0; const h = LEARNED.get(x.n); return !!h && h.s === 0; };
 /* 來源標示：W0D1＝TSL 字庫（沒有文章的字的通用詳解） */
-const wdLabel = (w, d) => w ? 'W' + w + 'D' + d : 'TSL 字庫';
+const wdLabel = (w, d) => w ? wdLab({ week: w, day: d }, '') : 'TSL 字庫';
 const fromOf = h => h.from || wdLabel(h.w, h.d);
-const qidWD = q => { const m = /^w(\d+)d(\d+)/.exec(q || ''); return m ? [+m[1], +m[2]] : [0, 0]; };
+const qidWD = q => { const m = /^w(\d+)d(\d+)(?:-(\d+))?/.exec(q || ''); return m ? [+m[1], +m[2] + (m[3] ? +m[3] - 1 : 0)] : [0, 0]; };
 /* 入庫但還沒寫回 daily.json 的字（存在這個瀏覽器的 S.marks）：TSL 單字 → 算「已收錄、缺詳解」 */
 function mergeMarks() {
   (S.marks || []).forEach(m => {

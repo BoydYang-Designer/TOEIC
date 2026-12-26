@@ -4,8 +4,10 @@
 TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / part5 / part6 / part7 共用）
 
 用法：把這支程式放在 daily.json、part1.json、part2.json、part3.json、part4.json、part5.json、part6.json、part7.json 所在的資料夾，雙擊執行。
-  1. 最上方選擇題庫：每日文章（daily.json）／Part 1 照片（part1.json）／Part 2 應答（part2.json）／Part 3 對話（part3.json）／Part 4 獨白（part4.json）／Part 5 填空（part5.json）／Part 6 段落填空（part6.json）／Part 7 閱讀理解（part7.json）。
-     啟動時會自動選「資料夾內等待合併的副檔最多」的那一個；也可用  python json_merge_合併JSON.py part2  直接指定。
+  1. 直接用「自動判斷」：資料夾裡的副檔會自己認出種類、自動勾選，按一次合併就依序處理。檔名和內容對不上、或看不出種類的不會自動勾選，
+     要選取後按「指定種類…」。也可以像以前一樣自己選題庫：
+     最上方選擇題庫：每日文章（daily.json）／Part 1 照片（part1.json）／Part 2 應答（part2.json）／Part 3 對話（part3.json）／Part 4 獨白（part4.json）／Part 5 填空（part5.json）／Part 6 段落填空（part6.json）／Part 7 閱讀理解（part7.json）。
+     啟動時是「自動判斷」；也可用  python json_merge_合併JSON.py part2  直接指定。
   2. 自動列出該題庫的副檔：
        daily  → w1d3.json 這類（其他 .json 也會列出，但不會自動勾選）
                 也支援「補丁」副檔 w1d3_extra.json：只含 week、day、extra_vocab（網頁「入庫彙整」產生的提示詞，AI 回傳的詳解），
@@ -20,6 +22,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      找不到的話，把副檔放到程式所在資料夾，再按「重新掃描」。
   ※ 合併前可先按「模擬合併（預覽變更）」：在複本上試跑，列出會新增／修改／刪除的內容與受影響的 mp3，不寫入任何檔案。
   3. 選取要合併的副檔（可多選：Ctrl / Shift）→「合併」→ 確認 → 寫回主檔（寫入前自動備份到 backup 資料夾）。
+     鍵盤：主畫面按 Enter＝合併；確認視窗再按 Enter＝確認（是／確定），Esc＝取消。
 副檔可以是：單筆題目、題目陣列、或含 items 的物件；AI 貼出的 ```json 圍欄也能自動處理。
 選錯題庫時（例如把 part2 的檔案放在 daily 模式），會直接提示「這是哪個題庫的題目」。
   4. 合併完只顯示「合併完成」，不會再詢問錄音。要自動語音：自己執行 auto_speech_產生語音mp3.py（或 auto-speech-kokoro.bat）。
@@ -32,7 +35,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      合併前驗證切句（daily_timestamps_文章對時.py 與網頁 timing.js 一致；有 node 才能真正比對），不一致就擋下不寫入。
      舊 mp3 與改之前的整筆資料會先複製到 _trash/w1d3-edit-時間/（版本備份，meta.kind='version'），主檔寫成功後才移走舊 mp3。
      之後接既有流程：自動語音／手動錄音 → daily_timestamps_文章對時.py 對時 → scan_audio_更新音檔索引.py。
-  3c. 修正補丁 w1d3_fix.json（網頁維護頁「複製調整提示詞」給 AI，AI 回傳）：{week, day, fix:{zh, vocab:{upsert,remove}, extra_vocab:{upsert,remove},
+  3c. 修正補丁 w1d3_fix.json（網頁維護頁「複製調整提示詞」給 AI，AI 回傳）：{week, day, fix:{zh, level?, vocab:{upsert,remove}, extra_vocab:{upsert,remove},
      questions, presentation_phrases, changes}}。空字串／空陣列／省略＝不改；questions、presentation_phrases 有內容就整組取代；
      vocab、extra_vocab 依 word／text 做 upsert、remove；changes 只給人看。合併前把補丁套到舊文章上，用整篇驗證檢查結果；
      成功後清除 review_pending（欄位全空的 fix 也一樣，只清旗標）。確認視窗會逐題顯示 questions 新舊對照。
@@ -55,7 +58,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
   3h. 單字等級補丁（CEFR；網頁維護區「AI prompts 維護更新」的「補評等級」專用，放在 w1d1_extra.json 的 extra_vocab 裡）：
      {"text":"submit","cefr":"B1","level_set":[{"block":"derived","w":"resubmit","cefr":"B2"},{"block":"collocations","phrase":"submit a report","cefr":"B1"},{"block":"confusable","word":"summit","cefr":"C1"}]}
      只標等級、不動其他內容：頂層 cefr＝詞條本身；level_set 每筆指到現有詳解的某一項（block：derived／family／confusable／similar／collocations；
-     鍵：derived、family 用 w，confusable 用 word 或 phrase，similar 用 phrase 或 word，collocations 用 phrase），在該項寫入 cefr。沒有延伸字要標時 level_set 寫 []。
+     鍵：derived、family 用 w，confusable 用 word 或 phrase，similar 用 phrase 或 word，collocations 用 phrase），在該項寫入 cefr。同一區塊有兩個同樣的字（delegate v.／n.）時，可加 zh（照抄中文）指定是哪一個。沒有延伸字要標時 level_set 寫 []。
      cefr 值只能是 A1／A2／A2+／B1／B1+／B2／B2+／C1／C2；找不到對應項目會擋下。不影響音檔。完整詳解（整筆取代）也可以直接帶 cefr 欄位，缺的會提醒。
   3g. 綜合測驗題（方案 B）：選上方「綜合測驗題（quiz_items.json）」。副檔 w1d1_quiz.json（網頁綜合測驗「📋 資料（給 AI）」的提示詞，AI 回傳）：
      {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算；複選寫陣列，如 [0,2]),"why","cov":[考點 ID…],"retired":true（只有淘汰舊題才加）}],"skipped":[…給人看，不合併]}
@@ -67,6 +70,10 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      {"words":{"negotiate":{"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}}}
      合併進獨立的主檔 vocab_tags.json（第一次會自動建立）；不會動 daily.json，也不影響音檔。以 word（小寫）為鍵：同一個字覆蓋。
      主題／情境／語域的代碼表以主檔 _spec 為準；代碼不在表內、缺 topic 或 reg 會擋下；word 不在詳解或 TSL 清單、AL 沒有 cross、UC 沒標 review 會提醒。
+     也可以跟詳解放在同一份 w1d3_extra.json：在最外層多一個 "words"（格式同上）。合併詳解時會一起寫進 vocab_tags.json；
+     只新增還沒分類的字，已有分類的一律不覆蓋；分類有誤只會略過該字的分類，不影響詳解。
+     同一份檔案也可以在最外層附 "quiz"（考題）：{"quiz":{"audit":[{"cov":["collocations:1"],"stem","opts","ans","why"}]}}
+     cov 寫「區塊:第幾筆」，合併時換成考點 ID，並自動補 id／a／w／src／kind，寫進 quiz_items.json；考點都已經有題目的不重複加，題目有誤只略過那一題。
      檢查：id 格式與不重複、a 是 daily.json 裡有的文章、選項 3~4 個且不重複、ans 在範圍內、題幹與解析不為空；w 不在該篇詳解裡或 id 與不同的字撞名只給提醒。
      只能檢查格式，檢查不了「正解是否正確、有沒有漏掉」，合併前請自己抽看幾題。
 """
@@ -118,6 +125,32 @@ def _slot_slug(text):
     if s and len(s) <= 40:
         return s
     return s[:40].rstrip('-') + ('-' if s else '') + _slot_fnv6(k)
+
+
+_AU_IDS = {}
+
+
+def _au_name(base, slot, text):
+    """這一句實際的 mp3 檔名（只用在合併前的說明）。已經用新檔名 {重點字}-{識別碼}.mp3 錄過的回傳新檔名，否則回傳舊檔名。
+    識別碼算法與 auto_speech_產生語音mp3.py 的 sent_id 完全一致。"""
+    old = '%s_%s.mp3' % (base, slot.lstrip('_'))
+    if re.match(r'_(en|pe|se|cp)\d*$', slot):
+        return old
+    if 'ids' not in _AU_IDS:
+        _AU_IDS['ids'] = {}
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', 'daily', 'vocab', 'index.json'), encoding='utf-8-sig') as f:
+                for fn in json.load(f).get('files') or []:
+                    m = re.search(r'-([0-9a-f]{12})\.mp3$', fn)
+                    if m:
+                        _AU_IDS['ids'].setdefault(m.group(1), fn)
+        except (OSError, ValueError, AttributeError):
+            pass
+    k = _slot_norm(text).replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
+    h = 0xCBF29CE484222325
+    for b in k.encode('utf-8'):
+        h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return _AU_IDS['ids'].get(('%016x' % h)[:12], old)
 
 
 def audio_slots(v):
@@ -177,12 +210,12 @@ def audio_slot_report(old_v, new_v):
     key = lambda s: (re.sub(r'\d+$', '', s), int(re.search(r'(\d+)$', s).group(1)) if re.search(r'\d+$', s) else 0)
     lines = []
     for s in sorted(changed, key=key):
-        lines.append('     ✖ %s_%s.mp3：舊「%s」→ 新「%s」（舊 mp3 會念錯句）' % (base, s.lstrip('_'), a[s][:40], b[s][:40]))
+        lines.append('     ✖ %s：舊「%s」→ 新「%s」（要重錄）' % (_au_name(base, s, a[s]), a[s][:40], b[s][:40]))
     for s in sorted(gone, key=key):
-        lines.append('     ✖ %s_%s.mp3：新版已沒有這一筆（舊「%s」），mp3 變孤兒' % (base, s.lstrip('_'), a[s][:40]))
+        lines.append('     ✖ %s：新版已沒有這一筆（舊「%s」），沒有別處使用時會變孤兒檔' % (_au_name(base, s, a[s]), a[s][:40]))
     for s in sorted(fresh, key=key):
-        lines.append('     ＋ %s_%s.mp3：新增「%s」（要錄音）' % (base, s.lstrip('_'), b[s][:40]))
-    stale = ['%s_%s.mp3' % (base, s.lstrip('_')) for s in changed + gone]
+        lines.append('     ＋ %s：新增「%s」（沒錄過的要錄音，檔名依句子自動產生）' % (s.lstrip('_'), b[s][:40]))
+    stale = [_au_name(base, s, a[s]) for s in changed + gone]
     return lines, stale
 
 
@@ -256,12 +289,14 @@ def _lv_key(o, blk):
     return next((_lv_norm(o[f]) for f in LV_BLOCKS[blk] if o.get(f)), '')
 
 
-def _lv_find(v, blk, a):
-    """在詳解 v 的 blk 區塊裡找 level_set 這一筆 a 指的項目（dict）；找不到回傳 None。"""
+def _lv_finds(v, blk, a):
+    """在詳解 v 的 blk 區塊裡找 level_set 這一筆 a 指的項目（dict 清單）。
+    同一區塊可能有兩個同樣的字（delegation 的 derived 有 delegate v. 和 n.）：a 有 zh 時找中文相同的每一項，沒有 zh 時只取第一項。"""
     k = _lv_key(a, blk)
     if not k:
-        return None
-    return next((o for o in (v.get(blk) or []) if isinstance(o, dict) and _lv_key(o, blk) == k), None)
+        return []
+    os_ = [o for o in (v.get(blk) or []) if isinstance(o, dict) and _lv_key(o, blk) == k]
+    return [o for o in os_ if _zh_key(o.get('zh')) == _zh_key(a['zh'])] if 'zh' in a else os_[:1]
 
 
 def apply_level_set(m, nv):
@@ -270,8 +305,7 @@ def apply_level_set(m, nv):
         m['cefr'] = nv['cefr']
     for a in nv.get('level_set') or []:
         if isinstance(a, dict) and a.get('block') in LV_BLOCKS and a.get('cefr') in CEFR_VALUES:
-            o = _lv_find(m, a['block'], a)
-            if o is not None:
+            for o in _lv_finds(m, a['block'], a):
                 o['cefr'] = a['cefr']
 
 
@@ -310,16 +344,19 @@ def expand_levels(data, items):
                 if v.get('cefr') and v['cefr'] != lv:
                     p['cefr'] = lv
             for blk, fs in LV_BLOCKS.items():
-                for o in v.get(blk) or []:
-                    k = _lv_key(o, blk) if isinstance(o, dict) else ''
-                    if k not in want or (blk, k) in seen:
+                keys = [_lv_key(o, blk) if isinstance(o, dict) else '' for o in v.get(blk) or []]
+                for o, k in zip(v.get(blk) or [], keys):
+                    if k not in want:
                         continue
-                    seen.add((blk, k))
                     hit.add(k)
                     lv = want[k][1].get(_zh_key(o.get('zh')), want[k][0])
-                    if o.get('cefr') and o['cefr'] != lv:
+                    sk = (blk, k, _zh_key(o.get('zh')))
+                    if o.get('cefr') and o['cefr'] != lv and sk not in seen:
+                        seen.add(sk)
                         f = next(f for f in fs if o.get(f))
                         ls.append({'block': blk, f: o[f], 'cefr': lv})
+                        if keys.count(k) > 1:   # 同一區塊有兩個同樣的字：加 zh 指定是哪一個
+                            ls[-1]['zh'] = str(o.get('zh') or '')
             if ls or 'cefr' in p:
                 ps.append(dict(p, level_set=ls))
         if ps:
@@ -330,14 +367,149 @@ def expand_levels(data, items):
     return out, None
 
 
+# ---------- 等級一致（和網頁「🎚 等級檢查」levelcheck.js 同一套規則；check_daily_檢查題庫.py 直接用這裡的 lv_gap）----------
+# 同一個字、同一個意思（中文有共同的詞）要同一個等級；兩邊都有標詞性而且不同時不比。
+LV_STEP = {'A1': 0, 'A2': 2, 'A2+': 3, 'B1': 4, 'B1+': 5, 'B2': 6, 'B2+': 7, 'C1': 8, 'C2': 10}
+LV_APART = {'notice': ('通知（如離職預告）',)}   # 刻意分開標等級的用法：字 → 中文（照抄）。改這裡時，levelcheck.js 的 LC_APART 要一起改
+LV_VERB = ('用', '使', '使感', '發揮', '開立')   # 長的詞只是在前面多了這些字＝動詞用法（發揮功能），和名詞（功能）不算同一個意思
+
+
+def _lv_pos(p):
+    m = re.match(r'[a-z]+', str(p or '').strip().lower())
+    k = m.group(0) if m else ''
+    return {'vt': 'v', 'vi': 'v', 'verb': 'v', 'noun': 'n', 'adjective': 'adj', 'adverb': 'adv'}.get(k, k)
+
+
+def _lv_word(x, y):
+    if x == y:
+        return True
+    if min(len(x), len(y)) < 2:
+        return False
+    a, b = (x, y) if len(x) > len(y) else (y, x)
+    i = a.find(b)
+    return i >= 0 and a[:i] not in LV_VERB
+
+
+def _lv_spot(word, cefr, pos, zh):
+    """一處等級 → (等級, 詞性, 中文意思清單, 刻意分開的用法)"""
+    zh = str(zh or '').strip()
+    s = re.sub(r'（[^）]*）|\([^)]*\)|〔[^〕]*〕', '', zh)
+    m = [w for w in (re.sub(r'[的地…]+$', '', x) for x in re.split(r'[、；;，,／/\s]+', s)) if w]
+    return cefr, _lv_pos(pos), m, zh if zh in LV_APART.get(word, ()) else ''
+
+
+def _lv_same(a, b):
+    if a[1] and b[1] and a[1] != b[1] or a[3] != b[3]:
+        return False
+    return (not a[2] and not b[2]) or any(_lv_word(x, y) for x in a[2] for y in b[2])
+
+
+def _lv_gap(ss):
+    n = range(len(ss))
+    d = lambda i, j: abs(LV_STEP[ss[i][0]] - LV_STEP[ss[j][0]])
+    nb = [[j for j in n if j != i and _lv_same(ss[i], ss[j])] for i in n]
+    mix = [any(not _lv_same(ss[j], ss[k]) for j in nb[i] for k in nb[i] if j != k) for i in n]   # 同時含兩種意思的項目：符合其中一種的等級就算一致
+    g = 0
+    for i in n:
+        ds = [d(i, j) for j in nb[i] if mix[i] or not mix[j]]
+        if ds:
+            g = max(g, min(ds) if mix[i] else max(ds))
+    return g
+
+
+def lv_gap(ks, word=''):
+    """這個字的不一致程度（0＝一致；2＝差一級）。ks＝[(等級, 詞性, 中文)…]"""
+    return _lv_gap([_lv_spot(word, c, p, z) for c, p, z in ks if c in LV_STEP])
+
+
+def _lv_items(v):
+    """一筆詳解裡每一處可標等級的項目：(字, 該項 dict)；含詞條本身，以及只追加補丁的 confusable_add 等。"""
+    out = [(_lv_norm(v.get('text')), v)] if v.get('text') else []
+    for blk in LV_BLOCKS:
+        for f in (blk,) + tuple(ak for ak, fld in ADD_FIELDS if fld == blk):
+            out += [(_lv_key(o, blk), o) for o in (v.get(f) if isinstance(v.get(f), list) else []) if isinstance(o, dict) and _lv_key(o, blk)]
+    return out
+
+
+_LV_BANK = {'items': None, 'map': {}}
+
+
+def _lv_bank(items):
+    """全題庫每一處等級：{字: [(等級資料, 屬於哪個詞條)…]}。同一份 items 只算一次。"""
+    if _LV_BANK['items'] is not items:
+        m = {}
+        for x in items:
+            for v in (x.get('extra_vocab') or []) if isinstance(x, dict) else []:
+                if isinstance(v, dict):
+                    own = _lv_norm(v.get('text'))
+                    for w, o in _lv_items(v):
+                        if o.get('cefr') in LV_STEP:
+                            m.setdefault(w, []).append((_lv_spot(w, o['cefr'], o.get('pos'), o.get('zh')), own))
+        _LV_BANK.update(items=items, map=m)
+    return _LV_BANK['map']
+
+
+def harmonize_levels(e, items, more=None):
+    """合併新詳解時，同一個字、同一個意思沿用題庫已有的等級，才不會每次合併都冒出新的不一致。就地改 e，回傳說明（list）。
+    只改「會造成不一致」的項目；AI 給的等級和題庫不衝突就照用。要改題庫已有的等級，請用「🎚 等級檢查」。
+    more＝同一次合併、排在前面的檔案的等級 {字: [等級資料…]}，會把 e 的也加進去。"""
+    vs = e.get('extra_vocab')
+    if Daily.is_fix(e):
+        vs = (Daily.fix_body(e).get('extra_vocab') or {}).get('upsert')
+    vs = [v for v in vs if isinstance(v, dict)] if isinstance(vs, list) else []
+    bank, notes = _lv_bank(items), []
+    more = {} if more is None else more
+    fresh = {_lv_norm(v.get('text')) for v in vs if not is_add_entry(v)}   # 整筆取代的詞條：舊內容不算
+    olds = {}
+    if any('level_set' in v or is_add_entry(v) for v in vs):
+        art = next((x for x in items if isinstance(x, dict) and Daily().key(x) == Daily().key(e)), {})
+        olds = {Daily.xkey(o): o for o in art.get('extra_vocab') or [] if isinstance(o, dict)}
+    here = {}
+    for v in vs:
+        ov = olds.get(Daily.xkey(v)) or {} if is_add_entry(v) else {}
+        todo = []   # (字, 要改的 dict, 詞性, 中文)
+        for w, o in _lv_items(v):
+            if o is v and is_add_entry(v):
+                if not ov or ov.get('cefr'):   # 已經有等級、這次特地要改的，不動
+                    continue
+                todo.append((w, o, ov.get('pos'), ov.get('zh')))
+            else:
+                todo.append((w, o, o.get('pos'), o.get('zh')))
+        for a in v.get('level_set') or [] if isinstance(v.get('level_set'), list) else []:   # 補評等級：題庫裡還沒標的項目
+            if isinstance(a, dict) and a.get('block') in LV_BLOCKS:
+                for t in _lv_finds(ov, a['block'], a)[:1]:
+                    if not t.get('cefr'):
+                        todo.append((_lv_key(a, a['block']), a, t.get('pos'), t.get('zh')))
+        for w, o, pos, zh in todo:
+            c = o.get('cefr')
+            if c not in LV_STEP:
+                continue
+            pool = [s for s, own in bank.get(w, ()) if own not in fresh] + more.get(w, []) + here.get(w, [])
+            me = _lv_spot(w, c, pos, zh)
+            near = [s[0] for s in pool if _lv_same(me, s)]
+            if near and c not in near or near and len(set(near)) > 1:
+                base = _lv_gap(pool)
+                if _lv_gap(pool + [me]) > base:
+                    cands = sorted(set(near), key=lambda x: (-near.count(x), abs(LV_STEP[x] - LV_STEP[c])))
+                    best = min(cands, key=lambda x: max(base, _lv_gap(pool + [(x,) + me[1:]])))   # 同分取排在前面的
+                    if best != c:
+                        o['cefr'] = best
+                        me = (best,) + me[1:]
+                        notes.append('%s（%s）%s → %s' % (o.get('text') or o.get('w') or o.get('word') or o.get('phrase') or w, str(zh or '').strip() or '沒有中文', c, best))
+            here.setdefault(w, []).append(me)
+    for w, ss in here.items():
+        more.setdefault(w, []).extend(ss)
+    return notes
+
+
 def level_set_applied(old_v, nv):
     """cefr／level_set 是不是都已經是現有詳解的值（重複合併同一個檔案時視為相同）。"""
     if nv.get('cefr') in CEFR_VALUES and old_v.get('cefr') != nv['cefr']:
         return False
     for a in nv.get('level_set') or []:
         if isinstance(a, dict) and a.get('block') in LV_BLOCKS and a.get('cefr') in CEFR_VALUES:
-            o = _lv_find(old_v, a['block'], a)
-            if o is None or o.get('cefr') != a['cefr']:
+            os_ = _lv_finds(old_v, a['block'], a)
+            if not os_ or any(o.get('cefr') != a['cefr'] for o in os_):
                 return False
     return True
 
@@ -349,8 +521,9 @@ def level_set_lines(ov, nv):
         ch.append('詞條本身 %s → %s' % (ov.get('cefr') or '（未標）', nv['cefr']))
     for a in nv.get('level_set') or []:
         if isinstance(a, dict) and a.get('block') in LV_BLOCKS and a.get('cefr') in CEFR_VALUES:
-            o = _lv_find(ov, a['block'], a)
-            if o is not None and o.get('cefr') != a['cefr']:
+            for o in _lv_finds(ov, a['block'], a):
+                if o.get('cefr') == a['cefr']:
+                    continue
                 ch.append('%s「%s」%s → %s' % (a['block'], a.get(LV_BLOCKS[a['block']][0]) or a.get('word') or a.get('phrase'), o.get('cefr') or '（未標）', a['cefr']))
     if not ch:
         return []
@@ -558,7 +731,6 @@ def example_add_applied(v, a):
 def example_add_lines(ov, nv):
     """合併確認視窗：這個 example_add 會新增哪些句子、要錄哪些 mp3。"""
     out = []
-    base = _slot_slug(ov.get('text') or nv.get('text'))
     for a in nv.get('example_add') or []:
         blk, idx, err = resolve_ex_target(ov, a)
         if err:
@@ -571,14 +743,13 @@ def example_add_lines(ov, nv):
                 new.append(x)
         skip = len([x for x in a.get('examples') or [] if isinstance(x, dict)]) - len(new)
         if blk in EX_DIRECT:
-            where, names = blk, ['%s_%s%d.mp3' % (base, EX_DIRECT[blk][1], n0 + j) for j in range(1, len(new) + 1)]
+            where = blk
         else:
             where = '%s「%s」' % (blk, _ex_usage_label(blk, ov[EX_BLOCKS[blk][0]][idx]).strip())
-            names = ['%s_%s%dx%d.mp3' % (base, EX_BLOCKS[blk][2], idx + 1, n0 + j) for j in range(1, len(new) + 1)]
         if new or skip:
             out.append('   「%s」：%s 追加 %d 句%s' % (ov.get('text'), where, len(new), '（另有 %d 句重複，略過）' % skip if skip else ''))
-        if names:
-            out.append('     ＋ 新增例句音檔要錄音：%s；既有的 mp3 編號不變' % '、'.join(names[:6]) + ('…' if len(names) > 6 else ''))
+        if new:
+            out.append('     ＋ 新增 %d 句例句要錄音，檔名依句子自動產生；既有的 mp3 不變' % len(new))
     return out
 
 
@@ -966,7 +1137,7 @@ class Daily(Profile):
     # 修正補丁  w1d1_fix.json    ：{week, day, fix:{zh, vocab:{upsert,remove}, extra_vocab:{upsert,remove}, questions, presentation_phrases, changes}}
     #           （也接受把這些欄位平鋪在最外層、並加上 "fix": true 的寫法）
     TEXT_PATCH_KEYS = ('week', 'day', 'passage', 'presentation_phrases')
-    FIX_FIELDS = ('zh', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases', 'changes')
+    FIX_FIELDS = ('zh', 'level', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases', 'changes')
 
     @staticmethod
     def fix_body(e):
@@ -1015,6 +1186,8 @@ class Daily(Profile):
         f, m = self.fix_body(e), copy.deepcopy(old)
         if isinstance(f.get('zh'), str) and f['zh'].strip():
             m['zh'] = f['zh']
+        if isinstance(f.get('level'), dict) and f['level']:
+            m['level'] = copy.deepcopy(f['level'])
         for fld, kf in (('vocab', self.wkey), ('extra_vocab', self.xkey)):
             ch = f.get(fld)
             if not isinstance(ch, dict) or not (ch.get('upsert') or ch.get('remove')):
@@ -1079,7 +1252,7 @@ class Daily(Profile):
     def describe(self, e):
         if isinstance(e, dict) and self.is_fix(e):
             f = self.fix_body(e)
-            names = [k for k in ('zh', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases') if f.get(k)]
+            names = [k for k in ('zh', 'level', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases') if f.get(k)]
             return '修正補丁（%s）' % ('、'.join(names) if names else '只清除 review_pending')
         if isinstance(e, dict) and self.is_text_patch(e):
             return '文稿補丁（英文 %d 字%s）' % (len(re.findall(r"[A-Za-z0-9']+", str(e.get('passage') or ''))),
@@ -1095,6 +1268,8 @@ class Daily(Profile):
             return isinstance(a, dict) and self.apply_fix(a, b) == a
         if self.is_patch(b):
             old = {self.xkey(v): v for v in (a.get('extra_vocab') or []) if isinstance(v, dict)}
+            if patch_tags(b)[0] or patch_quiz(b, extra_owners([a]) if isinstance(a, dict) else {})[0]:   # 詳解相同，但附的分類或考題還沒寫進去 → 仍要合併
+                return False
             return isinstance(a, dict) and all(self.xkey(v) in old and (add_applied(old[self.xkey(v)], v) if is_add_entry(v) else old[self.xkey(v)] == v) for v in b['extra_vocab'])
         strip = lambda e: {k: v for k, v in e.items() if k != 'timing'}
         return isinstance(a, dict) and isinstance(b, dict) and strip(a) == strip(b)
@@ -1132,6 +1307,8 @@ class Daily(Profile):
             return
         if old and 'extra_vocab' not in e and old.get('extra_vocab'):
             e['extra_vocab'] = old['extra_vocab']   # 整篇重新合併時，保留已寫回的詳解
+        if old and 'book' not in e and old.get('book'):
+            e['book'] = old['book']   # 整篇重新合併時，仍留在原本那一本
         e.setdefault('timing', [])
         if old and not e['timing'] and old.get('passage') == e.get('passage'):
             e['timing'] = old.get('timing', [])   # 文稿沒變 → 保留舊的對時資料
@@ -1163,7 +1340,9 @@ class Daily(Profile):
         return fresh
 
     def merge_finish(self, out, token):
-        return unify_extra(out, token)
+        notes = unify_extra(out, token)
+        self._owners = extra_owners(out)   # 每個字的詳解最後放在哪一篇：附的考題要掛在那一篇
+        return notes
 
     def extra_detail(self, e):
         if self.is_text_patch(e) or self.is_fix(e):
@@ -1171,7 +1350,9 @@ class Daily(Profile):
         if self.is_patch(e):
             xs = e.get('extra_vocab')
             na = sum(1 for v in xs if is_add_entry(v)) if isinstance(xs, list) else 0
-            return ['     補丁：extra_vocab %d 筆%s' % (len(xs) if isinstance(xs, list) else 0, '（其中 %d 筆只追加）' % na if na else '')]
+            return ['     補丁：extra_vocab %d 筆%s' % (len(xs) if isinstance(xs, list) else 0, '（其中 %d 筆只追加）' % na if na else '')] + (
+                ['     附單字分類：會新增 %d 筆' % len(patch_tags(e)[0])] if e.get('words') else []) + (
+                ['     附考題：%d 題' % sum(len(q) for q in quiz_by_word(e).values())] if e.get('quiz') else [])
         if isinstance(e, dict) and isinstance(e.get('questions'), list):
             return ['     題數 %d、單字 %d、type %s' % (len(e['questions']), len(e.get('vocab') or []), e.get('type'))]
         return []
@@ -1235,6 +1416,10 @@ class Daily(Profile):
                 er.append('fix 裡不認得的欄位「%s」（可用：%s）' % (k, '、'.join(self.FIX_FIELDS)))
         if 'zh' in f and not isinstance(f['zh'], str):
             er.append('zh 必須是字串（不改請留空字串或省略）')
+        if 'level' in f and not isinstance(f['level'], dict):
+            er.append('level 必須是物件（score、range、cefr、why；不改請省略）')
+        elif f.get('level') and (not isinstance(f['level'].get('score'), int) or isinstance(f['level'].get('score'), bool)):
+            er.append('level.score 必須是整數')
         if 'changes' in f and not (isinstance(f['changes'], str) or (isinstance(f['changes'], list) and all(isinstance(c, str) for c in f['changes']))):
             er.append('changes 必須是字串或字串陣列（只給人看，不會寫進主檔）')
         for fld, label in (('vocab', 'word'), ('extra_vocab', 'text')):
@@ -1280,7 +1465,7 @@ class Daily(Profile):
             er3, wa3 = self.validate_patch({'week': old['week'], 'day': old['day'], 'extra_vocab': ups}, ctx)
             er += er3
             wa += wa3
-        if not any(f.get(k) for k in ('zh', 'questions', 'presentation_phrases')) \
+        if not any(f.get(k) for k in ('zh', 'level', 'questions', 'presentation_phrases')) \
                 and not any((f.get(k) or {}).get('upsert') or (f.get(k) or {}).get('remove') for k in ('vocab', 'extra_vocab')):
             wa.append('所有欄位都是空的：合併後只會清除 review_pending，其他欄位不動')
         return self._dedupe(er), self._dedupe(wa)
@@ -1290,9 +1475,20 @@ class Daily(Profile):
         out = []
         for k in sorted(batch, key=self.key_sort):
             e, old = batch[k], existing.get(k)
+            lab = self.fmt_key(k)
+            if LV_NOTES.get(k):
+                out += ['', '【等級 %s】和題庫已有的等級不同，已自動改成題庫的等級（%d 處）：' % (lab, len(LV_NOTES[k]))] + ['   • ' + t for t in LV_NOTES[k]]
             if not old:
                 continue
-            lab = self.fmt_key(k)
+            if self.is_patch(e) and e.get('words'):
+                tags, probs = patch_tags(e)
+                out += ['', '【單字分類 %s】會同時寫進 vocab_tags.json：新增 %d 筆%s' % (
+                    lab, len(tags), '（' + '、'.join('%s %s' % (t['word'], t['topic']) for t in tags) + '）' if tags else '')]
+                out += ['  ⚠ ' + p for p in probs]
+            if self.is_patch(e) and e.get('quiz'):
+                qs, probs = patch_quiz(e, extra_owners(existing.values()))
+                out += ['', '【考題 %s】會同時寫進 quiz_items.json：新增 %d 題' % (lab, len(qs))]
+                out += ['   • ' + s for s in quiz_summary(e, qs)] + ['  ⚠ ' + p for p in probs]
             if self.is_patch(e):   # 詳解補丁：檢查新舊詳解的例句位置，避免 mp3 編號位移後念錯句
                 olds = {self.xkey(o): o for o in (old.get('extra_vocab') or []) if isinstance(o, dict)}
                 blk, stale_all = [], []
@@ -1308,9 +1504,8 @@ class Daily(Profile):
                                 n0 = len(ov.get(fld) or [])
                                 blk += ['   「%s」：只追加 %s %d 筆，接在第 %d 筆之後：%s' % (nv.get('text'), fld, len(ws), n0, '、'.join(str(w) for w in ws))]
                                 if fld == 'collocations':
-                                    _b = _slot_slug(ov.get('text') or nv.get('text'))
-                                    _nm = [('%s_cp%d.mp3、%s_c%d.mp3' % (_b, n0 + j, _b, n0 + j)) for j in range(1, len(ws) + 1)]
-                                    blk += ['     ＋ 新搭配的音檔要錄音（搭配＋例句）：%s；既有的 %d 筆 mp3 編號不變' % ('；'.join(_nm[:4]) + ('…' if len(_nm) > 4 else ''), n0)]
+                                    _nm = ['words/%s.mp3' % _slot_slug(w) for w in ws]
+                                    blk += ['     ＋ 新搭配的音檔要錄音：%s，以及各自的例句（檔名依句子自動產生）；既有的 %d 筆 mp3 不變' % ('；'.join(_nm[:4]) + ('…' if len(_nm) > 4 else ''), n0)]
                                 else:
                                     blk += ['     ＋ 新增的例句音檔（第 %s 筆）要錄音；既有的 %d 筆 mp3 編號不變' % (('%d' % (n0 + 1)) if len(ws) == 1 else ('%d–%d' % (n0 + 1, n0 + len(ws))), n0)]
                         blk += example_add_lines(ov, nv)
@@ -1359,7 +1554,9 @@ class Daily(Profile):
                         up = [str(o.get('word') or o.get('text')) for o in c.get('upsert') or []]
                         out.append('  • %s：更新／新增 %s；移除 %s' % (name, '、'.join(up) or '—', '、'.join(c.get('remove') or []) or '—'))
                 if f.get('zh'):
-                    out.append('  • 中文翻譯：整篇取代')
+                    out.append('  • 中文翻譯：整篇取代' if old.get('zh') else '  • 中文翻譯：新增')
+                if f.get('level'):
+                    out.append('  • 難度：%s → %s' % ((old.get('level') or {}).get('score') or '無', f['level'].get('score')))
                 if f.get('presentation_phrases'):
                     out.append('  • 簡報句型：整組取代（%d → %d 句）' % (len(old.get('presentation_phrases') or []), len(f['presentation_phrases'])))
                 if f.get('questions'):
@@ -1371,18 +1568,29 @@ class Daily(Profile):
 
     def before_write(self, main_path, new_by_key, old_by_key):
         """寫主檔之前：文稿補丁要把舊版（整筆資料＋舊 mp3）複製到 _trash 當「版本備份」。回傳要交給 after_write 的狀態。"""
-        root, jobs = os.path.dirname(os.path.abspath(main_path)), []
+        root, jobs, tags, quiz = os.path.dirname(os.path.abspath(main_path)), [], {}, []
         for k, e in new_by_key.items():
+            if self.is_patch(e):   # 詳解附的單字分類：finalize 會把 e 換成整篇文章，所以先取出來
+                for t in patch_tags(e)[0]:
+                    tags.setdefault(t['word'], t)
+                if e.get('quiz'):
+                    quiz.append(copy.deepcopy({k_: e.get(k_) for k_ in ('week', 'day', 'extra_vocab', 'quiz')}))
             if self.is_text_patch(e) and old_by_key.get(k):
                 pp = ['presentation_phrases'] if e.get('presentation_phrases') else []
                 if self.norm_passage(e['passage']) != old_by_key[k].get('passage'):
                     jobs.append(dict(version_backup(root, old_by_key[k], ['passage', 'timing', 'edited', 'review_pending'] + pp, os.path.basename(main_path)), text=True))
                 elif pp:   # 只換句型：備份舊句型，音檔不動
                     jobs.append(dict(version_backup(root, old_by_key[k], pp, os.path.basename(main_path), audio=False), text=False))
-        return {'root': root, 'jobs': jobs} if jobs else None
+        return {'root': root, 'jobs': jobs, 'tags': list(tags.values()), 'quiz': quiz} if jobs or tags or quiz else None
 
     def after_write(self, state):
         if not state:
+            return
+        if state['tags']:
+            write_patch_tags(state['tags'])
+        if state['quiz']:
+            write_patch_quiz(state['quiz'], self._owners)
+        if not state['jobs']:
             return
         for j in state['jobs']:
             for a in j['abs']:
@@ -1518,15 +1726,16 @@ class Daily(Profile):
             if a.get('cefr') not in CEFR_VALUES:
                 er.append(p + '（%s）cefr 只能是 %s，目前是 %r' % (k, '／'.join(CEFR_VALUES), a.get('cefr')))
                 continue
-            bad = [x for x in a if x not in ('block', 'cefr') + LV_BLOCKS[blk]]
+            bad = [x for x in a if x not in ('block', 'cefr', 'zh') + LV_BLOCKS[blk]]
             if bad:
-                er.append(p + '（%s）多了欄位：%s；level_set 每筆只能有 block、鍵、cefr' % (k, '、'.join(bad)))
+                er.append(p + '（%s）多了欄位：%s；level_set 每筆只能有 block、鍵、cefr（和選填的 zh）' % (k, '、'.join(bad)))
                 continue
-            if (blk, k) in seen:
+            sk = (blk, k, _zh_key(a['zh']) if 'zh' in a else None)
+            if sk in seen:
                 wa.append(p + '（%s）在這個檔案裡重複，只採用第一筆' % k)
                 continue
-            seen.add((blk, k))
-            if ov is not None and _lv_find(ov, blk, a) is None:
+            seen.add(sk)
+            if ov is not None and not _lv_finds(ov, blk, a):
                 er.append(p + '：現有詳解的 %s 裡找不到「%s」（鍵要照抄現有項目的拼法）' % (blk, k))
                 continue
             n += 1
@@ -1760,7 +1969,22 @@ class Daily(Profile):
             for lk in ('forms', 'family', 'derived', 'pos_uses', 'senses', 'confusable', 'similar', 'grammar', 'key_words', 'chunks', 'paraphrase', 'nw_done', 'usages'):
                 if lk in v and not isinstance(v[lk], list):
                     er.append('「%s」%s 必須是陣列' % (t, lk))
-        return er, wa
+        return er, wa + patch_tags(e)[1] + patch_quiz(e, ctx.get('extras') or {})[1]
+
+    PROJ_LISTED = 8   # 週次 1–8 的專案屬於哪一本寫在 projects.js；之後的看文章的 book 欄位
+
+    def check_book(self, e, ctx, er, wa):
+        """book＝這篇專案文章放在網頁的哪一本：{"id": "speak", "name": "口說練習本", "code": "V", "no": 4}（網頁「新增文章」的提示詞會附上）。"""
+        w, d, b = e.get('week'), e.get('day'), e.get('book')
+        if b is not None:
+            if not (isinstance(b, dict) and re.match(r'^(work|speak|case|b\w+)$', str(b.get('id') or '')) and str(b.get('name') or '').strip()
+                    and re.match(r'^[A-Z]{1,2}$', str(b.get('code') or '')) and isinstance(b.get('no'), int) and not isinstance(b.get('no'), bool) and b['no'] >= 1):
+                er.append('book 格式不對：請把網頁提示詞裡的 book 整個物件原樣貼上（id、name、code、no 四個欄位）')
+            return
+        if not (isinstance(w, int) and isinstance(d, int)) or d < 8 or w <= self.PROJ_LISTED:
+            return
+        if not any(k[0] == w and isinstance(k[1], int) and k[1] >= 8 and o.get('book') for k, o in (ctx.get('olds') or {}).items() if isinstance(k[0], int)):
+            wa.append('沒有 book 欄位（AI 漏掉了），這篇會被放進「工作專案本」。要放別本：取消合併，把提示詞裡「・book：」後面的 {…} 補進 JSON 再合併')
 
     def validate(self, e, ctx):
         er, wa = [], []
@@ -1777,7 +2001,7 @@ class Daily(Profile):
         for k in ('week', 'day'):
             if not isinstance(e.get(k), int) or isinstance(e.get(k), bool):
                 er.append('%s 必須是整數' % k)
-        if isinstance(e.get('day'), int) and not 1 <= e['day'] <= 99:
+        if isinstance(e.get('day'), int) and not 1 <= e['day'] <= 499:   # 書切成小段後，一個專案可以超過 100 篇
             er.append('day 必須 ≥ 1（1–7 一般主題；8 以上＝D8 專案的第 1、2、3… 篇）')
         if e.get('project') is not None and not str(e.get('project')).strip():
             er.append('project 若有填，不可是空字串')
@@ -1792,6 +2016,7 @@ class Daily(Profile):
             pool = ((ctx.get('subtopics') or {}).get('D%s' % min(e.get('day'), 8)))
             if pool and e['subtopic'] not in pool:
                 wa.append('subtopic「%s」不在 D%s 的子題材清單內' % (e['subtopic'], e.get('day')))
+        self.check_book(e, ctx, er, wa)
         if e.get('type') not in ('Reading', 'Listening'):
             er.append("type 必須是 'Reading' 或 'Listening'")
         for k in ('passage', 'zh'):
@@ -2322,6 +2547,9 @@ class Part4(Part3):
 
     def is_candidate(self, fname):
         return fname.lower().startswith('p4_')
+
+    def is_auto(self, fname):
+        return self.is_candidate(fname)
 
     def describe(self, e):
         d = e.get('script') if isinstance(e, dict) else None
@@ -3941,10 +4169,14 @@ class VTags(Profile):
     def describe(self, e):
         return '%s／%s' % (e.get('word', ''), e.get('topic', '')) if isinstance(e, dict) else ''
 
-    def make_ctx(self, items, data):
+    @staticmethod
+    def codes(data):
         sp = data.get('_spec') if isinstance(data, dict) and isinstance(data.get('_spec'), dict) else {}
         pick = lambda k: sp.get(k) if isinstance(sp.get(k), dict) and sp.get(k) else VT_DEFAULT_SPEC[k]
-        return {'topics': pick('topics'), 'ctx': pick('ctx'), 'reg': pick('reg'), 'known': vtags_known_words()}
+        return {'topics': pick('topics'), 'ctx': pick('ctx'), 'reg': pick('reg')}
+
+    def make_ctx(self, items, data):
+        return dict(self.codes(data), known=vtags_known_words())
 
     def validate(self, e, ctx):
         er, wa = [], []
@@ -4011,6 +4243,266 @@ class VTags(Profile):
 
     def sort_items(self, items):
         items.sort(key=lambda x: _nz(x.get('word')) if isinstance(x, dict) else '')
+
+
+# ───── 詳解補丁附的單字分類（w1d3_extra.json 最外層的 "words"）─────
+_SIDE_MAIN = {}
+
+
+def _side_main(name):
+    """讀詳解補丁會一起寫的主檔（vtags＝vocab_tags.json、quiz＝quiz_items.json）→ (路徑, 資料, 錯誤)；
+    檔案不存在就給空的主檔（附預設規格）。依修改時間快取，只供讀取。"""
+    path = main_file(PROFILES[name])
+    if not os.path.isfile(path):
+        return path, empty_main(name), None
+    c = _SIDE_MAIN.setdefault(name, {'sig': None, 'val': None})
+    sig = (path, os.path.getmtime(path), os.path.getsize(path))
+    if c['sig'] != sig:
+        try:
+            data, err = read_json(path)
+            err = err or split_main(data)[1]
+        except (OSError, ValueError) as ex:
+            data, err = None, str(ex)
+        c['sig'], c['val'] = sig, (data, err)
+    return (path,) + c['val']
+
+
+def _side_write(name, path, data, items):
+    """排序、備份後寫回（data 是複本，items 是它的項目陣列）。"""
+    P = PROFILES[name]
+    P.sort_items(items)
+    if os.path.isfile(path):
+        backup_main(path, P.backup_prefix)
+    write_main(path, data, compact=P.compact)
+
+
+def patch_tags(e):
+    """詳解補丁附的分類 → (可以新增的分類, 問題說明)。已有分類的字直接略過（不覆蓋）；cefr 用同一筆詳解的等級。
+    分類的問題只當提醒，不會擋下詳解。"""
+    if not isinstance(e, dict) or not e.get('words'):
+        return [], []
+    P = PROFILES['vtags']
+    path, data, err = _side_main('vtags')
+    if err:
+        return [], ['vocab_tags.json 讀不到，這次不寫入分類：%s' % err]
+    have = {P.key(x) for x in split_main(data)[0]}
+    ctx = P.codes(data)
+    det = {_nz(v.get('text')): v for v in (e.get('extra_vocab') or []) if isinstance(v, dict) and v.get('type') in ('word', 'phrase')}
+    out, probs, seen = [], [], set()
+    raws, err = P.get_entries({'words': e['words']})
+    if err:
+        return [], ['words（單字分類）格式不對，這次不寫入分類']
+    for raw in raws:
+        k = P.key(raw)
+        if not k:
+            probs.append('有一筆單字分類看不出是哪個字，略過')
+            continue
+        if k in have or k in seen:
+            continue
+        seen.add(k)
+        if k not in det:
+            probs.append('「%s」的分類略過：這份檔案沒有這個字的詳解' % k)
+            continue
+        cf = det[k].get('cefr')
+        raw = dict(raw, cefr=cf if cf in P.CEFR_OK else None)
+        er, _ = P.validate(raw, ctx)
+        if er:
+            probs.append('「%s」的分類略過（詳解照常合併）：%s' % (k, '；'.join(er[:3])))
+            continue
+        P.finalize(raw, None)
+        out.append(raw)
+    miss = [k for k in det if k not in have and k not in seen]
+    if miss:
+        probs.append('AI 沒有附上分類，會留在「未分類」：%s' % '、'.join(miss))
+    return out, probs
+
+
+def write_patch_tags(tags):
+    """詳解寫成功後，把分類加進 vocab_tags.json（先備份）。失敗只提醒，詳解不受影響。"""
+    try:
+        path, data, err = _side_main('vtags')
+        if err:
+            raise ValueError(err)
+        P, data = PROFILES['vtags'], copy.deepcopy(data)
+        items = split_main(data)[0]
+        have = {P.key(x) for x in items}
+        new = [t for t in tags if P.key(t) not in have]
+        if not new:
+            return
+        items.extend(new)
+        _side_write('vtags', path, data, items)
+        LAST_MERGE_INFO.append('🏷 已同時分類 %d 個單字（寫進 vocab_tags.json，不用再到「單字分類」做一次）：%s' % (
+            len(new), '、'.join(t['word'] for t in new)))
+        rv = [t['word'] for t in new if t['review']]
+        if rv:
+            LAST_MERGE_INFO.append('   其中 AI 標為「待確認」：%s' % '、'.join(rv))
+    except Exception as ex:
+        LAST_MERGE_INFO.append('⚠ 詳解已合併，但單字分類沒有寫入：%s。這些字仍在「🏷 單字分類」的「未分類」。' % ex)
+
+
+# ───── 詳解補丁附的考題（w1d3_extra.json 最外層的 "quiz"）─────
+# {"quiz": {"audit": [{"cov": ["collocations:2"], "stem": "…", "opts": […], "ans": 0, "why": "…"}]}}
+# 出題時詳解還沒寫進題庫，AI 拿不到考點 ID，所以只標「區塊:第幾筆」，由這裡換成 ID，並補 id／a／w／src／kind。
+
+def _cov_norm(s):
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9\u4e00-\u9fff]+', ' ', str('' if s is None else s).lower())).strip()
+
+
+def cov_points(e):
+    """詳解 → [(區塊, 第幾筆, 考點 ID)…]。規則和網頁 quiz.js 的 qzCovPoints 完全相同（改一邊要改兩邊）；不含深入詳解。"""
+    out, seen = [], set()
+
+    def add(blk, i, pre, key):
+        key = str(key or '').strip()
+        if not key:
+            return
+        cid, n = pre + ':' + key, 1
+        while cid in seen:
+            n += 1
+            cid = '%s:%s#%d' % (pre, key, n)
+        seen.add(cid)
+        out.append((blk, i, cid))
+
+    def rows(k):
+        v = e.get(k)
+        return [(i, o) for i, o in enumerate(v if isinstance(v, list) else [], 1) if isinstance(o, dict)]
+    first = lambda s, n: ' '.join(_cov_norm(s).split(' ')[:n])
+    for blk, pre, ks in (('collocations', 'col', ('phrase', 'p')), ('confusable', 'cf', ('word', 'phrase')),
+                         ('similar', 'sim', ('phrase', 'word')), ('derived', 'der', ('w',))):
+        for i, o in rows(blk):
+            add(blk, i, pre, _cov_norm(next((o[k] for k in ks if o.get(k)), '')))
+    for blk, pre in (('senses', 'sn'), ('pos_uses', 'pos')):
+        for i, o in rows(blk):
+            add(blk, i, pre, _cov_norm(o.get('pos')) + ':' + _cov_norm(o.get('zh')))
+    if e.get('type') == 'sentence':
+        for i, o in rows('grammar'):
+            if o.get('point'):
+                add('grammar', i, 'gn', first(o['point'], 8) or _cov_norm(o['point'])[:16])
+    else:
+        ps = [p.strip() for p in re.split(r'\n\s*\n', str(e.get('grammar_note') or '')) if p.strip()]
+        for i, p in enumerate(ps, 1):
+            lines = [x.strip() for x in p.split('\n') if x.strip()]
+            m = next((m for m in (re.match(r'[✓✗✔✘×○]\s*(.+)$', x) for x in lines) if m), None)
+            if m:
+                en = re.sub(r'[（(].*$', '', m.group(1))
+            else:
+                m = re.search(r"[A-Za-z][A-Za-z' -]{3,}", p)
+                en = m.group(0) if m else ''
+            add('grammar_note', i, 'gn', first(en, 6) or _cov_norm(lines[0])[:12])
+    if str(e.get('pattern') or '').strip():
+        add('pattern', 1, 'pat', _cov_norm(e['pattern'])[:40])
+    if str(e.get('note') or '').strip():
+        add('note', 1, 'note', 'main')
+    return out
+
+
+_QZ_BLOCK = {'collocations': ('pattern', '片語句型', 'p'), 'pattern': ('pattern', '片語句型', 'p'), 'grammar_note': ('grammar_note', '文法', 'g')}   # 區塊 → (src, kind, id 碼)；其餘是重點（和 quiz.js 的 MAP 相同）
+
+
+def quiz_by_word(e):
+    """補丁的 "quiz" → {字（_nz 後）: [題目…]}。接受 {字: [題…]}，也接受每題自帶 w 的陣列。格式不對回傳 {}。"""
+    q, out = e.get('quiz'), {}
+    pairs = list(q.items()) if isinstance(q, dict) else [(o.get('w'), [o]) for o in q if isinstance(o, dict)] if isinstance(q, list) else []
+    for w, qs in pairs:
+        if _nz(w) and isinstance(qs, list):
+            out.setdefault(_nz(w), []).extend(o for o in qs if isinstance(o, dict))
+    return out
+
+
+def _quiz_details(e):
+    return {_nz(v.get('text')): v for v in (e.get('extra_vocab') or []) if isinstance(v, dict) and v.get('type') in ('word', 'phrase')}
+
+
+def patch_quiz(e, owners, more=()):
+    """詳解補丁附的考題 → (可以新增的題目（quiz_items.json 的格式）, 問題說明)。owners＝{字: (week, day)} 詳解放在哪一篇，沒有就是補丁這一篇。
+    考點都已經有題目的不加（同一份檔案重複合併不會多出題目）。題目的問題只當提醒，不會擋下詳解。more＝同一次合併前面已經要加的題。"""
+    if not isinstance(e, dict) or not e.get('quiz'):
+        return [], []
+    P = PROFILES['quiz']
+    path, data, err = _side_main('quiz')
+    if err:
+        return [], ['quiz_items.json 讀不到，這次不寫入考題：%s' % err]
+    qs = quiz_by_word(e)
+    if not qs:
+        return [], ['quiz（考題）格式不對，這次不寫入考題']
+    bank = [x for x in split_main(data)[0] if isinstance(x, dict)] + list(more)
+    det, out, probs = _quiz_details(e), [], []
+    for k, raws in qs.items():
+        v = det.get(k)
+        if not v:
+            probs.append('「%s」的考題略過：這份檔案沒有這個字的詳解' % k)
+            continue
+        text = str(v['text']).strip()
+        aid = did(*(owners.get(Daily.xkey(v)) or (e.get('week'), e.get('day'))))
+        names = {k, _nz(v.get('lemma') or k)}
+        have = {str(c) for x in bank if x.get('a') == aid and not x.get('retired') and _nz(x.get('w')) in names for c in (x.get('cov') or [])}
+        pts = {'%s:%d' % (b, i): cid for b, i, cid in cov_points(v)}
+        slug = re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')[:28] or 'x'
+        top = {}
+        for x in bank + out:
+            m = re.match(re.escape('%s-%s-' % (aid, slug)) + r'([gpsn])-(\d+)', str(x.get('id') or ''))
+            if m:
+                top[m.group(1)] = max(top.get(m.group(1), 0), int(m.group(2)))
+        bad = 0
+        for q in raws:
+            cv = q.get('cov') if isinstance(q.get('cov'), list) else [q.get('cov')]
+            refs = [r for r in dict.fromkeys(re.sub(r'\s+', '', str(c or '')) for c in cv) if r in pts]
+            if not refs:
+                bad += 1
+                probs.append('「%s」有一題略過：cov 對不到這筆詳解的內容（%s）' % (text, '、'.join(map(str, cv))[:60]))
+                continue
+            cov = list(dict.fromkeys(pts[r] for r in refs))
+            if all(c in have for c in cov):
+                continue
+            src, kind, code = _QZ_BLOCK.get(refs[0].split(':')[0], ('note', '重點', 'n'))
+            it = {'id': '%s-%s-%s-%d' % (aid, slug, code, top.get(code, 0) + 1), 'a': aid, 'w': text, 'src': src, 'kind': kind}
+            it.update({f: q.get(f) for f in ('stem', 'opts', 'ans', 'why')}, cov=cov)
+            er, _ = P.validate(it, {'arts': {aid: {k}}, 'ids': {}})
+            if er:
+                bad += 1
+                probs.append('「%s」有一題略過（詳解照常合併）：%s' % (text, '；'.join(er[:2])))
+                continue
+            P.finalize(it, None)
+            top[code] = top.get(code, 0) + 1
+            out.append(it)
+    miss = [str(v['text']) for k, v in det.items() if k not in qs and Daily.xkey(v) not in owners]
+    if miss:
+        probs.append('AI 沒有附上考題，會留在「AI 考題維護」：%s' % '、'.join(miss))
+    return out, probs
+
+
+def quiz_summary(e, items):
+    """每個字一行：幾題、詳解的考點涵蓋幾項。"""
+    out = []
+    for k, v in _quiz_details(e).items():
+        its = [x for x in items if _nz(x['w']) == k]
+        if its:
+            ids = {c for _, _, c in cov_points(v)}
+            n = len(ids & {c for x in its for c in x['cov']})
+            out.append('%s：%d 題，考點 %d／%d%s' % (v['text'], len(its), n, len(ids), '' if n == len(ids) else '（其餘留在「AI 考題維護」）'))
+    return out
+
+
+def write_patch_quiz(patches, owners):
+    """詳解寫成功後，把考題加進 quiz_items.json（先備份）。失敗只提醒，詳解不受影響。"""
+    try:
+        path, data, err = _side_main('quiz')
+        if err:
+            raise ValueError(err)
+        data, new, lines = copy.deepcopy(data), [], []
+        for e in patches:
+            qs, _ = patch_quiz(e, owners, new)
+            new += qs
+            lines += quiz_summary(e, qs)
+        if not new:
+            return
+        items = split_main(data)[0]
+        items.extend(new)
+        _side_write('quiz', path, data, items)
+        LAST_MERGE_INFO.append('🎯 已同時加入 %d 題考題（寫進 quiz_items.json）。請抽看幾題，程式檢查不了正解對不對：' % len(new))
+        LAST_MERGE_INFO.extend('   ' + s for s in lines)
+    except Exception as ex:
+        LAST_MERGE_INFO.append('⚠ 詳解已合併，但考題沒有寫入：%s。這些字仍在「AI 考題維護」。' % ex)
 
 
 # ───── deep（深入詳解；主檔 word_deep.json，與 daily.json 分開）─────
@@ -4988,6 +5480,8 @@ def analyze(P, path, ctx_base, items):
         info['fatal'] = '檔案內沒有任何題目'
         return info
     single = len(entries) == 1
+    unified = P.name == 'daily' and isinstance(data, dict) and 'levels' in data
+    info['levels'] = {}   # 沿用題庫等級的說明：{題目的鍵: [說明…]}
     for e in entries:
         k = kind_of(e)
         if k and k != P.name:
@@ -4995,8 +5489,13 @@ def analyze(P, path, ctx_base, items):
         else:
             ctx = dict(ctx_base, name=info['name'], single=single)
             er, wa = P.validate(e, ctx)
+            if P.name == 'daily' and not er and not unified:   # 等級統一檔是特地要改等級的，不套用
+                info['levels'][P.key(e)] = harmonize_levels(e, items)
         info['entries'].append((e, er, wa))
     return info
+
+
+LV_NOTES = {}   # 這次合併沿用題庫等級的說明：{題目的鍵: [說明…]}，給確認視窗顯示
 
 
 def plan_merge(P, paths, items, data):
@@ -5004,6 +5503,8 @@ def plan_merge(P, paths, items, data):
     ctx_base = P.make_ctx(items, data)
     existing = {P.key(x): x for x in items if isinstance(x, dict)}
     batch, skipped, file_ok, warned = {}, [], {}, 0
+    more = {}
+    LV_NOTES.clear()
     for p in paths:
         info = analyze(P, p, ctx_base, items)
         file_ok[p] = True
@@ -5022,6 +5523,8 @@ def plan_merge(P, paths, items, data):
                 file_ok[p] = False
                 continue
             warned += 1 if wa else 0
+            if k in info['levels']:   # 再比一次同一批前面的檔案
+                LV_NOTES[k] = info['levels'][k] + harmonize_levels(e, items, more)
             batch[k] = (e, p)
     same = sorted((k for k in batch if k in existing and P.same_content(existing[k], batch[k][0])), key=P.key_sort)
     add = sorted((k for k in batch if k not in existing), key=P.key_sort)
@@ -5058,6 +5561,23 @@ def main_file(P):
     p = os.path.join(BASE, P.main_name)
     q = os.path.join(BASE, 'exam', P.main_name)
     return q if not os.path.isfile(p) and os.path.isfile(q) else p
+
+
+def empty_main(name):
+    """第一次使用、主檔還不存在時的空主檔；沒有預設內容的題庫回傳 None。"""
+    return {'quiz': {'_spec': QUIZ_SPEC, 'items': []}, 'vtags': {'_spec': VT_DEFAULT_SPEC, 'items': []},
+            'explain': {'items': []}, 'deep': {'items': []}, 'reports': {'items': []}}.get(name)
+
+
+def ensure_main(P):
+    """主檔位置；不存在而且可以自動建立的就先建立。"""
+    p, data = main_file(P), empty_main(P.name)
+    if data and not os.path.isfile(p):
+        try:
+            write_main(p, data, compact=P.compact)
+        except OSError:
+            pass
+    return p
 
 
 def proj_root(main_path):
@@ -5498,27 +6018,96 @@ def list_candidates(P, folder, main_path):
     return found
 
 
-def auto_profile():
-    """沒指定時：選「等待合併的副檔最多」的題庫；一樣多就依 daily、photo、part2 順序。"""
-    best, best_n = 'daily', -1
+# ---------- 自動判斷副檔種類：檔名和內容都對得上才算確定 ----------
+SITE_JSON = {'audio_check_cache.json', 'audio-renames.json', 'azure-usage.json', 'deep-audio.json', 'kokoro-voices.json', 'site_files.json',
+             'trash-index.json', 'vocab_index.json', 'voices-log.json'}   # 網站自己用的檔案，不是副檔
+
+
+def name_kinds(fname):
+    """檔名像哪些題庫的副檔。"""
+    ks = [k for k in ORDER if PROFILES[k].is_candidate(fname) and PROFILES[k].is_auto(fname)]
+    return [k for k in ks if k != 'daily'] or ks   # w1d1_explain.json 也符合 daily 的檔名規則：以較明確的為準
+
+
+def content_kind(data):
+    """內容是哪個題庫的副檔；看不出來、或混了好幾種，回傳 None。"""
+    if isinstance(data, dict):
+        if isinstance(data.get('levels'), list):   # 等級統一檔
+            return 'daily'
+        for k, prof in (('quiz_items', 'quiz'), ('reports', 'reports'), ('explains', 'explain'), ('words', 'vtags')):
+            if isinstance(data.get(k), (list, dict)) and 'week' not in data:
+                return prof
+        data = next((data[k] for k in ('items', 'week_entries', 'entries') if isinstance(data.get(k), list)), [data])
+    ks = {kind_of(x) for x in data} if isinstance(data, list) else set()
+    return ks.pop() if len(ks) == 1 else None
+
+
+def detect_kind(path):
+    """→ (種類, 不確定的原因)。種類 None 而且原因是空的＝不是副檔；有原因＝不要自動合併，讓使用者自己選。"""
+    name = os.path.basename(path)
+    if name.lower() in SITE_JSON or name.lower().startswith(('ref_', 'audio-redo')) or '_current' in name.lower():
+        return None, ''
+    named = name_kinds(name)
+    if not named and os.path.getsize(path) > 3 * 1024 * 1024:   # 檔名不像副檔的大檔：不讀
+        return None, ''
     try:
-        names = os.listdir(BASE)
+        data, err = read_json(path)
+    except (OSError, ValueError) as ex:
+        data, err = None, str(ex)
+    if err:
+        return (named[0], '') if len(named) == 1 else (None, err)   # 檔名很明確：交給檢查去顯示哪裡壞掉
+    k = content_kind(data)
+    if not k:
+        return None, '檔名像「%s」，但內容看不出是哪一種' % TITLE_OF[named[0]] if named else ''
+    if named and k not in named:
+        return None, '檔名像「%s」，內容卻像「%s」' % (TITLE_OF[named[0]], TITLE_OF[k])
+    return k, '' if named else '檔名看不出種類，內容像「%s」' % TITLE_OF[k]
+
+
+def list_auto(folder):
+    """自動判斷模式的副檔清單：[(路徑, 種類, 不確定的原因)]，依題庫順序（詳解先合併，考題與分類才對得到字）。"""
+    try:
+        names = sorted(os.listdir(folder))
     except OSError:
-        names = []
-    for k in ORDER:
-        P = PROFILES[k]
-        n = sum(1 for f in names if (f.lower().endswith('.json') or TAGS_RE.search(f)) and f.lower() not in MAIN_NAMES
-                and P.is_candidate(f) and P.is_auto(f))
-        if n > best_n:
-            best, best_n = k, n
-    return best
+        return []
+    out = []
+    for n in names:
+        p = os.path.abspath(os.path.join(folder, n))
+        if (n.lower().endswith('.json') or TAGS_RE.search(n)) and not n.startswith('.') and n.lower() not in MAIN_NAMES and os.path.isfile(p):
+            out.append((p,) + detect_kind(p))
+    return sorted(out, key=lambda x: ORDER.index(x[1]) if x[1] else len(ORDER))
 
 
 # ───────────────────────── 介面 ─────────────────────────
 
-def ask_text(root, title, text, mode='okcancel'):
+def bind_enter(win, action):
+    """在 win 按 Enter（含數字鍵盤）執行 action；若用 Tab 移到某個按鈕上，則改按那個按鈕。
+    「在這個視窗按下、再放開」才算一次：按住不放或前一個視窗殘留的按鍵，不會連續觸發。"""
+    from tkinter import ttk
+    down = {'v': False}
+
+    def press(_):
+        down['v'] = True
+
+    def release(_):
+        if not down['v']:
+            return
+        down['v'] = False
+        w = win.focus_get()
+        if isinstance(w, ttk.Button):
+            w.invoke()
+        else:
+            action()
+
+    for key in ('Return', 'KP_Enter'):
+        win.bind('<KeyPress-%s>' % key, press)
+        win.bind('<KeyRelease-%s>' % key, release)
+
+
+def ask_text(root, title, text, mode='okcancel', enter=True):
     """可選取、可複製的確認視窗（取代 messagebox.askokcancel / askyesnocancel，後者的文字無法選取）。
-    mode='okcancel'：確定→True、取消→False；mode='yesnocancel'：是→True、否→False、取消／關閉視窗→None。"""
+    mode='okcancel'：確定→True、取消→False；mode='yesnocancel'：是→True、否→False、取消／關閉視窗→None。
+    enter=True：按 Enter＝是／確定；False＝不接受 Enter（要逐題判斷的問題用）。"""
     import tkinter as tk
     from tkinter import ttk
     yn = (mode == 'yesnocancel')
@@ -5559,15 +6148,18 @@ def ask_text(root, title, text, mode='okcancel'):
 
     btn_copy = ttk.Button(bar, text='複製全部', command=copy_all)
     btn_copy.pack(side='left')
+    hint = '（Enter）' if enter else ''
     if yn:
         ttk.Button(bar, text='取消', command=lambda: done(None)).pack(side='right')
         ttk.Button(bar, text='否', command=lambda: done(False)).pack(side='right', padx=6)
-        ttk.Button(bar, text='是', command=lambda: done(True)).pack(side='right')
+        ttk.Button(bar, text='是' + hint, command=lambda: done(True)).pack(side='right')
     else:
         ttk.Button(bar, text='取消', command=lambda: done(False)).pack(side='right')
-        ttk.Button(bar, text='確定', command=lambda: done(True)).pack(side='right', padx=6)
+        ttk.Button(bar, text='確定' + hint, command=lambda: done(True)).pack(side='right', padx=6)
     win.protocol('WM_DELETE_WINDOW', lambda: done(cancel_val))
     win.bind('<Escape>', lambda e: done(cancel_val))
+    if enter:
+        bind_enter(win, lambda: done(True))
     try:
         win.update_idletasks()
         x = root.winfo_rootx() + max(0, (root.winfo_width() - win.winfo_width()) // 2)
@@ -5589,7 +6181,7 @@ def run_gui(start):
     root.geometry('1120x720')
     root.minsize(760, 600)
 
-    st = {'prof': PROFILES[start], 'main': None, 'rows': {}, 'infos': {}, 'merged': {}, 'same': []}
+    st = {'prof': PROFILES.get(start), 'main': None, 'rows': {}, 'infos': {}, 'merged': {}, 'same': [], 'kinds': {}, 'force': {}}   # prof＝None：自動判斷；kinds＝{路徑: 種類}；force＝使用者指定的種類
     show_hidden_var = tk.BooleanVar(value=False)   # 預設隱藏：不是題庫的 json、內容與主檔相同的副檔
     move_var = tk.BooleanVar(value=True)
     del_same_var = tk.BooleanVar(value=True)   # 內容與主檔相同、不需合併的副檔：直接刪除（不移到 merged）
@@ -5601,12 +6193,16 @@ def run_gui(start):
         return st['prof']
 
     # 題庫選擇列
-    sel = ttk.Frame(root, padding=(12, 12, 12, 0))
+    sel0 = ttk.Frame(root, padding=(12, 12, 12, 0))
+    sel0.pack(fill='x')
+    ttk.Label(sel0, text='種類：', font=(None, 10, 'bold')).pack(side='left')
+    sel = ttk.Frame(root, padding=(12, 4, 12, 0))
     sel.pack(fill='x')
-    ttk.Label(sel, text='題庫：', font=(None, 10, 'bold')).pack(side='left')
+    ttk.Label(sel, text='自己選：', font=(None, 10, 'bold')).pack(side='left')
     sel2 = ttk.Frame(root, padding=(12, 4, 12, 0))   # 第二排：Part 1–7
     sel2.pack(fill='x')
     ttk.Label(sel2, text='Part：', font=(None, 10, 'bold')).pack(side='left')
+    ttk.Radiobutton(sel0, text='自動判斷（建議）', value='auto', variable=prof_var, command=lambda: switch()).pack(side='left', padx=(8, 0))
     for k in ORDER:
         row = sel2 if k == 'photo' or k.startswith('part') else sel
         ttk.Radiobutton(row, text='%s（%s）' % (PROFILES[k].title, PROFILES[k].main_name), value=k,
@@ -5625,6 +6221,11 @@ def run_gui(start):
     ttk.Button(mid, text='重新掃描', command=lambda: refresh()).pack(side='right')
     ttk.Checkbutton(mid, text='顯示不相關／內容相同的檔案', variable=show_hidden_var, command=lambda: refresh()).pack(side='right', padx=(0, 12))
     ttk.Button(mid, text='刪除內容相同的副檔', command=lambda: delete_same()).pack(side='right', padx=(0, 8))
+    force_btn = ttk.Menubutton(mid, text='指定種類…')
+    force_menu = tk.Menu(force_btn, tearoff=False)
+    for k in ORDER:
+        force_menu.add_command(label=TITLE_OF[k], command=lambda k=k: force_kind(k))
+    force_btn.configure(menu=force_menu)
 
     # 清單
     box = ttk.Frame(root, padding=(12, 0))
@@ -5654,19 +6255,21 @@ def run_gui(start):
     ttk.Checkbutton(bot, text='合併成功後，把副檔移到 merged 資料夾', variable=move_var).pack(side='left')
     ttk.Checkbutton(bot, text='內容相同的副檔直接刪除', variable=del_same_var).pack(side='left', padx=(12, 0))
     ttk.Button(bot, text='清理 backup／merged…', command=lambda: open_cleanup()).pack(side='left', padx=(12, 0))
-    ttk.Button(bot, text='合併選取的檔案', command=lambda: do_merge()).pack(side='right')
+    ttk.Button(bot, text='合併選取的檔案（Enter）', command=lambda: do_merge()).pack(side='right')
     ttk.Button(bot, text='模擬合併（預覽變更）', command=lambda: do_preview()).pack(side='right', padx=(0, 8))
     ttk.Button(bot, text='手動錄音清單…', command=lambda: manual_clicked()).pack(side='right', padx=(0, 8))
 
     def audio_folder():
         """auto-speech 腳本讀的是「放 json 的資料夾」；主檔若在別處，就用主檔所在資料夾。"""
         m = st['main']
-        if m and os.path.basename(m).lower() == P().main_name.lower():
+        if m and P() and os.path.basename(m).lower() == P().main_name.lower():
             return proj_root(m)
         return BASE
 
     def manual_clicked():
         k = prof_var.get()
+        if k == 'auto':
+            k = next((x for x in ORDER if st['merged'].get(x) and x not in ('quiz', 'explain', 'vtags', 'deep', 'reports')), 'daily')
         if k in ('quiz', 'explain', 'vtags', 'deep'):
             messagebox.showinfo('手動錄音清單', '%s沒有音檔，不需要錄音。' % TITLE_OF[k], parent=root)
             return
@@ -5678,8 +6281,7 @@ def run_gui(start):
         detail.insert('1.0', text)
         detail.configure(state='disabled')
 
-    def load_main():
-        p = st['main']
+    def load_main(p):
         if not p or not os.path.isfile(p):
             return None, None, '找不到主檔'
         data, err = read_json(p)
@@ -5690,43 +6292,38 @@ def run_gui(start):
             return None, None, err
         return data, items, None
 
+    def main_path(p_):
+        """這個題庫的主檔：手動選題庫時用畫面上那個，自動判斷時用預設位置。"""
+        return st['main'] if P() else ensure_main(p_)
+
     def set_main(p):
         st['main'] = p
         main_var.set(p if p else '（尚未選擇）')
 
     def switch():
-        st['prof'] = PROFILES[prof_var.get()]
+        st['prof'] = PROFILES.get(prof_var.get())
+        st['force'].clear()
         open_default_main()
         refresh()
 
+    def force_kind(k):
+        ps = [st['rows'][i] for i in tree.selection() if i in st['rows']]
+        if not ps:
+            messagebox.showinfo('沒有選取檔案', '請先在清單中點選要指定種類的檔案。', parent=root)
+            return
+        st['force'].update({p: k for p in ps})
+        refresh(select=ps)
+
     def open_default_main():
+        if not P():
+            root.title('TOEIC Coach ─ 題庫合併工具（自動判斷）')
+            st['main'] = None
+            main_var.set('依每個檔案的種類自動選擇')
+            force_btn.pack(side='right', padx=(0, 8))
+            return
+        force_btn.pack_forget()
         root.title('TOEIC Coach ─ 題庫合併工具（%s）' % P().title)
-        default = main_file(P())
-        if P().name == 'quiz' and not os.path.isfile(default):   # 第一次使用：自動建立空的 quiz_items.json
-            try:
-                write_main(default, {'_spec': QUIZ_SPEC, 'items': []}, compact=True)
-            except OSError:
-                pass
-        if P().name == 'explain' and not os.path.isfile(default):
-            try:
-                write_main(default, {'items': []}, compact=True)
-            except OSError:
-                pass
-        if P().name == 'vtags' and not os.path.isfile(default):   # 第一次使用：自動建立空的 vocab_tags.json（附預設規格）
-            try:
-                write_main(default, {'_spec': VT_DEFAULT_SPEC, 'items': []}, compact=False)
-            except OSError:
-                pass
-        if P().name == 'deep' and not os.path.isfile(default):   # 第一次使用：自動建立空的 word_deep.json
-            try:
-                write_main(default, {'items': []}, compact=False)
-            except OSError:
-                pass
-        if P().name == 'reports' and not os.path.isfile(default):   # 第一次使用：自動建立空的 reports_ai.json
-            try:
-                write_main(default, {'items': []}, compact=False)
-            except OSError:
-                pass
+        default = ensure_main(P())
         if os.path.isfile(default):
             set_main(default)
         else:
@@ -5739,22 +6336,45 @@ def run_gui(start):
                     set_main(os.path.abspath(p))
 
     def refresh(select=None):
-        p_ = P()
-        data, items, err = load_main()
-        items = items or []
-        ctx_base = p_.make_ctx(items, data) if data is not None else {}
-        existing = {p_.key(x): x for x in items if isinstance(x, dict)}
         tree.delete(*tree.get_children())
-        st['rows'], st['infos'], st['same'] = {}, {}, []
+        st['rows'], st['infos'], st['same'], st['kinds'] = {}, {}, [], {}
         auto = []
-        hidden_unrelated, hidden_same = 0, 0
-        for i, p in enumerate(list_candidates(p_, BASE, st['main'])):
+        hidden_unrelated, hidden_same, main_err = 0, 0, None
+        if P():
+            files = [(p, P().name, '') for p in list_candidates(P(), BASE, st['main'])]
+        else:
+            files = [(p, st['force'][p], '') if p in st['force'] else (p, k, why) for p, k, why in list_auto(BASE)]
+            files.sort(key=lambda x: ORDER.index(x[1]) if x[1] else len(ORDER))
+        mains = {}   # 種類 → (items, ctx_base, existing)
+
+        def main_of(k):
+            nonlocal main_err
+            if k not in mains:
+                data, items, err = load_main(main_path(PROFILES[k]))
+                if err:
+                    main_err = main_err or '%s：%s' % (PROFILES[k].main_name, err)
+                items = items or []
+                mains[k] = (items, PROFILES[k].make_ctx(items, data) if data is not None else {}, {PROFILES[k].key(x): x for x in items if isinstance(x, dict)})
+            return mains[k]
+        if P():
+            main_of(P().name)   # 沒有副檔時，主檔有問題也要顯示
+        for n, (p, k, why) in enumerate(files):
+            iid = str(n)
+            if not k:   # 自動判斷不出來
+                if not why:
+                    hidden_unrelated += 1
+                    continue
+                st['infos'][p] = {'path': p, 'name': os.path.basename(p), 'fatal': why, 'entries': []}
+                st['rows'][iid] = p
+                tree.insert('', 'end', iid=iid, values=(os.path.basename(p), '？ 請自己指定', '？ %s → 選取後按「指定種類…」' % why))
+                continue
+            p_ = PROFILES[k]
+            items, ctx_base, existing = main_of(k)
             info = analyze(p_, p, ctx_base, items)
-            st['infos'][p] = info
-            iid = str(i)
+            st['infos'][p], st['kinds'][p] = info, k
             fatal_ = info['fatal'] or ''
             unrelated = fatal_.startswith('不是題庫資料') or fatal_ == '檔案內沒有任何題目'
-            if unrelated and not show_hidden_var.get():
+            if unrelated and P() and not show_hidden_var.get():
                 hidden_unrelated += 1
                 continue
             if info['fatal']:
@@ -5774,10 +6394,11 @@ def run_gui(start):
                     status = '✖ 資料有誤：' + ents[0][1][0]
                 elif ok_e and same == len(ok_e) and not bad:
                     status = '＝ 內容與主檔相同，不需合併'
-                    st['same'].append(p)
-                    if not show_hidden_var.get():
-                        hidden_same += 1
-                        continue
+                    if not why:   # 種類不確定的不列入「內容相同可刪除」
+                        st['same'].append(p)
+                        if not show_hidden_var.get():
+                            hidden_same += 1
+                            continue
                 else:
                     parts = ['✔ 可合併' if not bad else '✔ 部分可合併（%d 筆有誤）' % bad]
                     if new:
@@ -5789,37 +6410,42 @@ def run_gui(start):
                     if warn:
                         parts.append('⚠ 有提醒')
                     status = '，'.join(parts)
+            if why:
+                status = '？ %s，沒有自動勾選。%s' % (why, status)
             st['rows'][iid] = p
-            tree.insert('', 'end', iid=iid, values=(os.path.basename(p), content, status))
+            tree.insert('', 'end', iid=iid, values=(os.path.basename(p), content if P() else '【%s】%s' % (p_.title, content), status))
             good = not info['fatal'] and any(
                 not er and not (p_.key(e) in existing and p_.same_content(existing[p_.key(e)], e))
                 for e, er, _ in info['entries'])
-            if good and (p_.is_auto(os.path.basename(p)) or (select and p in select)):
+            sure = p_.is_auto(os.path.basename(p)) if P() else not why
+            if good and (sure or (select and p in select)):
                 auto.append(iid)
         if auto:
             tree.selection_set(auto)
         on_select()
-        if err and st['main']:
-            set_detail('主檔讀取失敗：%s' % err)
+        if main_err and (st['main'] or not P()):
+            set_detail('主檔讀取失敗：%s' % main_err)
         elif not st['rows']:
             hid = []
             if hidden_unrelated:
-                hid.append('%d 個不是此題庫的 json' % hidden_unrelated)
+                hid.append('%d 個%s' % (hidden_unrelated, '不是此題庫的 json' if P() else '不是副檔的 json'))
             if hidden_same:
                 hid.append('%d 個內容與主檔相同的副檔' % hidden_same)
-            if hid:
+            if not P() and not hidden_same:
+                set_detail('沒有等待合併的副檔。\n請把 AI 回傳的 JSON 放在這個資料夾，再按「重新掃描」。')
+            elif hid:
                 set_detail('沒有需要合併的副檔。\n（已隱藏：%s；勾選上方「顯示不相關／內容相同的檔案」可顯示）' % '、'.join(hid))
             else:
-                set_detail(p_.empty_hint)
+                set_detail(P().empty_hint)
 
     def on_select(_=None):
-        p_ = P()
         lines = []
         for iid in tree.selection():
             info = st['infos'].get(st['rows'].get(iid))
             if not info:
                 continue
-            lines.append('【%s】' % info['name'])
+            p_ = PROFILES.get(st['kinds'].get(info['path']))
+            lines.append('【%s】%s' % (info['name'], '' if P() or not p_ else p_.title))
             if info['fatal']:
                 lines.append('  ✖ ' + info['fatal'])
             for e, er, wa in info['entries']:
@@ -5899,46 +6525,74 @@ def run_gui(start):
         ttk.Button(bt, text='取消', command=win.destroy).pack(side='right', padx=(0, 8))
         win.grab_set()
 
+    def picked():
+        """選取的檔案依題庫分組：[(題庫, [路徑…])]（依 ORDER，詳解先合併）；沒有可用的就提示並回傳 []。"""
+        if P() and not st['main']:
+            messagebox.showwarning('尚未選擇主檔', '請把 %s 放在程式所在資料夾，再點一次上方的題庫。' % P().main_name, parent=root)
+            return []
+        by, unknown = {}, []
+        for i in tree.selection():
+            p = st['rows'].get(i)
+            if p in st['kinds']:
+                by.setdefault(st['kinds'][p], []).append(p)
+            elif p:
+                unknown.append(os.path.basename(p))
+        if unknown:
+            messagebox.showinfo('還不知道種類', '這些檔案要先指定種類（選取後按「指定種類…」）：\n\n' + '\n'.join(unknown), parent=root)
+            return []
+        if not by:
+            messagebox.showinfo('沒有選取檔案', '請先在清單中選取副檔。', parent=root)
+        return [(PROFILES[k], by[k]) for k in ORDER if k in by]
+
     def do_preview():
-        p_ = P()
-        if not st['main']:
-            messagebox.showwarning('尚未選擇主檔', '請把 %s 放在程式所在資料夾，再點一次上方的題庫。' % p_.main_name, parent=root)
-            return
-        data, items, err = load_main()
-        if err:
-            messagebox.showerror('主檔無法使用', err, parent=root)
-            return
-        paths = [st['rows'][i] for i in tree.selection() if i in st['rows']]
-        if not paths:
-            messagebox.showinfo('沒有選取檔案', '請先在清單中選取要預覽的副檔。', parent=root)
-            return
-        try:
-            plan = plan_merge(p_, paths, items, data)
-            secs, notes = preview_changes(p_, data, items, plan['batch'])
-            audio = p_.confirm_notes({k: copy.deepcopy(v[0]) for k, v in plan['batch'].items()}, plan['existing'], proj_root(st['main']))
-        except Exception:
-            messagebox.showerror('模擬失敗', '沒有寫入任何檔案。\n\n' + traceback.format_exc()[-1500:], parent=root)
-            return
-        skipped = list(plan['skipped'])
-        if plan['same']:
-            skipped.append(('、'.join(p_.fmt_key(k) for k in plan['same']), '內容與主檔相同'))
-        if plan['dups']:
-            notes = notes + ['%s 的問句與既有題目雷同，合併時會逐題問你要不要收。' % p_.fmt_key(k) for k in plan['dups']]
-        open_preview(root, p_.title, secs, notes, audio, skipped, do_merge)
+        secs, notes, audio, skipped, titles = [], [], [], [], []
+        groups = picked()
+        for p_, paths in groups:
+            main = main_path(p_)
+            data, items, err = load_main(main)
+            if err:
+                messagebox.showerror('主檔無法使用', '%s：%s' % (p_.main_name, err), parent=root)
+                return
+            try:
+                plan = plan_merge(p_, paths, items, data)
+                s, n = preview_changes(p_, data, items, plan['batch'])
+                audio += p_.confirm_notes({k: copy.deepcopy(v[0]) for k, v in plan['batch'].items()}, plan['existing'], proj_root(main))
+            except Exception:
+                messagebox.showerror('模擬失敗', '沒有寫入任何檔案。\n\n' + traceback.format_exc()[-1500:], parent=root)
+                return
+            titles.append(p_.title)
+            secs += s
+            notes += n + ['%s 的問句與既有題目雷同，合併時會逐題問你要不要收。' % p_.fmt_key(k) for k in plan['dups']]
+            skipped += plan['skipped']
+            if plan['same']:
+                skipped.append(('、'.join(p_.fmt_key(k) for k in plan['same']), '內容與主檔相同'))
+        if groups:
+            open_preview(root, '、'.join(titles), secs, notes, audio, skipped, do_merge)
 
     def do_merge():
-        p_ = P()
-        if not st['main']:
-            messagebox.showwarning('尚未選擇主檔', '請把 %s 放在程式所在資料夾，再點一次上方的題庫。' % p_.main_name, parent=root)
-            return
-        data, items, err = load_main()
+        """每種題庫各確認一次、依序合併；中途取消就停在那裡，前面已合併的會照實回報。"""
+        groups, done = picked(), []
+        for n, (p_, paths) in enumerate(groups, 1):
+            step = '（%d／%d）%s' % (n, len(groups), p_.title) if len(groups) > 1 else ''
+            msg = merge_one(p_, paths, step)
+            if msg is None:
+                if done:
+                    done.append('【%s】起已取消，沒有合併。' % p_.title)
+                break
+            if msg:
+                done.append(('【%s】' % p_.title if len(groups) > 1 else '') + msg)
+        if done:
+            st['force'].clear()   # 檔名會重複使用（w0d1_extra.json），指定的種類不留到下一次
+            refresh()
+            messagebox.showinfo('合併完成', '\n\n'.join(done), parent=root)
+
+    def merge_one(p_, paths, step=''):
+        """合併一種題庫的副檔。回傳完成訊息；''＝沒有東西可合併（已提示）；None＝使用者取消或寫入失敗。"""
+        main = main_path(p_)
+        data, items, err = load_main(main)
         if err:
-            messagebox.showerror('主檔無法使用', err, parent=root)
-            return
-        paths = [st['rows'][i] for i in tree.selection() if i in st['rows']]
-        if not paths:
-            messagebox.showinfo('沒有選取檔案', '請先在清單中選取要合併的副檔。', parent=root)
-            return
+            messagebox.showerror('主檔無法使用', '%s：%s' % (p_.main_name, err), parent=root)
+            return None
 
         plan = plan_merge(p_, paths, items, data)
         fmt = lambda ks: '、'.join(p_.fmt_key(k) for k in ks)
@@ -5950,9 +6604,9 @@ def run_gui(start):
                 e = plan['batch'][k][0]
                 msg = '新題 %s 的問句：\n    %s\n\n與已有題目雷同：\n%s\n\n「是」＝仍然合併　「否」＝拒絕這題　「取消」＝中止全部' % (
                     p_.fmt_key(k), p_.describe(e), '\n'.join('  • %s：%s' % (i, t) for i, t in plan['dups'][k][:4]))
-                ans = ask_text(root, '問句重複 %s' % p_.fmt_key(k), msg, 'yesnocancel')
+                ans = ask_text(root, '問句重複 %s' % p_.fmt_key(k), msg, 'yesnocancel', enter=False)
                 if ans is None:
-                    return
+                    return None
                 if ans is False:
                     rejected.append(k)
             drop_keys(plan, rejected, '問句與既有題目雷同，已拒絕')
@@ -5966,17 +6620,17 @@ def run_gui(start):
                 msg += '\n\n' + '\n'.join('• %s：%s' % s for s in plan['skipped'])
             if plan['same'] and not plan['skipped']:
                 same_sel = [p for p in paths if p in st['same'] and os.path.isfile(p)]
-                if same_sel and messagebox.askyesno('不需更新', msg + '\n\n這 %d 個副檔內容與主檔完全相同，要刪除它們嗎？（無法復原）' % len(same_sel), parent=root):
+                if same_sel and messagebox.askyesno('不需更新', msg + '\n\n這 %d 個副檔內容與主檔完全相同，要刪除它們嗎？（無法復原）' % len(same_sel), default='no', parent=root):   # 刪除無法復原：連按 Enter 不會刪
                     ok_, size_, bad_ = delete_files(same_sel)
                     refresh()
                     messagebox.showinfo('已刪除', '已刪除 %d 個內容相同的副檔（%s）。' % (ok_, fmt_size(size_)), parent=root)
                 elif not same_sel:
                     messagebox.showinfo('不需更新', msg, parent=root)
             else:
-                messagebox.showwarning('無法合併', msg, parent=root)
-            return
+                messagebox.showwarning('無法合併' + step, msg, parent=root)
+            return ''
 
-        lines = ['即將合併 %d 筆到 %s：' % (total, os.path.basename(st['main'])), '']
+        lines = ['即將合併 %d 筆到 %s：' % (total, os.path.basename(main)), '']
         if plan['add']:
             lines.append('新增：' + fmt(plan['add']))
         if plan['replace']:
@@ -5990,29 +6644,29 @@ def run_gui(start):
             lines.append('（其中 %d 筆有提醒，可在詳細結果查看）' % plan['warned'])
         if plan['skipped']:
             lines += ['', '略過：'] + ['• %s：%s' % s for s in plan['skipped']]
-        lines += p_.confirm_notes({k: v[0] for k, v in plan['batch'].items()}, plan['existing'], proj_root(st['main']))
+        lines += p_.confirm_notes({k: v[0] for k, v in plan['batch'].items()}, plan['existing'], proj_root(main))
         lines += ['', '寫入前會自動備份到 backup 資料夾。']
 
         if plan['replace']:
             lines += ['', '主檔已有 %s，但內容和副檔不同。' % fmt(plan['replace']),
                       '「是」＝用副檔更新　「否」＝保留主檔舊的（只新增其他）　「取消」＝中止']
-            ans = ask_text(root, '確認合併', '\n'.join(lines), 'yesnocancel')
+            ans = ask_text(root, '確認合併' + step, '\n'.join(lines), 'yesnocancel')
             if ans is None:
-                return
+                return None
             if ans is False:
                 drop_keys(plan, list(plan['replace']), '保留主檔舊的')
                 if not plan['batch']:
                     messagebox.showinfo('沒有變更', '沒有要新增的題目，未做任何修改。', parent=root)
-                    return
-        elif not ask_text(root, '確認合併', '\n'.join(lines), 'okcancel'):
-            return
+                    return ''
+        elif not ask_text(root, '確認合併' + step, '\n'.join(lines), 'okcancel'):
+            return None
 
         keep = dict(plan['batch'])
         try:
-            bak = apply_merge(p_, st['main'], data, items, keep)
+            bak = apply_merge(p_, main, data, items, keep)
         except Exception as ex:
             messagebox.showerror('寫入失敗', '主檔沒有被修改。\n\n%s' % ex, parent=root)
-            return
+            return None
 
         moved, removed = [], []
         same_set = set(st['same'])
@@ -6040,24 +6694,24 @@ def run_gui(start):
             msg += '\n\n' + '\n'.join('• ' + n for n in LAST_MERGE_INFO)
         if LAST_MERGE_NOTES:
             msg += '\n\n【同一個字只留一份詳解】\n' + '\n'.join('• ' + n for n in LAST_MERGE_NOTES)
-        refresh()
-        messagebox.showinfo('合併完成', msg, parent=root)
-        names = scope_names(prof_var.get(), keep.keys())
-        st['merged'].setdefault(prof_var.get(), set()).update(names)
+        st['merged'].setdefault(p_.name, set()).update(scope_names(p_.name, keep.keys()))
+        return msg
 
+    bind_enter(root, do_merge)
     open_default_main()
     refresh()
+    tree.focus_set()
     root.mainloop()
 
 
 def main():
-    start = auto_profile()
+    start = 'auto'
     if len(sys.argv) > 1:
         a = sys.argv[1].lower().replace('.json', '').replace('_merge', '').replace('_jsonmerge', '')
-        if a in PROFILES:
+        if a in PROFILES or a == 'auto':
             start = a
         else:
-            print('用法：python json_merge_合併JSON.py [daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|reports|unify]', file=sys.stderr)
+            print('用法：python json_merge_合併JSON.py [auto|daily|photo|part2|part3|part4|part5|part6|part7|quiz|explain|vtags|deep|reports|unify]', file=sys.stderr)
     try:
         run_gui(start)
     except Exception:

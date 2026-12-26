@@ -1451,7 +1451,7 @@ function skWeakBar(id, i) {
   return `<div class="mb-4 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/30 p-3 text-xs">
     <p class="font-semibold text-sm mb-2">整篇剛剛念不好的句子（${W.length - left.length}/${W.length} 已達標）</p>
     <div class="flex flex-wrap gap-1.5 mb-2">${chips}</div>
-    <div class="flex flex-wrap gap-2">${nx ? `<button onclick="skGo(${nx.k})" class="${skCtl}">下一個沒達標的句子（第 ${nx.k + 1} 句）→</button>` : '<span class="text-emerald-600 dark:text-emerald-400 font-semibold self-center">全部達標 🎉 可以回整篇再挑戰</span>'}<button onclick="skMode('whole')" class="${skCtl}">回整篇再挑戰</button></div></div>`;
+    <div class="flex flex-wrap gap-2">${nx ? `<button onclick="skGo(${nx.k})" class="nv nv-1">下一個沒達標的句子（第 ${nx.k + 1} 句）→</button>` : '<span class="text-emerald-600 dark:text-emerald-400 font-semibold self-center">全部達標 🎉 可以回整篇再挑戰</span>'}<button onclick="skMode('whole')" class="nv nv-2">回整篇再挑戰</button></div></div>`;
 }
 /* 整篇念完：問要不要去一句一句練習。確定＝把沒達標的句子標成紅色（蓋掉原本的綠色，並存檔同步雲端）；不要＝什麼都不改 */
 function skWeakGo() {
@@ -1492,10 +1492,10 @@ function skSentH(x, inl) {
     ${shown}
     ${skSentPlayer(s, i, r, false, false)}${res.trim() ? res : ''}
     <div class="flex flex-wrap items-center gap-2 mt-4">
-      <button onclick="skInl(${i - 1})" ${i ? '' : 'disabled'} class="${skCtl} disabled:opacity-40">← 上一句</button>
-      <button onclick="skInl(${i + 1})" ${i < N - 1 ? '' : 'disabled'} class="${skCtl} disabled:opacity-40">下一句 →</button>
-      ${nx && nx.k !== i ? `<button onclick="skInl(${nx.k})" class="${skCtl}">下一個沒達標的句子（第 ${nx.k + 1} 句）</button>` : ''}
-      <button onclick="skInlClose()" class="${skCtl} ml-auto">✕ 收起，回整篇</button>
+      <button onclick="skInl(${i - 1})" ${i ? '' : 'disabled'} class="nv nv-1">← 上一句</button>
+      <button onclick="skInl(${i + 1})" ${i < N - 1 ? '' : 'disabled'} class="nv nv-1">下一句 →</button>
+      ${nx && nx.k !== i ? `<button onclick="skInl(${nx.k})" class="nv nv-2">下一個沒達標的句子（第 ${nx.k + 1} 句）</button>` : ''}
+      <button onclick="skInlClose()" class="nv nv-2 ml-auto">✕ 收起，回整篇</button>
     </div></section>`;
   }
   return `${skWeakBar(id, i)}
@@ -1554,22 +1554,21 @@ function skRender() {
   const x = skX();
   if (!x) { main.innerHTML = `<div class="${card} p-8 text-center text-sm text-slate-500">找不到這篇文章。</div>`; return; }
   if (SK.id !== idOf(x)) skInit(x);
-  const side = (fn, dis, lb, tip) => `<button onclick="${fn}" ${dis ? 'disabled' : ''} aria-label="${tip}" class="${skCtl} h-11 shrink-0 !px-4 disabled:opacity-40 disabled:cursor-not-allowed">${lb}</button>`;
-  const tab = (m, label) => `<button onclick="skMode('${m}')" class="${skSeg(SK.mode === m)} h-11 flex-1 min-w-0">${label}</button>`;
-  const xs = [...DATA].sort((a, b) => a.week - b.week || a.day - b.day), xi = xs.findIndex(a => idOf(a) === idOf(x)), pv = xs[xi - 1], nx = xs[xi + 1];
+  const side = (fn, dis, lb, tip) => `<button onclick="${fn}" ${dis ? 'disabled' : ''} aria-label="${tip}" class="nv nv-1">${lb}</button>`;
+  const tab = (m, label) => `<button onclick="skMode('${m}')" aria-pressed="${SK.mode === m}">${label}</button>`;
+  const pv = neighborOf(x, -1), nx = neighborOf(x, 1); // 只在同一本裡切換
   const sentTabs = SK.mode === 'sent' && !SK.inl, N0 = SK.sents.length;
-  const prevB = sentTabs ? side(`skGo(${SK.i - 1})`, SK.i <= 0, '‹ 上句', '上一句') : side(pv ? `goSpeak(${pv.week},${pv.day})` : '', !pv, '‹ 上篇', '上一篇');
-  const nextB = sentTabs ? side(`skGo(${SK.i + 1})`, SK.i >= N0 - 1, '下句 ›', '下一句') : side(nx ? `goSpeak(${nx.week},${nx.day})` : '', !nx, '下篇 ›', '下一篇');
+  const prevB = sentTabs ? side(`skGo(${SK.i - 1})`, SK.i <= 0, '← 上一句', '上一句') : side(pv ? `goSpeak(${pv.week},${pv.day})` : '', !pv, '← 上一篇', '上一篇');
+  const nextB = sentTabs ? side(`skGo(${SK.i + 1})`, SK.i >= N0 - 1, '下一句 →', '下一句') : side(nx ? `goSpeak(${nx.week},${nx.day})` : '', !nx, '下一篇 →', '下一篇');
   main.innerHTML = `<header class="mb-4">
-      <div class="flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🎙 語音練習</h2>
-        <button onclick="skBack()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs hidden md:block">← 回到 Day ${x.day} 內文</button></div>
-      <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">Week ${x.week} · Day ${x.day} · ${esc(x.tag || '')}</span>
+      <div class="flex items-center gap-3"><button onclick="skBack()" class="nv nv-2 nv-md">← 回到 ${wdLab(x)} 內文</button><h2 class="text-xl md:text-2xl font-bold">🎙 語音練習</h2></div>
+      <span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-medium">${d8n(x) ? wdLab(x) : `Week ${x.week} · Day ${x.day}`} · ${esc(x.tag || '')}</span>
     </header>
     ${skNotes(x)}
-    <div class="flex items-center gap-2 mb-4">${prevB}${tab('sent', '句子')}${tab('whole', '整篇')}${nextB}</div>
+    <nav class="dnv dnv-sk" aria-label="切換">${prevB}${nextB}<span class="dnv-tabs">${tab('sent', '句子')}${tab('whole', '整篇')}</span></nav>
     ${SK.mode === 'sent' ? skSentH(x) : skWholeH(x) + (SK.inl ? `<div id="sk-inl" style="scroll-margin-top:calc(var(--sk-top,8px) + 5rem)">${skSentH(x, true)}</div>` : '')}
     ${skLogH()}
-    <button onclick="skBack()" class="${btn} md:hidden w-full mt-6 border border-slate-300 dark:border-slate-700">← 返回內文</button>`;
+    <button onclick="skBack()" class="nv nv-2 nv-end">← 返回內文</button>`;
   if (skWholeRec() && SK.lv) { skLiveAlign((SK.final + ' ' + SK.interim).trim()); skLiveSync(); }
   skgSync();
 }
@@ -1611,7 +1610,7 @@ function rdBarH() {
    「檔案不在這台裝置」＝紀錄（S.spk.sv）還在，但檔案不在這台（例如從別台裝置同步來的），刪掉只會清除紀錄。 */
 const SKR = { rows: null, sel: new Set(), sort: 't', err: '' };
 function openRecs() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'recs' }); push(); SKR.rows = null; SKR.sel = new Set(); render(); window.scrollTo({ top: 0 }); }
-const skRecsMobBtn = () => `<button onclick="openRecs()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5" aria-label="語音錄音管理">🎙</button>`;
+const skRecsMobBtn = () => `<button onclick="openRecs()" class="nv nv-2" aria-label="語音錄音管理">🎙</button>`;
 function skRecsLoad() {
   return skDb().then(db => new Promise((res, rej) => {
     const out = [], tx = db.transaction('r', 'readonly'), q = tx.objectStore('r').openCursor();
@@ -1651,7 +1650,7 @@ function skRecsRender() {
   };
   const grp = id => {
     const g = G[id].slice().sort((a, b) => ord(a) - ord(b)), x = DATA.find(d => idOf(d) === id);
-    const title = x ? `W${x.week} · D${dShow(x)} ${esc(x.tag || '')}` : `${esc(id)} <span class="text-xs font-normal text-rose-500">（這篇文章已不在 daily.json）</span>`;
+    const title = x ? `${wdLab(x)} ${esc(x.tag || '')}` : `${esc(id)} <span class="text-xs font-normal text-rose-500">（這篇文章已不在 daily.json）</span>`;
     return `<section class="${card} p-4 mb-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><b class="text-sm">${title}</b><span class="text-xs text-slate-500">${g.length} 筆　${skRecsKB(g.reduce((a, r) => a + r.size, 0))}</span></div>${g.map(one).join('')}</section>`;
   };
   main.innerHTML = head + (SKR.err ? `<div class="${card} p-4 mb-3 text-sm text-rose-600">${esc(SKR.err)}</div>` : '') +

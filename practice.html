@@ -4,21 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字練習 · TOEIC Daily Coach</title>
-<link rel="stylesheet" href="tailwind.css?v=20261225153000">
-<link rel="stylesheet" href="style.css?v=20261225y">
+<link rel="stylesheet" href="tailwind.css?v=20261225200506">
+<link rel="stylesheet" href="style.css?v=20261226r">
+<script src="projects.js?v=20261226n"></script>
 <script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
 const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
 <script src="tsl.js"></script>
+<script src="propernoun.js?v=20261226b"></script>
 <script src="timing.js"></script>
 <script src="speechmatch.js"></script>
-<script src="cloud-sync.js?v=20261225y"></script>
+<script src="cloud-sync.js?v=20261225zb"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-2xl mx-auto p-3 md:p-8 pb-16">
   <div class="np flex flex-wrap items-center gap-x-4 gap-y-1">
-    <a href="index.html" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">← 回首頁</a>
+    <a href="index.html" class="nv nv-2">← 回首頁</a>
   </div>
-  <h1 class="np text-2xl font-bold mt-1">🧠 單字練習</h1>
+  <h1 class="np text-2xl font-bold mt-2">🧠 單字練習</h1>
   <p id="sum" class="text-sm text-slate-500 dark:text-slate-400 mt-1">載入中…</p>
   <div id="sbox" class="my-3">
     <div class="relative">
@@ -49,6 +51,7 @@ let NW=new Set();try{JSON.parse(localStorage.getItem('toeicNewWordsV1')||'[]').f
 const pk=t=>String(t==null?'':t).trim().toLowerCase().replace(/\s+/g,' ');
 const loadS=()=>{try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}if(!S||typeof S!=='object')S={}};
 const pronBest=k=>(((S.pron||{})[k])||{}).b||0;
+const frLab=s=>String(s).replace(/^W(\d+)D(\d+)$/,(m,w,d)=>wdLab({week:+w,day:+d},'')); // 專案文章顯示成 P1-1、V1-1
 const artId=it=>`w${it.week}d${it.day>=8?'8-'+(it.day-7):it.day}`; // 與 daily.js 的 idOf 相同
 const DN_STOP=new Set(['news','series','species','this','does','has','was','yes','its','plus','thus','means','always','perhaps','sometimes','whereas','physics','economics','analytics','logistics','headquarters','goods']);
 function dnSg(w){if(w.length<4||DN_STOP.has(w)||!/^[a-z]+$/.test(w))return w;if(/[^aeiou]ies$/.test(w)&&w.length>4)return w.slice(0,-3)+'y';if(/(sses|shes|ches|xes)$/.test(w))return w.slice(0,-2);if(/s$/.test(w)&&!/(ss|us|is)$/.test(w))return w.slice(0,-1);return w}
@@ -83,13 +86,15 @@ const spOf=x=>{const say=(P[x.k]||{}).say||{};let sum=0,done=0,s2=0,d2=0;x.items
 const dnNorm=s=>String(s==null?'':s).trim().toLowerCase().replace(/\s+/g,' ');
 function dnFnv6(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0').slice(0,6)}
 function dnSlug(t){const k=dnNorm(t),s=k.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s&&s.length<=40?s:s.slice(0,40).replace(/-+$/,'')+(s?'-':'')+dnFnv6(k)}
-const VA={files:null,v:''},VW={files:null,v:''};
-fetch('audio/daily/vocab/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VA.files=new Set(j.files);VA.v=j.v||''}}).catch(()=>{});
+const VA={files:null,v:'',ids:new Map()},VW={files:null,v:''};
+fetch('audio/daily/vocab/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VA.files=new Set(j.files);VA.v=j.v||'';j.files.forEach(f=>{const m=/-([0-9a-f]{12})\.mp3$/.exec(f);if(m&&!VA.ids.has(m[1]))VA.ids.set(m[1],f)})}}).catch(()=>{});
 fetch('audio/daily/words/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.files)){VW.files=new Set(j.files);VW.v=j.v||''}}).catch(()=>{});
+/* 句子的新檔名 {重點字}-{識別碼}.mp3：只認識別碼，算法與 notes.js 的 dnSentId 完全一致 */
+function dnSentId(t){const k=dnNorm(t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');let h=0xcbf29ce484222325n;for(const b of new TextEncoder().encode(k))h=BigInt.asUintN(64,(h^BigInt(b))*0x100000001b3n);return h.toString(16).padStart(16,'0').slice(0,12)}
 let QA=null;
-function stopQ(){try{if(QA){QA.onerror=null;QA.pause();QA=null}speechSynthesis.cancel()}catch(e){}}
+function stopQ(){try{if(QA){QA.onerror=null;QA.pause();QA.removeAttribute('src');QA.load();QA=null}speechSynthesis.cancel()}catch(e){}}
 function playUrl(u,fb){stopQ();const a=QA=new Audio(u);a.onerror=()=>speak(fb);a.play().catch(()=>speak(fb))}
-function playQ(x){const q=x&&x.q;if(!q)return;const f=dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
+function playQ(x){const q=x&&x.q;if(!q)return;const f=(q.suf&&VA.ids.size&&VA.ids.get(dnSentId(q.en)))||dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
 function playW(w){const f=dnSlug(w)+'.mp3';if(VW.files&&VW.files.has(f))playUrl('audio/daily/words/'+f+(VW.v?'?v='+VW.v:''),w);else{stopQ();speak(w)}}
 let dh=false;try{dh=localStorage.getItem('practiceDhV1')==='1'}catch(e){}
 const SRC=[['all','全部'],['tsl','TSL'],['bank','入庫（非 TSL）'],['nw','新單字']],MODES=[['flash','閃卡'],['cloze','例句克漏字'],['dict','聽寫'],['say','🎤 聽讀（他說我念）']];
@@ -156,7 +161,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
 async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-cache'})).json()}catch(e){}
   if(!j){document.getElementById('sum').textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return}
-  await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
+  await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}ALLIT=(j.items||j).filter(it=>!it.library);projSet(ALLIT);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;
     const forms=(e.forms||[]).map(f=>f.w).filter(Boolean);
     const x={k,w:e.text,zh:e.zh,en:e.en||'',ipa:e.ipa||'',pos:e.pos||'',ex:(e.examples||[]).map((z,i)=>Object.assign({},typeof z==='string'?{en:z}:z,{suf:'_e'+(i+1)})).filter(z=>z.en),forms,wrong:[...(e.confusable||[]).map(c=>c.word),...(e.similar||[]).map(c=>c.phrase)].filter(Boolean),
@@ -170,7 +175,7 @@ function paint(){
   const L=POOL.filter(match),cnts={all:POOL.length,tsl:POOL.filter(x=>x.tsl).length,bank:POOL.filter(x=>!x.tsl).length,nw:POOL.filter(x=>x.nw).length};
   document.getElementById('sum').textContent=`題庫 ${POOL.length} 字（只含已有詳解的字）${tgSum()}・目前範圍 ${L.length} 字・語音還沒練 ${L.filter(STF.nosp[1]).length}・還沒考過 ${L.filter(STF.nt[1]).length}`;
   document.getElementById('ftab').innerHTML=seg([['today','🎯 今日推薦'],['table','📋 總表'],['quiz','📝 測驗']],tab,'t').replace(/px-3 py-1.5/g,'flex-1 py-2');
-  document.getElementById('fsrc').innerHTML=SRC.map(([v,t])=>`<button data-s="${v}" class="${bd} px-3 py-1.5 ${src===v?'bg-indigo-600 border-indigo-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${t} ${cnts[v]}</button>`).join('')+sel('fart',[['all','全部文章'],...[...new Set(POOL.flatMap(x=>[...x.froms]))].sort((a,b)=>{const f=s=>s.match(/\d+/g).map(Number);return f(a)[0]-f(b)[0]||f(a)[1]-f(b)[1]}).map(v=>[v,v+' 這一篇'])],art)+tgSels();
+  document.getElementById('fsrc').innerHTML=SRC.map(([v,t])=>`<button data-s="${v}" class="${bd} px-3 py-1.5 ${src===v?'bg-indigo-600 border-indigo-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${t} ${cnts[v]}</button>`).join('')+sel('fart',[['all','全部文章'],...[...new Set(POOL.flatMap(x=>[...x.froms]))].sort((a,b)=>{const f=s=>s.match(/\d+/g).map(Number);return f(a)[0]-f(b)[0]||f(a)[1]-f(b)[1]}).map(v=>[v,frLab(v)+' 這一篇'])],art)+tgSels();
   document.getElementById('fsrc').style.display=tab==='today'?'none':'';document.getElementById('view').innerHTML=tab==='table'?table(L):tab==='today'?todayView():quiz(L);
   {const sb=document.getElementById('sbox');if(sb)sb.style.display=((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)?'none':''}
   if((tab==='quiz'||tab==='today')&&R&&R.i<R.q.length)card();uiSave()}
@@ -193,7 +198,7 @@ function azHtml(rows,row){
   return `<div class="sticky top-0 z-10 -mx-1 px-1 py-2 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur"><div class="flex flex-wrap items-center gap-1">${bar}<span class="ml-auto flex gap-1.5"><button data-azall="1" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部展開</button><button data-azall="0" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部收合</button></span></div></div>${body}`}
 function azRepaint(jump){const y=window.scrollY;paint();if(jump){const el=document.getElementById(azId(jump));if(el)el.scrollIntoView({block:'start'})}else scrollTo(0,y)}
 function quiz(L){
-  if(R&&R.i>=R.q.length){const bad=R.bad;return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">本輪完成：${R.ok} / ${R.q.length}（${Math.round(R.ok/R.q.length*100)}%）</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}${bad.length?`<button data-retry="1" class="mt-4 w-full rounded-lg bg-rose-600 text-white py-2">只練答錯的（${bad.length}）</button>`:''}<button data-new="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">回到設定，再來一輪</button></div>`}
+  if(R&&R.i>=R.q.length){const bad=R.bad;return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">本輪完成：${R.ok} / ${R.q.length}（${Math.round(R.ok/R.q.length*100)}%）</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}${bad.length?`<button data-retry="1" class="mt-4 w-full rounded-lg bg-rose-600 text-white py-2">只練答錯的（${bad.length}）</button>`:''}<button data-new="1" class="nv nv-1 mt-3 w-full">回到設定，再來一輪</button></div>`}
   if(R)return '<div id="card" class="'+bd+' bg-white dark:bg-slate-900 p-4 md:p-6 min-h-[16rem]"></div>';
   const n=L.filter(x=>okFor(x)).length;
   return `<div class="${bd} bg-white dark:bg-slate-900 p-4 space-y-3 text-sm"><div class="flex rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">${seg(MODES,mode,'m').replace(/px-3 py-1.5/g,'flex-1 py-2')}</div>
@@ -201,7 +206,7 @@ function quiz(L){
   <p class="text-slate-400">範圍內可出題 ${n} 字${mode==='say'?'（需有例句；念完要手動按「念完了」；第一次會跳出麥克風權限）':mode!=='flash'?'（需例句裡出現該字）':''}。建議的順序＝沒考過的先，其中語音練得最多的排最前面；考過的放後面。「正確率低的先」專攻弱點。</p>
   <button data-go="1" ${n?'':'disabled'} class="w-full rounded-lg bg-indigo-600 text-white py-2 disabled:opacity-40">開始測驗</button></div>`}
 function card(){
-  const c=document.getElementById('card');if(!c||!R)return;if(R.dp&&R.dp.plan[R.i])mode=R.dp.plan[R.i];const x=R.q[R.i],head=`<div class="mb-3"><div class="flex justify-between text-xs text-slate-400 mb-1"><span>${R.i+1} / ${R.q.length}・${dpTag()}${x.tsl?'TSL':'入庫'}${x.nw?'・新單字':''}・${x.from}</span><span>答對 ${R.ok}</span></div><div class="h-1.5 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-indigo-500" style="width:${Math.round(R.i/R.q.length*100)}%"></div></div></div>`;
+  const c=document.getElementById('card');if(!c||!R)return;if(R.dp&&R.dp.plan[R.i])mode=R.dp.plan[R.i];const x=R.q[R.i],head=`<div class="mb-3"><div class="flex justify-between text-xs text-slate-400 mb-1"><span>${R.i+1} / ${R.q.length}・${dpTag()}${x.tsl?'TSL':'入庫'}${x.nw?'・新單字':''}・${frLab(x.from)}</span><span>答對 ${R.ok}</span></div><div class="h-1.5 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-indigo-500" style="width:${Math.round(R.i/R.q.length*100)}%"></div></div></div>`;
   if(mode==='flash'){const en=fdir==='en',zh=`<div class="text-xl font-bold">${esc(x.zh)} <span class="text-sm font-normal text-slate-400">${esc(x.pos)}</span></div>`,w=`<div class="text-2xl font-bold">${esc(x.w)} <button data-sw="${esc(x.w)}" class="text-base">🔊</button></div><div class="text-sm text-slate-400">${esc(x.ipa)}</div>`;
     c.innerHTML=head+(en?w:zh)+(shown?`<div class="mt-4">${en?zh:w}</div><p class="mt-2 text-sm italic text-slate-500">${esc(x.en)}</p>${x.ex[0]?`<p class="mt-3">${esc(x.ex[0].en)} <button data-sf="1" class="text-base align-middle" title="播放例句">🔊</button><br><span class="text-sm text-slate-400">${esc(x.ex[0].zh||'')}</span></p>`:''}<div class="grid grid-cols-3 gap-2 mt-4">${[['忘了',0,'border-rose-400 text-rose-600'],['模糊',1,'border-amber-400 text-amber-600'],['記得',2,'border-emerald-400 text-emerald-600']].map(([t,g,cl])=>`<button data-r="${g}" class="rounded-lg border py-2 ${cl}">${t}<span class="ml-1 text-xs opacity-50">${g+1}</span></button>`).join('')}</div>`:`<p class="mt-4 text-slate-400 text-sm">${en?'先想想中文意思，再翻面。':'先在心裡想出英文，再翻面。'}（空白鍵翻面）</p><button data-show="1" class="mt-4 w-full rounded-lg bg-indigo-600 text-white py-2">顯示答案</button>`);return}
   if(mode==='say'){const q=x.q={en:x.ex[0].en,zh:x.ex[0].zh,suf:x.ex[0].suf};
@@ -212,7 +217,7 @@ function card(){
   else{const sn=dh?`<p class="mt-3 text-sm text-slate-400">句子已隱藏：只聽音檔，打出缺的字（${esc(x.zh)}）</p>`:`<p class="mt-3 text-lg leading-relaxed">${esc(q.en.slice(0,q.i))}<b class="px-2 border-b-2 border-indigo-500">＿＿＿</b>${esc(q.en.slice(q.i+q.ans.length))}</p><p class="text-sm text-slate-400 mt-1">${esc(q.zh||'')}（${esc(x.zh)}）</p>`;
     c.innerHTML=head+`<div class="flex flex-wrap items-center gap-2"><button data-sq="1" class="${bd} px-4 py-2">🔊 播放例句</button><button data-hint="1" class="${bd} px-4 py-2">💡 提示</button><button data-dh="1" class="${bd} px-3 py-2 text-xs">${dh?'顯示句子':'隱藏句子'}</button><span id="hint" class="font-mono text-slate-500"></span></div>${sn}<input id="ans" autocomplete="off" autocapitalize="off" class="mt-3 w-full ${bd} bg-white dark:bg-slate-900 px-3 py-2" placeholder="輸入缺的那個字"><button data-chk="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">檢查</button><div id="fb" class="mt-3"></div>`;setTimeout(()=>playQ(x),150);const an=document.getElementById('ans');if(an)an.focus()}}
 function result(ok){if(done)return;done=true;const x=R.q[R.i],q=x.q;if(mode==='cloze')setTimeout(()=>playQ(x),200);const hn=!!x._hint,good=ok&&!hn;x._hint=false;rec(x.k,good);good?R.ok++:R.bad.push(x);
-  document.getElementById('fb').innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${ok?(hn?'答對了（有用提示，明天會再出現）':'答對了'):'答案：'+esc(q.ans)}</p><p class="text-sm mt-1">${esc(q.en)} <button data-sq="1" class="text-base">🔊</button><br><span class="text-slate-400">${esc(q.zh||'')}</span></p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
+  document.getElementById('fb').innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${ok?(hn?'答對了（有用提示，明天會再出現）':'答對了'):'答案：'+esc(q.ans)}</p><p class="text-sm mt-1">${esc(q.en)} <button data-sq="1" class="text-base">🔊</button><br><span class="text-slate-400">${esc(q.zh||'')}</span></p><button data-next="1" class="nv nv-1 mt-3 w-full">下一題</button>`}
 function go(){const L=POOL.filter(x=>match(x)&&(okFor(x))).map(x=>({x,r:Math.random()})),f=ORD[ord][1];L.sort((a,b)=>f(a.x)-f(b.x)||a.r-b.r);
   R={q:L.slice(0,cnt||L.length).map(o=>o.x),i:0,ok:0,bad:[]};R.q.forEach(x=>{x._fix=false});shown=false;done=false;paint()}
 /* 聽讀：只開語音辨識（不同時錄音檔，避免手機搶麥克風）；辨識結束才評分 */
@@ -222,25 +227,28 @@ function stopL(){STOP=true;if(SRO){const r=SRO;SRO=null;r.onresult=r.onend=r.one
 function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,fb=document.getElementById('fb'),mic=document.getElementById('mic');
   if(SRO){STOP=true;try{SRO.stop()}catch(e){}return}if(done)return;
   if(!SR){fb.textContent='這個瀏覽器不支援語音辨識（iPhone 用 Safari、Android 用 Chrome）。';return}
-  try{speechSynthesis.cancel()}catch(e){}
-  STOP=false;let acc='',cur='',err='',n=0,alts=[],curAlts=[];
+  const wt=QA||speechSynthesis.speaking?600:0;stopQ(); // 先把例句音檔關掉，隔一下再開麥克風（不然手機容易收不到聲音）
+  STOP=false;let wd=0,acc='',cur='',err='',n=0,alts=[],curAlts=[];
   const fin=()=>{SRO=null;mic.textContent='🎤 開始念';judge(acc,alts)},bad=m=>{SRO=null;mic.textContent='🎤 開始念';fb.textContent=m};
-  const run=()=>{const r=SRO=new SR();cur='';r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
-    r.onresult=e=>{cur=Array.from(e.results).map(z=>z[0].transcript).join(' ');curAlts=Array.from(e.results).filter(z=>z.isFinal).map(z=>Array.from(z).map(a=>a.transcript));fb.textContent='聽到：'+(acc+' '+cur).trim()};
+  const run=()=>{const r=SRO=new SR();let up=false,dn=false;cur='';r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+    r.onstart=()=>{if(!acc&&!cur)fb.textContent='聆聽中…念完整句後，按「念完了」才會評分'};r.onsoundstart=r.onspeechstart=()=>{up=true};
+    r.onresult=e=>{up=true;cur=Array.from(e.results).map(z=>z[0].transcript).join(' ');curAlts=Array.from(e.results).filter(z=>z.isFinal).map(z=>Array.from(z).map(a=>a.transcript));fb.textContent='聽到：'+(acc+' '+cur).trim()};
     r.onerror=e=>{err=e.error};
-    r.onend=()=>{if(SRO!==r)return;acc=(acc+' '+cur).trim();cur='';alts=alts.concat(curAlts);curAlts=[];
+    r.onend=()=>{if(SRO!==r||dn)return;dn=true;acc=(acc+' '+cur).trim();cur='';alts=alts.concat(curAlts);curAlts=[];
       if(err==='not-allowed'||err==='service-not-allowed')return bad('麥克風被擋住了。請在瀏覽器設定允許這個網站使用麥克風。');
       if(STOP||n++>=30)return fin();
       setTimeout(()=>{if(SRO!==r)return;if(STOP)return fin();try{run()}catch(e){bad('語音辨識中斷了，請再按 🎤。')}},250)};
-    try{r.start()}catch(e){bad('語音辨識沒有啟動，請稍等一下再按 🎤。')}};
-  run();mic.textContent='⏹ 念完了';fb.textContent='聆聽中…念完整句後，按「念完了」才會評分'}
+    try{r.start()}catch(e){return bad('語音辨識沒有啟動，請稍等一下再按 🎤。')}
+    setTimeout(()=>{if(SRO!==r||up||dn||STOP||wd>=2)return;wd++;try{r.abort()}catch(e){}setTimeout(()=>{if(SRO===r&&r.onend)r.onend()},1200)},6000)}; // 6 秒都沒收到聲音＝麥克風卡住，自動重開（最多 2 次）
+  mic.textContent='⏹ 念完了';fb.textContent='⏳ 準備麥克風…';
+  if(!wt)run();else{const w=SRO={stop(){},abort(){}};setTimeout(()=>{if(SRO!==w)return;if(STOP)return fin();run()},wt)}}
 function judge(heard,alts){const x=R.q[R.i],fb=document.getElementById('fb');
   if(!skToks(heard).length){fb.textContent='沒有聽到聲音。請靠近麥克風再念一次。';return}
   const b=skScoreHeard([{t:x.q.en}],heard,alts),c=b.c,sc=c.pct,ok=sc>=80; // 評分在 speechmatch.js（同音字、數字、縮寫等放寬規則；同音字清單也在 speechmatch.js）
   const html=c.sents[0].words.map(d=>`<span class="${d.ok?'text-emerald-600':'text-rose-500 font-semibold'}">${esc(d.w)}</span>`).join(' ');
   done=true;rec(x.k,ok);const q=P[x.k];q.say=q.say||{};q.sayT=Date.now();{const kk=pk(x.q.en);q.say[kk]=Math.max(q.say[kk]||0,sc)}save();x.sp=spOf(x);ok?R.ok++:R.bad.push(x);
   document.getElementById('tgt').classList.remove('blur-sm');document.getElementById('tgt').innerHTML=html;
-  fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(b.h||heard)}</p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
+  fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(b.h||heard)}</p><button data-next="1" class="nv nv-1 mt-3 w-full">下一題</button>`}
 const adv=()=>{stopL();stopQ();if(R.dp&&R.dp.last[R.i]&&R.q[R.i])dpMark(R.q[R.i].k);if(R.q[R.i])R.q[R.i]._fix=false;R.i++;shown=false;done=false;paint()};
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='fst')st=e.target.value;else if(i==='fso')sort=e.target.value;else if(i==='ford')ord=e.target.value;else if(i==='fcnt')cnt=+e.target.value;else if(i==='fdir'){fdir=e.target.value==='en'?'en':'zh';try{localStorage.setItem('practiceFdirV1',fdir)}catch(err){}}else if(i==='fdpm'){DMODE=e.target.value;try{localStorage.setItem(DMK,DMODE)}catch(err){}}else if(i==='fdpth'){DPTH=+e.target.value;try{localStorage.setItem(DTK,DPTH)}catch(err){}if(!DP.done.length&&DP.rounds.length<=1){DP.rounds=[];dpSave()}}else if(i==='fart'){art=e.target.value;R=null}else if(i==='ftg'){tg=e.target.value;R=null}else if(i==='fcx'){cx=e.target.value;R=null}else return;paint()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -276,7 +284,7 @@ document.addEventListener('keydown',e=>{if((tab!=='quiz'&&tab!=='today')||!R||R.
 
 /* ===== 單字搜尋：查題庫（英文單字／變化形／中文），查無且沒拼錯 → 問要不要存入「新單字」（toeicNewWordsV1，與 daily 的新單字頁同一份資料） ===== */
 const NWK='toeicNewWordsV1';
-const nwNormText=t=>{t=String(t||'').trim().replace(/\s+/g,' ');return /^[A-Z][a-z'’-]+$/.test(t)?t.toLowerCase():t};
+const nwNormText=t=>PN.fix(t); // 同 newwords.js（propernoun.js：認得的名字改成正確大小寫）
 const lev=(a,b,max)=>{if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){const v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));c[j]=v;if(v<mn)mn=v}if(mn>max)return max+1;p=c}return p[b.length]};
 let wsTok=0,wsT=0;
 function wsLocalSim(q){const max=q.length<=3?0:q.length<=6?1:2;if(!max)return[];const seen=new Set(),out=[];
@@ -293,7 +301,7 @@ async function wsSpell(q){ // → {ok:true|false|null, sug:[]}；ok:null＝沒�
 function wsFind(q){const zh=/[\u4e00-\u9fff]/.test(q),sg=dnKey(q),sc=x=>{const w=x.k;if(w===q||dnKey(w)===sg)return 0;if(x.forms.some(f=>norm(f)===q||dnKey(f)===sg))return 1;if(!zh&&w.startsWith(q))return 2;if(!zh&&x.forms.some(f=>norm(f).startsWith(q)))return 3;
     if(zh)return String(x.zh).includes(q)?4:99;return w.includes(q)?5:(String(x.zh).toLowerCase().includes(q)?6:99)};
   return POOL.map(x=>({x,s:sc(x)})).filter(o=>o.s<99).sort((a,b)=>a.s-b.s||a.x.k.localeCompare(b.x.k))}
-const wsRow=x=>{const p=P[x.k]||{},s=x.sp;return `<div class="flex items-center gap-2 ${bd} bg-white dark:bg-slate-900 px-3 py-2 hover:border-indigo-400"><a href="daily.html#vocab=${encodeURIComponent(x.k)}" class="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-0.5"><b>${esc(x.w)}</b><span class="text-slate-400 truncate">${esc(x.zh)}</span><span class="text-[0.7rem] text-slate-400">${x.tsl?'TSL':'入庫'}${x.nw?'·新':''}・${esc(x.from)}</span><span class="ml-auto text-xs ${s.done?'text-emerald-600 dark:text-emerald-400':'text-amber-600 dark:text-amber-400'}">語音 ${s.done?s.pct+'%':'未練'}</span><span class="text-xs ${p.n?(p.c/p.n<.6?'text-rose-500':'text-slate-500'):'text-slate-400'}">測驗 ${p.n?p.n+' 次・'+Math.round(p.c/p.n*100)+'%':'未考'}</span></a><button data-sw="${esc(x.w)}" class="text-base" title="發音">🔊</button></div>`};
+const wsRow=x=>{const p=P[x.k]||{},s=x.sp;return `<div class="flex items-center gap-2 ${bd} bg-white dark:bg-slate-900 px-3 py-2 hover:border-indigo-400"><a href="daily.html#vocab=${encodeURIComponent(x.k)}" class="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-0.5"><b>${esc(x.w)}</b><span class="text-slate-400 truncate">${esc(x.zh)}</span><span class="text-[0.7rem] text-slate-400">${x.tsl?'TSL':'入庫'}${x.nw?'·新':''}・${esc(frLab(x.from))}</span><span class="ml-auto text-xs ${s.done?'text-emerald-600 dark:text-emerald-400':'text-amber-600 dark:text-amber-400'}">語音 ${s.done?s.pct+'%':'未練'}</span><span class="text-xs ${p.n?(p.c/p.n<.6?'text-rose-500':'text-slate-500'):'text-slate-400'}">測驗 ${p.n?p.n+' 次・'+Math.round(p.c/p.n*100)+'%':'未考'}</span></a><button data-sw="${esc(x.w)}" class="text-base" title="發音">🔊</button></div>`};
 function wsSearch(){clearTimeout(wsT);const inp=document.getElementById('wsq'),box=document.getElementById('wsr'),clr=document.getElementById('wsclr');if(!inp||!box)return;
   const raw=inp.value.trim(),q=norm(raw).replace(/\s+/g,' ');clr.classList.toggle('hidden',!raw);const my=++wsTok;
   if(!q){box.innerHTML='';return}
@@ -317,7 +325,7 @@ const wsAsk=(w,msg,inTS)=>`<div class="${bd} bg-white dark:bg-slate-900 px-3 py-
 function wsSave(text){const t=nwNormText(text),box=document.getElementById('wsr');if(!t||!/[A-Za-z]/.test(t)||/[\u4e00-\u9fff]/.test(t)||t.length>80)return;
   let L=[];try{L=JSON.parse(localStorage.getItem(NWK)||'[]')}catch(e){}if(!Array.isArray(L))L=[];
   if(L.some(n=>n&&dnKey(n.text||n.word||n.w)===dnKey(t))){box.innerHTML=`<p class="${bd} bg-white dark:bg-slate-900 px-3 py-2">「${esc(t)}」已經在新單字清單裡。</p>`;return}
-  const now=Date.now();L.push({id:'n'+now.toString(36)+Math.random().toString(36).slice(2,6),text:t,type:/\s/.test(t)?'phrase':'word',note:'',created:now,updated:now,t:now,base:ALLIT.map(artId)});
+  const now=Date.now();L.push({id:'n'+now.toString(36)+Math.random().toString(36).slice(2,6),text:t,type:/\s/.test(t)?'phrase':'word',note:'',...(PN.isName(t)?{proper:1}:{}),created:now,updated:now,t:now,base:ALLIT.map(artId)});
   try{localStorage.setItem(NWK,JSON.stringify(L))}catch(e){box.innerHTML=`<p class="text-rose-600 px-3 py-2">存檔失敗（瀏覽器儲存空間不足或被封鎖）。</p>`;return}
   NW.add(norm(t));
   box.innerHTML=`<p class="${bd} bg-emerald-50 dark:bg-emerald-950 border-emerald-400 px-3 py-2 text-emerald-700 dark:text-emerald-300">✔ 已存入新單字：<b>${esc(t)}</b>。之後到 Daily「🛠 維護 → 單字維護區 → 🆕 新單字」可以加備註，並請 AI 補詳解。</p>`}
@@ -366,7 +374,7 @@ function dpBuild(ex){let rv=pickReview(DP_RV,ex,false),nw=pickNew(DP_NW,ex);
   if(rv.length<DP_RV)nw=pickNew(Math.min(2*DP_NW,DP_NW+DP_RV-rv.length),ex);
   if(nw.length<DP_NW)rv=pickReview(DP_NW+DP_RV-nw.length,ex,true);
   return{nw:nw.map(x=>x.k),rv:rv.map(x=>x.k)}}
-const nwWhy=x=>[isPart(x)?'未練完':'',(()=>{const t=savedAt(x,stamps());if(!t)return'';const d=Math.floor((Date.now()-t)/DAY);return d<=0?'今天入庫':d+' 天前入庫'})(),x.nw?'新單字':'',x.tsl?'TSL 核心':'',x.froms.size>1?'出現在 '+x.froms.size+' 篇':'',x.from].filter(Boolean).join('・');
+const nwWhy=x=>[isPart(x)?'未練完':'',(()=>{const t=savedAt(x,stamps());if(!t)return'';const d=Math.floor((Date.now()-t)/DAY);return d<=0?'今天入庫':d+' 天前入庫'})(),x.nw?'新單字':'',x.tsl?'TSL 核心':'',x.froms.size>1?'出現在 '+x.froms.size+' 篇':'',frLab(x.from)].filter(Boolean).join('・');
 const rvWhy=x=>{const t=lastSay(x),d=t?Math.floor((Date.now()-t)/DAY):0;return t?d+' 天沒練':'詳解頁語音達標'};
 function todayView(){
   if(R&&R.dp)return R.i>=R.q.length?dpDone():`<div id="card" class="${bd} bg-white dark:bg-slate-900 p-4 md:p-6 min-h-[16rem]"></div>`;
@@ -390,7 +398,7 @@ function dpStart(){const rd=DP.rounds[DP.rounds.length-1];if(!rd)return;const to
   R={q,i:0,ok:0,bad:[],dp:{plan,sec,last,kind,pm:mode}};R.q.forEach(x=>{x._fix=false});shown=false;done=false;paint()}
 function dpMore(){leaveDp();R=null;const ex=new Set(DP.rounds.flatMap(r=>[...r.nw,...r.rv]));DP.rounds.push(dpBuild(ex));dpSave();paint()}
 function dpDone(){const bad=[...new Map(R.bad.map(x=>[x.k,x])).values()];
-  return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">🎉 今日完成 ${DP.done.length} 字</p><p class="mt-1 text-sm text-slate-500">這一輪答對 ${R.ok} / ${R.q.length} 題</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}<button data-dpmore="1" class="mt-4 w-full rounded-lg bg-indigo-600 text-white py-2">再來 5 新 + 10 複習</button><button data-dpback="1" class="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 py-2">回到今日清單</button></div>`}
+  return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">🎉 今日完成 ${DP.done.length} 字</p><p class="mt-1 text-sm text-slate-500">這一輪答對 ${R.ok} / ${R.q.length} 題</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}<button data-dpmore="1" class="nv nv-1 mt-4 w-full">再來 5 新 + 10 複習</button><button data-dpback="1" class="nv nv-2 mt-2 w-full">回到今日清單</button></div>`}
 boot();
 </script>
 </body>

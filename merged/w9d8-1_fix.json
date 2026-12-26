@@ -1,0 +1,648 @@
+[
+  {
+    "week": 9,
+    "day": 8,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "新聞口吻、語速清楚，但有 allegedly、consistent in appearance with 等正式用語，以及較長的關係子句。"
+      },
+      "zh": "FBI 剛剛在拉斯維加斯發現的東西相當令人擔憂。當局在某人的住家裡查獲一座疑似非法的生物實驗室。而且這看起來不像是什麼週末的業餘嗜好。\n\n他們不僅發現超過 1,000 份不明物質的樣本，必須送出去化驗，而且這棟房子的屋主是一名中國籍人士，早在 2023 年就因為在遙遠的加州經營另一座生物實驗室而被捕。那座據稱接受中國的銀行資助的實驗室，存有貼著令人非常不安的標籤的樣本，包括 HIV、瘧疾、結核病、COVID-19，甚至伊波拉。而週六在這座拉斯維加斯實驗室發現的樣本，引述原話，「外觀上與加州實驗室調查中發現並描述的物品一致」。\n\n所以這下引發了嚴重的疑慮。這些樣本是用來做什麼的？如果現在已經發現兩座實驗室，會不會還有更多？",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "uncover",
+            "ipa": "/ʌnˈkʌvɚ/",
+            "pos": "v.",
+            "col": "uncover evidence / uncover a scheme",
+            "zh": "發現、揭露"
+          },
+          {
+            "word": "sample",
+            "ipa": "/ˈsæmpəl/",
+            "pos": "n.",
+            "col": "collect samples / a free sample",
+            "zh": "樣本、試用品"
+          },
+          {
+            "word": "allegedly",
+            "ipa": "/əˈlɛdʒɪdli/",
+            "pos": "adv.",
+            "col": "allegedly received / allegedly involved",
+            "zh": "據稱（尚未證實）"
+          },
+          {
+            "word": "funding",
+            "ipa": "/ˈfʌndɪŋ/",
+            "pos": "n.",
+            "col": "receive funding / government funding",
+            "zh": "資金、經費"
+          },
+          {
+            "word": "investigation",
+            "ipa": "/ɪnˌvɛstəˈɡeɪʃən/",
+            "pos": "n.",
+            "col": "launch an investigation / under investigation",
+            "zh": "調查"
+          },
+          {
+            "word": "consistent in appearance with",
+            "ipa": "/kənˈsɪstənt ɪn əˈpɪrəns wɪð/",
+            "pos": "phr.",
+            "col": "items consistent in appearance with / be consistent with",
+            "zh": "外觀上與……一致"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "Where did the FBI find the possible illegal lab mentioned at the beginning of the report?",
+          "opts": [
+            "In a warehouse in California",
+            "In a home in Las Vegas",
+            "In a Chinese bank",
+            "In a university building"
+          ],
+          "ans": 1,
+          "why": [
+            "加州的實驗室是先前的另一個案件，不是本次一開始提到的地點。",
+            "正解：文中說當局在拉斯維加斯某人的住家發現疑似非法實驗室。",
+            "中國的銀行據稱是資金來源，不是實驗室所在地。",
+            "文中完全沒有提到大學建築。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What is said about the owner of the Las Vegas home?",
+          "opts": [
+            "He works for the FBI.",
+            "He tested the samples himself.",
+            "He reported the lab to the police.",
+            "He was arrested in 2023 in connection with another lab."
+          ],
+          "ans": 3,
+          "why": [
+            "文中沒有說屋主替 FBI 工作。",
+            "樣本是被送出去化驗，沒有說屋主自己檢驗。",
+            "文中沒有說是屋主向警方通報。",
+            "正解：屋主在 2023 年因經營加州的另一座實驗室而被捕。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Why were the samples from Las Vegas sent away?",
+          "opts": [
+            "To be tested, because the substances were unknown",
+            "To be returned to the California lab",
+            "To be sold to a research company",
+            "To be stored at a Chinese bank"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：這些是不明物質，必須送出去化驗。",
+            "文中沒有說要把樣本送回加州的實驗室。",
+            "文中沒有提到任何販售行為。",
+            "銀行只在資金來源的部分出現，與樣本保存無關。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "An internal audit ______ several billing errors that had gone unnoticed for months.",
+          "opts": [
+            "covered",
+            "discovering",
+            "uncovered",
+            "recovering"
+          ],
+          "ans": 2,
+          "why": [
+            "covered 是「涵蓋、覆蓋」，不表示查出錯誤。",
+            "discovering 是現在分詞，不能單獨當句子的主要動詞。",
+            "正解：uncover 表示查出原本沒被發現的事，這裡用過去式。",
+            "recovering 是「恢復」的現在分詞，詞義與詞形都不符。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The research center will close next year unless it receives additional ______.",
+          "opts": [
+            "funding",
+            "fund's",
+            "funded",
+            "fundamental"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：additional 後面需要名詞，funding 指經費。",
+            "fund's 是所有格，後面必須再接名詞。",
+            "funded 是過去式或過去分詞，不能當 receives 的受詞。",
+            "fundamental 在此是形容詞「基本的」，詞性與詞義都不合。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The former manager ______ used company money for personal trips, but nothing has been proven yet.",
+          "opts": [
+            "allege",
+            "allegation",
+            "alleged",
+            "allegedly"
+          ],
+          "ans": 3,
+          "why": [
+            "allege 是原形動詞，放在另一個動詞 used 前面不合文法。",
+            "allegation 是名詞，不能修飾動詞 used。",
+            "alleged 多當形容詞修飾名詞，不能在此修飾動詞。",
+            "正解：修飾動詞 used 要用副詞 allegedly，表示尚未證實。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "What ... just found is pretty concerning.",
+          "meaning": "……剛發現的事情相當令人擔心。",
+          "usage": "開場帶出需要大家注意的新發現。"
+        },
+        {
+          "phrase": "This doesn't appear to be ...",
+          "meaning": "這看起來不像是……",
+          "usage": "謹慎地排除一種可能的解釋。"
+        },
+        {
+          "phrase": "Not only did they find ..., but ...",
+          "meaning": "他們不僅發現……，而且……",
+          "usage": "層層加重，強調事情不只一個問題。"
+        },
+        {
+          "phrase": "... is consistent in appearance with ...",
+          "meaning": "……外觀上與……一致",
+          "usage": "比對兩項事物但不下最後定論時。"
+        },
+        {
+          "phrase": "So this now raises a serious concern.",
+          "meaning": "所以這就引發了嚴重的疑慮。",
+          "usage": "從事實轉到風險分析時。"
+        },
+        {
+          "phrase": "What is ... being used for?",
+          "meaning": "……到底被用來做什麼？",
+          "usage": "提出尚待釐清的問題。"
+        },
+        {
+          "phrase": "Could there be even more?",
+          "meaning": "會不會還有更多？",
+          "usage": "簡報結尾引導聽眾思考後續影響。"
+        }
+      ],
+      "changes": [
+        "文稿沒有發現明顯的聽寫錯誤。",
+        "背景查核：這是 2026 年 1 月 31 日的搜索行動，報導稱該屋由與這名中國籍人士有關的公司持有，文稿簡稱他為屋主；他的律師否認他與拉斯維加斯住宅內的實驗室有關。",
+        "加州實驗室一般報導為 2022 年底被發現、當事人 2023 年被捕，與文稿的 2023 年逮捕時間不衝突。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 9,
+    "fix": {
+      "level": {
+        "score": 650,
+        "range": "600-700",
+        "cefr": "B1+",
+        "why": "句子偏短、口語化，但有 staggering、redactions 等新聞字彙和大數字需要掌握。"
+      },
+      "zh": "好，最新消息，美國司法部剛剛公開了多達 300 萬頁的艾普斯坦檔案，數量驚人，他們表示這就是政府手上與傑佛瑞．艾普斯坦有關的每一張紙。其中還包括超過 2,000 支影片和 180,000 張圖片。這個週末會很漫長。\n\n目前，司法部表示有 500 名律師一直在處理這些資料，而且沒錯，裡面有遮蔽處理。事實上，除了麥克斯韋爾之外，每一位女性的臉都被遮住了。他們表示沒有遮住任何男性的臉。\n\n所以官方的說法是，就這些了。在這之後應該不會再有任何艾普斯坦檔案。但問題是，大家找得到自己想找的東西嗎？",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "breaking news",
+            "ipa": "/ˈbreɪkɪŋ nuz/",
+            "pos": "phr.",
+            "col": "breaking news story / breaking news alert",
+            "zh": "最新消息、突發新聞"
+          },
+          {
+            "word": "staggering",
+            "ipa": "/ˈstæɡərɪŋ/",
+            "pos": "adj.",
+            "col": "a staggering amount / a staggering increase",
+            "zh": "驚人的"
+          },
+          {
+            "word": "redact",
+            "ipa": "/rɪˈdækt/",
+            "pos": "v.",
+            "col": "redact a document / redact personal information",
+            "zh": "遮蔽、刪去（文件中的敏感資訊）"
+          },
+          {
+            "word": "aside from",
+            "ipa": "/əˈsaɪd frʌm/",
+            "pos": "phr.",
+            "col": "aside from that / aside from the cost",
+            "zh": "除了……之外"
+          },
+          {
+            "word": "officially",
+            "ipa": "/əˈfɪʃəli/",
+            "pos": "adv.",
+            "col": "officially announce / officially open",
+            "zh": "正式地、官方上"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "Who released the files?",
+          "opts": [
+            "A group of journalists",
+            "A private law firm",
+            "The US Justice Department",
+            "A court in California"
+          ],
+          "ans": 2,
+          "why": [
+            "文中沒有說是記者團體公開檔案。",
+            "文中提到律師在處理資料，但沒有說是私人律師事務所公開的。",
+            "正解：文中明確說檔案由美國司法部公開。",
+            "文中沒有提到加州的法院。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "According to the speaker, whose face among the women was not redacted?",
+          "opts": [
+            "Maxwell's",
+            "A lawyer's",
+            "A government spokesperson's",
+            "No woman's face was left visible."
+          ],
+          "ans": 0,
+          "why": [
+            "正解：文中說除了 Maxwell 之外，所有女性的臉都被遮住。",
+            "文中提到律師負責處理檔案，沒有談到律師的臉。",
+            "文中沒有提到政府發言人。",
+            "這與 aside from Maxwell 的例外說法矛盾。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What does the speaker suggest by saying, 'It's going to be a long weekend'?",
+          "opts": [
+            "A public holiday has been added.",
+            "Going through so much material will take a lot of time.",
+            "The lawyers will take a few days off.",
+            "The website will be closed until Monday."
+          ],
+          "ans": 1,
+          "why": [
+            "這句話不是在說多了一天國定假日。",
+            "正解：資料量龐大，暗示要花很多時間翻閱。",
+            "文中沒有說律師要休假。",
+            "文中沒有說網站要關閉。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The company reported a ______ 80 percent drop in complaints after redesigning its app.",
+          "opts": [
+            "stagger",
+            "staggeringly",
+            "staggered",
+            "staggering"
+          ],
+          "ans": 3,
+          "why": [
+            "stagger 是動詞原形，不能放在冠詞和名詞片語之間修飾。",
+            "staggeringly 是副詞，在此無法修飾整個名詞片語。",
+            "staggered 表示「錯開的」，詞義不合。",
+            "正解：staggering 是形容詞，表示降幅驚人。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "______ a few minor spelling errors, the proposal is ready to be sent to the client.",
+          "opts": [
+            "Beside",
+            "Aside from",
+            "Except that",
+            "Unless"
+          ],
+          "ans": 1,
+          "why": [
+            "Beside 是「在……旁邊」，和表示除外的 besides 不同。",
+            "正解：Aside from 後接名詞片語，表示「除了……之外」。",
+            "Except that 後面要接完整子句。",
+            "Unless 是連接詞，後面也要接子句。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "Please ______ all customer account numbers before sharing the report with outside consultants.",
+          "opts": [
+            "reduce",
+            "react",
+            "redact",
+            "recall"
+          ],
+          "ans": 2,
+          "why": [
+            "reduce 是「減少」，不能表示遮蔽帳號。",
+            "react 是「反應」，且不能直接接受詞。",
+            "正解：redact 指分享文件前遮蔽敏感資訊。",
+            "recall 是「回想、召回」，詞義不合。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "Okay, breaking news: ...",
+          "meaning": "好，最新消息：……",
+          "usage": "開場宣布剛發生的重要消息。"
+        },
+        {
+          "phrase": "A staggering ... have just been released.",
+          "meaning": "剛剛公開了數量驚人的……",
+          "usage": "用大數字抓住聽眾注意力。"
+        },
+        {
+          "phrase": "These also include ...",
+          "meaning": "其中還包括……",
+          "usage": "補充清單中的其他項目。"
+        },
+        {
+          "phrase": "And yes, there are ...",
+          "meaning": "而且沒錯，確實有……",
+          "usage": "主動回應聽眾可能會想到的問題。"
+        },
+        {
+          "phrase": "In fact, ... aside from ...",
+          "meaning": "事實上，除了……之外，……",
+          "usage": "進一步說明細節並指出例外。"
+        },
+        {
+          "phrase": "So officially, this is it.",
+          "meaning": "所以官方說法是，就這些了。",
+          "usage": "總結某件事已正式告一段落。"
+        },
+        {
+          "phrase": "But the question is, will ...?",
+          "meaning": "但問題是，……會嗎？",
+          "usage": "結尾提出懸而未決的重點。"
+        }
+      ],
+      "changes": [
+        "文稿沒有發現明顯的聽寫錯誤。the DOJ say 是把單位當複數的用法，美式書面語多寫 says。",
+        "背景查核：司法部 2026 年 1 月 30 日公開逾 300 萬頁，連同先前批次約 350 萬頁；另有數百萬頁因受害者保護、法律特權等理由未公開。文稿中「政府手上的每一張紙」這個說法因此並不精確。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 10,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "篇幅較長，含多個法律與調查用語（allegation、substantiate、accomplice），且句子結構鬆散、子句多。"
+      },
+      "zh": "在這批新的艾普斯坦檔案中，有非常多針對川普和其他許多人的指控。所以梳理這些內容最好的方式是一個人一個人來，第一集，唐納．川普。他的名字確實經常出現，更精確地說，超過 1,000 次。\n\n事實上，剛製作完梅蘭妮亞．川普新紀錄片的那個人，布萊特．拉特納，他其實也出現在檔案中，在艾普斯坦旁邊抱著一名年輕女孩。先讓大家知道一下，這些檔案裡大部分提到川普的地方，並沒有任何不法行為的指控。它們比較像是艾普斯坦在寫給別人的電子郵件中引用的新聞報導內容之類的東西。\n\n然而，有一份文件特別在網路上引起了很大的關注。去年，FBI 彙整了一份針對川普的指控清單，這些指控是他們在 2020 年透過自己設立的檢舉專線收到的，任何民眾都可以打電話進去通報犯罪。在這裡我們看到很多針對川普、令人不安的指控。\n\n其中一則投訴詳述一名女子的說法，她表示自己年僅 13 歲時被川普「R 開頭的那個詞」，我在這裡不能說出來。另一則投訴還指稱，川普和艾普斯坦在海湖莊園舉辦所謂的「月曆女郎」派對，川普會在那裡拍賣年輕女孩，並對她們做出可怕的事。另一則投訴則聲稱，川普位於加州的高爾夫球場在 95 到 96 年間是一個人口販運集團的中心，有些女孩失蹤了，據稱被埋在該場地。\n\n這些檔案還包括一份 FBI 對艾普斯坦一名受害者的訪談，她表示艾普斯坦的共犯吉絲蓮．麥克斯韋爾曾在一場派對上把她介紹給川普，而且顯然吉絲蓮向川普非常清楚地表明這個女孩是「可以的」。據稱吉絲蓮還告訴這個女孩：噢，我覺得他喜歡你，你真幸運，太棒了。FBI 收到很多檢舉，其中大部分內容太過露骨，我甚至無法在這裡複述。\n\n但重點是，在這些文件本身當中，FBI 表示這些指控沒有一項能夠獲得證實，而且這些說法沒有任何佐證可供進一步追查。但最終還是要由大家自己檢視事實，做出自己的判斷。接下來在第二集，我們要談的是比爾．蓋茲。",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "allegation",
+            "ipa": "/ˌæləˈɡeɪʃən/",
+            "pos": "n.",
+            "col": "make an allegation / deny the allegations",
+            "zh": "指控（尚未證實）"
+          },
+          {
+            "word": "wrongdoing",
+            "ipa": "/ˈrɔŋˌduɪŋ/",
+            "pos": "n.",
+            "col": "deny any wrongdoing / evidence of wrongdoing",
+            "zh": "不法行為、不當行為"
+          },
+          {
+            "word": "compile",
+            "ipa": "/kəmˈpaɪl/",
+            "pos": "v.",
+            "col": "compile a list / compile a report",
+            "zh": "彙整、編纂"
+          },
+          {
+            "word": "accomplice",
+            "ipa": "/əˈkɑmplɪs/",
+            "pos": "n.",
+            "col": "an accomplice to a crime / act as an accomplice",
+            "zh": "共犯、幫兇"
+          },
+          {
+            "word": "substantiate",
+            "ipa": "/səbˈstænʃiˌeɪt/",
+            "pos": "v.",
+            "col": "substantiate a claim / substantiate an allegation",
+            "zh": "證實、提出證據支持"
+          },
+          {
+            "word": "follow up on",
+            "ipa": "/ˈfɑloʊ ʌp ɑn/",
+            "pos": "phr.",
+            "col": "follow up on a complaint / follow up on a request",
+            "zh": "追蹤處理、進一步查證"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "How does the speaker plan to go through the files?",
+          "opts": [
+            "Year by year",
+            "Person by person",
+            "Country by country",
+            "Video by video"
+          ],
+          "ans": 1,
+          "why": [
+            "文中沒有說要按年份整理。",
+            "正解：講者說最好的方式是一個人一個人來看。",
+            "文中沒有按國家分類。",
+            "文中沒有說要逐一看影片。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What does the speaker say about most of the mentions of Trump in the files?",
+          "opts": [
+            "They have been proven in court.",
+            "They were written by Trump himself.",
+            "They have been completely redacted.",
+            "They do not contain allegations of wrongdoing."
+          ],
+          "ans": 3,
+          "why": [
+            "文中沒有說任何指控已在法院獲得證實。",
+            "這些多半是艾普斯坦引用的新聞內容，不是川普寫的。",
+            "講者能引述內容，並沒有說這些提及全部被遮蔽。",
+            "正解：講者指出大部分提及並沒有不法行為的指控。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Where did the allegations in the FBI's list come from?",
+          "opts": [
+            "A tip line open to the public",
+            "A documentary about Melania Trump",
+            "Court rulings from 2020",
+            "Emails written by Bill Gates"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：清單中的指控來自任何民眾都能撥打的檢舉專線。",
+            "紀錄片只是在介紹 Brett Ratner 時被提到。",
+            "2020 年是收到檢舉的時間，不是法院判決。",
+            "Bill Gates 是下一集的主題，與這份清單的來源無關。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "According to the speaker, what do the FBI documents say about these allegations?",
+          "opts": [
+            "All of them have been confirmed.",
+            "Only one of them was found to be true.",
+            "They could not be substantiated.",
+            "They are still waiting to be read."
+          ],
+          "ans": 2,
+          "why": [
+            "這和文中所說的無法證實完全相反。",
+            "文中說的是沒有一項能證實，不是有一項屬實。",
+            "正解：文中說這些指控都無法證實，也沒有佐證可追查。",
+            "FBI 已收到並彙整這些檢舉，沒有說尚未閱讀。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "Ms. Rivera was asked to ______ a list of all suppliers that had missed a delivery deadline.",
+          "opts": [
+            "comply",
+            "compile",
+            "compete",
+            "compose of"
+          ],
+          "ans": 1,
+          "why": [
+            "comply 是「遵守」，要接 with。",
+            "正解：compile a list 表示彙整出一份清單。",
+            "compete 是「競爭」，不能接 a list 當受詞。",
+            "compose of 不能這樣用，常見的是被動的 be composed of。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The insurance company will not pay the claim unless the customer can ______ it with receipts or photos.",
+          "opts": [
+            "substantial",
+            "substantially",
+            "substance",
+            "substantiate"
+          ],
+          "ans": 3,
+          "why": [
+            "substantial 是形容詞「大量的」，不能放在 can 後面當動詞。",
+            "substantially 是副詞，句子仍缺主要動詞。",
+            "substance 是名詞「物質、實質」，不能接受詞 it。",
+            "正解：can 後接原形動詞，substantiate 表示提出證明。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "A sales representative will call next week to ______ your inquiry about bulk discounts.",
+          "opts": [
+            "follow up on",
+            "follow up to",
+            "follow in on",
+            "follow out of"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：follow up on 表示針對詢問做後續處理。",
+            "follow up to 不是「追蹤處理」的片語動詞。",
+            "follow in on 不是可用的固定搭配。",
+            "follow out of 在此沒有任何合理意思。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "An independent review found no evidence of ______ by the accounting department.",
+          "opts": [
+            "wrongly",
+            "wrong",
+            "wrongdoing",
+            "wronged"
+          ],
+          "ans": 2,
+          "why": [
+            "wrongly 是副詞，不能當 of 的受詞。",
+            "wrong 雖可當名詞，但 evidence of wrong by 不是自然的說法。",
+            "正解：evidence of wrongdoing 表示不法行為的證據。",
+            "wronged 是過去分詞，不能在此當名詞使用。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "The best way to go through ... is ... by ...",
+          "meaning": "梳理……最好的方式是逐一按……來看",
+          "usage": "開場說明內容的整理順序。"
+        },
+        {
+          "phrase": "To be more precise, ...",
+          "meaning": "更精確地說，……",
+          "usage": "在概略說法後補上具體數字。"
+        },
+        {
+          "phrase": "Just so you know, ...",
+          "meaning": "先讓你知道一下，……",
+          "usage": "提醒聽眾重要的背景，避免誤解。"
+        },
+        {
+          "phrase": "There is one ... in particular that has raised a lot of concern.",
+          "meaning": "特別有一個……引起了很大的關注。",
+          "usage": "從整體概況聚焦到單一重點。"
+        },
+        {
+          "phrase": "But here's the thing: ...",
+          "meaning": "但重點是：……",
+          "usage": "提出會影響聽眾判斷的關鍵限制。"
+        },
+        {
+          "phrase": "It's up to you to look at the facts and make your own minds up.",
+          "meaning": "由你們自己檢視事實、做出判斷。",
+          "usage": "呈現資訊後把結論交給聽眾。"
+        },
+        {
+          "phrase": "Next, in part two, we're talking about ...",
+          "meaning": "接下來第二部分，我們要談……",
+          "usage": "結尾預告下一個主題。"
+        }
+      ],
+      "changes": [
+        "重要：文中對川普的指控是未經證實的民眾檢舉。司法部在公開檔案時聲明，部分文件含有針對川普的不實、聳動說法，並稱這些說法毫無根據。分享或上架時建議一併註明。",
+        "文稿說 Brett Ratner「製作」了紀錄片，多數報導稱他是《Melania》的導演，建議確認是否改為 directed。",
+        "關於照片：文稿說他抱著一名 young girl，照片中女子的臉已被遮蔽。Ratner 表示那是他當時的未婚妻，BBC 報導稱檔案中沒有顯示他有不法行為。",
+        "「the FBI say that none of these allegations can be substantiated」是講者的轉述，我沒有找到逐字對應的 FBI 原文，引用前建議查證原始文件。",
+        "R-word 是講者刻意避諱的說法，指 raped；中譯保留避諱方式。"
+      ]
+    }
+  }
+]

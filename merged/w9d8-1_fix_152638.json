@@ -1,0 +1,258 @@
+[
+  {
+    "week": 9,
+    "day": 21,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "話題具體、敘述口語清楚，但包含失智症、穿戴裝置與照護政策等詞彙，也有較長的複合句與分詞結構。"
+      },
+      "zh": "我現在人在日本，這裡正在發生一件相當離奇的事。全國各地有成千上萬的人從家中走失，從此再也沒有人看到他們活著。而且我們說的並不是某個一次性的怪事。\n\n光是去年，日本就有 18,000 人從家中走失，其中 500 人後來被發現死亡。更離奇的是，警方表示，這類案件自 2012 年以來已經增加了一倍。所以到底是怎麼回事？\n\n嗯，日本正式成為全世界最高齡的社會，也因為如此，他們的失智症危機非常驚人。我們說的是在 2025 年，每五人就有一人。這造成了悲劇性的後果：高齡者走到鐵軌上、被車撞、掉進河裡，以及在嚴寒中被獨自鎖在門外。\n\n但在這裡和人們交談後，讓我非常驚訝的是，儘管這個問題如此黑暗，日本仍在正面應對它。某些地區正在部署 GPS 穿戴裝置，從鑰匙圈、內建 GPS 鞋墊的鞋子，到貼在指甲上的 QR 碼都有。有些城鎮，例如 Miwa，設置了假的公車站，防止失智症患者走遠而迷路。\n\n由於照護人員短缺，一項政府資助的計畫目前正在開發 AI 照護機器人，它們可以執行換尿布、穿衣和協助行動等重要工作。日本數以千計的便利商店現在成了安全的庇護所，許多店員甚至接受過地方當局的訓練，能辨認失智症症狀，並迅速聯絡警方或家屬。接著是我個人最喜歡的「上錯菜餐廳」，在這個地方，顧客樂於接受自己點的餐有時會出錯，因為這讓所有患有失智症的服務生仍能有所貢獻，而且不孤單。\n\n取代挫折感的是，這份脆弱為情感連結、歡笑和善意開啟了空間。日本無法阻止失智症，但他們正在重新定義與它共存的意義。",
+      "vocab": {
+        "upsert": [
+          {"word": "wander", "ipa": "/ˈwɑːndər/", "pos": "v.", "col": "wander off / wander around", "zh": "徘徊；走失"},
+          {"word": "dementia", "ipa": "/dɪˈmenʃə/", "pos": "n.", "col": "dementia patient / dementia symptoms", "zh": "失智症"},
+          {"word": "deploy", "ipa": "/dɪˈplɔɪ/", "pos": "v.", "col": "deploy technology / deploy staff", "zh": "部署；運用"},
+          {"word": "carry out", "ipa": "/ˌkæri ˈaʊt/", "pos": "phr.", "col": "carry out a task / carry out a survey", "zh": "執行；進行"},
+          {"word": "essential", "ipa": "/ɪˈsenʃəl/", "pos": "adj.", "col": "essential tasks / essential services", "zh": "必要的；重要的"},
+          {"word": "symptom", "ipa": "/ˈsɪmptəm/", "pos": "n.", "col": "early symptoms / recognize symptoms", "zh": "症狀"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "What problem is the speaker mainly discussing?",
+          "opts": ["A rise in traffic accidents involving tourists", "Elderly people with dementia going missing", "A lack of convenience stores in rural areas", "The high cost of GPS devices"],
+          "ans": 1,
+          "why": ["文中提到被車撞，但主角不是觀光客。", "正解：全文在談失智高齡者走失問題以及日本的因應方式。", "文中說便利商店有數千家，並非不足。", "文中沒有談到 GPS 裝置的費用。"]
+        },
+        {
+          "kind": "context",
+          "q": "According to the speaker, what has happened to the number of cases since 2012?",
+          "opts": ["It has stayed the same.", "It has fallen by half.", "It has doubled.", "It has reached 500."],
+          "ans": 2,
+          "why": ["文中指出案件有增加，並非持平。", "方向相反，案件不是減半。", "正解：警方表示案件自 2012 年以來增加了一倍。", "500 是走失後被發現死亡的人數。"]
+        },
+        {
+          "kind": "context",
+          "q": "Why did some towns install fake bus stops?",
+          "opts": ["To test a new transportation system", "To advertise local restaurants", "To give care workers a place to rest", "To keep dementia patients from wandering off"],
+          "ans": 3,
+          "why": ["文中沒有提到交通系統測試。", "假公車站與餐廳廣告無關。", "文中沒有說公車站是給照護人員休息用的。", "正解：目的是防止失智症患者走遠而迷路。"]
+        },
+        {
+          "kind": "context",
+          "q": "What is special about the restaurant of mistaken orders?",
+          "opts": ["Customers accept that their orders may be wrong.", "Robots serve all the meals.", "Customers cook their own food.", "Meals are free for elderly people."],
+          "ans": 0,
+          "why": ["正解：顧客樂於接受點餐可能出錯，讓失智服務生能持續工作。", "服務生是失智症者，不是機器人。", "文中沒有提到顧客自己煮飯。", "文中沒有提到高齡者用餐免費。"]
+        },
+        {
+          "kind": "part5",
+          "q": "The company will ______ a survey to measure employee satisfaction.",
+          "opts": ["carry on", "carry out", "carry over", "carry off"],
+          "ans": 1,
+          "why": ["carry on 是繼續進行。", "正解：carry out a survey 是進行調查。", "carry over 是延續到下一期。", "carry off 是成功做到困難的事或帶走。"]
+        },
+        {
+          "kind": "part5",
+          "q": "It is ______ that all visitors wear a safety helmet inside the factory.",
+          "opts": ["essence", "essentially", "essential", "essentials"],
+          "ans": 2,
+          "why": ["essence 是名詞「本質」。", "essentially 是副詞，不能在此作主詞補語。", "正解：It is essential that ... 表示「……是必要的」。", "essentials 是名詞「必需品」。"]
+        },
+        {
+          "kind": "part5",
+          "q": "The airline plans to ______ additional staff at the airport during the holiday season.",
+          "opts": ["deploy", "deprive", "deposit", "depart"],
+          "ans": 0,
+          "why": ["正解：deploy staff 是調派人力。", "deprive 是剝奪，常搭 of。", "deposit 是存放或存款。", "depart 是出發，不能接 staff 當受詞。"]
+        },
+        {
+          "kind": "part5",
+          "q": "If your ______ continue for more than three days, please consult a doctor.",
+          "opts": ["symbols", "systems", "surveys", "symptoms"],
+          "ans": 3,
+          "why": ["symbols 是符號。", "systems 是系統。", "surveys 是調查。", "正解：symptoms 是症狀，持續出現時應就醫。"]
+        }
+      ],
+      "presentation_phrases": [
+        {"phrase": "To make matters even worse, ...", "meaning": "更糟的是……", "usage": "進一步指出問題的嚴重性時。"},
+        {"phrase": "So what is going on?", "meaning": "那到底是怎麼回事？", "usage": "提出現象後，引導聽眾進入原因分析。"},
+        {"phrase": "Last year alone, ...", "meaning": "光是去年……", "usage": "用數據強調規模時。"},
+        {"phrase": "What surprised me so much about ... is that ...", "meaning": "關於……最讓我驚訝的是……", "usage": "分享觀察或心得時。"},
+        {"phrase": "... are tackling this head-on.", "meaning": "……正在正面解決這個問題。", "usage": "說明某單位積極處理難題時。"},
+        {"phrase": "... now act as ...", "meaning": "……現在扮演……的角色。", "usage": "說明某事物的新功能或角色時。"},
+        {"phrase": "They are redefining what it means to ...", "meaning": "他們正在重新定義……的意義。", "usage": "簡報結尾強調創新觀點時。"}
+      ],
+      "changes": [
+        "「one in five people in 2025」：日本常見的官方推估是「65 歲以上高齡者約每五人有一人」患失智症，不是全體人口。可能是原講者簡化或聽寫漏字，翻譯仍照原文。",
+        "「towns like Miwa」：地名無法只靠文稿確認，請對照原影片；翻譯保留 Miwa。",
+        "「Japan are tackling」是英式的集合名詞用法，不是聽寫錯誤。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 22,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "口語新聞評論含有插入語、雙關與反諷，也有 lodge a complaint、circumference 等較進階的用語。"
+      },
+      "zh": "世界反禁藥組織目前正在調查一項指控：奧運選手在陰莖注射玻尿酸使其增大，以取得競爭優勢。是的，就像那些被指控的選手一樣，這件事正一天天變成越來越大的醜聞。因為上個月一家德國報紙首次報導此事時，大家多少是一笑置之，因為這聽起來實在太荒謬了。\n\n他們聲稱，需要盡可能長時間停留在空中的滑雪選手，正設法讓自己拿到更大的比賽服，因為，我不是在開玩笑，引述原話：比賽服上的每一公分都很重要。也許因為其中有些男人把這句話聽了太多次，據稱就激發出了一個「聰明」的點子。弄一些玻尿酸來，它並不違法，可以讓陰莖周長增加一兩公分，而且最多能維持 18 個月。\n\n然後到了要做 3D 量身的時候（這是非常精密的程序），你就會拿到一件胯部多出幾公分的比賽服。不過正如我所說，大多數人對此一笑置之，這也很合理。但現在，在有人提出正式申訴、冬季奧運也正式開幕之後，世界反禁藥組織正在調查此事。\n\n這也引出了一個問題：這算是使用禁藥嗎？如果算的話，你要怎麼「丈量」（請原諒這個雙關語）某人有沒有作弊？那就祝你好運了。",
+      "vocab": {
+        "upsert": [
+          {"word": "allege", "ipa": "/əˈledʒ/", "pos": "v.", "col": "allege that / allege fraud", "zh": "指稱；宣稱（尚未證實）"},
+          {"word": "precise", "ipa": "/prɪˈsaɪs/", "pos": "adj.", "col": "precise measurement / precise details", "zh": "精確的"},
+          {"word": "procedure", "ipa": "/prəˈsiːdʒər/", "pos": "n.", "col": "follow a procedure / standard procedure", "zh": "程序；步驟"},
+          {"word": "complaint", "ipa": "/kəmˈpleɪnt/", "pos": "n.", "col": "file a complaint / formal complaint", "zh": "申訴；投訴"},
+          {"word": "lodge", "ipa": "/lɑːdʒ/", "pos": "v.", "col": "lodge a complaint / lodge an appeal", "zh": "正式提出（申訴等）"},
+          {"word": "kicked off", "ipa": "/ˌkɪkt ˈɔːf/", "pos": "phr.", "col": "officially kicked off / kicked off the meeting", "zh": "開始；開幕"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "Why would the athletes allegedly want to receive the injections?",
+          "opts": ["To recover from an injury", "To get a larger competition suit", "To reduce their body weight", "To pass a drug test"],
+          "ans": 1,
+          "why": ["文中沒有提到治療受傷。", "正解：量身時尺寸變大就能拿到較大的比賽服，有利於滯空。", "文中沒有提到減重。", "文中爭議是這算不算禁藥，不是為了通過藥檢。"]
+        },
+        {
+          "kind": "context",
+          "q": "How did most people react when the story was first reported?",
+          "opts": ["They demanded an immediate ban.", "They filed formal complaints.", "They did not take it seriously.", "They praised the newspaper."],
+          "ans": 2,
+          "why": ["文中沒有說大眾要求立即禁止。", "正式申訴是後來才出現的，並非多數人的最初反應。", "正解：laughed off 表示一笑置之、不當一回事。", "文中沒有提到讚揚報社。"]
+        },
+        {
+          "kind": "context",
+          "q": "What is the World Anti-Doping Agency doing now?",
+          "opts": ["Looking into the claims", "Designing new ski suits", "Canceling the Winter Olympics", "Banning German newspapers"],
+          "ans": 0,
+          "why": ["正解：該組織正在調查這些指控。", "文中沒有說它在設計比賽服。", "冬奧已經開幕，並未取消。", "德國報紙只是最先報導的媒體。"]
+        },
+        {
+          "kind": "part5",
+          "q": "A customer ______ a complaint with the hotel manager about the noise.",
+          "opts": ["lay", "lent", "linked", "lodged"],
+          "ans": 3,
+          "why": ["lay 是放置或 lie 的過去式，不用於此搭配。", "lent 是借出。", "linked 是連結。", "正解：lodge a complaint 是正式提出申訴。"]
+        },
+        {
+          "kind": "part5",
+          "q": "The engineers need ______ measurements before they can order the new windows.",
+          "opts": ["precisely", "precise", "precision", "preciseness of"],
+          "ans": 1,
+          "why": ["precisely 是副詞，不能修飾名詞。", "正解：名詞 measurements 前用形容詞 precise。", "precision 是名詞，雖可作複合名詞用於某些詞組，但不用於 precision measurements 表示需要量得準的此類語境。", "preciseness of 在此結構不通。"]
+        },
+        {
+          "kind": "part5",
+          "q": "All new employees must follow the safety ______ described in the handbook.",
+          "opts": ["procedures", "proceeds", "professions", "promotions"],
+          "ans": 0,
+          "why": ["正解：safety procedures 是安全程序。", "proceeds 是收益。", "professions 是職業。", "promotions 是升遷或促銷。"]
+        }
+      ],
+      "presentation_phrases": [
+        {"phrase": "... is now looking at the claims that ...", "meaning": "……目前正在調查有關……的指控。", "usage": "報告某機構正在審視某項說法時。"},
+        {"phrase": "... is becoming a bigger and bigger ... by the day.", "meaning": "……正一天比一天嚴重。", "usage": "形容事件持續擴大時。"},
+        {"phrase": "When this was first reported, ...", "meaning": "這件事剛被報導時……", "usage": "回顧事件最初的狀況時。"},
+        {"phrase": "Every ... counts.", "meaning": "每一……都很重要。", "usage": "強調細節或資源的重要性時。"},
+        {"phrase": "Which also begs the question, ...?", "meaning": "這也引出了一個問題……？", "usage": "由現況帶出下一個討論點時。"},
+        {"phrase": "And if so, how will you ...?", "meaning": "如果是這樣，你要如何……？", "usage": "追問某個前提帶來的實際問題時。"}
+      ],
+      "changes": [
+        "「skiers」依內容應指跳台滑雪選手（ski jumpers）。這可能是原講者的簡稱，翻譯照原文譯為「滑雪選手」。",
+        "「But as I said, fairly, most people laughed this off」中的 fairly 語意不順，可能是聽寫或口誤；翻譯理解為「這也很合理」，請對照原音。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 23,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "敘事依時間順序、句意清楚，但有 rose to fame、isolated tragedy、vulnerable 等進階用語和較長的複合句。"
+      },
+      "zh": "Nickelodeon 魔咒又再次應驗了嗎？最近有影片在網路上瘋傳，內容是一名 Nickelodeon 前童星如今被看到流落在洛杉磯街頭。Tylor Chase 2004 年以青少年演員身分在 Nickelodeon 走紅，在《Ned's Declassified School Survival Guide》這部影集中飾演 Martin Qwerly 一角。\n\n之後，他在影集《Everybody Hates Chris》和電影《Good Time Max》中演出小角色，甚至還為《L.A. Noire》配音，一直持續到 2011 年。但從那一年起，情況有了變化。再也沒有公開紀錄顯示他在好萊塢有任何工作。\n\n究竟發生了什麼事並不清楚，但他的母親表示他一直受雙相情緒障礙所苦，她甚至要求撤下一個為他發起的 GoFundMe 募款，表示 Tylor 需要的是醫療照護，不是錢。但他拒絕接受醫療。他無法自己管理買藥的錢。\n\n但讓情況更糟的是，Tylor Chase 並不是一起單一的悲劇。他是一個更普遍現象的一部分：孩子們被匆匆推向名氣，合約和身邊的人都沒能保護他們，最終讓他們容易遭受虐待、成癮、無家可歸，在某些悲慘的案例中甚至死亡。",
+      "vocab": {
+        "upsert": [
+          {"word": "rose to fame", "ipa": "/ˌroʊz tə ˈfeɪm/", "pos": "phr.", "col": "rose to fame as / rose to fame quickly", "zh": "成名；走紅"},
+          {"word": "struggle", "ipa": "/ˈstrʌɡəl/", "pos": "v.", "col": "struggle with / struggle to survive", "zh": "掙扎；苦於"},
+          {"word": "manage", "ipa": "/ˈmænɪdʒ/", "pos": "v.", "col": "manage money / manage a team", "zh": "管理；處理"},
+          {"word": "isolated", "ipa": "/ˈaɪsəleɪtɪd/", "pos": "adj.", "col": "isolated case / isolated incident", "zh": "單一的；孤立的"},
+          {"word": "vulnerable", "ipa": "/ˈvʌlnərəbəl/", "pos": "adj.", "col": "vulnerable to / vulnerable groups", "zh": "脆弱的；易受傷害的"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "Why has Tylor Chase recently attracted public notice?",
+          "opts": ["He returned to television.", "He released a new video game.", "Videos showed him living on the streets.", "He started a charity for child actors."],
+          "ans": 2,
+          "why": ["文中說 2011 年後沒有公開的好萊塢工作紀錄。", "他曾為遊戲配音，並非近期推出遊戲。", "正解：近期瘋傳的影片顯示他流落洛杉磯街頭。", "文中沒有提到他成立慈善團體。"]
+        },
+        {
+          "kind": "context",
+          "q": "Why did his mother want the GoFundMe taken down?",
+          "opts": ["She believed he needed medical care rather than money.", "The fundraiser had already reached its goal.", "Nickelodeon had offered to pay his expenses.", "He had found a new acting job."],
+          "ans": 0,
+          "why": ["正解：她表示他需要的是醫療照護，不是錢。", "文中沒有提到募款是否達標。", "文中沒有說 Nickelodeon 要支付費用。", "文中沒有提到他找到新的演出工作。"]
+        },
+        {
+          "kind": "context",
+          "q": "What point does the speaker make at the end?",
+          "opts": ["Child actors usually retire wealthy.", "His case reflects a wider problem.", "Contracts fully protect young performers.", "Fame has little effect on children."],
+          "ans": 1,
+          "why": ["與文中描述的困境相反。", "正解：講者指出他的遭遇是更廣泛現象的一部分。", "文中說合約沒能保護這些孩子。", "文中指出太早成名讓孩子更容易受傷害。"]
+        },
+        {
+          "kind": "part5",
+          "q": "Older computers are particularly ______ to security attacks.",
+          "opts": ["valuable", "available", "variable", "vulnerable"],
+          "ans": 3,
+          "why": ["valuable 是有價值的。", "available 是可取得的，語意不合。", "variable 是多變的。", "正解：be vulnerable to 表示容易受到傷害或攻擊。"]
+        },
+        {
+          "kind": "part5",
+          "q": "Many small businesses ______ with rising rents last year.",
+          "opts": ["suffered", "struggled", "lacked", "faced"],
+          "ans": 1,
+          "why": ["suffer 通常接 from 表示受苦於某事，不接 with rising rents。", "正解：struggle with 表示苦於應付某個問題。", "lack 是及物動詞，後面不接 with。", "face 是及物動詞，直接接受詞，不接 with。"]
+        },
+        {
+          "kind": "part5",
+          "q": "The manager described the delivery error as an ______ incident that was unlikely to happen again.",
+          "opts": ["isolate", "isolation", "isolated", "isolating"],
+          "ans": 2,
+          "why": ["isolate 是動詞，不能修飾名詞。", "isolation 是名詞「隔離」。", "正解：an isolated incident 是單一事件。", "isolating 是「令人感到孤立的」，語意不合。"]
+        }
+      ],
+      "presentation_phrases": [
+        {"phrase": "Has ... struck yet again?", "meaning": "……又再次發生了嗎？", "usage": "以提問開場，引出重複發生的事件。"},
+        {"phrase": "... rose to fame in ... as ...", "meaning": "……在某年以……身分成名。", "usage": "介紹人物背景時。"},
+        {"phrase": "From that year on, something changed.", "meaning": "從那年起，情況有了變化。", "usage": "敘述轉捩點時。"},
+        {"phrase": "It was not clear what exactly happened, but ...", "meaning": "究竟發生什麼事並不清楚，但……", "usage": "資訊不完整時謹慎說明。"},
+        {"phrase": "What makes this even worse is that ...", "meaning": "讓情況更糟的是……", "usage": "補充更嚴重的一點時。"},
+        {"phrase": "... is part of a broader pattern where ...", "meaning": "……是一個更普遍現象的一部分，在此現象中……", "usage": "從個案連結到整體趨勢時。"}
+      ],
+      "changes": [
+        "「Good Time Max」「Martin Qwerly」等專有名詞拼法沒有發現明顯問題。",
+        "「It was not clear」若原音是「It's not clear」會較自然，可對照原音確認。",
+        "「But he refuses it. He can't manage money for his meds by himself.」很可能是轉述母親的說法，不是講者已查證的事實。"
+      ]
+    }
+  }
+]

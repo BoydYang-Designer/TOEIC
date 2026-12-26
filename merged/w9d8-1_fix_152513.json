@@ -1,0 +1,143 @@
+[
+  {
+    "week": 9,
+    "day": 14,
+    "fix": {
+      "level": {
+        "score": 650,
+        "range": "600-700",
+        "cefr": "B1+",
+        "why": "口語化的新聞解說，句子多半簡短直白；但有 redacted、depict、misconduct、estate 等新聞與法律用字，加上多個人名，略有挑戰。"
+      },
+      "zh": "好的各位，最新消息，我們剛拿到一批艾普斯坦檔案裡非常奇怪、前所未見的影像，裡面包括川普、比爾蓋茲、比爾柯林頓、理查布蘭森等人。我們等一下會談到它們為什麼這麼奇怪。這次總共公開了大約 19 張。\n\n這張是川普和六名女子的合照，她們的臉部為了保護隱私而被塗黑處理。另一張是他在私人飛機上和另一名身分不明的女子。我們還看到川普和艾普斯坦一起出現在另一場派對上。\n\n這是目前為止最奇怪的一張。照片裡是待售的川普保險套，上面的文字寫著「我超大」。我們看到比爾蓋茲和其中一名機師的合照，一張照片，其實是牆上的一堆照片，上面是臉部被塗黑的女性，還有看起來是比爾蓋茲在飛機上的畫面。\n\n我們看到比爾蓋茲和安德魯。還有幾張史蒂夫班農和艾普斯坦的照片，以及理查布蘭森的照片。但這一切最奇怪的地方是，沒有人真的知道為什麼特別公開這些影像。\n\n就我們所知，這些公開的影像沒有任何一張描繪不當性行為，也就是說，外界認為它們同樣沒有拍到任何未成年少女。而且顯然，更奇怪的是，眾議院委員會的民主黨人已從艾普斯坦的遺產管理方收到超過 95,000 張照片。所以再問一次，為什麼是現在公開這些？\n\n他們確實說過，接下來幾天和幾週內會向大眾公開更多這類影像。那麼各位覺得呢？",
+      "vocab": {
+        "upsert": [
+          {"word": "redact", "ipa": "/rɪˈdækt/", "pos": "v.", "col": "redacted documents / redact a name", "zh": "（公開前）塗黑、刪除敏感資訊"},
+          {"word": "depict", "ipa": "/dɪˈpɪkt/", "pos": "v.", "col": "depict a scene / clearly depict", "zh": "描繪；呈現"},
+          {"word": "misconduct", "ipa": "/ˌmɪsˈkɑːndʌkt/", "pos": "n.", "col": "professional misconduct / allegations of misconduct", "zh": "不當行為；瀆職"},
+          {"word": "estate", "ipa": "/ɪˈsteɪt/", "pos": "n.", "col": "real estate / manage an estate", "zh": "遺產；地產"},
+          {"word": "the likes of", "ipa": "/ðə laɪks əv/", "pos": "phr.", "col": "include the likes of / compete with the likes of", "zh": "像……之類的人或事物"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {"kind": "context", "q": "Why were the women's faces redacted in one of the photos with Trump?", "opts": ["The photo was badly damaged", "To protect their privacy", "The women asked to sell the photo", "To hide where the party was held"], "ans": 1, "why": ["文稿沒有提到照片受損。", "正解：文稿指出塗黑她們的臉是為了保護隱私。", "文稿沒有提到女子要求販售照片。", "塗黑的是臉部，和派對地點無關。"]},
+        {"kind": "context", "q": "According to the speaker, what is the strangest part about all of these images?", "opts": ["They were all taken on private jets", "There are only two people in each of them", "The committee has no other photos", "No one really knows why these particular ones were released"], "ans": 3, "why": ["只有部分照片是在飛機上拍的。", "有些照片人數很多，例如川普和六名女子。", "委員會收到超過 95,000 張照片。", "正解：說話者認為最奇怪的是沒人知道為何挑這些公開。"]},
+        {"kind": "context", "q": "How many photos has the House Committee reportedly received from the Epstein estate?", "opts": ["Over 95,000", "About 19", "Exactly 119", "Fewer than 1,000"], "ans": 0, "why": ["正解：文稿提到超過 95,000 張。", "約 19 張是這次公開的數量。", "文稿沒有提到 119 這個數字。", "實際提到的數量遠多於 1,000。"]},
+        {"kind": "context", "q": "What did the committee say it would do next?", "opts": ["Stop publishing any material", "Return the photos to the estate", "Make more of the images public", "Ask the public to identify the women"], "ans": 2, "why": ["和文稿所說相反。", "文稿沒有提到歸還照片。", "正解：他們表示接下來幾天和幾週會公開更多影像。", "文稿沒有提到請大眾指認。"]},
+        {"kind": "part5", "q": "Customer names were ______ from the report before it was shared with the public.", "opts": ["reduced", "reacted", "redacted", "rejected"], "ans": 2, "why": ["reduced 是「減少」，不用於刪去姓名。", "reacted 是「反應」，且不能用於此被動句。", "正解：redacted 表示公開前塗黑或刪除敏感資訊。", "rejected 是「拒絕」，語意不通。"]},
+        {"kind": "part5", "q": "The mural in the lobby ______ the history of the company.", "opts": ["depicts", "departs", "deposits", "deprives"], "ans": 0, "why": ["正解：depicts 表示「描繪、呈現」。", "departs 是「出發、離開」。", "deposits 是「存放、存款」。", "deprives 是「剝奪」，常接 of。"]},
+        {"kind": "part5", "q": "The manager was dismissed for serious ______, including falsifying expense claims.", "opts": ["misplacement", "mileage", "milestone", "misconduct"], "ans": 3, "why": ["misplacement 是「放錯地方」。", "mileage 是「里程」。", "milestone 是「里程碑」。", "正解：misconduct 指不當行為，偽造報帳即屬此類。"]},
+        {"kind": "part5", "q": "As far as we ______, the meeting is still scheduled for Friday.", "opts": ["knowing", "know", "knowledge", "known"], "ans": 1, "why": ["knowing 不能直接當主詞 we 的動詞。", "正解：as far as we know 表示「就我們所知」。", "knowledge 是名詞，句子會缺動詞。", "known 是過去分詞，需搭配助動詞。"]}
+      ],
+      "presentation_phrases": [
+        {"phrase": "Breaking news: we've just got ...", "meaning": "最新消息：我們剛拿到……", "usage": "開場公布最新資訊時"},
+        {"phrase": "... include the likes of ...", "meaning": "……包括像……這樣的人或事物", "usage": "舉出代表性例子時"},
+        {"phrase": "We'll talk about ... in a second.", "meaning": "我們等一下會談……", "usage": "預告稍後要講的重點時"},
+        {"phrase": "Here's the strangest one by far.", "meaning": "這是目前為止最奇怪的一個。", "usage": "帶出最引人注意的例子時"},
+        {"phrase": "As far as we know, ...", "meaning": "就我們所知，……", "usage": "陳述目前掌握但可能有變的資訊時"},
+        {"phrase": "So what do you guys think?", "meaning": "那麼大家覺得呢？", "usage": "結尾邀請聽眾發表看法時"}
+      ],
+      "changes": [
+        "「the Democrat House Committee」可能是「the Democrats on the House (Oversight) Committee」，翻譯依「眾議院委員會的民主黨人」處理。",
+        "「they're not believed to depict」前面的「or」語意上是延續否定，翻譯依「也沒有拍到未成年少女」處理。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 15,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "篇幅較長，含 grand jury testimony、law enforcement、complaint、brought to justice 等法律用語，口語插句與轉述也較多。"
+      },
+      "zh": "昨晚公開了一大批前所未見的艾普斯坦檔案，裡面包括麥可傑克森、克里斯塔克、又是比爾柯林頓、米克傑格，以及許多其他人。不過以下是三個主要重點。首先是照片。\n\n比爾柯林頓在這次公開中絕對是最難堪的一個，到處都是他的照片，包括他在熱水浴缸和游泳池裡看起來自在得過頭的畫面。我們還看到（現已不是王子的）安德魯橫躺在幾名被塗黑處理的女子腿上。還有克里斯塔克，老實說，沒有人想在這裡看到他。\n\n麥可傑克森，和比爾柯林頓及黛安娜蘿絲在一起。但話說回來，從照片來看，沒有什麼突破性的內容。它們沒有顯示任何違法的事。\n\n而且有大量塗黑刪節。第二個重點是，這次公開其實沒有遵守要求公開全部檔案的法律。事實上舉例來說，119 頁的大陪審團證詞每一頁都被塗黑了。\n\n我們說的是整頁整頁。不過話雖如此，司法部表示他們會在接下來幾週公開更多文件。第三個，也可能是其中最大的重點是，昨晚我們得到證實，早在 1996 年就有人向 FBI 示警過艾普斯坦的事。\n\n是這樣的，其中一名受害者瑪麗亞法默向執法單位提出申訴，指艾普斯坦偷走她未成年妹妹們的照片，然後賣給潛在買家。事實上，她手寫申訴書中的一段寫道，艾普斯坦曾一度要求（姓名遮蔽）在游泳池拍攝年輕女孩的照片。引述：艾普斯坦現在威脅（姓名遮蔽），如果她把照片的事告訴任何人，他就會燒掉她的房子。\n\n所以早在艾普斯坦終於被繩之以法的 23 年前，FBI 就接獲了關於他的舉報。而且就連說「正義」都算客氣了，因為他還沒在法庭受審就死了。不過還有很多資料要仔細翻查，後續還有更多消息，所以我們知道更多時會再向大家更新。",
+      "vocab": {
+        "upsert": [
+          {"word": "takeaway", "ipa": "/ˈteɪkəˌweɪ/", "pos": "n.", "col": "key takeaway / main takeaway", "zh": "重點；收穫"},
+          {"word": "testimony", "ipa": "/ˈtɛstəˌmoʊni/", "pos": "n.", "col": "give testimony / witness testimony", "zh": "證詞"},
+          {"word": "complaint", "ipa": "/kəmˈpleɪnt/", "pos": "n.", "col": "file a complaint / handle complaints", "zh": "申訴；抱怨"},
+          {"word": "groundbreaking", "ipa": "/ˈɡraʊndˌbreɪkɪŋ/", "pos": "adj.", "col": "groundbreaking research / groundbreaking technology", "zh": "突破性的；開創性的"},
+          {"word": "comb through", "ipa": "/koʊm θruː/", "pos": "phr.", "col": "comb through documents / comb through data", "zh": "仔細翻查"},
+          {"word": "tipped off", "ipa": "/tɪpt ˈɔːf/", "pos": "phr.", "col": "be tipped off about / tipped off by a source", "zh": "接獲密報、通風報信"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {"kind": "context", "q": "According to the speaker, why did this release fail to follow the law?", "opts": ["It was published too early", "It included photos of celebrities", "Not all of the files were released", "It was not approved by a grand jury"], "ans": 2, "why": ["文稿沒有說公開得太早。", "出現名人照片並不是違法的理由。", "正解：法律要求公開全部檔案，但這次沒有做到。", "文稿沒有提到需要大陪審團核准。"]},
+        {"kind": "context", "q": "What happened to the 119 pages of grand jury testimony?", "opts": ["All of them were redacted", "They were sold to buyers", "They were lost in 1996", "Only the first page was hidden"], "ans": 0, "why": ["正解：119 頁全部都被塗黑。", "被指販售的是照片，不是證詞。", "1996 年是 FBI 接獲申訴的年份。", "不只第一頁，而是每一頁。"]},
+        {"kind": "context", "q": "What did the public get confirmation of last night?", "opts": ["Epstein was tried in court in 1996", "No more documents will be released", "The photos showed clear illegal acts", "The FBI was warned about Epstein as early as 1996"], "ans": 3, "why": ["他在受審前就死了。", "司法部表示還會公開更多文件。", "說話者表示照片沒有顯示違法行為。", "正解：早在 1996 年 FBI 就已接獲警告。"]},
+        {"kind": "context", "q": "Who filed the complaint with law enforcement that the speaker mentions?", "opts": ["Diana Ross", "Maria Farmer", "Chris Tucker", "Mick Jagger"], "ans": 1, "why": ["Diana Ross 是出現在照片中的人。", "正解：受害者之一 Maria Farmer 提出申訴。", "Chris Tucker 是照片中的人物。", "Mick Jagger 是檔案中出現的人物。"]},
+        {"kind": "part5", "q": "Guests may file a ______ at the front desk if the service is unsatisfactory.", "opts": ["compliment", "completion", "complaint", "compliance"], "ans": 2, "why": ["compliment 是「稱讚」，與服務不佳矛盾。", "completion 是「完成」。", "正解：file a complaint 是「提出申訴」。", "compliance 是「遵守」。"]},
+        {"kind": "part5", "q": "The auditors will ______ through five years of financial records to find the error.", "opts": ["comb", "brush", "paint", "shave"], "ans": 0, "why": ["正解：comb through 是「仔細翻查」。", "brush through 沒有仔細查找資料的慣用意思。", "paint through 不是此意。", "shave through 不是慣用說法。"]},
+        {"kind": "part5", "q": "The key ______ from today's workshop is that we need to respond to clients more quickly.", "opts": ["takeoff", "takeaway", "takeover", "turnout"], "ans": 1, "why": ["takeoff 是「起飛」。", "正解：key takeaway 是「主要重點」。", "takeover 是「收購、接管」。", "turnout 是「出席人數」。"]},
+        {"kind": "part5", "q": "All vendors are required ______ updated insurance certificates by Monday.", "opts": ["submit", "submitting", "submission", "to submit"], "ans": 3, "why": ["are required 後不能直接接原形動詞。", "are required 後不接 V-ing。", "submission 是名詞，後面無法直接接受詞。", "正解：be required to + V 表示「被要求做某事」。"]}
+      ],
+      "presentation_phrases": [
+        {"phrase": "Here are the three main key takeaways.", "meaning": "以下是三個主要重點。", "usage": "簡報開頭預告架構時"},
+        {"phrase": "Firstly, ...", "meaning": "首先，……", "usage": "開始說明第一個重點時"},
+        {"phrase": "The second key takeaway is that ...", "meaning": "第二個重點是……", "usage": "轉到下一個重點時"},
+        {"phrase": "However, in saying that, ...", "meaning": "不過話雖如此，……", "usage": "補充與前面相對的資訊時"},
+        {"phrase": "Potentially the biggest takeaway from this is that ...", "meaning": "這當中可能最重要的一點是……", "usage": "強調最關鍵的結論時"},
+        {"phrase": "There is still a lot more to comb through.", "meaning": "還有很多資料需要仔細查看。", "usage": "說明分析尚未完成時"},
+        {"phrase": "We'll keep you updated as we know more.", "meaning": "有更多消息時會再向您更新。", "usage": "結尾承諾後續回報時"}
+      ],
+      "changes": [
+        "「We got not Prince Andrew」可能是「now not-Prince Andrew」（指已失去王子頭銜的安德魯），也可能是刻意的口語「not ...」用法；翻譯暫依前者處理。",
+        "「here's the three main key takeaways」口語上可接受，正式寫法是「here are」。「main」和「key」語意重複，屬口語習慣。",
+        "「requested redacted name to take pictures」中的「redacted name」是把遮蔽處唸出來，翻譯以「（姓名遮蔽）」呈現。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 16,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "敘述清楚、口語化，但有 motive、staggering、sweeping、massacre、surrender program 等新聞用字，數字資訊也多。"
+      },
+      "zh": "好的各位，澳洲這起恐怖攻擊的情況越來越令人難以置信。它現在已是該國近 30 年來死傷最慘重的事件。所以讓我坐下來告訴你們最新消息。\n\n好，我們來梳理一下。兩名槍手，令人震驚的是，是一對父子。父親 50 歲，在現場死亡，而 24 歲的兒子目前在醫院，情況危急。話說，在澳洲本來就很難取得槍枝。但警方表示，這名父親是專為打獵而持照的合法槍主，名下登記有六把槍。他們認為這六把槍全都用在這次攻擊中。\n\n目前，這起事件被視為針對猶太社群的恐怖攻擊，事發時他們正在邦代海灘旁舉行節慶活動。但警方拒絕評論具體動機，也不回應據稱現場發現一面黑色 ISIS 旗幟的報導。\n\n至於死亡人數，相當悲慘。已攀升到驚人的 15 人，另有 42 人仍在醫院。罹難者年齡從年僅 10 歲到 87 歲不等。這是澳洲近三十年來最致命的槍擊事件，上一次要追溯到 1996 年的亞瑟港大屠殺，那起事件促成了大規模、全面性的槍枝管制法律，以及全國性的槍械繳回計畫。\n\n而在這起槍擊案發生不到 24 小時，當局就已經表示，要有心理準備，槍枝法規在此事之後會進一步收緊。澳洲全國將降半旗，事情有新發展我會再向大家更新。",
+      "vocab": {
+        "upsert": [
+          {"word": "motive", "ipa": "/ˈmoʊtɪv/", "pos": "n.", "col": "a clear motive / motive for", "zh": "動機"},
+          {"word": "staggering", "ipa": "/ˈstæɡərɪŋ/", "pos": "adj.", "col": "a staggering number / staggering cost", "zh": "驚人的"},
+          {"word": "sweeping", "ipa": "/ˈswiːpɪŋ/", "pos": "adj.", "col": "sweeping changes / sweeping reforms", "zh": "全面性的；大規模的"},
+          {"word": "tighten", "ipa": "/ˈtaɪtən/", "pos": "v.", "col": "tighten regulations / tighten the budget", "zh": "收緊；加強管制"},
+          {"word": "death toll", "ipa": "/ˈdɛθ toʊl/", "pos": "phr.", "col": "the death toll rises / a rising death toll", "zh": "死亡人數"},
+          {"word": "in critical condition", "ipa": "/ɪn ˈkrɪtɪkəl kənˈdɪʃən/", "pos": "phr.", "col": "remain in critical condition / hospitalized in critical condition", "zh": "情況危急"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {"kind": "context", "q": "What is the relationship between the two shooters?", "opts": ["Two brothers", "A father and his son", "A hunter and his student", "Two coworkers"], "ans": 1, "why": ["文稿沒有說兩人是兄弟。", "正解：兩名槍手是父子。", "文稿提到打獵是父親持照的目的，不是兩人的關係。", "文稿沒有提到兩人是同事。"]},
+        {"kind": "context", "q": "According to police, why did the father have a gun license?", "opts": ["For his job as a security guard", "For sport shooting competitions", "For collecting antique weapons", "For hunting"], "ans": 3, "why": ["文稿沒有提到保全工作。", "文稿沒有提到射擊比賽。", "文稿沒有提到收藏古董武器。", "正解：警方表示他的持照目的是打獵。"]},
+        {"kind": "context", "q": "What did police refuse to comment on?", "opts": ["A specific motive for the attack", "The age of the father", "The number of people in hospital", "The location of the festival"], "ans": 0, "why": ["正解：警方不願評論具體動機。", "父親的年齡已公開為 50 歲。", "文稿提到仍有 42 人住院。", "地點已知是在邦代海灘旁。"]},
+        {"kind": "context", "q": "What followed the Port Arthur massacre in 1996?", "opts": ["A ban on public festivals", "A rise in the number of hunting licenses", "Major gun control laws and a firearm surrender program", "The closure of Bondi Beach"], "ans": 2, "why": ["文稿沒有提到禁止節慶活動。", "文稿沒有提到打獵執照增加。", "正解：之後推出全面的槍枝管制法律和繳回計畫。", "文稿沒有提到關閉邦代海灘。"]},
+        {"kind": "part5", "q": "The new government is planning ______ reforms that will affect every department.", "opts": ["sweeping", "sweeper", "swept", "sweeps"], "ans": 0, "why": ["正解：sweeping reforms 是「全面性的改革」。", "sweeper 是「清掃者」。", "swept 不用來表示「全面性的」。", "sweeps 是動詞或名詞，不能這樣修飾 reforms。"]},
+        {"kind": "part5", "q": "After the data leak, the company decided to ______ its security procedures.", "opts": ["tight", "tightly", "tighten", "tightness"], "ans": 2, "why": ["tight 是形容詞，to 後需要動詞。", "tightly 是副詞。", "正解：tighten 是動詞，表示「收緊、加強」。", "tightness 是名詞。"]},
+        {"kind": "part5", "q": "The repairs will cost a ______ amount of money, far more than anyone expected.", "opts": ["stagger", "staggering", "staggeringly", "staggers"], "ans": 1, "why": ["stagger 是原形動詞，不能這樣修飾名詞。", "正解：staggering amount 是「驚人的金額」。", "staggeringly 是副詞，不能直接修飾名詞 amount。", "staggers 是動詞第三人稱單數。"]},
+        {"kind": "part5", "q": "Investigators have not yet determined the ______ behind the break-in.", "opts": ["motion", "motor", "motto", "motive"], "ans": 3, "why": ["motion 是「動作、動議」。", "motor 是「馬達」。", "motto 是「座右銘」。", "正解：motive 指行為背後的「動機」。"]}
+      ],
+      "presentation_phrases": [
+        {"phrase": "Let me give you the latest.", "meaning": "讓我告訴你最新情況。", "usage": "更新進度或消息時"},
+        {"phrase": "Okay, let's run through this.", "meaning": "好，我們快速梳理一遍。", "usage": "開始逐項說明時"},
+        {"phrase": "... is being treated as ...", "meaning": "……目前被視為……", "usage": "說明官方或團隊目前的認定時"},
+        {"phrase": "They refuse to comment on ...", "meaning": "他們拒絕對……發表評論", "usage": "轉述某方不願回應時"},
+        {"phrase": "... has gone up to a staggering ...", "meaning": "……已攀升到驚人的……", "usage": "強調數字大幅增加時"},
+        {"phrase": "That resulted in ...", "meaning": "那促成了……", "usage": "說明事件造成的結果時"},
+        {"phrase": "I'll keep you updated as things develop.", "meaning": "事情有新發展時我會再更新。", "usage": "結束進度報告時"}
+      ],
+      "changes": [
+        "「wildly, father and son」中的「wildly」是口語的「令人震驚的是」，若原音是「reportedly」之類請自行確認。",
+        "「at a half-mast」慣用寫法是「at half-mast」。",
+        "文稿的傷亡數字是事件初期的說法，翻譯與題目依文稿內容處理。"
+      ]
+    }
+  }
+]
