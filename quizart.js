@@ -225,17 +225,17 @@ function qaRun() {
     }).join('');
     bottom = `<div class="${card} p-4 mt-4"><p class="font-bold mb-2">本頁 ${okN}/${n}</p><ul class="space-y-2">${li}</ul></div>`;
   }
-  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="nv nv-2">離開</button>`)
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.pi + (P.done ? 1 : 0)) / np * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="${btn} ${dnPri} flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${n} 個空格</span>${P.done ? '' : '<span class="text-xs text-slate-500">點空格 → 點下方球標</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
+    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="nv nv-1 flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${n} 個空格</span>${P.done ? '' : '<span class="text-xs text-slate-500">點空格 → 點下方球標</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
 }
 function qaResultA() {
   const x = QZ.x, n = QA.res.length, ok = QA.res.filter(r => r.ok).length, pc = n ? Math.round(ok / n * 100) : 0, pass = n && ok / n >= QZ_PASS, bad = QA.res.filter(r => !r.ok);
   const li = bad.map(r => { const P = QA.pages[r.p], b = r.b, s = qaSent(P.text, b); return `<li class="rounded-lg border border-rose-300 dark:border-rose-800 p-3 text-sm"><p class="text-slate-600 dark:text-slate-300">${esc(s.pre)}<b class="text-indigo-600 dark:text-indigo-400">${esc(b.surf)}</b>${esc(s.post)}</p><p class="text-xs text-slate-500 mt-1">${r.ball ? `你選：${esc(qaShow(b, r.ball))}　` : '沒填　'}<b>${esc(b.lex.e.text)}</b>${b.lex.e.zh ? ' — ' + esc(b.lex.e.zh) : ''}</p></li>`; }).join('');
-  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">回設定</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 文章克漏字`, `<button onclick="qaExit()" class="nv nv-2">回設定</button>`)
     + `<div class="${card} p-5 text-center mb-4"><p class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</p><p class="text-sm text-slate-500 mt-1">${ok} / ${n} 空格答對${pass ? '　✓ 通過' : `　（${Math.round(QZ_PASS * 100)}% 通過）`}</p></div>`
     + (bad.length ? `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">答錯的空格</p><ul class="space-y-2">${li}</ul></div>` : '')
-    + `<div class="flex gap-2"><button onclick="qaAgain()" class="${btn} ${dnPri} flex-1">再測一次</button><button onclick="qaExit()" class="${btn} ${dnLine} flex-1">回設定</button></div>`;
+    + `<div class="flex gap-2"><button onclick="qaAgain()" class="nv nv-1 flex-1">再測一次</button><button onclick="qaExit()" class="nv nv-2 flex-1">回設定</button></div>`;
 }
 function qaResult() { if (QA.mode === 'a') return qaResultA(); return qaResultBC(); }
 function qaRender() {
@@ -456,7 +456,7 @@ function qaPlaySeg(s) { // 播這一句的原音（skPlay：有 mp3＋timing 播
   qaRender();
 }
 const qaPlaying = s => typeof SK !== 'undefined' && SK.playing === 'model' && SK.pk === s.idx;
-const qaExitBtn = () => `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">離開</button>`; // 要用函式：btn、dnLine 是 daily.js 的，載入 quizart.js 時還沒有
+const qaExitBtn = () => `<button onclick="qaExit()" class="nv nv-2">離開</button>`; // 要用函式：btn、dnLine 是 daily.js 的，載入 quizart.js 時還沒有
 
 /* ================= B 口說挖空 ================= */
 function qbBuild(x) {
@@ -516,7 +516,7 @@ function qbRun() {
   }
   main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 口說挖空`, qaExitBtn())
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.pi + (P.done ? 1 : 0)) / np * 100)}%"></div></div>
-    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="${btn} ${dnPri} flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${bs.length} 句要念</span>${P.done ? '' : '<span class="text-xs text-slate-500">點有底色的句子 → 🎤 念整句</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
+    <div class="${card} p-4 md:p-5">${P.done ? qzTopBar(`<button onclick="qaNext()" class="nv nv-1 flex-1">${QA.pi < np - 1 ? '下一頁' : '看成績'}</button>`) : ''}<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.pi + 1} / ${np} 頁</span><span class="${dnChip}">${bs.length} 句要念</span>${P.done ? '' : '<span class="text-xs text-slate-500">點有底色的句子 → 🎤 念整句</span>'}</div><div class="whitespace-pre-wrap leading-8 text-base">${h}</div></div>` + bottom;
 }
 function qbSel(i) {
   const P = QA.pages[QA.pi]; if (!P || P.done || !P.sents[i] || !P.sents[i].blank) return;
@@ -555,7 +555,7 @@ function qcRun() {
   main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · 跟讀`, qaExitBtn())
     + `<div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${Math.round((QA.ci + (it.res ? 1 : 0)) / n * 100)}%"></div></div>
     <div class="${card} p-4 md:p-5"><div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="${dnChip}">第 ${QA.ci + 1} / ${n} 句</span><button onclick="qcTxt(1)" class="${dnSm}">文字：${QA.ctxt ? '顯示' : '遮住'}</button><button onclick="qmReset()" class="${dnSm} ml-auto">🔧 重置麥克風</button></div>
-    ${it.res ? qzTopBar(listen.replace(' flex-1', '') + `<button onclick="qcNext()" ${rec || proc ? 'disabled' : ''} class="${btn} ${dnPri} flex-1 disabled:opacity-40">${QA.ci < n - 1 ? '下一句' : '看成績'}</button>`) : ''}
+    ${it.res ? qzTopBar(listen.replace(`${btn} ${dnLine} flex-1 disabled:opacity-40`, 'nv nv-2') + `<button onclick="qcNext()" ${rec || proc ? 'disabled' : ''} class="nv nv-1 flex-1">${QA.ci < n - 1 ? '下一句' : '看成績'}</button>`) : ''}
     <p class="text-lg leading-8 mb-4 whitespace-pre-line ${show ? '' : 'text-slate-400'}">${show ? esc(it.s.t) : '🙈 文字已遮住：先聽，再跟著念'}</p>
     <div class="flex gap-2">${it.res ? '' : listen}${mic}</div>
     ${rec ? '<p id="qa-heard" class="text-sm min-h-[1.5rem] mt-3 text-slate-600 dark:text-slate-300">…</p>' : ''}
@@ -589,8 +589,8 @@ function qaResultBC() {
   const x = QZ.x, n = QA.res.length, ok = QA.res.filter(r => r.ok).length, pc = n ? Math.round(ok / n * 100) : 0, pass = n && ok / n >= QZ_PASS, isB = QA.mode === 'b';
   const avg = n ? Math.round(QA.res.reduce((a, r) => a + r.pct, 0) / n) : 0, bad = QA.res.filter(r => !r.ok);
   const li = bad.map(r => { const w = r.res && r.res.words; return `<li class="rounded-lg border border-rose-300 dark:border-rose-800 p-3 text-sm"><div class="flex items-center gap-2 mb-1"><span class="rounded-full px-2 py-0.5 text-xs font-bold ${skPctCls(r.pct)}">${r.pct}%</span>${isB ? `<span class="text-xs text-slate-500">空格：<b>${esc(r.s.blank.surf)}</b>${r.res ? (qbBlankOk(r.s) ? '（念對）' : '（沒念對）') : '（沒念）'}</span>` : ''}</div><p class="leading-relaxed">${w ? skWordsH(w) : esc(r.s.t)}</p></li>`; }).join('');
-  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · ${isB ? '口說挖空' : '跟讀'}`, `<button onclick="qaExit()" class="${btn} ${dnLine} !py-1.5 text-xs">回設定</button>`)
+  main.innerHTML = qzHead(`${wdLab(x, '·')} ${x.tag || ''} · ${isB ? '口說挖空' : '跟讀'}`, `<button onclick="qaExit()" class="nv nv-2">回設定</button>`)
     + `<div class="${card} p-5 text-center mb-4"><p class="text-4xl font-bold ${pass ? 'text-emerald-600' : 'text-amber-600'}">${pc}%</p><p class="text-sm text-slate-500 mt-1">${ok} / ${n} ${isB ? '個空格題答對' : '句達標'}${pass ? '　✓ 通過' : `　（${Math.round(QZ_PASS * 100)}% 通過）`}</p><p class="text-xs text-slate-500 mt-1">平均相符率 ${avg}%（單句 ≥ ${qaPassS()}% 算達標）</p></div>`
     + (bad.length ? `<div class="${card} p-4 mb-4"><p class="text-sm font-bold mb-2">${isB ? '沒過的空格題' : '還要再練的句子'}</p><ul class="space-y-2">${li}</ul></div>` : '')
-    + `<div class="flex gap-2"><button onclick="qaAgain()" class="${btn} ${dnPri} flex-1">再測一次</button><button onclick="qaExit()" class="${btn} ${dnLine} flex-1">回設定</button></div>`;
+    + `<div class="flex gap-2"><button onclick="qaAgain()" class="nv nv-1 flex-1">再測一次</button><button onclick="qaExit()" class="nv nv-2 flex-1">回設定</button></div>`;
 }

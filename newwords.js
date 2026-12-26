@@ -437,7 +437,7 @@ function nwCounts() {
   nwList().forEach(n => { const o = nwStatus(n), s = o.st; c.all++; if (nwSoloOpen(n)) c.own++; if (s === 'pending') c.pending++; else if (s !== 'waitdetail' && s !== 'supplement') c.rem++; if (nwNeedDetail(o)) c.todo++; });
   return c;
 }
-const nwMobBtn = () => `<button onclick="dnNav('nw')" class="${btn} ${dnLine} !py-1.5" aria-label="新單字">🆕</button>`;
+const nwMobBtn = () => `<button onclick="dnNav('nw')" class="nv nv-2" aria-label="新單字">🆕</button>`;
 function nwWhere(s) {
   if (s.art) return `${s.art.via === 'vocab' ? '文章核心單字' : s.art.via === 'extra' ? '已有詳解' : '文稿裡用到'}：<button onclick="dnGoArt('${idOf(s.art.x)}')" class="underline cursor-pointer">${esc(dnArtLabel(idOf(s.art.x)))}</button>`;
   if (s.bk) return s.bk.where === 'forms' ? `收在「${esc(s.bk.lemma)}」詳解的屈折變化／衍生字` : `在庫：<button onclick="dnGoArt('${s.bk.qid}')" class="underline cursor-pointer">${esc(dnArtLabel(s.bk.qid))}</button>`;
@@ -494,7 +494,7 @@ function nwRender() {
   nwAutoMark();
   const D = DN.nwDraft, sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const mic = (id, lang) => sr ? `<button onclick="nwMic('${id}','${lang}',this)" class="${btn} ${dnLine} !px-3 shrink-0" aria-label="語音輸入">🎤</button>` : '';
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🆕 新單字</h2>${dnBackBtn()}</header>
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🆕 新單字</h2></header>
     <div class="${card} p-4 mb-4">
       <label class="block text-xs text-slate-500 mb-1">新單字／片語（英文）</label>
       <div class="flex gap-2"><input id="nw-w" value="${esc(D.w)}" oninput="nwDraftSync();nwHint()" onkeydown="if(event.key==='Enter'){event.preventDefault();nwAdd()}" placeholder="輸入，或按 🎤 說出單字" autocapitalize="none" autocomplete="off" spellcheck="false" class="${dnInp} flex-1">${mic('nw-w', 'en-US')}</div>

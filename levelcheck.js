@@ -100,7 +100,7 @@ function lcRow(o) {
 function lcRender() {
   const all = lcAll(), list = lcList(), b = lcBatch(list), sm = `${btn} !py-1.5 text-xs`, sel = `${dnInp} !py-1 !px-2 text-xs !w-auto`;
   const fb = (g, t) => `<button onclick="lcSet('gap',${g})" class="${sm} ${LC.gap === g ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}（${all.filter(o => o.gap >= g).length}）</button>`;
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🎚 等級檢查</h2>${dnBackBtn()}</header>
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🎚 等級檢查</h2></header>
     <div class="${card} p-3 mb-3"><p class="text-sm leading-relaxed">同一個字、同一個意思，在不同地方標了不同的 CEFR 等級。請 AI 決定正確的等級，合併後全題庫一次改好（只改等級，不影響詳解和音檔）。意思不同而等級不同的字不會列出來。</p>
       <div class="flex flex-wrap items-center gap-1.5 mt-3">${fb(2, '差一級以上')}${fb(1, '全部不一致')}
       <input value="${esc(LC.q)}" onchange="lcSet('q',this.value)" placeholder="搜尋單字（Enter）" autocomplete="off" spellcheck="false" class="${dnInp} !py-1 !px-2 text-xs flex-1 min-w-[10rem]"></div></div>

@@ -474,19 +474,41 @@ html.pop body>div{max-width:none;padding:0 .25rem 1rem}
 #pron-ov .pr-eng{gap:.375rem;margin-top:0;font-size:.6875rem}
 #pron-ov .pr-eng>button{font-size:.6875rem;padding:.125rem .5rem!important}
 }
-/* 文章頁最上方的導覽按鈕（daily.js 的 nextBtnHtml）：同高、同字級；.dnv-1 主要＝實心、.dnv-2 次要＝灰框 */
+/* ===== 導覽按鈕（全站共用）：上一篇／下一篇／上一題／返回…一律用這裡的樣式，要改大小、字級、圓角、顏色只改這裡 =====
+   單顆：class="nv nv-1"（主要＝紫色實心：往前、往後走）或 "nv nv-2"（次要＝灰框：返回、離開、回…）
+   整排：<nav class="dnv">（文章頁 daily.js nextBtnHtml、語音練習）；.nv-row＝詳解頁最上方那一列；.nv-md＝只在電腦顯示（手機頂端已有「← 返回」）；.nv-end＝手機頁尾整寬的返回 */
 .dnv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.375rem;margin-bottom:.75rem;max-width:26rem}
-.dnv>button{display:flex;align-items:center;justify-content:center;height:2.25rem;padding:0 .25rem;border:1px solid #94a3b8;border-radius:.5rem;font-size:.8125rem;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer}
-.dnv>.dnv-1{background:#4f46e5;border-color:#4f46e5;color:#fff}
-.dnv>.dnv-1:hover{background:#4338ca}
-.dnv>.dnv-2{background:transparent;color:#475569}
-.dnv>.dnv-2:hover{background:#f1f5f9}
-.dark .dnv>.dnv-2{border-color:#64748b;color:#cbd5e1}
-.dark .dnv>.dnv-2:hover{background:#1e293b}
-.dnv>button:disabled{opacity:.35;pointer-events:none}
+.nv,.dnv>button{display:inline-flex;align-items:center;justify-content:center;height:2.25rem;padding:0 .875rem;border:1px solid #94a3b8;border-radius:.5rem;font-size:.8125rem;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer}
+.dnv>button{padding:0 .25rem}
+.nv-1,.dnv>.dnv-1,.dnv>.nv-1{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.nv-1:hover,.dnv>.dnv-1:hover{background:#4338ca}
+.nv-2,.dnv>.dnv-2{background:transparent;color:#475569}
+.nv-2:hover,.dnv>.dnv-2:hover{background:#f1f5f9}
+.dark .nv-2,.dark .dnv>.dnv-2{border-color:#64748b;color:#cbd5e1}
+.dark .nv-2:hover,.dark .dnv>.dnv-2:hover{background:#1e293b}
+.nv:disabled,.dnv>button:disabled{opacity:.35;pointer-events:none}
 .dnv-5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:34rem}
+/* 語音練習的「句子｜整篇」切換：灰底分段，選中的是白底粗字，和紫色的上一句／下一句分開 */
+.dnv-tabs{display:flex;grid-column:span 2;height:2.25rem;padding:.1875rem;border-radius:.5rem;background:#e2e8f0}
+.dnv-tabs>button{flex:1;min-width:0;border-radius:.375rem;font-size:.8125rem;font-weight:500;color:#475569;cursor:pointer}
+.dnv-tabs>button[aria-pressed=true]{background:#fff;color:#4338ca;font-weight:700}
+.dark .dnv-tabs{background:#1e293b}
+.dark .dnv-tabs>button{color:#cbd5e1}
+.dark .dnv-tabs>button[aria-pressed=true]{background:#475569;color:#fff}
+.nv-md,.nv-end{display:none}
+.nv-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 .375rem}
+.nv-row>*{margin-bottom:.75rem}
+.nv-pair{display:flex;align-items:center;gap:.5rem}
+@media (min-width:768px){
+.nv-md{display:inline-flex}
+.nv-row>.nv-pair{margin-left:auto}
+}
 @media (max-width:767px){
+.nv-end{display:flex;width:100%;margin-top:1.5rem}
+.nv-row>.nv-pair{flex:1 0 100%}
+.nv-pair>.nv{flex:1}
 .dnv{max-width:none}
+.dnv-sk{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dnv-5{grid-template-columns:repeat(6,minmax(0,1fr))}
 .dnv-5>.dnv-1{grid-column:span 3}
 .dnv-5>.dnv-2{grid-column:span 2;order:1}

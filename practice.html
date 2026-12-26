@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字練習 · TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261225200506">
-<link rel="stylesheet" href="style.css?v=20261225y">
+<link rel="stylesheet" href="style.css?v=20261226r">
 <script src="projects.js?v=20261226n"></script>
 <script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
 const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
@@ -18,9 +18,9 @@ const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)docum
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-2xl mx-auto p-3 md:p-8 pb-16">
   <div class="np flex flex-wrap items-center gap-x-4 gap-y-1">
-    <a href="index.html" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">← 回首頁</a>
+    <a href="index.html" class="nv nv-2">← 回首頁</a>
   </div>
-  <h1 class="np text-2xl font-bold mt-1">🧠 單字練習</h1>
+  <h1 class="np text-2xl font-bold mt-2">🧠 單字練習</h1>
   <p id="sum" class="text-sm text-slate-500 dark:text-slate-400 mt-1">載入中…</p>
   <div id="sbox" class="my-3">
     <div class="relative">
@@ -198,7 +198,7 @@ function azHtml(rows,row){
   return `<div class="sticky top-0 z-10 -mx-1 px-1 py-2 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur"><div class="flex flex-wrap items-center gap-1">${bar}<span class="ml-auto flex gap-1.5"><button data-azall="1" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部展開</button><button data-azall="0" class="${bd} px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">全部收合</button></span></div></div>${body}`}
 function azRepaint(jump){const y=window.scrollY;paint();if(jump){const el=document.getElementById(azId(jump));if(el)el.scrollIntoView({block:'start'})}else scrollTo(0,y)}
 function quiz(L){
-  if(R&&R.i>=R.q.length){const bad=R.bad;return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">本輪完成：${R.ok} / ${R.q.length}（${Math.round(R.ok/R.q.length*100)}%）</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}${bad.length?`<button data-retry="1" class="mt-4 w-full rounded-lg bg-rose-600 text-white py-2">只練答錯的（${bad.length}）</button>`:''}<button data-new="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">回到設定，再來一輪</button></div>`}
+  if(R&&R.i>=R.q.length){const bad=R.bad;return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">本輪完成：${R.ok} / ${R.q.length}（${Math.round(R.ok/R.q.length*100)}%）</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}${bad.length?`<button data-retry="1" class="mt-4 w-full rounded-lg bg-rose-600 text-white py-2">只練答錯的（${bad.length}）</button>`:''}<button data-new="1" class="nv nv-1 mt-3 w-full">回到設定，再來一輪</button></div>`}
   if(R)return '<div id="card" class="'+bd+' bg-white dark:bg-slate-900 p-4 md:p-6 min-h-[16rem]"></div>';
   const n=L.filter(x=>okFor(x)).length;
   return `<div class="${bd} bg-white dark:bg-slate-900 p-4 space-y-3 text-sm"><div class="flex rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">${seg(MODES,mode,'m').replace(/px-3 py-1.5/g,'flex-1 py-2')}</div>
@@ -217,7 +217,7 @@ function card(){
   else{const sn=dh?`<p class="mt-3 text-sm text-slate-400">句子已隱藏：只聽音檔，打出缺的字（${esc(x.zh)}）</p>`:`<p class="mt-3 text-lg leading-relaxed">${esc(q.en.slice(0,q.i))}<b class="px-2 border-b-2 border-indigo-500">＿＿＿</b>${esc(q.en.slice(q.i+q.ans.length))}</p><p class="text-sm text-slate-400 mt-1">${esc(q.zh||'')}（${esc(x.zh)}）</p>`;
     c.innerHTML=head+`<div class="flex flex-wrap items-center gap-2"><button data-sq="1" class="${bd} px-4 py-2">🔊 播放例句</button><button data-hint="1" class="${bd} px-4 py-2">💡 提示</button><button data-dh="1" class="${bd} px-3 py-2 text-xs">${dh?'顯示句子':'隱藏句子'}</button><span id="hint" class="font-mono text-slate-500"></span></div>${sn}<input id="ans" autocomplete="off" autocapitalize="off" class="mt-3 w-full ${bd} bg-white dark:bg-slate-900 px-3 py-2" placeholder="輸入缺的那個字"><button data-chk="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">檢查</button><div id="fb" class="mt-3"></div>`;setTimeout(()=>playQ(x),150);const an=document.getElementById('ans');if(an)an.focus()}}
 function result(ok){if(done)return;done=true;const x=R.q[R.i],q=x.q;if(mode==='cloze')setTimeout(()=>playQ(x),200);const hn=!!x._hint,good=ok&&!hn;x._hint=false;rec(x.k,good);good?R.ok++:R.bad.push(x);
-  document.getElementById('fb').innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${ok?(hn?'答對了（有用提示，明天會再出現）':'答對了'):'答案：'+esc(q.ans)}</p><p class="text-sm mt-1">${esc(q.en)} <button data-sq="1" class="text-base">🔊</button><br><span class="text-slate-400">${esc(q.zh||'')}</span></p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
+  document.getElementById('fb').innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${ok?(hn?'答對了（有用提示，明天會再出現）':'答對了'):'答案：'+esc(q.ans)}</p><p class="text-sm mt-1">${esc(q.en)} <button data-sq="1" class="text-base">🔊</button><br><span class="text-slate-400">${esc(q.zh||'')}</span></p><button data-next="1" class="nv nv-1 mt-3 w-full">下一題</button>`}
 function go(){const L=POOL.filter(x=>match(x)&&(okFor(x))).map(x=>({x,r:Math.random()})),f=ORD[ord][1];L.sort((a,b)=>f(a.x)-f(b.x)||a.r-b.r);
   R={q:L.slice(0,cnt||L.length).map(o=>o.x),i:0,ok:0,bad:[]};R.q.forEach(x=>{x._fix=false});shown=false;done=false;paint()}
 /* 聽讀：只開語音辨識（不同時錄音檔，避免手機搶麥克風）；辨識結束才評分 */
@@ -248,7 +248,7 @@ function judge(heard,alts){const x=R.q[R.i],fb=document.getElementById('fb');
   const html=c.sents[0].words.map(d=>`<span class="${d.ok?'text-emerald-600':'text-rose-500 font-semibold'}">${esc(d.w)}</span>`).join(' ');
   done=true;rec(x.k,ok);const q=P[x.k];q.say=q.say||{};q.sayT=Date.now();{const kk=pk(x.q.en);q.say[kk]=Math.max(q.say[kk]||0,sc)}save();x.sp=spOf(x);ok?R.ok++:R.bad.push(x);
   document.getElementById('tgt').classList.remove('blur-sm');document.getElementById('tgt').innerHTML=html;
-  fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(b.h||heard)}</p><button data-next="1" class="mt-3 w-full rounded-lg bg-indigo-600 text-white py-2">下一題</button>`}
+  fb.innerHTML=`<p class="${ok?'text-emerald-600':'text-rose-600'} font-semibold">${sc} 分${ok?'・通過':'・再練一次（紅字是沒念到的）'}</p><p class="text-slate-400">聽到：${esc(b.h||heard)}</p><button data-next="1" class="nv nv-1 mt-3 w-full">下一題</button>`}
 const adv=()=>{stopL();stopQ();if(R.dp&&R.dp.last[R.i]&&R.q[R.i])dpMark(R.q[R.i].k);if(R.q[R.i])R.q[R.i]._fix=false;R.i++;shown=false;done=false;paint()};
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='fst')st=e.target.value;else if(i==='fso')sort=e.target.value;else if(i==='ford')ord=e.target.value;else if(i==='fcnt')cnt=+e.target.value;else if(i==='fdir'){fdir=e.target.value==='en'?'en':'zh';try{localStorage.setItem('practiceFdirV1',fdir)}catch(err){}}else if(i==='fdpm'){DMODE=e.target.value;try{localStorage.setItem(DMK,DMODE)}catch(err){}}else if(i==='fdpth'){DPTH=+e.target.value;try{localStorage.setItem(DTK,DPTH)}catch(err){}if(!DP.done.length&&DP.rounds.length<=1){DP.rounds=[];dpSave()}}else if(i==='fart'){art=e.target.value;R=null}else if(i==='ftg'){tg=e.target.value;R=null}else if(i==='fcx'){cx=e.target.value;R=null}else return;paint()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -398,7 +398,7 @@ function dpStart(){const rd=DP.rounds[DP.rounds.length-1];if(!rd)return;const to
   R={q,i:0,ok:0,bad:[],dp:{plan,sec,last,kind,pm:mode}};R.q.forEach(x=>{x._fix=false});shown=false;done=false;paint()}
 function dpMore(){leaveDp();R=null;const ex=new Set(DP.rounds.flatMap(r=>[...r.nw,...r.rv]));DP.rounds.push(dpBuild(ex));dpSave();paint()}
 function dpDone(){const bad=[...new Map(R.bad.map(x=>[x.k,x])).values()];
-  return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">🎉 今日完成 ${DP.done.length} 字</p><p class="mt-1 text-sm text-slate-500">這一輪答對 ${R.ok} / ${R.q.length} 題</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}<button data-dpmore="1" class="mt-4 w-full rounded-lg bg-indigo-600 text-white py-2">再來 5 新 + 10 複習</button><button data-dpback="1" class="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 py-2">回到今日清單</button></div>`}
+  return `<div class="${bd} bg-white dark:bg-slate-900 p-4"><p class="text-xl font-bold">🎉 今日完成 ${DP.done.length} 字</p><p class="mt-1 text-sm text-slate-500">這一輪答對 ${R.ok} / ${R.q.length} 題</p>${bad.length?`<p class="mt-3 text-sm text-slate-500">答錯或忘記的字（明天會再出現）：</p><div class="mt-1 space-y-1">${bad.map(x=>`<a class="block text-sm underline" href="daily.html#vocab=${encodeURIComponent(x.k)}">${esc(x.w)} <span class="text-slate-400">${esc(x.zh)}</span></a>`).join('')}</div>`:'<p class="mt-2 text-emerald-600">全部答對</p>'}<button data-dpmore="1" class="nv nv-1 mt-4 w-full">再來 5 新 + 10 複習</button><button data-dpback="1" class="nv nv-2 mt-2 w-full">回到今日清單</button></div>`}
 boot();
 </script>
 </body>

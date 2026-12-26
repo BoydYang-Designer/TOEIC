@@ -62,7 +62,7 @@ function dnUp() { // 供 daily.js 的 up() 呼叫；回傳 true 表示已處理
   if (cur.view === 'launch') SEC = null;
   render(); window.scrollTo({ top: p ? p.y : 0 }); return true;
 }
-const dnBackBtn = () => `<button onclick="up()" class="${btn} ${dnLine} !py-1.5 text-xs hidden md:block">← 返回</button>`;
+const dnBackBtn = () => `<button onclick="up()" class="nv nv-2 nv-md">← 返回</button>`;
 
 /* ======================= 回報 ======================= */
 const dnReports = () => S.reports || (S.reports = []);
@@ -369,7 +369,7 @@ function dnQbSec() {
     <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依本（週次／專案）')}${mb('abc', 'A–Z')}<button onclick="dnQbRefresh()" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs" title="合併新題或改詳解後，重新計算名單">重新計算</button><span class="ml-auto">${dnCapCtl()}</span></div>${body}</section>`;
 }
 function dnRenderQbank() {
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🎯 AI 考題維護</h2>${dnBackBtn()}</header>` + dnQbSec();
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🎯 AI 考題維護</h2></header>` + dnQbSec();
 }
 /* ---------- 🧪 測驗回報（獨立一區；單字維護區的方塊進來）----------
    只放 kind＝quiz 的回報（作答時按「⚑ 回報」記下的題目問題）。詳解／文稿／音檔等回報留在「⚑ 詳解回報」頁。
@@ -431,14 +431,14 @@ function dnQrSec() {
     ${all.length ? (list.length ? body : '<p class="text-sm text-slate-400 text-center py-6">沒有符合篩選的回報。</p>') : '<p class="text-sm text-slate-400 text-center py-10">目前沒有測驗回報。作答時按題目旁的「⚑ 回報」即可記錄。</p>'}`;
 }
 function dnRenderQrep() {
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🧪 測驗回報</h2>${dnBackBtn()}</header>` + dnQrSec();
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🧪 測驗回報</h2></header>` + dnQrSec();
 }
 function dnRenderReports() {
   dnPullReports();
   const all = dnReports().filter(r => r.kind !== 'quiz').slice().sort((a, b) => b.created - a.created); // 測驗類回報另放「🧪 測驗回報」頁
   const list = all.filter(r => (!DN.rf || r.status === DN.rf) && (!DN.rkf || r.kind === DN.rkf));
   const fb = (k, v, label, n) => `<button onclick="dnSetF('${k}','${v}')" class="${btn} !py-1.5 !px-3 text-xs ${DN[k] === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">⚑ 詳解回報</h2>${dnBackBtn()}</header>
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">⚑ 詳解回報</h2></header>
     ${dnGapSec()}
     <div class="${card} p-4 mb-4"><div class="flex flex-wrap gap-2">${Object.keys(DRS).map(k => fb('rf', k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
     <div class="flex flex-wrap gap-2 mt-2">${Object.keys(DRK).filter(k => k !== 'quiz').map(k => fb('rkf', k, DRK[k], all.filter(r => r.kind === k).length)).join('')}</div>
@@ -1846,7 +1846,7 @@ function dnRenderMarks() {
   const ids = Array.from(new Set(all.filter(vis).map(m => m.qid))).sort((a, b) => { const A = dnArt(a), B = dnArt(b); return A && B ? artCmp2(A, B) : a < b ? -1 : 1; });
   DN.artIds = ids;
   const fb = (v, label, n) => `<button onclick="dnSetMf('${v}')" class="${btn} !py-1.5 !px-3 text-xs ${f === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
-  let h = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">📌 入庫彙整</h2>${dnBackBtn()}</header>
+  let h = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">📌 入庫彙整</h2></header>
     <div class="${card} p-4 mb-4"><div class="flex flex-wrap gap-2">${fb('todo', '待補詳解', todo + cNone)}${fb('done', '詳解已寫回', done)}${fb('gap', '未完整詳解', all.filter(m => dnMerged(m) && dnGapsOf(m).length).length + cGap)}${fb('all', '全部', pri.length)}</div><label class="flex items-center gap-2 text-xs mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 cursor-pointer"><input type="checkbox" ${DN.fill.ckind ? 'checked' : ''} onchange="dnToggleCkind()" class="h-4 w-4"><span>補易混淆分類（kind）：把「易混淆還沒有分類」的字也列進「未完整詳解」<b class="text-amber-700 dark:text-amber-300">（${all.filter(m => dnMerged(m) && dnCkindOfMark(m)).length} 個字）</b></span></label>
     <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><span class="text-xs text-slate-500">排列</span><button onclick="dnSetMg('art')" class="${btn} !py-1.5 !px-3 text-xs ${DN.mg !== 'abc' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">依文章</button><button onclick="dnSetMg('abc')" class="${btn} !py-1.5 !px-3 text-xs ${DN.mg === 'abc' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">A–Z（全域）</button></div>
     <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">${dnCapCtl()}${dnQzCtl()}</div>
@@ -2224,7 +2224,7 @@ function dnFullCtx(x, text, m, T) {
 }
 function dnRenderDetail() {
   const D = dnDetailData();
-  if (!D) { main.innerHTML = `<div class="${card} p-8 text-center text-sm text-slate-500">找不到這個項目。<br><button onclick="up()" class="${btn} ${dnLine} mt-4">← 返回</button></div>`; return; }
+  if (!D) { main.innerHTML = `<div class="${card} p-8 text-center text-sm text-slate-500">找不到這個項目。<br><button onclick="up()" class="nv nv-2 mt-4">← 返回</button></div>`; return; }
   const { x, e, ex, m, src } = D, xs = src || x, T = e.type, sec = (t, body) => body ? `<section class="${card} p-4 md:p-5 mb-3"><h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">${t}</h3>${body}</section>` : '';
   const ctx = dnFullCtx(x, e.text, m, T);
   const list = (arr, fn) => arr.length ? `<ul class="space-y-1.5 text-sm">${arr.map(fn).join('')}</ul>` : '';
@@ -2268,10 +2268,10 @@ function dnRenderDetail() {
     const body = [...groups.values()].map(g => `<div class="py-3 first:pt-0 last:pb-0"><div class="flex flex-wrap items-center gap-2">${showPr ? `${g.w ? dnSpk(xs, e, g.ws, g.w, g.zh, g.pos) : ''}${g.w ? `<b class="text-sm">${esc(g.w)}</b>` : ''}${g.ipa ? `<span class="text-sm text-slate-500">${esc(g.ipa)}</span>` : ''}` : ''}${g.pos ? `<span class="text-xs font-bold rounded-md px-2 py-0.5 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">${esc(g.pos)}${NAMES[g.k] ? ` ${NAMES[g.k]}` : ''}</span>` : ''}</div>${g.rows.join('')}</div>`).join('');
     return `<div class="${card} p-4 md:p-5 mb-3 divide-y divide-dashed divide-slate-200 dark:divide-slate-700">${body}</div>`;
   })();
-  let h = `<header class="mb-4 flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="${dnChip} ${DNTC[T]}">${DNT[T]}</span><span class="text-xs text-slate-500">${isLib(x) ? 'TSL 字庫（通用詳解）' : `${wdLab(x)} ${esc(x.tag || '')}`}</span>${T === 'sentence' ? lvBadge(x) : (dnCefr(e).trim() || '<span class="text-[0.6875rem] text-slate-400" title="這個字還沒有自己的 CEFR 等級（到維護區請 AI 補評）">單字等級未標</span>')}</div>
+  let h = `<nav class="nv-row" aria-label="單字切換">${dnBackBtn()}${dnTrailBackBtn()}</nav><header class="mb-4 flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="${dnChip} ${DNTC[T]}">${DNT[T]}</span><span class="text-xs text-slate-500">${isLib(x) ? 'TSL 字庫（通用詳解）' : `${wdLab(x)} ${esc(x.tag || '')}`}</span>${T === 'sentence' ? lvBadge(x) : (dnCefr(e).trim() || '<span class="text-[0.6875rem] text-slate-400" title="這個字還沒有自己的 CEFR 等級（到維護區請 AI 補評）">單字等級未標</span>')}</div>
     ${T === 'sentence' ? `<h2 class="dn-en text-lg leading-relaxed font-bold mt-2 break-words"><button onclick="vplay('${idOf(xs)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(e.text)}" data-vq="${idOf(x)}" data-vw="${esc(e.text)}" class="text-slate-400 hover:text-indigo-600 text-xl align-middle" aria-label="發音">🔊</button><div>${esc(e.text)}${ex && typeof spBtn === 'function' ? spBtn(e) : ''}</div></h2>` : `<h2 class="text-2xl font-bold mt-2 break-words">${esc(e.text)} <button onclick="vplay('${idOf(xs)}', this.dataset.w, '', this.dataset.w)" data-w="${esc(e.text)}" data-vq="${idOf(x)}" data-vw="${esc(e.text)}" class="text-slate-400 hover:text-indigo-600 text-xl align-middle" aria-label="發音">🔊</button>${ex && typeof spBtn === 'function' ? spBtn(e) : ''}</h2>`}
     ${posCard ? (e.ipa ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa)}</p>` : '') : `${e.ipa || e.pos ? `<p class="text-sm text-slate-500 mt-1">${esc(e.ipa || '')} ${e.pos ? `<i>${esc(e.pos)}</i>` : ''}</p>` : ''}
-${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_zh ? `<p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-snug">${esc(e.en_zh)}</p>` : ''}${e.en ? `<div class="dn-en text-sm text-slate-500 italic mt-1 leading-relaxed">${dnSpk(xs, e, '_en', e.en)}<div>${esc(e.en)}</div></div>` : ''}${e.en2 ? `<div class="dn-en text-sm text-slate-500 italic mt-1 leading-relaxed">${dnSpk(xs, e, '_en2', e.en2)}<div>${esc(e.en2)}</div></div>` : ''}`}</div><div class="flex flex-col items-end gap-1.5 shrink-0">${dnBackBtn()}${dnTrailBackBtn()}</div></header>`;
+${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_zh ? `<p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-snug">${esc(e.en_zh)}</p>` : ''}${e.en ? `<div class="dn-en text-sm text-slate-500 italic mt-1 leading-relaxed">${dnSpk(xs, e, '_en', e.en)}<div>${esc(e.en)}</div></div>` : ''}${e.en2 ? `<div class="dn-en text-sm text-slate-500 italic mt-1 leading-relaxed">${dnSpk(xs, e, '_en2', e.en2)}<div>${esc(e.en2)}</div></div>` : ''}`}</div></header>`;
   h += posCard;
   if (ex && typeof spBanner === 'function') h += spBanner(e);
   if (!ex) {
@@ -2323,7 +2323,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
   h += sec('句中值得注意的字', list(dnArr(e.key_words), (o, i) => dnKwHtml(x, xs, e, o, i)));
   h += dnCmpHtml(xs, e, sec, exTail, ex2, cols); // 易混淆／近義片語／相關字 → 依分類顯示（cmpview.js）
   h += typeof gpBar === 'function' ? gpBar(e) : '';
-  h += `<div class="flex flex-wrap gap-2 mt-4"><button onclick="up()" class="${btn} ${dnLine}">← 返回</button>${dnRpBtn(idOf(x), '', 'vocab')}${ex ? `<button onclick="dnOpenAudioFix()" class="${dnSm}">🔧 音檔修復</button>` : ''}</div>${dnWordReports(x, e)}`;
+  h += `<div class="flex flex-wrap items-center gap-2 mt-4"><button onclick="up()" class="nv nv-2">← 返回</button>${dnRpBtn(idOf(x), '', 'vocab')}${ex ? `<button onclick="dnOpenAudioFix()" class="${dnSm}">🔧 音檔修復</button>` : ''}</div>${dnWordReports(x, e)}`;
   main.innerHTML = `<div id="detail-text">${h}</div><p class="mt-3 text-[0.6875rem] text-slate-400">💡 選取例句或說明裡的英文字、片語或句子，下方會跳出「＋ 入庫」；入庫的字不分週次，全域共用。</p>`;
 }
 
@@ -2557,7 +2557,7 @@ function dnRenderBank() {
   const tb = ([t, n]) => `<button onclick="dnBankTabSet('${t}')" class="${btn} !py-1.5 !px-3 text-xs ${B.tab === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${n} <span class="opacity-70">${cnt(t)}</span></button>`;
   const sm = (v, n) => `<button onclick="dnBankSm('${v}')" class="${btn} !py-1 !px-3 text-xs ${B.sm === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${n}</button>`;
   const dm = (v, n) => `<button onclick="dnBankDm('${v}')" class="${btn} !py-1 !px-3 text-xs ${B.dm === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${n}</button>`;
-  main.innerHTML = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">📚 單字總覽</h2>${dnBackBtn()}</header>
+  main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">📚 單字總覽</h2></header>
     <div class="${card} p-3 mb-4"><div class="flex flex-wrap gap-2">${tabs.map(tb).join('')}</div>
     <div class="flex gap-2 mt-3"><div class="srch"><input id="bank-q" type="search" value="${esc(B.q)}" placeholder="搜尋英文或中文…" oninput="dnBankQ(this.value)" class="${dnInp} flex-1 min-w-0"><button type="button" class="srch-x" aria-label="清除搜尋" onmousedown="event.preventDefault()" onclick="const i=this.previousElementSibling;i.value='';i.dispatchEvent(new Event('input'));i.focus()">✕</button></div>${(window.SpeechRecognition || window.webkitSpeechRecognition) ? `<button onclick="dnBankMic(this)" class="${btn} ${dnLine} !px-3 shrink-0" aria-label="語音搜尋">🎤</button><button onclick="dnBankLangToggle()" data-bklang class="${btn} ${dnLine} !px-3 !text-xs !font-semibold shrink-0" aria-label="切換語音語言（中／EN）">${dnBankLang() === 'en-US' ? 'EN' : '中'}</button>` : ''}</div>
     ${B.tab === 'sent' ? `<div class="flex flex-wrap items-center gap-2 mt-3"><span class="text-xs text-slate-500">排列</span>${sm('art', '依文章')}${sm('pat', '依句型模板')}</div>` : ''}
@@ -2623,10 +2623,10 @@ function dnTrailGo(i) {
   render(); window.scrollTo({ top: e.y || 0 });
 }
 function dnTrailClear() { DN_TRAIL = []; dnTrailSave(); render(); }
-function dnTrailBackBtn() { // 詳解頁右上角：回到剛剛那一頁
+function dnTrailBackBtn() { // 詳解頁最上方：回到剛剛那一頁
   const t = dnTrail(); if (!t.length) return '';
   const i = t.length - 1;
-  return `<button onclick="dnTrailGo(${i})" class="text-xs rounded-lg px-2.5 py-1 ${dnPri} cursor-pointer max-w-[14rem] truncate" title="回到 ${esc(dnTrailLabel(t[i].cur))}">↩ 回到：${esc(dnTrailLabel(t[i].cur))}</button>`;
+  return `<button onclick="dnTrailGo(${i})" class="nv nv-2" title="回到 ${esc(dnTrailLabel(t[i].cur))}"><span class="max-w-[14rem] truncate">↩ 回到：${esc(dnTrailLabel(t[i].cur))}</span></button>`;
 }
 function dnTrailSide() { // 桌機側欄
   const t = dnTrail(); if (!t.length) return '';

@@ -479,7 +479,7 @@ function openBook() { BKOPEN = true; renderBook(); } // 便利貼視窗：疊在
 
 /* ===== 頁面架構：選單（launch）→ 學習（learn）／維護（maint） =====
    cur.view：launch 選單｜home 手機週次表｜day 內文｜speak 語音練習｜book 生詞本｜bank 單字總覽
-            maint 維護總覽｜pmaint 專案維護（維護此頁）｜mitem 單篇維護｜gen 新增文章｜audio 音檔／Timing 清單 */
+            maint 維護總覽｜pmaint 文章待補（維護工具）｜mitem 單篇維護｜gen 新增文章｜audio 音檔／Timing 清單 */
 let SEC = null; // null＝選單；'learn'＝學習；'maint'＝維護
 let WM = false; // true＝單字維護區（daily.html#wmaint）：維護頁只顯示 4 個單字維護方塊，返回回 index.html
 const inMaint = () => SEC === 'maint';
@@ -499,7 +499,6 @@ function up() { // 往上一層
   const fromBk = v === 'detail' && !!((cur.stk || [])[(cur.stk || []).length - 1] || {}).bk;
   if (dnUp()) { if (fromBk) { BKOPEN = true; renderBook(); } else if (vFrom()) backToVocab(); return; } // 入庫彙整／回報彙整／詳解頁：回到上一層並還原捲動位置（從 vocab.html 進來則直接回總表）
   if ((v === 'day' || v === 'mitem') && tFrom()) return backToMatrix();
-  if (v === 'pmaint') return pmBack();
   if (v === 'day' && vFrom()) return backToVocab();
   if (v === 'speak') { cur.view = 'day'; render(); return; }
   if (v === 'maint' && WM) { location.href = 'index.html'; return; } // 單字維護區：返回＝回首頁
@@ -565,7 +564,7 @@ const topicCover = () => { const U = topicUse(); let t = 0, u = 0; Object.keys(S
    新增模式：在 MX 加一個條目（label／weeks／cell／empty／head／top／legend／extra） */
 let TBACK = null; // 從矩陣點進文章時記住來源（哪個模式、捲動位置），「返回」就回到原處
 const tFrom = () => !!TBACK && TBACK.w == cur.w && TBACK.d == cur.d && (cur.view === 'day' || cur.view === 'mitem');
-const tLabel = () => TBACK && TBACK.v === 'pmaint' ? '回專案維護' : TBACK && TBACK.v === 'topics' ? '回題材總覽' : TBACK && TBACK.v === 'maint' ? '回維護總覽' : '回文章總表';
+const tLabel = () => TBACK && TBACK.v === 'pmaint' ? '回文章待補' : TBACK && TBACK.v === 'topics' ? '回題材總覽' : TBACK && TBACK.v === 'maint' ? '回維護總覽' : '回文章總表';
 let TKEEP = null; // openFromMatrix → go／openItem 之間暫存，讓文章第一次繪製時就能顯示「← 回…」連結
 function openFromMatrix(w, d) { TKEEP = { w, d, y: window.scrollY, v: cur.view }; (inMaint() ? openItem : go)(w, d); }
 function backToMatrix() { const t = TBACK; TBACK = null; cur.view = t.v; cur.nw = cur.w; render(); window.scrollTo({ top: t.y }); }
@@ -724,7 +723,7 @@ const MX = {
       const { todo, ne } = mxMedia();
       let h = `<section class="mb-5"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-sm font-bold mb-2 cursor-pointer"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span></button>${MTOPEN ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${mtItems().map(mtTile).join('')}</div>` : ''}</section>`;
       if (todo.length) {
-        h += `<section class="${card} p-4 mb-4"><h3 class="font-bold text-sm mb-2">待處理（${todo.length}）</h3><div class="space-y-1">${todo.slice(0, 12).map(x => `<button onclick="openItem(${x.week},${x.day})" class="w-full text-left rounded-lg px-2 py-1.5 flex items-center gap-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"><b class="shrink-0">${wdLab(x, '·')}</b><span class="truncate flex-1 text-slate-500">${esc(x.tag || '')}</span><span class="shrink-0 text-xs text-rose-600 dark:text-rose-400">${todoOf(x).join('、') || '確認 mp3 狀態'}</span></button>`).join('')}${todo.length > 12 ? `<p class="text-xs text-slate-400 px-2">…還有 ${todo.length - 12} 篇，請看「音檔／Timing 清單」</p>` : ''}</div></section>`;
+        h += `<section class="${card} p-4 mb-4"><h3 class="font-bold text-sm mb-2">待處理（${todo.length}）</h3><div class="space-y-1">${todo.slice(0, 12).map(x => `<button onclick="openItem(${x.week},${x.day})" class="w-full text-left rounded-lg px-2 py-1.5 flex items-center gap-2 text-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"><b class="shrink-0">${wdLab(x, '·')}</b><span class="truncate flex-1 text-slate-500">${esc(x.tag || '')}</span><span class="shrink-0 text-xs text-rose-600 dark:text-rose-400">${todoOf(x).join('、') || '確認 mp3 狀態'}</span></button>`).join('')}${todo.length > 12 ? `<p class="text-xs text-slate-400 px-2">…還有 ${todo.length - 12} 篇，<button onclick="openLack()" class="underline cursor-pointer text-indigo-600 dark:text-indigo-400">到「🧩 文章待補」看全部</button></p>` : ''}</div></section>`;
       }
       return h + tslSection() + `<div class="grid sm:grid-cols-2 gap-3"><button onclick="openAudio()" class="${btn} border border-slate-300 dark:border-slate-700">🎧 音檔／Timing 清單</button><button onclick="openGen(${ne.w},${ne.d})" class="${btn} bg-indigo-600 text-white">＋ 新增下一篇（W${ne.w} · D${ne.d}）</button></div>
   <a href="vocab.html" onclick="tslPreset()" class="${card} flex items-center gap-3 p-4 mt-3 hover:ring-2 hover:ring-indigo-400"><span class="text-3xl">📚</span><span class="flex-1 min-w-0"><span class="block font-bold">TSL 單字總表</span><span class="block text-xs text-slate-500 dark:text-slate-400">New TOEIC Service List 1250 字 · 看還缺哪些</span></span><span class="text-indigo-600 dark:text-indigo-400 text-xl shrink-0">→</span></a>`;
@@ -787,7 +786,7 @@ function volProjects(id) { // 專案本：一個專案一張卡，每篇一列�
     if (!open) return head + '</section>';
     return head + `<div class="space-y-1 mt-2">`
       + xs.map((x, i) => `<button onclick="openFromMatrix(${x.week},${x.day})" title="${esc((x.tag || '') + (M ? '' : pgTip(gs[i])))}" class="w-full text-left rounded-lg px-3 py-2 flex items-center gap-2 cursor-pointer ${PG_ST[M ? 'new' : gs[i].st][1]}"><b class="shrink-0 text-sm" style="width:3rem">${wdLab(x)}</b><span class="flex-1 min-w-0 text-sm break-words">${esc(x.tag || '')}</span>${M ? `<span class="flex flex-wrap justify-end gap-1 shrink-0">${stChips(x)}</span>` : `<span class="shrink-0" style="width:5.5rem">${pgLines(gs[i])}</span>`}</button>`).join('')
-      + `<button onclick="openGen(${w},${nd})" class="w-full text-left rounded-lg px-3 py-2 text-sm cursor-pointer border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋ 新增篇章 ${genLab(w, nd)}</button><button onclick="openProjMaint(${w})" class="w-full text-left rounded-lg px-3 py-2 text-sm cursor-pointer border border-slate-300 dark:border-slate-700">🛠 維護此頁${(n => n ? `　<span class="text-xs text-amber-700 dark:text-amber-400">${n} 篇內容待補</span>` : '')(xs.filter(x => lackOf(x).length).length)}</button></div></section>`;
+      + `<button onclick="openGen(${w},${nd})" class="w-full text-left rounded-lg px-3 py-2 text-sm cursor-pointer border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋ 新增篇章 ${genLab(w, nd)}</button></div></section>`;
   }).join('') + (M ? '<p class="text-xs text-slate-400 mb-5">♪＝mp3，⏱＝timing。點文章看細節。</p>' : `<p class="text-xs text-slate-400 mb-5">🎧 文章語音　🔤 單字語音　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整列變綠＝三項都完成。</p>`);
 }
 function renderMatrix() {
@@ -1184,7 +1183,7 @@ function dfDropApplied() {
 }
 function openDrafts() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'drafts' }); push(); render(); window.scrollTo({ top: 0 }); }
 const dfRows = () => dfAll().sort((a, b) => (b.t || 0) - (a.t || 0)).map(d => { const x = DATA.find(a => idOf(a) === d.id) || null; return { d, x, st: x ? dfState(x) : 'orphan' }; });
-const dfMobBtn = () => `<button onclick="openDrafts()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5" aria-label="草稿彙整">📝${dfAll().length || ''}</button>`;
+const dfMobBtn = () => `<button onclick="openDrafts()" class="nv nv-2" aria-label="草稿彙整">📝${dfAll().length || ''}</button>`;
 function renderDrafts() {
   const R = dfRows(), sb = `${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs`, pb = `${btn} bg-indigo-600 text-white !py-1.5 text-xs`, chipS = 'text-[0.6875rem] font-semibold rounded px-1.5 py-0.5';
   const by = k => R.filter(r => r.st === k), todo = R.filter(r => r.st === 'draft' || r.st === 'stale'), applied = by('applied'), orphan = by('orphan');
@@ -1244,7 +1243,7 @@ function dfSection(x) {
 }
 
 /* ===== 補內容：先只搬原文與 mp3 進來的文章（沒有中文、難度、核心單字、題目、句型）=====
-   維護頁「🧩 補內容」或專案的「🛠 維護此頁」複製提示詞給 AI，AI 回 fix 補丁（一篇一個物件，多篇放在同一個陣列），用 json_merge 合併；詳解照舊走入庫彙整 */
+   單篇維護頁「🧩 補內容」或維護工具「🧩 文章待補」複製提示詞給 AI，AI 回 fix 補丁（一篇一個物件，多篇放在同一個陣列），用 json_merge 合併；詳解照舊走入庫彙整 */
 const lackOf = x => [[!String(x.zh || '').trim(), '中文翻譯'], [!x.level, '難度'], [!(x.vocab || []).length, '核心單字／片語'], [!(x.questions || []).length, '隨堂測驗'], [x.day > CORE_DAYS && !dfPpOf(x).length, '句型']].filter(a => a[0]).map(a => a[1]);
 const lackWords = x => (String(x.passage || '').match(/[A-Za-z0-9']+/g) || []).length;
 /* 補內容回覆的檔名：一篇 w9d8-1_fix.json；多篇列出每一篇的編號 w9d8-1_2_3_fix.json（每批不同；json_merge 靠開頭 w?d? 與檔案內容認出種類） */
@@ -1295,39 +1294,58 @@ function lackSec(x) {
 }
 const lackHow = fn => `<ol class="list-decimal pl-5 mt-2 text-xs text-slate-500 leading-relaxed space-y-1"><li>按按鈕，把提示詞貼給 AI（文稿已經附在裡面，不用另外給檔案）。</li><li>下載 AI 產生的 JSON 檔${fn ? ` <code>${fn}</code>` : ''}，不用改檔名。</li><li>開 <code>maint_單字維護區.py</code>，按「或：收進下載的 JSON 檔」（自己把檔案放進專案資料夾也可以）。AI 只給文字時，複製回覆，改按「② 貼上並存檔」。</li><li>按「③ 開啟合併工具」合併，再重新整理網頁。</li></ol>`;
 
-/* ===== 🛠 維護此頁（專案維護頁，view＝pmaint）：文章總表每個專案最下面的按鈕。列出這個專案每一篇還缺什麼，並分批複製補內容提示詞 ===== */
+/* ===== 🧩 文章待補（維護工具，view＝pmaint）：每一本、每個專案哪一篇還沒做、缺什麼（內容、mp3、對時），並分批複製補內容提示詞 ===== */
 const PM_MAX = 900; // 一批的英文總字數上限（超過就少放一篇），避免 AI 回覆太長被截斷
-let PMN = 3, PMBACK = null; try { PMN = Math.min(3, Math.max(1, Number(localStorage.getItem('dailyLackN')) || 3)); } catch (e) {}
-const pmArts = w => DATA.filter(x => x.week == w && d8n(x)).sort((a, b) => a.day - b.day);
-function openProjMaint(w) { const a = pmArts(w)[0]; if (!a) return; PMBACK = { SEC, v: cur.view, y: window.scrollY }; SEC = 'maint'; cur = { w: a.week, d: a.day, nw: a.week, view: 'pmaint' }; push(); render(); window.scrollTo({ top: 0 }); }
-function pmBack() { const b = PMBACK || { SEC: 'maint', v: 'maint', y: 0 }; PMBACK = null; VOLID = volOf({ week: cur.w, day: cur.d }); SEC = b.SEC || 'maint'; cur = { w: cur.w, d: cur.d, nw: cur.w, view: b.v === 'home' ? 'home' : 'maint' }; render(); window.scrollTo({ top: b.y }); }
+let PMN = 3; try { PMN = Math.min(3, Math.max(1, Number(localStorage.getItem('dailyLackN')) || 3)); } catch (e) {}
+const LK = { vol: '', all: false, open: {} }; // vol 只看哪一本（''＝全部）、all 連做完的也列出、open 手動展開／收合過的分組
+const lkTodo = x => lackOf(x).length > 0 || mp3State(x) === 'none' || tmInfo(x).state !== 'ok';
+const pmKey = x => d8n(x) ? String(x.week) : 'daily'; // 分組：一個專案一組，Toeic Daily 一組
+const pmArts = k => DATA.filter(x => pmKey(x) === k).sort(volCmp);
+function openLack() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'pmaint' }); push(); render(); window.scrollTo({ top: 0 }); }
 function pmOpen(w, d) { TKEEP = { w, d, y: window.scrollY, v: 'pmaint' }; openItem(w, d); }
-function pmSetN(n) { PMN = n; try { localStorage.setItem('dailyLackN', n); } catch (e) {} render(); }
-function pmBatch(w) { // 下一批：還缺內容、還沒複製過的，最多 PMN 篇且總字數不超過 PM_MAX（至少一篇）
-  const out = []; let n = 0;
-  for (const x of pmArts(w)) { if (!lackOf(x).length || LKCP[idOf(x)]) continue; const k = lackWords(x); if (out.length && (out.length >= PMN || n + k > PM_MAX)) break; out.push(x); n += k; }
+function lkDraw() { const y = window.scrollY; render(); window.scrollTo({ top: y }); }
+function lkVol(id) { LK.vol = id; lkDraw(); }
+function lkAll(on) { LK.all = on; lkDraw(); }
+function lkFold(k, on) { LK.open[k] = on; lkDraw(); const b = document.getElementById('lk-' + k); if (b) b.focus({ preventScroll: true }); }
+function pmSetN(n) { PMN = n; try { localStorage.setItem('dailyLackN', n); } catch (e) {} lkDraw(); }
+function pmBatch(k) { // 下一批：還缺內容、還沒複製過的，最多 PMN 篇且總字數不超過 PM_MAX（至少一篇）；Toeic Daily 一次一篇（檔名是 w1d3_fix.json 這種，不能多篇合一）
+  const out = [], max = k === 'daily' ? 1 : PMN; let n = 0;
+  for (const x of pmArts(k)) { if (!lackOf(x).length || LKCP[idOf(x)]) continue; const c = lackWords(x); if (out.length && (out.length >= max || n + c > PM_MAX)) break; out.push(x); n += c; }
   return out;
 }
-function pmCopy() { const xs = pmBatch(cur.w); if (!xs.length) return; auCopy(lackPrompt(xs)); lackMark(xs); dnToast(`已複製 ${xs.map(x => wdLab(x)).join('、')} 的提示詞，貼給 AI`); setTimeout(render, 1100); }
-function pmReset() { pmArts(cur.w).forEach(x => { delete LKCP[idOf(x)]; }); lackSave(); render(); }
-function renderProjMaint() {
-  const w = cur.w, xs = pmArts(w); if (!xs.length) { cur.view = 'maint'; renderMatrix(); return; }
-  xs.forEach(x => { if (!lackOf(x).length && LKCP[idOf(x)]) { delete LKCP[idOf(x)]; lackSave(); } }); // 已合併：清掉「已複製」
-  const p = projOf(w), lack = xs.filter(x => lackOf(x).length), wait = lack.filter(x => LKCP[idOf(x)]), nb = pmBatch(w), tm = xs.filter(x => mp3State(x) === 'ok' && tmInfo(x).state !== 'ok'), sb = `${btn} border border-slate-300 dark:border-slate-700 !py-1 !px-3 text-xs shrink-0`;
-  const st = (ok, t) => `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 whitespace-nowrap ${ok ? TM_COLOR.ok : TM_COLOR.none}">${ok ? '✔' : '✖'} ${t}</span>`;
-  let h = `<header class="mb-4"><button onclick="goBack()" class="hidden md:block text-xs text-indigo-600 dark:text-indigo-400 hover:underline mb-1 cursor-pointer">← 回文章總表</button><h2 class="text-xl md:text-2xl font-bold">🛠 維護 · ${p.code}${p.no} ${esc(projName(xs[0]))}</h2>
-    <p class="mt-1 text-sm text-slate-500">共 ${xs.length} 篇　內容完成 <b class="text-emerald-600 dark:text-emerald-400">${xs.length - lack.length}</b>　待補 <b class="${lack.length ? 'text-amber-600 dark:text-amber-400' : ''}">${lack.length}</b>${wait.length ? `（其中 ${wait.length} 篇已複製，等合併）` : ''}</p></header>`;
-  if (lack.length) h += `<section class="${card} p-4 md:p-6 mb-4 border-indigo-300 dark:border-indigo-700"><h3 class="font-bold text-sm mb-1">🧩 一次補齊：中文翻譯、難度、核心單字／片語、隨堂測驗、句型</h3>${lackHow('')}
-    <div class="flex flex-wrap items-center gap-2 mt-3 text-xs"><span class="text-slate-500">每批最多</span>${[1, 2, 3].map(n => `<button onclick="pmSetN(${n})" aria-pressed="${n === PMN}" class="${btn} !py-1 !px-3 text-xs ${n === PMN ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${n} 篇</button>`).join('')}<span class="text-slate-400">文章較長時會自動少放</span></div>
-    ${nb.length ? `<button onclick="pmCopy()" class="${btn} mt-3 bg-indigo-600 text-white">複製下一批：${nb.map(x => wdLab(x)).join('、')}</button><p class="mt-1 text-xs text-slate-500">這一批的檔名：<code>${lackFile(nb)}</code></p>` : `<p class="mt-3 text-sm text-amber-700 dark:text-amber-400">待補的 ${lack.length} 篇都複製過了，等 AI 回覆後合併。</p>`}${wait.length ? `<button onclick="pmReset()" class="block mt-2 text-xs text-slate-500 underline cursor-pointer">清除「已複製」記號，從頭再複製</button>` : ''}</section>`;
-  else h += `<p class="${card} p-4 mb-4 text-sm text-emerald-700 dark:text-emerald-400">✔ 每一篇的內容都補齊了。單字詳解請到文章裡選字入庫，再到「入庫彙整」複製提示詞。</p>`;
-  if (tm.length) h += `<p class="${card} p-4 mb-4 text-xs text-slate-500 leading-relaxed">⏱ 有 ${tm.length} 篇還沒對時：雙擊 <code>daily_timestamps_文章對時.py</code>，可一次選多個 mp3，再執行 <code>scan_audio_更新音檔索引.py</code>。對時和補內容先後都可以。</p>`;
-  h += `<div class="space-y-2">` + xs.map(x => {
-    const n = lackOf(x), id = idOf(x), cp = n.length && LKCP[id], has = k => !n.includes(k);
-    return `<div class="${card} p-3"><div class="flex flex-wrap items-center gap-2"><button onclick="pmOpen(${x.week},${x.day})" class="flex-1 text-left text-sm cursor-pointer hover:underline" style="min-width:12rem"><b class="text-indigo-600 dark:text-indigo-400">${wdLab(x)}</b> ${esc(x.tag || '')}</button>${n.length ? (cp ? `<span class="text-xs text-amber-700 dark:text-amber-400">已複製 ${lackTime(id)}</span>` : '') + `<button onclick="lackCopy(${x.week},${x.day})" class="${sb}">${cp ? '再複製' : '複製這篇'}</button>` : '<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">✔ 內容完成</span>'}</div>
-      <div class="flex flex-wrap gap-1 mt-2">${['中文翻譯', '難度', '核心單字／片語', '隨堂測驗', '句型'].map(k => st(has(k), k)).join('')}${st(mp3State(x) === 'ok', 'mp3')}${st(tmInfo(x).state === 'ok', '對時')}</div></div>`;
-  }).join('') + '</div>';
-  main.innerHTML = h;
+function pmCopy(k) { const xs = pmBatch(k); if (!xs.length) return; auCopy(lackPrompt(xs)); lackMark(xs); dnToast(`已複製 ${xs.map(x => wdLab(x)).join('、')} 的提示詞，貼給 AI`); setTimeout(() => { if (cur.view === 'pmaint') lkDraw(); }, 1100); }
+function pmReset(k) { pmArts(k).forEach(x => { delete LKCP[idOf(x)]; }); lackSave(); lkDraw(); }
+function lkRow(x) { // 一篇一列：缺的標紅色，已經有的標綠色
+  const n = lackOf(x), id = idOf(x), cp = n.length && LKCP[id], m = mp3State(x), t = tmInfo(x).state;
+  const st = (c, lb) => `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 whitespace-nowrap ${c === 'ok' ? TM_COLOR.ok : c === 'unk' ? TM_COLOR.none : c === 'partial' ? TM_COLOR.partial : TM_COLOR.bad}">${c === 'ok' ? '✔' : c === 'unk' ? '?' : c === 'partial' ? '△' : '✖'} ${lb}</span>`;
+  const ks = ['中文翻譯', '難度', '核心單字／片語', '隨堂測驗'].concat(d8n(x) ? ['句型'] : []);
+  return `<div class="border-t border-slate-200 dark:border-slate-800 py-2"><div class="flex flex-wrap items-center gap-2"><button onclick="pmOpen(${x.week},${x.day})" class="flex-1 text-left text-sm cursor-pointer hover:underline" style="min-width:12rem"><b class="text-indigo-600 dark:text-indigo-400">${wdLab(x)}</b> ${esc(x.tag || '')}</button>${n.length ? (cp ? `<span class="text-xs text-amber-700 dark:text-amber-400">已複製 ${lackTime(id)}</span>` : '') + `<button onclick="lackCopy(${x.week},${x.day})" class="${btn} border border-slate-300 dark:border-slate-700 !py-1 !px-3 text-xs shrink-0">${cp ? '再複製' : '複製這篇'}</button>` : ''}</div>
+      <div class="flex flex-wrap gap-1 mt-1.5">${ks.map(k => st(n.includes(k) ? 'bad' : 'ok', k)).join('')}${st(m === 'none' ? 'bad' : m, 'mp3')}${st(t === 'none' ? 'bad' : t, '對時')}</div></div>`;
+}
+function lkGroup(k, xs) {
+  const todo = xs.filter(lkTodo), lack = xs.filter(x => lackOf(x).length), wait = lack.filter(x => LKCP[idOf(x)]), list = LK.all ? xs : todo;
+  const open = LK.open[k] !== undefined ? LK.open[k] : todo.length > 0 && todo.length <= 12, nb = pmBatch(k), p = k === 'daily' ? null : projOf(k); // 很長的分組先收合
+  let h = `<section class="${card} p-4 mb-3"><button id="lk-${k}" onclick="lkFold('${k}',${!open})" aria-expanded="${open}" class="w-full flex items-center justify-between gap-2 text-left cursor-pointer"><span class="font-bold min-w-0"><span class="text-slate-500">${open ? '▾' : '▸'}</span> ${p ? `<span class="text-indigo-600 dark:text-indigo-400">${p.code}${p.no}</span> ${esc(projName(xs[0]))}` : 'Toeic Daily'}</span><span class="text-xs shrink-0 ${todo.length ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">${todo.length ? `未完成 ${todo.length}/${xs.length}` : `✔ 完成 ${xs.length}`}</span></button>`;
+  if (!open) return h + '</section>';
+  if (lack.length) h += `<div class="my-3">${nb.length ? `<button onclick="pmCopy('${k}')" class="${btn} bg-indigo-600 text-white">複製下一批：${nb.map(x => wdLab(x)).join('、')}</button><p class="mt-1 text-xs text-slate-500">這一批的檔名：<code>${lackFile(nb)}</code></p>` : `<p class="text-sm text-amber-700 dark:text-amber-400">待補的 ${lack.length} 篇都複製過了，等 AI 回覆後合併。</p>`}${wait.length ? `<button onclick="pmReset('${k}')" class="block mt-2 text-xs text-slate-500 underline cursor-pointer">已複製 ${wait.length} 篇，清除記號從頭再複製</button>` : ''}</div>`;
+  return h + `<div class="mt-2">${list.map(lkRow).join('') || '<p class="text-sm text-slate-500">這裡的文章都做完了。</p>'}</div></section>`;
+}
+function renderLack() {
+  let dirty = false; DATA.forEach(x => { if (LKCP[idOf(x)] && !lackOf(x).length) { delete LKCP[idOf(x)]; dirty = true; } }); if (dirty) lackSave(); // 已合併：清掉「已複製」
+  const G = new Map(); [...DATA].sort(artCmp).forEach(x => { const k = pmKey(x); if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
+  const nOf = id => DATA.filter(x => (!id || volOf(x) === id) && lkTodo(x)).length, vols = volList().filter(v => DATA.some(x => volOf(x) === v.id));
+  if (LK.vol && !vols.some(v => v.id === LK.vol)) LK.vol = '';
+  const inV = DATA.filter(x => !LK.vol || volOf(x) === LK.vol), lackN = inV.filter(x => lackOf(x).length).length, mpN = inV.filter(x => mp3State(x) === 'none').length, tmN = inV.filter(x => tmInfo(x).state !== 'ok').length;
+  const chipB = (on, fn, t) => `<button onclick="${fn}" aria-pressed="${on}" class="${btn} !py-1.5 text-xs ${on ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`, num = n => `<b class="${n ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">${n}</b>`;
+  let h = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🧩 文章待補</h2></header>
+    <p class="mb-3 text-sm text-slate-500">共 ${inV.length} 篇　內容待補 ${num(lackN)}　缺 mp3 ${AU.idx ? num(mpN) : '（還沒讀到音檔清單）'}　未對時 ${num(tmN)}</p>
+    <div class="flex flex-wrap gap-2 mb-3">${chipB(!LK.vol, "lkVol('')", `全部的本（${nOf('')}）`)}${vols.map(v => chipB(LK.vol === v.id, `lkVol('${v.id}')`, `📘 ${esc(v.name)}（${nOf(v.id)}）`)).join('')}</div>
+    <div class="flex flex-wrap gap-2 mb-4">${chipB(!LK.all, 'lkAll(false)', '只看沒做完的')}${chipB(LK.all, 'lkAll(true)', '全部文章')}</div>`;
+  if (lackN) h += `<details class="${card} p-4 mb-3"><summary class="font-bold text-sm cursor-pointer">怎麼補？（一次補齊中文翻譯、難度、核心單字／片語、隨堂測驗、句型）</summary>${lackHow('')}
+    <div class="flex flex-wrap items-center gap-2 mt-3 text-xs"><span class="text-slate-500">每批最多</span>${[1, 2, 3].map(n => chipB(n === PMN, `pmSetN(${n})`, `${n} 篇`)).join('')}<span class="text-slate-400">文章較長時會自動少放</span></div></details>`;
+  if (tmN) h += `<p class="${card} p-4 mb-3 text-xs text-slate-500 leading-relaxed">⏱ 對時：雙擊 <code>daily_timestamps_文章對時.py</code>，可一次選多個 mp3，再執行 <code>scan_audio_更新音檔索引.py</code>。對時和補內容先後都可以。</p>`;
+  const gs = [...G].filter(([k, xs]) => (!LK.vol || volOf(xs[0]) === LK.vol) && (LK.all || xs.some(lkTodo)));
+  main.innerHTML = h + (gs.map(([k, xs]) => lkGroup(k, xs)).join('') || `<p class="${card} p-6 text-center text-sm text-emerald-700 dark:text-emerald-400">✔ 每一篇${AU.idx ? '' : '的內容和對時'}都做完了${AU.idx ? '' : '（mp3 還沒讀到音檔清單，不確定）'}</p>`);
 }
 
 /* ===== 單篇維護：資料／mp3／timing ===== */
@@ -1343,12 +1361,6 @@ function timingPanel(x) {
   return `<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3"><div class="flex flex-wrap items-center gap-2 mb-2"><p class="text-xs font-bold">⏱ Timing</p>${tmBadge(x)}${t.n ? `<span class="text-xs text-slate-500">${t.n} 段${t.dur ? ` · 最後一段結束於 ${t.dur.toFixed(1)} 秒` : ''}</span>` : ''}</div>${msg}${rows}</div>`;
 }
 function openItemNext(w, d) { const tb = TBACK; TKEEP = tb && tFrom() ? Object.assign({}, tb, { w, d }) : null; openItem(w, d); }
-function mNavBtn(x, step) {
-  const n = neighborOf(x, step);
-  if (!n) return '';
-  return `<button onclick="openItemNext(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${btn} border border-indigo-400 text-indigo-600 dark:text-indigo-400 !py-1.5 text-xs">${step < 0 ? '← 上一篇' : '下一篇 →'}</button>`;
-}
-const mActions = x => `<button onclick="go(${x.week},${x.day})" class="${btn} bg-indigo-600 text-white !py-1.5 text-xs">📖 學習這篇</button>${weekBtnHtml(x, -1, true)}${mNavBtn(x, -1)}${mNavBtn(x, 1)}${weekBtnHtml(x, 1, true)}`;
 /* ===== 「現在要做什麼」：依這篇缺的東西，列出明確步驟＋可複製的診斷指令 ===== */
 function fixHint(x) {
   const id = idOf(x), t = tmInfo(x), st = [];
@@ -1362,15 +1374,15 @@ function renderMaintItem() {
   if (!x) { main.innerHTML = emptySlot(cur.w, cur.d, false); return; }
   const id = idOf(x), words = (String(x.passage || '').match(/[A-Za-z0-9']+/g) || []).length, pp = Array.isArray(x.presentation_phrases) ? x.presentation_phrases.length : 0;
   const todo = todoOf(x), sec = `${card} p-4 md:p-6 mb-4`, bb = `${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs`;
-  main.innerHTML = `<header class="mb-5">${tFrom() ? `<button onclick="goBack()" class="block text-xs text-indigo-600 dark:text-indigo-400 hover:underline mb-1 cursor-pointer">← ${tLabel()}</button>` : ''}<h2 class="text-xl md:text-2xl font-bold">🛠 ${wdLab(x)} ${esc(x.tag || '')}</h2>
+  main.innerHTML = `<header class="mb-5">${nextBtnHtml(x, true)}<h2 class="text-xl md:text-2xl font-bold">🛠 ${wdLab(x)} ${esc(x.tag || '')}</h2>
     <div class="flex flex-wrap items-center gap-2 mt-2"><span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">${x.type}</span>${lvBadge(x)}${stChips(x)}</div>
-    <p class="mt-2 text-sm ${todo.length ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${todo.length ? '待處理：' + todo.join('、') : '✔ mp3 與 timing 都完成'}</p>${projChipsHtml(x, true)}<div class="flex flex-wrap gap-2 mt-3">${mActions(x)}</div></header>
+    <p class="mt-2 text-sm ${todo.length ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${todo.length ? '待處理：' + todo.join('、') : '✔ mp3 與 timing 都完成'}</p>${projChipsHtml(x, true)}<div class="flex flex-wrap gap-2 mt-3"><button onclick="go(${x.week},${x.day})" class="${btn} bg-indigo-600 text-white !py-1.5 text-xs">📖 學習這篇</button></div></header>
   ${qStaleBanner(x)}${lackSec(x)}${fixHint(x)}<section class="${sec}"><h3 class="font-bold text-sm mb-2">📄 資料 · ${id}</h3><p class="text-sm text-slate-600 dark:text-slate-400">daily.json ✔　英文 ${words} 字　單字 ${x.vocab.length} 個　題目 ${x.questions.length} 題${pp ? `　簡報句型 ${pp} 句` : ''}${x.edited ? `　文稿修改於 ${esc(x.edited)}${x.review_pending ? '（待檢查）' : ''}` : ''}</p></section>
   <section class="${sec}"><h3 class="font-bold text-sm mb-3">🔊 音檔 · ${id}</h3>${dyPanel(x)}</section>
   <section class="${sec}"><h3 class="font-bold text-sm mb-3">⏱ Timing · ${id}</h3>${timingPanel(x)}</section>
   ${dfSection(x)}
   ${trDelSec(x)}
-  <div class="flex flex-wrap gap-2">${weekBtnHtml(x, -1, true)}${mNavBtn(x, -1)}${mNavBtn(x, 1)}${weekBtnHtml(x, 1, true)}<button onclick="go(${x.week},${x.day})" class="${bb}">📖 學習這篇</button><button onclick="goSpeak(${x.week},${x.day})" class="${bb}">試試語音練習</button><button onclick="openAudio()" class="${bb}">🎧 音檔／Timing 清單</button></div>`;
+  ${nextBtnHtml(x, true, true)}<div class="flex flex-wrap gap-2"><button onclick="go(${x.week},${x.day})" class="${bb}">📖 學習這篇</button><button onclick="goSpeak(${x.week},${x.day})" class="${bb}">試試語音練習</button><button onclick="openAudio()" class="${bb}">🎧 音檔／Timing 清單</button></div>`;
 }
 
 /* ===== 側欄：一週七天清單（學習顯示完成度；維護顯示 mp3／timing 狀態） ===== */
@@ -1397,7 +1409,7 @@ const sdGear = cls => { const M = SEC === 'maint', t = M ? '回到學習' : '維
 /* 維護側欄的文章清單：先選本，再選週次（Toeic Daily）或專案。cur.nv＝手動點選的本；沒點過就跟著目前這篇或總覽選的本 */
 function navVol() {
   if (cur.nv && volList().some(v => v.id === cur.nv)) return cur.nv;
-  if (cur.view === 'mitem' || cur.view === 'pmaint') return volOf({ week: cur.w, day: cur.d });
+  if (cur.view === 'mitem') return volOf({ week: cur.w, day: cur.d });
   if (cur.view === 'gen') { const b = genBook(cur.w, cur.d); return b ? b.id : 'daily'; }
   return volList().some(v => v.id === VOLID) ? VOLID : 'daily';
 }
@@ -1429,23 +1441,23 @@ function dayNav(nw, M) {
 function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? `🛠 維護 ${projOf(cur.w).code}${projOf(cur.w).no}` : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${thName({ week: cur.w, day: cur.d })}`;
-  const dk = `<button onclick="toggleDark()" class="${btn} ${line} !py-1.5 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
+  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${thName({ week: cur.w, day: cur.d })}`;
+  const dk = `<button onclick="toggleDark()" class="nv nv-2 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
   let h = `<div class="md:hidden">` + (root
     ? `<div class="flex items-center justify-between gap-2"><h1 class="text-base font-bold whitespace-nowrap">${v === 'launch' ? 'TOEIC Daily' : v === 'maint' ? (WM ? '🔧 單字維護區' : '🛠 維護') : '📖 學習'}</h1>
-        <div class="flex gap-2${v === 'home' ? ' sd-mob' : ''}">
-          ${v === 'launch' || v === 'home' || (v === 'maint' && WM) ? `<a href="index.html" class="${btn} ${line} !py-1.5" aria-label="回到首頁">⌂${v === 'home' ? '' : ' 首頁'}</a>` : `<button onclick="showLaunch()" class="${btn} ${line} !py-1.5">☰ 選單</button>`}
-          ${v === 'maint' && !WM ? `<button onclick="openTopics()" class="${btn} ${line} !py-1.5" aria-label="題材總覽">🗂</button>` : ''}
-          ${v === 'home' ? `<button onclick="openBook()" class="${btn} ${line} !py-1.5" aria-label="生詞本／錯題本">★ ${n}</button>` : ''}
-          ${v === 'home' ? `<button onclick="dnNav('bank')" class="${btn} ${line} !py-1.5" aria-label="單字總覽">📚</button>` : ''}
-          ${v === 'maint' && !WM ? `<button onclick="openAudio()" class="${btn} ${line} !py-1.5" aria-label="音檔／Timing 清單">🎧${AU.idx ? DATA.filter(x => !itemOk(x)).length : ''}</button>` : ''}
+        <div class="flex flex-wrap justify-end gap-2${v === 'home' ? ' sd-mob' : ''}">
+          ${v === 'launch' || v === 'home' || (v === 'maint' && WM) ? `<a href="index.html" class="nv nv-2" aria-label="回到首頁">⌂${v === 'home' ? '' : ' 首頁'}</a>` : `<button onclick="showLaunch()" class="nv nv-2">☰ 選單</button>`}
+          ${v === 'maint' && !WM ? `<button onclick="openTopics()" class="nv nv-2" aria-label="題材總覽">🗂</button>` : ''}
+          ${v === 'home' ? `<button onclick="openBook()" class="nv nv-2" aria-label="生詞本／錯題本">★ ${n}</button>` : ''}
+          ${v === 'home' ? `<button onclick="dnNav('bank')" class="nv nv-2" aria-label="單字總覽">📚</button>` : ''}
+          ${v === 'maint' && !WM ? `<button onclick="openAudio()" class="nv nv-2" aria-label="音檔／Timing 清單">🎧${AU.idx ? DATA.filter(x => !itemOk(x)).length : ''}</button>` : ''}
           ${v === 'maint' && !WM ? trMobBtn() + dfMobBtn() + skRecsMobBtn() : ''}
           ${v === 'maint' && !WM ? nwMobBtn() : ''}
-          ${v === 'home' ? `<button onclick="enterSec('maint')" class="${btn} ${line} !py-1.5" aria-label="維護" title="維護">${sdSvg('gear')}</button>` : ''}
+          ${v === 'home' ? `<button onclick="enterSec('maint')" class="nv nv-2" aria-label="維護" title="維護">${sdSvg('gear')}</button>` : ''}
           ${dk}</div></div>`
-    : `<div class="flex items-center gap-2"><button onclick="backHome()" class="${btn} ${line} !py-1.5 shrink-0">← 返回</button><span class="flex-1 min-w-0 truncate text-sm font-semibold">${label}</span>${inMaint() ? '' : `<button onclick="wsPop()" class="${btn} ${line} !px-3 !py-1.5 shrink-0" aria-label="搜尋單字">${sdSvg('search')}</button>`}${dk}</div>`)
+    : `<div class="flex items-center gap-2"><button onclick="backHome()" class="nv nv-2 shrink-0">← 返回</button><span class="flex-1 min-w-0 truncate text-sm font-semibold">${label}</span>${inMaint() ? '' : `<button onclick="wsPop()" class="nv nv-2 shrink-0" aria-label="搜尋單字">${sdSvg('search')}</button>`}${dk}</div>`)
     + `<div class="flex items-center gap-2 mt-1.5">${v === 'home' ? `<button onclick="wsPop()" class="ws-open">${sdSvg('search')}搜尋單字（英文或中文）</button>` : ''}<div class="cs-slot flex justify-end ml-auto shrink-0 empty:hidden" data-bp="sm"></div></div></div>`; // cs-slot：雲端同步按鈕放在「Aa」下方靠右（cloud-sync.js 的 csPlace 會放進來）
   h += typeof dnTrailMob === 'function' ? dnTrailMob() : ''; // 學習軌跡（手機）
   // ===== 桌機：完整側欄 =====
@@ -1473,10 +1485,10 @@ function renderSide() {
   side.innerHTML = h + '</div>';
   if (window.csPlace) csPlace();
 }
-/* ===== 維護工具小方塊（側欄與維護總覽共用）：順序＝入庫彙整／新單字／音檔／回報／Trash／草稿／語音錄音管理／題材總覽；整組可收合，狀態記在這台裝置 ===== */
+/* ===== 維護工具小方塊（側欄與維護總覽共用）：順序＝文章待補／入庫彙整／新單字／音檔／回報／Trash／草稿／語音錄音管理／題材總覽；整組可收合，狀態記在這台裝置 ===== */
 let MTOPEN = (() => { try { return localStorage.getItem('maintTools') !== '0'; } catch (e) { return true; } })();
 function toggleMTools() { MTOPEN = !MTOPEN; try { localStorage.setItem('maintTools', MTOPEN ? '1' : '0'); } catch (e) {} renderSide(); if (cur.view === 'maint') render(); }
-function mtItems() { // 單字維護：入庫彙整／新單字／單字分類／深入詳解／AI 考題維護／詳解回報（其餘維護方塊已移除）
+function mtItems() { // 文章待補／入庫彙整／新單字／單字分類／深入詳解／AI 考題維護／詳解回報（其餘維護方塊已移除）
   const v = cur.view, amber = 'text-amber-600 dark:text-amber-400';
   const nwN = typeof nwCounts === 'function' ? nwCounts().todo : null; // 待補充詳解
   let mkN = null; // 入庫彙整「待補詳解」：和該頁籤同一算法（未寫回的字＋核心單字缺詳解）
@@ -1485,7 +1497,9 @@ function mtItems() { // 單字維護：入庫彙整／新單字／單字分類�
   try { gapN = dnMarks().filter(m => dnMerged(m) && dnGapsOf(m).length).length + dnCoreN(dnCoreGaps('gap')); } catch (e) {}
   let qbN = null; // AI 考題維護：考點還沒全部有 AI 題涵蓋的字數
   try { if (typeof dnQbList === 'function' && typeof dnQbOk === 'function' && dnQbOk()) qbN = dnQbList().length; } catch (e) {}
+  const lkN = DATA.filter(lkTodo).length;
   return [
+    { on: 'openLack()', on_: v === 'pmaint', t: '🧩 文章待補', sub: lkN ? '未完成 ' + lkN + ' 篇' : '都完成 ✔', cls: lkN ? amber : '' },
     { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
     { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
     { on: "dnNav('vtags')", on_: v === 'vtags', t: '🏷 單字分類', sub: typeof vtCounts !== 'function' ? '' : VT.loaded ? '未分類 ' + vtCounts().todo : '未讀到分類檔', cls: typeof vtCounts === 'function' && VT.loaded && vtCounts().todo ? amber : '' },
@@ -1501,7 +1515,7 @@ function mtSide(v) { // 桌機側欄：放在最下面，可收合
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
 }
 function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
-  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">入庫彙整・新單字・單字分類・等級檢查・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">文章待補・入庫彙整・新單字・單字分類・等級檢查・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 
@@ -1840,7 +1854,7 @@ function renderDay() {
   } else h += `<p class="mb-4 text-sm text-slate-500">這篇還沒有隨堂測驗。到維護頁按「複製補內容提示詞」請 AI 補上。</p>`;
   h += skEntryHtml(x);
   h += typeof qzEntry === 'function' ? qzEntry(x) : ''; // 🧪 綜合測驗入口（quiz.js）：放在語音練習下方
-  main.innerHTML = h + `<button onclick="backHome()" class="${btn} md:hidden w-full mt-6 border border-slate-300 dark:border-slate-700">← 返回 W${x.week} 選擇其他天</button>`;
+  main.innerHTML = h + `<button onclick="backHome()" class="nv nv-2 nv-end">← 返回 W${x.week} 選擇其他天</button>`;
   dnAfterDay();
 }
 
@@ -2479,7 +2493,7 @@ function render() {
   document.documentElement.classList.toggle('dark', S.dark);
   document.body.dataset.view = cur.view; // 供 CSS 依頁面調整（例如詳解頁的 🔊／🎙 加大）
   renderSide();
-  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, pmaint: renderProjMaint, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qrep: typeof dnRenderQrep === 'function' ? dnRenderQrep : renderDay, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, levels: typeof lcRender === 'function' ? lcRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
+  const V = { launch: renderLaunch, home: renderMatrix, day: renderDay, speak: skRender, book: renderBook, gen: renderGen, audio: renderAudioAdmin, maint: () => (WM ? renderWMaint : renderMatrix)(), topics: renderMatrix, mitem: renderMaintItem, pmaint: renderLack, trash: renderTrash, recs: skRecsRender, drafts: renderDrafts, marks: dnRenderMarks, bank: dnRenderBank, reports: dnRenderReports, qrep: typeof dnRenderQrep === 'function' ? dnRenderQrep : renderDay, qbank: typeof dnRenderQbank === 'function' ? dnRenderQbank : renderDay, detail: dnRenderDetail, nw: nwRender, groups: gpRender, vtags: typeof vtRender === 'function' ? vtRender : renderDay, levels: typeof lcRender === 'function' ? lcRender : renderDay, quiz: typeof qzRender === 'function' ? qzRender : renderDay };
   (V[cur.view] || renderDay)();
   if (Sp.mode === 'audio' && Sp.au && Sp.id) spHl(Sp.id, Sp.au.currentTime);
   dnSyncBar();
@@ -2521,15 +2535,13 @@ function weekNeighbor(x, step) {
 /* 文章頁最上方的導覽按鈕（樣式在 style.css 的 .dnv）：dnv-1＝主要（上一篇／下一篇）、dnv-2＝次要（回文章總表、上一週／下一週）。
    要換主從，改按鈕上的 dnv-1／dnv-2 即可。沒有上一篇／下一週時顯示淡色、不能按，其他按鈕不會跑位 */
 const dnvBtn = (cls, lb, n, fn) => n ? `<button onclick="${fn}(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${cls}">${lb}</button>` : `<button disabled class="${cls}">${lb}</button>`;
-function weekBtnHtml(x, step, maint) {
-  const n = weekNeighbor(x, step), lb = (step < 0 ? '↑ 上一' : '↓ 下一') + (d8n(x) ? '專案' : '週');
-  if (!maint) return dnvBtn('dnv-2 dnv-w', lb, n, 'goNext');
-  if (!n) return '';
-  return `<button onclick="openItemNext(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${btn} border border-slate-400 text-slate-600 dark:text-slate-300 !py-1.5 text-xs">${lb}</button>`;
-}
-const navBtnHtml = (x, step) => dnvBtn('dnv-1', step < 0 ? '← 上一篇' : '下一篇 →', neighborOf(x, step), 'goNext');
+const weekBtnHtml = (x, step, fn) => dnvBtn('dnv-2 dnv-w', (step < 0 ? '↑ 上一' : '↓ 下一') + (d8n(x) ? '專案' : '週'), weekNeighbor(x, step), fn);
+const navBtnHtml = (x, step, fn) => dnvBtn('dnv-1', step < 0 ? '← 上一篇' : '下一篇 →', neighborOf(x, step), fn);
 const backBtnHtml = () => tFrom() ? `<button onclick="goBack()" class="dnv-2 dnv-b">← ${tLabel()}</button>` : '';
-const nextBtnHtml = x => `<nav class="dnv${tFrom() ? ' dnv-5' : ''}" aria-label="文章切換">${backBtnHtml()}${weekBtnHtml(x, -1)}${navBtnHtml(x, -1)}${navBtnHtml(x, 1)}${weekBtnHtml(x, 1)}</nav>`; // 回總表 上一週 上一篇 下一篇 下一週
+function nextBtnHtml(x, maint, noBack) { // 回總表 上一週 上一篇 下一篇 下一週；maint＝單篇維護頁（切換後仍留在維護頁）；noBack＝頁尾那一組，不放「回…」
+  const fn = maint ? 'openItemNext' : 'goNext', bk = noBack ? '' : backBtnHtml();
+  return `<nav class="dnv${bk ? ' dnv-5' : ''}" aria-label="文章切換">${bk}${weekBtnHtml(x, -1, fn)}${navBtnHtml(x, -1, fn)}${navBtnHtml(x, 1, fn)}${weekBtnHtml(x, 1, fn)}</nav>`;
+}
 function goNext(w, d) {
   const t = TBACK;
   TKEEP = t && tFrom() ? Object.assign({}, t, { w, d }) : null; // 讓換篇後仍然顯示「← 回週次表」
@@ -2602,7 +2614,7 @@ const trItems = () => (TR.idx && TR.idx.items) || [];
 const trAt = (w, d) => trItems().filter(t => t.week == w && t.day == d && t.kind !== 'version'); // 新的在前；文稿版本備份（kind＝version）不算「刪除」，不參與空位頁的還原提示
 const trTime = s => { const t = Date.parse(s); return t ? new Date(t).toLocaleString('zh-TW', { hour12: false }) : '未知'; };
 function openTrash() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'trash' }); push(); render(); window.scrollTo({ top: 0 }); }
-const trMobBtn = () => `<button onclick="openTrash()" class="${btn} border border-slate-300 dark:border-slate-700 !py-1.5" aria-label="Trash">🗑${trItems().length || ''}</button>`;
+const trMobBtn = () => `<button onclick="openTrash()" class="nv nv-2" aria-label="Trash">🗑${trItems().length || ''}</button>`;
 
 /* 這台瀏覽器裡某一篇的學習紀錄：作答（S.ans）、語音練習（S.spk）、入庫（S.marks，qid＝文章 id） */
 function trRecs(id) {
@@ -2737,7 +2749,7 @@ function prVocab(k) { // practice.html 點單字時呼叫
 }
 function prRestore(o) { // 還原成點進詳解之前的畫面；那一篇已經不在（被刪除…）就回 false，維持預設畫面
   const c = o.cur || {}, v = c.view === 'quiz' ? 'day' : c.view; // 綜合測驗進行中的狀態無法還原 → 回到那一篇的內文
-  if (['day', 'mitem', 'pmaint', 'speak', 'detail'].includes(v) && !find(c.w, c.d)) return false;
+  if (['day', 'mitem', 'speak', 'detail'].includes(v) && !find(c.w, c.d)) return false;
   SEC = o.SEC === undefined ? 'learn' : o.SEC;
   cur = Object.assign({}, c, { view: v });
   render();

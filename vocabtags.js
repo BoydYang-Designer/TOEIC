@@ -186,7 +186,7 @@ function vtRender() {
   const fb = (k, t, n) => `<button onclick="vtSet('f','${k}')" class="${sm} ${VT.f === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}（${n}）</button>`;
   const topicN = {}; VT.map.forEach(c => { topicN[c.topic] = (topicN[c.topic] || 0) + 1; });
   const tOpts = VT.spec && VT.spec.topics ? Object.keys(VT.spec.topics).map(k => `<option value="${k}" ${VT.topic === k ? 'selected' : ''}>${k} ${esc(VT.spec.topics[k].zh)}（${topicN[k] || 0}）</option>`).join('') : '';
-  let h = `<header class="mb-4 flex items-center justify-between gap-2"><h2 class="text-xl md:text-2xl font-bold">🏷 單字分類</h2>${dnBackBtn()}</header>`;
+  let h = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🏷 單字分類</h2></header>`;
   if (VT.err) {
     h += `<div class="${card} p-4 mb-4 border-amber-400"><p class="text-sm font-bold text-amber-700 dark:text-amber-300">讀不到 vocab_tags.json（${esc(VT.err)}）</p>
       <p class="text-xs text-slate-500 mt-2 leading-relaxed">請把 <code>vocab_tags.json</code> 放在 daily.json 同一個資料夾，並用 http 開網頁（file:// 讀不到）。第一次也可以先執行 json_merge_合併JSON.py、選「單字分類」，它會自動建立。</p>
