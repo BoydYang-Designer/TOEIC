@@ -1,0 +1,286 @@
+[
+  {
+    "week": 9,
+    "day": 17,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "敘事清楚、語速型口語結構易懂，但含有 high-profile、outnumber、take refuge、staggering 等中高階字彙，以及多個數據資訊。"
+      },
+      "zh": "如果你在日本覺得有人在跟蹤你，就走進這類商店，因為它可能真的會救你一命。事情是這樣的，2000 年代初期，日本的暴力犯罪出現令人憂心的增加，在發生多起備受矚目的案件（包括女性遭跟蹤、兒童在上學途中遇襲）之後，日本當局嘗試了一個瘋狂的做法。他們意識到便利商店在這裡到處都是，數量甚至常常超過警察局和派出所。\n\n這些店也很明亮、裝滿監視器、全年無休 24 小時營業，而且隨時至少有一名店員值班。於是在 2005 年，他們和這些商店展開了一項正式的全國性犯罪防治合作。從那天起，這些商店會成為婦女、兒童或任何覺得自己有危險的人的安全站。\n\n啟動後僅僅一年，成果就十分驚人。超過 13,000 名女性到便利商店避難。約有 6,000 名走失兒童在這裡獲得幫助，還有約 12,000 名長者在離家遊走走失後，得以和親人團聚。\n\n而現在，十多年過去了，超過 50,000 家商店以安全站的身分參與，包括 7-Eleven、全家、Lawson，涵蓋了全國高達 99% 的店家。所以，一定要把這支影片分享給要去日本旅遊的人，因為誰知道呢？它可能就救了他們一命。",
+      "vocab": {
+        "upsert": [
+          {"word": "witness", "ipa": "/ˈwɪtnəs/", "pos": "v.", "col": "witness a rise / witness a change", "zh": "目睹；經歷（某種變化）"},
+          {"word": "outnumber", "ipa": "/ˌaʊtˈnʌmbər/", "pos": "v.", "col": "greatly outnumber / outnumber by two to one", "zh": "數量超過"},
+          {"word": "on duty", "ipa": "/ɑn ˈduːti/", "pos": "phr.", "col": "staff on duty / officer on duty", "zh": "值班中"},
+          {"word": "launch", "ipa": "/lɔntʃ/", "pos": "v.", "col": "launch a campaign / launch a partnership", "zh": "啟動；推出"},
+          {"word": "staggering", "ipa": "/ˈstæɡərɪŋ/", "pos": "adj.", "col": "staggering results / a staggering number", "zh": "驚人的"},
+          {"word": "reunite", "ipa": "/ˌriːjuːˈnaɪt/", "pos": "v.", "col": "reunite with family / be reunited with loved ones", "zh": "使重聚；團聚"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "Why did the Japanese authorities decide to work with convenience stores?",
+          "opts": [
+            "The stores wanted to sell more products at night.",
+            "The stores were widespread, well monitored, and always staffed.",
+            "Police stations were being turned into stores.",
+            "Store employees were former police officers."
+          ],
+          "ans": 1,
+          "why": [
+            "文章沒有提到商店想增加夜間銷售。",
+            "正解：便利商店到處都有、燈光明亮、裝有監視器，且 24 小時有人值班。",
+            "文章只說商店數量常多於警察局，沒有說警察局改成商店。",
+            "文章沒有提到店員曾是警察。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What happened during the first year of the program?",
+          "opts": [
+            "About 6,000 elderly people were hired as staff.",
+            "More than 50,000 stores were newly opened.",
+            "Violent crime disappeared completely.",
+            "Many women, lost children, and elderly people received help."
+          ],
+          "ans": 3,
+          "why": [
+            "6,000 是獲得協助的走失兒童人數，不是受僱長者。",
+            "50,000 是現在參與的店數，不是第一年新開的店。",
+            "文章沒有說暴力犯罪完全消失。",
+            "正解：第一年有大量女性避難、兒童獲得協助、長者與親人團聚。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What does the speaker ask viewers to do?",
+          "opts": [
+            "Share the video with people visiting Japan",
+            "Apply for a job at a convenience store",
+            "Report crimes through the video",
+            "Avoid walking alone at night"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：結尾請觀眾把影片分享給要去日本的人。",
+            "影片沒有鼓勵觀眾應徵工作。",
+            "影片沒有提供通報犯罪的功能。",
+            "影片沒有要求夜間不要單獨行走。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "At our downtown branch, female employees ______ male employees by nearly two to one.",
+          "opts": ["outgrow", "outlast", "outnumber", "outweigh"],
+          "ans": 2,
+          "why": [
+            "outgrow 是長得超過或發展到不再適用，不表示人數較多。",
+            "outlast 是比…持久。",
+            "正解：outnumber 表示人數超過，和 by two to one 相符。",
+            "outweigh 是重要性或重量超過，不用來比較人數。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "A security guard is ______ duty at the main entrance 24 hours a day.",
+          "opts": ["at", "on", "in", "by"],
+          "ans": 1,
+          "why": [
+            "at duty 不是正確搭配。",
+            "正解：on duty 表示值班中。",
+            "in duty 不表示值班。",
+            "by duty 不表示值班。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The company reported a ______ increase in online orders, far beyond what anyone had expected.",
+          "opts": ["stagger", "staggeringly", "staggered", "staggering"],
+          "ans": 3,
+          "why": [
+            "stagger 是動詞，不能直接修飾 increase。",
+            "staggeringly 是副詞，不能修飾名詞 increase。",
+            "staggered 多指「錯開的」，不合後面超出預期的語意。",
+            "正解：staggering 是形容詞，表示「驚人的」。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {"phrase": "If you ever ..., ... because it might ...", "meaning": "如果你哪天…，就…，因為可能會…", "usage": "開場給實用建議並引起注意時"},
+        {"phrase": "You see, in ..., ... witnessed a rise in ...", "meaning": "事情是這樣的，在…時，…出現了…的增加", "usage": "交代問題背景時"},
+        {"phrase": "They realized that ...", "meaning": "他們意識到…", "usage": "說明解決方案的關鍵發現時"},
+        {"phrase": "From that day on, ...", "meaning": "從那天起，…", "usage": "說明改變開始的時間點時"},
+        {"phrase": "In just ... after launching, the results were ...", "meaning": "推出後僅僅…，成果就…", "usage": "簡報中報告成效時"},
+        {"phrase": "..., and that covers ... of ...", "meaning": "…，涵蓋了…的…", "usage": "說明範圍或普及率時"},
+        {"phrase": "Make sure to share this with ...", "meaning": "記得把這個分享給…", "usage": "結尾呼籲行動時"}
+      ],
+      "changes": [
+        "「police stations and boxes」應是指 police stations and police boxes（警察局和派出所／交番），翻譯依此處理。",
+        "「safe station」和後面的「safety stations」用詞不一致，日本的正式名稱一般為 Safety Station，第一處可能是聽寫或口誤。",
+        "「Lawsons」的品牌名稱為 Lawson，「Family Mart」官方寫作 FamilyMart。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 18,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "主題貼近生活，但含有 unprecedented、enforce、gains traction、proof of concept 等法規與新聞用語，且穿插口語片段，理解難度中高。"
+      },
+      "zh": "澳洲剛剛永遠改變了網際網路。史上第一次，有國家開始執行一項前所未有的法律。從今天起，所有 16 歲以下的人將被禁止使用幾乎所有形式的社群媒體。\n\n而視這件事的發展而定，其他國家已經表示有興趣跟進。今天早上，數百萬澳洲人醒來就看到這則訊息。但更有意思的是，並不是所有人都收到了。\n\n許多 16 歲以下的人表示，他們仍然可以照常滑手機而沒有收到任何通知，甚至可以直接使用謊報年齡的第二個帳號。「你會想念你的社群媒體。」「我什麼都沒被移除。」\n\n「禁令沒有用。」「它沒有用，為什麼？」「因為我的相機很爛，所以他們以為我 16 歲。」\n\n但這正是澳洲的強力威脅派上用場的地方。他們表示，社群媒體公司有責任想辦法讓 16 歲以下的人無法使用自家平台。否則可能被處以高達 4,900 萬澳幣的鉅額罰款。\n\n不過由此還留下兩個重大問題。第一，他們要如何做到這點，又不要求全國每個人證明自己的年齡？第二，這些青少年到底要拿這麼多空出來的時間做什麼？\n\n事實上，有些青少年甚至已經找出時間到法院挑戰這項裁定。但要先提醒一下，準備好看其他國家跟進吧。因為正如一位專家所說，它可能成為一個在全球逐漸獲得支持的概念驗證。\n\n事實上，在某些國家，例如馬來西亞，政府官員已經表示有興趣採取同樣做法。但最終的問題是，如果青少年不能使用社群媒體，世界會不會更好？還是說，這是一條注定失敗的愚蠢法律？",
+      "vocab": {
+        "upsert": [
+          {"word": "unprecedented", "ipa": "/ʌnˈpresɪdentɪd/", "pos": "adj.", "col": "unprecedented growth / an unprecedented move", "zh": "前所未有的"},
+          {"word": "ban", "ipa": "/bæn/", "pos": "n.", "col": "impose a ban / lift a ban", "zh": "禁令"},
+          {"word": "challenge", "ipa": "/ˈtʃælɪndʒ/", "pos": "v.", "col": "challenge a ruling / challenge a decision", "zh": "質疑；對…提出異議"},
+          {"word": "ruling", "ipa": "/ˈruːlɪŋ/", "pos": "n.", "col": "a court ruling / overturn a ruling", "zh": "裁決；裁定"},
+          {"word": "gains traction", "ipa": "/ɡeɪnz ˈtrækʃən/", "pos": "phr.", "col": "an idea gains traction / gains traction worldwide", "zh": "逐漸獲得支持、受到重視"},
+          {"word": "bound to", "ipa": "/ˈbaʊnd tə/", "pos": "phr.", "col": "bound to fail / bound to happen", "zh": "注定會；一定會"}
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "What does the new Australian law do?",
+          "opts": [
+            "It bans people under 16 from using most social media.",
+            "It requires schools to teach social media safety.",
+            "It limits adults to one social media account.",
+            "It bans all smartphones for teenagers."
+          ],
+          "ans": 0,
+          "why": [
+            "正解：16 歲以下者被禁止使用幾乎所有形式的社群媒體。",
+            "文章沒有提到學校課程。",
+            "文章沒有限制成年人的帳號數量。",
+            "禁的是社群媒體，不是智慧型手機。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Why are some teenagers still able to use social media?",
+          "opts": [
+            "Their parents have paid a fine.",
+            "They have received permission from a court.",
+            "Some were not blocked or have accounts with false ages.",
+            "The law will not start until next year."
+          ],
+          "ans": 2,
+          "why": [
+            "文章沒有提到家長付罰款。",
+            "雖有青少年提起訴訟，但沒有說法院已准許使用。",
+            "正解：有些人沒收到任何通知，有些人使用謊報年齡的帳號。",
+            "文章指出法律從今天起生效。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "According to the speaker, who must find ways to keep under-16s off the platforms?",
+          "opts": [
+            "Parents",
+            "Teachers",
+            "The courts",
+            "Social media companies"
+          ],
+          "ans": 3,
+          "why": [
+            "文章沒有把責任交給家長。",
+            "文章沒有提到老師的責任。",
+            "法院在文中是青少年提出挑戰的地方。",
+            "正解：社群媒體公司須想辦法，否則可能被重罰。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What is suggested about other countries?",
+          "opts": [
+            "They have all rejected the idea.",
+            "Some, such as Malaysia, are interested in a similar measure.",
+            "They have agreed to pay Australia's fines.",
+            "They introduced the law before Australia did."
+          ],
+          "ans": 1,
+          "why": [
+            "文章說其他國家有興趣，不是全部拒絕。",
+            "正解：馬來西亞官員已表示有興趣採取同樣做法。",
+            "文章沒有提到其他國家支付罰款。",
+            "文章說澳洲是史上第一個執行這類法律的國家。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The airline faced ______ demand during the holiday, the highest in its fifty-year history.",
+          "opts": ["precedent", "unprecedentedly", "unprecedented", "precede"],
+          "ans": 2,
+          "why": [
+            "precedent 是「先例」，放在此處語意和結構都不合。",
+            "unprecedentedly 是副詞，不能修飾名詞 demand。",
+            "正解：unprecedented 是形容詞，表示「前所未有的」。",
+            "precede 是動詞「在…之前」。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The city has imposed a ban ______ smoking in all public parks.",
+          "opts": ["on", "of", "to", "at"],
+          "ans": 0,
+          "why": [
+            "正解：a ban on 表示「對…的禁令」。",
+            "ban of 不用來帶出被禁止的行為。",
+            "ban to 不是正確搭配。",
+            "ban at 不能帶出禁止事項。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "With costs rising so quickly, prices are bound ______ next year.",
+          "opts": ["increasing", "to increase", "increase", "for increase"],
+          "ans": 1,
+          "why": [
+            "bound 後不接 V-ing 表示「一定會」。",
+            "正解：be bound to + 原形動詞表示「一定會」。",
+            "缺少不定詞的 to。",
+            "bound for 表示前往某地，for increase 不合此句型。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The idea of a four-day workweek has been gaining ______ among small businesses.",
+          "opts": ["tractor", "attraction", "extraction", "traction"],
+          "ans": 3,
+          "why": [
+            "tractor 是拖拉機。",
+            "attraction 是吸引力或景點，不和 gain 構成此固定說法。",
+            "extraction 是提取。",
+            "正解：gain traction 表示逐漸獲得支持。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {"phrase": "For the first time in history, ...", "meaning": "史上第一次，…", "usage": "開場強調事件的重要性時"},
+        {"phrase": "Depending on how this goes, ...", "meaning": "視事情的發展而定，…", "usage": "談後續可能性時"},
+        {"phrase": "But that is where ... comes in.", "meaning": "而這正是…派上用場的地方。", "usage": "提出解決問題的關鍵時"},
+        {"phrase": "It's on ... to come up with ways to ...", "meaning": "…有責任想辦法…", "usage": "說明責任歸屬時"},
+        {"phrase": "From this, two major questions remain.", "meaning": "由此仍有兩大問題尚未解決。", "usage": "簡報中轉入待討論議題時"},
+        {"phrase": "Be prepared for ... to ...", "meaning": "要有心理準備，…可能會…", "usage": "預告趨勢或影響時"},
+        {"phrase": "But the ultimate question is, would ... be better off if ...?", "meaning": "但最終的問題是，如果…，…會不會更好？", "usage": "結尾引導聽眾思考時"}
+      ],
+      "changes": [
+        "「heavy-ass threat」是很口語且不雅的說法，可能是原話，也可能是聽寫錯誤（例如 heavy-handed threat），請對照音檔；翻譯作「強力威脅」。",
+        "「I'm not removed from anything.」語意略怪，可能是受訪者表示自己的帳號沒有被移除（例如 I've not been removed from anything），請對照音檔。",
+        "「49 million Australian dollars」：澳洲公布的最高罰款一般報導為 4,950 萬澳幣，可能是講者取概數或漏聽，譯文依文稿寫 4,900 萬。",
+        "「challenge this ruling」嚴格來說挑戰的是一項法律而非法院裁定，這可能是講者用詞問題，文稿不需更動。"
+      ]
+    }
+  }
+]

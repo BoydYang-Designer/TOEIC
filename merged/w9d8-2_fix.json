@@ -1,0 +1,690 @@
+[
+  {
+    "week": 9,
+    "day": 11,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "口語敘述、語速自然，但涉及法律與職場用語（severance、blackmail、disgruntled），推測語氣的長句也較多。"
+      },
+      "zh": "好，下一位，比爾蓋茲。這是個非常耐人尋味的案例，因為他不只在這些艾普斯坦檔案中被點名，昨晚甚至還因為這些說法瘋傳而出面回應。\n\n目前有兩封 2013 年的電子郵件，有意思的是，它們是艾普斯坦寄給自己的，而不是寄給比爾蓋茲。而這麼做的原因，可能比郵件本身更耐人尋味。因為這些郵件看起來可能是艾普斯坦替別人代筆，好讓對方寄給比爾蓋茲。\n\n我是說，你看第一封郵件，它超級長。裡面有拼字和文法錯誤，寫得幾乎就像一篇發洩怒氣的長文。但第二封郵件同樣是艾普斯坦寄給自己的，看起來卻幾乎像是摘要過、比較乾淨的版本，而且只隔幾小時就寫好了。此外，兩封郵件都沒有像一般那樣署名結尾。例如在郵件裡署名「傑佛瑞」之類的。而且郵件內容也不太像是艾普斯坦本人的情況。\n\n例如，郵件抱怨比爾結束了他們的友誼、把他從一份工作中開除，還要求兩年的資遣費之類的東西，甚至提到兩人之間一份價值一億美元的投資合約。但在網路上瘋傳的是結尾部分，裡面提到比爾蓋茲先前要求這個人幫他弄到抗生素，好讓他能偷偷拿給當時的妻子梅琳達服用，因為他從——引述原文——「俄羅斯女孩」那裡染上了性病。\n\n這裡更大的問題是，艾普斯坦是不是在替別人寫這份草稿？如果是，這個人為什麼要特別請艾普斯坦來寫？艾普斯坦有沒有在裡面加進任何資訊？而這些資訊最後有沒有被用來勒索比爾蓋茲？\n\n蓋茲的發言人告訴 BBC，這些說法出自一名經證實心懷不滿的說謊者，完全是荒謬且徹底不實的。這些是我在今天影片中要介紹的其他所有人名。所以記得追蹤，才不會錯過。",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "respond",
+            "ipa": "/rɪˈspɑːnd/",
+            "pos": "v.",
+            "col": "respond to a claim / respond quickly",
+            "zh": "回應、答覆"
+          },
+          {
+            "word": "severance",
+            "ipa": "/ˈsevərəns/",
+            "pos": "n.",
+            "col": "severance pay / severance package",
+            "zh": "資遣費；離職補償"
+          },
+          {
+            "word": "draft",
+            "ipa": "/dræft/",
+            "pos": "n.",
+            "col": "a first draft / draft an email",
+            "zh": "草稿；起草"
+          },
+          {
+            "word": "match up with",
+            "ipa": "/mætʃ ʌp wɪð/",
+            "pos": "phr.",
+            "col": "match up with the facts / match up with the records",
+            "zh": "與…相符、吻合"
+          },
+          {
+            "word": "blackmail",
+            "ipa": "/ˈblækmeɪl/",
+            "pos": "n.",
+            "col": "use something as blackmail / an attempt at blackmail",
+            "zh": "勒索、要脅"
+          },
+          {
+            "word": "spokesperson",
+            "ipa": "/ˈspoʊkspɝːsən/",
+            "pos": "n.",
+            "col": "a company spokesperson / a spokesperson for",
+            "zh": "發言人"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "What is unusual about the two emails from 2013?",
+          "opts": [
+            "They were written by Bill Gates to Epstein.",
+            "Epstein sent them to himself.",
+            "They were sent to a BBC reporter.",
+            "They were written several years apart."
+          ],
+          "ans": 1,
+          "why": [
+            "文稿指出郵件並非蓋茲所寫。",
+            "正解：兩封郵件都是艾普斯坦寄給自己的。",
+            "BBC 是蓋茲發言人回應的對象，不是郵件收件人。",
+            "第二封只在幾小時後寫成。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "How does the speaker describe the second email?",
+          "opts": [
+            "It is longer and angrier than the first.",
+            "It is signed with Epstein's first name.",
+            "It looks like a shorter, cleaner version of the first.",
+            "It was written by a spokesperson."
+          ],
+          "ans": 2,
+          "why": [
+            "超長、像發洩文的是第一封。",
+            "兩封郵件都沒有署名。",
+            "正解：第二封看起來像摘要過、較乾淨的版本。",
+            "發言人只是事後回應，沒有寫這些郵件。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Why does the speaker suspect that Epstein was writing for someone else?",
+          "opts": [
+            "The contents do not seem to fit Epstein's own situation.",
+            "The emails were typed on another person's phone.",
+            "Gates said that he knew who the writer was.",
+            "Both emails carry another person's signature."
+          ],
+          "ans": 0,
+          "why": [
+            "正解：郵件提到的開除、資遣費等內容和艾普斯坦本人的情況不太相符。",
+            "文稿沒有提到手機或裝置。",
+            "文稿沒有說蓋茲知道作者是誰。",
+            "兩封郵件都沒有署名。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "How did a spokesperson for Gates react to the claims?",
+          "opts": [
+            "By declining to comment",
+            "By promising to release more emails",
+            "By admitting that some parts were accurate",
+            "By rejecting them as false"
+          ],
+          "ans": 3,
+          "why": [
+            "發言人有向 BBC 回應。",
+            "沒有提到要公開更多郵件。",
+            "發言人並未承認任何部分。",
+            "正解：發言人表示這些說法完全不實。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The laid-off employees will receive a ______ package equal to six months of salary.",
+          "opts": [
+            "severe",
+            "severance",
+            "severely",
+            "severity"
+          ],
+          "ans": 1,
+          "why": [
+            "severe 是形容詞「嚴重的」。",
+            "正解：severance package 指資遣方案。",
+            "severely 是副詞，不能修飾 package。",
+            "severity 是「嚴重性」，意思不合。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The figures in the report do not match up ______ the numbers in our accounting system.",
+          "opts": [
+            "of",
+            "at",
+            "with",
+            "from"
+          ],
+          "ans": 2,
+          "why": [
+            "match up 不接 of 表示相符。",
+            "at 無法表達比對的對象。",
+            "正解：match up with 指「與…相符」。",
+            "from 表示來源，不能表示相符。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "Please send me a ______ of the proposal so that I can suggest changes before it is finalized.",
+          "opts": [
+            "draft",
+            "drift",
+            "drought",
+            "drill"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：定稿前可修改的版本是 draft（草稿）。",
+            "drift 是漂流或趨勢。",
+            "drought 是乾旱。",
+            "drill 是演習或鑽頭。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The airline has not yet ______ to our request for a refund.",
+          "opts": [
+            "answered",
+            "replying",
+            "response",
+            "responded"
+          ],
+          "ans": 3,
+          "why": [
+            "answer 直接接受詞，不接 to。",
+            "has not yet 之後要用過去分詞，不用 V-ing。",
+            "response 是名詞。",
+            "正解：has responded to 表示「已回應」。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "Next up, ...",
+          "meaning": "接下來是……",
+          "usage": "簡報或影片中轉到下一個項目時。"
+        },
+        {
+          "phrase": "Not only was ..., but ... even ...",
+          "meaning": "不只……，甚至還……",
+          "usage": "強調第二個重點更值得注意時。"
+        },
+        {
+          "phrase": "The reason for that might be even more interesting than ...",
+          "meaning": "背後的原因可能比……更有意思",
+          "usage": "吸引聽眾繼續聽下去時。"
+        },
+        {
+          "phrase": "It appears ... might be ...",
+          "meaning": "看起來……可能是……",
+          "usage": "提出尚未證實的推測時。"
+        },
+        {
+          "phrase": "... don't really match up with ...",
+          "meaning": "……和……不太吻合",
+          "usage": "指出資料或說法有出入時。"
+        },
+        {
+          "phrase": "The even bigger question here is, ...",
+          "meaning": "這裡更大的問題是……",
+          "usage": "把討論帶到核心疑問時。"
+        },
+        {
+          "phrase": "So make sure you ... so you don't miss ...",
+          "meaning": "記得……，才不會錯過……",
+          "usage": "結尾提醒聽眾採取行動時。"
+        }
+      ],
+      "changes": [
+        "「absolutely and completely false」疑似聽寫遺漏：多家媒體引述的發言人原話是「absolutely absurd and completely false」。中文翻譯已依「荒謬且徹底不實」處理。",
+        "發言人原話中的「a proven disgruntled liar」，建議加上逗號寫成「a proven, disgruntled liar」。",
+        "背景補充（非聽寫錯誤）：媒體報導這兩封郵件日期為 2013 年 7 月 18 日，且似乎是以蓋茲科學顧問 Boris Nikolic 的口吻起草。郵件內容屬未經證實的指控。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 12,
+    "fix": {
+      "level": {
+        "score": 750,
+        "range": "700-800",
+        "cefr": "B2",
+        "why": "開頭有網路俚語，內容包含司法與政治用語（testify、wrongdoing、accessory），引述文字的句構較長。"
+      },
+      "zh": "兄弟，不會吧，這波最新資料公開後，安德魯王子真的完蛋了。等一下我們就會看到這張令人不安的照片。這傢伙現在的處境糟到連英國首相施凱爾都表示，安德魯應該到美國，就他與傑佛瑞艾普斯坦的往來在美國國會作證。\n\n這太誇張了。現在，最令人不安的新資訊是這三張照片，照片中這位前王子跪在一名躺在地上的年輕女孩上方。目前我們並不知道事情的前因後果。\n\n我們不知道她當時是否有意識，不過其中一張照片顯示她舉著手，所以她很可能是有意識的。後方還有一個看起來像桌子的東西，上面放著毛巾，還有一些男人的腳，人坐在一張豹紋椅子上。另外還有一些值得留意、正在瘋傳的電子郵件，顯示有個叫 Bryan Miller 的人向 USANYS（也就是美國紐約南區聯邦檢察官辦公室）聲稱，安德魯王子是某個女孩慘死事件的共犯。\n\n然而，有一個很多瘋傳貼文都漏掉的重要細節必須注意：幾週後，有更多郵件顯示這些人收到了一片光碟。一名官員表示，在我們看來，這像是一個瘋子寄來的資料，因此不需要提交。安德魯本人一直否認有任何不當行為，至今依然如此。\n\n不過我們繼續看下一批人名，待會那邊見。",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "testify",
+            "ipa": "/ˈtestəfaɪ/",
+            "pos": "v.",
+            "col": "testify in court / testify before Congress",
+            "zh": "作證"
+          },
+          {
+            "word": "context",
+            "ipa": "/ˈkɑːntekst/",
+            "pos": "n.",
+            "col": "in context / out of context",
+            "zh": "背景、來龍去脈；上下文"
+          },
+          {
+            "word": "conscious",
+            "ipa": "/ˈkɑːnʃəs/",
+            "pos": "adj.",
+            "col": "remain conscious / be conscious of",
+            "zh": "有意識的；意識到的"
+          },
+          {
+            "word": "be aware of",
+            "ipa": "/bi əˈwer əv/",
+            "pos": "phr.",
+            "col": "be aware of the risks / be fully aware of",
+            "zh": "知道、留意到"
+          },
+          {
+            "word": "deny",
+            "ipa": "/dɪˈnaɪ/",
+            "pos": "v.",
+            "col": "deny a claim / firmly deny",
+            "zh": "否認；拒絕給予"
+          },
+          {
+            "word": "wrongdoing",
+            "ipa": "/ˈrɔːŋˌduːɪŋ/",
+            "pos": "n.",
+            "col": "deny any wrongdoing / evidence of wrongdoing",
+            "zh": "不當行為、違法行為"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "What did the UK Prime Minister say Andrew should do?",
+          "opts": [
+            "Testify before the US Congress",
+            "Apologize on British television",
+            "Publish all of his private emails",
+            "Meet with officials in London"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：首相表示安德魯應到美國國會作證。",
+            "文稿沒有提到上電視道歉。",
+            "文稿沒有提到公開私人郵件。",
+            "首相說的是去美國，不是在倫敦會面。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "Why does the speaker think the girl was probably conscious?",
+          "opts": [
+            "An email says that she spoke to someone.",
+            "She is standing next to a table.",
+            "One picture shows her with her hand up.",
+            "An official interviewed her later."
+          ],
+          "ans": 2,
+          "why": [
+            "文稿沒有郵件提到她說話。",
+            "照片中她是躺在地上。",
+            "正解：其中一張照片顯示她舉著手。",
+            "文稿沒有提到官員訪談過她。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "According to the speaker, what are many viral posts leaving out?",
+          "opts": [
+            "That the pictures were taken by a journalist",
+            "That later emails show an official questioned the source's credibility",
+            "That Andrew has admitted to the accusation",
+            "That the Prime Minister withdrew his comment"
+          ],
+          "ans": 1,
+          "why": [
+            "文稿沒有說照片是記者拍的。",
+            "正解：後續郵件顯示，官員認為收到的資料像是瘋子寄來的。",
+            "安德魯否認任何不當行為。",
+            "文稿沒有提到首相收回發言。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What is Andrew's position on the matter?",
+          "opts": [
+            "He has agreed that he made mistakes in the photos.",
+            "He has said he will answer only in writing.",
+            "He has blamed the Prime Minister.",
+            "He continues to deny any wrongdoing."
+          ],
+          "ans": 3,
+          "why": [
+            "文稿沒有說他承認錯誤。",
+            "文稿沒有提到只以書面回覆。",
+            "他沒有怪罪首相。",
+            "正解：他一直否認，至今仍否認任何不當行為。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "Two former employees were asked to ______ at the hearing next month.",
+          "opts": [
+            "testimony",
+            "testify",
+            "testifying",
+            "testified"
+          ],
+          "ans": 1,
+          "why": [
+            "testimony 是名詞「證詞」。",
+            "正解：be asked to 後接原形動詞 testify。",
+            "to 之後不接 V-ing。",
+            "to 之後不接過去式。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "All staff should be aware ______ the new security rules before entering the lab.",
+          "opts": [
+            "with",
+            "to",
+            "of",
+            "for"
+          ],
+          "ans": 2,
+          "why": [
+            "be aware 不接 with。",
+            "be aware 不接 to。",
+            "正解：be aware of 指「知道、留意」。",
+            "be aware 不接 for。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "The company spokesperson firmly ______ that any layoffs are being planned.",
+          "opts": [
+            "denied",
+            "refused",
+            "rejected",
+            "prevented"
+          ],
+          "ans": 0,
+          "why": [
+            "正解：deny 可接 that 子句，表示否認。",
+            "refuse 接 to V 或名詞，不接 that 子句表示否認。",
+            "reject 接名詞，通常不接 that 子句。",
+            "prevent 是「阻止」，不能接 that 子句。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "An internal review found no evidence of ______ by the finance team.",
+          "opts": [
+            "wrongly",
+            "wrong",
+            "wronged",
+            "wrongdoing"
+          ],
+          "ans": 3,
+          "why": [
+            "wrongly 是副詞，不能作 of 的受詞。",
+            "wrong 作名詞多指「錯事、是非」，不用在此固定說法。",
+            "wronged 是「受委屈的」。",
+            "正解：evidence of wrongdoing 指不當行為的證據。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "We'll get to ... in a second.",
+          "meaning": "等一下就會講到……",
+          "usage": "預告稍後要談的內容時。"
+        },
+        {
+          "phrase": "Things are so bad for ... that ...",
+          "meaning": "……的處境糟到……",
+          "usage": "用具體事例說明情況嚴重時。"
+        },
+        {
+          "phrase": "Now, we don't know the context.",
+          "meaning": "不過我們並不清楚前因後果。",
+          "usage": "提醒聽眾不要太早下結論時。"
+        },
+        {
+          "phrase": "We don't know whether ..., however, ...",
+          "meaning": "我們不知道是否……，不過……",
+          "usage": "區分未知與已知資訊時。"
+        },
+        {
+          "phrase": "There are also ... to be aware of.",
+          "meaning": "另外還有……需要留意。",
+          "usage": "補充另一個重點時。"
+        },
+        {
+          "phrase": "However, an important detail to note is that ...",
+          "meaning": "然而，有個重要細節要注意：……",
+          "usage": "加入會影響判斷的資訊時。"
+        },
+        {
+          "phrase": "But moving on to ...",
+          "meaning": "不過接下來看……",
+          "usage": "結束目前話題、轉到下一段時。"
+        }
+      ],
+      "changes": [
+        "「Brian Miller」疑似拼寫錯誤：有轉述 BBC 的報導寫作「Bryan Miller」，建議對照原始文件確認。中文翻譯暫用 Bryan Miller。",
+        "「with a USA NYS」應為「USANYS」（美國紐約南區聯邦檢察官辦公室的代號），前面的「with a」也可能聽錯。依句意看，是郵件顯示此人向該單位提出指控。",
+        "「Bro, not Prince Andrew is so cooked」是網路口語（not 表示「不會吧」的驚嘆，cooked 表示「完蛋了」），是否保留原樣請自行決定。",
+        "「a lot of these viral posts are missing out」語意上應是「leaving out」（漏掉、略去），可能是口誤。",
+        "背景補充（非聽寫錯誤）：文稿的時間點約在 2026 年 1 月底至 2 月初。之後有報導指出安德魯因涉嫌公職行為不當被捕，他仍否認不當行為。文中共犯說法是未經證實的指控。"
+      ]
+    }
+  },
+  {
+    "week": 9,
+    "day": 13,
+    "fix": {
+      "level": {
+        "score": 700,
+        "range": "650-750",
+        "cefr": "B2",
+        "why": "主題單純、用字多為日常詞彙，但句子很長、口語連接多，需要一定的理解力才能抓住邏輯。"
+      },
+      "zh": "佐蘭曼達尼的母親週五也在艾普斯坦檔案中被點名，因為這樣，X 上現在瘋狂流傳各種說法，暗示艾普斯坦是曼達尼的生父。是啊，儘管考慮到這封郵件是 2009 年寄出的、當時曼達尼應該已經 18 歲，這種說法有多荒謬，卻擋不住 X 上的貼文瘋傳。事實上，其中一則這樣暗示的貼文已經有將近 1,500 萬次瀏覽。\n\n至於這裡提到曼達尼母親米拉奈爾的部分，出自一封寄給艾普斯坦的郵件，內容談到一場電影的慶功派對，出席者包括比爾柯林頓、傑夫貝佐斯，以及該片導演、也就是曼達尼的媽媽。是的，米拉其實執導了 2009 年的傳記電影《愛蜜莉亞》，所以我想導演去參加慶功派對很合理，而且事實上，從這些郵件甚至看不出艾普斯坦本人究竟有沒有去過那場派對。所以啊，今天的假訊息真是滿天飛。\n\n這些是我們還要繼續看的人名。",
+      "vocab": {
+        "upsert": [
+          {
+            "word": "biological",
+            "ipa": "/ˌbaɪəˈlɑːdʒɪkəl/",
+            "pos": "adj.",
+            "col": "biological father / biological research",
+            "zh": "親生的；生物學的"
+          },
+          {
+            "word": "despite",
+            "ipa": "/dɪˈspaɪt/",
+            "pos": "phr.",
+            "col": "despite the delay / despite the fact that",
+            "zh": "儘管（介系詞）"
+          },
+          {
+            "word": "suggest",
+            "ipa": "/səɡˈdʒest/",
+            "pos": "v.",
+            "col": "studies suggest / suggest that",
+            "zh": "暗示、顯示；建議"
+          },
+          {
+            "word": "attendee",
+            "ipa": "/əˌtenˈdiː/",
+            "pos": "n.",
+            "col": "conference attendee / a list of attendees",
+            "zh": "出席者、與會者"
+          },
+          {
+            "word": "make sense",
+            "ipa": "/meɪk sens/",
+            "pos": "phr.",
+            "col": "it makes sense to / make sense of",
+            "zh": "合理、說得通"
+          },
+          {
+            "word": "in the first place",
+            "ipa": "/ɪn ðə fɝːst pleɪs/",
+            "pos": "phr.",
+            "col": "why it happened in the first place / should not have been there in the first place",
+            "zh": "一開始、原本就；首先"
+          }
+        ],
+        "remove": []
+      },
+      "questions": [
+        {
+          "kind": "context",
+          "q": "Why does the speaker call the claim about Mamdani's father ridiculous?",
+          "opts": [
+            "Mira Nair never made any films.",
+            "Mamdani was already a young adult when the email was sent.",
+            "The email was sent before Mamdani was born.",
+            "The post about it received very few views."
+          ],
+          "ans": 1,
+          "why": [
+            "米拉奈爾執導了《愛蜜莉亞》。",
+            "正解：郵件寄出的 2009 年，曼達尼已約 18 歲。",
+            "郵件是在他出生很久以後才寄出的。",
+            "其中一則貼文有近 1,500 萬次瀏覽。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What was the email mentioning Mira Nair about?",
+          "opts": [
+            "A business investment",
+            "A request for medical help",
+            "A party held after a film event",
+            "A political campaign"
+          ],
+          "ans": 2,
+          "why": [
+            "郵件與投資無關。",
+            "郵件沒有提到就醫。",
+            "正解：郵件談的是一場電影的慶功派對。",
+            "郵件沒有提到競選活動。"
+          ]
+        },
+        {
+          "kind": "context",
+          "q": "What does the speaker say about Epstein and the party?",
+          "opts": [
+            "It is not clear whether he attended it.",
+            "He organized it at his own home.",
+            "He left it before the director arrived.",
+            "He paid for all the guests."
+          ],
+          "ans": 0,
+          "why": [
+            "正解：從郵件看不出艾普斯坦是否出席。",
+            "文稿沒有說他主辦派對。",
+            "文稿沒有提到他提早離開。",
+            "文稿沒有提到他付款。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "______ the heavy rain, the outdoor trade fair attracted thousands of visitors.",
+          "opts": [
+            "Although",
+            "Because",
+            "However",
+            "Despite"
+          ],
+          "ans": 3,
+          "why": [
+            "Although 後面要接子句。",
+            "Because 後面要接子句，語意也不合。",
+            "However 是副詞，不能直接接名詞片語。",
+            "正解：Despite 是介系詞，後接名詞片語。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "All conference ______ are asked to wear their name badges at all times.",
+          "opts": [
+            "attendance",
+            "attendees",
+            "attending",
+            "attentive"
+          ],
+          "ans": 1,
+          "why": [
+            "attendance 是出席或出席人數，不能指個別的人佩戴名牌。",
+            "正解：attendees 指與會者。",
+            "attending 是分詞，不能作此處的名詞主詞。",
+            "attentive 是形容詞「專注的」。"
+          ]
+        },
+        {
+          "kind": "part5",
+          "q": "It makes ______ to book the venue early because it fills up quickly in December.",
+          "opts": [
+            "sensitive",
+            "sensible",
+            "sense",
+            "sensation"
+          ],
+          "ans": 2,
+          "why": [
+            "sensitive 是「敏感的」。",
+            "sensible 是形容詞，不能構成 makes sensible to V。",
+            "正解：It makes sense to V 表示「……很合理」。",
+            "sensation 是「感覺、轟動」。"
+          ]
+        }
+      ],
+      "presentation_phrases": [
+        {
+          "phrase": "... was also named in ...",
+          "meaning": "……也在……中被點名",
+          "usage": "介紹報告或新聞中提及的人物時。"
+        },
+        {
+          "phrase": "Because of that, ...",
+          "meaning": "因為這樣，……",
+          "usage": "口頭說明因果關係時。"
+        },
+        {
+          "phrase": "Despite how ... that is, that hasn't stopped ... from ...",
+          "meaning": "儘管那有多……，仍擋不住……",
+          "usage": "說明某現象不顧常理持續發生時。"
+        },
+        {
+          "phrase": "In fact, one of them ...",
+          "meaning": "事實上，其中一個……",
+          "usage": "舉具體例子加強論點時。"
+        },
+        {
+          "phrase": "I imagine it would make sense that ...",
+          "meaning": "我想……是很合理的",
+          "usage": "委婉提出自己的推論時。"
+        },
+        {
+          "phrase": "It's not even clear if ... in the first place.",
+          "meaning": "甚至連……是否……都不清楚。",
+          "usage": "指出基本事實尚未確認時。"
+        },
+        {
+          "phrase": "These are the ... that we still got to go through.",
+          "meaning": "這些是我們還要看的……",
+          "usage": "預告剩下的議程項目時（正式場合用 still have to）。"
+        }
+      ],
+      "changes": [
+        "「wild day for information」疑似聽寫錯誤或口誤：依上下文應是「wild day for misinformation」（或 disinformation）。中文翻譯依「假訊息」處理。",
+        "「the director of the film Mamdani's mom」建議在 film 後加逗號，寫成「the director of the film, Mamdani's mom」，避免誤讀成片名。",
+        "「that we still got to go through」是口語用法，正式寫法為「we still have to go through」，不需更動文稿。"
+      ]
+    }
+  }
+]
