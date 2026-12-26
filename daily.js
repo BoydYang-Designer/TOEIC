@@ -1720,7 +1720,7 @@ function renderDay() {
   const qOpen = !!cur.quizOpen; // 預設收合
 
   let h = `<header class="mb-6">
-    ${tFrom() ? `<button onclick="goBack()" class="block text-xs text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer mb-2">← ${tLabel()}</button>` : ''}<div class="grid grid-cols-4 gap-1.5 mb-3 md:w-96">${nextBtnHtml(x)}</div>
+    ${nextBtnHtml(x)}
     <div class="flex items-center gap-2">
       <h2 class="text-xl md:text-2xl font-bold">${d8n(x) ? wdLab(x) : 'Day ' + x.day} ${esc(thName(x))}</h2>
     </div>
@@ -2518,19 +2518,18 @@ function weekNeighbor(x, step) {
   if (w == null) return null;
   return find(w, d8n(x) ? 8 : x.day) || volArts(x).filter(a => a.week == w).sort((a, b) => a.day - b.day)[0] || null;
 }
+/* 文章頁最上方的導覽按鈕（樣式在 style.css 的 .dnv）：dnv-1＝主要（上一篇／下一篇）、dnv-2＝次要（回文章總表、上一週／下一週）。
+   要換主從，改按鈕上的 dnv-1／dnv-2 即可。沒有上一篇／下一週時顯示淡色、不能按，其他按鈕不會跑位 */
+const dnvBtn = (cls, lb, n, fn) => n ? `<button onclick="${fn}(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${cls}">${lb}</button>` : `<button disabled class="${cls}">${lb}</button>`;
 function weekBtnHtml(x, step, maint) {
-  const n = weekNeighbor(x, step);
+  const n = weekNeighbor(x, step), lb = (step < 0 ? '↑ 上一' : '↓ 下一') + (d8n(x) ? '專案' : '週');
+  if (!maint) return dnvBtn('dnv-2 dnv-w', lb, n, 'goNext');
   if (!n) return '';
-  const fn = maint ? 'openItemNext' : 'goNext', lb = (step < 0 ? '↑ 上一' : '↓ 下一') + (d8n(x) ? '專案' : '週');
-  const cls = maint ? `${btn} border border-slate-400 text-slate-600 dark:text-slate-300 !py-1.5 text-xs` : 'w-full h-9 inline-flex items-center justify-center whitespace-nowrap text-[0.8125rem] font-medium rounded-lg px-1 border border-slate-400 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
-  return `<button onclick="${fn}(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${cls}">${lb}</button>`;
+  return `<button onclick="openItemNext(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${btn} border border-slate-400 text-slate-600 dark:text-slate-300 !py-1.5 text-xs">${lb}</button>`;
 }
-function navBtnHtml(x, step) {
-  const n = neighborOf(x, step);
-  if (!n) return '';
-  return `<button onclick="goNext(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="w-full h-9 inline-flex items-center justify-center whitespace-nowrap text-[0.8125rem] font-medium rounded-lg px-1 border border-indigo-400 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950 cursor-pointer">${step < 0 ? '← 上一篇' : '下一篇 →'}</button>`;
-}
-const nextBtnHtml = x => [weekBtnHtml(x, -1), navBtnHtml(x, -1), navBtnHtml(x, 1), weekBtnHtml(x, 1)].map(b => b || '<span></span>').join(''); // 缺的位置留空，其他按鈕不會跑位； // 上一週 上一篇 下一篇 下一週
+const navBtnHtml = (x, step) => dnvBtn('dnv-1', step < 0 ? '← 上一篇' : '下一篇 →', neighborOf(x, step), 'goNext');
+const backBtnHtml = () => tFrom() ? `<button onclick="goBack()" class="dnv-2 dnv-b">← ${tLabel()}</button>` : '';
+const nextBtnHtml = x => `<nav class="dnv${tFrom() ? ' dnv-5' : ''}" aria-label="文章切換">${backBtnHtml()}${weekBtnHtml(x, -1)}${navBtnHtml(x, -1)}${navBtnHtml(x, 1)}${weekBtnHtml(x, 1)}</nav>`; // 回總表 上一週 上一篇 下一篇 下一週
 function goNext(w, d) {
   const t = TBACK;
   TKEEP = t && tFrom() ? Object.assign({}, t, { w, d }) : null; // 讓換篇後仍然顯示「← 回週次表」
