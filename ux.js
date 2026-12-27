@@ -248,6 +248,12 @@ function uxPlayTrim() { // 舊版每篇都記：只留最近打開的那一篇
   const o = uxPlayMap(), ks = Object.keys(o); if (ks.length < 2) return;
   const x = S.last && find(S.last.w, S.last.d), k = x && idOf(x) in o ? idOf(x) : ks[ks.length - 1]; uxPlayPut(k, +o[k] || 0); if (uxPlayAt(k) === 0) try { localStorage.removeItem(UX_LS); } catch (e) {}
 }
+function uxLastEnd(id) { const x = DATA.find(d => idOf(d) === id), tm = x && x.timing && tmOk(x) ? x.timing : null; return tm && tm.length ? tm[tm.length - 1].end : Infinity; } // 最後一句唸完的秒數
+/* 有的 mp3 唸完後還有很長的空白（S1-4 有 5 分多鐘）：最後一句唸完 1.5 秒後，檔案還剩 8 秒以上就當作播完 */
+const uxTail = (au, x) => !spQuiet && Sp.st === 'playing' && Sp.stopAt == null && au.currentTime > uxLastEnd(idOf(x)) + 1.5 && au.duration - au.currentTime > 8;
+function uxLastSent() { // 單句模式：最後一句播完暫停時，也出現「播下一篇」
+  const x = DATA.find(d => idOf(d) === Sp.id); if (!spQuiet && x && x.timing && Sp.endIdx != null && Sp.endIdx === tmOf(x).length - 1) uxFin(Sp.id);
+}
 const uxPlayAt = id => +uxPlayMap()[id] || 0;
 const uxPlayDel = id => uxPlayPut(id, 0);
 const uxClock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -255,10 +261,11 @@ function uxPlaySave(gap) { // gap＝距離上次至少幾毫秒才存（播放�
   const a = Sp.au; if (!a || Sp.mode !== 'audio' || !Sp.id || spQuiet || Sp.st === 'loading') return;
   if (gap && Date.now() - uxLsT < gap) return;
   const t = a.currentTime; if (!t) return; // 還沒載入：不要蓋掉原本的紀錄
-  uxLsT = Date.now(); uxPlayPut(Sp.id, t < 3 || a.duration && t > a.duration - 1 ? 0 : t); // 剛開頭、已到結尾：下次從頭
+  uxLsT = Date.now(); uxPlayPut(Sp.id, t < 3 || a.duration && t > a.duration - 1 || t >= uxLastEnd(Sp.id) - 0.1 ? 0 : t); // 剛開頭、已到結尾：下次從頭
 }
 function uxPlayFrom(au, x) { // 從上次的位置接著播：退到那一句的開頭；停在句尾時從下一句開始
   const id = idOf(x); let t = uxPlayAt(id); if (!t) return;
+  if (t >= uxLastEnd(id) - 0.1) { uxPlayDel(id); return; }
   const tm = x.timing && tmOk(x) ? tmOf(x) : null;
   if (tm) {
     let i = -1; tm.forEach((s, k) => { if (s.start <= t + 0.05) i = k; });
@@ -290,7 +297,7 @@ function uxFin(id) { // 整篇播完：文章下方出現「播下一篇」，�
 function uxFinDraw() {
   const b = document.getElementById('sp-fin'); if (!b) return;
   const x = find(cur.w, cur.d), id = x && idOf(x); if (UX.fin && UX.fin !== id) UX.fin = '';
-  const on = !!UX.fin && Sp.st === 'idle', y = on && uxNextArt(x, 1);
+  const on = !!UX.fin && (Sp.st === 'idle' || Sp.st === 'paused' && Sp.id === id && Sp.endIdx != null && Sp.endIdx === tmOf(x).length - 1), y = on && uxNextArt(x, 1);
   const again = `<button type="button" onclick="uxRestart('${id}')" class="nv nv-2">⏮ 再播一次</button>`;
   const h = !on ? '' : y ? `<p>✓ 這篇播完了</p><div>${again}<button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button></div><small>下一篇：${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : `<p>✓ 這篇播完了，這一本已經聽到最後一篇</p><div>${again}</div>`;
   if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }

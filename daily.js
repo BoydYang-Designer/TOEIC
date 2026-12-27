@@ -135,7 +135,7 @@ function spAudioFail(au) { // 找不到／無法播放 mp3 → 自動改用瀏�
 }
 function spWire(au, x) { // 播放器的事件（第一次播放、連續聽換下一篇共用）
   const id = idOf(x); Sp.au = au; UX.fin = '';
-  au.ontimeupdate = () => { if (Sp.au === au) { spHl(id, au.currentTime); uxPlaySave(2000); } };
+  au.ontimeupdate = () => { if (Sp.au === au) { spHl(id, au.currentTime); uxPlaySave(2000); if (uxTail(au, x)) { au.pause(); au.onended(); } } };
   au.onended = () => { if (Sp.au !== au) return; const q = spQuiet; if (!q) uxPlayDel(id); if (uxEnded(au)) return; Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); if (!q) uxFin(id); };
   au.onerror = () => spAudioFail(au);
   au.onplaying = () => { if (Sp.au === au && Sp.st === 'loading') { Sp.st = 'playing'; spUI(); } };
@@ -409,7 +409,7 @@ setInterval(() => {
   if (Sp.stopAt == null || Sp.mode !== 'audio' || !a || Sp.st !== 'playing' || a.currentTime < Sp.stopAt) return;
   const end = Sp.stopAt; Sp.stopAt = null; a.pause();
   try { a.currentTime = end; } catch (e) {}
-  Sp.st = 'paused'; uxPlaySave(); spMarkEnd(end, false); spHl(Sp.id, end - 0.01); spUI();
+  Sp.st = 'paused'; uxPlaySave(); spMarkEnd(end, false); spHl(Sp.id, end - 0.01); spUI(); uxLastSent();
 }, 20);
 // 播放列固定在畫面上方（手機要避開最上面的 #side）：把 #side 的高度寫進 --side-h
 (function () { const s = document.getElementById('side'); if (!s) return; const set = () => document.documentElement.style.setProperty('--side-h', (matchMedia('(max-width:767px)').matches ? s.offsetHeight : 0) + 'px'); set(); addEventListener('resize', set); if (window.ResizeObserver) new ResizeObserver(set).observe(s); })();
