@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261225200506">
-<link rel="stylesheet" href="style.css?v=20261226u">
+<link rel="stylesheet" href="style.css?v=20261227u">
 <style>
 /* 搜尋框的清除鈕：有輸入文字才出現；手機也看得到、好按 */
 .srch{position:relative;flex:1 1 0%;min-width:0}
@@ -13,6 +13,21 @@
 .srch>input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .srch-x{position:absolute;top:0;bottom:0;right:0;width:2.75rem;display:flex;align-items:center;justify-content:center;font-size:1.125rem;color:#64748b;cursor:pointer}
 .srch>input:placeholder-shown+.srch-x{display:none}
+/* 「今天」卡片 */
+.td-g{display:grid;gap:.625rem;margin-top:.75rem}
+@media (min-width:640px){.td-g{grid-template-columns:1fr 1fr}}
+.td-r{display:flex;align-items:center;gap:.75rem;min-width:0;padding:.75rem .875rem;border-radius:.625rem;background:#eef2ff}
+.td-r:hover{background:#e0e7ff}
+.dark .td-r{background:#1e1b4b}
+.dark .td-r:hover{background:#312e81}
+.td-i{flex:none;width:1.5rem;text-align:center;font-size:1.125rem;color:#4f46e5}
+.dark .td-i,.dark .td-a{color:#a5b4fc}
+.td-t{flex:1;min-width:0}
+.td-t>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-t small{font-size:.75rem;color:#64748b}
+.td-t em{font-size:.8125rem;font-style:normal;color:#64748b}
+.dark .td-t small,.dark .td-t em{color:#94a3b8}
+.td-a{flex:none;color:#4f46e5}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
@@ -24,6 +39,8 @@
     </div>
     <button id="dk" onclick="toggleDark()" class="rounded-lg px-4 py-2 text-sm font-medium border border-slate-300 dark:border-slate-700 cursor-pointer shrink-0" aria-label="切換深淺色"></button>
   </header>
+
+  <section id="td" class="mb-4 rounded-xl border border-indigo-400 bg-white dark:bg-slate-900 p-4 md:p-5"></section>
 
   <main id="grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4"></main>
 
@@ -58,12 +75,31 @@
   <section id="grid2" class="mt-4"></section>
 </div>
 
-<script src="cloud-sync.js?v=20261225zb"></script>
+<script src="cloud-sync.js?v=20261227u"></script>
 <script src="propernoun.js?v=20261226b"></script>
 <script>
 const KEY = 'toeicCoachV2'; // 與 Daily practice 共用，深淺色設定會同步
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+// 「今天」卡片：繼續上次的文章＋今日推薦單字。只讀現有紀錄，不下載題庫，所以一打開就有
+function paintToday() {
+  const e = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (x) { return d; } };
+  const L = get(KEY, {}).last, I = get('dailyLastInfo', {}), n = new Date(), pad = v => String(v).padStart(2, '0');
+  const day = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+  const D = get('toeicDailyPickV1', {}), on = D.date === day && Array.isArray(D.rounds) && D.rounds.length, R = on ? D.rounds[D.rounds.length - 1] : {}, W = [...(R.nw || []), ...(R.rv || [])], ok = new Set(D.done || []);
+  const left = W.filter(w => !ok.has(w)), known = L && I.w == L.w && I.d == L.d;
+  const t = !L ? '開始第一篇文章' : known ? I.t : L.d <= 7 ? 'W' + L.w + ' · D' + L.d : '上次的文章', s = !L ? '從文章總表選一篇' : known ? I.s : '點一下接著讀';
+  const row = (href, icon, a, b, c) => `<a href="${href}" class="td-r"><span class="td-i">${icon}</span><span class="td-t"><small>${a}</small><b>${e(b)}</b><em>${e(c)}</em></span><span class="td-a">→</span></a>`;
+  document.getElementById('td').innerHTML = `<h2 class="font-bold text-base md:text-lg">今天 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">${n.getMonth() + 1} 月 ${n.getDate()} 日 週${'日一二三四五六'[n.getDay()]}</span></h2><div class="td-g">`
+    + row(L ? 'daily.html#last' : 'daily.html', '▶', L ? '繼續上次的文章' : '文章', t, s)
+    + row('practice.html#today', '🎯', '今日推薦單字', !on ? '看今天要練的字' : left.length ? '還有 ' + left.length + ' 個字（共 ' + W.length + ' 個）' : '今天的 ' + W.length + ' 個字都完成了 🎉', !on ? '點一下，自動挑好今天的單字' : (left.length ? left : W).slice(0, 5).join('、') + ((left.length || W.length) > 5 ? '…' : '')) + '</div>';
+}
+paintToday();
+addEventListener('pageshow', e => { if (e.persisted) paintToday(); });
+addEventListener('storage', e => { if (/^toeic|^dailyLast/.test(e.key || '')) paintToday(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) paintToday(); });
 
 // 首頁主要功能：照這裡的順序顯示
 const ITEMS = [

@@ -1,0 +1,245 @@
+/* ux.js — 使用體驗：載入畫面、考題延後載入、點單字先看小卡片、手機文章頁縮成一排、重新整理留在原文章、電腦的「上一頁」、鎖定畫面控制
+   由 daily.html 在 daily.js 之前載入；裡面只在執行時才用到 daily.js／notes.js／quiz.js 的函式。樣式在 style.css 最下面「使用體驗」。 */
+
+/* ===== 1. 載入題庫：顯示進度；先放上次的總表（只供看與預先點選），題庫好了才換成真的 ===== */
+const UX = { ready: false, pend: null, snapT: 0, snapSig: '' };
+async function uxFetchJson(url) { // 讀大檔並回報進度。伺服器有壓縮時拿不到總大小，所以用上一次的大小估計
+  const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+  if (!r.body || !r.body.getReader) return r.json();
+  let total = 0; try { total = +localStorage.getItem('dailyDataLen') || 0; } catch (e) {}
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; uxLoadPct(total ? Math.min(99, Math.round(n / total * 100)) : 0); }
+  try { localStorage.setItem('dailyDataLen', n); } catch (e) {}
+  uxLoadPct(100);
+  return new Response(new Blob(parts)).json();
+}
+function uxLoadPct(p) {
+  const b = document.getElementById('ux-ld'); if (!b) return;
+  b.querySelector('i').style.width = (p || 8) + '%';
+  b.querySelector('span').textContent = p >= 100 ? '整理題庫中…' : '正在載入題庫…' + (p ? ' ' + p + '%' : '（第一次比較久）');
+}
+const uxSnapUrl = 'ux-home-snapshot'; // 上次總表的畫面，只存在這台裝置（Cache Storage，不佔學習紀錄的空間）
+async function uxLoadStart(useSnap) {
+  document.documentElement.classList.toggle('dark', !!S.dark);
+  main.innerHTML = '<div id="ux-ld" role="status"><span>正在載入題庫…</span><div><i></i></div></div>';
+  if (!useSnap || !window.caches) return;
+  try {
+    const r = await (await caches.open('dailyUx')).match(uxSnapUrl), o = r && await r.json();
+    if (!o || UX.ready || !document.getElementById('ux-ld')) return;
+    side.innerHTML = o.side; const d = document.createElement('div'); d.id = 'ux-snap'; d.innerHTML = o.main; main.appendChild(d);
+    if (window.csPlace) csPlace();
+  } catch (e) {}
+}
+function uxSnapSave() { // 總表畫好後，記下來給下次開啟時先顯示
+  if (!window.caches || cur.view !== 'home' || inMaint() || VOLID !== 'daily' || VOLADD !== null) return;
+  clearTimeout(UX.snapT); UX.snapT = setTimeout(async () => {
+    if (cur.view !== 'home' || inMaint() || VOLID !== 'daily' || VOLADD !== null) return;
+    const s = side.cloneNode(true); s.querySelectorAll('.cs-slot').forEach(e => { e.innerHTML = ''; });
+    const body = JSON.stringify({ side: s.innerHTML, main: main.innerHTML }); if (body === UX.snapSig) return; UX.snapSig = body;
+    try { await (await caches.open('dailyUx')).put(uxSnapUrl, new Response(body, { headers: { 'Content-Type': 'application/json' } })); } catch (e) {}
+  }, 1200);
+}
+document.addEventListener('click', e => { // 題庫還沒好就點了：記住要去的文章，好了自動打開；其他按鈕先不動作
+  if (UX.ready) return;
+  const b = e.target.closest && e.target.closest('#main [onclick],#side [onclick]'); if (!b || !document.getElementById('ux-ld')) return;
+  e.preventDefault(); e.stopPropagation();
+  const m = /^(?:openFromMatrix|go)\((\d+),(\d+)\)$/.exec((b.getAttribute('onclick') || '').trim());
+  if (m) UX.pend = [+m[1], +m[2]];
+  dnToast(m ? '題庫載入好就會打開這一篇' : '題庫還在載入，請稍等');
+}, true);
+function uxReady() { // boot 畫完第一個畫面後呼叫
+  UX.ready = true;
+  if (UX.pend && find(UX.pend[0], UX.pend[1])) openFromMatrix(UX.pend[0], UX.pend[1]);
+  UX.pend = null;
+}
+
+/* ===== 2. 考題（quiz_items.json）延後載入：離開總表、進到文章／詳解／維護時才下載 ===== */
+let QZ_READY = false, QZ_P = null;
+function qzEnsure() {
+  if (QZ_P) return QZ_P;
+  const first = !QZ_READY;
+  return QZ_P = (async () => {
+    try { await qzLoadItems(); } catch (e) {}
+    QZ_READY = true; if (!QZ_ITEMS.length) QZ_P = null; // 沒讀到（例如斷網）：下次需要時再試
+    if (first || QZ_ITEMS.length) uxQuizReady();
+  })();
+}
+function uxQuizReady() {
+  if (QZ.st !== 'run' && QZ.st !== 'result') QZ.pool = null;
+  if (cur.view === 'home' || cur.view === 'launch' || cur.view === 'topics' && !inMaint()) { if (cur.view === 'home') { PG_REC = null; const y = scrollY; renderMatrix(); window.scrollTo({ top: y }); } return; }
+  const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+  if (typing || (typeof DN !== 'undefined' && DN.sel) || (window.csBusy && csBusy())) { if (cur.view === 'quiz' && QZ.st !== 'run') render(); return; }
+  const y = scrollY; render(); window.scrollTo({ top: y });
+}
+const uxNeedQuiz = () => inMaint() || !['home', 'launch', 'topics'].includes(cur.view);
+/* 每個字的題數：記在這台裝置，開總表時不必為了算進度而下載整個考題檔。只記不到 PG_QN 題的字 */
+const PG_SAVE = 'dailyPgCntV1'; let PG_OLD = null;
+const pgBaseSig = x => dfHash(idOf(x) + '|' + dnExtraOf(x).length + '|' + pgWords(x).qs.join(','));
+function pgSaved(x) {
+  if (!PG_OLD) { try { PG_OLD = JSON.parse(localStorage.getItem(PG_SAVE) || '{}'); } catch (e) { PG_OLD = {}; } }
+  const o = PG_OLD[idOf(x)]; if (!o || o.s !== pgBaseSig(x)) return null;
+  return new Map(pgWords(x).qs.map(k => [k, k in o.l ? o.l[k] : PG_QN]));
+}
+function pgStore(x, n) {
+  pgSaved(x); const l = {}; pgWords(x).qs.forEach(k => { const c = n.get(k) || 0; if (c < PG_QN) l[k] = c; });
+  PG_OLD[idOf(x)] = { s: pgBaseSig(x), l }; try { localStorage.setItem(PG_SAVE, JSON.stringify(PG_OLD)); } catch (e) {}
+}
+
+/* ===== 3. 點文章裡的單字：先跳小卡片（中文、音標、發音、收藏），要深入再開完整詳解 ===== */
+const WC = { o: null, at: null };
+function wcOpen(ev, o) { // o＝{ i }（核心單字）或 { w }（詳解延伸／入庫的字）
+  const t = ev && ev.target && ev.target.closest ? ev.target.closest('mark') : null;
+  const all = [...document.querySelectorAll('#passage-text mark.hl,#pair-text mark.hl')];
+  const el = t || all.find(m => o.i != null ? +m.dataset.vi === o.i : m.dataset.vx === o.w);
+  WC.o = Object.assign({ w0: cur.w, d0: cur.d }, o); WC.at = el ? el.getBoundingClientRect() : null; wcDraw();
+}
+function wcDraw() {
+  const o = WC.o, x = o && find(o.w0, o.d0); if (!x) return wcClose();
+  const v = o.i != null ? x.vocab[o.i] : null, word = v ? v.word : o.w, e = dnFindExtraAny(x, word) || {}, id = idOf(x);
+  const mk = v ? null : dnMarksOf(id).find(m => dnKey(m.text) === dnKey(word));
+  o.key = v ? `v:${id}:${o.i}` : mk && /^[\w-]+$/.test(String(mk.id)) ? dnSaveKey(mk) : ''; o.word = word;
+  const sv = o.key && S.saved[o.key], pos = (v && v.pos) || e.pos || '', ipa = (v && v.ipa) || e.ipa || '', zh = (v && v.zh) || e.zh || '';
+  let c = document.getElementById('wc'); if (!c) { c = document.createElement('div'); c.id = 'wc'; c.setAttribute('role', 'dialog'); document.body.appendChild(c); }
+  c.setAttribute('aria-label', '單字小卡片');
+  c.innerHTML = `<div class="wc-h"><b>${esc(word)}</b><i>${esc(pos)}</i><button type="button" onclick="wcClose()" aria-label="關閉">✕</button></div>
+    <div class="wc-p"><button type="button" onclick="wcSay()" aria-label="發音">🔊</button><span>${esc(ipa)}</span></div>
+    <p class="wc-z">${zh ? esc(zh) : '這個字還沒有詳解'}</p>${e.en ? `<p class="wc-e">${esc(e.en)}</p>` : ''}
+    <div class="wc-b">${o.key ? `<button type="button" onclick="wcSave()" class="nv nv-2" aria-pressed="${!!sv}">${sv ? '★ 已收藏' : '☆ 收藏'}</button>` : ''}<button type="button" onclick="wcFull()" class="nv nv-1">看完整詳解 →</button></div>`;
+  if (isMobile() || !WC.at) { c.style.left = c.style.top = ''; c.classList.toggle('wc-m', true); return; }
+  c.classList.remove('wc-m'); const r = WC.at, h = c.offsetHeight, w = c.offsetWidth;
+  c.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px';
+  c.style.top = (r.bottom + 8 + h > innerHeight && r.top - h - 8 > 0 ? r.top - h - 8 : Math.min(r.bottom + 8, Math.max(8, innerHeight - h - 8))) + 'px';
+}
+function wcClose() { const c = document.getElementById('wc'); if (c) c.remove(); WC.o = null; }
+function wcSave() { const k = WC.o && WC.o.key; if (!k) return; const y = scrollY; toggleSave(k); window.scrollTo({ top: y }); wcDraw(); }
+function wcFull() { const o = WC.o; wcClose(); if (!o) return; if (o.i != null) dnOpenVocab(o.i); else { const x = find(o.w0, o.d0); if (x) dnOpenExtra(idOf(x), o.w); } }
+function wcSay() { // 發音：文章正在播就先暫停（保留位置，之後可以按「繼續」）
+  const w = WC.o && WC.o.word; if (!w) return;
+  const f = dnAuFiles(w, '', w).wf;
+  if (Sp.mode === 'audio' && Sp.id && f && VW.files && VW.files.has(f)) {
+    if (Sp.st === 'playing' || Sp.st === 'loading') spToggle(Sp.id);
+    try { if (dnAu) dnAu.pause(); } catch (e) {}
+    const done = spkBtn(), a = dnAu = new Audio('audio/daily/words/' + f + (VW.v ? '?v=' + VW.v : '')); a.onended = a.onpause = a.onerror = done; a.play().catch(done); return;
+  }
+  vplay('', w, '', w);
+}
+document.addEventListener('pointerdown', e => { if (WC.o && !e.target.closest('#wc') && !e.target.closest('mark.hl')) wcClose(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && WC.o) { e.preventDefault(); e.stopImmediatePropagation(); wcClose(); } }, true);
+
+/* ===== 4. 手機文章頁：往下捲時上方縮成一排（返回／倒轉／播放／單句），往上捲或回到頂端就全部出現 ===== */
+let uxY = 0;
+function uxMin(on) {
+  const c = document.body.classList; if (c.contains('rd-min') === on) return;
+  const b = document.getElementById('sp-bar'); if (on && !b) return;
+  if (on) { const h = b.offsetHeight; c.add('rd-min'); document.body.style.setProperty('--sp-gap', Math.max(0, h - b.offsetHeight) + 'px'); } // 縮掉的高度補在下方，文章不會跳動
+  else c.remove('rd-min');
+}
+window.addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY), d = y - uxY;
+  if (typeof cur === 'undefined' || cur.view !== 'day' || !isMobile()) { uxY = y; uxMin(false); return; }
+  const card = document.getElementById('sp-bar'), sec = card && card.parentNode, start = sec ? sec.getBoundingClientRect().top + y : 0;
+  if (!sec || y < start - 60) { uxY = y; uxMin(false); return; }
+  if (Math.abs(d) < 10) return; // 小幅晃動不切換
+  uxY = y;
+  if (d > 0) uxMin(true); else if (!spAnim) uxMin(false); // 播放時的自動捲動往回捲：不展開
+}, { passive: true });
+
+/* ===== 5. 重新整理留在原本的文章（只記在這個分頁；重新開網頁仍先看總表） ===== */
+const UX_POS = 'dailyPos';
+function uxPosSave() {
+  if (!UX.ready) return;
+  try {
+    const v = cur.view === 'speak' ? 'day' : cur.view;
+    if (SEC === 'learn' && (v === 'day' || v === 'home' || v === 'topics')) sessionStorage.setItem(UX_POS, JSON.stringify({ v, w: cur.w, d: cur.d, dp: v === 'day' && cur.view !== 'speak' && cur.dp || '', y: Math.round(scrollY), tb: TBACK, vb: VBACK }));
+    else sessionStorage.removeItem(UX_POS);
+  } catch (e) {}
+}
+function uxPosLoad() {
+  const t = (performance.getEntriesByType('navigation')[0] || {}).type; if (t !== 'reload' && t !== 'back_forward') return null;
+  try { const o = JSON.parse(sessionStorage.getItem(UX_POS) || 'null'); return o && ['day', 'home', 'topics'].includes(o.v) ? o : null; } catch (e) { return null; }
+}
+function uxPosApply(o) { // 第一次 render 之前呼叫；回傳要捲到的位置
+  if (o.v === 'day') {
+    if (!find(o.w, o.d)) return 0;
+    TBACK = o.tb || null; VBACK = o.vb || null;
+    cur = Object.assign({ w: o.w, d: o.d, nw: o.w, view: 'day', showTranscript: false }, TXPREF || {}); if (o.dp) cur.dp = o.dp;
+  } else cur.view = o.v;
+  return o.y || 0;
+}
+const uxScrollBack = y => { if (y) [0, 200].forEach(t => setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), t)); };
+window.addEventListener('pagehide', uxPosSave);
+
+/* ===== 6. 電腦：瀏覽器的「上一頁」先關視窗、再回上一層，不會直接離開（手機原本就是這樣） =====
+   只在「不是最外層」時放一筆紀錄（history.state.ux）；用網頁上的按鈕回到最外層時，再把那一筆收掉。 */
+let uxSilent = false;
+const uxPops = () => !!(WC.o || document.getElementById('pr-pop') || BKOPEN || cur.dp && cur.view === 'day');
+function uxNeedBack() {
+  if (isMobile() || !SEC || !UX.ready) return false;
+  if (uxPops()) return true;
+  if (vFrom() && VBACK.page !== '#pr' && (cur.stk || []).length <= 1) return false; // 從 TSL 總表、單字練習、首頁搜尋進來：讓瀏覽器自己回去
+  return SEC === 'learn' ? !['home', 'launch', 'topics'].includes(cur.view) : cur.view !== 'maint';
+}
+function uxGuard() {
+  if (isMobile() || uxSilent || !UX.ready) return;
+  const has = !!(history.state && history.state.ux), need = uxNeedBack();
+  if (need && !has) { try { history.pushState({ ux: 1 }, ''); } catch (e) {} } else if (!need && has) { uxSilent = true; history.back(); }
+}
+function uxPop() { // popstate；回傳 true＝已處理
+  if (WC.o && isMobile()) { wcClose(); push(); return true; }
+  if (isMobile()) return false;
+  if (uxSilent) { uxSilent = false; uxGuard(); return true; }
+  if (history.state && history.state.ux) { uxGuard(); return true; } // 按了「下一頁」
+  if (!uxNeedBack()) return true;
+  if (WC.o) wcClose();
+  else if (document.getElementById('pr-pop')) closePractice();
+  else if (BKOPEN) closeBook();
+  else if (cur.view === 'quiz') dpClose();
+  else if (cur.view === 'day' && !cur.dp && !tFrom() && !vFrom()) { cur.view = 'home'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
+  else up();
+  uxGuard(); return true;
+}
+document.addEventListener('click', () => setTimeout(uxGuard, 0));
+
+/* ===== 7. 連續聽：播完接下一篇；鎖定畫面、耳機按鍵可以控制 ===== */
+function uxNextArt(x, step) { // 同一本裡，下一篇有 mp3 的文章
+  for (let y = neighborOf(x, step); y; y = neighborOf(y, step)) if (dyHas(y)) return y;
+  return null;
+}
+function uxListenTo(y, au) { // 換到另一篇繼續播。沿用同一個播放器：手機鎖定時，新的播放器會被擋
+  if (!y || !au) return false;
+  Sp.au = null; Sp.id = null; Sp.st = 'idle'; Sp.mode = ''; Sp.stopAt = null; au.onended = au.onerror = au.ontimeupdate = au.onplaying = au.onpause = null;
+  const keep = TBACK; cur = Object.assign({ w: y.week, d: y.day, nw: y.week, view: 'day', showTranscript: false }, TXPREF || {}); SEC = 'learn';
+  if (keep) TBACK = Object.assign({}, keep, { w: y.week, d: y.day });
+  S.last = { w: y.week, d: y.day }; save(); uxLastInfo(y); render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  spFollowSet(true); Sp.id = idOf(y); Sp.text = y.passage; Sp.cps = 0; Sp.mode = 'audio'; Sp.st = 'loading';
+  au.src = audioSrc(y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
+}
+function uxEnded(au) { // 整篇播完；回傳 true＝已接下一篇
+  if (!Sp.next || cur.view !== 'day' || cur.dp || WC.o) return false;
+  const x = find(cur.w, cur.d), y = x && idOf(x) === Sp.id && uxNextArt(x, 1);
+  if (!y) { dnToast('這一本已經聽到最後一篇'); return false; }
+  return uxListenTo(y, au);
+}
+function uxMedia() { // 更新鎖定畫面的標題與狀態
+  const ms = navigator.mediaSession; if (!ms) return;
+  try {
+    if (Sp.mode !== 'audio' || !Sp.id || Sp.st === 'idle') { ms.playbackState = 'none'; return; }
+    ms.playbackState = Sp.st === 'paused' ? 'paused' : 'playing'; if (UX.ms === Sp.id) return; UX.ms = Sp.id;
+    const x = DATA.find(d => idOf(d) === Sp.id); if (!x) return;
+    ms.metadata = new MediaMetadata({ title: x.tag || wdLab(x), artist: wdLab(x), album: 'TOEIC Daily Coach' });
+    const tog = want => () => { if (Sp.id && Sp.mode === 'audio' && (Sp.st === 'paused') === want) spToggle(Sp.id); };
+    const jump = s => () => { const a = Sp.au, c = find(cur.w, cur.d); if (a && c) uxListenTo(uxNextArt(c, s), a); };
+    [['play', tog(true)], ['pause', tog(false)], ['seekbackward', () => spSkip(-4)], ['seekforward', () => spSkip(4)], ['previoustrack', jump(-1)], ['nexttrack', jump(1)]].forEach(([k, f]) => { try { ms.setActionHandler(k, f); } catch (e) {} });
+  } catch (e) {}
+}
+
+/* ===== 8. 給首頁「今天」卡片用：上次那一篇的標題（只存在這台裝置） ===== */
+function uxLastInfo(x) { try { localStorage.setItem('dailyLastInfo', JSON.stringify({ w: x.week, d: x.day, t: wdLab(x), s: x.tag || '' })); } catch (e) {} }
+
+/* 每次 render 之後（daily.js 呼叫） */
+function uxAfterRender() {
+  if (WC.o && (cur.view !== 'day' || cur.w != WC.o.w0 || cur.d != WC.o.d0)) wcClose();
+  if (cur.view !== 'day' || scrollY < 60) uxMin(false);
+  if (UX.ready && uxNeedQuiz()) qzEnsure();
+  uxSnapSave(); uxPosSave(); uxGuard();
+}

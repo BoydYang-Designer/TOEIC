@@ -108,6 +108,7 @@
     return [...document.querySelectorAll('textarea,input:not([type]),input[type=text],input[type=url]')].some(e => e.offsetParent !== null && e.value !== e.defaultValue);
   }
   function refreshPage() {
+    if (dlg) { stale = true; return; } // 正在選紀錄或還原：不要重新載入
     if (!inUse()) { location.reload(); return; }
     if (bar) return;
     bar = document.createElement('div');
@@ -160,7 +161,7 @@
     for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (isSync(k)) keys.add(k); }
     Object.keys(meta.dirty).forEach(k => keys.add(k));
 
-    const push = []; let pulled = false;
+    const push = [], asks = []; let pulled = false;
     const pull = (k, v, ts) => { rawSet.call(ls, k, v); meta.base[k] = ts; delete meta.dirty[k]; pulled = true; };
     const keep = (k, ts) => { meta.base[k] = ts; meta.dirty[k] = 1; push.push(k); };   // 用本機版本：先記成待上傳
     keys.forEach(key => {
@@ -174,8 +175,8 @@
       // 兩邊都有不同內容 → 衝突
       const merged = mergeById(local, cv);
       if (merged) { rawSet.call(ls, key, merged); pulled = true; keep(key, c.ts); }
-      else if (confirm('「' + key + '」雲端與本機內容不同。\n\n雲端最後存檔：' + fmtT(c.ts) + '\n本機最後修改：' + fmtT(meta.mod[key]) + '\n\n按「確定」＝使用雲端版本（本機被覆蓋）\n按「取消」＝使用本機版本（雲端被覆蓋）')) pull(key, cv, c.ts);
-      else keep(key, c.ts);
+      else if (picks[key] && picks[key].ts === c.ts) { const p = picks[key].pick; delete picks[key]; if (p === 'cloud') pull(key, cv, c.ts); else keep(key, c.ts); } // 使用者已選好（選之前兩邊都先備份過）
+      else asks.push({ key, ts: c.ts, cloud: cv, local, mod: meta.mod[key], first: base === undefined }); // 還沒選：兩邊都先不動
     });
     saveMeta();
     let latest = 0; keys.forEach(k => { const c = cloud[k]; if (c && c.ts > latest) latest = c.ts; });
@@ -201,13 +202,110 @@
     }, Math.max(0, 8000 - (Date.now() - Number(sessionStorage.getItem('syncReload') || 0))));
     if (errs.length) throw errs[0];
     loadMeta(); meta.last = Date.now(); meta.cloudLast = latest || meta.cloudLast;
-    saveMeta(); setStatus('ok');
+    saveMeta();
+    ASK = asks; if (asks.length) { setStatus('ask'); if (asks.some(a => later[a.key] !== a.ts)) askOpen(); } else setStatus('ok');
+  }
+
+  /* ---- 兩邊紀錄不同 → 讓使用者選「用雲端的」或「用這台的」 ----
+     選之前先把兩邊都存進「自動備份」（IndexedDB，只在這台裝置，不佔 localStorage），選錯可以從「還原備份」救回來。
+     按「稍後再選」就兩邊都不動，雲端按鈕會顯示「要選紀錄」，點一下再打開。 */
+  const picks = {}, later = {}; let ASK = [], dlg = null;
+  const NAMES = { toeicCoachV2: '學習紀錄（文章、入庫單字、收藏、錄音成績）', toeicQuizV1: '綜合測驗紀錄', toeicPracticeV1: '單字練習紀錄', toeicDailyPickV1: '今日推薦單字', toeicSayV1: '口說紀錄', toeicDeepV1: '深入詳解清單', toeicGroupTodoV1: '深入詳解待辦', toeicDailyThV1: '單字達標門檻', toeicDailyModeV1: '測驗題型設定' };
+  const nameOf = k => NAMES[k] || '其他設定（' + k.replace(/[^\w-]/g, '') + '）';
+  function sumOf(key, v) { // 這一份裡有多少紀錄，幫助判斷
+    const o = parse(v), n = x => x && typeof x === 'object' ? Object.keys(x).length : 0; if (!o || typeof o !== 'object') return '';
+    if (key === 'toeicCoachV2') return '做完隨堂測驗 ' + Object.values(o.ans || {}).filter(a => a && a.done).length + ' 篇・入庫 ' + n(o.marks) + '・收藏 ' + n(o.saved) + '・發音紀錄 ' + n(o.pron);
+    return n(o) + ' 筆';
+  }
+  const snapshot = () => { const d = {}; for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (isSync(k)) d[k] = rawGet.call(ls, k); } return d; };
+  const idb = (mode, fn) => new Promise((res, rej) => { // 自動備份：最多留 10 份
+    const q = indexedDB.open('toeicBackup', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('b', { keyPath: 'id', autoIncrement: true });
+    q.onerror = () => rej(q.error);
+    q.onsuccess = () => { const D = q.result, t = D.transaction('b', mode), r = fn(t.objectStore('b')); t.oncomplete = () => { D.close(); res(r && r.result); }; t.onerror = t.onabort = () => { D.close(); rej(t.error); }; };
+  });
+  const autoList = () => idb('readonly', s => s.getAll()).then(L => (L || []).reverse());
+  async function autoSave(items) { // items：[{ why, data }]；沒存成功會丟出錯誤，呼叫端就不繼續覆蓋
+    await idb('readwrite', s => { items.forEach(it => s.add({ at: Date.now(), why: it.why, data: it.data })); });
+    try { const L = await autoList(); await idb('readwrite', s => { L.slice(10).forEach(o => s.delete(o.id)); }); } catch (e) {}
+  }
+  function modal(title, body) { // 共用的對話框；body 是 DOM 節點
+    if (dlg) dlg.remove();
+    dlg = document.createElement('div');
+    dlg.style.cssText = 'position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,42,.55);font:15px/1.6 system-ui,sans-serif';
+    const box = document.createElement('div'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', title);
+    box.style.cssText = 'width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:20px;border-radius:14px;background:#fff;color:#1e293b';
+    const h = el('h2', title, 'margin:0 0 8px;font-size:19px;font-weight:700'); box.append(h, body); dlg.append(box); document.body.append(dlg);
+    ['keydown', 'pointerdown', 'click'].forEach(t => dlg.addEventListener(t, e => e.stopPropagation()));
+    return dlg;
+  }
+  const closeDlg = () => { if (dlg) dlg.remove(); dlg = null; };
+  function el(tag, text, css) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (css) e.style.cssText = css; return e; }
+  const bigBtn = (t, sub, main) => { const b = el('button', null, 'display:block;width:100%;margin-top:10px;padding:12px 14px;border-radius:10px;text-align:left;cursor:pointer;font:inherit;' + (main ? 'border:1px solid #4f46e5;background:#4f46e5;color:#fff' : 'border:1px solid #94a3b8;background:#fff;color:#1e293b')); b.type = 'button'; b.append(el('b', t, 'display:block'), el('span', sub, 'display:block;font-size:13px;opacity:.9')); return b; };
+  const DIM = 'margin:0;font-size:13px;color:#475569';
+  function askOpen() {
+    if (!ASK.length || dlg) return;
+    const list = ASK.slice(), box = el('div'), first = list.some(a => a.first);
+    box.append(el('p', '雲端和這台裝置都有各自的新內容，請選要留哪一份。選之前，兩份都會先自動備份在這台裝置。', 'margin:0 0 10px'));
+    if (first) box.append(el('p', '這台裝置是第一次同步，通常選「用雲端的」。', 'margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fef3c7;color:#78350f'));
+    list.forEach(a => { const d = el('div', null, 'margin-bottom:8px;padding:10px;border-radius:8px;background:#f1f5f9'); d.append(el('b', nameOf(a.key)), el('p', '雲端：' + fmtT(a.ts) + '　' + sumOf(a.key, a.cloud), DIM), el('p', '這台：' + fmtT(a.mod) + '　' + sumOf(a.key, a.local), DIM)); box.append(d); });
+    const C = bigBtn('☁ 用雲端的', '這台裝置改成雲端那一份', first), M = bigBtn('💻 用這台的', '雲端改成這台裝置這一份', false), L = el('button', '稍後再選（兩邊都先不動）', 'display:block;margin:12px auto 0;padding:8px;border:0;background:none;color:#475569;text-decoration:underline;cursor:pointer;font:inherit'), msg = el('p', '', 'margin:10px 0 0;color:#be123c;font-size:13px');
+    L.type = 'button'; box.append(C, M, L, msg);
+    const go = async pick => {
+      C.disabled = M.disabled = L.disabled = true; msg.textContent = '備份中…';
+      try { const cd = {}; list.forEach(a => { cd[a.key] = a.cloud; }); await autoSave([{ why: '選擇前：雲端那一份', data: cd }, { why: '選擇前：這台裝置', data: snapshot() }]); }
+      catch (e) { C.disabled = M.disabled = L.disabled = false; msg.textContent = '自動備份失敗，所以還沒有更動任何紀錄。可以先按「稍後再選」，再用「下載備份」存一份。'; return; }
+      list.forEach(a => { picks[a.key] = { ts: a.ts, pick }; }); closeDlg(); sync();
+    };
+    C.onclick = () => go('cloud'); M.onclick = () => go('local'); L.onclick = () => { list.forEach(a => { later[a.key] = a.ts; }); closeDlg(); };
+    modal('兩邊的學習紀錄不一樣', box);
+  }
+
+  /* ---- 還原備份：從下載的備份檔，或從自動備份 ---- */
+  function readBackup(o) { // 檢查內容，只留下會同步的紀錄；不對就丟出說明
+    if (!o || o.app !== 'toeic-daily-coach' || !isObj(o.data)) throw new Error('這不是 TOEIC Daily Coach 的備份檔。');
+    const d = {}; Object.keys(o.data).forEach(k => { const v = o.data[k]; if (/^toeic\w+$/i.test(k) && typeof v === 'string') d[k] = v; });
+    if (!Object.keys(d).length) throw new Error('備份檔裡沒有學習紀錄。');
+    if ('toeicCoachV2' in d && !isObj(parse(d.toeicCoachV2))) throw new Error('備份檔內容不完整，沒有還原。');
+    return d;
+  }
+  function applyBackup(d) { // 全部寫成功才算；中途失敗就還原成原本的樣子
+    const old = {}, ks = Object.keys(d).filter(k => rawGet.call(ls, k) !== d[k]);
+    try { ks.forEach(k => { old[k] = rawGet.call(ls, k); rawSet.call(ls, k, d[k]); }); }
+    catch (e) { Object.keys(old).forEach(k => { try { if (old[k] === null) rawRemove.call(ls, k); else rawSet.call(ls, k, old[k]); } catch (e2) {} }); throw new Error('瀏覽器空間不足，沒有還原，原本的紀錄沒有變。'); }
+    loadMeta(); ks.forEach(k => { meta.dirty[k] = 1; meta.mod[k] = Date.now(); }); saveMeta(); return ks.length;
+  }
+  async function restoreOpen() {
+    const box = el('div'), msg = el('p', '', 'margin:10px 0 0;color:#be123c;font-size:13px');
+    const confirmRestore = (d, label) => {
+      const b = el('div'), now = snapshot(), err = el('p', '', 'margin:10px 0 0;color:#be123c;font-size:13px');
+      b.append(el('p', '要還原的備份：' + label, 'margin:0 0 10px'));
+      ['toeicCoachV2', 'toeicQuizV1'].filter(k => k in d).forEach(k => { const c = el('div', null, 'margin-bottom:8px;padding:10px;border-radius:8px;background:#f1f5f9'); c.append(el('b', nameOf(k)), el('p', '備份：' + sumOf(k, d[k]), DIM), el('p', '現在：' + (now[k] == null ? '沒有紀錄' : sumOf(k, now[k])), DIM)); b.append(c); });
+      b.append(el('p', '還原後，這台裝置的紀錄會換成備份的內容' + (user && !paused() ? '，並上傳到雲端' : '') + '。現在的紀錄會先自動備份。', 'margin:0'));
+      const Y = bigBtn('還原這份備份', '完成後會重新載入網頁', true), N = bigBtn('取消', '不更動任何紀錄', false); b.append(Y, N, err);
+      N.onclick = closeDlg;
+      Y.onclick = async () => {
+        Y.disabled = N.disabled = true;
+        try { await autoSave([{ why: '還原前：這台裝置', data: snapshot() }]); } catch (e) { err.textContent = '現在的紀錄備份失敗，所以沒有還原。'; Y.disabled = N.disabled = false; return; }
+        try { applyBackup(d); } catch (e) { err.textContent = e.message; Y.disabled = N.disabled = false; return; }
+        location.reload();
+      };
+      modal('確認還原', b);
+    };
+    const f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.style.display = 'none';
+    f.onchange = async () => { const F = f.files[0]; f.value = ''; if (!F) return; try { let o; try { o = JSON.parse(await F.text()); } catch (e) { throw new Error('這個檔案讀不出來，請選「下載備份」存下來的 .json 檔。'); } confirmRestore(readBackup(o), fmtT(Date.parse(o.at)) + '（備份檔）'); } catch (e) { msg.textContent = e.message; } };
+    const P = bigBtn('選擇備份檔', '用「下載備份」存下來的 toeic-backup-….json', true); P.onclick = () => f.click(); box.append(P, f, msg);
+    let L = []; try { L = await autoList(); } catch (e) {}
+    box.append(el('h3', '自動備份（只在這台裝置，最多 10 份）', 'margin:16px 0 0;font-size:15px;font-weight:700'));
+    if (!L.length) box.append(el('p', '目前沒有。選「用雲端的／用這台的」或還原備份之前，會自動存一份。', DIM));
+    L.forEach(o => { const b = bigBtn(fmtT(o.at), o.why, false); b.onclick = () => { try { confirmRestore(readBackup({ app: 'toeic-daily-coach', data: o.data }), fmtT(o.at) + '（' + o.why + '）'); } catch (e) { msg.textContent = e.message; } }; box.append(b); });
+    const X = el('button', '關閉', 'display:block;margin:12px auto 0;padding:8px 16px;border:0;background:none;color:#475569;text-decoration:underline;cursor:pointer;font:inherit'); X.type = 'button'; X.onclick = closeDlg; box.append(X);
+    modal('還原備份', box);
   }
 
   /* ---- 下載備份：把這台裝置上所有會同步的紀錄存成一個 JSON 檔 ---- */
   function backup() {
-    const data = {}; for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (isSync(k)) data[k] = rawGet.call(ls, k); }
-    const d = new Date(), p = n => String(n).padStart(2, '0'), a = document.createElement('a');
+    const data = snapshot(), d = new Date(), p = n => String(n).padStart(2, '0'), a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'toeic-daily-coach', v: 1, at: d.toISOString(), data }, null, 1)], { type: 'application/json' }));
     a.download = 'toeic-backup-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -235,7 +333,7 @@
   }
   function setStatus(s, msg) {
     status = s; if (!btn) return;
-    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 已同步', err: '☁ ⚠ 同步失敗', off: '☁ 離線' + (pending() ? '，待上傳' : ''), pause: '☁ ⏸ 已暫停' + (pending() ? '（待上傳 ' + pending() + '）' : ''), nocfg: '☁ 尚未設定' }[s];
+    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 已同步', err: '☁ ⚠ 同步失敗', ask: '☁ ⚠ 要選紀錄', off: '☁ 離線' + (pending() ? '，待上傳' : ''), pause: '☁ ⏸ 已暫停' + (pending() ? '（待上傳 ' + pending() + '）' : ''), nocfg: '☁ 尚未設定' }[s];
     btn.title = msg || (user ? user.email + '\n上次同步：' + fmtT(meta.last) : '');
     if (panel) {
       panel.querySelector('#cs-pause').textContent = paused() ? '▶ 恢復同步' : '⏸ 暫停同步';
@@ -248,12 +346,13 @@
     btn = document.createElement('button'); btn.type = 'button';
     btn.style.cssText = FLOAT_CSS;
     panel = document.createElement('div');
-    panel.style.cssText = 'position:fixed;right:12px;bottom:56px;z-index:99999;display:none;padding:12px;border-radius:12px;background:#fff;color:#1e293b;font:13px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.35)';
+    panel.style.cssText = 'position:fixed;right:12px;bottom:56px;z-index:99999;display:none;max-width:min(320px,calc(100vw - 24px));line-height:2.6;padding:12px;border-radius:12px;background:#fff;color:#1e293b;font:13px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.35)';
     panel.innerHTML = '<div id="cs-who" style="margin-bottom:4px;word-break:break-all"></div>' +
       '<div id="cs-time" style="margin-bottom:8px;font-size:12px;color:#64748b;line-height:1.5"></div>' +
       '<button type="button" id="cs-now" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">立即同步</button>' +
       '<button type="button" id="cs-pause" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button>' +
       '<button type="button" id="cs-bak" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">下載備份</button>' +
+      '<button type="button" id="cs-res" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">還原備份</button>' +
       '<button type="button" id="cs-out" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#be123c">登出</button>';
     document.body.append(panel, btn);
     place();
@@ -262,11 +361,13 @@
       if (status === 'nocfg') { alert('請先在 cloud-sync.js 填入 Firebase 設定。'); return; }
       if (!db) { boot(); return; }
       if (!user) { signIn(); return; }
+      if (status === 'ask' && ASK.length) { askOpen(); return; }
       placePanel(); panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
     };
     panel.querySelector('#cs-now').onclick = () => { panel.style.display = 'none'; sync(); };
     panel.querySelector('#cs-pause').onclick = () => { panel.style.display = 'none'; setPaused(!paused()); };
     panel.querySelector('#cs-bak').onclick = () => { panel.style.display = 'none'; backup(); };
+    panel.querySelector('#cs-res').onclick = () => { panel.style.display = 'none'; restoreOpen(); };
     panel.querySelector('#cs-out').onclick = () => { panel.style.display = 'none'; firebase.auth().signOut(); };
     setStatus(FIREBASE_CONFIG.apiKey ? 'out' : 'nocfg');
   }

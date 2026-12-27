@@ -1050,6 +1050,7 @@ function qzEntry(x) { // 文章頁便利貼按鈕（daily.js dayBtnsHtml）；on
 function qzRender() {
   if (!QZ.x || idOf(QZ.x) !== idOf(find(cur.w, cur.d) || QZ.x)) { const x = find(cur.w, cur.d); if (x) { QZ.x = x; QZ.a = idOf(x); QZ.st = 'setup'; QZ.pool = null; if (typeof qaReset === 'function') qaReset(); } }
   if (!QZ.x) { qzMain().innerHTML = '<p class="text-sm text-slate-500">找不到這一篇。</p>'; return; }
+  if (!QZ_READY && QZ.st !== 'run' && QZ.st !== 'result') { qzMain().innerHTML = '<p class="text-sm text-slate-500 p-4">⏳ 考題載入中，馬上就好…</p>'; qzEnsure(); return; } // 考題延後下載（ux.js）
   if (QZ.st === 'info') return qzInfo();
   if (QZ.st === 'rec') return qzRecView();
   if (QZ.st === 'cat') return qzCatRender();
@@ -2049,6 +2050,7 @@ function wqPick(x, wk, weak) { // 重新建題（題目物件每回都用新的�
 }
 
 function wqRun(x, wk, t, weak) {
+  if (!QZ_READY) { const o = WQ.only, v = cur.view; dnToast('考題載入中，好了就開始'); qzEnsure().then(() => { if (cur.view !== v || !QZ_READY) return; WQ.only = o; try { wqRun(x, wk, t, weak); } finally { WQ.only = null; } }); return; }
   const qs = wqPick(x, wk, weak); if (!qs.length) { dnToast(wqEmptyMsg(x, wk, weak)); return false; }
   qzStopAudio();
   QZ.demo = false; QZ.cat = null; QZ.catHome = null;

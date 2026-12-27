@@ -559,3 +559,54 @@ html.pop body>div{max-width:none;padding:0 .25rem 1rem}
 .dnv-5>.dnv-b{order:2}
 .dnv-5>.dnv-1~.dnv-w{order:3}
 }
+
+/* ===== 使用體驗（ux.js）===== */
+/* 載入題庫 */
+#ux-ld{margin-bottom:1rem;font-size:.8125rem;color:#475569}
+#ux-ld>div{height:.375rem;margin-top:.375rem;border-radius:999px;background:#e2e8f0;overflow:hidden}
+#ux-ld i{display:block;height:100%;width:8%;border-radius:999px;background:#4f46e5;transition:width .2s}
+.dark #ux-ld{color:#cbd5e1}
+.dark #ux-ld>div{background:#1e293b}
+/* 單字小卡片：電腦在單字旁邊，手機在畫面下方 */
+#wc{position:fixed;z-index:43;width:20rem;max-width:calc(100vw - 1rem);padding:.875rem 1rem;border:1px solid #cbd5e1;border-radius:.75rem;background:#fff;color:#1e293b;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+#wc.wc-m{left:.5rem;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));width:auto;max-height:60vh;overflow-y:auto}
+.dark #wc{border-color:#475569;background:#0f172a;color:#e2e8f0}
+.wc-h{display:flex;align-items:baseline;gap:.5rem}
+.wc-h>b{font-size:1.25rem;overflow-wrap:anywhere}
+.wc-h>i{font-size:.8125rem;color:#64748b}
+.wc-h>button{align-self:flex-start;margin:-.375rem -.5rem 0 auto;width:2.5rem;height:2.5rem;flex:none;color:#64748b;cursor:pointer}
+.wc-p{display:flex;align-items:center;gap:.625rem;font-size:.875rem;color:#64748b}
+.wc-p>button{width:2.5rem;height:2.5rem;flex:none;border-radius:999px;background:#eef2ff;cursor:pointer}
+.dark .wc-p>button{background:#1e1b4b}
+.wc-z{margin-top:.625rem;font-size:1rem;font-weight:600}
+.wc-e{margin-top:.25rem;font-size:.875rem;color:#64748b}
+.dark .wc-h>i,.dark .wc-p,.dark .wc-e{color:#94a3b8}
+.wc-b{display:flex;gap:.5rem;margin-top:.875rem}
+.wc-b>.nv{flex:1;height:2.75rem}
+/* 手機文章頁：往下捲時縮成一排 */
+.sp-bk{display:none}
+@media (max-width:767px){
+#side,.day-hd{transition:transform .18s}
+body.rd-min{--side-h:0px!important;--day-h:0px!important}
+body.rd-min #side,body.rd-min .day-hd{transform:translateY(-110%);pointer-events:none}
+body.rd-min #sp-bar{flex-wrap:nowrap;gap:.5rem;padding:.375rem;margin-bottom:calc(1rem + var(--sp-gap,0px))}
+body.rd-min #sp-bar>*{display:none}
+body.rd-min #sp-bar>.sp-bk{display:inline-flex;flex:none;width:2.75rem;height:2.5rem;padding:0;font-size:1.125rem}
+body.rd-min #sp-bar>#sp-ctl{display:block;flex:1;width:auto}
+body.rd-min #sp-ctl>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
+body.rd-min #sp-ctl>div>div{display:none}
+body.rd-min #sp-ctl>div>button{flex-direction:row;height:2.5rem;gap:.375rem}
+body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
+/* 手機總表：書本一排左右滑；一週七天排成一排 */
+.vol-bar{flex-wrap:nowrap;overflow-x:auto;margin-left:-.75rem;margin-right:-.75rem;padding:0 .75rem .125rem;scrollbar-width:none}
+.vol-bar::-webkit-scrollbar{display:none}
+.vol-bar>button{flex:none}
+.mx-wk{width:100%;table-layout:fixed}
+.mx-wk th,.mx-wk td{min-width:0!important;padding-left:1px!important;padding-right:1px!important}
+.mx-wk tr>th:first-child{width:2.375rem}
+.mx-wk thead th>span+span{display:none}
+.mx-wk td>button{padding:0 .125rem!important}
+.mx-progress td>button>span>span:first-child{display:none}
+.mx-progress td>button>span.flex{padding:.3125rem .125rem}
+.mx-progress td>button>span.block{font-size:.625rem}
+}

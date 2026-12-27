@@ -73,8 +73,8 @@ const vsc=v=>{const n=v.name+' '+v.voiceURI;let s=0;if(/premium|enhanced|增強|
 const isTZ=v=>!!v&&/\b(Tom|Zoe)\b/i.test(v.name);
 const bestVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vsc(b)-vsc(a));return vs.find(v=>/^en[-_]US$/i.test(v.lang)&&/\bZoe\b/i.test(v.name))||vs[0]||null}catch(e){return null}};
 const setVoice=u=>{const v=bestVoice();u.lang=v?v.lang:'en-US';if(v)u.voice=v};
-const Sp = { hlIdx:-2, au:null, mode:'', id:null, text:'', st:'idle', offset:0, pos:0, gotB:false, t0:0, cps:0, tok:0, rate:0.9, speed:1, stopAt:null, one:true, jumpIdx:-1, endIdx:null };
-try { Sp.one = localStorage.getItem('dailyone') !== '0'; } catch(e) {} // 點句子後播完該句就暫停（預設開）
+const Sp = { hlIdx:-2, au:null, mode:'', id:null, text:'', st:'idle', offset:0, pos:0, gotB:false, t0:0, cps:0, tok:0, rate:0.9, speed:1, stopAt:null, one:true, next:false, jumpIdx:-1, endIdx:null };
+try { Sp.one = localStorage.getItem('dailyone') !== '0'; Sp.next = !Sp.one && localStorage.getItem('dailynext') === '1'; } catch(e) {} // 點句子後播完該句就暫停（預設開）
 const SP_SPEEDS = [0.75, 1, 1.25];
 try { const v = parseFloat(localStorage.getItem('dailyspeed')); if (SP_SPEEDS.includes(v)) Sp.speed = v; } catch(e) {}
 Sp.rate = Math.max(0.5, Math.min(2, 0.9 * Sp.speed)); // 語音合成：1× ＝ 原本的 0.9
@@ -133,6 +133,20 @@ function spAudioFail(au) { // 找不到／無法播放 mp3 → 自動改用瀏�
   try { TTS_LOG.push({ t: new Date().toLocaleTimeString(), why: 'mp3 讀不到', text: Sp.id + '（整篇）' }); } catch (e) {}
   if (typeof dnToast === 'function') dnToast('🤖 mp3 讀不到，改用機器發音');
 }
+function spWire(au, x) { // 播放器的事件（第一次播放、連續聽換下一篇共用）
+  const id = idOf(x); Sp.au = au;
+  au.ontimeupdate = () => { if (Sp.au === au) spHl(id, au.currentTime); };
+  au.onended = () => { if (Sp.au !== au || uxEnded(au)) return; Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); };
+  au.onerror = () => spAudioFail(au);
+  au.onplaying = () => { if (Sp.au === au && Sp.st === 'loading') { Sp.st = 'playing'; spUI(); } };
+  au.onpause = () => { if (Sp.au === au && Sp.st === 'playing' && !au.ended) { Sp.st = 'paused'; spUI(); } }; // 被系統暫停（來電、拔耳機）：按鈕跟著變
+}
+function spPlay(au) {
+  au.play().catch(e => {
+    if (e.name === 'NotAllowedError') { if (Sp.au === au) { Sp.st = 'paused'; spUI(); if (typeof dnToast === 'function') dnToast('瀏覽器擋住自動播放，請再按一次 ▶'); } }
+    else if (e.name !== 'AbortError') spAudioFail(au);
+  });
+}
 function spToggle(id, startAt, stopAt, quiet) {
   spQuiet = !!quiet; Sp.endIdx = null; // 播放／暫停／繼續；startAt = 從指定秒數開始（點句子時使用）
   spFollowSet(true);
@@ -143,14 +157,7 @@ function spToggle(id, startAt, stopAt, quiet) {
     try { au.defaultPlaybackRate = Sp.speed; au.playbackRate = Sp.speed; au.preservesPitch = true; au.webkitPreservesPitch = true; } catch(e) {}
     Sp.au = au; Sp.mode = 'audio'; Sp.st = 'loading'; // 先顯示「載入中」，真的出聲（playing 事件）才切成播放中
     if (startAt) { const go = () => { try { au.currentTime = startAt; } catch (e) {} }; au.addEventListener('loadedmetadata', go, { once: true }); }
-    au.ontimeupdate = () => { if (Sp.au === au) spHl(id, au.currentTime); };
-    au.onended = () => { if (Sp.au === au) { Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); } };
-    au.onerror = () => spAudioFail(au);
-    au.onplaying = () => { if (Sp.au === au && Sp.st === 'loading') { Sp.st = 'playing'; spUI(); } };
-    au.play().catch(e => {
-      if (e.name === 'NotAllowedError') { if (Sp.au === au) { Sp.st = 'paused'; spUI(); if (typeof dnToast === 'function') dnToast('瀏覽器擋住自動播放，請再按一次 ▶'); } }
-      else if (e.name !== 'AbortError') spAudioFail(au);
-    });
+    spWire(au, x); spPlay(au);
     spUI(); return;
   }
   if (Sp.mode === 'audio') {
@@ -227,7 +234,7 @@ function spHtml(id) {
   return `<div class="grid grid-cols-[1fr_1.2fr_1fr_1.45fr] gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
         <button id="sp-back" onclick="spBack()" ${!mine ? 'disabled' : ''} title="倒轉 4 秒（鍵盤 ←）" aria-label="倒轉 4 秒（鍵盤 ←）" class="${soft}">${ic('⏪')}<span>4 秒</span></button>
         <button id="sp-play" onclick="spToggle('${id}')" title="${mine ? tip : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing ? '⏸' : '▶')}<span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
-        <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成連續播放）' : '目前：點句子後連續播放（點一下改成播完該句就暫停）'}" class="${line}">${ic(Sp.one ? '🔂' : '🔁')}<span>${Sp.one ? '單句' : '連播'}</span></button>
+        <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成整篇連播）' : Sp.next ? '目前：播完自動接下一篇（點一下改成單句）' : '目前：整篇連續播放（點一下改成播完接下一篇）'}" class="${line}">${ic(Sp.one ? '🔂' : Sp.next ? '⏭' : '🔁')}<span>${Sp.one ? '單句' : Sp.next ? '連續聽' : '連播'}</span></button>
         <div class="flex flex-col gap-1 min-w-0 h-14">
           <select id="sp-speed" onchange="this.blur(); spSetSpeed(this.value)" aria-label="語速" title="語速" class="block min-w-0 w-full min-h-0 flex-1 basis-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-center cursor-pointer" style="text-align-last:center">${SP_SPEEDS.map(v => `<option value="${v}"${v === Sp.speed ? ' selected' : ''}>${v}×</option>`).join('')}</select>
           ${font ? `<div class="flex flex-1 basis-0 min-h-0 gap-1 [&>*]:flex-1 [&>*]:min-w-0 [&>*]:h-full [&>span]:!w-full [&>span]:!gap-0.5 [&_[data-rdlbl]]:!w-auto [&_[data-rdlbl]]:!px-0 [&_[data-rdlbl]]:shrink-0 [&_[data-rdlbl]]:!text-[0.625rem] [&_button]:!flex-1 [&_button]:!h-full [&_button]:!min-h-0 [&_button]:!min-w-0 [&_button]:!px-0 [&_button]:!py-0">${font}</div>` : ''}
@@ -385,7 +392,12 @@ function spSeek(id, i) {
     spUI();
   } else spToggle(id, t, end);
 }
-function spOneSet() { Sp.one = !Sp.one; if (!Sp.one) Sp.stopAt = null; try { localStorage.setItem('dailyone', Sp.one ? '1' : '0'); } catch(e) {} spUI(); if (typeof dnToast === 'function') dnToast(Sp.one ? '點句子：播完該句就暫停' : '點句子：從該句連續播放'); }
+function spOneSet() { // 單句 → 連播（播完這一篇）→ 連續聽（播完接下一篇）→ 單句
+  if (Sp.one) { Sp.one = false; Sp.next = false; } else if (!Sp.next) Sp.next = true; else { Sp.one = true; Sp.next = false; }
+  if (!Sp.one) Sp.stopAt = null;
+  try { localStorage.setItem('dailyone', Sp.one ? '1' : '0'); localStorage.setItem('dailynext', Sp.next ? '1' : '0'); } catch(e) {}
+  spUI(); if (typeof dnToast === 'function') dnToast(Sp.one ? '點句子：播完該句就暫停' : Sp.next ? '連續聽：播完自動接下一篇' : '點句子：從該句連續播放');
+}
 // 單句模式的「句尾暫停」：每 20ms 檢查一次（timeupdate 約 250ms 一次，太粗會多念到下一句）
 setInterval(() => {
   const a = Sp.au;
@@ -413,8 +425,8 @@ function spRender(el) { // 語速選單開著時（例如單句播完自動暫�
   const t = document.createElement('div'); t.innerHTML = html;
   ['sp-back', 'sp-play', 'sp-one'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
 }
-function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) spStop(); });
+function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); uxMedia(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && !(Sp.next && Sp.mode === 'audio' && (Sp.st === 'playing' || Sp.st === 'loading'))) spStop(); }); // 連續聽：鎖定畫面、切到別的 App 也繼續播
 window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch(e) {} });
 /* 鍵盤（閱讀頁、正在播放／暫停中才生效）：空白鍵＝暫停／繼續，← 倒轉 4 秒，→ 快轉 4 秒，↑ 這句播完＝重播這句、沒播完＝上一句，↓ 下一句。
    沒在播放時不攔截，空白鍵照常捲動頁面；輸入框、發音練習視窗開著、按住 Ctrl／Alt／Shift 時也不處理。 */
@@ -467,7 +479,7 @@ function weekDone(w) { return THEMES.slice(0, CORE_DAYS).filter((t, i) => { cons
 
 
 /* 手機首頁：D1–D7 垂直（左，含主題標題）× W 週次水平（可左右捲動）；點交叉格直接進入內文 */
-window.addEventListener('popstate', () => { if (document.getElementById('ws-pop')) { wsClose(); return; } if (isMobile()) up(); }); // 手機搜尋開著時，返回＝先關搜尋
+window.addEventListener('popstate', () => { if (document.getElementById('ws-pop')) { wsClose(); return; } if (uxPop()) return; if (isMobile()) up(); }); // 手機搜尋開著時，返回＝先關搜尋
 if (window.matchMedia) { const mq = matchMedia('(min-width: 768px)'), f = () => { wsClose(); renderSide(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f); } // 轉橫向／拉寬視窗：搜尋框換位置
 window.addEventListener('resize', () => { if (isMobile() !== render.m) render(); });
 function setNavWeek(w) {
@@ -629,12 +641,13 @@ const PG_CNT = new Map(); let PG_TODO = new Set(), PG_TM = 0, PG_REC = null;
 const pgCntSig = x => idOf(x) + '|' + dnExtraOf(x).length + '|' + pgWords(x).qs.join(',') + '|' + QZ_ITEMS.length;
 function pgCount(x) {
   const c = PG_CNT.get(idOf(x)); if (c && c.sig === pgCntSig(x)) return c.n;
+  if (!QZ_READY) { const o = pgSaved(x); if (!o) qzEnsure(); return o; } // 考題還沒下載：用上次算好的題數；沒算過才下載
   PG_TODO.add(x); if (!PG_TM) PG_TM = setTimeout(pgCountRun, 300); return null;
 }
 function pgCountRun() {
   PG_TM = 0; const x = [...PG_TODO][0]; if (!x) return; PG_TODO.delete(x);
   const n = new Map(); try { qzBuild(x).forEach(q => { if (q.w) n.set(q.w, (n.get(q.w) || 0) + 1); }); } catch (e) {}
-  PG_CNT.set(idOf(x), { sig: pgCntSig(x), n });
+  PG_CNT.set(idOf(x), { sig: pgCntSig(x), n }); pgStore(x, n);
   if (PG_TODO.size) { PG_TM = setTimeout(pgCountRun, 30); return; }
   if (cur.view === 'home' && VOLADD === null) { PG_REC = null; const y = window.scrollY, t = main.querySelector('.overflow-x-auto'), l = t ? t.scrollLeft : 0; renderMatrix(); const t2 = main.querySelector('.overflow-x-auto'); if (t2) t2.scrollLeft = l; window.scrollTo({ top: y }); }
 }
@@ -699,7 +712,7 @@ const MX = {
       <span class="block font-semibold">${wdLab(last)} ${thName(last)}</span>
       <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
     },
-    legend: () => '🎧 文章語音　🔤 單字語音（核心單字＋詳解延伸）　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容，左右滑動可查看更多天。'
+    legend: () => '🎧 文章語音　🔤 單字語音（核心單字＋詳解延伸）　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容。<span class="md:hidden">手機上每格三條由上到下＝🎧、🔤、📝。</span>'
   },
   media: {
     label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
@@ -770,7 +783,7 @@ function volSave() {
 function volKey(e) { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter') volSave(); else if (e.key === 'Escape') volCancel(); } // 中文選字時的 Enter 不算送出
 function volBar() {
   const now = volNow().id, off = 'bg-slate-100 dark:bg-slate-800';
-  return `<div class="flex flex-wrap gap-2 mb-3">${volList().map(b => `<button onclick="volSet('${b.id}')" ${b.id === now ? 'aria-current="true" ' : ''}class="${btn} ${b.id === now ? 'bg-indigo-600 text-white' : off}">📘 ${esc(b.name)}</button>`).join('')}<button onclick="volAdd()" aria-label="新增一本" title="新增一本" class="${btn} border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋</button></div>`
+  return `<div class="flex flex-wrap gap-2 mb-3 vol-bar relative">${volList().map(b => `<button onclick="volSet('${b.id}')" ${b.id === now ? 'aria-current="true" ' : ''}class="${btn} ${b.id === now ? 'bg-indigo-600 text-white' : off}">📘 ${esc(b.name)}</button>`).join('')}<button onclick="volAdd()" aria-label="新增一本" title="新增一本" class="${btn} border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋</button></div>`
     + (VOLADD === null ? '' : `<div class="${card} p-4 mb-4"><label for="vol-name" class="block text-xs text-slate-500 mb-1">新的一本叫什麼名字？</label><div class="flex flex-wrap items-center gap-2"><input id="vol-name" type="text" maxlength="30" autocomplete="off" value="${esc(VOLADD)}" oninput="VOLADD=this.value" onkeydown="volKey(event)" class="flex-1 min-w-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"><button onclick="volSave()" class="${btn} bg-indigo-600 text-white">新增</button><button onclick="volCancel()" class="${btn} border border-slate-300 dark:border-slate-700">取消</button></div></div>`);
 }
 /* 專案收合：記在這台裝置（localStorage dailyProjFold＝收合中的週次），預設展開 */
@@ -790,7 +803,44 @@ function volProjects(id) { // 專案本：一個專案一張卡，每篇一列�
       + `<button onclick="openGen(${w},${nd})" class="w-full text-left rounded-lg px-3 py-2 text-sm cursor-pointer border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋ 新增篇章 ${genLab(w, nd)}</button></div></section>`;
   }).join('') + (M ? '<p class="text-xs text-slate-400 mb-5">♪＝mp3，⏱＝timing。點文章看細節。</p>' : `<p class="text-xs text-slate-400 mb-5">🎧 文章語音　🔤 單字語音　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整列變綠＝三項都完成。</p>`);
 }
+/* 書本列（手機可以左右滑）：重畫總表後捲動位置會歸零，所以要補回來。剛回到總表 → 選中的本放在中間；同一本重畫 → 留在原位；換了一本 → 選中框滑過去，書本列同時滑到中間 */
+let VBAR_ID = null, VBAR_GO = null; // VBAR_GO＝滑動中的資料 { x 目的位置 }
 function renderMatrix() {
+  const o = main.querySelector('.vol-bar'), x = o ? o.scrollLeft : 0;
+  mxDraw();
+  const b = main.querySelector('.vol-bar'), on = b && b.querySelector('[aria-current]'), id = volNow().id; if (!on) return;
+  const from = VBAR_ID, go = VBAR_GO, to = Math.max(0, Math.min(b.scrollWidth - b.clientWidth, on.offsetLeft - (b.clientWidth - on.offsetWidth) / 2));
+  VBAR_ID = id; VBAR_GO = null;
+  if (o && id === from) { b.scrollLeft = go ? go.x : x; return; }
+  const old = o && b.querySelector(`[onclick="volSet('${from}')"]`);
+  if (!old) { b.scrollLeft = to; return; } // 使用者指定要看到滑動，所以不看 Windows「動畫效果」的設定
+  b.scrollLeft = x; volSlide(b, old, on, x, to);
+}
+function volSlide(b, old, on, x0, x1) { // 上面蓋一層「全部都是選中樣子」的書本列，只露出選中框的範圍，再把範圍從舊的本移到新的本
+  const W = b.scrollWidth, H = b.clientHeight, me = VBAR_GO = { x: x1 }, MS = 520, lay = document.createElement('div');
+  lay.setAttribute('aria-hidden', 'true'); lay.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none`;
+  b.querySelectorAll('[onclick^="volSet"]').forEach(e => {
+    const c = document.createElement('button'); c.tabIndex = -1; c.className = on.className; c.textContent = e.textContent;
+    c.style.cssText = `position:absolute;box-sizing:border-box;white-space:nowrap;margin:0;border-radius:0;left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px`; lay.appendChild(c);
+  });
+  const bg = document.createElement('div'); bg.className = 'bg-indigo-600'; bg.style.cssText = 'position:absolute;inset:0'; lay.prepend(bg); // 兩本中間的空隙也要有底色
+  const box = e => [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight], A = box(old), B = box(on), rad = getComputedStyle(on).borderTopLeftRadius, cls = on.className;
+  let hold = false; const stop = () => { hold = true; }; // 滑到一半用手指去滑：書本列聽手指的
+  ['touchstart', 'pointerdown', 'wheel'].forEach(t => b.addEventListener(t, stop, { passive: true, once: true }));
+  const draw = k => {
+    const [l, t, w, h] = A.map((v, i) => v + (B[i] - v) * k);
+    lay.style.clipPath = `inset(${t}px ${W - l - w}px ${H - t - h}px ${l}px round ${rad})`; if (!hold) b.scrollLeft = x0 + (x1 - x0) * k;
+  };
+  on.style.transition = 'none'; on.className = old.className; draw(0); b.appendChild(lay);
+  let t0 = 0; const step = t => {
+    if (!b.isConnected) return;
+    t0 = t0 || t; const p = Math.min(1, (t - t0) / MS); draw(p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2);
+    if (p < 1) return requestAnimationFrame(step);
+    on.className = cls; lay.remove(); if (VBAR_GO === me) VBAR_GO = null;
+  };
+  requestAnimationFrame(step);
+}
+function mxDraw() {
   const bar = volBar(), vol = volNow(), M = inMaint();
   if (vol.id !== 'daily') {
     main.innerHTML = bar + (M ? `<header class="mb-3"><h2 class="text-xl md:text-2xl font-bold">${MX.media.head()}</h2></header>${MX.media.top()}` : '') + (volProjects(vol.id) || `<div class="${card} p-6 md:p-12 mb-4 text-center text-slate-500"><h3 class="text-lg font-bold mb-2">${esc(vol.name)}</h3><p class="text-sm">這一本還沒有文章。</p></div>`)
@@ -802,7 +852,7 @@ function renderMatrix() {
   const bd = 'border-b border-slate-100 dark:border-slate-800', edge = 'border-slate-200 dark:border-slate-800';
   let h = bar + (C.head ? `<header class="mb-3"><h2 class="text-xl md:text-2xl font-bold">${C.head()}</h2></header>` : '');
   h += `<div class="flex gap-1 mb-3">${modes.map(m => `<button onclick="mxSet('${m}')" class="${btn} !py-1.5 text-xs ${m === mode ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${MX[m].label}</button>`).join('')}</div>` + (C.top ? C.top() : '');
-  h += `<div class="${card} overflow-hidden mb-2"><div class="overflow-x-auto"><table class="border-separate border-spacing-0 text-center"><thead><tr><th class="sticky left-0 z-10 w-14 min-w-[3.5rem] bg-white dark:bg-slate-900 border-b border-r ${edge}"></th>${THEMES.slice(0, NC).map((t, i) => `<th title="${esc(t)}" class="min-w-[5.5rem] px-1 py-2 border-b ${edge}"><span class="block text-sm font-bold">D${i + 1}</span><span class="block text-[0.625rem] font-normal text-slate-500 truncate max-w-[5.5rem]">${t}</span></th>`).join('')}</tr></thead><tbody>`;
+  h += `<div class="${card} overflow-hidden mb-2"><div class="overflow-x-auto"><table class="border-separate border-spacing-0 text-center${mode === 'media' ? '' : ' mx-wk mx-' + mode}"><thead><tr><th class="sticky left-0 z-10 w-14 min-w-[3.5rem] bg-white dark:bg-slate-900 border-b border-r ${edge}"></th>${THEMES.slice(0, NC).map((t, i) => `<th title="${esc(t)}" class="min-w-[5.5rem] px-1 py-2 border-b ${edge}"><span class="block text-sm font-bold">D${i + 1}</span><span class="block text-[0.625rem] font-normal text-slate-500 truncate max-w-[5.5rem]">${t}</span></th>`).join('')}</tr></thead><tbody>`;
   for (let w = 1; w <= NW; w++) {
     h += `<tr><th class="sticky left-0 z-10 px-2 py-2 bg-white dark:bg-slate-900 border-r border-b ${edge} text-sm font-bold text-indigo-600 dark:text-indigo-400">W${w}${C.rowSub ? `<span class="block text-[0.6875rem] font-normal text-slate-500">${C.rowSub(w, ctx)}</span>` : ''}</th>`;
     for (let d = 1; d <= NC; d++) {
@@ -1848,6 +1898,7 @@ function renderDay() {
   <section class="${card} p-4 md:p-6 mb-5 md:mb-6">
     ${isListening ? '<p class="mb-2 text-xs text-indigo-600 dark:text-indigo-400">建議先聽聲音作答</p>' : ''}
     <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <button onclick="backHome()" class="nv nv-2 sp-bk" aria-label="返回">←</button>
       <button onclick="dnToggleMk()" aria-pressed="${!!cur.mk}" aria-label="${cur.mk ? '標註模式中' : '標註模式'}" title="${x.type}｜${cur.mk ? '標註中：點一下回到播放模式' : '點一下進入標註模式（選字不再播放音檔，並標示核心單字）'}" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-base cursor-pointer transition ${cur.mk ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">✏️</button>
       <div class="inline-flex flex-1 md:flex-none rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700" role="group" aria-label="文稿顯示">${[['en', '英文'], ['zh', '中文'], ['pair', '對照']].map(([m, lb]) => `<button onclick="setTextMode('${m}')" aria-pressed="${txMode === m}" class="flex-1 md:flex-none h-9 md:h-8 px-3 text-xs font-semibold transition cursor-pointer ${txMode === m ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700'}">${lb}</button>`).join('')}</div>
       <div id="sp-ctl" data-id="${id}" class="w-full md:w-auto md:flex-1 min-w-0 md:min-w-[18rem]">${spHtml(id)}</div>
@@ -2167,12 +2218,12 @@ function passageChunker(x) { // 英文文字 → HTML（逃逸＋依「標示單
 function hlOpenX(ev, w) { // 本篇新增（詳解延伸／入庫）的字詞：點一下開它的詳解
   const sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
   if (ev) ev.stopPropagation();
-  const x = find(cur.w, cur.d); if (x && typeof dnOpenExtra === 'function') dnOpenExtra(idOf(x), w);
+  const x = find(cur.w, cur.d); if (x && typeof dnOpenExtra === 'function') wcOpen(ev, { w });
 }
 function hlOpen(ev, i) { // 文章裡標示的核心單字：點一下開詳解（播放／標註模式都可以；有選取文字時不開，才不會干擾選字入庫）
   const sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
   if (ev) ev.stopPropagation(); // 不要同時觸發「點句子播放」（標註模式由 notes.js 的委派處理，點標示字同樣開詳解）
-  if (typeof dnOpenVocab === 'function') dnOpenVocab(i);
+  if (typeof dnOpenVocab === 'function') wcOpen(ev, { i }); // 先看小卡片（ux.js），卡片裡再開完整詳解
 }
 function passageHtml(x) { // 英文文稿：核心單字標示 + 依 timing 切成可點擊、可高亮的句子
   const chunk = passageChunker(x), tm = x.timing, p = x.passage;
@@ -2537,6 +2588,7 @@ function render() {
   dnSyncBar();
   ldSave();
   if (BKOPEN) renderBook();
+  uxAfterRender();
 }
 
 /* 上一篇／下一篇：依 週→天 排序（跨週、含 D8 專案文章）；從總表進來時，保留「← 回…」連結 */
@@ -2596,7 +2648,7 @@ function goNext(w, d) {
 }
 function go(w, d) {
   TBACK = TKEEP; TKEEP = null; SEC = 'learn'; cur = Object.assign({ w, d, nw: w, view: 'day', showTranscript: false }, TXPREF || {});
-  S.last = { w, d }; save();
+  S.last = { w, d }; save(); if (find(w, d)) uxLastInfo(find(w, d));
   push(); render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2828,20 +2880,20 @@ function ldRestore(o) { // 先把那一篇開成內文頁（返回鍵才會回�
 }
 async function boot() {
   try {
-    const res = await fetch('daily.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    setItems(itemsOf(await res.json()));
-    await auLoad();
-    try { if (typeof vtLoad === 'function') await vtLoad(); } catch (e) {} // vocab_tags.json：側欄「未分類」數要先讀到它
-    try { if (typeof qzLoadItems === 'function') await qzLoadItems(); } catch (e) {} // quiz_items.json（AI 補寫的綜合測驗題；沒有也沒關係）
-    await trLoad(); // trash-index.json（沒有就當作 Trash 是空的，不會報錯）
+    const pos0 = uxPosLoad();
+    uxLoadStart(!location.hash && VOLID === 'daily' && !localStorage.getItem(LD_KEY) && !(pos0 && pos0.v !== 'home')); // 載入進度＋上次的總表
+    const side3 = [auLoad(), Promise.resolve(typeof vtLoad === 'function' ? vtLoad() : 0).catch(() => {}), trLoad()]; // 音檔索引、vocab_tags.json（側欄「未分類」數）、trash-index.json：和題庫同時下載
+    setItems(itemsOf(await uxFetchJson('daily.json')));
+    await Promise.all(side3); // quiz_items.json（考題）不在這裡讀：進到文章或維護才下載（ux.js 的 qzEnsure）
   } catch (e) { return bootFail(e); }
   try {
     try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
+    if (location.hash === '#last') { const l = S.last && find(S.last.w, S.last.d); history.replaceState(history.state, '', location.pathname + location.search); if (l) UX.pend = [l.week, l.day]; } // 首頁「繼續上次的文章」
     const ld = /^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
     if (/^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
-    render(); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
+    const pos = !ld && !UX.pend && !location.hash ? uxPosLoad() : null, posY = pos ? uxPosApply(pos) : 0; // 重新整理：回到原本的文章與位置
+    render(); uxReady(); uxAfterRender(); uxScrollBack(posY); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
     if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }

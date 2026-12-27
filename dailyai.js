@@ -13,6 +13,7 @@ const DAI_ART = '@article'; // 特殊項目：只含目前這一篇的 JSON（�
 const DAI_FILES = [
   [DAI_ART, '只有「目前這一篇」的資料（含 _spec 規格），檔名會是這篇的編號，例如 w1d1.json。改這篇的詳解、翻譯、題目時給這個就夠，比整份 daily.json 小很多。'],
   ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁；文章頁「📄 本篇文章／🔗 詳解延伸」的入庫分類在 dyLibItems）。改頁面流程或資料結構時給。很大。'],
+  ['ux.js', '使用體驗：載入進度、考題延後載入（qzEnsure）、單字小卡片、手機縮成一排、重新整理留在原文章、電腦上一頁、連續聽。'],
   ['notes.js', '回報、入庫、選字面板（圈選後跳出的入庫列 dnBar）、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
   ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps_文章對時.py 一致）。'],
   ['audio.js', '音檔載入與 auCopy 複製（audio/index.json）。'],

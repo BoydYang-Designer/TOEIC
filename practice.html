@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字練習 · TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261225200506">
-<link rel="stylesheet" href="style.css?v=20261226u">
+<link rel="stylesheet" href="style.css?v=20261227u">
 <script src="projects.js?v=20261226n"></script>
 <script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
 const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
@@ -13,7 +13,7 @@ const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)docum
 <script src="propernoun.js?v=20261226b"></script>
 <script src="timing.js"></script>
 <script src="speechmatch.js"></script>
-<script src="cloud-sync.js?v=20261225zb"></script>
+<script src="cloud-sync.js?v=20261227u"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-2xl mx-auto p-3 md:p-8 pb-16">
@@ -147,7 +147,7 @@ function cloze(x){const fm=[x.w,...x.forms].sort((a,b)=>b.length-a.length),out=[
 const UK='practiceUiV1';let UI=null,uiOn=false;
 function uiSave(){if(!uiOn)return;try{sessionStorage.setItem(UK,JSON.stringify({tab,src,art,mode,ord,cnt,st,sort,tg,cx,q:(document.getElementById('wsq')||{}).value||'',y:Math.round(window.scrollY),R:R?{q:R.q.map(x=>x.k),i:R.i,ok:R.ok,bad:R.bad.map(x=>x.k),dp:R.dp||null}:null}))}catch(e){}}
 function uiLoad(){try{UI=JSON.parse(sessionStorage.getItem(UK)||'null')}catch(e){UI=null}if(!UI)return;
-  if(['today','table','quiz'].includes(UI.tab))tab=UI.tab;if(SRC.some(v=>v[0]===UI.src))src=UI.src;if(UI.art)art=UI.art;if(MODES.some(v=>v[0]===UI.mode))mode=UI.mode;
+  if(['today','table','quiz'].includes(UI.tab)&&location.hash!=='#today')tab=UI.tab;if(SRC.some(v=>v[0]===UI.src))src=UI.src;if(UI.art)art=UI.art;if(MODES.some(v=>v[0]===UI.mode))mode=UI.mode;
   if(ORD[UI.ord])ord=UI.ord;if(UI.cnt!=null)cnt=+UI.cnt;if(STF[UI.st])st=UI.st;if(SORT[UI.sort])sort=UI.sort;if(UI.tg)tg=UI.tg;if(UI.cx)cx=UI.cx;
   if(UI.R&&Array.isArray(UI.R.q)){const m=new Map(POOL.map(x=>[x.k,x])),q=UI.R.q.map(k=>m.get(k)).filter(Boolean);
     if(q.length===UI.R.q.length){R={q,i:Math.min(+UI.R.i||0,q.length),ok:+UI.R.ok||0,bad:(UI.R.bad||[]).map(k=>m.get(k)).filter(Boolean),dp:(UI.R.dp&&Array.isArray(UI.R.dp.plan)&&UI.R.dp.plan.length===q.length)?UI.R.dp:undefined};shown=false;done=false}}}

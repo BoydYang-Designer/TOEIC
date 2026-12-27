@@ -242,7 +242,7 @@ function dnGapSec() {
    每個字：複製出題提示詞（只新增）／複製更新提示詞（增量更新）＝quiz.js 的 qzWordBankPrompt，不用進詳解頁；
    也能按週／整篇／整個字母分批複製（quiz.js 的 qzBatchPrompt：一批一份提示詞、AI 回一個檔案），畫面顯示共幾批、複製到第幾批。 */
 DN.qb = DN.qb || { mode: 'art', open: {}, let: '', cache: null, sig: '' };
-const dnQbOk = () => typeof qzCovPoints === 'function' && typeof qzWordBankPrompt === 'function' && typeof qzKey === 'function' && typeof QZ_ITEMS !== 'undefined';
+const dnQbOk = () => typeof qzCovPoints === 'function' && typeof qzWordBankPrompt === 'function' && typeof qzKey === 'function' && typeof QZ_ITEMS !== 'undefined' && QZ_READY; // QZ_READY：考題檔已下載（ux.js）
 function dnQbList(force) {
   if (!dnQbOk()) return [];
   const arts = dnArts(), nEx = arts.reduce((n, a) => n + dnExtraOf(a).length, 0), sig = QZ_ITEMS.length + ':' + arts.length + ':' + nEx;
@@ -339,6 +339,7 @@ function dnQbLet(L) { DN.qb.let = DN.qb.let === L ? '' : L; render(); }
 function dnQbMode(m) { DN.qb.mode = m; render(); }
 function dnQbRefresh() { dnQbList(true); render(); dnToast('已重新計算'); }
 function dnQbSec() {
+  if (!QZ_READY) return `<section class="${card} p-4 mb-4"><p class="text-sm text-slate-500">⏳ 考題載入中…</p></section>`;
   if (!dnQbOk()) return `<section class="${card} p-4 mb-4"><p class="text-sm text-amber-600 dark:text-amber-400">讀不到 quiz.js 的出題功能（qzCovPoints／qzWordBankPrompt），無法列出 AI 考題。</p></section>`;
   const ws = dnQbList(), hd = n => `<h3 class="font-bold text-sm">🎯 AI 考題維護 <span class="text-xs font-normal text-slate-400">${n} 字</span></h3>`;
   if (!ws.length) return `<section class="${card} p-4 mb-4">${hd(0)}<p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">✔ 所有有詳解的字，考點都已有 AI 題涵蓋。</p><div class="mt-3"><button onclick="dnQbRefresh()" class="${btn} ${dnLine} !py-1 !px-2.5 text-xs">重新計算</button></div></section>`;

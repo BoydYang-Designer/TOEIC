@@ -1,3 +1,17 @@
 {
-    "liveServer.settings.port": 5502
+    "liveServer.settings.port": 5502,
+    "liveServer.settings.ignoreFiles": [
+        ".vscode/**",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.ts",
+        "node_modules/**",
+        "venv/**",
+        ".venv/**",
+        "audio/**",
+        "audio-backup/**",
+        "orphan_pool/**",
+        "_trash/**",
+        "backup/**"
+    ]
 }
