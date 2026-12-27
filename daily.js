@@ -19,7 +19,7 @@ const SUBTOPICS = {"D1": ["郵件與備忘錄", "公告與公司規定", "設備
 /* 題庫資料由 daily.json 載入（生成規則見 daily.json 的 _spec，題目在 items） */
 let DATA = [], LIB = null; // LIB＝「TSL 字庫」虛擬項目（library:true、week 0）：裝沒有文章的 TSL 字的通用詳解。不放進 DATA，所以週次表、統計、mp3／timing 都看不到它
 const isLib = x => !!(x && x.library);
-function setItems(items) { LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x)); projSet(DATA); }
+function setItems(items) { LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x)); projSet(DATA); try { scPurge(); } catch (e) { console.error(e); } }
 const itemsOf = j => Array.isArray(j) ? j : (j && j.items) || []; // daily.json 可為陣列，或 { _spec, items }
 
 /* 狀態管理 */
@@ -686,7 +686,7 @@ function pgOf(x) {
   const word = { n: ws.length, ok: wok, avg: ws.length ? Math.round(ws.reduce((t, o) => t + o.pct, 0) / ws.length) : 0, done: ws.length > 0 && wok >= Math.ceil(ws.length * PG_WORDS), on: ws.some(o => o.own > 0 || o.pct >= PG_WORD) }; // 練過單字本身才算開始（例句、搭配詞會和別篇共用紀錄，只有那些不算）
   /* bar＝進度條長度 0–100：滿格就是達標（不是滿分） */
   const bar = (g, v) => { g.bar = g.done ? 100 : g.on ? Math.max(8, Math.min(95, Math.round(v * 100))) : 0; };
-  bar(voice, Math.max(sn ? (scOn(x) ? scOkN(x, true) : sok) / sn : 0, voice.whole / 100));
+  bar(voice, Math.max(sn ? sok / sn : 0, voice.whole / 100));
   bar(quiz, quiz.pct / PG_QUIZ);
   bar(word, ws.length ? ws.reduce((t, o) => t + Math.min(1, o.pct / PG_WORD), 0) / ws.length : 0);
   return { voice, quiz, word, st: voice.done && quiz.done && word.done ? 'done' : voice.on || quiz.on || word.on ? 'doing' : 'new' };

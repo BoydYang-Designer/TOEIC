@@ -3,7 +3,7 @@
    切點：標點 → 連接詞 → 明顯停頓 → 介系詞（只有句子很長才用），不切斷本篇的單字／片語；找不到好切點就保留到 20 字左右。
    套用範圍：全部的本，只要那篇有對時。某一本不想切，把本的 id 加進 SC_OFF。沒有開關，一律用短句（2026-12-27 使用者決定）。
    跟讀紀錄：沒被切的句子沿用原本的紀錄；切出來的小段另外記在 S.spk[文章].c（鍵＝小段在文稿裡的起點），錄音檔的鍵是 c＋起點。
-   原本的 s／wk／tr／sv 完全不動。
+   長句以前整句的成績會刪掉（scPurge），其他紀錄和錄音不動。
    載入順序：timing.js → speak.js → sentcut.js → daily.js（都是執行時才互相呼叫）。 */
 const SC_OFF = new Set([]), SC_MAX = 16;
 const scCan = x => !!(x && !(x.book && SC_OFF.has(x.book.id)) && tmOk(x));
@@ -102,14 +102,28 @@ const tmFirst = (x, i) => (scOn(x) ? scData(x).first[i] : i), tmLast = (x, i) =>
 /* ---- 給跟讀（speak.js）用 ---- */
 const skList = x => (scOn(x) ? scData(x).list : skBuild(x));
 const skSlot = (s, i) => (s && s.sk) || { k: i };
-function skGet(id, s, i, f, old) { // 讀 s（分數）／wk（沒念好）／tr（剪裁）。小段沒練過就是沒有分數，不顯示以前整句的成績（使用者決定）；old＝true 才把整句的成績算進來，只給完成狀態和進度條用，免得倒退
-  const r = (S.spk || {})[id] || {}, o = skSlot(s, i), q = o.c ? r.c || {} : r, v = (q[f] || {})[o.k];
-  if (!o.c || f === 'tr' || !old) return v;
-  const own = (r.c && r.c.s || {})[o.k] || 0, wk = (r.wk || {})[o.p];
-  if (f === 's') return Math.max(own, wk ? 0 : (r.s || {})[o.p] || 0) || undefined;
-  return v || (own >= SK_PASS ? undefined : wk);
+function skGet(id, s, i, f) { // 讀 s（分數）／wk（沒念好）／tr（剪裁）。小段沒練過就是沒有分數
+  const r = (S.spk || {})[id] || {}, o = skSlot(s, i), q = o.c ? r.c || {} : r;
+  return (q[f] || {})[o.k];
+}
+/* 已切成小段的長句，刪掉以前「整句」的成績（2026-12-27 使用者決定：再練新句就好）。每次載入都做一次，因為別台裝置或雲端可能還有舊的。
+   只刪這些長句的 s／wk；沒切的句子、整篇成績、tr（剪裁微調，測驗播整句還會用）、sv（錄音）和錄音檔都不動。
+   這裡只改記憶體、不主動存檔，等下次正常存檔才一起寫入：一載入就存會讓每台裝置都變成「有新修改」，雲端同步會跳出衝突。
+   刪之前先備份到 localStorage dailyOldSent（只在這台、不同步；格式 { 文章id: { s, wk } }）；備份存不進去就不刪。 */
+function scPurge() {
+  const cut = [], bk = (() => { try { return JSON.parse(localStorage.getItem('dailyOldSent') || '{}') || {}; } catch (e) { return {}; } })();
+  DATA.forEach(x => {
+    const id = idOf(x), r = (S.spk || {})[id]; if (!r || !scOn(x)) return;
+    new Set(scData(x).list.filter(s => s.sk.c).map(s => s.sk.p)).forEach(p => ['s', 'wk'].forEach(f => {
+      if (!r[f] || r[f][p] === undefined) return;
+      const b = bk[id] = bk[id] || {}; (b[f] = b[f] || {})[p] = r[f][p]; cut.push([r[f], p]);
+    }));
+  });
+  if (!cut.length) return 0;
+  try { localStorage.setItem('dailyOldSent', JSON.stringify(bk)); } catch (e) { return 0; }
+  cut.forEach(([o, p]) => delete o[p]); return cut.length;
 }
 function skMap(rc, s, i, f) { // 要寫入的那一份 → [物件, 鍵]
   const o = skSlot(s, i), q = o.c ? (rc.c = rc.c || { s: {} }) : rc; return [q[f] = q[f] || {}, o.k];
 }
-const scOkN = (x, old) => { const id = idOf(x); return scData(x).list.filter((s, i) => (skGet(id, s, i, 's', old) || 0) >= SK_PASS && !skGet(id, s, i, 'wk', old)).length; }; // 達標幾段
+const scOkN = x => { const id = idOf(x); return scData(x).list.filter((s, i) => (skGet(id, s, i, 's') || 0) >= SK_PASS && !skGet(id, s, i, 'wk')).length; }; // 達標幾段
