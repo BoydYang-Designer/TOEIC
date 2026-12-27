@@ -782,8 +782,10 @@ function dnSelForm(s) {
 }
 function dnWfUse(t) { const s = DN.sel; if (!s || !s.fk) return; DN.wfPick = { k: s.fk, t }; s.text = t; s.opts = null; dnBar(); }
 const dnWfRowBtn = m => { // 入庫彙整的待補項目是變化形：可以改成原形
-  if (m.form || m.type !== 'word' || m.src === 'detail' || dnMerged(m) || typeof wfBases !== 'function') return '';
-  const B = wfBases(m.text); return B ? `<div class="flex flex-wrap gap-1.5 mt-1">${B.list.map(b => `<button onclick="dnWfConv(this.dataset.t,this.dataset.id)" data-t="${esc(b)}" data-id="${esc(m.id)}" class="${dnSm}">改成原形 ${esc(b)}${dnExtraSrc(dnArt(m.qid) || {}, b) ? '（已有詳解）' : ''}</button>`).join('')}</div>` : '';
+  if (m.form || m.type === 'sentence' || m.src === 'detail' || dnMerged(m) || typeof wfBases !== 'function') return '';
+  let B = wfBases(m.text);
+  if (m.type === 'phrase') { const [w, ...r] = String(m.text).trim().split(/\s+/), p = r.length ? wfBases(w) : null, L = p ? p.list.map(t => [t, ...r].join(' ')).filter(t => dnExtraSrc(dnArt(m.qid) || {}, t)) : []; B = L.length ? { list: L } : null; } // 片語看第一個字（taking up → take up）；原形片語已有詳解才給按鈕
+  return B ? `<div class="flex flex-wrap gap-1.5 mt-1">${B.list.map(b => `<button onclick="dnWfConv(this.dataset.t,this.dataset.id)" data-t="${esc(b)}" data-id="${esc(m.id)}" class="${dnSm}">改成原形 ${esc(b)}${dnExtraSrc(dnArt(m.qid) || {}, b) ? '（已有詳解）' : ''}</button>`).join('')}</div>` : '';
 };
 function dnWfConv(t, id) { // 舊的入庫（strayed）改成原形（stray）：同一筆紀錄，只換 text，原本的拼法記在 form
   const s = DN.sel, mid = id || (s && s.conv && s.conv.id), m = mid && dnMarks().find(q => q.id === mid); if (!m) return;

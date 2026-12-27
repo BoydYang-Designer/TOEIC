@@ -43895,6 +43895,22 @@
       "review": false
     },
     {
+      "word": "prod",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "AE",
+        "AF"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "用東西輕戳，或催促人行動",
+      "review": false
+    },
+    {
       "word": "produce",
       "topic": "BO",
       "ctx": [
@@ -44537,6 +44553,23 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "提案、會議與合約修改",
+      "review": false
+    },
+    {
+      "word": "proprietor",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "FL",
+        "BW"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "商店、旅館、公司的業主",
       "review": false
     },
     {
@@ -47455,6 +47488,23 @@
       "reg": "literary",
       "cefr": null,
       "why": "態度上讓步心軟，也可指風雨減弱，偏文雅",
+      "review": false
+    },
+    {
+      "word": "relentless",
+      "topic": "PB",
+      "ctx": [
+        "work",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "SC",
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "形容堅持不懈的態度或不停的壓力",
       "review": false
     },
     {
@@ -51750,6 +51800,21 @@
       "review": false
     },
     {
+      "word": "shear",
+      "topic": "AF",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "AE",
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "畜牧剪羊毛，也指零件受力斷裂",
+      "review": false
+    },
+    {
       "word": "sheep",
       "topic": "GP",
       "ctx": [
@@ -51793,6 +51858,22 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "貨架、家具與商品保存",
+      "review": false
+    },
+    {
+      "word": "shepherd",
+      "topic": "AF",
+      "ctx": [
+        "conv",
+        "exam"
+      ],
+      "cross": [
+        "AE",
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "照顧羊群的人，也指帶領一群人",
       "review": false
     },
     {
@@ -52118,6 +52199,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "照片題、鏟雪與園藝",
+      "review": false
+    },
+    {
+      "word": "show off",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "informal"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "informal",
+      "cefr": "B1+",
+      "why": "炫耀自己，也指得意地展示東西",
       "review": false
     },
     {
