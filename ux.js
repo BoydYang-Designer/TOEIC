@@ -48,7 +48,7 @@ document.addEventListener('click', e => { // 題庫還沒好就點了：記住�
   dnToast(m ? '題庫載入好就會打開這一篇' : '題庫還在載入，請稍等');
 }, true);
 function uxReady() { // boot 畫完第一個畫面後呼叫
-  UX.ready = true;
+  UX.ready = true; uxPlayTrim();
   if (UX.pend && find(UX.pend[0], UX.pend[1])) openFromMatrix(UX.pend[0], UX.pend[1]);
   UX.pend = null;
 }
@@ -213,7 +213,8 @@ function uxListenTo(y, au) { // 換到另一篇繼續播。沿用同一個播放
   if (keep) TBACK = Object.assign({}, keep, { w: y.week, d: y.day });
   S.last = { w: y.week, d: y.day }; save(); uxLastInfo(y); render(); window.scrollTo({ top: 0, behavior: 'instant' });
   spFollowSet(true); Sp.id = idOf(y); Sp.text = y.passage; Sp.cps = 0; Sp.mode = 'audio'; Sp.st = 'loading';
-  au.src = audioSrc(y); uxPlayFrom(au, y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
+  uxPlayDel(idOf(y)); // 接下一篇（播下一篇、連續聽、鎖定畫面的上／下一首）：一律從第一句開始
+  au.src = audioSrc(y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
 }
 function uxEnded(au) { // 整篇播完；回傳 true＝已接下一篇
   if (!Sp.next || cur.view !== 'day' || cur.dp || WC.o) return false;
@@ -238,10 +239,15 @@ function uxMedia() { // 更新鎖定畫面的標題與狀態
 function uxLastInfo(x) { try { localStorage.setItem('dailyLastInfo', JSON.stringify({ w: x.week, d: x.day, t: wdLab(x), s: x.tag || '' })); } catch (e) {} }
 
 /* ===== 9. 每篇 mp3 記住聽到哪、從頭播、播完出現「播下一篇」 =====
-   位置只存在這台裝置（不跨裝置同步）：dailyListen＝{ 文章id: 秒數 }。常用句播放（spQuiet）不算 */
+   位置只存在這台裝置（不跨裝置同步）：dailyListen＝{ 文章id: 秒數 }，只記最近在聽的那一篇：
+   只是打開別篇不算，別篇開始播（滿 3 秒）才換成那篇，之前那篇就不記了。常用句播放（spQuiet）不算 */
 const UX_LS = 'dailyListen'; let uxLsT = 0;
 function uxPlayMap() { try { const o = JSON.parse(localStorage.getItem(UX_LS) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
-function uxPlayPut(id, t) { const o = uxPlayMap(); if (t) o[id] = Math.round(t * 10) / 10; else if (id in o) delete o[id]; else return; try { localStorage.setItem(UX_LS, JSON.stringify(o)); } catch (e) {} }
+function uxPlayPut(id, t) { let o = uxPlayMap(); if (t) o = { [id]: Math.round(t * 10) / 10 }; else if (id in o) delete o[id]; else return; try { localStorage.setItem(UX_LS, JSON.stringify(o)); } catch (e) {} }
+function uxPlayTrim() { // 舊版每篇都記：只留最近打開的那一篇
+  const o = uxPlayMap(), ks = Object.keys(o); if (ks.length < 2) return;
+  const x = S.last && find(S.last.w, S.last.d), k = x && idOf(x) in o ? idOf(x) : ks[ks.length - 1]; uxPlayPut(k, +o[k] || 0); if (uxPlayAt(k) === 0) try { localStorage.removeItem(UX_LS); } catch (e) {}
+}
 const uxPlayAt = id => +uxPlayMap()[id] || 0;
 const uxPlayDel = id => uxPlayPut(id, 0);
 const uxClock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
