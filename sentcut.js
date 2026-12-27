@@ -102,9 +102,9 @@ const tmFirst = (x, i) => (scOn(x) ? scData(x).first[i] : i), tmLast = (x, i) =>
 /* ---- 給跟讀（speak.js）用 ---- */
 const skList = x => (scOn(x) ? scData(x).list : skBuild(x));
 const skSlot = (s, i) => (s && s.sk) || { k: i };
-function skGet(id, s, i, f) { // 讀 s（分數）／wk（沒念好）／tr（剪裁）。小段還沒練過時，看原本那一整句的成績
+function skGet(id, s, i, f, old) { // 讀 s（分數）／wk（沒念好）／tr（剪裁）。小段沒練過就是沒有分數，不顯示以前整句的成績（使用者決定）；old＝true 才把整句的成績算進來，只給完成狀態和進度條用，免得倒退
   const r = (S.spk || {})[id] || {}, o = skSlot(s, i), q = o.c ? r.c || {} : r, v = (q[f] || {})[o.k];
-  if (!o.c || f === 'tr') return v;
+  if (!o.c || f === 'tr' || !old) return v;
   const own = (r.c && r.c.s || {})[o.k] || 0, wk = (r.wk || {})[o.p];
   if (f === 's') return Math.max(own, wk ? 0 : (r.s || {})[o.p] || 0) || undefined;
   return v || (own >= SK_PASS ? undefined : wk);
@@ -112,4 +112,4 @@ function skGet(id, s, i, f) { // 讀 s（分數）／wk（沒念好）／tr（�
 function skMap(rc, s, i, f) { // 要寫入的那一份 → [物件, 鍵]
   const o = skSlot(s, i), q = o.c ? (rc.c = rc.c || { s: {} }) : rc; return [q[f] = q[f] || {}, o.k];
 }
-const scOkN = x => { const id = idOf(x); return scData(x).list.filter((s, i) => (skGet(id, s, i, 's') || 0) >= SK_PASS && !skGet(id, s, i, 'wk')).length; }; // 達標幾段
+const scOkN = (x, old) => { const id = idOf(x); return scData(x).list.filter((s, i) => (skGet(id, s, i, 's', old) || 0) >= SK_PASS && !skGet(id, s, i, 'wk', old)).length; }; // 達標幾段

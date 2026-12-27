@@ -60,7 +60,7 @@ const SK_PASS = 80; // 達標分數：整篇最佳 ≥80，或每個句子最佳
 function skDone(x) {
   const r = (S.spk || {})[idOf(x)]; if (!r) return false;
   if ((r.w || 0) >= SK_PASS) return true;
-  if (scCan(x) && scOkN(x) >= scData(x).list.length) return true; // 長句分段（sentcut.js）：每一段都達標也算完成；原本整句的完成狀態照舊有效
+  if (scCan(x) && scOkN(x, true) >= scData(x).list.length) return true; // 長句分段（sentcut.js）：每一段都達標也算完成；原本整句的完成狀態照舊有效
   const n = skBuild(x).length;
   const wk = r.wk || {};
   return n > 0 && Object.keys(r.s || {}).filter(k => r.s[k] >= SK_PASS && !wk[k]).length >= n;

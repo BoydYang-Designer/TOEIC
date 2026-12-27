@@ -686,7 +686,7 @@ function pgOf(x) {
   const word = { n: ws.length, ok: wok, avg: ws.length ? Math.round(ws.reduce((t, o) => t + o.pct, 0) / ws.length) : 0, done: ws.length > 0 && wok >= Math.ceil(ws.length * PG_WORDS), on: ws.some(o => o.own > 0 || o.pct >= PG_WORD) }; // 練過單字本身才算開始（例句、搭配詞會和別篇共用紀錄，只有那些不算）
   /* bar＝進度條長度 0–100：滿格就是達標（不是滿分） */
   const bar = (g, v) => { g.bar = g.done ? 100 : g.on ? Math.max(8, Math.min(95, Math.round(v * 100))) : 0; };
-  bar(voice, Math.max(sn ? sok / sn : 0, voice.whole / 100));
+  bar(voice, Math.max(sn ? (scOn(x) ? scOkN(x, true) : sok) / sn : 0, voice.whole / 100));
   bar(quiz, quiz.pct / PG_QUIZ);
   bar(word, ws.length ? ws.reduce((t, o) => t + Math.min(1, o.pct / PG_WORD), 0) / ws.length : 0);
   return { voice, quiz, word, st: voice.done && quiz.done && word.done ? 'done' : voice.on || quiz.on || word.on ? 'doing' : 'new' };
