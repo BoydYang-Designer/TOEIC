@@ -18,6 +18,7 @@ const DAI_FILES = [
   ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps_文章對時.py 一致）。'],
   ['audio.js', '音檔載入與 auCopy 複製（audio/index.json）。'],
   ['speak.js', '語音練習（一句一句）。'],
+  ['sentcut.js', '長句分段：播放和跟讀時把超過 16 個字的句子切成小段（切點規則、套用哪幾本、開關、小段的跟讀紀錄）。'],
   ['speechmatch.js', '語音辨識結果與目標句的比對（依檔名推測，用途請自行確認）。'],
   ['pron.js', '🎙 發音練習視窗、分數與播放次數、快捷鍵。'],
   ['newwords.js', '🆕 新單字與補充詳解流程。'],

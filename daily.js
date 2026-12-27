@@ -170,7 +170,7 @@ function spToggle(id, startAt, stopAt, quiet) {
 }
 function spBack() { spSkip(-4); } // 倒轉 4 秒：mp3 為精準倒轉，語音合成為估算
 function spMarkEnd(end, tts) { // 單句模式播完暫停：記住剛播完的是哪一句，讓上一句／下一句以它為基準
-  const x = DATA.find(d => idOf(d) === Sp.id), tm = x && x.timing; Sp.endIdx = null; if (!tm) return;
+  const x = DATA.find(d => idOf(d) === Sp.id), tm = x && tmOf(x); Sp.endIdx = null; if (!tm) return;
   tm.forEach((s, i) => { if (tts ? s.to === end : Math.abs(spSentEnd(x, i) - end) < 1e-6) Sp.endIdx = i; });
 }
 function spSkip(sec, keep) {
@@ -189,13 +189,13 @@ function spSkip(sec, keep) {
 const SP_LEAD = 0.45; // 跳句：句首再多往前 SP_LEAD 秒
 function spSentGo(dir) { // dir＝-1 上一句／+1 下一句（需要 timing；沒有 timing 就退回前後 4 秒）。回傳 false＝沒有可跳的句子
   if (Sp.st === 'idle' || !Sp.id) return false;
-  const x = DATA.find(d => idOf(d) === Sp.id), tm = x && x.timing && tmOk(x) ? x.timing : null;
+  const x = DATA.find(d => idOf(d) === Sp.id), tm = x && x.timing && tmOk(x) ? tmOf(x) : null, lead = s => Math.min(SP_LEAD, s.ld != null ? s.ld : SP_LEAD);
   if (!tm || !tm.length) { spSkip(dir * 4); return true; }
   const audio = Sp.mode === 'audio' && Sp.au;
   let idx = -1, to;
   if (audio) {
     const t = Sp.au.currentTime;
-    tm.forEach((s, i) => { if (s.start - SP_LEAD <= t + 0.05) idx = i; });
+    tm.forEach((s, i) => { if (s.start - lead(s) <= t + 0.05) idx = i; });
   } else {
     const f = spNow();
     tm.forEach((s, i) => { if (s.from != null && s.from <= f) idx = i; });
@@ -210,7 +210,7 @@ function spSentGo(dir) { // dir＝-1 上一句／+1 下一句（需要 timing；
   spFollowSet(true);
   if (audio) {
     Sp.stopAt = Sp.one ? spSentEnd(x, to) : null;
-    try { Sp.au.currentTime = Math.max(0, tm[to].start - SP_LEAD); } catch (e) {}
+    try { Sp.au.currentTime = Math.max(0, tm[to].start - lead(tm[to])); } catch (e) {}
     if (Sp.st === 'paused') { Sp.au.play(); Sp.st = 'playing'; }
     spUI();
   } else spRun(tm[to].from, Sp.one && tm[to].to ? tm[to].to : undefined);
@@ -304,9 +304,10 @@ function spJumpUpdate() { // 跟隨被暫停時，浮出「回到播放位置」
 }
 function spHl(id, t) { // 依播放秒數標示目前句子（資料來自 daily.json 的 timing）
   const x = DATA.find(d => idOf(d) === id); if (!x || !x.timing || !tmOk(x)) return;
-  let idx = -1;
-  x.timing.forEach((s, i) => { if (s.start <= t + 0.05) idx = i; });
-  if (idx >= 0 && t > x.timing[idx].end + 1) idx = -1;
+  let idx = -1; const tm = tmOf(x);
+  tm.forEach((s, i) => { if (s.start <= t + Math.min(0.05, s.ld != null ? s.ld : 0.05)) idx = i; });
+  if (idx >= 0 && t > tm[idx].end + 1) idx = -1;
+  if (Sp.id === id && Sp.st === 'paused' && Sp.endIdx != null) idx = Sp.endIdx; // 單句播完停住：亮剛播完的這一段，不是下一段
   if (idx === Sp.hlIdx) return;
   Sp.hlIdx = idx;
   document.querySelectorAll(SP_TS).forEach(el => el.classList.toggle('active', +el.dataset.i === idx));
@@ -379,7 +380,7 @@ function mySection(x) {
 
 const SP_TAIL = 0.45; // 單句模式：句尾多留幾秒再暫停（timing 的 end 常比實際唸完早一點）；覺得太晚就調小、太早就調大
 function spSentEnd(x, i) { // 該句暫停的位置＝end ＋ 緩衝，但不超過下一句開頭（避免念到下一句）
-  const s = x.timing[i], nx = x.timing[i + 1];
+  const tm = tmOf(x), s = tm[i], nx = tm[i + 1];
   let e = s.end + SP_TAIL;
   if (nx && nx.start > s.end) e = Math.min(e, nx.start - 0.02);
   else if (nx) e = s.end;
@@ -388,7 +389,7 @@ function spSentEnd(x, i) { // 該句暫停的位置＝end ＋ 緩衝，但不超
 function spSeek(id, i) {
   Sp.jumpIdx = -1; Sp.endIdx = null; // 點文稿句子：播放該句；單句模式（預設）播完就暫停，按「繼續」或空白鍵再往下聽
   spFollowSet(true);
-  const x = DATA.find(d => idOf(d) === id), s = x.timing[i], t = s.start, end = Sp.one ? spSentEnd(x, i) : null;
+  const x = DATA.find(d => idOf(d) === id), s = tmOf(x)[i], t = s.start, end = Sp.one ? spSentEnd(x, i) : null;
   if (Sp.id === id && Sp.mode === 'tts') { spRun(s.from, Sp.one && s.to ? s.to : undefined); return; } // 語音合成：從該句的字元位置重播
   if (Sp.id === id && Sp.mode === 'audio' && Sp.au) {
     Sp.au.currentTime = t; Sp.stopAt = end;
@@ -677,8 +678,8 @@ function pgQuiz(x) {
 }
 function pgOf(x) {
   const id = idOf(x), r = (S.spk || {})[id] || {}, wk = r.wk || {}, sc = r.s || {};
-  const sn = skBuild(x).length, sok = Math.min(sn, Object.keys(sc).filter(k => sc[k] >= SK_PASS && !wk[k]).length);
-  const voice = { n: sn, ok: sok, whole: r.w || 0, done: skDone(x), on: (r.w || 0) > 0 || Object.keys(sc).some(k => sc[k] > 0) };
+  const sn = skList(x).length, sok = scOn(x) ? scOkN(x) : Math.min(sn, Object.keys(sc).filter(k => sc[k] >= SK_PASS && !wk[k]).length);
+  const voice = { n: sn, ok: sok, whole: r.w || 0, done: skDone(x), on: (r.w || 0) > 0 || Object.keys(sc).some(k => sc[k] > 0) || Object.values((r.c || {}).s || {}).some(v => v > 0) };
   const quiz = pgQuiz(x);
   const ws = pgWords(x).map(o => ({ own: prBest(o.k), pct: o.keys.length ? Math.round(o.keys.reduce((t, k) => t + prBest(k), 0) / o.keys.length) : 0 })); // 與 prDetailPct 同一套算法
   const wok = ws.filter(o => o.pct >= PG_WORD).length;
@@ -1929,7 +1930,7 @@ function renderDay() {
       <button onclick="setTextMode('en')" class="text-xs text-indigo-600 dark:text-indigo-400 underline">顯示英文文稿</button>
     </div>`;
   }
-  h += `<div id="sp-fin"></div></section>`; // 整篇播完後出現「播下一篇」（ux.js 的 uxFinDraw）
+  h += (scCan(x) && txMode ? `<div class="mt-3">${scBtn(x)}</div>` : '') + `<div id="sp-fin"></div></section>`; // 整篇播完後出現「播下一篇」（ux.js 的 uxFinDraw）
 
   // 本篇文章／詳解延伸／隨堂測驗／語音練習：點了開便利貼視窗
   h += dayBtnsHtml(x, r);
@@ -2180,7 +2181,7 @@ function zhPlan(x) { // 中文翻譯：切成句子，並對應到英文 timing 
 function zhHtml(x) { // 中文翻譯：播放時中英文同一句一起亮，點中文句也能跳到該句
   const P = zhPlan(x); if (!P) return esc(String(x.zh || ''));
   const id = idOf(x); let out = '', j = 0;
-  P.toks.forEach(t => { if (/\S/.test(t)) { out += `<span class="zsent${P.head[j] ? ' zhead' : ''}" data-z="${P.map[j]}" data-z2="${P.map2[j]}" onclick="spSeek('${id}',${P.map[j]})">${esc(t)}</span>`; j++; } else out += esc(t); });
+  P.toks.forEach(t => { if (/\S/.test(t)) { out += `<span class="zsent${P.head[j] ? ' zhead' : ''}" data-z="${tmFirst(x, P.map[j])}" data-z2="${tmLast(x, P.map2[j])}" onclick="spSeek('${id}',${tmFirst(x, P.map[j])})">${esc(t)}</span>`; j++; } else out += esc(t); });
   return out;
 }
 function passageChunker(x) { // 英文文字 → HTML（逃逸＋依「標示單字」開關標出本篇的核心單字、新增詳解的單字／片語、入庫的單字／片語）
@@ -2231,11 +2232,11 @@ function hlOpen(ev, i) { // 文章裡標示的核心單字：點一下開詳解�
   if (typeof dnOpenVocab === 'function') wcOpen(ev, { i }); // 先看小卡片（ux.js），卡片裡再開完整詳解
 }
 function passageHtml(x) { // 英文文稿：核心單字標示 + 依 timing 切成可點擊、可高亮的句子
-  const chunk = passageChunker(x), tm = x.timing, p = x.passage;
+  const chunk = passageChunker(x), tm = tmOf(x), p = x.passage;
   if (!tmOk(x)) return chunk(p);
   let out = '', pos = 0;
   tm.forEach((t, i) => {
-    out += chunk(p.slice(pos, t.from)) + `<span class="tsent${i && /\n\s*\n/.test(p.slice(pos, t.from)) ? ' tp' : ''}" data-i="${i}" onclick="spSeek('${idOf(x)}',${i})">${chunk(p.slice(t.from, t.to))}</span>`;
+    out += chunk(p.slice(pos, t.from)) + `<span class="tsent${i && /\n\s*\n/.test(p.slice(pos, t.from)) ? ' tp' : ''}${t.k ? ' tc' : ''}" data-i="${i}" onclick="spSeek('${idOf(x)}',${i})">${chunk(p.slice(t.from, t.to))}</span>`;
     pos = t.to;
   });
   return out + chunk(p.slice(pos));
@@ -2246,14 +2247,18 @@ function pairHtml(x) { // 中英對照：一句英文、下面接對應的中文
   const id = idOf(x), chunk = passageChunker(x), tm = x.timing, p = String(x.passage || '');
   const above = tm.map(() => []), under = tm.map(() => []); let j = 0;
   P.toks.forEach(t => { if (/\S/.test(t)) { const g = { s: t.trim(), z: P.map[j], z2: P.map2[j], h: P.head[j] }; (g.h && !P.hm[j] ? above[g.z] : under[g.z2]).push(g); j++; } });
-  const sp = g => `<span class="zsent${g.h ? ' zhead' : ''}" data-z="${g.z}" data-z2="${g.z2}" onclick="spSeek('${id}',${g.z})">${esc(g.s)}</span>`;
+  const sp = g => `<span class="zsent${g.h ? ' zhead' : ''}" data-z="${tmFirst(x, g.z)}" data-z2="${tmLast(x, g.z2)}" onclick="spSeek('${id}',${tmFirst(x, g.z)})">${esc(g.s)}</span>`;
+  const ct = tmOf(x), seg = (i, en) => { // 英文：長句分段時，一小段一行；中文照舊放在整句下面
+    const one = (n, h, c) => `<span class="tsent${c ? ' tc' : ''}" data-i="${n}" onclick="spSeek('${id}',${n})">${h}</span>`, a = tmFirst(x, i), b = tmLast(x, i); if (a === b) return one(a, chunk(en), 0);
+    let o = ''; for (let n = a; n <= b; n++) o += one(n, chunk(p.slice(ct[n].from, ct[n].to)), 1); return o;
+  };
   let out = '', pos = 0;
   tm.forEach((t, i) => {
     const gap = p.slice(pos, t.from); pos = t.to;
     const en = p.slice(t.from, t.to).trim();
     const hd = above[i].map(g => `<p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">${sp(g)}</p>`).join('');
     const zh = under[i].map(sp).join(' ');
-    out += `<div class="pair-row ${i ? (hd || /\n\s*\n/.test(gap) ? 'mt-5' : 'mt-3') : ''}" data-i="${i}">${hd}<p class="whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-300 font-sans${hd ? ' mt-1' : ''}"><span class="tsent" data-i="${i}" onclick="spSeek('${id}',${i})">${chunk(en)}</span></p>${zh ? `<p class="mt-0.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">${zh}</p>` : ''}</div>`;
+    out += `<div class="pair-row ${i ? (hd || /\n\s*\n/.test(gap) ? 'mt-5' : 'mt-3') : ''}" data-i="${i}">${hd}<p class="whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-300 font-sans${hd ? ' mt-1' : ''}">${seg(i, en)}</p>${zh ? `<p class="mt-0.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">${zh}</p>` : ''}</div>`;
   });
   return out;
 }
@@ -2722,7 +2727,7 @@ const trMobBtn = () => `<button onclick="openTrash()" class="nv nv-2" aria-label
 /* 這台瀏覽器裡某一篇的學習紀錄：作答（S.ans）、語音練習（S.spk）、入庫（S.marks，qid＝文章 id） */
 function trRecs(id) {
   const a = (S.ans || {})[id], sp = (S.spk || {})[id];
-  return { saved: Object.keys(S.saved || {}).filter(k => k.split(':')[1] === id).length, ans: !!(a && (a.done || (a.sel || []).some(v => v !== null))), spk: sp ? (Object.keys(sp.s || {}).length || (sp.w ? 1 : 0)) : 0, spkObj: !!sp, marks: dnMarks().filter(m => m.qid === id).length };
+  return { saved: Object.keys(S.saved || {}).filter(k => k.split(':')[1] === id).length, ans: !!(a && (a.done || (a.sel || []).some(v => v !== null))), spk: sp ? (Object.keys(sp.s || {}).length + Object.keys((sp.c || {}).s || {}).length || (sp.w ? 1 : 0)) : 0, spkObj: !!sp, marks: dnMarks().filter(m => m.qid === id).length };
 }
 const trKeepKey = (w, d) => (trAt(w, d)[0] || {}).folder || ''; // 「保留」只對目前這一次刪除有效；之後再刪一次會重新詢問
 function trKeep(id, key) { S.trKeep = S.trKeep || {}; S.trKeep[id] = key; save(); render(); }

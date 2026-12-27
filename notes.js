@@ -700,7 +700,7 @@ function dnSelDetail() { // 詳解頁：選取例句／說明裡的英文字、�
    中英對照＝#pair-text 裡每一句英文 .tsent（對應 timing 的 from／to，前後空白已 trim，所以起點要補上被 trim 掉的空白數）。
    入庫位置（from／to）一律是 passage 的字元位置，兩種模式共用同一套，標註的底線在兩種模式下位置完全一致。 */
 function dnPairSegs(x) { // [{el, base, len}]：每個英文句的元素、它在 passage 裡的起點、字數
-  const root = document.getElementById('pair-text'), tm = x && x.timing, p = String((x && x.passage) || ''); if (!root || !Array.isArray(tm)) return [];
+  const root = document.getElementById('pair-text'), tm = x && tmOf(x), p = String((x && x.passage) || ''); if (!root || !Array.isArray(tm)) return [];
   const out = [];
   root.querySelectorAll('.tsent[data-i]').forEach(el => { const t = tm[+el.dataset.i]; if (!t) return; const raw = p.slice(t.from, t.to); out.push({ el, base: t.from + (raw.length - raw.replace(/^\s+/, '').length), len: raw.trim().length }); });
   return out;

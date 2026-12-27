@@ -253,10 +253,10 @@ function uxPlaySave(gap) { // gap＝距離上次至少幾毫秒才存（播放�
 }
 function uxPlayFrom(au, x) { // 從上次的位置接著播：退到那一句的開頭；停在句尾時從下一句開始
   const id = idOf(x); let t = uxPlayAt(id); if (!t) return;
-  const tm = x.timing && tmOk(x) ? x.timing : null;
+  const tm = x.timing && tmOk(x) ? tmOf(x) : null;
   if (tm) {
     let i = -1; tm.forEach((s, k) => { if (s.start <= t + 0.05) i = k; });
-    if (i >= 0) { if (t >= tm[i].end - 0.1 && tm[i + 1]) i++; t = Math.max(0, tm[i].start - 0.1); }
+    if (i >= 0) { if (t >= tm[i].end - 0.1 && tm[i + 1]) i++; t = Math.max(0, tm[i].start - (tm[i].ld != null ? Math.min(0.1, tm[i].ld) : 0.1)); }
   } else t = Math.max(0, t - 2);
   if (t < 1) return;
   au.addEventListener('loadedmetadata', () => {

@@ -118,6 +118,10 @@ button,a,summary,label{touch-action:manipulation}
 #sk-whole .sks{display:block;white-space:pre-line;margin-top:.45em}
 #sk-whole .sks.sks-0{margin-top:0}
 #sk-whole .sks.sks-p{margin-top:1.3em}
+/* 長句分段（sentcut.js）：同一句切出來的小段靠近一點 */
+#passage-text .tsent.tc,#sk-whole .sks.sks-c{margin-top:.25em}
+#pair-text .tsent.tc{display:block}
+#pair-text .tsent.tc+.tsent.tc{margin-top:.25em}
 /* 播放列按鈕不折行；手機上整列可換行，不超出畫面 */
 #sp-ctl button,#mini button{white-space:nowrap}
 /* 詳解頁清單：每列「🔊 🎙 文字」三欄對齊——例句列不再縮排、圖示置中對齊文字、圖示不被壓縮 */

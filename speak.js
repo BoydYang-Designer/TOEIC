@@ -60,13 +60,14 @@ const SK_PASS = 80; // 達標分數：整篇最佳 ≥80，或每個句子最佳
 function skDone(x) {
   const r = (S.spk || {})[idOf(x)]; if (!r) return false;
   if ((r.w || 0) >= SK_PASS) return true;
+  if (scCan(x) && scOkN(x) >= scData(x).list.length) return true; // 長句分段（sentcut.js）：每一段都達標也算完成；原本整句的完成狀態照舊有效
   const n = skBuild(x).length;
   const wk = r.wk || {};
   return n > 0 && Object.keys(r.s || {}).filter(k => r.s[k] >= SK_PASS && !wk[k]).length >= n;
 }
 function skBest(id, kind, i, pct) {
   const r = skRec(id);
-  if (kind === 's') { r.s[i] = Math.max(r.s[i] || 0, pct); if (pct >= SK_PASS && r.wk) delete r.wk[i]; } // 這次念到達標，就解除「整篇沒念好」的標記
+  if (kind === 's') { const [m, k] = skMap(r, SK.sents[i], i, 's'); m[k] = Math.max(m[k] || 0, pct); if (pct >= SK_PASS) { const q = skSlot(SK.sents[i], i).c ? r.c : r; if (q.wk) delete q.wk[k]; } } // 這次念到達標，就解除「整篇沒念好」的標記
   else r.w = Math.max(r.w || 0, pct);
   const x = skX(); if (x && idOf(x) === id && !r.at && skDone(x)) r.at = Date.now(); // 記錄第一次完成的時間
   save();
@@ -113,7 +114,7 @@ function skMerge(p, L) {
 }
 function skInit(x) {
   skStopAll();
-  SK.id = idOf(x); SK.sents = skBuild(x); SK.hasTiming = SK.sents.some(s => s.start != null);
+  SK.id = idOf(x); SK.sents = skList(x); SK.hasTiming = SK.sents.some(s => s.start != null);
   skDrop('sent'); skDrop('whole'); SK.bufs = {};
   SK.inl = false; SK.i = 0; SK.res = {}; SK.wres = null; SK.mode = S.spkMode === 'whole' ? 'whole' : 'sent';
   SK.hide = false; SK.rate = 1; SK.err = ''; SK.hl = -1; SK.weak = null; SK.pend = null;
@@ -198,9 +199,9 @@ function skPlay(x, seg, key) {
   };
   const canMp3 = skMp3Ok(x) && (!seg || seg.start != null);
   if (!canMp3) { tts(); skAfter(); return; }
-  const src = audioSrc(x), tr = (seg && typeof key === 'number' && key >= 0) ? skTrim(idOf(x), key) : [0, 0];
+  const src = audioSrc(x), tr = (seg && typeof key === 'number' && key >= 0) ? skTrim(idOf(x), key, seg) : [0, 0];
   /* 剪裁範圍：開頭多留 SK_LEAD 秒、結尾多留 SK_TAIL 秒，再加上這句的微調值（tr） */
-  const t0 = seg ? Math.max(0, seg.start - SK_LEAD + tr[0]) : 0, t1 = seg ? seg.end + SK_TAIL + tr[1] : Infinity;
+  const t0 = seg ? Math.max(0, seg.start - skLd(seg) + tr[0]) : 0, t1 = seg ? seg.end + skTl(seg) + tr[1] : Infinity;
   const fail = () => { if (tk !== SK.tk) return; SK.bad[idOf(x)] = 1; SK.playing = null; SK.pk = null; skPlay(x, seg, key); };
   /* 後備：用 <audio> 播放（慢速 0.75x、或瀏覽器不支援 Web Audio／解碼失敗時）。mp3 的 seek 本身不夠準，所以靜音等 seeked 才出聲，結尾用 20ms 輪詢而不是 timeupdate（約 250ms 一次，會多念到下一句） */
   const playEl = () => {
@@ -252,7 +253,8 @@ function skPlay(x, seg, key) {
   skAfter();
 }
 const SK_LEAD = 0.1, SK_TAIL = 0.15;
-const skTrim = (id, i) => ((skRec(id).tr || {})[i]) || [0, 0];
+const skLd = s => (s.ld != null ? Math.min(SK_LEAD, s.ld) : SK_LEAD), skTl = s => (s.tl != null ? Math.min(SK_TAIL, s.tl) : SK_TAIL); // 分段的切點前後不多留，才不會念到隔壁那段
+const skTrim = (id, i, s) => skGet(id, s, i, 'tr') || [0, 0];
 function skBuf(ctx, src) { // 解碼後的整篇音檔只留一份（換篇就丟掉，省記憶體）
   if (!SK.bufs[src]) {
     SK.bufs = {};
@@ -264,13 +266,13 @@ function skBuf(ctx, src) { // 解碼後的整篇音檔只留一份（換篇就�
 }
 function skTrimSet(k, d) { // k＝0 開頭／1 結尾／-1 重設；調完立刻重播這一句
   const x = skX(), i = SK.i; if (!x) return;
-  const rc = skRec(idOf(x)); rc.tr = rc.tr || {};
-  if (k < 0) delete rc.tr[i];
-  else { const t = (rc.tr[i] || [0, 0]).slice(); t[k] = Math.round(Math.max(-1, Math.min(1, t[k] + d)) * 10) / 10; if (!t[0] && !t[1]) delete rc.tr[i]; else rc.tr[i] = t; }
+  const [tr, j] = skMap(skRec(idOf(x)), SK.sents[i], i, 'tr');
+  if (k < 0) delete tr[j];
+  else { const t = (tr[j] || [0, 0]).slice(); t[k] = Math.round(Math.max(-1, Math.min(1, t[k] + d)) * 10) / 10; if (!t[0] && !t[1]) delete tr[j]; else tr[j] = t; }
   save(); skStopPlay(); skPlayModel(i);
 }
 function skTrimH(id, i) {
-  const t = skTrim(id, i), f = v => (v > 0 ? '+' : '') + v.toFixed(1) + 's';
+  const t = skTrim(id, i, SK.sents[i]), f = v => (v > 0 ? '+' : '') + v.toFixed(1) + 's';
   const b = (k, d, l) => `<button onclick="skTrimSet(${k},${d})" class="${skCtl} !px-2 !py-1 text-xs">${l}</button>`;
   return `<div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-xs text-slate-500"><span class="inline-flex items-center gap-1">開頭 ${b(0, -0.1, '早 0.1')}<b class="min-w-[2.5rem] text-center">${f(t[0])}</b>${b(0, 0.1, '晚 0.1')}</span>
     <span class="inline-flex items-center gap-1">結尾 ${b(1, -0.1, '早 0.1')}<b class="min-w-[2.5rem] text-center">${f(t[1])}</b>${b(1, 0.1, '晚 0.1')}</span>
@@ -1000,7 +1002,7 @@ function skDrop(m) {
 let SK_DBP = null;
 const skDb = () => SK_DBP || (SK_DBP = new Promise((res, rej) => { const q = indexedDB.open('toeicSpkRec', 1); q.onupgradeneeded = () => q.result.createObjectStore('r'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
 const skDbDo = (mode, fn) => skDb().then(db => new Promise((res, rej) => { const tx = db.transaction('r', mode), rq = fn(tx.objectStore('r')); tx.oncomplete = () => res(rq && rq.result); tx.onerror = tx.onabort = () => rej(tx.error); }));
-const skKey = sc => (sc || (skIsSent() ? 's' : 'w')) === 's' ? 's' + SK.i : 'w';
+const skKey = sc => { if ((sc || (skIsSent() ? 's' : 'w')) !== 's') return 'w'; const o = skSlot(SK.sents[SK.i], SK.i); return (o.c ? 'c' : 's') + o.k; }; // c＝長句分段的小段
 const skSv = (id, k) => ((skRec(id).sv) || {})[k];
 function skSave(sc) {
   sc = sc || (skIsSent() ? 's' : 'w');
@@ -1066,9 +1068,9 @@ window.addEventListener('pagehide', () => { skStopAll(); skKeepFree(); });
 })();
 
 function skSummary(x) {
-  const r = (S.spk || {})[idOf(x)], n = skBuild(x).length;
+  const r = (S.spk || {})[idOf(x)], n = skList(x).length;
   if (!r) return '尚未練習';
-  const wk0 = r.wk || {}, ok = Object.keys(r.s || {}).filter(k => r.s[k] >= SK_PASS && !wk0[k]).length, done = skDone(x);
+  const wk0 = r.wk || {}, ok = scOn(x) ? scOkN(x) : Object.keys(r.s || {}).filter(k => r.s[k] >= SK_PASS && !wk0[k]).length, done = skDone(x);
   return (done ? '✅ 完成語音練習 · ' : '') + `句子達標 ${ok}/${n}${r.w ? ' · 整篇最佳 ' + r.w + '%' : ''}` + (done && r.at ? ' · ' + new Date(r.at).toLocaleDateString('zh-TW') : '');
 }
 function skNotes(x) {
@@ -1365,7 +1367,7 @@ function skStressCmpH(text, info, ms, su) { // 錄音後的比對：都重＝青
 /* 取這一句原音的音高資料（含剪裁微調後的實際播放範圍）；錄音比對要靠它把你的錄音對齊到原音。失敗回傳 {err} */
 function skCurveData(x, id, i, s, hidden) {
   const P = skPros(x); if (!P) return { err: 'nopros' };
-  const tr = skTrim(id, i), t0 = Math.max(0, s.start - SK_LEAD + tr[0]), t1 = s.end + SK_TAIL + tr[1], hop = P.hop;
+  const tr = skTrim(id, i, s), t0 = Math.max(0, s.start - skLd(s) + tr[0]), t1 = s.end + skTl(s) + tr[1], hop = P.hop;
   const a = Math.max(0, Math.floor(t0 / hop)), b = Math.min(P.f0.length - 1, Math.ceil(t1 / hop));
   if (!(t1 > t0) || b - a < 3) return { err: 'short' };
   const f = P.f0.slice(a, b + 1), vv = (P.vol || []).slice(a, b + 1);
@@ -1439,8 +1441,8 @@ function skPhLoop() { // 播放時把正在念的字亮起來
 
 /* 整篇念完後的「弱句練習」：一句一句模式上方顯示剛剛沒達標的句子，練到 ≥ 80% 打勾，可直接跳下一個沒達標的句子 */
 function skWeakBar(id, i) {
-  const wk = skRec(id).wk || {};
-  let W = SK.weak && SK.weak.length ? SK.weak : Object.keys(wk).map(k => ({ k: +k }));
+  const wk = SK.sents.map((s, k) => skGet(id, s, k, 'wk'));
+  let W = SK.weak && SK.weak.length ? SK.weak : SK.sents.map((s, k) => ({ k })).filter(q => wk[q.k]);
   if (!W.length) return '';
   const left = W.filter(q => wk[q.k]);
   const chips = W.map(q => `<button onclick="skGo(${q.k})" class="${q.k === i ? 'ring-2 ring-indigo-500 ' : ''}h-8 min-w-[2.25rem] px-2 rounded-lg text-sm font-semibold cursor-pointer ${wk[q.k] ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' : TM_COLOR.ok}">${q.k + 1}${wk[q.k] ? '' : ' ✓'}</button>`).join('');
@@ -1453,8 +1455,8 @@ function skWeakBar(id, i) {
 /* 整篇念完：問要不要去一句一句練習。確定＝把沒達標的句子標成紅色（蓋掉原本的綠色，並存檔同步雲端）；不要＝什麼都不改 */
 function skWeakGo() {
   const x = skX(), P = SK.pend; if (!x || !P || !P.length) return;
-  const rc = skRec(idOf(x)); rc.wk = rc.wk || {};
-  P.forEach(q => { rc.wk[q.k] = q.p; });
+  const rc = skRec(idOf(x));
+  P.forEach(q => { const [m, k] = skMap(rc, SK.sents[q.k], q.k, 'wk'); m[k] = q.p; });
   save();
   SK.weak = P.slice(); SK.pend = null;
   skStopAll(); skDrop('sent'); skDrop('whole'); SK.inl = false; SK.mode = 'sent'; S.spkMode = 'sent'; save();
@@ -1462,10 +1464,10 @@ function skWeakGo() {
 }
 function skWeakNo() { SK.pend = null; skRender(); }
 function skSentH(x, inl) {
-  const id = idOf(x), N = SK.sents.length, i = SK.i, s = SK.sents[i], r = SK.res[i], best = skRec(id).s[i] || 0;
+  const id = idOf(x), N = SK.sents.length, i = SK.i, s = SK.sents[i], r = SK.res[i], best = skGet(id, s, i, 's') || 0;
   if (!N) return `<div class="${card} p-8 text-center text-sm text-slate-500">這篇沒有可練習的句子。</div>`;
   const strip = SK.sents.map((q, k) => {
-    const b = skRec(id).s[k] || 0, wkd = (skRec(id).wk || {})[k];
+    const b = skGet(id, q, k, 's') || 0, wkd = skGet(id, q, k, 'wk');
     const c = k === i ? 'ring-2 ring-indigo-500 ' : '';
     return `<button onclick="skGo(${k})" class="${c}h-9 min-w-[2.25rem] px-2 rounded-lg text-sm font-semibold cursor-pointer ${wkd ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' : b >= 80 ? TM_COLOR.ok : b > 0 ? TM_COLOR.partial : 'bg-slate-100 dark:bg-slate-800'}">${k + 1}</button>`;
   }).join('');
@@ -1483,7 +1485,7 @@ function skSentH(x, inl) {
   const shown = plain + stNote + stLegend;
   const res = skResultH(r, '', 's') + skStressPanelH(x, s, r) + skSavedH('s'); // 錄音結果放在句子下方；麥克風按鈕放在句子上方，不用滑到最下面
   if (inl) { // 整篇頁面裡就地練這一句：麥克風列（固定在上面）由整篇畫面提供，這裡只放句子卡、結果和簡單的上下句切換
-    const W = SK.weak || [], left = W.filter(q => (skRec(id).s[q.k] || 0) < SK_PASS), nx = left.find(q => q.k > i) || left[0];
+    const W = SK.weak || [], left = W.filter(q => (skGet(id, SK.sents[q.k], q.k, 's') || 0) < SK_PASS), nx = left.find(q => q.k > i) || left[0];
     return `<section class="${card} p-4 md:p-6 mb-4 !border-indigo-300 dark:!border-indigo-700">
     <div class="flex items-center justify-between mb-3 gap-2"><span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">就地練習 · 第 ${i + 1} / ${N} 句</span><span class="text-xs text-slate-500">${best ? '本句最佳 ' + best + '%' : ''}</span></div>
     ${shown}
@@ -1533,7 +1535,7 @@ function skWholeH(x) {
   });
   else SK.sents.forEach((s, k) => {
     const sep = '', inner = r && r.c ? skWordsH(r.c.sents[k].words) : (skgWordsOn() ? skgWordsH(s.t) : esc(s.t));
-    txt += sep + `<span class="sks${skPc(k)}" data-i="${k}" onclick="skPlayModel(${k})" title="點一下聽這一句">${inner}</span>`;
+    txt += sep + `<span class="sks${skPc(k)}${s.sub ? ' sks-c' : ''}" data-i="${k}" onclick="skPlayModel(${k})" title="點一下聽這一句">${inner}</span>`;
   });
   const weak = r && r.c ? r.c.sents.map((q, k) => ({ k, p: q.pct, words: q.words })).filter(q => q.p < SK_PASS) : [];
   const playing = SK.playing === 'model' && SK.pk === -1;
@@ -1563,6 +1565,7 @@ function skRender() { // 畫在便利貼視窗裡（daily.js renderDayPop 的 #s
     ${skNotes(x)}
     <nav class="dnv dnv-sk" aria-label="切換">${prevB}${nextB}<span class="dnv-tabs">${tab('sent', '句子')}${tab('whole', '整篇')}</span></nav>
     ${SK.mode === 'sent' ? skSentH(x) : skWholeH(x) + (SK.inl ? `<div id="sk-inl" style="scroll-margin-top:calc(var(--sk-top,8px) + 5rem)">${skSentH(x, true)}</div>` : '')}
+    ${scCan(x) ? `<div class="mt-3">${scBtn(x)}</div>` : ''}
     ${skLogH()}`;
   if (skWholeRec() && SK.lv) { skLiveAlign((SK.final + ' ' + SK.interim).trim()); skLiveSync(); }
   skgSync();
@@ -1629,12 +1632,12 @@ function skRecsRender() {
   }
   const rows = SKR.rows, total = rows.reduce((a, r) => a + r.size, 0), nOld = rows.filter(skRecsOld).length, nMiss = rows.filter(r => !r.db).length;
   const G = {}; rows.forEach(r => (G[r.id] = G[r.id] || []).push(r));
-  const ord = r => r.k === 'w' ? -1 : (parseInt(r.k.slice(1), 10) || 0);
+  const ord = r => r.k === 'w' ? -1 : r.k[0] === 'c' ? 1e4 + (+r.k.slice(1) || 0) : (parseInt(r.k.slice(1), 10) || 0);
   const gv = g => SKR.sort === 'size' ? -g.reduce((a, r) => a + r.size, 0) : SKR.sort === 'old' ? Math.min(...g.map(r => r.t || 0)) : -Math.max(...g.map(r => r.t || 0));
   const ids = Object.keys(G).sort((a, b) => gv(G[a]) - gv(G[b]));
   const chip = 'text-[0.6875rem] font-semibold rounded px-1.5 py-0.5';
   const one = r => {
-    const on = SK.playing === 'saved' && SK.pk === r.key, lbl = r.k === 'w' ? '整篇' : '第 ' + ((parseInt(r.k.slice(1), 10) || 0) + 1) + ' 句';
+    const on = SK.playing === 'saved' && SK.pk === r.key, lbl = r.k === 'w' ? '整篇' : r.k[0] === 'c' ? '分段：' + esc((x => x ? String(x.passage || '').slice(+r.k.slice(1)).split(/\s+/).slice(0, 5).join(' ') + '…' : '')(DATA.find(d => idOf(d) === r.id))) : '第 ' + ((parseInt(r.k.slice(1), 10) || 0) + 1) + ' 句';
     const fm = !r.db ? `<span class="${chip} bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">檔案不在這台裝置</span>` : skRecsOld(r) ? `<span class="${chip} bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">舊格式 ${esc((String(r.mime).replace(/^audio\//, '').split(';')[0]) || '?')}</span>` : `<span class="${chip} bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">WAV</span>`;
     return `<div class="flex items-start gap-2 py-2 border-t border-slate-100 dark:border-slate-800 first:border-t-0">
       <input type="checkbox" class="mt-1.5 shrink-0 w-4 h-4" ${SKR.sel.has(r.key) ? 'checked' : ''} onchange="skRecsTog('${esc(r.key)}', this.checked)" aria-label="選取">
