@@ -45143,6 +45143,21 @@
       "review": false
     },
     {
+      "word": "pupil",
+      "topic": "HM",
+      "ctx": [
+        "acad",
+        "exam"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "本詳解以瞳孔為主，另有學生義屬教育",
+      "review": false
+    },
+    {
       "word": "purchase",
       "topic": "SC",
       "ctx": [
@@ -61104,6 +61119,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "異常格外地的程度副詞",
+      "review": false
+    },
+    {
+      "word": "up close",
+      "topic": "AL",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "TQ"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "表示空間距離很近的通用說法，不限特定領域",
       "review": false
     },
     {
