@@ -18294,6 +18294,21 @@
       "review": false
     },
     {
+      "word": "dopamine",
+      "topic": "HM",
+      "ctx": [
+        "acad",
+        "conv"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "腦內化學物質，常談健康、動機與情緒",
+      "review": false
+    },
+    {
       "word": "dose",
       "topic": "HM",
       "ctx": [
@@ -18398,6 +18413,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "下載檔案屬數位操作",
+      "review": false
+    },
+    {
+      "word": "downregulate",
+      "topic": "HM",
+      "ctx": [
+        "acad"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "technical",
+      "cefr": "C2",
+      "why": "生物醫學術語，指下調受體或基因表現",
       "review": false
     },
     {
@@ -23371,6 +23400,22 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "職場常指標示並提出問題",
+      "review": false
+    },
+    {
+      "word": "flat",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "ER",
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "平坦、固定、平淡等義跨多領域，屬一般性質描述。",
       "review": false
     },
     {
@@ -30095,6 +30140,21 @@
       "review": false
     },
     {
+      "word": "inject",
+      "topic": "HM",
+      "ctx": [
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "核心義為注射，商業上常引申為注資。",
+      "review": false
+    },
+    {
       "word": "injured",
       "topic": "MD",
       "ctx": [
@@ -36504,6 +36564,20 @@
       "review": false
     },
     {
+      "word": "molecule",
+      "topic": "EC",
+      "ctx": [
+        "acad"
+      ],
+      "cross": [
+        "HM"
+      ],
+      "reg": "academic",
+      "cefr": "B2+",
+      "why": "基礎自然科學詞，清單無科學類，歸教育與研究",
+      "review": true
+    },
+    {
       "word": "moment",
       "topic": "TQ",
       "ctx": [
@@ -37367,6 +37441,20 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "職場人脈交流活動",
+      "review": false
+    },
+    {
+      "word": "neuroscience",
+      "topic": "HM",
+      "ctx": [
+        "acad"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "academic",
+      "cefr": "C1",
+      "why": "研究大腦與神經系統，多見於健康與學術討論",
       "review": false
     },
     {
@@ -44894,6 +44982,21 @@
       "review": false
     },
     {
+      "word": "psychiatrist",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "治療精神疾病的醫師，典型為醫療情境，亦是職稱",
+      "review": false
+    },
+    {
       "word": "public transportation",
       "topic": "TT",
       "ctx": [
@@ -46258,6 +46361,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "辦公室櫃檯接待人員",
+      "review": false
+    },
+    {
+      "word": "receptor",
+      "topic": "HM",
+      "ctx": [
+        "acad"
+      ],
+      "cross": [
+        "AE"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "指細胞與神經的受體，典型用於醫學與生理。",
       "review": false
     },
     {
