@@ -610,3 +610,13 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 .mx-progress td>button>span.flex{padding:.3125rem .125rem}
 .mx-progress td>button>span.block{font-size:.625rem}
 }
+
+/* 總表的專案標題列（P1 Nimble…）：整條是按鈕，按哪裡都能展開／收合 */
+.pf-btn{min-height:2.75rem;padding:.5rem .75rem;background:#eef2ff;border:1px solid #c7d2fe;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pf-btn:active{background:#c7d2fe}
+.pf-ar{color:#4f46e5;transition:transform .15s}
+.pf-btn[aria-expanded="true"] .pf-ar{transform:rotate(90deg)}
+.dark .pf-btn{background:#1e1b4b;border-color:#3730a3}
+.dark .pf-btn:active{background:#3730a3}
+.dark .pf-ar{color:#a5b4fc}
+@media(hover:hover){.pf-btn:hover{background:#e0e7ff}.dark .pf-btn:hover{background:#312e81}}
