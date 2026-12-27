@@ -1565,7 +1565,6 @@ function skRender() { // 畫在便利貼視窗裡（daily.js renderDayPop 的 #s
     ${skNotes(x)}
     <nav class="dnv dnv-sk" aria-label="切換">${prevB}${nextB}<span class="dnv-tabs">${tab('sent', '句子')}${tab('whole', '整篇')}</span></nav>
     ${SK.mode === 'sent' ? skSentH(x) : skWholeH(x) + (SK.inl ? `<div id="sk-inl" style="scroll-margin-top:calc(var(--sk-top,8px) + 5rem)">${skSentH(x, true)}</div>` : '')}
-    ${scCan(x) ? `<div class="mt-3">${scBtn(x)}</div>` : ''}
     ${skLogH()}`;
   if (skWholeRec() && SK.lv) { skLiveAlign((SK.final + ' ' + SK.interim).trim()); skLiveSync(); }
   skgSync();
@@ -1637,7 +1636,7 @@ function skRecsRender() {
   const ids = Object.keys(G).sort((a, b) => gv(G[a]) - gv(G[b]));
   const chip = 'text-[0.6875rem] font-semibold rounded px-1.5 py-0.5';
   const one = r => {
-    const on = SK.playing === 'saved' && SK.pk === r.key, lbl = r.k === 'w' ? '整篇' : r.k[0] === 'c' ? '分段：' + esc((x => x ? String(x.passage || '').slice(+r.k.slice(1)).split(/\s+/).slice(0, 5).join(' ') + '…' : '')(DATA.find(d => idOf(d) === r.id))) : '第 ' + ((parseInt(r.k.slice(1), 10) || 0) + 1) + ' 句';
+    const on = SK.playing === 'saved' && SK.pk === r.key, full = r.k[0] === 's' && ((x, k) => { const s = x && skBuild(x)[k]; return s ? s.t.split(/\s+/).slice(0, 5).join(' ') + '…' : ''; })(DATA.find(d => idOf(d) === r.id), +r.k.slice(1)), lbl = full ? '句子：' + esc(full) : r.k === 'w' ? '整篇' : r.k[0] === 'c' ? '分段：' + esc((x => x ? String(x.passage || '').slice(+r.k.slice(1)).split(/\s+/).slice(0, 5).join(' ') + '…' : '')(DATA.find(d => idOf(d) === r.id))) : '第 ' + ((parseInt(r.k.slice(1), 10) || 0) + 1) + ' 句';
     const fm = !r.db ? `<span class="${chip} bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">檔案不在這台裝置</span>` : skRecsOld(r) ? `<span class="${chip} bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">舊格式 ${esc((String(r.mime).replace(/^audio\//, '').split(';')[0]) || '?')}</span>` : `<span class="${chip} bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">WAV</span>`;
     return `<div class="flex items-start gap-2 py-2 border-t border-slate-100 dark:border-slate-800 first:border-t-0">
       <input type="checkbox" class="mt-1.5 shrink-0 w-4 h-4" ${SKR.sel.has(r.key) ? 'checked' : ''} onchange="skRecsTog('${esc(r.key)}', this.checked)" aria-label="選取">

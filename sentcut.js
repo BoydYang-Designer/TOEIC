@@ -1,14 +1,14 @@
 /* sentcut.js — 長句分段：播放和跟讀時，把超過 16 個字的句子切成小段（每段盡量 8–16 個字）
    只影響畫面和播放，不改 daily.json、文稿、mp3；測驗（quiz.js／quizart.js）和入庫照舊用完整句子。
    切點：標點 → 連接詞 → 明顯停頓 → 介系詞（只有句子很長才用），不切斷本篇的單字／片語；找不到好切點就保留到 20 字左右。
-   套用範圍：全部的本，只要那篇有對時。某一本不想切，把本的 id 加進 SC_OFF。開關存在這台裝置：localStorage dailycut（0＝關）。
+   套用範圍：全部的本，只要那篇有對時。某一本不想切，把本的 id 加進 SC_OFF。沒有開關，一律用短句（2026-12-27 使用者決定）。
    跟讀紀錄：沒被切的句子沿用原本的紀錄；切出來的小段另外記在 S.spk[文章].c（鍵＝小段在文稿裡的起點），錄音檔的鍵是 c＋起點。
-   原本的 s／wk／tr／sv 完全不動，關掉分段就跟以前一樣。
+   原本的 s／wk／tr／sv 完全不動。
    載入順序：timing.js → speak.js → sentcut.js → daily.js（都是執行時才互相呼叫）。 */
 const SC_OFF = new Set([]), SC_MAX = 16;
 const scCan = x => !!(x && !(x.book && SC_OFF.has(x.book.id)) && tmOk(x));
-let scPref = true; try { scPref = localStorage.getItem('dailycut') !== '0'; } catch (e) {}
-const scOn = x => scPref && scCan(x);
+const scOn = scCan;
+try { localStorage.removeItem('dailycut'); } catch (e) {} // 以前的開關紀錄，不再使用
 const SC_CONJ = new Set('and but so because or if while although though unless whereas until since before after when where which who whose that whether'.split(' '));
 const SC_PREP = new Set('for with from in on at by to into about through without during between than as over under like'.split(' '));
 const SC_END = new Set("a an the of to in on at by for from with and or but so that this these those is are was were be been am my your our their his her its if as i we you he she they it's i'm very really not no can will would could should have has had do does did don't because which who than into about just more most when where while how what why like whether even before after until".split(' ')); // 不停在這些字後面
@@ -113,13 +113,3 @@ function skMap(rc, s, i, f) { // 要寫入的那一份 → [物件, 鍵]
   const o = skSlot(s, i), q = o.c ? (rc.c = rc.c || { s: {} }) : rc; return [q[f] = q[f] || {}, o.k];
 }
 const scOkN = x => { const id = idOf(x); return scData(x).list.filter((s, i) => (skGet(id, s, i, 's') || 0) >= SK_PASS && !skGet(id, s, i, 'wk')).length; }; // 達標幾段
-/* ---- 開關（文章頁和跟讀頁） ---- */
-function scBtn(x) {
-  if (!scCan(x)) return '';
-  return `<button type="button" onclick="scTog()" aria-pressed="${scPref}" title="${scPref ? '長句切成小段播放和跟讀（點一下改回整句）' : '長句照原本整句播放（點一下切成小段）'}" class="nv nv-2">✂ 長句分段：${scPref ? '開' : '關'}</button>`;
-}
-function scTog() {
-  scPref = !scPref; try { localStorage.setItem('dailycut', scPref ? '1' : '0'); } catch (e) {}
-  if (Sp.id) spStop(); if (typeof skStopAll === 'function') skStopAll(); SK.id = null; // 句子編號不同了：重新整理句子清單
-  dnToast(scPref ? '長句分段：開' : '長句分段：關，照原本整句'); render();
-}

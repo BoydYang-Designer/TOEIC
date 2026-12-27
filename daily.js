@@ -1930,7 +1930,7 @@ function renderDay() {
       <button onclick="setTextMode('en')" class="text-xs text-indigo-600 dark:text-indigo-400 underline">顯示英文文稿</button>
     </div>`;
   }
-  h += (scCan(x) && txMode ? `<div class="mt-3">${scBtn(x)}</div>` : '') + `<div id="sp-fin"></div></section>`; // 整篇播完後出現「播下一篇」（ux.js 的 uxFinDraw）
+  h += `<div id="sp-fin"></div></section>`; // 整篇播完後出現「播下一篇」（ux.js 的 uxFinDraw）
 
   // 本篇文章／詳解延伸／隨堂測驗／語音練習：點了開便利貼視窗
   h += dayBtnsHtml(x, r);
