@@ -5947,6 +5947,23 @@
       "review": true
     },
     {
+      "word": "baseline",
+      "topic": "AL",
+      "ctx": [
+        "biz",
+        "acad",
+        "work"
+      ],
+      "cross": [
+        "TQ",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "用來比較變化的抽象概念，商業與研究都常用",
+      "review": false
+    },
+    {
       "word": "basement",
       "topic": "CE",
       "ctx": [
@@ -10692,6 +10709,22 @@
       "review": true
     },
     {
+      "word": "cognitive",
+      "topic": "HM",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "EC",
+        "PB"
+      ],
+      "reg": "academic",
+      "cefr": "C1",
+      "why": "描述思考、學習、記憶等大腦功能",
+      "review": false
+    },
+    {
       "word": "cohesive",
       "topic": "BO",
       "ctx": [
@@ -13041,6 +13074,21 @@
       "review": false
     },
     {
+      "word": "constrict",
+      "topic": "HM",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "technical",
+      "cefr": "C1",
+      "why": "多用於血管、瞳孔、呼吸道等醫學描述",
+      "review": false
+    },
+    {
       "word": "consult",
       "topic": "PB",
       "ctx": [
@@ -14088,6 +14136,22 @@
       "reg": "formal",
       "cefr": "C1",
       "why": "偽鈔、仿冒包包與藝術品",
+      "review": false
+    },
+    {
+      "word": "counterintuitive",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "acad",
+        "biz"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "說明某個觀點和一般想法相反",
       "review": false
     },
     {
@@ -16017,6 +16081,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "刪除檔案或資料",
+      "review": false
+    },
+    {
+      "word": "deliberate",
+      "topic": "AL",
+      "ctx": [
+        "acad",
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "描述經過考慮、有意識的行為",
       "review": false
     },
     {
@@ -18932,6 +19012,23 @@
       "reg": "neutral",
       "cefr": null,
       "why": "地震屬自然災害與環境",
+      "review": false
+    },
+    {
+      "word": "ease into",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "informal",
+        "work"
+      ],
+      "cross": [
+        "BW",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "描述慢慢開始或適應的做法",
       "review": false
     },
     {
@@ -28496,6 +28593,22 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "典型為表演即興，也指臨機應變",
+      "review": false
+    },
+    {
+      "word": "impulse",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "ER",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "描述人不經思考就想行動的傾向",
       "review": false
     },
     {
@@ -41165,6 +41278,22 @@
       "review": false
     },
     {
+      "word": "peripheral",
+      "topic": "AL",
+      "ctx": [
+        "acad",
+        "work"
+      ],
+      "cross": [
+        "TC",
+        "HM"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "表示邊緣或次要，也用於視野與電腦設備",
+      "review": false
+    },
+    {
       "word": "perk",
       "topic": "BW",
       "ctx": [
@@ -42976,6 +43105,23 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "表達偏好與詢問客人選擇",
+      "review": false
+    },
+    {
+      "word": "preferably",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "email",
+        "biz"
+      ],
+      "cross": [
+        "BW",
+        "DC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "表達條件中的偏好，徵才與訂房常見",
       "review": false
     },
     {
@@ -50308,6 +50454,22 @@
       "review": false
     },
     {
+      "word": "scattered",
+      "topic": "PB",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "AL",
+        "GP"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "形容心思散亂，也形容事物分散",
+      "review": false
+    },
+    {
       "word": "scene",
       "topic": "EP",
       "ctx": [
@@ -53647,6 +53809,23 @@
       "review": false
     },
     {
+      "word": "spike",
+      "topic": "TQ",
+      "ctx": [
+        "biz",
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "FL",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "表示數量突然大幅上升，常用在價格與需求",
+      "review": false
+    },
+    {
       "word": "spill",
       "topic": "DC",
       "ctx": [
@@ -54528,6 +54707,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "貼紙屬日常用品，也指價格標籤",
+      "review": false
+    },
+    {
+      "word": "stimulation",
+      "topic": "HM",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "EC",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "描述頭腦與身體受到的刺激",
       "review": false
     },
     {

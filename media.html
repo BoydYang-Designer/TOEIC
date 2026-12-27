@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影音維護 · TOEIC Daily Coach</title>
+<link rel="stylesheet" href="tailwind.css?v=20261225200506">
+<link rel="stylesheet" href="style.css?v=20261227u">
+<script src="cloud-sync.js?v=20261227u"></script>
+<script src="projects.js?v=20261227m"></script>
+<style>
+.b{border-radius:.5rem;padding:.5rem .875rem;font-size:.875rem;border:1px solid #cbd5e1;cursor:pointer;background:transparent;color:inherit}
+.dark .b{border-color:#475569}
+.b:hover{border-color:#6366f1}
+.b:disabled{opacity:.45;cursor:default}
+.b1{background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:600}
+.bs{padding:.25rem .625rem;font-size:.75rem}
+.i{border-radius:.5rem;border:1px solid #cbd5e1;background:#fff;color:inherit;padding:.5rem .75rem;font-size:.875rem;min-width:0}
+.dark .i{background:#0f172a;border-color:#475569}
+.c{border-radius:.75rem;border:1px solid #e2e8f0;background:#fff;padding:1rem}
+.dark .c{background:#0f172a;border-color:#1e293b}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.g{color:#64748b;font-size:.8125rem;line-height:1.5}
+.dark .g{color:#94a3b8}
+.er{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.5rem;padding:.625rem .75rem;font-size:.875rem;background:#fff1f2;color:#9f1239}
+.dark .er{background:#4c0519;color:#fecdd3}
+.sts{display:flex;gap:.25rem;overflow-x:auto;padding:.25rem .1875rem;scrollbar-width:thin}
+.st{flex:1 0 auto;border:0;border-radius:.5rem;padding:.375rem .5rem;font-size:.75rem;white-space:nowrap;cursor:pointer;background:#f1f5f9;color:#64748b}
+.dark .st{background:#1e293b;color:#94a3b8}
+.st.ok{background:#d1fae5;color:#065f46}
+.dark .st.ok{background:#064e3b;color:#a7f3d0}
+.st.now{background:#4f46e5;color:#fff;font-weight:600}
+.st.on{outline:2px solid #6366f1;outline-offset:1px}
+.st:disabled{cursor:default}
+.bar{height:.5rem;border-radius:1rem;background:#e2e8f0;overflow:hidden}
+.dark .bar{background:#334155}
+.bar>i{display:block;height:100%;background:#4f46e5;transition:width .3s}
+.ch{border:1px solid #e2e8f0;border-radius:.625rem;padding:.75rem;margin-top:.625rem}
+.dark .ch{border-color:#334155}
+.ch.no{opacity:.5}
+.sn{display:flex;align-items:flex-start;gap:.5rem;padding:.25rem 0;font-size:.875rem}
+.sn p{flex:1;min-width:0;margin:0}
+textarea.i{width:100%;line-height:1.7;font-size:1rem;resize:vertical}
+summary{cursor:pointer}
+input[type=range]{accent-color:#4f46e5}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
+<div class="max-w-4xl mx-auto p-4 md:p-8">
+  <div class="r"><a href="index.html" class="nv nv-2">← 回首頁</a></div>
+  <h1 class="text-2xl font-bold mt-2">🎬 影音維護</h1>
+  <p class="g">網址紀錄裡按了「入庫給 AI 做文章」的影片都在這裡。一支一支、一步一步按，不會自己往下跑。</p>
+  <div id="top" class="mt-3"></div>
+  <div id="list" class="mt-3 space-y-3"></div>
+  <div id="proj" class="mt-5"></div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+'use strict';
+try { document.documentElement.classList.toggle('dark', !!JSON.parse(localStorage.getItem('toeicCoachV2') || '{}').dark); } catch (e) {}
+const API = 'http://127.0.0.1:5503/api/', LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname), LK = 'toeicLinksV1';
+const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let SV = null;                                        // 工具回報的狀態
+const STEP = ['', '下載', '降噪', '轉文字', '分章', '校對', '放進本裡', '對時', '補內容'];
+const mmss = s => { s = Math.max(0, Math.round(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+const secs = t => { t = String(t || '').trim(); if (!t) return 0; const p = t.split(/[:：]/).map(Number); return p.some(n => !(n >= 0)) || p.length > 3 ? NaN : p.reduce((a, n) => a * 60 + n, 0); };
+/* ---- 網址紀錄：每次都重新讀，只改 ai 欄位，不會蓋掉其他分頁剛改的內容 ---- */
+const links = () => { try { const a = JSON.parse(localStorage.getItem(LK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+function setAi(id, f) { const L = links(), x = L.find(v => v.id === id); if (!x || !x.ai) return; const o = JSON.stringify(x.ai); Object.assign(x.ai, f); if (JSON.stringify(x.ai) !== o) localStorage.setItem(LK, JSON.stringify(L)); }
+const INBOX = { id: 'binbox', name: '未歸檔', code: 'U' };
+const vols = () => { const v = projVols().map(b => ({ id: b.id, name: b.name, code: b.code })); if (SV) SV.projects.forEach(p => { const b = p.book; if (b && !v.some(q => q.id === b.id || q.name === b.name)) v.push({ id: b.id, name: b.name, code: b.code }); }); return [...v.filter(b => b.id === 'binbox'), ...v.filter(b => b.id !== 'binbox')]; };
+const volSel = (attr, id) => `<select class="i" ${attr}>${vols().map(b => `<option value="${esc(b.id)}" ${b.id === id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>`;
+const volBy = id => vols().find(b => b.id === id) || INBOX;
+
+let ERR = '', ON = false;                  // ON＝工具有開
+const UI = {};                                        // 每支影片：{ step 手動打開的步驟, sents, open 展開的章, txt 還沒存的校對文字 }
+const ui = id => UI[id] = UI[id] || { open: {}, txt: {} };
+async function call(act, body) {
+  const r = await fetch(API + act, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }), j = await r.json();
+  if (!r.ok) throw new Error(j.err || '工具沒有回應'); return j;
+}
+let timer = null, seq = 0;
+async function load(extra) {
+  clearTimeout(timer); const my = ++seq;
+  const mine = links().filter(x => x.ai);
+  try {
+    if (!LOCAL) throw 0;
+    const s = await call('state', Object.assign({ links: mine.map(x => ({ id: x.id, aids: x.ai.aids, url: x.url, note: x.note, book: x.ai.book })) }, extra));
+    if (my !== seq) return; // 有更新的查詢，這份作廢
+    SV = s; ON = true;
+    s.jobs.forEach(j => { if (!j.here && !j.arts) return; const f = { st: j.st, pc: s.pc }; if (j.title) f.title = j.title; if (j.arts) { f.aids = j.arts.map(a => a.id); f.book = { id: j.book.id, name: j.book.name, code: j.book.code }; } setAi(j.id, f); });
+  } catch (e) { if (my !== seq) return; ON = false; }
+  draw(); timer = setTimeout(load, ON ? (SV.now.step ? 1000 : 8000) : 4000);
+}
+async function act(name, body) {
+  ERR = ''; try { await call(name, body); } catch (e) { ERR = e instanceof TypeError ? '連不到工具。請確認「media-0影音維護.py」的黑色視窗還開著。' : e.message; }
+  if (name !== 'proof' || body.ok) await load(); return !ERR;
+}
+window.csBusy = () => !!(ON && SV && SV.now.step) || !$('au').paused || Object.values(UI).some(u => Object.keys(u.txt).length); // 工作中不要自動重新整理
+
+/* ---- 試聽 ---- */
+const au = $('au'); let stopAt = null, PLAY = '';
+function play(key, id, ver, f, a, b) {
+  if (PLAY === key && !au.paused) { au.pause(); return; }
+  const u = API + `audio?id=${encodeURIComponent(id)}&f=${f}&v=${ver}`; if (au.src !== u) au.src = u;
+  stopAt = b || null; PLAY = key; const go = () => { au.currentTime = a || 0; au.play().catch(() => {}); };
+  if (au.readyState) go(); else { au.addEventListener('loadedmetadata', go, { once: true }); au.load(); }
+}
+au.addEventListener('timeupdate', () => { if (stopAt && au.currentTime >= stopAt) au.pause(); });
+['play', 'pause', 'ended'].forEach(e => au.addEventListener(e, () => document.querySelectorAll('[data-pk]').forEach(b => { b.textContent = (PLAY === b.dataset.pk && !au.paused ? '⏸' : '▶') + b.dataset.pl; })));
+const pbtn = (key, id, f, a, b, lb) => `<button type="button" class="b bs" data-act="play" data-pk="${esc(key)}" data-pl="${esc(lb || '')}" data-f="${f}" data-a="${a}" data-b="${b}" aria-label="試聽${esc(lb || '')}">${PLAY === key && !au.paused ? '⏸' : '▶'}${esc(lb || '')}</button>`;
+
+/* ---- 畫面 ---- */
+function drawTop() {
+  let h = '';
+  if (!LOCAL) h = '<div class="c g">這裡只能看進度。要做下一步，請在電腦上雙擊專案裡的「media-0影音維護.py」。</div>';
+  else if (!ON) h = '<div class="c"><b>工具還沒開</b><p class="g mt-1">請在專案資料夾雙擊「<b>media-0影音維護.py</b>」，開著它的黑色視窗，這一頁會自動連上。</p></div>';
+  else {
+    const T = SV.tools, miss = Object.keys(T).filter(k => !T[k]), n = SV.now;
+    if (miss.length) h += `<div class="c"><b>第一次使用：先安裝工具</b><p class="g mt-1">會裝到這台電腦的 Python（不會放進專案，也不會上傳 GitHub），約 100 MB：<br>・yt-dlp：下載影片的聲音<br>・Deno：YouTube 下載要用<br>・ffmpeg：轉 mp3、降噪、切檔<br>・faster-whisper：聽寫（對時工具已經在用，通常裝好了）<br>還缺：${esc(miss.join('、'))}</p><div class="r mt-3"><button type="button" class="b b1" data-act="install" ${n.step ? 'disabled' : ''}>安裝</button></div></div>`;
+    else h += `<div class="r"><span class="g">● 工具已連上（${esc(SV.pc)}）</span><button type="button" class="b bs" data-act="install" ${n.step ? 'disabled' : ''}>更新工具</button><button type="button" class="b bs" data-act="folder">暫存資料夾</button></div>`;
+    if (n.step) h += `<div class="c mt-3"><b>正在做：${esc(n.step)}</b> <span class="g">${esc(n.msg)}</span><div class="bar mt-2"><i style="width:${n.pct == null ? 100 : n.pct}%;${n.pct == null ? 'opacity:.4' : ''}"></i></div><details class="mt-2" data-keep="log" ${LOGO ? 'open' : ''}><summary class="g">細節</summary><pre class="g" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">${esc(n.log.slice(-12).join('\n'))}</pre></details></div>`;
+    else if (n.err && !n.id && !SV.jobs.some(j => j.err === n.err)) h += `<div class="er mt-3">${esc(n.err)}</div>`;
+  }
+  if (ERR) h += `<div class="er mt-3" role="alert">${esc(ERR)}</div>`;
+  put($('top'), h);
+}
+let LOGO = false;
+let IME = false; ['compositionstart', 'compositionend'].forEach(e => document.addEventListener(e, () => { IME = e === 'compositionstart'; }));
+function put(el, h, key) { // 內容有變才重畫；正在打字時不打斷，真的要重畫就把游標放回原位
+  if (el._h === h) return; const f = document.activeElement, k = f && el.contains(f) && f.dataset.in;
+  if (k && (IME || (key && el._k === key && /^(TEXTAREA|INPUT)$/.test(f.tagName) && f.type !== 'checkbox'))) return;
+  const q = k && `[data-in="${k}"]`, bs = k && f.closest('[data-s]'), sel = k && 'selectionStart' in f && f.type !== 'number' ? [f.selectionStart, f.selectionEnd] : null, y = k && f.scrollTop;
+  el.innerHTML = h; el._h = h; el._k = key;
+  const g = k && el.querySelector((bs ? `[data-s="${bs.dataset.s}"] ` : '') + q); if (g) { g.focus({ preventScroll: true }); g.scrollTop = y; if (sel) try { g.setSelectionRange(...sel); } catch (e) {} }
+}
+function draw() {
+  drawTop();
+  const L = links().filter(x => x.ai).sort((a, b) => (b.ai.t || 0) - (a.ai.t || 0)), box = $('list');
+  if (!L.length) put(box, '<div class="c g">還沒有入庫的影片。到首頁的「🔖 網址紀錄」，打開一筆網址，按「🎬 入庫給 AI 做文章」。</div>');
+  else {
+    if (box._h) { box.innerHTML = ''; box._h = ''; }
+    const keep = new Set(L.map(x => 'j-' + x.id)); [...box.children].forEach(e => { if (!keep.has(e.id)) e.remove(); });
+    L.forEach((x, n) => {
+      let el = $('j-' + x.id); if (!el) { el = document.createElement('section'); el.id = 'j-' + x.id; el.className = 'c'; el.dataset.id = x.id; }
+      if (box.children[n] !== el) box.insertBefore(el, box.children[n] || null);
+      const j = jobOf(x.id); put(el, card(x), [ON, j && j.st, j && j.ver, ui(x.id).step, ON && SV.now.step].join('|'));
+    });
+  }
+  drawProj();
+}
+const jobOf = id => ON && SV.jobs.find(j => j.id === id);
+function card(x) {
+  const j = jobOf(x.id), u = ui(x.id), a = x.ai, live = j && (j.here || j.arts || !(a.st > 1)); // live＝這台電腦可以接著做
+  const st = j && live ? j.st : a.st || 1, title = (j && j.title) || a.title || x.note.split('\n')[0] || x.url, cur = Math.min(8, u.step || st), busy = ON && !!SV.now.step;
+  const max = j && j.arts ? 8 : st;
+  let h = `<div class="r" style="justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:0"><b style="overflow-wrap:anywhere">${esc(title)}</b><div class="g" style="overflow-wrap:anywhere">${/^https?:\/\//i.test(x.url) ? `<a class="underline" target="_blank" rel="noopener" href="${esc(x.url)}">${esc(x.url)}</a>` : esc(x.url)}</div></div><span class="g">📘 ${esc((j && j.book || a.book || INBOX).name)}</span></div>`;
+  h += `<div class="sts mt-2">${STEP.slice(1).map((s, k) => { const n = k + 1; return `<button type="button" class="st ${n < st ? 'ok' : n === st ? 'now' : ''} ${n === cur && st < 9 || u.step === n ? 'on' : ''}" data-act="step" data-n="${n}" ${n > max || !live || !ON || (j.arts && n < 7) ? 'disabled' : ''}>${n < st ? '✔ ' : ''}${n} ${s}</button>`; }).join('')}</div>`;
+  if (j && j.err) h += `<div class="er mt-2">${esc(j.err)}</div>`;
+  if (!ON) return h + `<p class="g mt-2">${st >= 9 ? '全部完成。' : `下一步：${st} ${STEP[st]}`}${a.pc ? `（在 ${esc(a.pc)} 做的）` : ''}</p>`;
+  if (!live) return h + `<p class="g mt-2">這支在另一台電腦（${esc(a.pc || '？')}）做到第 ${st} 步，暫存檔在那裡。可以回那台繼續，或在這台重新開始。</p><div class="r mt-2"><button type="button" class="b" data-act="restart">在這台重新開始</button></div>`;
+  return h + `<div class="mt-3">${PANEL[cur](x, j, busy ? 'disabled' : '', u)}</div>`;
+}
+const PANEL = {
+  1: (x, j, d) => `<p class="g">${j.st > 1 ? '已經下載過。重新下載會清掉這支影片目前的降噪、文字和分章。' : '從網址下載聲音；下載不了時，也可以用你自己存好的檔案。'}</p>
+    <div class="r mt-2"><button type="button" class="b b1" data-act="download" ${d}>${j.st > 1 ? '重新下載' : '下載聲音'}</button><label class="b" ${d ? 'style="opacity:.45"' : ''}>選電腦裡的檔案<input type="file" accept="audio/*,video/*,.mkv,.m4a" data-act="file" ${d} style="display:none"></label></div>`,
+  2: (x, j, d, u) => {
+    const nr = u.nr == null ? (j.nr == null ? 10 : j.nr) : u.nr;
+    return `<div class="r"><label class="g" for="nr-${x.id}">降噪強度</label><input id="nr-${x.id}" type="range" min="0" max="30" value="${nr}" data-in="nr" style="flex:1;min-width:8rem"><b data-nr>${nrLab(nr)}</b></div>
+    <div class="r mt-2"><span class="g">只取一段（可不填）：從</span><input class="i" style="width:5.5rem" placeholder="0:00" aria-label="開始時間" data-in="a" value="${esc(u.a == null ? (j.a ? mmss(j.a) : '') : u.a)}"><span class="g">到</span><input class="i" style="width:5.5rem" placeholder="${mmss(j.dur)}" aria-label="結束時間" data-in="b" value="${esc(u.b == null ? (j.b && j.b < j.dur ? mmss(j.b) : '') : u.b)}"><span class="g">全長 ${mmss(j.dur)}</span></div>
+    <div class="r mt-3"><button type="button" class="b ${j.st > 2 ? '' : 'b1'}" data-act="clean" ${d}>${j.st > 2 ? '用這個強度重做' : '開始降噪'}</button>${pbtn(x.id + 'o', x.id, 'orig', 0, 0, ' 原音')}${j.st > 2 ? pbtn(x.id + 'c', x.id, 'clean', 0, 0, ' 降噪後') + (u.step ? next(3) : '') : ''}</div>
+    <p class="g mt-2">降噪能減少冷氣聲、底噪，去不掉背景音樂。太強人聲會變悶，可以換強度重做到滿意。${j.st > 3 ? '只換強度，已經做好的文字會保留；改了起訖時間就要重新轉文字。' : ''}</p>`;
+  },
+  3: (x, j, d) => `<div class="r">${pbtn(x.id + 'c', x.id, 'clean', 0, 0, ' 試聽')}<button type="button" class="b bs" data-act="step" data-n="2">改降噪</button></div>
+    <div class="r mt-3"><select class="i" data-f="model" aria-label="辨識準確度">${Object.entries(SV.models).map(([k, v]) => `<option value="${k}" ${k === (j.model || 'base.en') ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select><button type="button" class="b b1" data-act="text" ${d}>${j.st > 3 ? '重新轉文字' : '開始轉文字'}</button></div>
+    <p class="g mt-2">只支援英文，在這台電腦執行，不用 token。時間大約是影片長度的幾分之一到一倍。${j.st > 3 ? '重新轉文字會清掉目前的分章和校對。' : ''}</p>`,
+  4: (x, j, d, u) => {
+    const ch = j.chaps; if (!u.sents || u.sv !== j.ver + '|' + j.model) { getSents(x.id, j); return '<p class="g">讀取中…</p>'; }
+    const S = u.sents, tot = ch.reduce((a, c) => a + c.n, 0);
+    return `<p class="g">全部 ${tot} 字、${mmss(j.b - j.a)}，目前分成 ${ch.length} 章，每章會變成一篇文章和一個 mp3。切點都在兩句中間。</p>
+    <div class="r mt-2"><span class="g">每章約</span><input class="i" style="width:5rem" type="number" min="50" step="50" value="${u.tg || 300}" data-in="tg" aria-label="每章約幾個字"><span class="g">字</span><button type="button" class="b" data-act="suggest" ${d}>重新建議</button><button type="button" class="b" data-act="nocut" ${d}>不分章</button></div>
+    ${ch.map((c, k) => `<div class="ch ${c.skip ? 'no' : ''}" data-s="${c.s}"><div class="r"><b>第 ${k + 1} 章</b>${pbtn(x.id + 'h' + c.s, x.id, 'clean', c.t0, c.t1, ' 試聽')}<span class="g">${mmss(c.t0)}–${mmss(c.t1)}・${c.n} 字</span><label class="g r" style="gap:.25rem;margin-left:auto"><input type="checkbox" data-in="skip" ${c.skip ? 'checked' : ''}>不要這章</label></div>
+      <input class="i mt-2" style="width:100%" maxlength="120" data-in="ctitle" value="${esc(c.title)}" placeholder="章名（可不填，會用影片標題加編號）" aria-label="第 ${k + 1} 章的章名">
+      ${u.open[c.s] ? S.slice(c.s, c.e).map((s, m) => `<div class="sn">${pbtn(x.id + 's' + (c.s + m), x.id, 'clean', s.t0, s.t1, '')}<p>${m && s.gap >= 0.8 ? `<span class="g">（停 ${s.gap.toFixed(1)} 秒）</span>` : ''}${esc(s.text)}</p>${m ? `<button type="button" class="b bs" data-act="cut" data-k="${c.s + m}" ${d}>✂ 從這句分開</button>` : ''}</div>`).join('') : `<p class="g mt-2" style="overflow-wrap:anywhere">${esc(S[c.s].text)}${c.e - c.s > 1 ? ' … ' + esc(S[c.e - 1].text) : ''}</p>`}
+      <div class="r mt-2"><button type="button" class="b bs" data-act="open">${u.open[c.s] ? '收合' : '看每一句、改切點'}</button>${k ? `<button type="button" class="b bs" data-act="join" ${d}>和上一章合併</button>` : ''}</div></div>`).join('')}
+    <div class="r mt-3"><button type="button" class="b b1" data-act="cutok" ${d}>確認分章</button></div>`;
+  },
+  5: (x, j, d, u) => `<p class="g">聽著聲音把聽錯的字改掉。只放英文；空一行就是換段。會自動存。</p>${j.chaps.filter(c => !c.skip).map((c, k) => {
+      const t = u.txt[c.s] || {};
+      return `<div class="ch" data-s="${c.s}"><div class="r">${pbtn(x.id + 'h' + c.s, x.id, 'clean', c.t0, c.t1, ' 第 ' + (k + 1) + ' 章')}<input class="i" style="flex:1" maxlength="120" data-in="ptitle" value="${esc(t.title == null ? c.title : t.title)}" placeholder="章名（可不填）" aria-label="章名"></div><textarea class="i mt-2" rows="${Math.min(18, Math.max(5, Math.round(c.n / 14)))}" spellcheck="true" lang="en" data-in="ptext" aria-label="第 ${k + 1} 章文字">${esc(t.text == null ? c.text : t.text)}</textarea></div>`; }).join('')}
+    <div class="r mt-3"><button type="button" class="b b1" data-act="proofok" ${d}>校對完成</button><span class="g" data-saved></span></div>`,
+  6: (x, j, d, u) => { const n = j.chaps.filter(c => !c.skip).length; return `<div class="r"><span class="g">放進</span>${volSel('data-in="book" aria-label="放哪一本"', (x.ai.book || INBOX).id)}<span class="g">專案名稱</span><input class="i" style="flex:1;min-width:10rem" maxlength="120" data-in="title" value="${esc(u.title == null ? j.title : u.title)}" aria-label="專案名稱"></div>
+    <div class="r mt-3"><button type="button" class="b b1" data-act="put" ${d}>放進本裡（${n} 篇）</button><button type="button" class="b bs" data-act="step" data-n="5">回去改文字</button></div>
+    <p class="g mt-2">會切好 mp3，並在 daily.json 新增 ${n} 篇文章（先自動備份）。放進去以後還可以改放別的本；文字要改就到網站的維護區改。</p>`; },
+  7: (x, j, d) => `${arts(j)}<div class="r mt-3"><button type="button" class="b ${j.st > 7 ? '' : 'b1'}" data-act="timing" ${d}>${j.st > 7 ? '再跑一次對時' : '開始對時'}</button></div><p class="g mt-2">讓網站知道每一句在第幾秒，並更新音檔清單。每篇約半分鐘到幾分鐘。</p>${move(x, j, d)}`,
+  8: (x, j, d) => `${j.st > 8 ? '<p><b>全部完成 🎉</b></p>' : '<p class="g">剩下中文、單字、測驗、詳解，要由 AI 做。兩種做法選一種：</p>'}${arts(j)}
+    ${j.st > 8 ? '' : `<div class="r mt-3"><button type="button" class="b b1" data-act="ask">複製給 Claude 的話</button><a class="b" href="daily.html#lack">自己貼提示詞（文章待補）</a></div><p class="g mt-2">給 Claude：按左邊的按鈕，貼到專案對話就好。自己貼：到「🧩 文章待補」複製提示詞，合併後再到「📌 入庫彙整」補詳解。</p>`}${move(x, j, d)}`
+};
+const nrLab = n => n + (n == 0 ? '（關）' : n <= 8 ? '（弱）' : n <= 18 ? '（中）' : '（強）');
+const next = n => `<button type="button" class="b b1" data-act="step" data-n="${n}">下一步：${STEP[n]}</button>`;
+const arts = j => j.arts.map(a => `<div class="sn"><p><b>${esc(lab(a, j))}</b> ${esc(a.tag)}<br><span class="g">對時 ${a.got}／${a.n} 句${a.got && a.got < a.n ? '（有漏句，可到維護區看）' : ''}・${a.lack.length ? '還缺：' + esc(a.lack.join('、')) : '內容齊了 ✔'}</span></p></div>`).join('');
+const lab = (a, j) => `${j.book ? j.book.code + j.book.no + '-' + a.id.split('-')[1] : a.id}`;
+const move = (x, j, d) => `<div class="r mt-3"><span class="g">現在放在「${esc(j.book.name)}」，改放</span>${volSel('data-f="mv" aria-label="改放哪一本"', j.book.id)}<button type="button" class="b bs" data-act="move" data-w="${j.week}" ${d}>改本</button></div>`;
+async function getSents(id, j) { const u = ui(id), sv = j.ver + '|' + j.model; if (u.ld) return; u.ld = 1; try { u.sents = await call('sents', { id }); u.sv = sv; } catch (e) {} u.ld = 0; const x = links().find(v => v.id === id), el = $('j-' + id); if (x && el) put(el, card(x)); }
+let POPEN = false;
+function drawProj() {
+  if (!ON) { put($('proj'), ''); return; }
+  const d = SV.now.step ? 'disabled' : '';
+  put($('proj'), `<details class="c" data-keep="proj" ${POPEN ? 'open' : ''}><summary class="font-bold">📚 專案改放別的本</summary><p class="g mt-1">整個專案一起搬；文章編號、mp3 和學習紀錄都不變。最早的 8 個內建專案不在這裡。</p>${SV.projects.map(p => `<div class="sn" style="flex-wrap:wrap;align-items:center"><p style="min-width:10rem"><b>${esc(p.name)}</b> <span class="g">${p.n} 篇・${esc(p.book ? p.book.name : '工作專案本')}</span></p>${volSel('data-f="mv" aria-label="改放哪一本"', p.book ? p.book.id : 'work')}<button type="button" class="b bs" data-act="move" data-w="${p.week}" ${d}>改本</button></div>`).join('')}</details>`);
+}
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.keep; if (k === 'log') LOGO = e.target.open; if (k === 'proj') POPEN = e.target.open; }, true);
+
+/* ---- 操作 ---- */
+const reserve = () => { try { const g = (JSON.parse(localStorage.getItem('toeicCoachV2') || '{}').gen) || {}; return Object.keys(g).filter(k => g[k] && g[k].cp).map(k => (/^w(\d+)d8-/.exec(k) || [])[1]).filter(Boolean).map(Number); } catch (e) { return []; } }; // 新增文章已複製提示詞、還沒合併的編號
+const cutBody = (id, ch, cuts) => ({ id, cuts: cuts || ch.map(c => c.s), titles: Object.fromEntries(ch.map(c => [c.s, c.title])), skips: Object.fromEntries(ch.map(c => [c.s, c.skip])) });
+const saveT = {};
+async function flush(id, ok) { // 存校對文字；存成功才清掉「還沒存」
+  clearTimeout(saveT[id]); const u = ui(id), sent = u.txt, j = jobOf(id); if (!ok && !Object.keys(sent).length) return true;
+  const body = {}; j.chaps.forEach(c => { const t = sent[c.s]; if (t) { body[c.s] = { title: t.title == null ? c.title : t.title, text: t.text == null ? c.text : t.text }; } else if (ok) body[c.s] = { title: c.title, text: c.text }; });
+  const snap = JSON.stringify(sent), good = await act('proof', { id, chaps: body, ok: ok ? 1 : 0 });
+  if (good) { Object.entries(body).forEach(([s, v]) => { const c = j.chaps.find(q => String(q.s) === s); if (c) Object.assign(c, v); }); if (JSON.stringify(u.txt) === snap) u.txt = {}; }
+  const el = $('j-' + id), sp = el && el.querySelector('[data-saved]'); if (sp) sp.textContent = good ? '已存 ✔' : '還沒存到：' + ERR; if (!good) drawTop(); return good;
+}
+document.addEventListener('input', e => {
+  const t = e.target, k = t.dataset.in, box = t.closest('[data-id]'); if (!k || !box) return; const id = box.dataset.id, u = ui(id);
+  if (k === 'nr') { u.nr = +t.value; box.querySelector('[data-nr]').textContent = nrLab(+t.value); }
+  else if (['a', 'b', 'tg', 'title'].includes(k)) u[k] = t.value;
+  else if (k === 'ptitle' || k === 'ptext') { const s = t.closest('[data-s]').dataset.s; (u.txt[s] = u.txt[s] || {})[k === 'ptext' ? 'text' : 'title'] = t.value; box.querySelector('[data-saved]').textContent = '…'; clearTimeout(saveT[id]); saveT[id] = setTimeout(() => flush(id), 1200); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target, k = t.dataset.in, box = t.closest('[data-id]'); if (!box) return; const id = box.dataset.id;
+  if (t.dataset.act === 'file' && t.files[0]) {
+    const f = t.files[0]; if (jobOf(id).st > 1 && !confirm('換檔案會清掉這支影片目前的降噪、文字和分章，要繼續嗎？')) { t.value = ''; return; }
+    ERR = ''; ui(id).step = 0; ui(id).txt = {}; try { const r = await fetch(API + `file?id=${encodeURIComponent(id)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f }); if (!r.ok) ERR = (await r.json()).err; } catch (x) { ERR = '檔案傳不過去，請再試一次。'; } load();
+  }
+  else if (k === 'book') setAi(id, { book: volBy(t.value) });
+  else if (k === 'ctitle' || k === 'skip') { const ch = jobOf(id).chaps, c = ch.find(q => String(q.s) === t.closest('[data-s]').dataset.s); if (k === 'skip') c.skip = t.checked; else c.title = t.value; act('cut', cutBody(id, ch)); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled || b.type === 'file') return; const A = b.dataset.act, box = b.closest('[data-id]');
+  if (A === 'install') return act('install', {}); if (A === 'folder') return act('folder', {});
+  if (A === 'move') { const s = b.parentNode.querySelector('[data-f=mv]'), v = volBy(s.value); if (confirm(`把這個專案改放到「${v.name}」？`)) act('move', { id: box ? box.dataset.id : undefined, week: +b.dataset.w, book: v }); return; }
+  if (!box) return; const id = box.dataset.id, u = ui(id), j = jobOf(id), x = links().find(v => v.id === id);
+  if (A === 'play') return play(b.dataset.pk, id, j.ver, b.dataset.f, +b.dataset.a, +b.dataset.b);
+  if (A === 'step') { if (!(await flush(id))) return; const n = +b.dataset.n; u.step = n === j.st || n === Math.min(8, j.st) ? 0 : n; return draw(); }
+  if (A === 'open') { const s = b.closest('[data-s]').dataset.s; u.open[s] = !u.open[s]; return draw(); }
+  if (A === 'restart') { setAi(id, { st: 1, pc: '' }); return load(); }
+  if (A === 'ask') {
+    const t = `請幫我補影音維護做好的文章內容：${j.arts.map(a => a.id).join('、')}（「${j.title || j.arts[0].tag}」，在${j.book.name}）。\n要補中文翻譯、難度、核心單字／片語、隨堂測驗、句型，以及單字詳解、分類、缺的 mp3 和考題。文稿不要改；疑似聽錯的字列給我看。我用的電腦：${SV.pc}。`;
+    try { await navigator.clipboard.writeText(t); b.textContent = '已複製 ✔'; } catch (er) { prompt('請複製這段文字：', t); } return;
+  }
+  const done = () => { u.step = 0; };
+  if (A === 'download') { if (j.st > 1 && !confirm('重新下載會清掉目前的降噪、文字和分章，要繼續嗎？')) return; u.txt = {}; done(); return act('download', { id, url: x.url }); }
+  if (A === 'clean') {
+    const a = secs(u.a == null ? (j.a ? mmss(j.a) : '') : u.a), z = secs(u.b == null ? (j.b && j.b < j.dur ? mmss(j.b) : '') : u.b);
+    if (Number.isNaN(a) || Number.isNaN(z)) { ERR = '時間請寫成 1:30 這種格式。'; return drawTop(); }
+    const near = (p, q) => q != null && Math.abs(p - q) < 1, A2 = near(a, j.a) ? j.a : a, Z2 = near(z || j.dur, j.b) ? j.b : z || j.dur;
+    if (j.chaps && (A2 !== j.a || Z2 !== j.b) && !confirm('改了起訖時間，要重新轉文字，目前的分章和校對會清掉。要繼續嗎？')) return;
+    u.step = 2; return act('clean', { id, nr: u.nr == null ? (j.nr == null ? 10 : j.nr) : u.nr, a: A2, b: Z2 }); // 重做後停在這一步，方便比較
+  }
+  if (A === 'text') { if (j.chaps && !confirm('重新轉文字會清掉目前的分章和校對，要繼續嗎？')) return; u.txt = {}; u.sents = null; done(); return act('text', { id, model: box.querySelector('[data-f=model]').value }); }
+  if (A === 'suggest' || A === 'nocut') { u.open = {}; return act('cut', { id, target: A === 'nocut' ? 0 : Math.max(50, +u.tg || 300) }); }
+  if (A === 'cut') { const k = +b.dataset.k; u.open[k] = 1; return act('cut', cutBody(id, j.chaps, [...j.chaps.map(c => c.s), k])); }
+  if (A === 'join') { const s = +b.closest('[data-s]').dataset.s; return act('cut', cutBody(id, j.chaps, j.chaps.map(c => c.s).filter(c => c !== s))); }
+  if (A === 'cutok') { if (await act('cut', Object.assign(cutBody(id, j.chaps), { ok: 1 }))) { done(); draw(); } return; }
+  if (A === 'proofok') { if (await flush(id, true)) { done(); draw(); } return; }
+  if (A === 'put') { done(); return act('put', { id, title: (u.title == null ? j.title : u.title).trim(), book: x.ai.book || INBOX, reserve: reserve() }); }
+  if (A === 'timing') { done(); return act('timing', { id, aids: x.ai.aids }); }
+});
+load();
+</script>
+</body>
+</html>

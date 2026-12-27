@@ -1549,6 +1549,7 @@ function mtItems() { // 文章待補／入庫彙整／新單字／單字分類�
   let qbN = null; // AI 考題維護：考點還沒全部有 AI 題涵蓋的字數
   try { if (typeof dnQbList === 'function' && typeof dnQbOk === 'function' && dnQbOk()) qbN = dnQbList().length; } catch (e) {}
   const lkN = DATA.filter(lkTodo).length;
+  let mdN = 0; try { mdN = JSON.parse(localStorage.getItem('toeicLinksV1') || '[]').filter(x => x.ai && !(x.ai.st >= 9)).length; } catch (e) {} // 影音維護：入庫的影片還沒做完的
   return [
     { on: 'openLack()', on_: v === 'pmaint', t: '🧩 文章待補', sub: lkN ? '未完成 ' + lkN + ' 篇' : '都完成 ✔', cls: lkN ? amber : '' },
     { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
@@ -1558,7 +1559,8 @@ function mtItems() { // 文章待補／入庫彙整／新單字／單字分類�
     { on: "dnNav('groups')", on_: v === 'groups', t: '🔗 深入詳解', sub: typeof gpCounts === 'function' ? '待生成 ' + gpCounts().todo : '', cls: typeof gpCounts === 'function' && gpCounts().todo ? amber : '' },
     { on: "dnNav('qbank')", on_: v === 'qbank', t: '🎯 AI 考題維護', sub: qbN == null ? '' : '待出題／更新 ' + qbN + ' 字', cls: qbN ? amber : '' },
     { on: "dnNav('reports')", on_: v === 'reports', t: '⚑ 詳解回報', sub: '待處理 ' + dnOpenRpN(0, 'nq') + (gapN == null ? '' : '・待補齊 ' + gapN), cls: dnOpenRpN(0, 'nq') ? 'text-rose-600 dark:text-rose-400' : (gapN ? amber : '') },
-    { on: "dnNav('qrep')", on_: v === 'qrep', t: '🧪 測驗回報', sub: '待處理 ' + dnOpenRpN(0, 'quiz'), cls: dnOpenRpN(0, 'quiz') ? 'text-rose-600 dark:text-rose-400' : '' }
+    { on: "dnNav('qrep')", on_: v === 'qrep', t: '🧪 測驗回報', sub: '待處理 ' + dnOpenRpN(0, 'quiz'), cls: dnOpenRpN(0, 'quiz') ? 'text-rose-600 dark:text-rose-400' : '' },
+    { on: "location.href='media.html'", on_: false, t: '🎬 影音維護', sub: mdN ? '未完成 ' + mdN + ' 支' : '影片做成文章', cls: mdN ? amber : '' }
   ];
 }
 const mtTile = o => `<button onclick="${o.on}" class="${btn} ${card} !px-3 !py-2.5 text-left leading-snug ${o.on_ ? 'ring-2 ring-indigo-400 bg-indigo-50 dark:bg-indigo-950' : 'hover:ring-1 hover:ring-indigo-300'}"><span class="block text-sm font-semibold">${o.t}</span><span class="block text-xs mt-0.5 ${o.cls || 'text-slate-500'}">${o.sub}</span></button>`;
@@ -2889,12 +2891,12 @@ async function boot() {
   try {
     try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
     if (location.hash === '#last') { const l = S.last && find(S.last.w, S.last.d); history.replaceState(history.state, '', location.pathname + location.search); if (l) UX.pend = [l.week, l.day]; } // 首頁「繼續上次的文章」
-    const ld = /^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
-    if (/^#(tsl|wmaint|maint|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
+    const ld = /^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
+    if (/^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     const pos = !ld && !UX.pend && !location.hash ? uxPosLoad() : null, posY = pos ? uxPosApply(pos) : 0; // 重新整理：回到原本的文章與位置
     render(); uxReady(); uxAfterRender(); uxScrollBack(posY); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
-    if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
+    if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#lack') { enterSec('maint'); openLack(); } else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }
     try { // 單字練習開著時重新載入 → 再打開

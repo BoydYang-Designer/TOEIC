@@ -2,11 +2,13 @@
    只影響顯示：文章 id（w1d8-1…）、mp3 檔名、學習紀錄都不變。要改就改下面的 PROJ_VOLS：
    · 換代號：改 code（例如 'V' 改成 'S'）
    · 換到另一本、換順序：移動 [週次, 名稱] 那一筆；編號＝在該本裡的第幾個（週次＝daily.json 的 week）
+   「未歸檔」是還不知道放哪一本時的暫放處；專案要改放別的本，用 media.html「影音維護」的「專案改放別的本」。
    以後新增的專案不用寫在這裡：新增文章時選的本會存在文章的 book 欄位 { id 本, name 本名, code 代號, no 第幾個專案 }；沒有 book 的排在「工作專案本」最後面。專案名稱用文章裡的 project。改完把三個 html 裡 projects.js?v= 的版本號加一。 */
 const PROJ_VOLS = [
   { id: 'work', name: '工作專案本', code: 'P', list: [[1, 'Nimble'], [2, 'Magic Connect'], [3, 'Nano／Pocket Click'], [4, 'Super Lite']] },
   { id: 'speak', name: '口說練習本', code: 'V', list: [[5, '短影音'], [7, 'My Speech Collection'], [8, 'Small talk practice']] },
-  { id: 'case', name: '實際案例本', code: 'C', list: [[6, 'Azure 退款']] }
+  { id: 'case', name: '實際案例本', code: 'C', list: [[6, 'Azure 退款']] },
+  { id: 'binbox', name: '未歸檔', code: 'U', list: [] }
 ];
 /* 自己按「＋」新增的本：localStorage toeicBooksV1（會雲端同步）。代號：存過的照用，沒存過的依新增順序給還沒用過的字母 */
 const VOL_KEY = 'toeicBooksV1';
