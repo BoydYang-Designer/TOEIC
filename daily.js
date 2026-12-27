@@ -119,9 +119,9 @@ function spRun(from, end) { // end＝只念到這個字元位置就暫停（單�
     from = Math.max(0, Math.min(from, Sp.text.length));
     const u = new SpeechSynthesisUtterance(end ? Sp.text.slice(from, end) : Sp.text.slice(from));
     setVoice(u); u.rate = Sp.rate;
-    Sp.endIdx = null; Sp.offset = from; Sp.pos = from; Sp.gotB = false; Sp.t0 = Date.now(); Sp.st = 'playing';
+    UX.fin = ''; Sp.endIdx = null; Sp.offset = from; Sp.pos = from; Sp.gotB = false; Sp.t0 = Date.now(); Sp.st = 'playing';
     u.onboundary = e => { if (tok === Sp.tok) { Sp.gotB = true; Sp.pos = from + e.charIndex; } };
-    u.onend = () => { if (tok === Sp.tok) { if (end) { Sp.st = 'paused'; Sp.pos = end; spMarkEnd(end, true); } else { Sp.st = 'idle'; Sp.pos = 0; } spUI(); } };
+    u.onend = () => { if (tok === Sp.tok) { if (end) { Sp.st = 'paused'; Sp.pos = end; spMarkEnd(end, true); } else { Sp.st = 'idle'; Sp.pos = 0; spUI(); uxFin(Sp.id); return; } spUI(); } };
     u.onerror = e => { if (tok === Sp.tok && e.error !== 'canceled' && e.error !== 'interrupted') { Sp.st = 'idle'; spUI(); } };
     speechSynthesis.speak(u);
   } catch(e) { alert('您的瀏覽器不支援即時語音朗讀'); Sp.st = 'idle'; }
@@ -134,12 +134,12 @@ function spAudioFail(au) { // 找不到／無法播放 mp3 → 自動改用瀏�
   if (typeof dnToast === 'function') dnToast('🤖 mp3 讀不到，改用機器發音');
 }
 function spWire(au, x) { // 播放器的事件（第一次播放、連續聽換下一篇共用）
-  const id = idOf(x); Sp.au = au;
-  au.ontimeupdate = () => { if (Sp.au === au) spHl(id, au.currentTime); };
-  au.onended = () => { if (Sp.au !== au || uxEnded(au)) return; Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); };
+  const id = idOf(x); Sp.au = au; UX.fin = '';
+  au.ontimeupdate = () => { if (Sp.au === au) { spHl(id, au.currentTime); uxPlaySave(2000); } };
+  au.onended = () => { if (Sp.au !== au) return; const q = spQuiet; if (!q) uxPlayDel(id); if (uxEnded(au)) return; Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); if (!q) uxFin(id); };
   au.onerror = () => spAudioFail(au);
   au.onplaying = () => { if (Sp.au === au && Sp.st === 'loading') { Sp.st = 'playing'; spUI(); } };
-  au.onpause = () => { if (Sp.au === au && Sp.st === 'playing' && !au.ended) { Sp.st = 'paused'; spUI(); } }; // 被系統暫停（來電、拔耳機）：按鈕跟著變
+  au.onpause = () => { if (Sp.au === au && Sp.st === 'playing' && !au.ended) { Sp.st = 'paused'; uxPlaySave(); spUI(); } }; // 被系統暫停（來電、拔耳機）：按鈕跟著變
 }
 function spPlay(au) {
   au.play().catch(e => {
@@ -157,11 +157,12 @@ function spToggle(id, startAt, stopAt, quiet) {
     try { au.defaultPlaybackRate = Sp.speed; au.playbackRate = Sp.speed; au.preservesPitch = true; au.webkitPreservesPitch = true; } catch(e) {}
     Sp.au = au; Sp.mode = 'audio'; Sp.st = 'loading'; // 先顯示「載入中」，真的出聲（playing 事件）才切成播放中
     if (startAt) { const go = () => { try { au.currentTime = startAt; } catch (e) {} }; au.addEventListener('loadedmetadata', go, { once: true }); }
+    else if (startAt == null) uxPlayFrom(au, x); // 按「播放」：從上次聽到的地方接著播
     spWire(au, x); spPlay(au);
     spUI(); return;
   }
   if (Sp.mode === 'audio') {
-    if (Sp.st === 'playing' || Sp.st === 'loading') { Sp.au.pause(); Sp.st = 'paused'; } else { Sp.au.play(); Sp.st = 'playing'; }
+    if (Sp.st === 'playing' || Sp.st === 'loading') { Sp.au.pause(); Sp.st = 'paused'; uxPlaySave(); } else { Sp.au.play(); Sp.st = 'playing'; }
     spUI(); return;
   }
   if (Sp.st === 'playing') { spCps(); Sp.pos = spNow(); Sp.tok++; speechSynthesis.cancel(); Sp.st = 'paused'; spUI(); }
@@ -216,6 +217,7 @@ function spSentGo(dir) { // dir＝-1 上一句／+1 下一句（需要 timing；
   return true;
 }
 function spStop() {
+  uxPlaySave();
   Sp.jumpIdx = -1; Sp.endIdx = null; Sp.stopAt = null; Sp.tok++; Sp.st = 'idle'; Sp.pos = 0; Sp.id = null; Sp.mode = ''; spClearHl();
   if (Sp.au) { Sp.au.onerror = null; Sp.au.onended = null; Sp.au.pause(); Sp.au = null; }
   try { speechSynthesis.cancel(); } catch(e) {}
@@ -230,10 +232,12 @@ function spHtml(id) {
   const line = base + 'border-2 border-indigo-500 bg-white hover:bg-indigo-50 text-indigo-700 dark:bg-slate-900 dark:hover:bg-indigo-950 dark:text-indigo-200';
   const ic = c => `<span class="text-xl md:text-base leading-none" aria-hidden="true">${c}</span>`;
   const tip = Sp.mode === 'audio' ? '音檔' : '語音合成';
+  const at = mine ? 0 : uxPlayAt(id); // 上次聽到的秒數（沒有＝0）
   const font = typeof rdBarH === 'function' ? rdBarH() : '';
-  return `<div class="grid grid-cols-[1fr_1.2fr_1fr_1.45fr] gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
+  return `<div class="sp-grid grid gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
         <button id="sp-back" onclick="spBack()" ${!mine ? 'disabled' : ''} title="倒轉 4 秒（鍵盤 ←）" aria-label="倒轉 4 秒（鍵盤 ←）" class="${soft}">${ic('⏪')}<span>4 秒</span></button>
-        <button id="sp-play" onclick="spToggle('${id}')" title="${mine ? tip : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing ? '⏸' : '▶')}<span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
+        <button id="sp-play" onclick="spToggle('${id}')" title="${mine ? tip : at ? '從上次聽到的 ' + uxClock(at) + ' 接著播' : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing ? '⏸' : '▶')}<span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : at ? '接著聽' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
+        <button id="sp-top" onclick="uxRestart('${id}')" title="整篇從頭播" aria-label="整篇從頭播" class="${soft}">${ic('⏮')}<span>從頭播</span></button>
         <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成整篇連播）' : Sp.next ? '目前：播完自動接下一篇（點一下改成單句）' : '目前：整篇連續播放（點一下改成播完接下一篇）'}" class="${line}">${ic(Sp.one ? '🔂' : Sp.next ? '⏭' : '🔁')}<span>${Sp.one ? '單句' : Sp.next ? '連續聽' : '連播'}</span></button>
         <div class="flex flex-col gap-1 min-w-0 h-14">
           <select id="sp-speed" onchange="this.blur(); spSetSpeed(this.value)" aria-label="語速" title="語速" class="block min-w-0 w-full min-h-0 flex-1 basis-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-center cursor-pointer" style="text-align-last:center">${SP_SPEEDS.map(v => `<option value="${v}"${v === Sp.speed ? ' selected' : ''}>${v}×</option>`).join('')}</select>
@@ -404,7 +408,7 @@ setInterval(() => {
   if (Sp.stopAt == null || Sp.mode !== 'audio' || !a || Sp.st !== 'playing' || a.currentTime < Sp.stopAt) return;
   const end = Sp.stopAt; Sp.stopAt = null; a.pause();
   try { a.currentTime = end; } catch (e) {}
-  Sp.st = 'paused'; spMarkEnd(end, false); spHl(Sp.id, end - 0.01); spUI();
+  Sp.st = 'paused'; uxPlaySave(); spMarkEnd(end, false); spHl(Sp.id, end - 0.01); spUI();
 }, 20);
 // 播放列固定在畫面上方（手機要避開最上面的 #side）：把 #side 的高度寫進 --side-h
 (function () { const s = document.getElementById('side'); if (!s) return; const set = () => document.documentElement.style.setProperty('--side-h', (matchMedia('(max-width:767px)').matches ? s.offsetHeight : 0) + 'px'); set(); addEventListener('resize', set); if (window.ResizeObserver) new ResizeObserver(set).observe(s); })();
@@ -419,13 +423,13 @@ function spMini() { // 手機底部浮動播放列：捲到測驗區時仍可暫
     <button onclick="spToggle(Sp.id)" class="${b}${Sp.st === 'loading' ? ' animate-pulse' : ''}">${Sp.st === 'loading' ? '⏳' : Sp.st === 'playing' ? '⏸' : '▶'}</button>
     <button onclick="spStop()" class="${b}">⏹</button></div>`;
 }
-function spRender(el) { // 語速選單開著時（例如單句播完自動暫停），只換三顆按鈕，避免選單被重繪關掉
+function spRender(el) { // 語速選單開著時（例如單句播完自動暫停），只換四顆按鈕，避免選單被重繪關掉
   const html = spHtml(el.dataset.id), a = document.activeElement;
   if (!a || a.id !== 'sp-speed' || !el.contains(a)) { el.innerHTML = html; return; }
   const t = document.createElement('div'); t.innerHTML = html;
-  ['sp-back', 'sp-play', 'sp-one'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
+  ['sp-back', 'sp-play', 'sp-top', 'sp-one'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
 }
-function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); uxMedia(); }
+function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); uxMedia(); uxFinDraw(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && !(Sp.next && Sp.mode === 'audio' && (Sp.st === 'playing' || Sp.st === 'loading'))) spStop(); }); // 連續聽：鎖定畫面、切到別的 App 也繼續播
 window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch(e) {} });
 /* 鍵盤（閱讀頁、正在播放／暫停中才生效）：空白鍵＝暫停／繼續，← 倒轉 4 秒，→ 快轉 4 秒，↑ 這句播完＝重播這句、沒播完＝上一句，↓ 下一句。
@@ -1925,7 +1929,7 @@ function renderDay() {
       <button onclick="setTextMode('en')" class="text-xs text-indigo-600 dark:text-indigo-400 underline">顯示英文文稿</button>
     </div>`;
   }
-  h += `</section>`;
+  h += `<div id="sp-fin"></div></section>`; // 整篇播完後出現「播下一篇」（ux.js 的 uxFinDraw）
 
   // 本篇文章／詳解延伸／隨堂測驗／語音練習：點了開便利貼視窗
   h += dayBtnsHtml(x, r);

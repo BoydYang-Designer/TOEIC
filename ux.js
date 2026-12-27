@@ -1,4 +1,4 @@
-/* ux.js — 使用體驗：載入畫面、考題延後載入、點單字先看小卡片、手機文章頁縮成一排、重新整理留在原文章、電腦的「上一頁」、鎖定畫面控制
+/* ux.js — 使用體驗：載入畫面、考題延後載入、點單字先看小卡片、手機文章頁縮成一排、重新整理留在原文章、電腦的「上一頁」、鎖定畫面控制、記住每篇聽到哪
    由 daily.html 在 daily.js 之前載入；裡面只在執行時才用到 daily.js／notes.js／quiz.js 的函式。樣式在 style.css 最下面「使用體驗」。 */
 
 /* ===== 1. 載入題庫：顯示進度；先放上次的總表（只供看與預先點選），題庫好了才換成真的 ===== */
@@ -207,12 +207,13 @@ function uxNextArt(x, step) { // 同一本裡，下一篇有 mp3 的文章
 }
 function uxListenTo(y, au) { // 換到另一篇繼續播。沿用同一個播放器：手機鎖定時，新的播放器會被擋
   if (!y || !au) return false;
+  uxPlaySave();
   Sp.au = null; Sp.id = null; Sp.st = 'idle'; Sp.mode = ''; Sp.stopAt = null; au.onended = au.onerror = au.ontimeupdate = au.onplaying = au.onpause = null;
   const keep = TBACK; cur = Object.assign({ w: y.week, d: y.day, nw: y.week, view: 'day', showTranscript: false }, TXPREF || {}); SEC = 'learn';
   if (keep) TBACK = Object.assign({}, keep, { w: y.week, d: y.day });
   S.last = { w: y.week, d: y.day }; save(); uxLastInfo(y); render(); window.scrollTo({ top: 0, behavior: 'instant' });
   spFollowSet(true); Sp.id = idOf(y); Sp.text = y.passage; Sp.cps = 0; Sp.mode = 'audio'; Sp.st = 'loading';
-  au.src = audioSrc(y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
+  au.src = audioSrc(y); uxPlayFrom(au, y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
 }
 function uxEnded(au) { // 整篇播完；回傳 true＝已接下一篇
   if (!Sp.next || cur.view !== 'day' || cur.dp || WC.o) return false;
@@ -236,10 +237,68 @@ function uxMedia() { // 更新鎖定畫面的標題與狀態
 /* ===== 8. 給首頁「今天」卡片用：上次那一篇的標題（只存在這台裝置） ===== */
 function uxLastInfo(x) { try { localStorage.setItem('dailyLastInfo', JSON.stringify({ w: x.week, d: x.day, t: wdLab(x), s: x.tag || '' })); } catch (e) {} }
 
+/* ===== 9. 每篇 mp3 記住聽到哪、從頭播、播完出現「播下一篇」 =====
+   位置只存在這台裝置（不跨裝置同步）：dailyListen＝{ 文章id: 秒數 }。常用句播放（spQuiet）不算 */
+const UX_LS = 'dailyListen'; let uxLsT = 0;
+function uxPlayMap() { try { const o = JSON.parse(localStorage.getItem(UX_LS) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function uxPlayPut(id, t) { const o = uxPlayMap(); if (t) o[id] = Math.round(t * 10) / 10; else if (id in o) delete o[id]; else return; try { localStorage.setItem(UX_LS, JSON.stringify(o)); } catch (e) {} }
+const uxPlayAt = id => +uxPlayMap()[id] || 0;
+const uxPlayDel = id => uxPlayPut(id, 0);
+const uxClock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+function uxPlaySave(gap) { // gap＝距離上次至少幾毫秒才存（播放中）；沒給＝馬上存（暫停、離開）
+  const a = Sp.au; if (!a || Sp.mode !== 'audio' || !Sp.id || spQuiet || Sp.st === 'loading') return;
+  if (gap && Date.now() - uxLsT < gap) return;
+  const t = a.currentTime; if (!t) return; // 還沒載入：不要蓋掉原本的紀錄
+  uxLsT = Date.now(); uxPlayPut(Sp.id, t < 3 || a.duration && t > a.duration - 1 ? 0 : t); // 剛開頭、已到結尾：下次從頭
+}
+function uxPlayFrom(au, x) { // 從上次的位置接著播：退到那一句的開頭；停在句尾時從下一句開始
+  const id = idOf(x); let t = uxPlayAt(id); if (!t) return;
+  const tm = x.timing && tmOk(x) ? x.timing : null;
+  if (tm) {
+    let i = -1; tm.forEach((s, k) => { if (s.start <= t + 0.05) i = k; });
+    if (i >= 0) { if (t >= tm[i].end - 0.1 && tm[i + 1]) i++; t = Math.max(0, tm[i].start - 0.1); }
+  } else t = Math.max(0, t - 2);
+  if (t < 1) return;
+  au.addEventListener('loadedmetadata', () => {
+    if (Sp.au !== au || Sp.id !== id || au.duration && t > au.duration - 1) return;
+    try { au.currentTime = t; } catch (e) { return; }
+    dnToast('從上次聽到的 ' + uxClock(t) + ' 接著播');
+  }, { once: true });
+}
+function uxRestart(id) { // 「從頭播」：整篇從頭，單句模式也會一路播到完
+  uxPlayDel(id);
+  if (Sp.id !== id || Sp.st === 'idle' || Sp.st === 'loading') { if (Sp.id) spStop(); uxPlayDel(id); spToggle(id); return; }
+  spQuiet = false; Sp.jumpIdx = -1; Sp.endIdx = null; Sp.stopAt = null; spFollowSet(true);
+  if (Sp.mode !== 'audio' || !Sp.au) { spRun(0); return; }
+  try { Sp.au.currentTime = 0; } catch (e) {}
+  if (Sp.st === 'paused') { Sp.st = 'playing'; spPlay(Sp.au); }
+  spUI();
+}
+function uxFin(id) { // 整篇播完：文章下方出現「播下一篇」，畫面捲到那裡
+  const x = find(cur.w, cur.d); if (cur.view !== 'day' || !x || idOf(x) !== id) return;
+  UX.fin = id; uxFinDraw();
+  const b = document.getElementById('sp-fin'); if (!b || cur.dp || BKOPEN || WC.o) return;
+  if (!spFollowOn) { dnToast('這篇播完了，文章最下面可以播下一篇'); return; } // 自己滑到別處看：不拉走畫面
+  spScrollTo(scrollY + b.getBoundingClientRect().bottom - innerHeight + 24);
+}
+function uxFinDraw() {
+  const b = document.getElementById('sp-fin'); if (!b) return;
+  const x = find(cur.w, cur.d), id = x && idOf(x); if (UX.fin && UX.fin !== id) UX.fin = '';
+  const on = !!UX.fin && Sp.st === 'idle', y = on && uxNextArt(x, 1);
+  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p><button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button><small>${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : '<p>✓ 這篇播完了，這一本已經聽到最後一篇</p>';
+  if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
+}
+function uxPlayNext() {
+  const x = find(cur.w, cur.d), y = x && uxNextArt(x, 1); if (!y) return;
+  if (Sp.id) spStop();
+  const au = new Audio(); try { au.preservesPitch = true; au.webkitPreservesPitch = true; } catch (e) {}
+  uxListenTo(y, au);
+}
+
 /* 每次 render 之後（daily.js 呼叫） */
 function uxAfterRender() {
   if (WC.o && (cur.view !== 'day' || cur.w != WC.o.w0 || cur.d != WC.o.d0)) wcClose();
   if (cur.view !== 'day' || scrollY < 60) uxMin(false);
   if (UX.ready && uxNeedQuiz()) qzEnsure();
-  uxSnapSave(); uxPosSave(); uxGuard();
+  uxFinDraw(); uxSnapSave(); uxPosSave(); uxGuard();
 }

@@ -593,9 +593,10 @@ body.rd-min #sp-bar{flex-wrap:nowrap;gap:.5rem;padding:.375rem;margin-bottom:cal
 body.rd-min #sp-bar>*{display:none}
 body.rd-min #sp-bar>.sp-bk{display:inline-flex;flex:none;width:2.75rem;height:2.5rem;padding:0;font-size:1.125rem}
 body.rd-min #sp-bar>#sp-ctl{display:block;flex:1;width:auto}
-body.rd-min #sp-ctl>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
+body.rd-min #sp-ctl>div{grid-template-columns:2.125rem minmax(0,1fr) 2.125rem minmax(0,1.1fr);gap:.375rem}
+body.rd-min #sp-back>span+span,body.rd-min #sp-top>span+span{display:none}
 body.rd-min #sp-ctl>div>div{display:none}
-body.rd-min #sp-ctl>div>button{flex-direction:row;height:2.5rem;gap:.375rem}
+body.rd-min #sp-ctl>div>button{flex-direction:row;height:2.5rem;gap:.1875rem}
 body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 /* 手機總表：書本一排左右滑；一週七天排成一排 */
 .vol-bar{flex-wrap:nowrap;overflow-x:auto;margin-left:-.75rem;margin-right:-.75rem;padding:0 .75rem .125rem;scrollbar-width:none}
@@ -620,3 +621,14 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 .dark .pf-btn:active{background:#3730a3}
 .dark .pf-ar{color:#a5b4fc}
 @media(hover:hover){.pf-btn:hover{background:#e0e7ff}.dark .pf-btn:hover{background:#312e81}}
+
+/* 播放列：倒轉／播放／從頭播／單句・連播／語速＋字級 */
+.sp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.45fr)}
+@media (max-width:767px){#sp-ctl>.sp-grid{gap:.375rem}}
+/* 整篇播完：文章下方的「播下一篇」 */
+#sp-fin:not(:empty){margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid #e2e8f0;text-align:center}
+.dark #sp-fin:not(:empty){border-color:#1e293b}
+#sp-fin>p{font-size:.875rem;color:#64748b}
+#sp-fin>button{display:flex;width:100%;max-width:22rem;height:3.25rem;margin:.75rem auto .5rem;font-size:1.0625rem}
+#sp-fin>small{display:block;font-size:.8125rem;color:#64748b}
+.dark #sp-fin>p,.dark #sp-fin>small{color:#94a3b8}
