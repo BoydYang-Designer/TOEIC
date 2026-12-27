@@ -285,7 +285,8 @@ function uxFinDraw() {
   const b = document.getElementById('sp-fin'); if (!b) return;
   const x = find(cur.w, cur.d), id = x && idOf(x); if (UX.fin && UX.fin !== id) UX.fin = '';
   const on = !!UX.fin && Sp.st === 'idle', y = on && uxNextArt(x, 1);
-  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p><button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button><small>${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : '<p>✓ 這篇播完了，這一本已經聽到最後一篇</p>';
+  const again = `<button type="button" onclick="uxRestart('${id}')" class="nv nv-2">⏮ 再播一次</button>`;
+  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p><div>${again}<button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button></div><small>下一篇：${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : `<p>✓ 這篇播完了，這一本已經聽到最後一篇</p><div>${again}</div>`;
   if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
 }
 function uxPlayNext() {

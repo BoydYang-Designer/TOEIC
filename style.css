@@ -629,6 +629,7 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 #sp-fin:not(:empty){margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid #e2e8f0;text-align:center}
 .dark #sp-fin:not(:empty){border-color:#1e293b}
 #sp-fin>p{font-size:.875rem;color:#64748b}
-#sp-fin>button{display:flex;width:100%;max-width:22rem;height:3.25rem;margin:.75rem auto .5rem;font-size:1.0625rem}
+#sp-fin>div{display:flex;gap:.625rem;max-width:26rem;margin:.75rem auto .5rem}
+#sp-fin>div>button{flex:1;min-width:0;height:3.25rem;padding:0 .5rem;font-size:1rem;white-space:nowrap}
 #sp-fin>small{display:block;font-size:.8125rem;color:#64748b}
 .dark #sp-fin>p,.dark #sp-fin>small{color:#94a3b8}
