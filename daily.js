@@ -485,8 +485,8 @@ function weekDone(w) { return THEMES.slice(0, CORE_DAYS).filter((t, i) => { cons
 
 /* 手機首頁：D1–D7 垂直（左，含主題標題）× W 週次水平（可左右捲動）；點交叉格直接進入內文 */
 window.addEventListener('popstate', () => { if (document.getElementById('ws-pop')) { wsClose(); return; } if (uxPop()) return; if (isMobile()) up(); }); // 手機搜尋開著時，返回＝先關搜尋
-if (window.matchMedia) { const mq = matchMedia('(min-width: 768px)'), f = () => { wsClose(); renderSide(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f); } // 轉橫向／拉寬視窗：搜尋框換位置
-window.addEventListener('resize', () => { if (isMobile() !== render.m) render(); });
+if (window.matchMedia) { const mq = matchMedia('(min-width: 768px)'), f = () => { if (render.m === undefined) return; wsClose(); renderSide(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f); } // 轉橫向／拉寬視窗：搜尋框換位置
+window.addEventListener('resize', () => { if (render.m !== undefined && isMobile() !== render.m) render(); }); // render.m 還沒有值＝題庫還在載入：不能先畫，否則會閃出「文章 0 篇」的選單
 function setNavWeek(w) {
   /* 正在看某一天（例如 W1D3）時點側欄的週次（W2）→ 右邊直接換成同一天（W2D3）；那週沒有這一天的文章就只切換側欄的週次 */
   if ((cur.view === 'day' || cur.view === 'mitem') && navVol() === 'daily' && cur.d <= CORE_DAYS && w != cur.w && find(w, cur.d)) { (cur.view === 'mitem' ? openItem : go)(w, cur.d); return; }
