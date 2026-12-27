@@ -1583,8 +1583,10 @@ function dyLibItems(x) {
   const coreK = new Set((x.vocab || []).map(v => dnKey(v.word))), ppK = new Set(pp.map(p => dnKey(p.phrase)));
   const mk = () => ({ word: [], phrase: [], sentence: [] }), art = mk(), ext = mk();
   (x.vocab || []).forEach((v, i) => (/\s/.test(String(v.word || '').trim()) ? art.phrase : art.word).push({ k: 'core', v, i }));
-  dnMarksOf(id).forEach(m => {
+  const ms = dnMarksOf(id);
+  ms.forEach(m => {
     const k = dnKey(m.text); if (coreK.has(k) || ppK.has(k)) return; // 已經以核心單字／句型卡片顯示
+    if (m.form && ms.some(q => q !== m && dnKey(q.text) === k && (!q.form || q.id < m.id))) return; // 變化形改成原形後，和本篇原本的原形是同一個字：只顯示一張卡
     // 詳解頁入庫（src:'detail'）的字，如果其實就在這篇文章原文裡（如 approximately），就算「本篇文章」的字，不放詳解延伸；句子類型仍照來源分
     const inPas = m.src === 'detail' && m.type !== 'sentence' && typeof dnInPassage === 'function' && dnInPassage(x, m.text) >= 0;
     (m.src === 'detail' && !inPas ? ext : art)[DNT[m.type] ? m.type : 'word'].push({ k: 'mark', m });

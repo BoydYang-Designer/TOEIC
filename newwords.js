@@ -221,14 +221,30 @@ const nwRules = () => [
 ];
 
 /* ---------- 自動入庫：非核心單字被文章採用（只出現在文稿裡）→ 自動加入入庫清單，之後用「入庫彙整」請 AI 補詳解 ---------- */
+/* 以前自動入庫時，文章裡是 stated 就用 stated 入庫，結果原形 state 早有詳解、stated 卻一直列在「待補詳解」→ 改成原形，文章裡的拼法記在 form（紀錄不刪、id 不變）。
+   只改程式自動入庫的（auto）；新單字本身就是變化形、或使用者要求獨立詳解又找不到原本那個新單字的，不動。 */
+function nwAutoFix() {
+  if (typeof wfBases !== 'function') return 0; let n = 0;
+  dnMarks().forEach(m => {
+    if (!m || !m.auto || m.form || m.type !== 'word' || dnMerged(m) || !/^[a-z]+$/i.test(m.text)) return;
+    const w = m.text.toLowerCase(), src = nwList().find(q => q.id === m.nw), B = wfBases(w); let b = '';
+    if (src) { const t = String(src.text || '').trim(); if (t.toLowerCase() !== w && wfForms(t, true).includes(w)) b = t; }
+    else if (B && B.sure && !String(m.note || '').startsWith(NW_OWN_NOTE)) b = B.list[0];
+    if (!b) return;
+    m.form = m.text; m.text = b; m.updated = Date.now(); n++;
+  });
+  if (n) { dnPvReset(); save(); dnToast(`已把 ${n} 個變化形改成原形`); }
+  return n;
+}
 function nwAutoMark() {
+  nwAutoFix();
   let add = 0; const now = Date.now();
   nwList().forEach(n => {
     if (n.noauto || dnMarks().some(m => m.nw === n.id && m.qid !== nwLibId()) || nwBanked(n)) return;
     const a = nwFindArt(n); if (!a || a.via !== 'passage') return;
-    const text = a.hit, p = String(a.x.passage || '');
+    const p = String(a.x.passage || ''), inf = !n.proper && /^[a-z]+$/i.test(a.hit) && /^[a-z]+$/i.test(n.text) && a.hit.toLowerCase() !== n.text.toLowerCase(), text = inf ? n.text : a.hit; // 文章裡是變化形 → 用原形入庫
     if (dnMarks().some(m => dnKey(m.text) === dnKey(text))) return;
-    dnMarks().push({ id: dnId('m'), qid: idOf(a.x), text, type: /\s/.test(text.trim()) ? 'phrase' : 'word', ctx: dnCtxOf(p, a.from, a.from + text.length, text), from: a.from, to: a.from + text.length, note: n.own ? NW_OWN_NOTE : '', nw: n.id, ...(n.proper ? { proper: 1 } : {}), auto: 1, created: now, updated: now });
+    dnMarks().push({ id: dnId('m'), qid: idOf(a.x), text, type: /\s/.test(text.trim()) ? 'phrase' : 'word', ctx: dnCtxOf(p, a.from, a.from + a.hit.length, a.hit), from: a.from, to: a.from + a.hit.length, ...(inf ? { form: a.hit } : {}), note: n.own ? NW_OWN_NOTE : '', nw: n.id, ...(n.proper ? { proper: 1 } : {}), auto: 1, created: now, updated: now });
     add++;
   });
   if (add) { save(); dnToast(`新單字已被文章採用，自動入庫 ${add} 個`); }

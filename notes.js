@@ -780,8 +780,12 @@ function dnSelForm(s) {
   else s.opts = B.list.concat(w);
 }
 function dnWfUse(t) { const s = DN.sel; if (!s || !s.fk) return; DN.wfPick = { k: s.fk, t }; s.text = t; s.opts = null; dnBar(); }
-function dnWfConv(t) { // 舊的入庫（strayed）改成原形（stray）：同一筆紀錄，只換 text，原本的拼法記在 form
-  const s = DN.sel, m = s && s.conv && dnMarks().find(q => q.id === s.conv.id); if (!m) return;
+const dnWfRowBtn = m => { // 入庫彙整的待補項目是變化形：可以改成原形
+  if (m.form || m.type !== 'word' || m.src === 'detail' || dnMerged(m) || typeof wfBases !== 'function') return '';
+  const B = wfBases(m.text); return B ? `<div class="flex flex-wrap gap-1.5 mt-1">${B.list.map(b => `<button onclick="dnWfConv(this.dataset.t,this.dataset.id)" data-t="${esc(b)}" data-id="${esc(m.id)}" class="${dnSm}">改成原形 ${esc(b)}${dnExtraSrc(dnArt(m.qid) || {}, b) ? '（已有詳解）' : ''}</button>`).join('')}</div>` : '';
+};
+function dnWfConv(t, id) { // 舊的入庫（strayed）改成原形（stray）：同一筆紀錄，只換 text，原本的拼法記在 form
+  const s = DN.sel, mid = id || (s && s.conv && s.conv.id), m = mid && dnMarks().find(q => q.id === mid); if (!m) return;
   m.form = m.text; m.text = t; m.updated = Date.now(); dnPvReset(); save(); dnSelClear(); dnToast(`已改成用原形 ${t} 入庫`); render();
 }
 const dnFormOf = s => s.form && s.src !== 'detail' && s.form !== s.text ? { form: s.form } : {}; // 入庫紀錄要多存的欄位
@@ -1929,7 +1933,7 @@ function dnRenderMarks() {
         const mg = dnMerged(m);
         return `<div class="py-2 flex items-start gap-2"><input type="checkbox" ${dnIsPrimary(m) && dnChecked(m) ? 'checked' : ''} ${dnIsPrimary(m) ? '' : 'disabled'} onchange="dnToggleChk('${m.id}')" class="mt-1.5 h-4 w-4 shrink-0 ${dnIsPrimary(m) ? 'cursor-pointer' : 'opacity-30'}" aria-label="選取">
           <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5"><span class="${dnChip} ${DNTC[m.type]}">${DNT[m.type]}</span><b class="text-sm break-words">${esc(m.text)}</b>${mg ? '<span class="text-[0.6875rem] text-emerald-600 dark:text-emerald-400 font-semibold">✔ 已寫回</span>' : ''}${m.own ? '<span class="text-[0.6875rem] text-sky-600 dark:text-sky-400">🔁 本篇複習用（不補詳解）</span>' : dnIsPrimary(m) ? '' : `<span class="text-[0.6875rem] text-sky-600 dark:text-sky-400">↔ 與 ${dnLabel(dnArt(dnPrimaryOf(m).qid))} 共用同一份</span>`}${mg && dnGapsOf(m).length ? `<span class="text-[0.6875rem] text-amber-600 dark:text-amber-400">缺：${dnGapsOf(m).map(k => dnFillKeys[k]).join('、')}</span>` : ''}</div>
-          ${m.type !== 'sentence' ? `<p class="text-xs text-slate-500 mt-0.5 break-words">${esc(m.ctx)}</p>` : ''}${m.note ? `<p class="text-xs text-amber-700 dark:text-amber-300 mt-0.5 break-words">備註：${esc(m.note)}</p>` : ''}</div>
+          ${m.type !== 'sentence' ? `<p class="text-xs text-slate-500 mt-0.5 break-words">${esc(m.ctx)}</p>` : ''}${m.note ? `<p class="text-xs text-amber-700 dark:text-amber-300 mt-0.5 break-words">備註：${esc(m.note)}</p>` : ''}${dnWfRowBtn(m)}</div>
           <div class="flex flex-col gap-1 shrink-0">${mg ? `<button onclick="dnOpenExtra('${m.qid}',this.dataset.t)" data-t="${esc(m.text)}" class="${dnSm}">詳解</button>` : ''}${mg ? '' : `<button onclick="dnMarkMenu('${m.id}')" class="${dnSm}">✎</button>`}${mg && !m.own ? '' : `<button onclick="dnDelMark2('${m.id}')" class="text-xs text-rose-500 hover:underline cursor-pointer">刪除</button>`}</div></div>`;
       }).join('')}</div>
       <details class="mt-2"><summary class="text-xs text-slate-500 cursor-pointer">預覽提示詞</summary><textarea readonly rows="10" class="${dnInp} mt-2 font-mono text-xs">${esc(dnPrompt(qid))}</textarea></details>` : ''}</section>`;
