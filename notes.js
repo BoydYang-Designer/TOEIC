@@ -1787,8 +1787,43 @@ function dnPrompt(qid, only, fillAll, extraIts, rng) { // extraIts：額外的�
     ...(hasNw ? ['含「新單字備註」的項目，每一筆都要多加 "nw_done" 陣列（見「新單字備註」規則），格式例："nw_done": [ { "id": "n1abc", "result": "added" } ]。'] : [])
   ].join('\n');
 }
-function dnListText(qid) {
-  return dnMarksOf(qid).filter(dnChecked).map(m => `[${DNT[m.type]}] ${m.text}` + (m.type === 'sentence' ? '' : `  —  ${m.ctx}`) + (m.note ? `  （備註：${m.note}）` : '')).join('\n');
+/* ===== 複製單字：只複製單字清單（不含提示詞），貼給能直接改專案的 Claude。詳解規則、文章全文、現有詳解它自己讀專案，所以這裡只給瀏覽器裡才有的資料：哪個字、哪一篇、所在句、備註與待辦（含 id，寫回 nw_done／ex_done 用）、缺什麼 ===== */
+const dnWdOne = s => String(s == null ? '' : s).trim().replace(/\s+/g, ' ');
+const dnWdArt = qid => { const x = dnArt(qid); if (!x) return qid; const c = `w${x.week}d${x.day}`, l = dnLabel(x); return isLib(x) ? `${c}（TSL 字庫）` : l === `W${x.week}·D${x.day}` ? c : `${c}（${l}）`; };
+function dnWdLine({ m, fill }) {
+  const nt = typeof nwNoteTxt === 'function' ? nwNoteTxt(m) : (m.note ? `｜我的備註：${m.note}` : '');
+  return `- ${dnWdOne(m.text)}` + (m.type === 'word' ? '' : `（${DNT[m.type]}）`) + (m.form ? `｜文中：${m.form}` : '') + (dnIsProper(dnArt(m.qid), m) ? '｜專有名詞' : '')
+    + (fill ? `｜已有詳解，缺：${fill.map(k => k === 'nwnote' ? '依備註補充' : dnFillKeys[k] || k).join('、')}` : m.type === 'sentence' || !m.ctx || dnKey(m.ctx) === dnKey(m.text) ? '' : `｜句：${dnWdOne(m.ctx)}`) + dnWdOne(nt);
+}
+const dnWdHead = n => `TOEIC 入庫單字 ${n} 個，請照專案流程處理（新的字：詳解、分類、mp3、考題；標「缺」的只補缺的）：`;
+function dnWdText(gs) { // gs：[{ qid, lines }]，同一篇只寫一次篇名
+  const by = new Map(); gs.forEach(g => { if (g.lines.length) by.set(g.qid, (by.get(g.qid) || []).concat(g.lines)); });
+  const n = Array.from(by.values()).reduce((t, a) => t + a.length, 0);
+  return { n, t: n ? dnWdHead(n) + Array.from(by).map(([q, a]) => `\n\n【${dnWdArt(q)}】\n${a.join('\n')}`).join('') : '' };
+}
+const dnWdQids = () => Array.from(new Set(dnMarks().map(m => m.qid)));
+function dnWdAll() { // 全部待處理：還沒有詳解的（有勾選的入庫＋核心單字）＋新單字備註＋例句追加
+  const gs = dnWdQids().map(qid => ({ qid, lines: dnPromptItems(qid).filter(o => !o.fill).map(dnWdLine) }));
+  dnCoreGaps('none').forEach(o => gs.push({ qid: o.id, lines: o.list.map(it => `- ${dnWdOne(it.t)}｜核心單字`) }));
+  if (typeof nwSupGroups === 'function') nwSupGroups().forEach(g => gs.push({ qid: g.qid, lines: nwSupItems(g).map(dnWdLine) }));
+  exGroups().forEach(g => gs.push({ qid: g.qid, lines: exItems(g).map(it => `- ${dnWdOne(it.text)}｜已有詳解，例句追加：` + it.us.map(u => `${JSON.stringify(Object.assign({ block: u.blk }, u.key))} ` + u.recs.map(r => `[id=${r.id}] ` + (r.mode === 'manual' ? `我寫的："${dnWdOne(r.en)}"` : `新增 ${r.n} ${r.block === 'newcol' ? '個搭配' : '句'}${r.note ? `（${dnWdOne(r.note)}）` : ''}`)).join('；')).join('｜')) }));
+  return dnWdText(gs);
+}
+function dnWdSel(onlySel) { // 工具列：和旁邊的「複製 AI 提示詞」同一批勾選的項目
+  return dnWithVisOnly(vis => dnWdText(dnMgQids(vis).filter(id => !onlySel || DN.artSel[id]).map(qid => ({ qid, lines: dnPromptItems(qid).map(dnWdLine) }))));
+}
+async function dnWdCopy(o) { // 真的複製成功才顯示成功；手機不給複製時，跳出文字框讓使用者長按複製
+  if (!o.n) { dnToast('沒有要複製的單字'); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(o.t); ok = true; } catch (e) {}
+  if (!ok) {
+    const a = document.createElement('textarea'); a.value = o.t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(a);
+    a.focus(); a.select(); a.setSelectionRange(0, o.t.length); try { ok = document.execCommand('copy'); } catch (e) {} a.remove();
+  }
+  if (ok) { dnToast(`已複製 ${o.n} 個單字，貼給 Claude`); return; }
+  const b = document.getElementById('dn-wdbox'); if (!b) { dnToast('這個瀏覽器不能自動複製'); return; }
+  b.innerHTML = `<p class="text-xs text-rose-600 mt-2">這個瀏覽器不能自動複製，請長按下面的文字，全選後複製。</p><textarea readonly rows="8" class="${dnInp} mt-2 text-xs">${esc(o.t)}</textarea>`;
+  b.scrollIntoView({ block: 'center' });
 }
 /* ===== 核心多益單字的缺口（還沒入庫的）：none＝完全沒有詳解、gap＝有詳解但缺內容。已入庫的字交給下面一般清單處理，不重複列 ===== */
 function dnCoreGaps(kind) {
@@ -1889,7 +1924,9 @@ function dnRenderMarks() {
   const ids = Array.from(new Set(all.filter(vis).map(m => m.qid))).sort((a, b) => { const A = dnArt(a), B = dnArt(b); return A && B ? artCmp2(A, B) : a < b ? -1 : 1; });
   DN.artIds = ids;
   const fb = (v, label, n) => `<button onclick="dnSetMf('${v}')" class="${btn} !py-1.5 !px-3 text-xs ${f === v ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${label} <span class="opacity-70">${n}</span></button>`;
+  const wdN = dnWdAll().n;
   let h = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">📌 入庫彙整</h2></header>
+    <div class="${card} p-4 mb-4"><button onclick="dnWdCopy(dnWdAll())" ${wdN ? '' : 'disabled'} class="${btn} ${dnPri} w-full disabled:opacity-40">📋 複製單字給 Claude（${wdN}）</button><p class="text-xs text-slate-500 mt-2 leading-relaxed">一次複製全部待處理的字（不含提示詞），貼到 Claude 的專案聊天室，由 Claude 直接補好。要自己貼給其他 AI，用下面的「複製 AI 提示詞」。</p><div id="dn-wdbox"></div></div>
     <div class="${card} p-4 mb-4"><div class="flex flex-wrap gap-2">${fb('todo', '待補詳解', todo + cNone)}${fb('done', '詳解已寫回', done)}${fb('gap', '未完整詳解', all.filter(m => dnMerged(m) && dnGapsOf(m).length).length + cGap)}${fb('all', '全部', pri.length)}</div><label class="flex items-center gap-2 text-xs mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 cursor-pointer"><input type="checkbox" ${DN.fill.ckind ? 'checked' : ''} onchange="dnToggleCkind()" class="h-4 w-4"><span>補易混淆分類（kind）：把「易混淆還沒有分類」的字也列進「未完整詳解」<b class="text-amber-700 dark:text-amber-300">（${all.filter(m => dnMerged(m) && dnCkindOfMark(m)).length} 個字）</b></span></label>
     <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><span class="text-xs text-slate-500">排列</span><button onclick="dnSetMg('art')" class="${btn} !py-1.5 !px-3 text-xs ${DN.mg !== 'abc' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">依文章</button><button onclick="dnSetMg('abc')" class="${btn} !py-1.5 !px-3 text-xs ${DN.mg === 'abc' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">A–Z（全域）</button></div>
     <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">${dnCapCtl()}${dnQzCtl()}</div>
@@ -1907,7 +1944,7 @@ function dnRenderMarks() {
     DN.mgKeys = Object.keys(g).sort(); DN.mgIds = {}; DN.mgKeys.forEach(c => { DN.mgIds[c] = g[c].map(m => m.id); });
     if (DN.mgKeys.length) {
       const sel = f === 'done' ? null : dnMgSel(), bs = `${btn} ${dnLine} !py-1 !px-3 text-xs`;
-      h += `<div class="${card} p-3 mb-3">${sel ? `<div class="flex flex-wrap items-center gap-2"><button onclick="dnMgCopy()" ${sel.nItems ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製 AI 提示詞（${sel.nItems} 項${sel.nArt > 1 ? `・${sel.nArt} 篇` : ''}${dnCapTag(sel.nItems, dnNewMax())}）</button><button onclick="dnChkAllVis(true)" class="${bs}">全選</button><button onclick="dnChkAllVis(false)" class="${bs}">全不選</button></div>${dnFillRow(list)}` : ''}<div class="flex justify-end gap-2 ${sel ? 'mt-2' : ''}"><button onclick="dnMgAll(true)" class="${bs}">全部展開</button><button onclick="dnMgAll(false)" class="${bs}">全部收合</button></div></div>`;
+      h += `<div class="${card} p-3 mb-3">${sel ? `<div class="flex flex-wrap items-center gap-2"><button onclick="dnMgCopy()" ${sel.nItems ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製 AI 提示詞（${sel.nItems} 項${sel.nArt > 1 ? `・${sel.nArt} 篇` : ''}${dnCapTag(sel.nItems, dnNewMax())}）</button><button onclick="dnWdCopy(dnWdSel())" ${sel.nItems ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs disabled:opacity-40">複製單字（${sel.nItems}）</button><button onclick="dnChkAllVis(true)" class="${bs}">全選</button><button onclick="dnChkAllVis(false)" class="${bs}">全不選</button></div>${dnFillRow(list)}` : ''}<div class="flex justify-end gap-2 ${sel ? 'mt-2' : ''}"><button onclick="dnMgAll(true)" class="${bs}">全部展開</button><button onclick="dnMgAll(false)" class="${bs}">全部收合</button></div></div>`;
     }
     h += DN.mgKeys.map(c => `<details class="${card} p-3 mb-3 group" ${DN.mgOpen[c] ? 'open' : ''} ontoggle="DN.mgOpen['${c}']=this.open"><summary class="flex items-center gap-2 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden"><span class="text-xs text-slate-400 w-3 transition-transform group-open:rotate-90">▶</span><span class="text-lg font-bold w-6">${c}</span><span class="text-xs text-slate-400">${g[c].length}</span>${f === 'done' ? '' : `<input type="checkbox" ${g[c].every(dnChecked) ? 'checked' : ''} onchange="dnChkLetter('${c}', this.checked)" onclick="event.stopPropagation()" class="ml-auto mr-1 h-4 w-4 cursor-pointer" aria-label="選取這個字母全部">`}</summary><div class="divide-y divide-slate-100 dark:divide-slate-800 mt-1">${g[c].map(m => {
       const mg = dnMerged(m), a = dnArt(m.qid);
@@ -1919,7 +1956,7 @@ function dnRenderMarks() {
   }
   if (ids.length > 1) { // 跨文章工具列：展開／收合全部；非「詳解已寫回」另有多選複製
     const si = f !== 'done' ? dnArtSelInfo() : null, bs2 = `${btn} ${dnLine} !py-1 !px-3 text-xs`;
-    h += `<div class="${card} p-3 mb-3"><div class="flex flex-wrap items-center gap-2">${si ? `<button onclick="dnMgCopy(true)" ${si.nArt ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製所選文章的 AI 提示詞（${si.nArt} 篇・${si.nItems} 項${dnCapTag(si.nItems, dnNewMax())}）</button><button onclick="dnArtSelAll(true)" class="${bs2}">全選文章</button><button onclick="dnArtSelAll(false)" class="${bs2}">全不選</button>` : ''}<span class="${si ? 'ml-auto ' : ''}flex gap-2"><button onclick="dnArtOpenAll(true)" class="${bs2}">全部展開</button><button onclick="dnArtOpenAll(false)" class="${bs2}">全部收合</button></span></div>${si ? `<p class="text-xs text-slate-500 mt-2 leading-relaxed">勾選各篇標題左邊的方框，就能一次複製多篇；每篇各產生一份獨立的提示詞（各自輸出一個 w?d?_extra.json），貼給 AI 即可。文章預設收合，點標題左邊的 ▶ 展開。</p>` : ''}</div>`;
+    h += `<div class="${card} p-3 mb-3"><div class="flex flex-wrap items-center gap-2">${si ? `<button onclick="dnMgCopy(true)" ${si.nArt ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製所選文章的 AI 提示詞（${si.nArt} 篇・${si.nItems} 項${dnCapTag(si.nItems, dnNewMax())}）</button><button onclick="dnWdCopy(dnWdSel(true))" ${si.nArt ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs disabled:opacity-40">複製單字（${si.nItems}）</button><button onclick="dnArtSelAll(true)" class="${bs2}">全選文章</button><button onclick="dnArtSelAll(false)" class="${bs2}">全不選</button>` : ''}<span class="${si ? 'ml-auto ' : ''}flex gap-2"><button onclick="dnArtOpenAll(true)" class="${bs2}">全部展開</button><button onclick="dnArtOpenAll(false)" class="${bs2}">全部收合</button></span></div>${si ? `<p class="text-xs text-slate-500 mt-2 leading-relaxed">勾選各篇標題左邊的方框，就能一次複製多篇；每篇各產生一份獨立的提示詞（各自輸出一個 w?d?_extra.json），貼給 AI 即可。文章預設收合，點標題左邊的 ▶ 展開。</p>` : ''}</div>`;
   }
   ids.forEach(qid => {
     const x = dnArt(qid), ms = dnMarksOf(qid).filter(vis), nSel = dnPromptItems(qid).length, open = !!DN.artOpen[qid];
@@ -1929,7 +1966,7 @@ function dnRenderMarks() {
       return;
     }
     h += `<section class="${card} p-4 mb-4"><div class="flex flex-wrap items-center justify-between gap-2 ${open ? 'mb-2' : ''}"><div class="min-w-0">${dnOpenBtn(qid, open)}<input type="checkbox" ${DN.artSel[qid] && nSel ? 'checked' : ''} ${nSel ? '' : 'disabled'} onchange="dnToggleArt('${qid}',this.checked)" class="h-4 w-4 mr-2 align-middle cursor-pointer disabled:opacity-30" aria-label="選取這篇文章，一次複製多篇"><button onclick="dnGoArt('${qid}')" class="font-bold text-sm text-indigo-600 dark:text-indigo-400 underline cursor-pointer">${esc(dnArtLabel(qid))}</button>${x && x.level ? ` ${lvBadge(x)}` : ''} <span class="text-xs text-slate-400 ml-1">${ms.length} 個</span></div>
-      <div class="flex flex-wrap gap-1.5"><button onclick="dnCopyArt('${qid}')" ${nSel ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製 AI 提示詞（${nSel}${dnCapTag(nSel, dnNewMax())}）</button><button onclick="auCopy(dnListText('${qid}'))" ${nSel ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs disabled:opacity-40">複製清單</button></div></div>
+      <div class="flex flex-wrap gap-1.5"><button onclick="dnCopyArt('${qid}')" ${nSel ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製 AI 提示詞（${nSel}${dnCapTag(nSel, dnNewMax())}）</button><button onclick="dnWdCopy(dnWdText([{qid:'${qid}',lines:dnPromptItems('${qid}').map(dnWdLine)}]))" ${nSel ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs disabled:opacity-40">複製單字（${nSel}）</button></div></div>
       ${open ? `${dnFillRow(ms)}<div class="divide-y divide-slate-100 dark:divide-slate-800">${ms.map(m => {
         const mg = dnMerged(m);
         return `<div class="py-2 flex items-start gap-2"><input type="checkbox" ${dnIsPrimary(m) && dnChecked(m) ? 'checked' : ''} ${dnIsPrimary(m) ? '' : 'disabled'} onchange="dnToggleChk('${m.id}')" class="mt-1.5 h-4 w-4 shrink-0 ${dnIsPrimary(m) ? 'cursor-pointer' : 'opacity-30'}" aria-label="選取">
