@@ -2386,6 +2386,14 @@
    "text": "A dry spell in July hurt the corn crop.",
    "size": 20304
   },
+  "audio/daily/vocab/a-dull-grey-sky-covered-the-city-all-week-39fa34b2e502.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-10 16:10",
+   "text": "A dull grey sky covered the city all week.",
+   "size": 21024
+  },
   "audio/daily/vocab/a-dull-knife-makes-cutting-meat-slow-and-unsafe-ef65b11b09b2.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -18965,6 +18973,14 @@
    "text": "All tenants must pay the rent by the fifth of the month.",
    "size": 22896
   },
+  "audio/daily/vocab/all-the-brakes-on-our-delivery-vans-passed-the-safety-test-cb161a2e76da.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-09 12:35",
+   "text": "All the brakes on our delivery vans passed the safety test.",
+   "size": 24048
+  },
   "audio/daily/vocab/all-the-desserts-on-the-table-look-delicious-ec0c2b9c0b84.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -30697,12 +30713,6 @@
    "engine": "azure",
    "date": "2026-11-09 11:32"
   },
-  "audio/daily/vocab/balloon_fx3.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-09 11:32"
-  },
   "audio/daily/vocab/balloon_pe1.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -30720,6 +30730,14 @@
    "date": "2026-12-23 15:14",
    "text": "to become much larger very quickly",
    "size": 26304
+  },
+  "audio/daily/vocab/ballooning-costs-forced-the-team-to-cancel-the-project-6a6646e93a80.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-09 11:32",
+   "text": "Ballooning costs forced the team to cancel the project.",
+   "size": 24192
   },
   "audio/daily/vocab/balloons-in-company-colors-decorated-anniversary-party-3968b215592d.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -35963,6 +35981,15 @@
    "text": "Both sides agreed to a ceasefire.",
    "size": 20352
   },
+  "audio/daily/vocab/both-sides-agreed-to-cease-fighting-at-midnight-e780c3f9553e.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "Both sides agreed to cease fighting at midnight.",
+   "size": 24000
+  },
   "audio/daily/vocab/both-sides-agreed-to-cooperate-467f8dd7e86a.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -36877,12 +36904,6 @@
    "size": 26064
   },
   "audio/daily/vocab/brake_en.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-09 12:35"
-  },
-  "audio/daily/vocab/brake_fx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
@@ -40265,12 +40286,6 @@
    "engine": "kokoro",
    "date": "2026-11-26 15:01"
   },
-  "audio/daily/vocab/calendar_sx1.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-09 12:33"
-  },
   "audio/daily/vocab/call-a-doctor-if-there-is-severe-swelling-e0890ade6f21.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -40698,7 +40713,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-09 13:15"
+   "date": "2026-11-09 13:15",
+   "text": "Do not give company information to an unknown caller.",
+   "size": 22176,
+   "by": "asr"
   },
   "audio/daily/vocab/caller_c3.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -49822,6 +49840,15 @@
   "audio/daily/vocab/client-instructed-lawyer-to-review-contract-carefully-5a98d6d50e1f.mp3": {
    "text": "The client instructed the lawyer to review the contract carefully.",
    "size": 30096
+  },
+  "audio/daily/vocab/client-is-still-at-airport-so-we-will-start-meeting-late-6b6d66b49ac1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "The client is still at the airport, so we will start the meeting late.",
+   "size": 33024
   },
   "audio/daily/vocab/client-made-unreasonable-demand-about-delivery-date-b70c0ef2b460.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -65719,7 +65746,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-17 14:52"
+   "date": "2026-11-17 14:52",
+   "text": "Please check the customs regulations before you bring samples abroad.",
+   "size": 23328,
+   "by": "asr"
   },
   "audio/daily/vocab/customs-regulations_e3.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -66955,6 +66985,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-29 13:57"
+  },
+  "audio/daily/vocab/dedicated_pe1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "made for one special purpose, or working very hard at something",
+   "size": 33216
+  },
+  "audio/daily/vocab/dedicated_pe2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "to give time, money, or effort to one purpose",
+   "size": 26880
   },
   "audio/daily/vocab/dedicated_se1.mp3": {
    "voice": "af_heart",
@@ -72303,7 +72351,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-10 16:21"
+   "date": "2026-11-10 16:21",
+   "text": "The museum is the main attraction in the city.",
+   "size": 18000,
+   "by": "asr"
   },
   "audio/daily/vocab/distraction_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -72312,12 +72363,6 @@
    "date": "2026-11-10 16:21"
   },
   "audio/daily/vocab/distractor_en.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-10 16:09"
-  },
-  "audio/daily/vocab/distractor_s2.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
@@ -76950,7 +76995,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-10 16:04"
+   "date": "2026-11-10 16:04",
+   "text": "Low cost is the main advantage of the supplier.",
+   "size": 19728,
+   "by": "asr"
   },
   "audio/daily/vocab/drawer_en.mp3": {
    "voice": "am_echo",
@@ -78084,12 +78132,6 @@
    "date": "2026-11-10 16:10",
    "text": "Dull colors on the poster will not attract young customers.",
    "size": 22896
-  },
-  "audio/daily/vocab/dull_e3.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-10 16:10"
   },
   "audio/daily/vocab/dull_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -133262,13 +133304,6 @@
    "engine": "kokoro",
    "date": "2026-12-02 13:40"
   },
-  "audio/daily/vocab/homeward_mx3.mp3": {
-   "voice": "af_heart",
-   "want": "af_heart",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-02 13:40"
-  },
   "audio/daily/vocab/homeward_pe1.mp3": {
    "voice": "af_jessica",
    "want": "af_jessica",
@@ -158798,7 +158833,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-10 17:02"
+   "date": "2026-11-10 17:02",
+   "text": "The label is all ingredients used in the snack.",
+   "size": 20880,
+   "by": "asr"
   },
   "audio/daily/vocab/ingredient_se1.mp3": {
    "voice": "af_heart",
@@ -159078,12 +159116,6 @@
    "date": "2026-12-19 18:23",
    "text": "Innovative thinking helped us launch a new product.",
    "size": 30144
-  },
-  "audio/daily/vocab/innovative_c1.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-10 17:02"
   },
   "audio/daily/vocab/innovative_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -162258,7 +162290,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-10 17:03"
+   "date": "2026-11-10 17:03",
+   "text": "The irritated client asked to speak with the manager.",
+   "size": 21312,
+   "by": "asr"
   },
   "audio/daily/vocab/irritate_mx1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -163516,6 +163551,15 @@
    "text": "It all depends on what you're working toward.",
    "size": 24768
   },
+  "audio/daily/vocab/it-all-started-when-a-customer-sent-a-complaint-by-email-24c3c0af7fc8.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "It all started when a customer sent a complaint by email.",
+   "size": 32256
+  },
   "audio/daily/vocab/it-all-started-when-i-joined-the-sales-team-in-2015-19bde062dd51.mp3": {
    "voice": "am_puck",
    "want": "am_puck",
@@ -163556,7 +163600,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-17 14:58"
+   "date": "2026-11-17 14:58",
+   "text": "It all started when a customer sent us a short complaint.",
+   "size": 22176,
+   "by": "asr"
   },
   "audio/daily/vocab/it-all-started-when_e3.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -178561,7 +178608,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-06 21:49"
+   "date": "2026-11-06 21:49",
+   "text": "Shipments are liable to arrive late during holidays.",
+   "size": 22752,
+   "by": "asr"
   },
   "audio/daily/vocab/liable_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -178799,6 +178849,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-28 17:36"
+  },
+  "audio/daily/vocab/lift_pe1.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "to move something up from a lower place",
+   "size": 22272
+  },
+  "audio/daily/vocab/lift_pe2.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "(British English) a machine that carries people up and down in a building; also a free ride in a car",
+   "size": 50304
   },
   "audio/daily/vocab/lift_se1.mp3": {
    "voice": "af_heart",
@@ -181347,6 +181415,15 @@
    "date": "2026-12-10 17:21",
    "text": "Low-cost airlines are a threat to our business.",
    "size": 28032
+  },
+  "audio/daily/vocab/low-cost-is-the-main-advantage-of-this-supplier-da2fa1292d0e.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "Low cost is the main advantage of this supplier.",
+   "size": 29568
   },
   "audio/daily/vocab/low-engagement-among-new-hires-worried-the-hr-director-4474a4016257.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -209087,6 +209164,15 @@
    "text": "One wheel of the cart is broken.",
    "size": 20736
   },
+  "audio/daily/vocab/one-wheel-on-my-suitcase-broke-at-the-airport-77598db06212.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "One wheel on my suitcase broke at the airport.",
+   "size": 26496
+  },
   "audio/daily/vocab/one-wheel-on-the-cart-is-stuck-and-needs-repair-fbbe44420f87.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -228249,7 +228335,10 @@
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
-   "date": "2026-11-11 12:08"
+   "date": "2026-11-11 12:08",
+   "text": "The workers will paint the office walls this weekend.",
+   "size": 21456,
+   "by": "asr"
   },
   "audio/daily/vocab/pant_e1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -230940,12 +231029,6 @@
    "date": "2026-11-06 16:00"
   },
   "audio/daily/vocab/paycheck_sx1.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-11-06 16:00"
-  },
-  "audio/daily/vocab/paycheck_sx2.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
    "engine": "azure",
@@ -238843,6 +238926,15 @@
    "text": "Please check the contract for any hidden costs before signing.",
    "size": 23760
   },
+  "audio/daily/vocab/please-check-customs-regulations-before-ship-samples-abroad-9e322fb26846.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "Please check the customs regulations before you ship the samples abroad.",
+   "size": 43968
+  },
   "audio/daily/vocab/please-check-each-entry-in-the-sales-record-63ef87841db4.mp3": {
    "voice": "am_puck",
    "want": "am_puck",
@@ -242615,6 +242707,15 @@
    "date": "2026-12-27 03:07",
    "text": "Please do not feed the birds.",
    "size": 23616
+  },
+  "audio/daily/vocab/please-do-not-give-company-information-to-an-unknown-caller-2ccc294a41a9.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "Please do not give company information to an unknown caller.",
+   "size": 35520
   },
   "audio/daily/vocab/please-do-not-go-over-the-budget-this-month-4c057441b69a.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -260115,6 +260216,15 @@
    "date": "2026-12-27 02:15",
    "text": "Please walk through the metal detector.",
    "size": 21504
+  },
+  "audio/daily/vocab/please-walk-with-caution-because-the-floor-is-wet-4c42ae11253c.mp3": {
+   "voice": "am_echo",
+   "want": "am_echo",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "Please walk with caution because the floor is wet.",
+   "size": 32448
   },
   "audio/daily/vocab/please-wash-your-greasy-hands-before-touching-new-equipment-8936addcb77c.mp3": {
    "voice": "am_echo",
@@ -307742,6 +307852,15 @@
    "engine": "kokoro",
    "date": "2026-11-26 15:08"
   },
+  "audio/daily/vocab/shipments-are-liable-to-arrive-late-during-the-holidays-808e94262932.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "Shipments are liable to arrive late during the holidays.",
+   "size": 31104
+  },
   "audio/daily/vocab/shipper-will-pick-up-boxes-from-our-warehouse-on-monday-e842c26b8ff1.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -328960,6 +329079,15 @@
    "date": "2026-11-09 10:59",
    "text": "Thank you for your accuracy and speed in handling these orders.",
    "size": 25776
+  },
+  "audio/daily/vocab/thank-for-applying-chose-more-qualified-person-for-job-41a1b0ea25a0.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "Thank you for applying, but we chose a more qualified person for this job.",
+   "size": 37440
   },
   "audio/daily/vocab/thank-for-complaint-pursue-this-matter-right-away-21b4bf8ee735.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -388869,6 +388997,14 @@
    "text": "The ink will fade over time.",
    "size": 19200
   },
+  "audio/daily/vocab/the-innovative-design-of-this-phone-won-three-awards-1a1d92c80189.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-10 17:02",
+   "text": "The innovative design of this phone won three awards.",
+   "size": 23040
+  },
   "audio/daily/vocab/the-insects-multiply-quickly-in-summer-c69448aa184c.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -390027,6 +390163,15 @@
    "text": "The irony is that the safety training caused the accident.",
    "size": 30528
   },
+  "audio/daily/vocab/the-irritated-client-asked-to-speak-with-a-manager-ceeb11700b9a.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "The irritated client asked to speak with a manager.",
+   "size": 30336
+  },
   "audio/daily/vocab/the-island-has-a-long-sandy-beach-2368ba545163.mp3": {
    "voice": "af_jessica",
    "want": "af_jessica",
@@ -390930,6 +391075,15 @@
    "date": "2026-10-12 19:52",
    "text": "The joint venture will open its first factory next year.",
    "size": 22032
+  },
+  "audio/daily/vocab/the-journey-from-taipei-to-kaohsiung-is-quite-short-2a7bb34f31c1.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-02 13:40",
+   "text": "The journey from Taipei to Kaohsiung is quite short.",
+   "size": 29568
   },
   "audio/daily/vocab/the-journey-from-taipei-to-tokyo-takes-about-three-hours-59ad280badb5.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -391960,6 +392114,15 @@
    "date": "2026-11-09 12:22",
    "text": "The label is ten centimeters wide and five centimeters tall.",
    "size": 29376
+  },
+  "audio/daily/vocab/the-label-lists-all-ingredients-used-in-this-snack-75bb253857a4.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "The label lists all ingredients used in this snack.",
+   "size": 28800
   },
   "audio/daily/vocab/the-label-lists-all-the-nutrients-5dea7315ba62.mp3": {
    "voice": "am_echo",
@@ -403411,6 +403574,15 @@
    "date": "2026-11-10 17:07",
    "text": "The museum is temporarily closed for cleaning this week.",
    "size": 23472
+  },
+  "audio/daily/vocab/the-museum-is-the-main-attraction-in-this-city-582c5100a260.mp3": {
+   "voice": "am_puck",
+   "want": "am_puck",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "The museum is the main attraction in this city.",
+   "size": 26304
   },
   "audio/daily/vocab/the-museum-is-worth-a-visit-1c60d6f0c071.mp3": {
    "voice": "af_heart",
@@ -448088,6 +448260,14 @@
    "text": "The test will determine the cause.",
    "size": 20736
   },
+  "audio/daily/vocab/the-test-writer-adds-a-distractor-that-sounds-almost-correct-4638622be928.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-10 16:09",
+   "text": "The test writer adds a distractor that sounds almost correct.",
+   "size": 26640
+  },
   "audio/daily/vocab/the-testimony-of-two-staff-members-helped-solve-the-problem-a7e940cae579.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -450066,6 +450246,14 @@
   "audio/daily/vocab/the-train-schedule-changes-every-spring-a90763a7ec7e.mp3": {
    "text": "The train schedule changes every spring.",
    "size": 17424
+  },
+  "audio/daily/vocab/the-train-schedule-shows-a-departure-at-nine-ten-e47e928c34b3.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-09 12:33",
+   "text": "The train schedule shows a departure at nine ten.",
+   "size": 22176
   },
   "audio/daily/vocab/the-train-seats-have-usb-ports-for-passengers-f91de05b92f2.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -457556,6 +457744,15 @@
    "date": "2026-11-23 23:09",
    "text": "The workers will paint the lobby walls this weekend.",
    "size": 20160
+  },
+  "audio/daily/vocab/the-workers-will-paint-the-office-walls-white-this-weekend-d219638eaa61.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:23",
+   "text": "The workers will paint the office walls white this weekend.",
+   "size": 33024
   },
   "audio/daily/vocab/the-workers-will-put-a-new-carpet-in-the-meeting-room-7167c78028a2.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -503302,6 +503499,15 @@
    "text": "We changed the tonality of the photos to look more natural.",
    "size": 37632
   },
+  "audio/daily/vocab/we-changed-to-a-cheaper-carrier-to-save-money-on-shipping-64140a9709ab.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "We changed to a cheaper carrier to save money on shipping.",
+   "size": 33408
+  },
   "audio/daily/vocab/we-changed-to-a-faster-courier-to-cut-delivery-times-5bf74021bd9a.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -548289,6 +548495,14 @@
    "date": "2026-12-27 05:07",
    "text": "Your password will expire in seven days, so please change it.",
    "size": 38592
+  },
+  "audio/daily/vocab/your-pay-stub-lists-tax-and-insurance-deductions-clearly-fd85a00043e8.mp3": {
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "-10%",
+   "engine": "azure",
+   "date": "2026-11-06 16:00",
+   "text": "Your pay stub lists tax and insurance deductions clearly.",
+   "size": 24336
   },
   "audio/daily/vocab/your-pay-will-be-proportional-to-the-hours-you-work-513162f6b08c.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -602702,6 +602916,24 @@
    "text": "droping",
    "size": 8832
   },
+  "audio/daily/words/dropped.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "dropped",
+   "size": 9792
+  },
+  "audio/daily/words/dropping.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "dropping",
+   "size": 8832
+  },
   "audio/daily/words/drops.mp3": {
    "voice": "af_kore",
    "want": "af_kore",
@@ -617946,6 +618178,15 @@
    "date": "2026-12-27 05:23",
    "text": "forgets",
    "size": 10944
+  },
+  "audio/daily/words/forgetting.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "forgetting",
+   "size": 12096
   },
   "audio/daily/words/forgive-a-debt.mp3": {
    "voice": "am_echo",
@@ -667972,6 +668213,24 @@
    "text": "permits",
    "size": 9984
   },
+  "audio/daily/words/permitted.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "permitted",
+   "size": 11904
+  },
+  "audio/daily/words/permitting.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "permitting",
+   "size": 9792
+  },
   "audio/daily/words/perseverance-in-the-face-of.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -672740,6 +672999,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-31 13:00"
+  },
+  "audio/daily/words/preferring.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "preferring",
+   "size": 12288
   },
   "audio/daily/words/prefers-to.mp3": {
    "voice": "af_sarah",
@@ -683016,6 +683284,24 @@
    "text": "regrettably",
    "size": 14208
   },
+  "audio/daily/words/regretted.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "regretted",
+   "size": 16704
+  },
+  "audio/daily/words/regretting.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "regretting",
+   "size": 12096
+  },
   "audio/daily/words/regular-caller.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -689335,6 +689621,15 @@
    "text": "rob",
    "size": 12864
   },
+  "audio/daily/words/robbed.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "robbed",
+   "size": 11520
+  },
   "audio/daily/words/robber.mp3": {
    "voice": "af_sarah",
    "want": "af_sarah",
@@ -689358,6 +689653,15 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-10 17:08"
+  },
+  "audio/daily/words/robbing.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "robbing",
+   "size": 16128
   },
   "audio/daily/words/robe.mp3": {
    "voice": "af_sky",
@@ -731275,6 +731579,15 @@
    "date": "2026-12-27 06:26",
    "text": "wraping",
    "size": 8448
+  },
+  "audio/daily/words/wrapped.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-27 09:21",
+   "text": "wrapped",
+   "size": 10752
   },
   "audio/daily/words/wrapping.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
