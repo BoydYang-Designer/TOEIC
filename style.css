@@ -637,3 +637,20 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 #sp-fin>div>button{flex:1;min-width:0;height:3.25rem;padding:0 .5rem;font-size:1rem;white-space:nowrap}
 #sp-fin>small{display:block;font-size:.8125rem;color:#64748b}
 .dark #sp-fin>p,.dark #sp-fin>small{color:#94a3b8}
+
+/* 電腦版總表（進度／題材）：D1–D7 撐滿整張卡片，格子與字一起加大；視窗太窄時左右捲動 */
+@media (min-width:768px){
+.mx-wk{width:100%;min-width:44rem;table-layout:fixed}
+.mx-wk th,.mx-wk td{min-width:0!important}
+.mx-wk tr>th:first-child{width:3.75rem}
+.mx-wk tr>th:first-child{font-size:1.0625rem}
+.mx-wk tr>th:first-child>span{font-size:.8125rem}
+.mx-wk thead th>span:first-child{font-size:1.0625rem}
+.mx-wk thead th>span+span{max-width:none;font-size:.75rem;line-height:1.35;white-space:normal}
+.mx-progress td>button{height:5.75rem!important}
+.mx-progress td>button>span.flex{gap:.375rem;font-size:.875rem;line-height:1.25rem}
+.mx-progress td>button>span.flex span.rounded-full{height:8px!important}
+.mx-progress td>button>span.flex+span.flex{margin-top:.25rem}
+.mx-progress td>button>span.block{margin-top:.125rem;font-size:.75rem;line-height:1rem}
+.mx-topics td>button{height:4.25rem;font-size:.875rem;line-height:1.25rem}
+}
