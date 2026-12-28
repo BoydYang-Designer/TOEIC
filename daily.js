@@ -657,6 +657,7 @@ function pgCountRun() {
   const n = new Map(); try { qzBuild(x).forEach(q => { if (q.w) n.set(q.w, (n.get(q.w) || 0) + 1); }); } catch (e) {}
   PG_CNT.set(idOf(x), { sig: pgCntSig(x), n }); pgStore(x, n);
   if (PG_TODO.size) { PG_TM = setTimeout(pgCountRun, 30); return; }
+  dpBarsSoon();
   if (cur.view === 'home' && VOLADD === null) { PG_REC = null; const y = window.scrollY, t = main.querySelector('.overflow-x-auto'), l = t ? t.scrollLeft : 0; renderMatrix(); const t2 = main.querySelector('.overflow-x-auto'); if (t2) t2.scrollLeft = l; window.scrollTo({ top: y }); pctSweep(); }
 }
 function pgRecs() { // 文章id|字 → { ok 最近答對的題數, n 考過的題數 }；畫一次總表只整理一次
@@ -1845,12 +1846,37 @@ function dpClose() {
 function dpDrop() { delete cur.dp; EXR = null; DPTOP = { k: '', y: 0 }; render(); }
 function dpKeep() { const b = document.getElementById('dp-body'); if (b) DPTOP = { k: b.dataset.k, y: b.scrollTop }; } // 重畫前記住捲動位置
 function dpTop() { const b = document.getElementById('dp-body'); if (b) b.scrollTop = 0; }
+/* 五張卡片最上面的進度條（0–100，style.css 的 .dp-btns>button::before 讀 --p）；只讀現有紀錄：
+   本篇文章／詳解延伸＝練過口說的單字、片語數 ÷ 全部（句子不算）；隨堂測驗＝做完後的得分；語音練習／綜合測驗＝和文章總表同一條（pgOf） */
+function dpBarsOf(x) {
+  const { art, ext } = dyLibItems(x), r = rec(x), n = x.questions.length;
+  const said = g => { const v = g.word.concat(g.phrase), k = v.filter(o => prBest(prNorm(o.k === 'core' ? o.v.word : o.m.text)) > 0).length; return { p: v.length ? k / v.length * 100 : 0, t: `練過口說 ${k}/${v.length} 個單字、片語` }; };
+  let g = null; try { g = pgOf(x); } catch (e) { console.error(e); }
+  return {
+    art: said(art), ext: said(ext), quiz: { p: r.done && n ? r.score / n * 100 : 0, t: r.done ? `得分 ${r.score}/${n}` : '還沒做完' },
+    speak: g ? { p: g.voice.bar, t: `文章口說 ${g.voice.bar}%（句子平均、整篇最佳，取高的）` } : { p: 0, t: '' },
+    qz: g ? { p: g.quiz.bar, t: `單字掌握度 ${g.quiz.pct}%（${PG_QUIZ}% 滿格，和最近一次的成績不同）` } : { p: 0, t: '' }
+  };
+}
+let DPB_TM = 0;
+function dpBarsPaint() { // 只改進度長度，不重畫文章
+  const w = main.querySelector('.dp-btns'), x = w && find(cur.w, cur.d); if (!x) return;
+  const B = dpBarsOf(x);
+  w.querySelectorAll('button').forEach(b => {
+    const o = B[(/^dpOpen\('(\w+)'\)/.exec(b.getAttribute('onclick')) || [])[1] || 'qz']; if (!o) return;
+    b.style.setProperty('--p', (o.p > 0 ? Math.max(4, o.p) : 0) + '%'); b.title = o.t;
+  });
+}
+function dpBarsSoon() { clearTimeout(DPB_TM); DPB_TM = setTimeout(dpBarsPaint, 250); } // 練完發音、題數算好後更新
 function dayBtnsHtml(x, r) {
   const { art, ext } = dyLibItems(x), n = x.questions.length;
   const sum = g => dyCnt(g) ? `單字 ${g.word.length}・片語 ${g.phrase.length}・句子 ${g.sentence.length}` : '目前沒有';
   const b = (k, c, sub) => `<button onclick="dpOpen('${k}')" aria-haspopup="dialog"><b>${DP_T[k]}${c}</b><span>${sub}</span></button>`;
   return `<div class="dp-btns">${b('art', `（${dyCnt(art)}）`, sum(art))}${b('ext', `（${dyCnt(ext)}）`, sum(ext))}${b('quiz', `（${n}）`, !n ? '還沒有題目' : r.done ? `得分 ${r.score} / ${n}` : `已作答 ${r.sel.filter(v => v !== null).length}/${n}`)}${b('speak', '', skSummary(x))}${typeof qzEntry === 'function' ? qzEntry(x) : ''}</div>`;
 }
+/* 文章頁最下方的「🧰 工具列」：平常收合；內容由 quiz.js wqPatchArt（本篇單字測驗現況）和 dailyai.js daiMount（給 AI 的檔案）放進 #dt-body */
+let DTOPEN = false;
+const dayToolsHtml = () => `<details id="day-tools" ${DTOPEN ? 'open' : ''} ontoggle="DTOPEN=this.open"><summary><b>🧰 工具列</b><span>單字測驗現況・給 AI 的檔案</span><i aria-hidden="true">▾</i></summary><div id="dt-body"></div></details>`;
 function renderDayPop() {
   const k = dpKind(), x = k && find(cur.w, cur.d); if (!x) { if (cur.view === 'day') DPTOP = { k: '', y: 0 }; return; }
   const pop = document.createElement('div'); pop.id = 'day-pop'; pop.className = 'note-pop';
@@ -1945,12 +1971,11 @@ function renderDay() {
     ${x.project ? `<span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-medium" title="專案">📁 ${esc(x.project)}</span>` : ''}
     ${x.subtopic ? `<span class="inline-block mt-2 text-xs rounded-full px-3 py-1 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 font-medium" title="子題材">🏷 ${esc(x.subtopic)}</span>` : ''}
     ${lvBadge(x) ? ` ${lvBadge(x).replace('inline-block', 'inline-block mt-2')}` : ''}
-    <div class="mt-3 flex flex-wrap gap-2">${dnRpBtn(id, '', 'other')}</div>
   </header>
 
 
   <!-- 短文/聽力卡片 -->
-  <section class="${card} p-4 md:p-6 mb-5 md:mb-6">
+  <section class="${card} day-read p-4 md:p-6 mb-5 md:mb-6">
     ${isListening ? '<p class="mb-2 text-xs text-indigo-600 dark:text-indigo-400">建議先聽聲音作答</p>' : ''}
     <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <button onclick="backHome()" class="nv nv-2 sp-bk" aria-label="返回">←</button>
@@ -1983,10 +2008,12 @@ function renderDay() {
 
   // 本篇文章／詳解延伸／隨堂測驗／語音練習：點了開便利貼視窗
   h += dayBtnsHtml(x, r);
+  h += `<button onclick="backHome()" class="nv nv-2 nv-end">← 返回 W${x.week} 選擇其他天</button>`; // 只有手機顯示，接在綜合測驗後面
 
   // 我的常用句
   h += mySection(x);
-  main.innerHTML = h + `<button onclick="backHome()" class="nv nv-2 nv-end">← 返回 W${x.week} 選擇其他天</button>`;
+  main.innerHTML = h + dayToolsHtml();
+  dpBarsPaint();
   dnAfterDay();
 }
 

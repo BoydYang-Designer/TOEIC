@@ -2266,6 +2266,7 @@ function wqPatchArt() {
   if (old) old.remove();
   const html = wqArtHtml(x); if (!html) return;
   const tmp = document.createElement('div'); tmp.innerHTML = html;
+  const box = m.querySelector('#dt-body'); if (box) { box.prepend(tmp.firstElementChild); return; } // 文章頁最下方的「🧰 工具列」（daily.js dayToolsHtml）
   const sec = btn0.closest('section') || btn0.parentElement; sec.after(tmp.firstElementChild);
 }
 document.addEventListener('keydown', e => { // 詳解頁：← → 切換上一個／下一個單字

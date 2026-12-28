@@ -383,6 +383,7 @@ function prMarkPair(m, b) { // b＝🔊、m＝它後面的 🎙
   } else { const k = prNorm(m.dataset.pt); prMicMark(m, k); prSpkMark(b, k); } // 其他：各自單獨
 }
 function prRefreshBadges() {
+  try { dpBarsSoon(); } catch (e) {} // 文章頁五張卡片的進度條（daily.js）
   document.querySelectorAll('button.pr-mic').forEach(m => {
     const sp = m.previousElementSibling;
     if (sp && sp.matches && sp.matches('button[onclick^="vplay("],button[onclick^="speakPhrase("]')) prMarkPair(m, sp);

@@ -180,7 +180,7 @@ function daiMount() {
   const x = find(cur.w, cur.d), m = document.getElementById('main'); if (!x || !m) return;
   const old = document.getElementById('dai-sec'); if (old) old.remove();
   if (!m.firstElementChild) return;
-  const w = document.createElement('div'); w.innerHTML = daiHtml(x); m.appendChild(w.firstElementChild); // 放在文章頁最下方
+  const w = document.createElement('div'); w.innerHTML = daiHtml(x); (document.getElementById('dt-body') || m).appendChild(w.firstElementChild); // 放在文章頁最下方的「🧰 工具列」裡（daily.js dayToolsHtml）
   if (DAI.open) daiPrefetch();
 }
 (function () { const o = dnAfterDay; dnAfterDay = function () { o.apply(this, arguments); try { daiMount(); } catch (e) { console.error(e); } }; })();
