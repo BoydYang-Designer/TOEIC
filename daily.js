@@ -1980,7 +1980,7 @@ function renderDay() {
     <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <button onclick="backHome()" class="nv nv-2 sp-bk" aria-label="返回">←</button>
       <button onclick="dnToggleMk()" aria-pressed="${!!cur.mk}" aria-label="${cur.mk ? '標註模式中' : '標註模式'}" title="${x.type}｜${cur.mk ? '標註中：點一下回到播放模式' : '點一下進入標註模式（選字不再播放音檔，並標示核心單字）'}" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-base cursor-pointer transition ${cur.mk ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}">✏️</button>
-      <div class="inline-flex flex-1 md:flex-none rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700" role="group" aria-label="文稿顯示">${[['en', '英文'], ['zh', '中文'], ['pair', '對照']].map(([m, lb]) => `<button onclick="setTextMode('${m}')" aria-pressed="${txMode === m}" class="flex-1 md:flex-none h-9 md:h-8 px-3 text-xs font-semibold transition cursor-pointer ${txMode === m ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700'}">${lb}</button>`).join('')}</div>
+      <div class="tx-tg" role="group" aria-label="文稿顯示：兩個都開是中英對照，兩個都關是收合">${[['en', '英文'], ['zh', '中文']].map(([m, lb]) => `<button onclick="toggleText('${m}')" aria-pressed="${txMode === m || txMode === 'pair'}">${lb}</button>`).join('')}</div>
       <div id="sp-ctl" data-id="${id}" class="w-full md:w-auto md:flex-1 min-w-0 md:min-w-[18rem]">${spHtml(id)}</div>
     </div>`;
 
@@ -1998,12 +1998,7 @@ function renderDay() {
     h += pr
       ? `<div id="pair-text"${cur.mk ? ' class="annot"' : ''}>${pr}</div><p class="mt-4 text-[0.6875rem] text-slate-400">${cur.mk ? '✏️ 標註模式（中英對照）：在英文句子上選取不懂的字、片語或句子，按「＋ 入庫」；中文句子不能標註。點底線可加備註或看詳解。入庫的標示：黃底＝單字（與核心單字同色）、紫色實線＝片語、綠色點線＝句子。再按左上角按鈕回到播放模式。' : '💡 中英對照：點英文或中文句子都會播放該句（預設播完就暫停，空白鍵繼續），播放時兩句一起亮並自動捲動追蹤。要標註入庫，請按上方的 ✏️ 按鈕。'}</p>`
       : enBlock + (x.zh ? zhBlock(true) : '') + `<p class="mt-3 text-[0.6875rem] text-amber-600 dark:text-amber-400">這篇還沒有對時（timing）資料，所以中英對照暫以上下並列顯示，無法逐句追蹤。</p>`;
-  } else {
-    h += `<div class="p-8 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-dashed border-slate-300 dark:border-slate-700">
-      <p class="text-sm text-slate-500 mb-3">${isListening && !done ? '🎧 聽力練習模式中：點擊上方播放語音作答' : '文稿已收合'}</p>
-      <button onclick="setTextMode('en')" class="text-xs text-indigo-600 dark:text-indigo-400 underline">顯示英文文稿</button>
-    </div>`;
-  }
+  } // 兩個都關＝收合：只留播放列，不另外放提示區塊
   h += `<div id="sp-fin"></div></section>`; // 整篇播完後出現「播下一篇」（ux.js 的 uxFinDraw）
 
   // 本篇文章／詳解延伸／隨堂測驗／語音練習：點了開便利貼視窗
@@ -2348,10 +2343,10 @@ function textModeOf(x) {
 }
 let TXPREF = (() => { try { const o = JSON.parse(localStorage.getItem('dailytxmode') || 'null'); if (o && typeof o === 'object') return { enOpen: !!o.enOpen, zhOpen: !!o.zhOpen, pair: !!o.pair }; } catch (e) {} return null; })(); // 文稿顯示偏好（英文／中文／對照／收合）：換篇、換週、重新整理後都沿用（存在這台裝置的 localStorage，鍵名 dailytxmode）
 function txPrefSave() { const m = textModeOf(find(cur.w, cur.d)).raw; TXPREF = { enOpen: m === 'en' || m === 'pair', zhOpen: m === 'zh' || m === 'pair', pair: m === 'pair' }; try { localStorage.setItem('dailytxmode', JSON.stringify(TXPREF)); } catch (e) {} }
-function setTextMode(m) { // 再點一次目前的模式＝收合
-  const x = find(cur.w, cur.d), cm = textModeOf(x);
-  if (m === cm.eff) m = '';
-  cur.enOpen = m === 'en'; cur.zhOpen = m === 'zh'; cur.pair = m === 'pair';
+function toggleText(k) { // 「英文」「中文」各自開關：兩個都開＝對照、兩個都關＝收合
+  const m = textModeOf(find(cur.w, cur.d)).raw;
+  const en = (m === 'en' || m === 'pair') !== (k === 'en'), zh = (m === 'zh' || m === 'pair') !== (k === 'zh');
+  cur.enOpen = en; cur.zhOpen = zh; cur.pair = en && zh;
   txPrefSave();
   render();
 }

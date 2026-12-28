@@ -728,8 +728,16 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 /* 文章區（英文內文、中文翻譯那一塊）的底：非常淡的藍，比五張卡片更淡；單字黃底稍微加深，在藍底上才清楚 */
 #main .day-read{background:#f3f6fe;border-color:#d9e0f8}
 .dark #main .day-read{background:#121930;border-color:#2b3658}
-html:not(.dark) #main .day-read mark.hl,html:not(.dark) #main .day-read .mk-word{background:rgba(251,191,36,.26)}
+html:not(.dark) #main .day-read mark.hl,html:not(.dark) #main .day-read .mk-word{background:rgba(253,216,77,.36)}
 html:not(.dark) #main .day-read mark.hl .mk-word,html:not(.dark) #main .day-read .mk-word mark.hl{background:transparent}
+html:not(.dark) #main .day-read .tsent.active{background:rgba(47,75,199,.22);box-shadow:0 0 0 3px rgba(47,75,199,.22)}
+/* 播放列的「英文」「中文」：各自開關，開＝深一點的藍，關＝透明 */
+.tx-tg{display:flex;flex:1 1 0%;gap:.375rem}
+.tx-tg>button{flex:1;height:2.25rem;padding:0 .875rem;border:1px solid #cfd8f6;border-radius:.5rem;background:transparent;color:var(--muted);font-size:.8125rem;font-weight:600;cursor:pointer;transition:background .15s}
+.tx-tg>button[aria-pressed=true]{background:#c3cff7;border-color:#a9b8f2;color:#253da6}
+.dark .tx-tg>button{border-color:#33406e}
+.dark .tx-tg>button[aria-pressed=true]{background:#33437f;border-color:#6b82e0;color:#e4e8f0}
+@media (min-width:768px){.tx-tg{flex:none}.tx-tg>button{flex:none;height:2rem}}
 /* 五張卡片點進去的視窗（#day-pop）：和卡片同一套淺藍，只影響這五個視窗。
    --c1 卡片底、--c2 卡片框、--c3 一般按鈕、--c4 滑過、--c5 選中／主要按鈕、--c6 選中的框、--c7 選項底、--t1 按鈕字、--t2 選中的字。
    答對綠、答錯紅、收藏黃、錄音紅、圓形麥克風都不動 */
