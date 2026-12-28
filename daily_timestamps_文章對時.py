@@ -847,7 +847,10 @@ def main():
         changed = isinstance(old, dict) and old.get("src") not in (None, os.path.getsize(mp3))   # 曲線是用別的 mp3 算的 → 音檔換過
         no_words = bool(entry.get("timing")) and any(isinstance(t, dict) and not t.get("words") for t in entry["timing"]
                                                    if t.get("end", 0) - t.get("start", 0) > 0.0)   # 舊版對時沒有逐字時間
-        need_time = retime or not entry.get("timing") or changed or no_words
+        # 文稿改過、有句子還沒有時間（用「全.py」套用文稿時會留下沒改到的句子）→ 也要重新對時，不能當成已完成
+        have = {(t.get("from"), t.get("to")) for t in entry.get("timing") or [] if isinstance(t, dict)}
+        edited = bool(entry.get("edited") and have) and any(r not in have for r in split_sentences(entry["passage"]))
+        need_time = retime or not entry.get("timing") or changed or no_words or edited
         need_stress = bool(entry.get("timing")) and any(isinstance(q, dict) and q.get("words") and "stress" not in q for q in entry["timing"])
         need_curve = need_time or not fresh_prosody(entry, mp3) or need_stress
         if not need_curve:
@@ -856,6 +859,8 @@ def main():
             continue
         if no_words and not retime and not changed:
             print("※ 這一天的 timing 還沒有逐字時間（舊版對時），重新聽寫一次補上。")
+        if edited and not changed and not no_words and not retime:
+            print("※ 這篇改過文稿，有句子還沒有時間，重新對時。")
         if changed and not retime and entry.get("timing"):
             print("※ 這個 mp3 跟上次算曲線時不一樣（重錄過？），重新對時並重算曲線。")
 

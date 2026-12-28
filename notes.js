@@ -2225,6 +2225,9 @@ function dnGramHtml(t) {
     return `<div class="mt-1 ${c}">${esc(l.replace(/[，,；;]$/, ''))}</div>`;
   }).join('');
 }
+/* 詳解頁「重點說明」的收合：預設展開，記住上次的選擇（dailyGnOpen：'0'＝收合），換單字、重新整理都沿用 */
+const dnGnOpen = () => { try { return localStorage.getItem('dailyGnOpen') !== '0'; } catch (e) { return true; } };
+function dnGnFold(on) { try { localStorage.setItem('dailyGnOpen', on ? '1' : '0'); } catch (e) {} }
 const dnFixOf = C => DN_FIX.filter(f => f[3].includes(String((C && C.type) || 'word')[0]));
 const dnFixBox = C => `<p class="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">勾選要特別檢查的欄位（不勾＝全面檢查）</p><div class="mt-1 flex flex-wrap gap-x-3 gap-y-1">${dnFixOf(C).map(f => `<label class="inline-flex items-center gap-1 text-xs cursor-pointer"><input type="checkbox" class="dn-fix" value="${f[0]}">${f[1]}</label>`).join('')}</div>`;
 function dnFixPicked() { // 目前勾選的項目（沒有詳解可重整、或沒有勾 → []）
@@ -2402,7 +2405,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
   // 單字、片語：note（用法）與 grammar_note（重點）合併成同一塊「重點說明」，資料仍是兩個欄位；標題寫明 note 是哪一篇的用法。句子維持「語氣與用途」
   const noteLab = isLib(xs) ? '常見用法' : xs === x ? '本篇用法' : dnLabV(xs) + ' 的用法';
   h += T === 'sentence' ? sec('語氣與用途', e.note ? `<p class="text-sm leading-relaxed whitespace-pre-line">${esc(e.note)}</p>` : '')
-    : sec('重點說明', e.note || e.grammar_note ? `<div class="text-sm leading-relaxed">${e.note ? `<div class="font-semibold">【${esc(noteLab)}】</div><p class="whitespace-pre-line">${esc(e.note)}</p>` : ''}${e.grammar_note ? `<div class="${e.note ? 'mt-3' : ''}">${dnGramHtml(e.grammar_note)}</div>` : ''}</div>` : '');
+    : e.note || e.grammar_note ? `<details ${dnGnOpen() ? 'open' : ''} ontoggle="dnGnFold(this.open)" class="${card} mb-3 group"><summary class="cursor-pointer select-none list-none flex items-center gap-2 p-4 [&::-webkit-details-marker]:hidden"><span class="inline-block text-[0.625rem] text-slate-400 transition-transform group-open:rotate-90">▶</span><h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">重點說明</h3></summary><div class="px-4 pb-4 text-sm leading-relaxed">${e.note ? `<div class="font-semibold">【${esc(noteLab)}】</div><p class="whitespace-pre-line">${esc(e.note)}</p>` : ''}${e.grammar_note ? `<div class="${e.note ? 'mt-3' : ''}">${dnGramHtml(e.grammar_note)}</div>` : ''}</div></details>` : '';
   const chs = dnArr(e.chunks).filter(c => c && typeof c === 'object' && c.en);
   h += sec('意群斷句', chs.length ? `<p class="text-sm font-semibold mb-2 leading-relaxed">${chs.map(c => esc(c.en)).join(' <span class="text-slate-400">/</span> ')}</p>${list(chs, c => `<li><b>${esc(c.en)}</b>${c.zh ? `　${esc(c.zh)}` : ''}</li>`)}` : '');
   h += sec('句型結構', e.structure ? `<p class="text-sm leading-relaxed whitespace-pre-line">${esc(e.structure)}</p>` : '');

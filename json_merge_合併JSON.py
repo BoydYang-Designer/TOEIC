@@ -31,9 +31,11 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      其餘題庫會問要不要跑 scan_audio_更新音檔索引.py。視窗不用關，可以再跑一次。
      （需要 auto_speech_產生語音mp3.py、daily_timestamps_文章對時.py、scan_audio_更新音檔索引.py 放在同一個資料夾或其 audio 子資料夾。）
   3b. 文稿補丁 w1d3_passage.json（網頁維護頁「✏️ 文稿」按「複製文稿修改」產生）：{week, day, passage, presentation_phrases?}
+     （可多附 "keep_audio": true＝「mp3 念的就是新文稿」，例如只是修正聽寫錯字）
      只換該篇的 passage；timing 清成 []；寫入 edited（日期）與 review_pending: true；有附句型（非空陣列）才整組取代句型。
      合併前驗證切句（daily_timestamps_文章對時.py 與網頁 timing.js 一致；有 node 才能真正比對），不一致就擋下不寫入。
      舊 mp3 與改之前的整筆資料會先複製到 _trash/w1d3-edit-時間/（版本備份，meta.kind='version'），主檔寫成功後才移走舊 mp3。
+     只改標點／大小寫／空白（念起來一樣），或附了 keep_audio：mp3 留在原位，不用重錄，只要重新對時。
      之後接既有流程：自動語音／手動錄音 → daily_timestamps_文章對時.py 對時 → scan_audio_更新音檔索引.py。
   3c. 修正補丁 w1d3_fix.json（網頁維護頁「複製調整提示詞」給 AI，AI 回傳）：{week, day, fix:{zh, level?, vocab:{upsert,remove}, extra_vocab:{upsert,remove},
      questions, presentation_phrases, changes}}。空字串／空陣列／省略＝不改；questions、presentation_phrases 有內容就整組取代；
@@ -1133,10 +1135,10 @@ class Daily(Profile):
         return isinstance(e, dict) and 'extra_vocab' in e and 'fix' not in e and not any(k in e for k in ('passage', 'questions', 'vocab', 'zh', 'tag'))
 
     # ── P2／P3a：文稿補丁 與 修正（fix）補丁 ──────────────────────────────
-    # 文稿補丁  w1d1_passage.json：{week, day, passage, presentation_phrases?}（只有這四個鍵；句型空陣列或不附＝不改）
+    # 文稿補丁  w1d1_passage.json：{week, day, passage, presentation_phrases?, keep_audio?}（只有這些鍵；句型空陣列或不附＝不改）
     # 修正補丁  w1d1_fix.json    ：{week, day, fix:{zh, vocab:{upsert,remove}, extra_vocab:{upsert,remove}, questions, presentation_phrases, changes}}
     #           （也接受把這些欄位平鋪在最外層、並加上 "fix": true 的寫法）
-    TEXT_PATCH_KEYS = ('week', 'day', 'passage', 'presentation_phrases')
+    TEXT_PATCH_KEYS = ('week', 'day', 'passage', 'presentation_phrases', 'keep_audio')
     FIX_FIELDS = ('zh', 'level', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases', 'changes')
 
     @staticmethod
@@ -1166,6 +1168,10 @@ class Daily(Profile):
     @staticmethod
     def norm_passage(p):
         return str(p).replace('\r\n', '\n').replace('\r', '\n')
+
+    def keeps_audio(self, old, e):
+        """文稿補丁：mp3 可以留著嗎？念的字沒變（只改標點、大小寫、空白），或補丁寫了 keep_audio（mp3 念的本來就是新文稿）。"""
+        return e.get('keep_audio') is True or _redo_text_key(old.get('passage')) == _redo_text_key(e.get('passage'))
 
     def apply_text_patch(self, old, e):
         """只換 passage；timing 清空；寫 edited（日期）與 review_pending；有附句型（非空）才整組取代句型。
@@ -1385,6 +1391,8 @@ class Daily(Profile):
         pp = e.get('presentation_phrases')
         if pp is not None and not isinstance(pp, list):
             er.append('presentation_phrases 必須是陣列（空陣列或不附＝不改）')
+        if not isinstance(e.get('keep_audio', False), bool):
+            er.append('keep_audio 只能是 true 或 false')
         if er:
             return er, wa
         if '\r' in p:
@@ -1537,7 +1545,9 @@ class Daily(Profile):
                 has = os.path.isfile(os.path.join(root, ap))
                 out += ['', '【文稿補丁 %s】' % lab,
                         '  • timing 會清成空陣列（需重新對時）；加上 edited 日期與 review_pending。',
-                        ('  • 舊 mp3（%s）會移到 _trash（版本備份），文稿與錄音不再相符，之後要重錄；重錄前網頁改用機器發音。' % ap) if has
+                        ('  • mp3（%s）留在原位，不用重錄（%s）；只要重新對時。' % (
+                            ap, '你勾選了「mp3 念的就是新文稿」' if e.get('keep_audio') else '只改標點或大小寫，念起來一樣')) if has and self.keeps_audio(old, e)
+                        else ('  • 舊 mp3（%s）會移到 _trash（版本備份），文稿與錄音不再相符，之後要重錄；重錄前網頁改用機器發音。' % ap) if has
                         else '  • 找不到舊 mp3（%s），沒有檔案需要移動。' % ap]
                 if e.get('presentation_phrases'):
                     out.append('  • 簡報句型：整組取代（%d → %d 句）。' % (len(old.get('presentation_phrases') or []), len(e['presentation_phrases'])))
@@ -1578,7 +1588,9 @@ class Daily(Profile):
             if self.is_text_patch(e) and old_by_key.get(k):
                 pp = ['presentation_phrases'] if e.get('presentation_phrases') else []
                 if self.norm_passage(e['passage']) != old_by_key[k].get('passage'):
-                    jobs.append(dict(version_backup(root, old_by_key[k], ['passage', 'timing', 'edited', 'review_pending'] + pp, os.path.basename(main_path)), text=True))
+                    stay = self.keeps_audio(old_by_key[k], e)   # True＝mp3 留在原位
+                    jobs.append(dict(version_backup(root, old_by_key[k], ['passage', 'timing', 'edited', 'review_pending'] + pp, os.path.basename(main_path), audio=not stay),
+                                     text=True, stay=(old_by_key[k].get('audio') or 'audio/daily/%s.mp3' % did(*k), self.norm_passage(e['passage'])) if stay else None))
                 elif pp:   # 只換句型：備份舊句型，音檔不動
                     jobs.append(dict(version_backup(root, old_by_key[k], pp, os.path.basename(main_path), audio=False), text=False))
         return {'root': root, 'jobs': jobs, 'tags': list(tags.values()), 'quiz': quiz} if jobs or tags or quiz else None
@@ -1604,8 +1616,13 @@ class Daily(Profile):
             trash_rebuild_index(state['root'])
         except Exception as ex:
             LAST_MERGE_INFO.append('⚠ 無法更新 trash-index.json（%s），請執行一次 daily_trash.bat 重建。' % ex)
+        kept = [j['stay'] for j in state['jobs'] if j.get('stay')]
+        if kept:
+            keep_voice_text(state['root'], kept)
         if any(j.get('text') for j in state['jobs']):
-            LAST_MERGE_INFO.append('下一步：自動語音（或手動錄音）→ 對時（daily_timestamps_文章對時.py）→ 執行 scan_audio_更新音檔索引.py；錄好之前學習頁用機器發音。文稿改了，可到網頁維護頁用「複製調整提示詞」檢查翻譯、單字、題目。')
+            LAST_MERGE_INFO.append('下一步：回到網頁按 Ctrl+F5，在那篇維護頁的「改文章步驟」照順序做：先檢查翻譯、單字、題目 → '
+                                   + ('mp3 不用重錄' if len(kept) == len([j for j in state['jobs'] if j.get('text')]) else '產生 mp3（auto_speech_產生語音mp3.py）；錄好之前學習頁用機器發音')
+                                   + ' → 對時（daily_timestamps_文章對時.py）→ 更新音檔清單。')
 
     def abort_write(self, state):
         if not state:
@@ -1986,6 +2003,36 @@ class Daily(Profile):
         if not any(k[0] == w and isinstance(k[1], int) and k[1] >= 8 and o.get('book') for k, o in (ctx.get('olds') or {}).items() if isinstance(k[0], int)):
             wa.append('沒有 book 欄位（AI 漏掉了），這篇會被放進「工作專案本」。要放別本：取消合併，把提示詞裡「・book：」後面的 {…} 補進 JSON 再合併')
 
+    @staticmethod
+    def word_forms(w):
+        """單字和常見變化形（-s／-es／-d／-ed／-ing、y→ies／ied），用來判斷是不是同一個字；片語只比對原樣。"""
+        w = re.sub(r'\s+', ' ', str(w or '').strip().lower())
+        if not w or ' ' in w:
+            return {w} - {''}
+        e, y = re.sub(r'e$', '', w), re.sub(r'y$', '', w)
+        return {w, w + 's', w + 'es', w + 'd', w + 'ed', w + 'ing', e + 'ing'} | ({y + 'ies', y + 'ied'} if y != w else set())
+
+    def check_used_words(self, e, ctx, wa):
+        """核心單字以前用過就提醒（不擋合併）：比對所有本的核心單字，以及已經掛在文章底下的詳解。字庫（library）只是通用詳解，不算用過。"""
+        me, olds = self.key(e), ctx.get('olds') or {}
+        mine = {self.wkey(v) for v in (olds.get(me) or {}).get('vocab') or [] if isinstance(v, dict)}   # 這篇原本就有的字（修正補丁、重新合併）不用再提醒
+        core, extra = {}, {}
+        for k, x in sorted((p for p in olds.items() if p[0] != me and not p[1].get('library')), key=lambda p: self.key_sort(p[0])):
+            for fld, key, into in (('vocab', 'word', core), ('extra_vocab', 'text', extra)):
+                for v in x.get(fld) or []:
+                    if isinstance(v, dict):
+                        for f in self.word_forms(v.get(key)):
+                            into.setdefault(f, (k, str(v.get(key)).strip()))
+        for v in e.get('vocab') or []:
+            if not isinstance(v, dict) or not str(v.get('word') or '').strip() or self.wkey(v) in mine:
+                continue
+            forms = self.word_forms(v['word'])
+            for into, name in ((core, '當過核心單字'), (extra, '已有詳解')):
+                hit = next((into[f] for f in sorted(forms, key=len) if f in into), None)
+                if hit:
+                    wa.append('已用過的單字「%s」：%s %s（%s）。可以照樣合併，或請 AI 換一個字' % (v['word'].strip(), self.fmt_key(hit[0]), name, hit[1]))
+                    break
+
     def validate(self, e, ctx):
         er, wa = [], []
         if not isinstance(e, dict):
@@ -2063,6 +2110,7 @@ class Daily(Profile):
                 stem = w if re.search(r'\s', w) else re.sub(r'e$', '', w, flags=re.I)
                 if not re.search(r'\b' + re.escape(stem), passage, re.I):
                     wa.append('單字「%s」沒有出現在 passage，網頁無法標示' % w)
+            self.check_used_words(e, ctx, wa)
 
         qs = e.get('questions')
         if not isinstance(qs, list) or not qs:
@@ -4871,6 +4919,28 @@ def _write_json_file(path, obj):
         f.write(text)
         f.write('\n')
     os.replace(tmp, path)
+
+
+def keep_voice_text(root, kept):
+    """mp3 留著、文稿改了：把 voices-log.json 裡這個 mp3 的文字換成新文稿，語音工具才不會以為是舊的而重錄蓋掉。kept：[(mp3 相對路徑, 新文稿)]。沒有文字紀錄的不用改。"""
+    path = os.path.join(root, 'voices-log.json')
+    try:
+        if not os.path.isfile(path):
+            return
+        with open(path, encoding='utf-8-sig') as f:
+            data = json.load(f)
+        ch = False
+        for rel, text in kept:
+            rec = (data.get('files') or {}).get(rel)
+            if isinstance(rec, dict) and rec.get('text') and rec['text'] != text.strip():
+                rec['text'], ch = text.strip(), True
+        if ch:   # 格式和 auto_speech_產生語音mp3.py 的 save_log 相同
+            tmp = path + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(data, ensure_ascii=False, indent=1))
+            os.replace(tmp, path)
+    except Exception as ex:
+        LAST_MERGE_INFO.append('⚠ 沒有更新 voices-log.json（%s）：語音工具若把這篇文章列為 ↻ 重錄，請不要勾選。' % ex)
 
 
 def _ensure_trash_ignored(root):

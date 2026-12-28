@@ -564,6 +564,8 @@ function todoOf(x) { // 這篇還缺什麼
   return r;
 }
 function nextEmpty() { const mw = Math.max(4, ...DATA.map(x => x.week)); for (let w = 1; w <= mw + 1; w++) for (let d = 1; d <= CORE_DAYS; d++) if (!find(w, d)) return { w, d }; return { w: mw + 1, d: 1 }; }
+const isNextGen = (w, d) => { const n = nextEmpty(); return n.w == w && n.d == d; }; // 「＋」只放在下一篇；那一篇合併進 daily.json 後自動往後移（D7 之後是下一週的 D1）
+const mtWeeks = () => Math.max(mxWeeks(), nextEmpty().w); // 維護總表要顯示幾週
 
 /* ===== 題材總覽：每個 D 的小主題（SUBTOPICS）× 已用過的文章；一眼看出覆蓋進度與缺口 ===== */
 const stAbbr = t => String(t || '').split(/與|、/)[0].slice(0, 4); // 週次表格子用的縮寫，例如「公告與公司規定」→「公告」
@@ -765,13 +767,13 @@ const MX = {
     legend: pgLeg
   },
   media: {
-    label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
+    label: '🎧 音檔', weeks: () => mtWeeks(), // 下一篇在新的一週時，多一列給「＋」
     cell(x) {
       const m = mp3State(x), t = tmInfo(x).state;
       return { title: mxTitle(x), cls: 'text-xs font-semibold ' + (itemOk(x) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : ((m === 'none' && t !== 'ok') || t === 'bad') ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'),
         html: `${x.type === 'Listening' ? '🎧' : '📄'}<span class="block text-[0.6875rem] font-normal leading-4">♪${m === 'ok' ? '✔' : m === 'unk' ? '?' : '✖'} ⏱${t === 'ok' ? '✔' : t === 'partial' ? '△' : '✖'}</span>` };
     },
-    empty: (w, d) => ({ onclick: `openGen(${w},${d})`, cls: 'border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400 text-lg', html: '＋' }),
+    empty: (w, d) => !isNextGen(w, d) ? null : ({ title: `新增 W${w} D${d}`, onclick: `openGen(${w},${d})`, cls: 'border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400 text-lg', html: '＋' }),
     head: () => '🛠 維護總覽',
     top() {
       const { N, mpOk, tm } = mxMedia();
@@ -782,7 +784,7 @@ const MX = {
     ${tm.ok < N ? `<p class="mt-1 text-xs text-slate-500">未完成的 timing：未做 <b>${tm.none}</b>　部分 <b>${tm.partial}</b>　異常 <b>${tm.bad}</b></p>` : ''}
     <div class="flex flex-wrap items-center gap-2 mt-2 text-xs"><button onclick="recheckAudio()" class="${btn} border border-slate-300 dark:border-slate-700 !py-0.5 !px-2 text-xs">重新讀取 audio/index.json</button><span class="text-slate-400">timing 看 daily.json 內的 timing 欄位；放好 mp3 並執行 daily_timestamps_文章對時.py、重新整理後更新</span></div></div>`;
     },
-    legend: () => '格子：♪＝有沒有 mp3，⏱＝timing（✔ 完成、△ 只涵蓋部分句子、✖ 未做或異常）。綠＝都完成，黃＝其中一項未完成，紅＝都沒有或 timing 異常。點格子看細節；「＋」是還沒建置的天數。',
+    legend: () => '格子：♪＝有沒有 mp3，⏱＝timing（✔ 完成、△ 只涵蓋部分句子、✖ 未做或異常）。綠＝都完成，黃＝其中一項未完成，紅＝都沒有或 timing 異常。點格子看細節；「＋」是下一篇要新增的文章，合併進來後會自動移到再下一篇。',
     extra() {
       const { todo, ne } = mxMedia();
       let h = `<section class="mb-5"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-sm font-bold mb-2 cursor-pointer"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span></button>${MTOPEN ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${mtItems().map(mtTile).join('')}</div>` : ''}</section>`;
@@ -912,7 +914,7 @@ function mxDraw() {
     for (let d = 1; d <= NC; d++) {
       const x = find(w, d), e = !x && C.empty && C.empty(w, d);
       if (x) { const c = C.cell(x, w, d, ctx); h += `<td class="p-1 ${bd}"><button onclick="openFromMatrix(${w},${d})" title="${esc(c.title)}" ${C.h ? `style="height:${C.h}" ` : ''}class="w-full h-14 px-1 rounded-lg cursor-pointer overflow-hidden ${c.cls}">${c.html}</button></td>`; }
-      else if (e) h += `<td class="p-1 ${bd}"><button onclick="${e.onclick}" class="w-full h-14 rounded-lg cursor-pointer ${e.cls}">${e.html}</button></td>`;
+      else if (e) h += `<td class="p-1 ${bd}"><button onclick="${e.onclick}" title="${esc(e.title || '')}" aria-label="${esc(e.title || '')}" class="w-full h-14 rounded-lg cursor-pointer ${e.cls}">${e.html}</button></td>`;
       else h += `<td class="p-1 ${bd}"><div class="h-14 rounded-lg flex items-center justify-center text-slate-300 dark:text-slate-700">—</div></td>`;
     }
     h += '</tr>';
@@ -1121,7 +1123,7 @@ function qStaleKeep(id) { const x = DATA.find(d => idOf(d) === id); if (!x) retu
 let DFW = null;
 function dfWork(x) {
   const id = idOf(x);
-  if (!DFW || DFW.id !== id) { const d = dfGet(id); DFW = { id, text: d ? d.text : String(x.passage || ''), pp: dfClone(d && d.pp ? d.pp : dfPpOf(x)), touched: !!(d && d.pp) }; }
+  if (!DFW || DFW.id !== id) { const d = dfGet(id); DFW = { id, text: d ? d.text : String(x.passage || ''), pp: dfClone(d && d.pp ? d.pp : dfPpOf(x)), touched: !!(d && d.pp), keep: !!(d && d.keep) }; } // keep＝mp3 念的就是新文稿，不用重錄
   return DFW;
 }
 function dfState(x) { // none｜draft｜applied（草稿已被套用進 daily.json）｜stale（存草稿之後，原文又被改過）
@@ -1136,7 +1138,7 @@ function dfCheck(x, W) {
   if (/[\u001c-\u001f\u0085\ufeff]/.test(p)) err.push('文稿含有特殊空白字元（U+001C–001F、U+0085、U+FEFF）：對時腳本與網頁的判斷不同，切句會不一致，請刪掉');
   if (p) {
     const ss = typeof splitSentences === 'function' ? splitSentences(p).length : 0, os = typeof splitSentences === 'function' ? splitSentences(op).length : 0;
-    if (dfNorm(op) !== p) info.push(`切成 ${ss} 句（原本 ${os} 句）；套用後 timing 會清空、舊 mp3 移到 Trash，需重新錄音與對時`);
+    if (dfNorm(op) !== p) info.push(`切成 ${ss} 句（原本 ${os} 句）。` + (dfSameWords(op, p) ? '只改標點或大小寫：合併後 mp3 留著，只要重新對時' : W.keep ? '合併後 mp3 留著，只要重新對時' : '合併後舊 mp3 會移到 Trash，要重新做 mp3 再對時'));
     const miss = (x.vocab || []).filter(v => !dfHas(p, v.word)).map(v => v.word);
     if (miss.length) warn.push(`核心單字沒有出現在新文稿：${miss.join('、')}（網頁無法標示；套用後請用調整提示詞換字）`);
     const xm = (x.extra_vocab || []).filter(e => !dfHas(p, e.text || e.word)).map(e => e.text || e.word);
@@ -1159,11 +1161,13 @@ function dfBuild(x) { // → { o: 補丁物件, c, same, none }
   const o = { week: x.week, day: x.day, passage: same ? String(x.passage) : p };
   const pp = dfPpKept(W.pp);
   if (W.touched && pp.length && !dfPpEq(pp, dfPpOf(x))) o.presentation_phrases = pp;
+  if (!same && W.keep && !dfSameWords(x.passage, p)) o.keep_audio = true;
   return { o, c, none: same && !o.presentation_phrases };
 }
 function dfFile(x, k) { return idOf(x) + '_' + k + '.json'; }
 function dfDownload(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
-function dfRepaint() { const x = find(cur.w, cur.d), el = document.getElementById('df-sec'); if (x && el) el.outerHTML = dfSection(x); }
+function dfRepaint() { const x = find(cur.w, cur.d), el = document.getElementById('df-sec'); if (x && el) el.outerHTML = dfSection(x); afRepaint(); }
+function dfKeep(v) { const x = find(cur.w, cur.d); if (!x) return; dfWork(x).keep = v; dfLiveRepaint(); afRepaint(); }
 function dfLiveRepaint() { const x = find(cur.w, cur.d), el = document.getElementById('df-live'); if (x && el) el.outerHTML = dfLive(x); }
 function dfInput(v) { const x = find(cur.w, cur.d); if (!x) return; dfWork(x).text = v; dfLiveRepaint(); }
 function dfPpIn(i, k, v) { const x = find(cur.w, cur.d); if (!x) return; const W = dfWork(x); if (!W.pp[i]) return; W.pp[i][k] = v; W.touched = true; dfLiveRepaint(); }
@@ -1174,6 +1178,7 @@ function dfSave(quiet) {
   const W = dfWork(x), p = String(x.passage || ''), same = dfNorm(W.text) === dfNorm(p), ppSame = !W.touched || dfPpEq(dfPpKept(W.pp), dfPpOf(x));
   if (same && ppSame) { if (!quiet) dnToast('和原文相同，沒有需要存的草稿'); return false; }
   const d = { id: idOf(x), t: Date.now(), text: W.text, base: dfHash(p), orig: p };
+  if (W.keep) d.keep = true;
   if (W.touched && !ppSame) { d.pp = dfClone(W.pp); d.opp = dfClone(dfPpOf(x)); }
   dfPut(d); if (!quiet) { dnToast('已存草稿'); dfRepaint(); }
   return true;
@@ -1184,13 +1189,13 @@ function dfCopyPatch() {
   const x = find(cur.w, cur.d); if (!x) return; const r = dfBuild(x);
   if (!r.o) { dnToast('還有錯誤，請先修正（看下方紅字）'); return; }
   if (r.none) { dnToast('文稿與句型都沒有修改'); return; }
-  dfSave(true); auCopy(JSON.stringify(r.o, null, 2));
+  dfSave(true); auCopy(JSON.stringify(r.o, null, 2)); setTimeout(dfRepaint, 1100);
 }
 function dfDownloadPatch() {
   const x = find(cur.w, cur.d); if (!x) return; const r = dfBuild(x);
   if (!r.o) { dnToast('還有錯誤，請先修正（看下方紅字）'); return; }
   if (r.none) { dnToast('文稿與句型都沒有修改'); return; }
-  dfSave(true); dfDownload(dfFile(x, 'passage'), JSON.stringify(r.o, null, 2));
+  dfSave(true); setTimeout(dfRepaint, 1100); dfDownload(dfFile(x, 'passage'), JSON.stringify(r.o, null, 2));
 }
 function dfCopyEmptyFix() { const x = find(cur.w, cur.d); if (!x) return; auCopy(JSON.stringify({ week: x.week, day: x.day, fix: { zh: '', vocab: { upsert: [], remove: [] }, extra_vocab: { upsert: [], remove: [] }, questions: [], presentation_phrases: [], changes: ['檢查後都沒有問題，只清除待檢查標記'] } }, null, 2)); }
 
@@ -1248,13 +1253,8 @@ function dfDiffBody(x) { // 已存草稿 vs 目前 daily.json 原文
   if (pd.length) h += `<div class="mt-2 text-xs"><p class="font-semibold mb-1">簡報句型差異</p>${pd.map(o => `<p class="${o.k[0] === '＋' ? 'text-emerald-700 dark:text-emerald-400' : o.k[0] === '－' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-700 dark:text-amber-400'}">${o.k}　${esc(o.q.phrase)}${o.o ? `<span class="text-slate-500">　（${o.o.meaning !== o.q.meaning ? '意思改了' : ''}${o.o.meaning !== o.q.meaning && o.o.usage !== o.q.usage ? '、' : ''}${o.o.usage !== o.q.usage ? '用法改了' : ''}）</span>` : ''}</p>`).join('')}</div>`;
   return h || '<p class="text-xs text-slate-500">文稿與句型都沒有差異。</p>';
 }
-function dfSteps(x) { // 怎麼把草稿更新進原文
-  return `<div class="mt-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 p-3"><p class="text-xs font-bold mb-1">怎麼更新？</p><ol class="list-decimal pl-5 text-xs leading-relaxed space-y-1 text-slate-600 dark:text-slate-400">
-    <li>按「複製文稿修改」（或「下載 ${dfFile(x, 'passage')}」），存成 <code>${dfFile(x, 'passage')}</code>，放在專案資料夾。</li>
-    <li>執行 <code>json_merge_合併JSON.py</code> 把它合併進 daily.json（合併時 timing 清空、舊 mp3 移到 Trash 的「版本備份」）。</li>
-    <li>文稿改了，翻譯／單字／題目可能要跟著調整：到該篇維護頁按「複製調整提示詞」貼給 AI，AI 回傳的 JSON 存成 <code>${dfFile(x, 'fix')}</code>，再用 json_merge_合併JSON.py 合併。</li>
-    <li>重新上傳 daily.json 並重新整理網頁（mp3 要重錄、重新對時另外處理）。</li>
-    <li>重新整理後，原文與草稿一樣 → 狀態變成「<b>草稿已套用</b>」，這時就可以按「刪除草稿」。</li></ol></div>`;
+function dfSteps(x) { // 怎麼把草稿更新進原文：步驟都在單篇維護頁的「改文章步驟」
+  return cur.view === 'mitem' ? '' : '<p class="mt-3 text-xs text-slate-500">接下來：開啟維護頁，照「改文章步驟」做。</p>';
 }
 function dfSavedBox(x) { // 單篇維護頁：已存草稿與原文的差異
   const st = dfState(x), d = dfGet(idOf(x)); if (!d) return '';
@@ -1264,6 +1264,7 @@ function dfDraftPatch(x) { // 由「已存草稿」產生補丁（不必先開�
   const d = dfGet(idOf(x)); if (!d) return null;
   const o = { week: x.week, day: x.day, passage: dfNorm(d.text) };
   if (d.pp) { const pp = dfPpKept(d.pp); if (pp.length && !dfPpEq(pp, dfPpOf(x))) o.presentation_phrases = pp; }
+  if (d.keep && !dfSameWords(x.passage, o.passage)) o.keep_audio = true;
   return o;
 }
 function dfDraftPatchOk(x) {
@@ -1288,13 +1289,15 @@ function dfDropApplied() {
 }
 function openDrafts() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'drafts' }); push(); render(); window.scrollTo({ top: 0 }); }
 const dfRows = () => dfAll().sort((a, b) => (b.t || 0) - (a.t || 0)).map(d => { const x = DATA.find(a => idOf(a) === d.id) || null; return { d, x, st: x ? dfState(x) : 'orphan' }; });
-const dfMobBtn = () => `<button onclick="openDrafts()" class="nv nv-2" aria-label="草稿彙整">📝${dfAll().length || ''}</button>`;
+const dfMobBtn = () => `<button onclick="openDrafts()" class="nv nv-2" aria-label="改文章流程">📝${dfAll().length || ''}</button>`;
 function renderDrafts() {
   const R = dfRows(), sb = `${btn} border border-slate-300 dark:border-slate-700 !py-1.5 text-xs`, pb = `${btn} bg-indigo-600 text-white !py-1.5 text-xs`, chipS = 'text-[0.6875rem] font-semibold rounded px-1.5 py-0.5';
   const by = k => R.filter(r => r.st === k), todo = R.filter(r => r.st === 'draft' || r.st === 'stale'), applied = by('applied'), orphan = by('orphan');
-  let h = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">📝 草稿彙整</h2>
+  let h = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">✏️ 改文章流程</h2>
+    <div class="af my-3"><div class="af-in pt-3">${afGuide()}</div></div>${afList().length ? `<h3 class="font-bold text-sm mb-2">進行中（${afList().length}）</h3><div class="flex flex-wrap gap-2 mb-4">${afList().map(x => `<button onclick="openItem(${x.week},${x.day})" class="${btn} af-b">${wdLab(x)} ${esc(x.tag || '')}</button>`).join('')}</div>` : ''}
+    <h3 class="font-bold text-sm">📝 草稿</h3>
     <p class="mt-1 text-sm text-slate-500">共 ${R.length} 份草稿：<span class="${todo.length ? 'text-amber-600 dark:text-amber-400' : ''}">待更新 ${todo.length}</span>　<span class="${applied.length ? 'text-emerald-600 dark:text-emerald-400' : ''}">已套用 ${applied.length}</span>${orphan.length ? `　<span class="text-rose-600 dark:text-rose-400">找不到文章 ${orphan.length}</span>` : ''}</p>
-    <p class="mt-2 text-xs text-slate-500 leading-relaxed">草稿只存在這台裝置。草稿和 daily.json 的原文有差異就列出差異與更新步驟；更新後原文與草稿一樣，就會標示「已套用」，這時可以刪除草稿。</p>
+    <p class="mt-2 text-xs text-slate-500 leading-relaxed">草稿和 daily.json 的原文有差異就列出差異；合併後原文與草稿一樣，就會標示「已套用」，這時可以刪除草稿。</p>
     ${applied.length ? `<div class="mt-3"><button onclick="dfDropApplied()" class="${btn} bg-emerald-600 text-white !py-1.5 text-xs">刪除全部已套用的草稿（${applied.length}）</button></div>` : ''}</header>`;
   if (!R.length) { main.innerHTML = h + `<div class="${card} p-8 text-center text-sm text-slate-500">目前沒有儲存的草稿。到單篇維護頁的「✏️ 文稿」編輯並按「儲存草稿」就會出現在這裡。</div>`; return; }
   const head = r => `<div class="flex flex-wrap items-center gap-2"><b class="text-sm">${esc(r.d.id.toUpperCase())}</b><span class="text-sm truncate min-w-0 flex-1">${esc(r.x ? r.x.tag || '' : '')}</span><span class="text-xs text-slate-400">存於 ${trTime(r.d.t)}</span></div>`;
@@ -1313,6 +1316,107 @@ function renderDrafts() {
   main.innerHTML = h;
 }
 
+/* ===== 改文章步驟（單篇維護頁 #af-sec、「✏️ 改文章流程」頁）=====
+   能查到的才自動打勾：草稿、daily.json 的文稿、待檢查標記、mp3 檔（直接問伺服器檔案在不在、多大）、對時。
+   查不到的（音檔清單、聽過沒、commit）讓使用者自己勾，記在 toeicArtFlow：{文章id: {h: 文稿指紋, c: {步驟: 時間}}}；文稿再改過就重新勾。 */
+const AF_KEY = 'toeicArtFlow';
+const AFH = {}; // 文章id → { ok: true／false／null（查不到）, n: 檔案大小 }
+const afAll = () => { try { const o = JSON.parse(localStorage.getItem(AF_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+const afTicks = x => { const r = afAll()[idOf(x)]; return r && r.h === dfHash(String(x.passage || '')) ? r.c || {} : {}; };
+function afTick(k, on) {
+  const x = find(cur.w, cur.d); if (!x) return;
+  const o = afAll(), c = Object.assign({}, afTicks(x)); if (on) c[k] = Date.now(); else delete c[k];
+  o[idOf(x)] = { h: dfHash(String(x.passage || '')), c };
+  try { localStorage.setItem(AF_KEY, JSON.stringify(o)); } catch (e) {}
+  afRepaint();
+}
+const dfSameWords = (a, b) => dnAuKey(a) === dnAuKey(b); // 念起來一樣（只差標點、大小寫、空白）；和 json_merge 的 keeps_audio 同規則
+async function afProbe(x) { // mp3 現在在不在（audio/index.json 可能是舊的，所以直接問檔案）
+  const id = idOf(x); let r = { ok: null, n: 0 };
+  try { const q = await fetch(audioPath(x), { method: 'HEAD', cache: 'no-store' }); r = { ok: q.ok ? true : q.status === 404 ? false : null, n: q.ok ? Number(q.headers.get('content-length')) || 0 : 0 }; } catch (e) {}
+  AFH[id] = r;
+  if (cur.view === 'mitem' && cur.w == x.week && cur.d == x.day) afRepaint();
+}
+function afRepaint() { const x = find(cur.w, cur.d), el = document.getElementById('af-sec'); if (x && el) el.outerHTML = afSection(x); }
+/* 進行中：有草稿、待檢查，或改過文稿但還缺 mp3／對時 */
+const afOpen = x => !!dfGet(idOf(x)) || !!x.review_pending || (!!x.edited && (mp3State(x) === 'none' || ['none', 'bad'].includes(tmInfo(x).state)));
+const afList = () => DATA.filter(afOpen);
+function afInfo(x) { // → { active, merged, kind, steps:[{k,t,st,msg,html}], cur }；st：done／todo／skip（不用做）／warn／unk／man（自己勾）／wait（前面還沒做完）
+  const id = idOf(x), st = dfState(x), d = dfGet(id), W = dfWork(x), op = String(x.passage || ''), tm = tmInfo(x), hd = AFH[id];
+  const typed = dfNorm(W.text) !== dfNorm(op) || (W.touched && !dfPpEq(dfPpKept(W.pp), dfPpOf(x)));
+  const merged = st === 'applied' || (st === 'none' && !typed && !!(x.review_pending || x.edited));
+  const [a, b, keep] = st === 'applied' ? [d.orig, op, d.keep] : typed ? [op, W.text, W.keep] : d ? [op, d.text, d.keep] : [null, null, false];
+  const kind = a == null ? '' : dfNorm(a) === dfNorm(b) ? 'pp' : dfSameWords(a, b) ? 'punct' : keep ? 'keep' : 'rec';
+  const T = afTicks(x), C = s => `<code>${s}</code>`, bs = `${btn} af-b`, S0 = [], add = (k, t, s, msg, html) => S0.push({ k, t, st: s, msg, html });
+  const maint = `雙擊 ${C('maint_單字維護區.py')}`, man = (k, t, html) => add(k, t, !merged ? 'wait' : T[k] ? 'done' : 'man', !merged ? '' : T[k] ? '你已勾選' : '', html);
+  add('edit', '改英文，存草稿', merged ? 'done' : st === 'draft' || st === 'stale' ? (typed && dfNorm(W.text) !== dfNorm(d.text) ? 'warn' : 'done') : 'todo',
+    merged ? '' : st === 'none' ? (typed ? '改了還沒存' : '') : typed && dfNorm(W.text) !== dfNorm(d.text) ? '草稿之後又改過' : '草稿已存',
+    `<p>工具：本頁下面的「✏️ 文稿」。改完按「儲存草稿」，學習頁還不會變。</p><button onclick="afGo('df-sec')" class="${bs}">到「✏️ 文稿」</button>`);
+  add('merge', '合併進 daily.json', merged ? 'done' : st === 'stale' ? 'warn' : 'todo', merged ? (x.edited ? esc(x.edited) + ' 改的' : '') : st === 'stale' ? '存草稿後原文又被改過，先看差異' : '',
+    `<p>網頁不能直接寫檔，所以要合併一次。用複製的就好，不用自己匯出、存檔。</p><ol><li>按「複製文稿修改」。</li><li>${maint} →「② 貼上 AI 回覆並存檔」→「③ 開啟合併工具」→ 合併。</li><li>回到這頁按 Ctrl+F5。</li></ol><button onclick="dfCopyPatch()" class="${bs}">複製文稿修改</button>`);
+  let gap = 0; try { const has = (x.vocab || []).filter(v => !dnExtraSrc(x, v.word)); gap = has.length; } catch (e) {}
+  add('fix', '檢查翻譯、單字說明、題目、句型', !merged ? 'wait' : x.review_pending ? 'todo' : 'done', merged && x.review_pending ? '有「待檢查」標記' : '',
+    `<p>先做這步再錄音，換了單字才不用錄兩次。</p><ol><li>按「複製調整提示詞」貼給 AI，複製 AI 的回覆。</li><li>${maint} →「② 貼上」→「③ 開啟合併工具」→ 合併 → Ctrl+F5。</li></ol><p>自己看過都沒問題，就改按「都沒問題」，一樣貼上、合併。合併後「待檢查」會消失。</p><button onclick="dfCopyPrompt()" class="${bs}">複製調整提示詞</button> <button onclick="dfCopyEmptyFix()" class="${bs} af-b2">都沒問題（複製空白 fix）</button>${merged && gap ? `<p>有 ${gap} 個核心單字還沒有詳解：到「📌 入庫彙整」補。</p>` : ''}`);
+  const old = kind === 'rec' && hd && hd.ok && hd.n && x.prosody && x.prosody.src === hd.n && tm.state !== 'ok'; // 文字改了，檔案卻和上次對時的同一個
+  const reuse = kind === 'punct' || kind === 'keep' || kind === 'pp', fn = C(audioPath(x).split('/').pop()), dir = C(audioPath(x).split('/').slice(0, -1).join('/'));
+  add('mp3', '更新文章 mp3', !merged ? (reuse ? 'skip' : 'wait') : !hd ? 'unk' : hd.ok === null ? 'unk' : !hd.ok ? 'todo' : old ? 'warn' : reuse ? 'skip' : 'done',
+    !merged ? (kind === 'punct' ? '只改標點，不用重錄' : kind === 'keep' ? '你勾了「不用重錄」' : kind === 'pp' ? '英文沒改，不用重錄' : '') : !hd ? '檢查中…' : hd.ok === null ? '查不到檔案' : !hd.ok ? '沒有 mp3' : old ? '還是改之前的 mp3' : reuse ? '沿用原本的 mp3' : 'mp3 檔在',
+    `${old ? `<p><b>檔案和改文稿之前同一個，語音工具可能不會列出來。</b>先把 ${dir} 裡的 ${fn} 移走，再用下面一種方式做新的。</p>` : ''}<p>兩種方式選一種：</p><ul><li><b>語音工具</b>：雙擊 ${C('auto_speech_產生語音mp3.py')} → Daily → 勾選 ${C(id)} → 開始產生。換過的單字也會列在這裡，一起勾。</li><li><b>自己的 mp3</b>（自錄或別的軟體做的）：檔名改成 ${fn}，放進 ${dir}。單字 mp3 還是用語音工具做。</li></ul><button onclick="afCheck(this)" class="${bs} af-b2">重新檢查 mp3</button>`);
+  const chg = hd && hd.ok && hd.n && x.prosody && x.prosody.src && x.prosody.src !== hd.n;
+  add('time', '對時', !merged ? (kind === 'pp' ? 'skip' : 'wait') : hd && hd.ok === false ? 'wait' : tm.state === 'ok' ? (chg ? 'todo' : 'done') : tm.state === 'partial' && !chg && !old ? 'warn' : 'todo',
+    !merged ? '' : hd && hd.ok === false ? '要先有 mp3' : tm.state === 'ok' ? (chg ? 'mp3 換過，要重新對時' : '') : tm.state === 'partial' ? `${tm.gaps.length} 句沒對到` : '',
+    `<p>雙擊 ${C('daily_timestamps_文章對時.py')} → 選 ${fn} → 選 ${C('daily.json')} → 看到「完成」→ 回到這頁按 Ctrl+F5。</p><p>只改標點也要做，句子的位置變了。</p>`);
+  man('list', '補句子 mp3，更新音檔清單', `<p>對時後才知道哪些句子可以直接播文章 mp3，所以要再看一次。</p><ol><li>回到 ${C('auto_speech_產生語音mp3.py')} 按「重新掃描」，還有列出來的就再產生一次。</li><li>按「更新音檔清單」。</li></ol>`);
+  man('hear', '按 Ctrl+F5，聽一次', `<p>到學習頁聽整篇，看句子有沒有跟著亮；再點幾個單字，聽「文章那一句」。沒問題就刪除草稿。</p><button onclick="go(${x.week},${x.day})" class="${bs}">📖 學習這篇</button>${st === 'applied' ? ` <button onclick="dfDrop()" class="${bs} af-b2">刪除草稿</button>` : ''}`);
+  man('push', 'commit、push', '<p>用 GitHub Desktop commit、push。換另一台電腦前一定要做。</p>');
+  if (kind === 'pp') S0.forEach(s => { if (s.k === 'list') { s.st = 'skip'; s.msg = '英文沒改'; } });
+  const c = S0.find(s => !['done', 'skip'].includes(s.st));
+  return { active: afOpen(x) || typed, merged, kind, steps: S0, cur: c ? c.k : '' };
+}
+function afGo(id) { const e = document.getElementById(id); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+function afCheck(b) { const x = find(cur.w, cur.d); if (!x) return; b.textContent = '檢查中…'; afProbe(x); }
+const AF_MARK = { done: '✓', skip: '–', todo: '', warn: '!', unk: '?', man: '', wait: '' };
+const AF_WORD = { done: '已完成', skip: '不用做', todo: '待做', warn: '要注意', unk: '看不出來', man: '自己勾', wait: '還沒輪到' };
+function afSection(x) {
+  const I = afInfo(x), ln = I.steps.length, nd = I.steps.filter(s => ['done', 'skip'].includes(s.st)).length, kd = { punct: '只改標點或大小寫：不用重錄，但要重新對時', keep: 'mp3 念的就是新文稿：不用重錄，但要重新對時', rec: '英文字有改：要重新做 mp3，再對時', pp: '只改簡報句型：不用重錄，也不用對時' }[I.kind] || '';
+  if (!I.active) return `<details id="af-sec" class="af"><summary><b>改文章步驟</b><span>目前沒有進行中的修改</span></summary><div class="af-in">${afGuide()}</div></details>`;
+  return `<details id="af-sec" class="af" open><summary><b>改文章步驟</b><span>${nd === ln ? '全部完成' : `${nd}／${ln}`}</span></summary><div class="af-in">${kd ? `<p class="af-k">${kd}</p>` : ''}<ol class="af-l">${I.steps.map((s, i) => {
+    const tick = I.merged && (s.k === 'list' || s.k === 'hear' || s.k === 'push') && s.st !== 'skip';
+    return `<li class="af-s is-${s.st}${s.k === I.cur ? ' is-cur' : ''}"><details ${s.k === I.cur ? 'open' : ''}><summary><i aria-hidden="true">${AF_MARK[s.st] || i + 1}</i><b>${s.t}</b><span>${AF_WORD[s.st]}${s.msg ? '：' + s.msg : ''}</span></summary><div class="af-d">${s.html}${tick ? `<label class="af-c"><input type="checkbox" ${s.st === 'done' ? 'checked' : ''} onchange="afTick('${s.k}', this.checked)"> 這一步做完了</label>` : ''}</div></details></li>`;
+  }).join('')}</ol></div></details>`;
+}
+function afGuide() { // 沒有進行中的修改時、以及「改文章流程」頁：先看自己是哪一種
+  return `<div class="af-t"><table><thead><tr><th>你改了什麼</th><th>合併</th><th>mp3</th><th>對時</th></tr></thead><tbody>
+    <tr><td>英文字、加句子、刪句子</td><td>要</td><td>要重做</td><td>要</td></tr>
+    <tr><td>只改標點、大小寫</td><td>要</td><td>不用</td><td>要</td></tr>
+    <tr><td>修正聽寫錯字（mp3 本來就念對）</td><td>要</td><td>不用，改稿時勾「不用重錄」</td><td>要</td></tr>
+    <tr><td>只改中文翻譯</td><td>要</td><td>不用</td><td>不用</td></tr></tbody></table></div>
+    <p>到單篇維護頁的「✏️ 文稿」或「中文翻譯」開始改，這裡就會列出步驟和進度。</p>`;
+}
+
+/* ---- 只改中文翻譯（單篇維護頁 #zh-sec）：產生只含 zh 的 fix 補丁。不存草稿，離開這頁前要複製 ---- */
+let ZHW = null;
+const zhWork = x => { if (!ZHW || ZHW.id !== idOf(x)) ZHW = { id: idOf(x), text: String(x.zh || '') }; return ZHW; };
+const zhParas = t => dfNorm(t).split(/\n\s*\n/).filter(s => s.trim()).length;
+function zhNote(x) {
+  const t = zhWork(x).text, a = zhParas(t), b = zhParas(x.passage);
+  return `<div id="zh-note" class="text-xs mt-2 space-y-1">${dfNorm(t) === dfNorm(x.zh) ? '<p class="text-slate-500">和目前的翻譯相同</p>' : '<p class="font-semibold text-amber-600 dark:text-amber-400">已修改，還沒合併</p>'}${a !== b ? `<p class="text-amber-600 dark:text-amber-400">中文 ${a} 段、英文 ${b} 段，中英對照可能會對不齊。</p>` : ''}${x.review_pending ? '<p class="text-amber-600 dark:text-amber-400">這篇還有「待檢查」標記，合併中文也會把它清掉，請先確認單字和題目。</p>' : ''}</div>`;
+}
+function zhInput(v) { const x = find(cur.w, cur.d), el = document.getElementById('zh-note'); if (!x) return; zhWork(x).text = v; if (el) el.outerHTML = zhNote(x); }
+function zhCopy() {
+  const x = find(cur.w, cur.d); if (!x) return; const t = dfNorm(zhWork(x).text);
+  if (!t) { dnToast('中文是空的'); return; }
+  if (t === dfNorm(x.zh)) { dnToast('中文沒有修改'); return; }
+  auCopy(JSON.stringify({ week: x.week, day: x.day, fix: { zh: t, changes: ['只改中文翻譯'] } }, null, 2));
+}
+function zhSection(x) {
+  const t = zhWork(x).text;
+  return `<details id="zh-sec" class="${card} p-4 md:p-6 mb-4" ${dfNorm(t) !== dfNorm(x.zh) ? 'open' : ''}><summary class="font-bold text-sm cursor-pointer">中文翻譯 · ${idOf(x)}</summary>
+    <p class="text-xs text-slate-500 leading-relaxed my-3">只改中文時用這裡，不用重錄、不用對時。改完按「複製中文修改」→ 雙擊 <code>maint_單字維護區.py</code> →「② 貼上 AI 回覆並存檔」→「③ 開啟合併工具」→ 合併 → Ctrl+F5 → GitHub Desktop commit、push。這裡不會存草稿，離開前先複製。</p>
+    <textarea rows="10" oninput="zhInput(this.value)" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-sm leading-relaxed">${esc(t)}</textarea>${zhNote(x)}
+    <button onclick="zhCopy()" class="${btn} bg-indigo-600 text-white !py-1.5 text-xs mt-3">複製中文修改</button></details>`;
+}
+
 /* ---- 維護頁「✏️ 文稿」區 ---- */
 function dfLive(x) {
   const W = dfWork(x), c = dfCheck(x, W), op = String(x.passage || ''), p = dfNorm(W.text), chg = p !== dfNorm(op);
@@ -1321,6 +1425,7 @@ function dfLive(x) {
   return `<div id="df-live"><p class="mt-2 text-xs text-slate-500">英文 ${wc(p)} 字（原文 ${wc(op)} 字）${chg ? '　<b class="text-amber-600 dark:text-amber-400">已修改</b>' : '　和原文相同'}</p>
     ${list(c.err, 'text-rose-600 dark:text-rose-400')}${list(c.warn, 'text-amber-600 dark:text-amber-400')}${list(c.info, 'text-slate-500')}
     ${chg ? `<details class="mt-2" open><summary class="text-xs cursor-pointer text-slate-500">差異（<ins class="df-add">新增</ins>／<del class="df-del">刪除</del>）</summary><div class="df-box mt-1 rounded-lg border border-slate-200 dark:border-slate-800 p-2 text-sm leading-relaxed">${dfDiffHtml(op, p)}</div></details>` : ''}
+    ${chg && !dfSameWords(op, p) ? `<label class="af-c text-xs"><input type="checkbox" ${W.keep ? 'checked' : ''} onchange="dfKeep(this.checked)"> 不用重錄：mp3 念的本來就是新文稿（例如修正聽寫錯字）</label>` : ''}
     ${pd.length ? `<div class="mt-2 text-xs"><p class="font-semibold mb-1">簡報句型變更</p>${pd.map(o => `<p class="${o.k[0] === '＋' ? 'text-emerald-700 dark:text-emerald-400' : o.k[0] === '－' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-700 dark:text-amber-400'}">${o.k}　${esc(o.q.phrase)}${o.o ? `<span class="text-slate-500">　（${o.o.meaning !== o.q.meaning ? '意思改了' : ''}${o.o.meaning !== o.q.meaning && o.o.usage !== o.q.usage ? '、' : ''}${o.o.usage !== o.q.usage ? '用法改了' : ''}）</span>` : ''}</p>`).join('')}</div>` : ''}</div>`;
 }
 function dfSection(x) {
@@ -1328,8 +1433,8 @@ function dfSection(x) {
   const stTxt = { none: '', draft: '草稿（尚未套用）', applied: '草稿已套用', stale: '草稿的原文已過期' }[st];
   const inp = 'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5 text-sm';
   let h = `<section id="df-sec" class="${card} p-4 md:p-6 mb-4"><div class="flex flex-wrap items-center gap-2 mb-1"><h3 class="font-bold text-sm">✏️ 文稿 · ${id}</h3>${stTxt ? `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${st === 'applied' ? TM_COLOR.ok : st === 'stale' ? TM_COLOR.bad : TM_COLOR.partial}">${stTxt}</span>` : ''}${x.review_pending ? `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${TM_COLOR.partial}">✎ 待檢查${x.edited ? '（' + esc(x.edited) + ' 改文稿）' : ''}</span>` : ''}</div>
-    <p class="text-xs text-slate-500 leading-relaxed mb-3">草稿只存在這台裝置，<b>不會影響學習頁</b>。按「複製文稿修改」→ 存成 <code>${dfFile(x, 'passage')}</code> → 用 json_merge_合併JSON.py 合併後才生效（合併時 timing 清空、舊 mp3 移到 Trash 的「版本備份」）。</p>`;
-  if (st === 'applied') h += `<div class="mb-3 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 p-3 text-xs text-emerald-800 dark:text-emerald-200 leading-relaxed">✔ 這份草稿已套用（daily.json 的文稿與草稿相同）。重錄 mp3 並對時之前，學習頁用純文字文稿＋機器發音。文稿改了，翻譯、單字、題目可能要跟著調整 → 用下面的「調整提示詞」。<div class="mt-2"><button onclick="dfDrop()" class="${btn} !py-1.5 text-xs bg-emerald-600 text-white">原文與草稿相同，刪除這份草稿</button></div></div>`;
+    <p class="text-xs text-slate-500 leading-relaxed mb-3">改完先存草稿，<b>不會影響學習頁</b>；接著照上面的「改文章步驟」合併才生效。改之前的內容會備份到 Trash 的「版本備份」。</p>`;
+  if (st === 'applied') h += `<div class="mb-3 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 p-3 text-xs text-emerald-800 dark:text-emerald-200 leading-relaxed">✔ 這份草稿已套用（daily.json 的文稿與草稿相同）。接下來照上面的「改文章步驟」做；mp3 和對時完成之前，學習頁不會逐句亮起。<div class="mt-2"><button onclick="dfDrop()" class="${btn} !py-1.5 text-xs bg-emerald-600 text-white">原文與草稿相同，刪除這份草稿</button></div></div>`;
   if (st === 'stale') h += `<div class="mb-3 rounded-lg border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950 p-3 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">⚠ 你存草稿之後，這篇的原文又被改過（可能已經合併過別的補丁）。草稿還在，但差異是拿它和<b>目前</b>的原文比。要繼續就編輯後再存（會以目前原文為基準），或按「以目前原文重新開始」。<div class="mt-2"><button onclick="dfDrop()" class="${sb}">以目前原文重新開始</button></div></div>`;
   if (st === 'draft' || st === 'stale') h += dfSavedBox(x);
   h += `<textarea id="df-ta" rows="12" oninput="dfInput(this.value)" spellcheck="false" class="${inp} leading-relaxed font-mono">${esc(W.text)}</textarea>${dfLive(x)}`;
@@ -1482,12 +1587,13 @@ function renderMaintItem() {
   main.innerHTML = `<header class="mb-5">${nextBtnHtml(x, true)}<h2 class="text-xl md:text-2xl font-bold">🛠 ${wdLab(x)} ${esc(x.tag || '')}</h2>
     <div class="flex flex-wrap items-center gap-2 mt-2"><span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">${x.type}</span>${lvBadge(x)}${stChips(x)}</div>
     <p class="mt-2 text-sm ${todo.length ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${todo.length ? '待處理：' + todo.join('、') : '✔ mp3 與 timing 都完成'}</p>${projChipsHtml(x, true)}<div class="flex flex-wrap gap-2 mt-3"><button onclick="go(${x.week},${x.day})" class="${btn} bg-indigo-600 text-white !py-1.5 text-xs">📖 學習這篇</button></div></header>
-  ${qStaleBanner(x)}${lackSec(x)}${fixHint(x)}<section class="${sec}"><h3 class="font-bold text-sm mb-2">📄 資料 · ${id}</h3><p class="text-sm text-slate-600 dark:text-slate-400">daily.json ✔　英文 ${words} 字　單字 ${x.vocab.length} 個　題目 ${x.questions.length} 題${pp ? `　簡報句型 ${pp} 句` : ''}${x.edited ? `　文稿修改於 ${esc(x.edited)}${x.review_pending ? '（待檢查）' : ''}` : ''}</p></section>
+  ${qStaleBanner(x)}${afOpen(x) ? afSection(x) : ''}${lackSec(x)}${afOpen(x) ? '' : fixHint(x)}<section class="${sec}"><h3 class="font-bold text-sm mb-2">📄 資料 · ${id}</h3><p class="text-sm text-slate-600 dark:text-slate-400">daily.json ✔　英文 ${words} 字　單字 ${x.vocab.length} 個　題目 ${x.questions.length} 題${pp ? `　簡報句型 ${pp} 句` : ''}${x.edited ? `　文稿修改於 ${esc(x.edited)}${x.review_pending ? '（待檢查）' : ''}` : ''}</p></section>
   <section class="${sec}"><h3 class="font-bold text-sm mb-3">🔊 音檔 · ${id}</h3>${dyPanel(x)}</section>
   <section class="${sec}"><h3 class="font-bold text-sm mb-3">⏱ Timing · ${id}</h3>${timingPanel(x)}</section>
-  ${dfSection(x)}
+  ${afOpen(x) ? '' : afSection(x)}${dfSection(x)}${zhSection(x)}
   ${trDelSec(x)}
   ${nextBtnHtml(x, true, true)}<div class="flex flex-wrap gap-2"><button onclick="go(${x.week},${x.day})" class="${bb}">📖 學習這篇</button><button onclick="goSpeak(${x.week},${x.day})" class="${bb}">試試語音練習</button><button onclick="openAudio()" class="${bb}">🎧 音檔／Timing 清單</button></div>`;
+  afProbe(x);
 }
 
 /* ===== 側欄：一週七天清單（學習顯示完成度；維護顯示 mp3／timing 狀態） ===== */
@@ -1520,7 +1626,7 @@ function navVol() {
 }
 function setNavVol(id) { cur.nv = id; NAVOPEN = true; renderSide(); }
 function dayNav(nw, M) {
-  const vol = navVol(), P = vol !== 'daily', ws = P ? [...new Set(DATA.filter(x => volOf(x) === vol).sort(volCmp).map(x => x.week))] : Array.from({ length: mxWeeks() + (M ? 1 : 0) }, (_, i) => i + 1);
+  const vol = navVol(), P = vol !== 'daily', ws = P ? [...new Set(DATA.filter(x => volOf(x) === vol).sort(volCmp).map(x => x.week))] : Array.from({ length: M ? mtWeeks() : mxWeeks() }, (_, i) => i + 1);
   if (P && ws.length && !ws.includes(Number(nw))) nw = ws[0];
   const vb = `<div class="flex flex-wrap gap-1 mb-2">${volList().map(v => `<button onclick="setNavVol('${v.id}')" class="text-xs rounded-lg px-2 py-1 cursor-pointer ${v.id === vol ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${esc(v.name)}</button>`).join('')}</div>`;
   const newP = P ? `<button onclick="openGenBook('${vol}')" class="w-full text-left rounded-lg px-3 py-2 text-sm cursor-pointer border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400 mt-2">＋ 新專案</button>` : '';
@@ -1530,13 +1636,13 @@ function dayNav(nw, M) {
   const rows = P ? DATA.filter(x => x.week == nw && d8n(x)).map(x => x.day).sort((a, b) => a - b) : THEMES.slice(0, CORE_DAYS).map((t, i) => i + 1);
   if (P && M) rows.push(genNextDay(nw)); // 多一列「＋ 新增」下一篇
   rows.forEach(d => {
-    const x = find(nw, d), t = esc(thName(x || { day: d })), a = x && S.ans[idOf(x)];
-    const st = !x ? (M ? '<span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">＋ 新增</span>' : '<span class="text-xs text-slate-400 shrink-0">即將推出</span>')
+    const x = find(nw, d), G = M && (P || isNextGen(nw, d)), t = esc(thName(x || { day: d })), a = x && S.ans[idOf(x)];
+    const st = !x ? (G ? '<span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">＋ 新增</span>' : '<span class="text-xs text-slate-400 shrink-0">即將推出</span>')
       : M ? `<span class="flex gap-1 shrink-0">${stChips(x)}</span>`
         : a && a.done ? `<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">✓ ${Math.round(a.score / x.questions.length * 100)}%</span>` : '<span class="text-xs text-slate-400 shrink-0">未完成</span>';
     const on = M ? (cur.view === 'mitem' || cur.view === 'gen') && cur.w == nw && cur.d == d : (cur.view === 'day' || cur.view === 'speak' || cur.view === 'detail') && cur.w == nw && cur.d == d;
-    const click = x ? `onclick="${M ? 'openItem' : 'go'}(${nw},${d})"` : M ? `onclick="openGen(${nw},${d})"` : 'disabled';
-    h += `<button ${click} class="w-full text-left rounded-lg px-3 py-2 flex items-center justify-between gap-2 ${on ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : 'hover:bg-slate-100 dark:hover:bg-slate-800'} ${x ? '' : M ? 'border border-dashed border-indigo-400' : 'opacity-40 cursor-not-allowed'}">
+    const click = x ? `onclick="${M ? 'openItem' : 'go'}(${nw},${d})"` : G ? `onclick="openGen(${nw},${d})"` : 'disabled';
+    h += `<button ${click} class="w-full text-left rounded-lg px-3 py-2 flex items-center justify-between gap-2 ${on ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : 'hover:bg-slate-100 dark:hover:bg-slate-800'} ${x ? '' : G ? 'border border-dashed border-indigo-400' : 'opacity-40 cursor-not-allowed'}">
       <span class="text-sm min-w-0">${d <= CORE_DAYS ? 'D' + d : x ? `${wdLab(x)} ${esc(x.tag || '')}` : genLab(nw, d) + ' 下一篇'}${d <= CORE_DAYS ? ' ' + t : ''}${x && d <= CORE_DAYS && ((x.project && d <= CORE_DAYS) || x.subtopic) ? `<span class="block text-[0.6875rem] text-slate-500 dark:text-slate-400 truncate">${x.project ? '📁 ' : ''}${esc(x.project || x.subtopic)}</span>` : ''}</span>
       <span class="flex items-center gap-2 shrink-0">${!M && x && x.level ? `<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${lvColor(x.level.score)}">${x.level.score}</span>` : ''}${!M && x && skDone(x) ? '<span class="text-xs" title="完成語音練習">🎤</span>' : ''}${st}</span></button>`;
   });
@@ -1546,7 +1652,7 @@ function dayNav(nw, M) {
 function renderSide() {
   const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '📝 草稿彙整' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${esc(thName(find(cur.w, cur.d) || { week: cur.w, day: cur.d }))}`;
+  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '✏️ 改文章流程' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${esc(thName(find(cur.w, cur.d) || { week: cur.w, day: cur.d }))}`;
   const dk = `<button onclick="toggleDark()" class="nv nv-2 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
@@ -1584,7 +1690,7 @@ function renderSide() {
     h += `<div class="sd-list sd-back">${sdItem("enterSec('learn')", 'back', '回到學習', null, false)}</div>`;
     const act = (c) => c ? 'bg-indigo-50 dark:bg-indigo-950 ring-1 ring-indigo-400' : '';
     h += `<button onclick="up2Maint()" class="${btn} w-full mb-3 ${line} ${act(v === 'maint')}">📋 維護總覽</button>`
-      + dayNav(nw, true) + `<p class="text-xs text-slate-500 mt-3 leading-relaxed">${navVol() !== 'daily' ? '' : THEMES.slice(0, CORE_DAYS).some((t, i) => !find(nw, i + 1)) ? '點標示「＋ 新增」的空缺日期，產生給 AI 的提示詞' : `W${nw} 已全部建置，請切換其他週次`}</p>`
+      + dayNav(nw, true) + `<p class="text-xs text-slate-500 mt-3 leading-relaxed">${navVol() !== 'daily' ? '' : THEMES.slice(0, CORE_DAYS).some((t, i) => !find(nw, i + 1)) ? '點標示「＋ 新增」的那一天，產生給 AI 的提示詞' : `W${nw} 已全部建置，請切換其他週次`}</p>`
       + mtSide(v);
   } else h += `<p class="text-xs text-slate-500 leading-relaxed">請在右側選擇「學習」或「維護」；之後按上方的齒輪也能進入維護。</p>`;
   side.innerHTML = h + '</div>';
@@ -1604,7 +1710,10 @@ function mtItems() { // 文章待補／入庫彙整／新單字／單字分類�
   try { if (typeof dnQbList === 'function' && typeof dnQbOk === 'function' && dnQbOk()) qbN = dnQbList().length; } catch (e) {}
   const lkN = DATA.filter(lkTodo).length;
   let mdN = 0; try { mdN = JSON.parse(localStorage.getItem('toeicLinksV1') || '[]').filter(x => x.ai && !(x.ai.st >= 9)).length; } catch (e) {} // 影音維護：入庫的影片還沒做完的
+  const ne = nextEmpty(), afN = afList().length;
   return [
+    { on: `openGen(${ne.w},${ne.d})`, on_: v === 'gen', t: '＋ 新增文章', sub: `下一篇 W${ne.w} · D${ne.d}`, cls: 'text-indigo-600 dark:text-indigo-400' },
+    { on: 'openDrafts()', on_: v === 'drafts', t: '✏️ 改文章流程', sub: afN ? '進行中 ' + afN + ' 篇' : '照步驟做', cls: afN ? amber : '' },
     { on: 'openLack()', on_: v === 'pmaint', t: '🧩 文章待補', sub: lkN ? '未完成 ' + lkN + ' 篇' : '都完成 ✔', cls: lkN ? amber : '' },
     { on: "dnNav('marks')", on_: v === 'marks', t: '📌 入庫彙整', sub: mkN == null ? '' : '未補充 ' + mkN, cls: mkN ? amber : '' },
     { on: "dnNav('nw')", on_: v === 'nw', t: '🆕 新單字', sub: nwN == null ? '' : '未補充 ' + nwN, cls: nwN ? amber : '' },
@@ -1622,7 +1731,7 @@ function mtSide(v) { // 桌機側欄：放在最下面，可收合
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
 }
 function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
-  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">文章待補・入庫彙整・新單字・單字分類・等級檢查・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">新增文章・改文章流程・文章待補・入庫彙整・新單字・單字分類・等級檢查・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 
@@ -2381,7 +2490,7 @@ function genSkip() { // 目前編號已給另一篇用掉（還沒合併）→ �
 }
 function genCopy(b) { GCP = genG().id; genSet('cp', Date.now()); const k = genBook(cur.w, cur.d); if (k && k.isNew && cur.d === 8) genSet('book', k.id); copyEl('gen-prompt', b); }
 const genBookJson = b => JSON.stringify({ id: b.id, name: b.name, code: b.code, no: b.no });
-const genBaseLine = (w, d) => d > CORE_DAYS ? `；_spec 只寫到 D7，D8 為專案：請照填 week: ${w}、day: ${d}（專案文章 day 8＝第 1 篇、9＝第 2 篇…，id 是 ${idOf({ week: w, day: d })}），不需要 subtopic` : '';
+const genBaseLine = (w, d) => d > CORE_DAYS ? `；這是專案文章，請照填 week: ${w}、day: ${d}` : '';
 const genBookLine = (w, d) => { const b = genBook(w, d); return b && !b.listed ? [`・book：${genBookJson(b)}（請在輸出 JSON 的 "project" 後面加 "book" 欄位，整個物件逐字照抄；網頁靠它分類，不可省略或改寫）`] : []; };
 function genBookSec(w, d) {
   const b = genBook(w, d), id = idOf({ week: w, day: d }), on = 'bg-indigo-600 text-white', off = 'bg-slate-100 dark:bg-slate-800', q = (S.gen || {})[id] || {};
@@ -2456,12 +2565,16 @@ function tslUnused() {
   const nwx = typeof nwPoolKeys === 'function' ? nwPoolKeys() : new Set(); // 已列為「我的新單字」的字不要再當 TSL 候選字
   return TSL_WORDS.filter(w => !hit(tslNz(w)) && !nwx.has(tslNz(w)));
 }
-function tslPick(score) { // 未收錄清單依詞頻排名排列；600 分從最前面取、850 分以上從最後面取，中間按比例
+function tslPick(score, d) { // 未收錄的字先挑當天主題的（tsl.js 的 TSL_CAT），約佔 2/3，其餘用通用字（G）；不夠再用別的主題補。各組都依難度取區段：600 分從最常見的取、850 分以上從最少見的取
   const all = tslUnused(); if (!all) return null;
   const t = TSL_BY_LEVEL ? Math.max(0, Math.min(1, (score - 600) / 250)) : 0;
-  const st = Math.round(t * Math.max(0, all.length - TSL_POOL)), words = all.slice(st, st + TSL_POOL);
-  const rk = w => TSL_WORDS.indexOf(w) + 1;
-  return { words, left: all.length, r1: words.length ? rk(words[0]) : 0, r2: words.length ? rk(words[words.length - 1]) : 0 };
+  const cut = (a, n) => { const st = Math.round(t * Math.max(0, a.length - n)); return a.slice(st, st + n); };
+  const ix = new Map(TSL_WORDS.map((w, i) => [w, i])), cat = w => typeof TSL_CAT === 'undefined' ? '' : String(TSL_CAT[ix.get(w)] || '');
+  const theme = d <= CORE_DAYS ? cut(all.filter(w => cat(w).includes(String(d))), Math.round(TSL_POOL * 2 / 3)) : [];
+  const words = theme.slice(), add = a => { cut(a.filter(w => !words.includes(w)), TSL_POOL - words.length).forEach(w => words.push(w)); };
+  if (d <= CORE_DAYS) add(all.filter(w => cat(w) === 'G'));
+  if (words.length < TSL_POOL) add(all);
+  return { words, theme: theme.length, left: all.length };
 }
 function tslMap() { // 變化形 → TSL 原字（例如 renewed → renew）
   if (typeof TSL_WORDS === 'undefined') return null;
@@ -2482,21 +2595,50 @@ function tslHits() { // 每篇文章實際收錄了哪些 TSL 單字：[{x, list
   return out;
 }
 function tslPanel(s) {
-  const tp = tslPick(s), hs = tslHits();
+  const tp = tslPick(s, cur.d), hs = tslHits();
   if (!tp || !hs) return '<p class="text-[0.6875rem] text-amber-600 mb-2">未載入 tsl.js，提示詞沒有帶入 TSL 候選字（請在 daily.html 加入 &lt;script src="tsl.js"&gt;）。</p>';
   const chip = (t, c) => `<span class="inline-block rounded-full px-2 py-0.5 text-xs ${c}">${t}</span>`;
   const total = hs.reduce((n, h) => n + h.list.length, 0);
   return `<div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 mb-3 text-xs">
-    <p class="font-bold mb-1">本篇候選 TSL 單字（${s} 分，詞頻排名 #${tp.r1}–#${tp.r2}）</p>
+    <p class="font-bold mb-1">本篇候選 TSL 單字（${s} 分${tp.theme ? `；前 ${tp.theme} 個符合當天主題` : ''}）</p>
     <div class="flex flex-wrap gap-1 mb-1">${tp.words.map(w => chip(esc(w), 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300')).join('')}</div>
     <p class="text-slate-500 mb-2">AI 原則上會從這些字用 2–5 個（可視情況增減，與新單字大約各占一半）；合併進 daily.json 後，被挑中的就會出現在下方「已收錄」。TSL 尚未收錄 <b>${tp.left}</b> / ${TSL_WORDS.length} 字。</p>
     <details><summary class="cursor-pointer font-bold">已收錄的 TSL 單字：${total} 個（${hs.length} 篇）</summary>
       <div class="mt-2 space-y-1.5">${hs.map(h => `<div><span class="text-slate-500">w${h.x.week}d${dShow(h.x)}</span> ${h.list.map(i => chip(`${esc(i.word)} <span class="opacity-60">#${i.r}</span>`, 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300')).join(' ')}</div>`).join('')}</div>
     </details></div>`;
 }
+/* 提示詞自帶的精簡規則（不用再附 daily.json；daily.json 已經太大，AI 聊天放不下）。要改文章規則就改這裡，欄位要符合 json_merge_合併JSON.py 的 Daily.validate */
+function genFormat(g, text) {
+  const w = cur.w, d = cur.d, b = genBook(w, d), proj = d > CORE_DAYS, sub = !proj && (SUBTOPICS['D' + d] || []).length;
+  const pp = text || d === 7;
+  const q = v => JSON.stringify(v);
+  return ['【JSON 格式】欄位名稱和順序照下面，不要多加其他欄位：', '```json', '{',
+    `  "week": ${w}, "day": ${d}, "tag": ${q(g.tag || (d === 7 ? '簡報／提案：主題' : '繁體中文標題，簡短描述情境'))},`,
+    ...(g.project ? [`  "project": ${q(g.project)},`] : []), ...(b && !b.listed ? [`  "book": ${genBookJson(b)},`] : []),
+    ...(sub ? ['  "subtopic": "子題材",'] : []),
+    '  "type": "Reading 或 Listening",',
+    `  "level": { "score": ${text ? '分數' : g.score}, "range": "${text ? '低-高' : `${g.score - 50}-${g.score + 50}`}", "cefr": "${text ? '等級' : cefrOf(g.score)}", "why": "繁體中文 1–2 句，說明難度依據" },`,
+    '  "passage": "英文正文，段落用 \\n\\n 分隔", "zh": "台灣用語的繁體中文翻譯，段落與 passage 一致",',
+    '  "vocab": [ { "word": "invoice", "ipa": "/ˈɪnvɔɪs/", "pos": "n.", "col": "issue an invoice / pay an invoice", "zh": "發票；請款單" } ],',
+    `  "questions": [ { "kind": "context", "q": "題目", "opts": ["", "", "", ""], "ans": 0, "why": ["正解：…", "錯誤：…", "錯誤：…", "錯誤：…"] } ]${pp ? ',' : ''}`,
+    ...(pp ? ['  "presentation_phrases": [ { "phrase": "英文句型", "meaning": "中文意思", "usage": "使用時機（中文）" } ]'] : []),
+    '}', '```', ''];
+}
+const GEN_QRULES = ['・題數：passage 少於 120 字 4 題；120–250 字 5–6 題；超過 250 字 6–10 題。context（理解題）與 part5（句子填空）約各半，先排完 context 再排 part5。',
+  '・題目和選項用英文，固定 4 個選項、只有 1 個正解；ans 是正解位置（0–3），各題要分散。why 剛好 4 句繁體中文，順序同 opts，正解那句以「正解：」開頭，其餘說明為何不對。',
+  '・context 考主旨、細節、推論等，干擾項優先用文中出現過但不是答案的資訊。part5 用 ______ 表示一個空格，貼近主題、不看文章也能作答，不可直接把文章句子挖空。'];
+function genUsedVocab() { // Toeic Daily 已選過的核心單字（不含其他本；其他本由合併工具比對提醒）
+  return [...new Set(DATA.filter(x => x.day <= CORE_DAYS).flatMap(x => (x.vocab || []).map(v => String(v.word || '').trim().toLowerCase())).filter(Boolean))].sort();
+}
+function genUsedLines(text) {
+  const u = genUsedVocab(); if (!u.length) return [];
+  return ['【已用過的核心單字】', `・下面 ${u.length} 個字（含它們的變化形）已經當過核心單字，不要再放進 vocab：${u.join(', ')}`,
+    ...(text ? [] : ['・但可以在 passage 裡自然用到其中 2–3 個當複習；放不進去就算了，不要硬塞。']), ''];
+}
+const GEN_OUT = '・只輸出一個合法的 JSON 物件，放在單一 json 程式碼區塊內，區塊外不加文字；不要輸出 timing。字串裡的換行寫 \\n，字串裡的雙引號要寫成 \\"。';
 function genPromptText(g) { // 按照文本：passage 由使用者提供，AI 只設計單字詳解、考題、常用句等周邊內容
   const w = cur.w, d = cur.d, pool = SUBTOPICS['D' + d] || [], L = [];
-  L.push(`請依我提供的 daily.json（內含 _spec 規格與既有 items）生成 ${g.id}。`, '');
+  L.push(`你是 TOEIC 英語教材編輯。請依下面的規則生成一篇教材 ${g.id}，結果會存成 JSON。`, '');
   L.push('【模式：按照文本】',
     '・本篇的英文文本由我提供，附在本提示詞最下方「【我的文本】」之後。',
     '・passage 欄位請「逐字照抄」我的文本（不改寫、不增刪、不潤飾、不更正；段落以 \\n\\n 分隔）。你不需要自己設計文章。',
@@ -2505,37 +2647,37 @@ function genPromptText(g) { // 按照文本：passage 由使用者提供，AI �
     '・type：依文本性質判斷（書面文件、郵件、報告 → Reading；口說稿、對話、廣播 → Listening）');
   if (g.project) L.push(`・project：${g.project}（請在輸出 JSON 的 tag 後面加 "project" 欄位，值固定為此字串）`);
   L.push(...genBookLine(w, d));
-  if (g.tag) L.push(`・tag：${g.tag}（輸出 JSON 的 tag 欄位請「逐字照填」此字串，不要自己另取、不要改寫；此欄位不受「tag 不得與既有 items 重複」限制）`);
+  if (g.tag) L.push(`・tag：${g.tag}（輸出 JSON 的 tag 欄位請「逐字照填」此字串，不要自己另取、不要改寫）`);
   L.push('');
-  L.push('【難度】已不需要詢問難度；請依文本本身的實際難度評估。', '・level.score 填你評估的多益分數（50 的倍數）、range 為 score ±50，cefr 與 why 依 _spec 的 rules.difficulty；不要為了符合建議值而更動文本。', '');
-  L.push('【長度】文本多長就多長，不受 _spec 的 passage_length 限制；題數依文本字數，照 _spec 的 questions.count。', '');
+  L.push('【難度】已不需要詢問難度；請依文本本身的實際難度評估。', '・level.score 填你評估的多益分數（50 的倍數）、range 為 score ±50；cefr：550 以下 A2+、600 B1、650 B1+、700–750 B2、800 B2+、850 以上 C1。', '');
+  L.push('【長度】文本多長就多長，題數依文本字數決定（見考題規則）。', '');
   L.push('【單字詳解 vocab】',
     '・3–6 個（文本較長可取上限），必須實際出現在文本中（原形或僅加 -s/-es/-d/-ed/-ing；片語須與文本寫法完全一致）。',
-    '・優先選多益高頻商務字彙，或文本中對學習最有用的字；不得與既有 items 的單字重複。',
+    '・優先選多益高頻商務字彙，或文本中對學習最有用的字；ipa 用美式音標，col 寫兩個搭配詞、用 / 分隔。',
     '・這是自備文本，不需要套用 TSL 候選字或「我的新單字」，也不要為了塞字而改動文本。', '');
-  L.push('【考題 questions】', '・依 _spec 規則：context 與 part5 各約一半（先 context 後 part5）、固定 4 個選項、why 共 4 句且正解那句以「正解：」開頭、正解位置分散。',
-    '・context 題依文本內容出題；part5 與文本主題相關、不看文本也能作答，且不是直接把文本句子挖空。', '');
-  L.push('【常用句 presentation_phrases】', '・從這份文本的主題與情境整理 6–8 句實用常用句型（可取自文本，或與文本情境相關的延伸句），每筆含 phrase、meaning、usage，格式同 _spec。', '');
+  L.push(...genUsedLines(true));
+  L.push('【考題 questions】', ...GEN_QRULES, '');
+  L.push('【常用句 presentation_phrases】', '・從這份文本的主題與情境整理 6–8 句實用常用句型（可取自文本，或與文本情境相關的延伸句），每筆含 phrase、meaning、usage。', '');
   if (pool.length) L.push('【子題材】', `・本日（D${d}）可選子題材：${pool.join('、')}`, '・請依文本內容選最接近的一個，填入 "subtopic"（須與清單文字完全一致）。', '');
   if (g.note.trim()) L.push('【補充要求】', g.note.trim(), '');
-  L.push('【輸出】', '・只輸出 JSON，放在單一 json 程式碼區塊內，單篇輸出單一物件；格式與自我檢查依 _spec 的 how_to_use.output 與 rules.self_check（與「AI 自行設計文章」有關的項目，例如難度建議值，在本模式不適用）。',
-    '・不要輸出整份 daily.json、不要輸出 timing 欄位；tag（若上面已指定則照指定）與 vocab 單字不得與既有 items 重複。', '');
+  L.push(...genFormat(g, true));
+  L.push('【輸出】', GEN_OUT, '・輸出前檢查：passage 與我的文本逐字相同；vocab 每個字都在文本裡；每題 opts 和 why 都剛好 4 個；正解位置分散。', '');
   L.push('【我的文本】', '（請把文本貼在這一行下方）');
   return L.join('\n');
 }
 function genPrompt() {
   if (genG().type === 'text') return genPromptText(genG());
   const g = genG(), w = cur.w, d = cur.d, s = g.score, { prev, next } = genRefs(w, d), c = cefrOf(s);
-  const typ = g.type === 'auto' ? '由你依主題與 _spec 自行決定（Reading 或 Listening）' : g.type;
+  const typ = g.type === 'auto' ? '由你依主題自行決定（Reading 或 Listening）' : g.type;
   const L = [];
-  L.push(`請依我提供的 daily.json（內含 _spec 規格與既有 items）生成 ${g.id}。`, '');
+  L.push(`你是 TOEIC 英語教材編輯。請依下面的規則生成一篇教材 ${g.id}，結果會存成 JSON。`, '');
   L.push('【基本資訊】', `・Week ${w}、Day ${dShow({ week: w, day: d })}（主題：${THEMES[dTh(d)]}）` + genBaseLine(w, d), `・type：${typ}`);
   if (g.project) L.push(`・project：${g.project}（請在輸出 JSON 的 tag 後面加 "project" 欄位，值固定為此字串）`);
   L.push(...genBookLine(w, d));
-  if (g.tag) L.push(`・tag：${g.tag}（輸出 JSON 的 tag 欄位請「逐字照填」此字串，不要自己另取、不要改寫；此欄位不受「tag 不得與既有 items 重複」限制）`);
+  if (g.tag) L.push(`・tag：${g.tag}（輸出 JSON 的 tag 欄位請「逐字照填」此字串，不要自己另取、不要改寫）`);
   L.push('');
   L.push('【難度】已指定難度，請直接生成，不需要再詢問難度。', `・目標：多益約 ${s} 分（CEFR ${c}）。`);
-  L.push(`・level.score 填 ${s}、range 填 "${s - 50}-${s + 50}"、cefr 填 "${c}"` + (s % 50 ? '（本次分數不是 50 的倍數，優先於 _spec 中「50 的倍數」的規定）。' : '。'));
+  L.push(`・level.score 填 ${s}、range 填 "${s - 50}-${s + 50}"、cefr 填 "${c}"` + (s % 50 ? '。' : '。'));
   if (d > CORE_DAYS) { /* 專案不和別週比難度 */ }
   else if (w > 1) {
     const pe = genEff(w - 1, d), ex = !!(find(w - 1, d) && find(w - 1, d).level), df = s - pe;
@@ -2546,19 +2688,27 @@ function genPrompt() {
   }
   const lt = d > CORE_DAYS ? null : genLater(w, d); if (lt) L.push(`・較晚的 w${lt.week}d${lt.day} 已有 ${lt.level.score} 分；本篇不要比它更難。`);
   L.push('・調整難度請主要靠句型（複合句、被動、分詞構句）、字彙的抽象程度、需整合的資訊量與干擾項；字數只是次要因素。', '');
-  L.push(`【長度】在 _spec 的 passage_length 範圍內取「${genLen(s)}」。`, '');
+  L.push('【文章】', `・長度取「${genLen(s)}」：${d === 7 ? '簡報約 250–300 字' : 'Reading 約 80–200 字；Listening 約 60–150 字'}。`,
+    '・Reading 是書面文體（電子郵件、公告、廣告、備忘錄、文章、表單等），可含 To／Subject。Listening 是口說文體（廣播、留言、對話、導覽等），用口語，對話要標明說話者，不放書面標頭。',
+    '・文章會錄音對時：Listening' + (d === 7 ? '（含本篇簡報）' : '') + ' 的金額、百分比、縮寫寫成可直接朗讀的形式（120,000 dollars、30 percent），不用括號、斜線、表格，每句以 . ? ! 結尾。', '');
   if (typeof nwGenLines === 'function') L.push(...nwGenLines()); // 我的新單字（優先於 TSL 候選字）
-  const tp = tslPick(s);
+  const tp = tslPick(s, d);
   if (tp && tp.words.length) {
-    L.push('【TSL 候選單字】', `・以下是 TSL（New TOEIC Service List）中「尚未收錄」、且程度符合本篇難度（約 ${s} 分）的單字（詞頻排名 #${tp.r1}–#${tp.r2}，數字越大越少見）：${tp.words.join(', ')}`,
+    L.push('【TSL 候選單字】', `・以下是 TSL（New TOEIC Service List）中「尚未收錄」、且程度符合本篇難度（約 ${s} 分）的單字${tp.theme ? `，前 ${tp.theme} 個符合本篇主題，請優先挑` : ''}：${tp.words.join(', ')}`,
       '・請從中挑「原則上 2–5 個」最符合本篇主題與情境的單字，自然地寫進 passage 並放進 vocab；這只是原則、不是硬性規定，可依文章情境與長度增加或減少；不適合的不要硬塞，沒用到的會留給之後的文章。',
       '・本篇的新單字與 TSL 候選字大約各占一半（各約 2–5 個）；若「我的新單字」不足，TSL 候選字可多用幾個，反之亦然。',
-      '・vocab 總數仍依 _spec（3–6 個）；若清單以外還有更適合的商務字彙，可補足但不得與既有 items 重複。', '');
+      '・若清單以外還有更適合的商務字彙，可以補足，但不可以是下面「已用過的核心單字」。', '');
   }
+  L.push('【單字 vocab】', '・3–6 個，必須實際出現在 passage；用原形，或只加 -s／-es／-d／-ed／-ing，避免 y 變 ies／ied；片語要和文中寫法完全一致。', '・ipa 用美式音標；col 寫兩個搭配詞，用 / 分隔；zh 用繁體中文。', '');
+  L.push(...genUsedLines());
+  L.push('【考題 questions】', ...GEN_QRULES, '');
+  if (d === 7) L.push('【常用句 presentation_phrases】', '・6–8 句簡報常用句型（開場、說明重點、轉換、下一步、結尾），每筆含 phrase、meaning、usage。', '');
   { const pool = SUBTOPICS['D' + d] || [], used = DATA.filter(x => x.day == d && x.subtopic).map(x => x.subtopic), fresh = pool.filter(t => !used.includes(t)), lastW = DATA.filter(x => x.day == d && x.week < w && x.subtopic).sort((a, b) => b.week - a.week)[0];
-    if (pool.length) L.push('【子題材】', `・本日（D${d}）可選子題材：${pool.join('、')}`, fresh.length ? `・尚未用過：${fresh.join('、')}；請優先從中挑一個。` : '・清單都用過了，請循環使用，並避免與前一週相同。', lastW ? `・上一週同日（w${lastW.week}d${d}）的子題材是「${lastW.subtopic}」，請不要重複。` : '', '・請在輸出 JSON 的 tag 後面加 "subtopic" 欄位，填所選子題材（須與清單文字完全一致）。', ''); }
+    const done = DATA.filter(x => x.day == d && x.tag).sort((a, b) => b.week - a.week).slice(0, 12).map(x => x.tag);
+    if (pool.length) L.push('【子題材】', `・本日（D${d}）可選子題材：${pool.join('、')}`, ...(done.length ? [`・這一天寫過的情境，請換一個不同的：${done.join('、')}`] : []), fresh.length ? `・尚未用過：${fresh.join('、')}；請優先從中挑一個。` : '・清單都用過了，請循環使用，並避免與前一週相同。', lastW ? `・上一週同日（w${lastW.week}d${d}）的子題材是「${lastW.subtopic}」，請不要重複。` : '', '・請在輸出 JSON 的 tag 後面加 "subtopic" 欄位，填所選子題材（須與清單文字完全一致）。', ''); }
   if (g.note.trim()) L.push('【補充要求】', g.note.trim(), '');
-  L.push('【輸出】', '・只輸出 JSON，放在單一 json 程式碼區塊內，單篇輸出單一物件；格式與自我檢查依 _spec 的 how_to_use.output 與 rules.self_check。', '・不要輸出整份 daily.json、不要輸出 timing 欄位；tag、情境與 vocab 單字不得與既有 items 重複。');
+  L.push(...genFormat(g));
+  L.push('【輸出】', GEN_OUT, '・輸出前檢查：vocab 每個字都在 passage 裡、而且不在「已用過的核心單字」；每題 opts 和 why 都剛好 4 個；正解位置分散；難度符合目標分數。');
   return L.join('\n');
 }
 /* ===== 音檔維護（沿用 audio.js 的 AU／auCopy；daily 是整篇一個 mp3，所以每篇只有一個檔） ===== */
@@ -2629,7 +2779,7 @@ function renderGen() {
       ${d > CORE_DAYS ? '' : w > 1 ? `<li>上一週 w${w - 1}d${d}：${find(w - 1, d) && find(w - 1, d).level ? `實際 ${find(w - 1, d).level.score} 分` : `尚未建置，以預估值 ${genEff(w - 1, d)} 分推算`}；本篇比它${s > genEff(w - 1, d) ? '高' : s < genEff(w - 1, d) ? '低' : '相同'} ${Math.abs(s - genEff(w - 1, d))} 分。</li>`
         : `${prev ? `<li>同週較早的 w${w}d${prev.day} 為 ${prev.level.score} 分${g.sug.raised ? '，建議值已調整為至少高 10 分' : ''}。</li>` : ''}${next ? `<li>同週較晚的 w${w}d${next.day} 已有 ${next.level.score} 分，本篇不宜比它更難。</li>` : ''}`}
       ${d <= CORE_DAYS && genLater(w, d) ? `<li>較晚的 w${genLater(w, d).week}d${d} 已有 ${genLater(w, d).level.score} 分，本篇不宜比它更難。</li>` : ''}
-      <li>難度主要由句型、字彙抽象度、資訊量與干擾項決定；字數只是次要因素，本篇長度建議「${genLen(s)}」（仍須符合 _spec 的字數範圍）。</li>
+      <li>難度主要由句型、字彙抽象度、資訊量與干擾項決定；字數只是次要因素，本篇長度建議「${genLen(s)}」。</li>
     </ul>
   </section>
 
@@ -2643,10 +2793,22 @@ function renderGen() {
 
   <section class="${card} p-4 md:p-6">
     <h3 class="font-bold mb-1">④ 給 AI 的提示詞</h3>
-    <p class="text-xs text-slate-500 mb-3 leading-relaxed">請連同 daily.json 一起提供給 AI（提示詞不含 JSON 內容）。</p>
+    <p class="text-xs text-slate-500 mb-3 leading-relaxed">直接貼給 AI 就好，不用再附 daily.json；規則和用過的核心單字都已經寫在裡面。</p>
     ${nwGenPanel()}${tslPanel(s)}
     <textarea id="gen-prompt" readonly rows="16" class="${fld} w-full p-3 text-xs leading-relaxed font-mono">${esc(genPrompt())}</textarea>
     <button onclick="genCopy(this)" class="${btn} mt-3 bg-indigo-600 text-white">複製提示詞</button>
+  </section>
+
+  <section class="${card} p-4 md:p-6 mt-5">
+    <h3 class="font-bold mb-2">⑤ 複製之後的步驟</h3>
+    <ol class="text-sm leading-relaxed space-y-1.5 list-decimal pl-5">
+      <li>把提示詞貼給 AI，再複製 AI 的整段回覆。</li>
+      <li>雙擊 <code>maint_單字維護區.py</code> →「② 貼上 AI 回覆並存檔」→「③ 開啟合併工具」。看到「已用過的單字」提醒時，可以照樣合併，或請 AI 換一個字。</li>
+      <li><code>auto_speech_產生語音mp3.py</code>：產生文章 mp3（${g.id}.mp3）和單字 mp3；文章也可以自己錄。</li>
+      <li><code>daily_timestamps_文章對時.py</code>：對時。</li>
+      <li>回到語音工具按「重新掃描」，還有句子列出來就再產生一次，最後按「更新音檔清單」。</li>
+      <li>重新整理網頁，到「📌 入庫彙整」複製詳解提示詞，補這篇單字的詳解、分類和考題。</li>
+    </ol>
   </section>`;
 }
 
