@@ -5,6 +5,7 @@
                          speechmatch.js 的 skScoreCands（評分；同音字清單也在 speechmatch.js）
    載入順序：放在 daily.js 之後（daily.html 已加）。
    紀錄：S.pron[文字] = { b：最高分, n：練習次數, l：最近一次, t：時間 }（文字轉小寫、空白合併；同一個字不論在哪一篇都共用同一筆）
+         另有 pl：聽的次數、az：Azure 評分的歷來最高分（另外單獨記；Azure 分數同時也照常算進 b／n）
 
    ───────── 這一版的設計（為什麼這樣寫） ─────────
    實測記錄（iPhone、加到主畫面）：沒有聽範例時，連續錄音、回放自己的錄音都正常；
@@ -287,6 +288,14 @@ function prRecord(key, pct) { // 回傳：這次是不是新的最高分（第�
   S.pron[key] = o; save();
   return nb;
 }
+const prAzBest = k => ((S.pron || {})[k] || {}).az || 0;
+function prRecordAz(key, pct) { // 單獨記 Azure 評分的歷來最高分（az）；算進評分與進度的部分由 prRecord 另外記。回傳：是不是打破之前的 Azure 最高分
+  const old = prAzBest(key); if (!(pct > old)) return false;
+  S.pron = S.pron || {};
+  const o = S.pron[key] || { b: 0, n: 0 };
+  o.az = pct; S.pron[key] = o; save();
+  return old > 0;
+}
 const prBadge = (key, extra) => { // 小徽章：最高分；沒練習過就不顯示
   const b = prBest(key);
   return `<span class="pr-badge ml-0.5 align-middle text-[10px] font-bold rounded px-1 py-0.5 ${b ? skPctCls(b) : 'hidden'}" data-k="${esc(key)}" title="最高分${extra || ''}">${b ? b : ''}</span>`;
@@ -295,6 +304,7 @@ function prMicMark(m, k) { // 詳解頁：🎙 圖示保留，底色依最高分
   const b = prBest(k);
   if (b) { m.dataset.sc = b; m.style.setProperty('--p', Math.min(100, b) + '%'); m.title = '最高分 ' + b + '%（綠色＝分數比例）'; }
   else { delete m.dataset.sc; m.style.removeProperty('--p'); m.title = '練習發音（評分並記錄最高分）'; }
+  const z = prAzBest(k); if (z) m.title += ' · Azure 最高 ' + z + '%';
 }
 /* 聽力次數：S.pron[文字].pl＝在詳解頁按 🔊 播放的次數（存在同一筆紀錄裡，跟著最高分一起同步）；5 次＝滿格 */
 const PR_PL_FULL = 3;
@@ -1142,7 +1152,7 @@ function prRender() {
   ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)prClose()">
     <div class="pr-sheet w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
-        <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}</span>
+        <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}${rc.az ? `<span class="block mt-1" title="用 Azure 評分的歷來最高分">☁ Azure 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.az)}">${rc.az}%</b></span>` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
       ${PR.back ? `<p class="mb-2"><button onclick="prBackSent()" class="nv nv-2" style="max-width:100%"><span class="truncate">← 回到原句：${esc(PR.back.text.length > 38 ? PR.back.text.slice(0, 38) + '…' : PR.back.text)}</span></button></p>` : ''}${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text) || PR.ipa; return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
@@ -1430,7 +1440,7 @@ function prBackSent() {
 
 /* ================= Azure 發音評分（電腦預設；手機預設仍用瀏覽器辨識） =================
    流程：Cloudflare Worker 用金鑰換短效 token（金鑰不放在網頁）→ Azure Speech SDK 用 token 直接收麥克風 → 回傳「準確度／流暢度／完整度／總分」＋每個字、每個音的分數。
-   總分（pronunciationScore）當作這一次的分數，沿用 prRecord／最高分徽章／詳解總分。
+   總分（pronunciationScore）當作這一次的分數，沿用 prRecord／最高分徽章／詳解總分；另外用 prRecordAz 單獨記 Azure 的歷來最高分。
    用量：只記「錄音秒數」（Azure 免費層每月 300 分鐘）存在 S.prAzUse＝{ m：月份, sec：秒數, n：次數 }；這是估算，實際用量以 Azure 入口網站為準。
    開關：S.prAz＝1 強制用 Azure、0 強制用瀏覽器、未設定＝電腦用 Azure／手機用瀏覽器。視窗下方有切換鈕。
    沒有韻律評分（prosody，Azure 另外計費）。Azure 模式另開一條麥克風串流同步錄音（只存記憶體），結果畫面可以「聽我的錄音」。 */
@@ -1613,9 +1623,10 @@ function prAzFinish(tk) {
     az.set = prAzSetKey(PR_AZ.blind, PR_AZ.pros);
     PR.fail = 0;
     PR.res = { az, pct, heard: PR.final };
+    prRecordAz(PR.key, pct);
     PR.nb = prRecord(PR.key, pct); prRefreshBadges();
     if (PR.nb) { try { dnToast('🏆 新的最高分 ' + pct + '%'); } catch (e) {} }
-    try { if (typeof pwRecord === 'function' && (!m || m.match >= 100)) pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
+    try { if (typeof pwRecord === 'function' && (!az.blind || az.blind.match >= 100)) pwRecord(PR.res, PR.text); } catch (e) {} // 發音弱點紀錄（pronweak.js）
   } catch (e) { PR.res = null; PR.err = 'Azure 結果解析失敗：' + (e && e.message); }
   prRender();
 }
