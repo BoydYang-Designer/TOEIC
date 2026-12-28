@@ -1948,6 +1948,22 @@
       "review": false
     },
     {
+      "word": "agenda",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "PI"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "最典型指會議議程，也用於政策議題",
+      "review": false
+    },
+    {
       "word": "agent",
       "topic": "BO",
       "ctx": [
@@ -12392,6 +12408,22 @@
       "review": false
     },
     {
+      "word": "conference call",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "職場遠距開會方式，涉及通訊設備",
+      "review": false
+    },
+    {
       "word": "confess",
       "topic": "PI",
       "ctx": [
@@ -20565,6 +20597,22 @@
       "reg": "formal",
       "cefr": "C1",
       "why": "把重要任務或財物交給可信的人",
+      "review": false
+    },
+    {
+      "word": "entry level",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "最常用於徵才與職位等級，也可指入門產品",
       "review": false
     },
     {
@@ -40534,6 +40582,22 @@
       "review": false
     },
     {
+      "word": "parent company",
+      "topic": "FL",
+      "ctx": [
+        "biz",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "描述公司之間的股權與控制關係",
+      "review": false
+    },
+    {
       "word": "partial",
       "topic": "AL",
       "ctx": [
@@ -43898,6 +43962,23 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "表達推測與可能性",
+      "review": false
+    },
+    {
+      "word": "probe",
+      "topic": "FL",
+      "ctx": [
+        "formal",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "PI",
+        "TC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "多指對違規或弊端的正式調查",
       "review": false
     },
     {
@@ -49781,6 +49862,22 @@
       "review": false
     },
     {
+      "word": "robotic",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "BO",
+        "HM"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "最典型指機器人科技與自動化設備",
+      "review": false
+    },
+    {
       "word": "rock",
       "topic": "GP",
       "ctx": [
@@ -55623,6 +55720,22 @@
       "review": false
     },
     {
+      "word": "submit a proposal",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "email"
+      ],
+      "cross": [
+        "BO"
+      ],
+      "reg": "formal",
+      "cefr": "B2",
+      "why": "職場與客戶往來的提案遞交",
+      "review": false
+    },
+    {
       "word": "subscribe",
       "topic": "DC",
       "ctx": [
@@ -60480,6 +60593,20 @@
       "reg": "neutral",
       "cefr": "C1",
       "why": "多指查出詐欺、證據等隱情",
+      "review": false
+    },
+    {
+      "word": "under renovation",
+      "topic": "CE",
+      "ctx": [
+        "formal",
+        "email",
+        "exam"
+      ],
+      "cross": [],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "描述建築或空間整修中，常見於公告",
       "review": false
     },
     {

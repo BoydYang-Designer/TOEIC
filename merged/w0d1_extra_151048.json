@@ -1,0 +1,1489 @@
+{
+ "week": 0,
+ "day": 1,
+ "extra_vocab": [
+  {
+   "text": "entry level",
+   "type": "phrase",
+   "cefr": "B2",
+   "zh": "入門級、初階（的職位或產品）",
+   "en": "the lowest or most basic level of a job or product",
+   "en_zh": "工作或產品最低或最基本的等級",
+   "note": "徵才時指不需要太多經驗、適合剛入行者的職位；談產品時指價格較低、功能基本的款式。",
+   "pattern": "entry-level + N（position／job／model）",
+   "grammar_note": "【拼字】放在名詞前面當形容詞時，多半加連字號寫成 entry-level。\n✓ an entry-level position（修飾 position）\n✓ Most new staff start at entry level.（當名詞用，不加連字號）\n\n【文法】entry-level 本身不加比較級，要說「更基本」可用 more basic。\n✓ a more basic model（用 basic 做比較）\n✗ a more entry-level of model（多了 of，結構錯誤）",
+   "examples": [
+    {
+     "tag": "徵才",
+     "en": "We are hiring for several entry-level positions in our sales team.",
+     "zh": "我們的業務團隊正在招募數個初階職位。"
+    },
+    {
+     "tag": "求職面試",
+     "en": "This entry-level job requires no previous office experience.",
+     "zh": "這份入門工作不需要任何辦公室經驗。"
+    },
+    {
+     "tag": "薪資",
+     "en": "The company recently raised its entry-level salary by five percent.",
+     "zh": "公司最近把起薪調高了百分之五。"
+    },
+    {
+     "tag": "產品銷售",
+     "en": "Our entry-level model is popular with students and small businesses.",
+     "zh": "我們的入門款很受學生和小型企業歡迎。"
+    },
+    {
+     "tag": "職涯",
+     "en": "Many of our managers first joined the firm at entry level.",
+     "zh": "我們許多經理最初是從基層職位進公司的。"
+    }
+   ],
+   "similar": [
+    {
+     "word": "junior",
+     "ipa": "/ˈdʒuːnjər/",
+     "cefr": "B2",
+     "diff": "junior 強調在組織中的職級較低，不一定是剛入行。",
+     "zh": "資淺的、職級較低的",
+     "example": {
+      "en": "A junior accountant will help us prepare the monthly report.",
+      "zh": "一位資淺會計師會協助我們準備月報。"
+     }
+    },
+    {
+     "word": "basic",
+     "ipa": "/ˈbeɪsɪk/",
+     "cefr": "A2+",
+     "diff": "basic 指功能或內容簡單，不用來表示職位的等級。",
+     "zh": "基本的、陽春的",
+     "example": {
+      "en": "The basic plan includes email support but no phone service.",
+      "zh": "基本方案包含電子郵件支援，但沒有電話服務。"
+     }
+    },
+    {
+     "word": "beginner",
+     "ipa": "/bɪˈɡɪnər/",
+     "cefr": "A2",
+     "diff": "beginner 是名詞，指初學的「人」，常用於課程或技能。",
+     "zh": "初學者",
+     "example": {
+      "en": "This software course is designed for a complete beginner.",
+      "zh": "這門軟體課程是為完全的初學者設計的。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "word": "senior",
+     "ipa": "/ˈsiːnjər/",
+     "cefr": "B1+",
+     "diff": "senior 是資深、高階，與 entry-level 意思相對。",
+     "zh": "資深的、高階的",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "Only senior managers may approve purchases over ten thousand dollars.",
+      "zh": "只有高階經理可以核准超過一萬美元的採購。"
+     }
+    },
+    {
+     "word": "entrance",
+     "ipa": "/ˈentrəns/",
+     "cefr": "B1",
+     "diff": "entrance 主要指實體入口或入場，不用來組成「初階」的說法。",
+     "zh": "入口、入場",
+     "kind": [
+      "spell",
+      "root"
+     ],
+     "usage": "說初階職位要用 entry-level，不說 entrance-level。",
+     "example": {
+      "en": "Please show your staff card at the main entrance.",
+      "zh": "請在大門入口出示員工證。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "parent company",
+   "type": "phrase",
+   "cefr": "B2",
+   "zh": "母公司",
+   "en": "a company that owns or controls another company",
+   "en_zh": "擁有或控制另一家公司的公司",
+   "note": "常出現在併購、組織公告和商業新聞中，用來說明某個品牌或公司背後的擁有者。",
+   "pattern": "the parent company of + 公司名稱",
+   "grammar_note": "【用法】「母公司」固定說 parent company，不用 parental，也少說 mother company。\n✓ Our parent company is based in Japan.（固定說法）\n✗ Our parental company is based in Japan.（parental 指父母的）\n\n【文法】company 是可數名詞，單數前面要有冠詞或所有格。\n✓ Zenco is the parent company of this brand.（有 the）\n✗ Zenco is parent company of this brand.（缺冠詞）",
+   "examples": [
+    {
+     "tag": "公司公告",
+     "en": "Our parent company will introduce a new travel policy next month.",
+     "zh": "我們的母公司下個月將推行新的出差政策。"
+    },
+    {
+     "tag": "併購",
+     "en": "The hotel chain has a new parent company after last year's sale.",
+     "zh": "去年出售後，這家連鎖飯店有了新的母公司。"
+    },
+    {
+     "tag": "商業新聞",
+     "en": "The parent company of the popular coffee brand reported higher profits.",
+     "zh": "這個熱門咖啡品牌的母公司公布獲利增加。"
+    },
+    {
+     "tag": "電子郵件",
+     "en": "Please send the budget to our parent company for final approval.",
+     "zh": "請把預算寄給母公司做最後核准。"
+    }
+   ],
+   "similar": [
+    {
+     "phrase": "holding company",
+     "cefr": "C1",
+     "diff": "holding company 主要是持有其他公司股份，通常本身不做生產或銷售。",
+     "zh": "控股公司",
+     "example": {
+      "en": "The holding company owns shares in six different transport firms.",
+      "zh": "這家控股公司持有六家不同運輸公司的股份。"
+     }
+    },
+    {
+     "word": "owner",
+     "ipa": "/ˈoʊnər/",
+     "cefr": "A2+",
+     "diff": "owner 泛指擁有者，可以是個人或公司，不限母子公司關係。",
+     "zh": "所有人、業主",
+     "example": {
+      "en": "The owner of the restaurant plans to open another branch.",
+      "zh": "這家餐廳的老闆打算再開一家分店。"
+     }
+    }
+   ],
+   "confusable": [
+    {
+     "word": "subsidiary",
+     "ipa": "/səbˈsɪdieri/",
+     "cefr": "C1",
+     "diff": "subsidiary 是被母公司控制的子公司，方向正好相反。",
+     "zh": "子公司",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "The group opened a subsidiary in Vietnam to manage local sales.",
+      "zh": "集團在越南設立子公司來管理當地銷售。"
+     }
+    },
+    {
+     "word": "affiliate",
+     "ipa": "/əˈfɪliət/",
+     "cefr": "C1",
+     "diff": "affiliate 是有合作或持股關係的公司，不一定受對方控制。",
+     "zh": "關係企業、聯營公司",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "Our affiliate in Korea shares research data with us each quarter.",
+      "zh": "我們在韓國的關係企業每季與我們分享研究資料。"
+     }
+    },
+    {
+     "word": "headquarters",
+     "ipa": "/ˈhedˌkwɔːrtərz/",
+     "cefr": "B2",
+     "diff": "headquarters 指總部這個辦公地點或單位，不是另一家擁有它的公司。",
+     "zh": "總部",
+     "kind": [
+      "meaning"
+     ],
+     "example": {
+      "en": "The marketing team moved to the headquarters building in March.",
+      "zh": "行銷團隊三月搬到了總部大樓。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "robotic",
+   "type": "word",
+   "cefr": "B2",
+   "ipa": "/roʊˈbɑːtɪk/",
+   "pos": "adj.",
+   "zh": "機器人的；（聲音、動作）機械般呆板的",
+   "en": "using or about robots; also moving or speaking like a machine",
+   "en_zh": "使用機器人或與機器人有關的；也指動作或說話像機器一樣",
+   "note": "多益情境常見於工廠自動化、醫療設備和科技產品；形容人說話或動作時，多半帶有不自然的負面語感。",
+   "grammar_note": "【發音】重音在第二音節，和重音在第一音節的 robot 不同。\n\n【用法】robotic 是形容詞，用來修飾名詞或接在 sound、seem 後面。\n✓ a robotic system（修飾名詞）\n✓ His voice sounded robotic.（接在 sounded 後）\n✗ We study robotic at college.（學科名稱要用 robotics）",
+   "forms": [],
+   "collocations": [
+    {
+     "phrase": "robotic arm",
+     "cefr": "B2",
+     "zh": "機械手臂【商業】",
+     "example": {
+      "en": "A robotic arm places each bottle into the shipping box.",
+      "zh": "機械手臂把每個瓶子放進出貨箱。"
+     }
+    },
+    {
+     "phrase": "robotic system",
+     "cefr": "B2",
+     "zh": "機器人系統【正式・商業】",
+     "example": {
+      "en": "The warehouse installed a robotic system to sort incoming packages.",
+      "zh": "倉庫安裝了機器人系統來分類進貨包裹。"
+     }
+    },
+    {
+     "phrase": "robotic technology",
+     "cefr": "B2",
+     "zh": "機器人技術【正式・商業】",
+     "example": {
+      "en": "Our factory invested in robotic technology to reduce production costs.",
+      "zh": "我們工廠投資機器人技術以降低生產成本。"
+     }
+    },
+    {
+     "phrase": "robotic surgery",
+     "cefr": "C1",
+     "zh": "機器手臂輔助手術【正式・非直覺：由醫師操控機器，不是機器人自己開刀】",
+     "example": {
+      "en": "The hospital now offers robotic surgery for some patients.",
+      "zh": "這家醫院現在為部分病患提供機器手臂手術。"
+     }
+    },
+    {
+     "phrase": "robotic vacuum cleaner",
+     "cefr": "B2",
+     "zh": "掃地機器人【商業】",
+     "example": {
+      "en": "The new robotic vacuum cleaner can be controlled by phone.",
+      "zh": "這款新的掃地機器人可以用手機控制。"
+     }
+    },
+    {
+     "phrase": "robotic assembly line",
+     "cefr": "C1",
+     "zh": "機器人組裝線【商業】",
+     "example": {
+      "en": "Visitors watched the robotic assembly line during the factory tour.",
+      "zh": "訪客在工廠導覽時觀看了機器人組裝線。"
+     }
+    },
+    {
+     "phrase": "robotic voice",
+     "cefr": "B2",
+     "zh": "機械般的聲音【口語・商業】",
+     "example": {
+      "en": "Callers dislike the robotic voice on our customer service line.",
+      "zh": "來電者不喜歡我們客服專線上的機械聲音。"
+     }
+    },
+    {
+     "phrase": "sound robotic",
+     "cefr": "B2",
+     "zh": "聽起來很生硬呆板【口語・非直覺：不是真的像機器人在叫，而是指缺乏情感】",
+     "example": {
+      "en": "Practice your speech so you do not sound robotic.",
+      "zh": "多練習你的演講，才不會聽起來很生硬。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "工廠生產",
+     "en": "Robotic equipment has made the production process much faster and safer.",
+     "zh": "機器人設備讓生產流程快很多也安全很多。"
+    },
+    {
+     "tag": "會議",
+     "en": "The board will discuss a robotic delivery plan on Friday.",
+     "zh": "董事會週五將討論機器人配送計畫。"
+    },
+    {
+     "tag": "產品展覽",
+     "en": "Several companies showed robotic products at the trade fair.",
+     "zh": "幾家公司在商展上展示了機器人產品。"
+    },
+    {
+     "tag": "簡報",
+     "en": "His presentation felt robotic because he read every single slide.",
+     "zh": "他的簡報很呆板，因為每張投影片都照著唸。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "robotics",
+     "ipa": "/roʊˈbɑːtɪks/",
+     "cefr": "B2",
+     "diff": "robotics 是名詞「機器人學」；robotic 是形容詞。",
+     "zh": "機器人學、機器人技術",
+     "kind": [
+      "spell",
+      "root"
+     ],
+     "usage": "robotics 當學科名稱時視為單數，動詞用單數形。",
+     "example": {
+      "en": "Robotics is now one of the fastest growing engineering fields.",
+      "zh": "機器人學是目前成長最快的工程領域之一。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "automated",
+     "ipa": "/ˈɔːtəmeɪtɪd/",
+     "cefr": "B2",
+     "diff": "automated 指流程自動進行，不一定用到機器人。",
+     "zh": "自動化的",
+     "example": {
+      "en": "Customers receive an automated email after placing an order.",
+      "zh": "顧客下單後會收到一封自動發送的電子郵件。"
+     }
+    },
+    {
+     "word": "mechanical",
+     "ipa": "/məˈkænɪkəl/",
+     "cefr": "B2",
+     "diff": "mechanical 指機械構造方面的，例如故障或零件。",
+     "zh": "機械的",
+     "example": {
+      "en": "The flight was delayed because of a mechanical problem.",
+      "zh": "班機因機械問題而延誤。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "automation",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "自動化",
+     "ipa": "/ˌɔːtəˈmeɪʃən/",
+     "example": {
+      "en": "Automation has reduced the time needed to process each order.",
+      "zh": "自動化縮短了處理每筆訂單所需的時間。"
+     }
+    },
+    {
+     "w": "machinery",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "機械設備（總稱）",
+     "ipa": "/məˈʃiːnəri/",
+     "example": {
+      "en": "All factory machinery must be checked at least once a month.",
+      "zh": "所有工廠機械設備每月至少要檢查一次。"
+     }
+    },
+    {
+     "w": "sensor",
+     "cefr": "B2",
+     "pos": "n.",
+     "zh": "感測器",
+     "ipa": "/ˈsensər/",
+     "example": {
+      "en": "A sensor turns off the lights when the office is empty.",
+      "zh": "辦公室沒人時，感測器會把燈關掉。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "robot",
+     "cefr": "A2",
+     "ipa": "/ˈroʊbɑːt/",
+     "pos": "n.",
+     "zh": "機器人",
+     "link": "robotic 的詞幹，就是大家熟悉的「機器人」",
+     "example": {
+      "en": "A robot carries supplies between floors in our office building.",
+      "zh": "一台機器人在我們辦公大樓各樓層間運送用品。"
+     }
+    },
+    {
+     "w": "robotics",
+     "cefr": "B2",
+     "ipa": "/roʊˈbɑːtɪks/",
+     "pos": "n.",
+     "zh": "機器人學",
+     "link": "robot + -ics，表示一門學問，像 economics",
+     "example": {
+      "en": "She leads the robotics department at an engineering company.",
+      "zh": "她在一家工程公司帶領機器人部門。"
+     }
+    },
+    {
+     "w": "robotically",
+     "cefr": "C1",
+     "ipa": "/roʊˈbɑːtɪkli/",
+     "pos": "adv.",
+     "zh": "呆板地；以機器人方式",
+     "link": "robotic + -ally，變成副詞，像 automatically",
+     "example": {
+      "en": "The new clerk robotically repeated the same greeting all day.",
+      "zh": "新櫃員整天呆板地重複同一句問候。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "adj.",
+     "ipa": "/roʊˈbɑːtɪk/",
+     "zh": "機器人的、使用機器人的",
+     "en": "using or about robots",
+     "en_zh": "使用機器人或與機器人有關的",
+     "example": {
+      "en": "The plant uses robotic tools to paint new cars.",
+      "zh": "這座工廠使用機器人工具為新車噴漆。"
+     }
+    },
+    {
+     "pos": "adj.",
+     "ipa": "/roʊˈbɑːtɪk/",
+     "zh": "機械般的、呆板的",
+     "en": "moving or speaking like a machine, without feeling",
+     "en_zh": "像機器一樣動作或說話，沒有感情",
+     "distinguish": "形容人的聲音、動作或回答時，多半是這個意思。",
+     "example": {
+      "en": "The agent gave robotic answers to every question from customers.",
+      "zh": "那位客服人員對顧客的每個問題都回答得很呆板。"
+     }
+    }
+   ]
+  },
+  {
+   "text": "probe",
+   "type": "word",
+   "cefr": "C1",
+   "ipa": "/proʊb/",
+   "pos": "n.",
+   "zh": "（正式的）調查；探測器、探針",
+   "en": "a careful official search for facts; also a tool used to check or explore something",
+   "en_zh": "仔細的正式調查；也指用來檢查或探查事物的工具",
+   "note": "常見於商業與新聞報導，指針對弊端、事故或違規展開的深入調查，語氣比一般的查看嚴肅。",
+   "grammar_note": "【搭配】名詞表示「針對…的調查」時，介系詞多半用 into。\n✓ a probe into the accident（調查事故）\n✗ a probe about of the accident（介系詞重複錯誤）\n\n【文法】動詞可以直接接受詞，也可以用 probe into。\n✓ Police will probe the matter.（直接接受詞）\n✓ Reporters probed into his past.（加 into 表示深入挖掘）\n\n【語域】新聞標題常用 probe 代替較長的 investigation。",
+   "forms": [
+    {
+     "w": "probes",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "多項調查；多個探測器",
+     "ipa": "/proʊbz/",
+     "example": {
+      "en": "Two separate probes found problems with the company's safety records.",
+      "zh": "兩項獨立調查發現該公司的安全紀錄有問題。"
+     }
+    },
+    {
+     "w": "probes",
+     "label": "第三人稱單數",
+     "pos": "v.",
+     "zh": "深入調查",
+     "ipa": "/proʊbz/",
+     "example": {
+      "en": "The auditor carefully probes every unusual payment in the accounts.",
+      "zh": "稽核員會仔細追查帳目中每一筆異常付款。"
+     }
+    },
+    {
+     "w": "probed",
+     "label": "過去式",
+     "pos": "v.",
+     "zh": "調查了、追問了",
+     "ipa": "/proʊbd/",
+     "example": {
+      "en": "The interviewer probed the reasons for her job change.",
+      "zh": "面試官追問了她換工作的原因。"
+     }
+    },
+    {
+     "w": "probed",
+     "label": "過去分詞",
+     "pos": "v.",
+     "zh": "被調查",
+     "ipa": "/proʊbd/",
+     "example": {
+      "en": "The billing error is being probed by our finance team.",
+      "zh": "財務團隊正在調查這個帳單錯誤。"
+     }
+    },
+    {
+     "w": "probing",
+     "label": "現在分詞",
+     "pos": "v.",
+     "zh": "正在調查",
+     "ipa": "/ˈproʊbɪŋ/",
+     "example": {
+      "en": "Officials are probing how the customer data was leaked.",
+      "zh": "官員正在調查顧客資料是如何外洩的。"
+     }
+    },
+    {
+     "w": "probing",
+     "label": "形容詞",
+     "pos": "adj.",
+     "zh": "尖銳深入的",
+     "ipa": "/ˈproʊbɪŋ/",
+     "example": {
+      "en": "Investors raised several probing concerns about the sales forecast.",
+      "zh": "投資人對銷售預測提出幾項尖銳深入的疑慮。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "launch a probe",
+     "cefr": "C1",
+     "zh": "展開調查【正式・非直覺：launch 在此是「啟動」，不是「發射」】",
+     "example": {
+      "en": "The airline will launch a probe after the baggage system failure.",
+      "zh": "行李系統故障後，航空公司將展開調查。"
+     }
+    },
+    {
+     "phrase": "a probe into",
+     "cefr": "C1",
+     "zh": "針對…的調查【正式】",
+     "example": {
+      "en": "The board ordered a probe into the missing project funds.",
+      "zh": "董事會下令調查短少的專案資金。"
+     }
+    },
+    {
+     "phrase": "an internal probe",
+     "cefr": "C1",
+     "zh": "內部調查【正式・商業】",
+     "example": {
+      "en": "An internal probe showed that staff had ignored safety rules.",
+      "zh": "內部調查顯示員工忽視了安全規定。"
+     }
+    },
+    {
+     "phrase": "face a probe",
+     "cefr": "C1",
+     "zh": "面臨調查【正式・商業】",
+     "example": {
+      "en": "The drug maker may face a probe over its advertising claims.",
+      "zh": "這家藥廠可能因廣告宣稱而面臨調查。"
+     }
+    },
+    {
+     "phrase": "a federal probe",
+     "cefr": "C1",
+     "zh": "聯邦政府調查【正式】",
+     "example": {
+      "en": "Shares fell after news of a federal probe became public.",
+      "zh": "聯邦調查的消息曝光後，股價下跌。"
+     }
+    },
+    {
+     "phrase": "probe the cause of",
+     "cefr": "C1",
+     "zh": "調查…的原因【正式】",
+     "example": {
+      "en": "Engineers will probe the cause of the power failure tonight.",
+      "zh": "工程師今晚將調查停電原因。"
+     }
+    },
+    {
+     "phrase": "probe deeper into",
+     "cefr": "C1",
+     "zh": "更深入追查【正式・商業】",
+     "example": {
+      "en": "Managers decided to probe deeper into the rise in complaints.",
+      "zh": "經理們決定更深入追查客訴增加的原因。"
+     }
+    },
+    {
+     "phrase": "probing question",
+     "cefr": "C1",
+     "zh": "深入追根究柢的問題【正式・商業・非直覺：不是拿工具探查，而是問到核心】",
+     "example": {
+      "en": "A good consultant asks each client at least one probing question.",
+      "zh": "好的顧問會向每位客戶至少問一個深入的問題。"
+     }
+    },
+    {
+     "phrase": "space probe",
+     "cefr": "B2",
+     "zh": "太空探測器【正式】",
+     "example": {
+      "en": "Our supplier made parts for a space probe launched last year.",
+      "zh": "我們的供應商為去年發射的太空探測器製造零件。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "公司公告",
+     "en": "The company promised a full probe of the recent data leak.",
+     "zh": "公司承諾全面調查近期的資料外洩事件。"
+    },
+    {
+     "tag": "商業新聞",
+     "en": "A government probe delayed the merger between the two banks.",
+     "zh": "政府調查使兩家銀行的合併延後。"
+    },
+    {
+     "tag": "會議",
+     "en": "We need to probe why delivery times have increased so sharply.",
+     "zh": "我們需要深入了解交貨時間為何大幅拉長。"
+    },
+    {
+     "tag": "設備檢測",
+     "en": "The technician inserted a probe to measure the water temperature.",
+     "zh": "技術人員插入探針測量水溫。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "prove",
+     "ipa": "/pruːv/",
+     "cefr": "B1",
+     "diff": "prove 是「證明」，是確認事實；probe 是調查，結果還未知。",
+     "zh": "證明",
+     "kind": [
+      "spell",
+      "sound"
+     ],
+     "usage": "prove 常接 that 子句；probe 一般不接 that 子句。",
+     "example": {
+      "en": "These receipts prove that the payment was made on time.",
+      "zh": "這些收據證明款項有準時支付。"
+     }
+    },
+    {
+     "word": "probation",
+     "ipa": "/proʊˈbeɪʃən/",
+     "cefr": "C1",
+     "diff": "probation 是新進員工的試用期，和調查無關。",
+     "zh": "試用期",
+     "kind": [
+      "spell",
+      "root"
+     ],
+     "example": {
+      "en": "New employees are on probation for the first three months.",
+      "zh": "新進員工前三個月是試用期。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "investigation",
+     "ipa": "/ɪnˌvestɪˈɡeɪʃən/",
+     "cefr": "B2",
+     "diff": "investigation 是最常用、中性的「調查」；probe 較簡短，多見於新聞。",
+     "zh": "調查",
+     "example": {
+      "en": "The investigation into the warehouse fire took three weeks.",
+      "zh": "倉庫火災的調查花了三週。"
+     }
+    },
+    {
+     "word": "inquiry",
+     "ipa": "/ˈɪnkwəri/",
+     "cefr": "B2",
+     "diff": "inquiry 也可指顧客的「詢問」，probe 沒有這個意思。",
+     "zh": "詢問；查詢",
+     "example": {
+      "en": "Thank you for your inquiry about our conference room rates.",
+      "zh": "感謝您詢問我們會議室的收費。"
+     }
+    },
+    {
+     "word": "examine",
+     "ipa": "/ɪɡˈzæmɪn/",
+     "cefr": "B1+",
+     "diff": "examine 是仔細檢查，語氣中性，不暗示有弊端。",
+     "zh": "檢查、審視",
+     "example": {
+      "en": "Please examine the contract carefully before you sign it.",
+      "zh": "簽約前請仔細檢查合約。"
+     }
+    }
+   ],
+   "family": [
+    {
+     "w": "audit",
+     "cefr": "B2+",
+     "pos": "n.",
+     "zh": "稽核、查帳",
+     "ipa": "/ˈɔːdɪt/",
+     "example": {
+      "en": "The annual audit will begin in the second week of January.",
+      "zh": "年度稽核將在一月第二週開始。"
+     }
+    },
+    {
+     "w": "scrutiny",
+     "cefr": "C1",
+     "pos": "n.",
+     "zh": "嚴格檢視",
+     "ipa": "/ˈskruːtəni/",
+     "example": {
+      "en": "The new pricing policy is under close scrutiny from customers.",
+      "zh": "新的定價政策正受到顧客嚴格檢視。"
+     }
+    },
+    {
+     "w": "allegation",
+     "cefr": "C1",
+     "pos": "n.",
+     "zh": "指控（尚未證實）",
+     "ipa": "/ˌæləˈɡeɪʃən/",
+     "example": {
+      "en": "The manager denied the allegation in a written statement.",
+      "zh": "經理以書面聲明否認該指控。"
+     }
+    }
+   ],
+   "derived": [],
+   "pos_uses": [
+    {
+     "pos": "n.",
+     "ipa": "/proʊb/",
+     "zh": "深入調查",
+     "en": "a careful official search for facts",
+     "en_zh": "為了找出事實的仔細正式調查",
+     "example": {
+      "en": "The probe found no sign of fraud in the sales department.",
+      "zh": "調查發現業務部門沒有舞弊跡象。"
+     }
+    },
+    {
+     "pos": "v.",
+     "ipa": "/proʊb/",
+     "zh": "深入調查、追問",
+     "en": "to ask questions or search carefully to find facts",
+     "en_zh": "透過提問或仔細搜查來找出事實",
+     "example": {
+      "en": "A special team will probe the complaints from former workers.",
+      "zh": "專案小組將調查前員工的申訴。"
+     }
+    }
+   ],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/proʊb/",
+     "zh": "（正式）調查",
+     "en": "a careful official search for facts",
+     "en_zh": "為了找出事實的仔細正式調查",
+     "example": {
+      "en": "The city began a probe of the construction company's permits.",
+      "zh": "市政府開始調查這家營造公司的許可證。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/proʊb/",
+     "zh": "探測器、探針",
+     "en": "a tool or machine used to check or explore something",
+     "en_zh": "用來檢查或探查事物的工具或機器",
+     "distinguish": "和 insert、measure、space 等字一起出現時，多半指器材。",
+     "example": {
+      "en": "Kitchen staff use a probe to check the meat's temperature.",
+      "zh": "廚房人員用探針檢查肉的溫度。"
+     }
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "entry level": [
+   {
+    "cov": [
+     "grammar_note:1",
+     "pattern:1"
+    ],
+    "stem": "The marketing department has two ______ openings for recent college graduates.",
+    "opts": [
+     "entry-level",
+     "entry-leveling",
+     "enter-level",
+     "entering-level"
+    ],
+    "ans": 0,
+    "why": "名詞前表示「初階的」用 entry-level；其他三個都不是英文的固定形式。"
+   },
+   {
+    "cov": [
+     "note:1"
+    ],
+    "stem": "No previous experience is necessary, as this is an ______ position.",
+    "opts": [
+     "entry-level",
+     "advanced-level",
+     "expert-level",
+     "upper-level"
+    ],
+    "ans": 0,
+    "why": "不需要經驗的職位是 entry-level；其他三個都指較高的層級，和「不需要經驗」矛盾。"
+   },
+   {
+    "cov": [
+     "grammar_note:2",
+     "similar:2"
+    ],
+    "stem": "This version is even ______ than our standard one, with only two functions.",
+    "opts": [
+     "more basic",
+     "more entry-level of",
+     "most basic",
+     "basically"
+    ],
+    "ans": 0,
+    "why": "than 前要用比較級 more basic；most basic 是最高級，basically 是副詞，more entry-level of 結構錯誤。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "As a ______ member of the team, Ms. Lin reports directly to a senior designer.",
+    "opts": [
+     "junior",
+     "beginner",
+     "basic",
+     "primary"
+    ],
+    "ans": 0,
+    "why": "junior member 指職級較低的成員；beginner 是名詞，basic 和 primary 不用來形容成員的資歷。"
+   },
+   {
+    "cov": [
+     "similar:3"
+    ],
+    "stem": "Even a complete ______ can learn to use the booking system in an hour.",
+    "opts": [
+     "beginner",
+     "basic",
+     "junior",
+     "beginning"
+    ],
+    "ans": 0,
+    "why": "a complete beginner 是「完全的新手」；basic 是形容詞，complete junior 不成立，beginning 指「開端」而不是人。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "After fifteen years at the firm, Mr. Ortiz was promoted to a ______ management role.",
+    "opts": [
+     "senior",
+     "entry-level",
+     "beginner",
+     "trainee"
+    ],
+    "ans": 0,
+    "why": "年資十五年後升任的是高階職位 senior；其他三個都指初學或初階。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "Delivery drivers should use the rear ______ of the building.",
+    "opts": [
+     "entrance",
+     "entry level",
+     "enter",
+     "entering"
+    ],
+    "ans": 0,
+    "why": "指實體入口用名詞 entrance；entry level 是初階，enter 是動詞，entering 指進入的動作。"
+   }
+  ],
+  "parent company": [
+   {
+    "cov": [
+     "grammar_note:1"
+    ],
+    "stem": "Lumex Foods is owned by a ______ company located in Singapore.",
+    "opts": [
+     "parent",
+     "parental",
+     "parenting",
+     "parented"
+    ],
+    "ans": 0,
+    "why": "「母公司」固定說 parent company；parental、parenting 與育兒有關，不能這樣搭配。"
+   },
+   {
+    "cov": [
+     "grammar_note:2",
+     "pattern:1"
+    ],
+    "stem": "Orion Group is ______ of the airline that operates this route.",
+    "opts": [
+     "the parent company",
+     "parent company",
+     "a parent companies",
+     "parent the company"
+    ],
+    "ans": 0,
+    "why": "單數可數名詞要有冠詞，the parent company of 是固定句型；其他選項缺冠詞、單複數不合或語序錯誤。"
+   },
+   {
+    "cov": [
+     "note:1",
+     "confusable:1"
+    ],
+    "stem": "Norvik Ltd. is a ______ of a larger German firm, which owns all of its shares.",
+    "opts": [
+     "subsidiary",
+     "parent company",
+     "headquarters",
+     "shareholder"
+    ],
+    "ans": 0,
+    "why": "股份全被德國公司持有，所以它是子公司 subsidiary；parent company 和 shareholder 方向相反，headquarters 是總部。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "The group set up a ______ company that only owns shares and produces nothing itself.",
+    "opts": [
+     "holding",
+     "held",
+     "holder",
+     "hold"
+    ],
+    "ans": 0,
+    "why": "「控股公司」固定說 holding company，其他詞形不能這樣組合。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "Ms. Patel is the sole ______ of the small bakery on King Street.",
+    "opts": [
+     "owner",
+     "ownership",
+     "own",
+     "owning"
+    ],
+    "ans": 0,
+    "why": "the sole 之後要接指人的名詞 owner；ownership 是「所有權」，不能指 Ms. Patel 本人。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "The bank holds only a small share in its Thai ______ and does not control it.",
+    "opts": [
+     "affiliate",
+     "subsidiary",
+     "parent company",
+     "headquarters"
+    ],
+    "ans": 0,
+    "why": "持股少且不控制對方，是關係企業 affiliate；subsidiary 和 parent company 都表示有控制關係，headquarters 是總部。"
+   },
+   {
+    "cov": [
+     "confusable:3"
+    ],
+    "stem": "Our president and senior staff all work at the company's Chicago ______.",
+    "opts": [
+     "headquarters",
+     "owner",
+     "shareholder",
+     "ownership"
+    ],
+    "ans": 0,
+    "why": "高層辦公的總部地點是 headquarters；owner、shareholder 是人，ownership 是所有權，都不是工作地點。"
+   }
+  ],
+  "robotic": [
+   {
+    "cov": [
+     "collocations:1",
+     "senses:1"
+    ],
+    "stem": "A ______ arm on the production line lifts the heavy car doors.",
+    "opts": [
+     "robotic",
+     "robotics",
+     "robotically",
+     "robots"
+    ],
+    "ans": 0,
+    "why": "修飾名詞 arm 要用形容詞 robotic；其他是名詞或副詞形式。"
+   },
+   {
+    "cov": [
+     "collocations:2",
+     "derived:1"
+    ],
+    "stem": "The new system lets one ______ move several shelves at the same time.",
+    "opts": [
+     "robot",
+     "robotic",
+     "robotically",
+     "robotics"
+    ],
+    "ans": 0,
+    "why": "one 後面要接單數可數名詞 robot；robotics 是學科名稱，其他是形容詞和副詞。"
+   },
+   {
+    "cov": [
+     "derived:2",
+     "confusable:1",
+     "grammar_note:2"
+    ],
+    "stem": "Mr. Kang studied ______ at university before joining our engineering team.",
+    "opts": [
+     "robotics",
+     "robotic",
+     "robotically",
+     "a robotic"
+    ],
+    "ans": 0,
+    "why": "studied 後面需要學科名稱 robotics；robotic 是形容詞，robotically 是副詞。"
+   },
+   {
+    "cov": [
+     "derived:3"
+    ],
+    "stem": "The tired receptionist ______ read the same welcome message to each guest.",
+    "opts": [
+     "robotically",
+     "robotic",
+     "robotics",
+     "robot"
+    ],
+    "ans": 0,
+    "why": "修飾動詞 read 要用副詞 robotically。"
+   },
+   {
+    "cov": [
+     "collocations:8",
+     "senses:2",
+     "note:1"
+    ],
+    "stem": "Ms. Reyes rewrote her script so that she would not sound ______ on the phone.",
+    "opts": [
+     "robotic",
+     "robotically",
+     "robotics",
+     "a robot's"
+    ],
+    "ans": 0,
+    "why": "sound 後接形容詞，robotic 指生硬呆板；副詞和名詞形式不能這樣用。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "You will receive an ______ text message when your package is shipped.",
+    "opts": [
+     "automated",
+     "automation",
+     "automate",
+     "automatically"
+    ],
+    "ans": 0,
+    "why": "冠詞和名詞之間需要形容詞 automated；其他是名詞、動詞和副詞。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "The elevator is out of service because of a ______ failure in the motor.",
+    "opts": [
+     "mechanical",
+     "mechanic",
+     "mechanically",
+     "mechanize"
+    ],
+    "ans": 0,
+    "why": "修飾 failure 用形容詞 mechanical；mechanic 是技工，mechanically 是副詞，mechanize 是動詞。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "Dr. Huang received special training before performing robotic ______ on patients.",
+    "opts": [
+     "surgery",
+     "surgeon",
+     "surgical",
+     "surgically"
+    ],
+    "ans": 0,
+    "why": "perform robotic surgery 指做機器手臂手術；surgeon 是醫師，其他是形容詞和副詞。"
+   },
+   {
+    "cov": [
+     "collocations:3"
+    ],
+    "stem": "Advances in robotic ______ have allowed the plant to run through the night.",
+    "opts": [
+     "technology",
+     "technical",
+     "technically",
+     "technician's"
+    ],
+    "ans": 0,
+    "why": "robotic 後面需要名詞 technology；technical 是形容詞，technically 是副詞，technician's 放在句中缺少後接名詞。"
+   },
+   {
+    "cov": [
+     "collocations:5"
+    ],
+    "stem": "The robotic vacuum ______ returns to its charger when the battery is low.",
+    "opts": [
+     "cleaner",
+     "cleanly",
+     "cleanness",
+     "cleanliness"
+    ],
+    "ans": 0,
+    "why": "「掃地機器人」是 robotic vacuum cleaner；其他詞指乾淨的狀態或方式，不能指機器。"
+   },
+   {
+    "cov": [
+     "collocations:6"
+    ],
+    "stem": "Workers check each car after it leaves the robotic assembly ______.",
+    "opts": [
+     "line",
+     "row of",
+     "string",
+     "rope"
+    ],
+    "ans": 0,
+    "why": "「組裝線」固定說 assembly line；row of、string、rope 不能和 assembly 組成這個意思。"
+   },
+   {
+    "cov": [
+     "collocations:7"
+    ],
+    "stem": "The recorded message uses a flat, robotic ______ that many callers find unpleasant.",
+    "opts": [
+     "voice",
+     "vocal",
+     "voiced",
+     "vocally"
+    ],
+    "ans": 0,
+    "why": "冠詞和形容詞後需要名詞 voice；vocal、voiced 是形容詞，vocally 是副詞。"
+   }
+  ],
+  "probe": [
+   {
+    "cov": [
+     "collocations:1",
+     "note:1"
+    ],
+    "stem": "After several safety complaints, regulators decided to ______ a probe.",
+    "opts": [
+     "launch",
+     "rise",
+     "happen",
+     "occur"
+    ],
+    "ans": 0,
+    "why": "「展開調查」說 launch a probe；rise、happen、occur 都是不及物動詞，不能接受詞。"
+   },
+   {
+    "cov": [
+     "collocations:2",
+     "grammar_note:1"
+    ],
+    "stem": "The committee has ordered a probe ______ the delay in salary payments.",
+    "opts": [
+     "into",
+     "onto",
+     "among",
+     "during of"
+    ],
+    "ans": 0,
+    "why": "「針對…的調查」用 a probe into；其他介系詞意思或結構不合。"
+   },
+   {
+    "cov": [
+     "grammar_note:2",
+     "pos_uses:2"
+    ],
+    "stem": "The review team will ______ the reasons behind the sudden drop in sales.",
+    "opts": [
+     "probe",
+     "probing",
+     "probed",
+     "probation"
+    ],
+    "ans": 0,
+    "why": "will 後接原形動詞 probe；probation 是名詞「試用期」。"
+   },
+   {
+    "cov": [
+     "collocations:3",
+     "pos_uses:1"
+    ],
+    "stem": "The results of the internal ______ will be shared with staff next week.",
+    "opts": [
+     "probe",
+     "probing",
+     "probed",
+     "probable"
+    ],
+    "ans": 0,
+    "why": "the internal 後面需要名詞 probe；其他是分詞或形容詞。"
+   },
+   {
+    "cov": [
+     "collocations:8"
+    ],
+    "stem": "The panel asked a ______ question that revealed a weakness in the plan.",
+    "opts": [
+     "probing",
+     "probed",
+     "probe into",
+     "probation"
+    ],
+    "ans": 0,
+    "why": "probing question 是「追根究柢的問題」；其他形式不能這樣修飾 question。"
+   },
+   {
+    "cov": [
+     "senses:2"
+    ],
+    "stem": "The mechanic inserted a metal ______ into the tank to measure the heat.",
+    "opts": [
+     "probe",
+     "prove",
+     "probation",
+     "inquiry"
+    ],
+    "ans": 0,
+    "why": "可插入並用來測量的是探針 probe；prove 是動詞，probation 是試用期，inquiry 是詢問。"
+   },
+   {
+    "cov": [
+     "confusable:1"
+    ],
+    "stem": "Can you ______ that the shipment left the warehouse on Monday?",
+    "opts": [
+     "prove",
+     "probe",
+     "probation",
+     "proof"
+    ],
+    "ans": 0,
+    "why": "後面接 that 子句表示「證明」用動詞 prove；probe 不接 that 子句，proof 是名詞。"
+   },
+   {
+    "cov": [
+     "confusable:2"
+    ],
+    "stem": "Ms. Ito will receive full benefits once her six-month ______ period ends.",
+    "opts": [
+     "probation",
+     "probe",
+     "proving",
+     "probing"
+    ],
+    "ans": 0,
+    "why": "「試用期」是 probation period。"
+   },
+   {
+    "cov": [
+     "similar:2"
+    ],
+    "stem": "We received your ______ about group discounts and will reply within two days.",
+    "opts": [
+     "inquiry",
+     "probe",
+     "prove",
+     "examine"
+    ],
+    "ans": 0,
+    "why": "顧客的「詢問」用 inquiry；probe 指正式調查，prove、examine 是動詞。"
+   },
+   {
+    "cov": [
+     "similar:3"
+    ],
+    "stem": "The inspector will ______ the fire exits during the visit.",
+    "opts": [
+     "examine",
+     "examination",
+     "inquiry",
+     "investigation"
+    ],
+    "ans": 0,
+    "why": "will 後需要原形動詞 examine，其他都是名詞。"
+   },
+   {
+    "cov": [
+     "similar:1"
+    ],
+    "stem": "A police ______ into the missing equipment is still under way.",
+    "opts": [
+     "investigation",
+     "investigate",
+     "investigator",
+     "investigative"
+    ],
+    "ans": 0,
+    "why": "a police 後接表示「調查」的名詞 investigation；investigator 是調查員，和 under way 搭不起來。"
+   },
+   {
+    "cov": [
+     "collocations:4"
+    ],
+    "stem": "Several executives may ______ a probe over the missing tax records.",
+    "opts": [
+     "face",
+     "look",
+     "arrive",
+     "seem"
+    ],
+    "ans": 0,
+    "why": "「面臨調查」說 face a probe；look、arrive、seem 不能這樣直接接受詞。"
+   },
+   {
+    "cov": [
+     "collocations:5",
+     "grammar_note:3"
+    ],
+    "stem": "News headline: \"Bank Faces Federal ______ Over Hidden Fees\"",
+    "opts": [
+     "Probe",
+     "Prove",
+     "Probing",
+     "Probable"
+    ],
+    "ans": 0,
+    "why": "新聞標題常用 probe 表示「調查」；prove 是動詞，probing、probable 在此不能當被 Federal 修飾的主要名詞。"
+   },
+   {
+    "cov": [
+     "collocations:6"
+    ],
+    "stem": "Experts were hired to probe the ______ of the repeated system crashes.",
+    "opts": [
+     "cause",
+     "because",
+     "causing",
+     "causal"
+    ],
+    "ans": 0,
+    "why": "the 和 of 之間需要名詞 cause；because 是連接詞，causal 是形容詞。"
+   },
+   {
+    "cov": [
+     "collocations:7"
+    ],
+    "stem": "The auditors decided to probe ______ into the company's travel expenses.",
+    "opts": [
+     "deeper",
+     "depth",
+     "deepen",
+     "deep of"
+    ],
+    "ans": 0,
+    "why": "「更深入追查」是 probe deeper into；depth 是名詞，deepen 是動詞，deep of 結構錯誤。"
+   },
+   {
+    "cov": [
+     "collocations:9"
+    ],
+    "stem": "The research center plans to send a space ______ to study a distant planet.",
+    "opts": [
+     "probe",
+     "prove",
+     "probation",
+     "inquiry"
+    ],
+    "ans": 0,
+    "why": "「太空探測器」是 space probe；prove 是動詞，probation 是試用期，inquiry 是詢問。"
+   },
+   {
+    "cov": [
+     "senses:1"
+    ],
+    "stem": "Following the accident, the company is conducting a thorough ______ to find out what happened.",
+    "opts": [
+     "probe",
+     "prove",
+     "probation",
+     "probable"
+    ],
+    "ans": 0,
+    "why": "為了查明事故而做的正式調查是 probe；prove 是動詞，probation 是試用期，probable 是形容詞。"
+   }
+  ]
+ },
+ "words": {
+  "entry level": {
+   "topic": "BW",
+   "ctx": [
+    "work",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "BO"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "最常用於徵才與職位等級，也可指入門產品",
+   "review": false
+  },
+  "parent company": {
+   "topic": "FL",
+   "ctx": [
+    "biz",
+    "formal",
+    "exam"
+   ],
+   "cross": [
+    "BW"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "描述公司之間的股權與控制關係",
+   "review": false
+  },
+  "robotic": {
+   "topic": "TC",
+   "ctx": [
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "BO",
+    "HM"
+   ],
+   "reg": "neutral",
+   "cefr": null,
+   "why": "最典型指機器人科技與自動化設備",
+   "review": false
+  },
+  "probe": {
+   "topic": "FL",
+   "ctx": [
+    "formal",
+    "biz",
+    "exam"
+   ],
+   "cross": [
+    "PI",
+    "TC"
+   ],
+   "reg": "formal",
+   "cefr": null,
+   "why": "多指對違規或弊端的正式調查",
+   "review": false
+  }
+ }
+}

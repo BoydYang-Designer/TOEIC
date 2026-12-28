@@ -5612,6 +5612,30 @@ def kind_of(e):
 
 # ───────────────────────── 分析與合併（與介面無關） ─────────────────────────
 
+def is_ext_data(data):
+    """整個檔案是不是延伸單字清單（w1d1_ext.json）。內容很明確，選錯種類也以內容為準。"""
+    xs = data if isinstance(data, list) else [data]
+    return bool(xs) and all(Daily.is_ext(x) for x in xs)
+
+
+def is_ext_file(path):
+    try:
+        data, err = read_json(path)
+    except (OSError, ValueError):
+        return False
+    return not err and is_ext_data(data)
+
+
+def tool_mtime():
+    try:
+        return os.path.getmtime(os.path.abspath(__file__))
+    except OSError:
+        return None
+
+
+TOOL_MTIME = tool_mtime()   # 開啟時的程式版本：之後程式檔被更新，視窗裡跑的還是舊版
+
+
 def analyze(P, path, ctx_base, items):
     """分析一個副檔。回傳 dict：path / name / fatal / entries[(entry, errors, warnings)]。"""
     info = {'path': path, 'name': os.path.basename(path), 'fatal': None, 'entries': []}
@@ -5628,6 +5652,9 @@ def analyze(P, path, ctx_base, items):
         if err:
             info['fatal'] = err
             return info
+    if P.name != 'daily' and is_ext_data(data):
+        info['fatal'] = '這是延伸單字清單，請把上方切換成「自動判斷」或「每日文章」再合併'
+        return info
     entries, err = P.get_entries(data)
     if err:
         info['fatal'] = err
@@ -5978,6 +6005,66 @@ def diff_values(old, new, path=(), field=''):
                 out += diff_values(old[i], new[i], p, field)
         return out
     return [('chg', path, old, new)]
+
+
+FIELD_ZH = {'passage': '英文文稿', 'zh': '中文翻譯', 'timing': '對時資料', 'prosody': '語調資料', 'questions': '隨堂測驗題', 'presentation_phrases': '簡報句型', 'level': '等級',
+            'tag': '標題', 'subtopic': '子題材', 'type': '文章類型', 'edited': '修改日期', 'review_pending': '「待檢查」標記', 'project': '專案名稱', 'book': '所在的本',
+            'extra_vocab': '單字詳解', 'vocab': '核心單字', 'ext_words': '延伸單字'}
+
+
+def change_summary(P, data, items, keep):
+    """確認視窗用的文字：照實際差異列出會新增、修改、刪除什麼（只看主檔已有的題目）。→ (行, 是否會修改或刪除)。只在複本上試算。"""
+    out, _ = simulate_merge(P, data, items, keep)
+    old = {P.key(x): x for x in items if isinstance(x, dict)}
+    new = {P.key(x): x for x in out if isinstance(x, dict)}
+    cut = lambda ws, n=20: '、'.join(ws[:n]) + ('…等 %d 個' % len(ws) if len(ws) > n else '')
+    lines, risky = [], False
+    for k in sorted(set(old), key=P.key_sort):
+        a, b = old[k], new.get(k)
+        if a == b:
+            continue
+        lines.append('%s　%s%s' % (P.fmt_key(k), P.describe(a), '' if k in keep else '（同一個字只留一份詳解，連帶變動）'))
+        if b is None:
+            lines.append('   ⚠ 刪除整筆')
+            risky = True
+            continue
+        added, words, other = {}, {}, {}   # 整筆新增的字、內容有變的字、其他欄位
+        for typ, path, x, y in diff_values(a, b):
+            fld = path[0]
+            if P.name == 'daily' and fld in _KEYED_LISTS + ('ext_words',) and len(path) == 1 and typ in ('add', 'del') and isinstance(y if typ == 'add' else x, list):
+                ws = [str(o.get('text') or o.get('word') or '') if isinstance(o, dict) else str(o) for o in (y if typ == 'add' else x)]
+                if typ == 'add':
+                    added.setdefault(fld, []).extend(ws)
+                else:
+                    words.setdefault(fld, {}).update({w: {'gone'} for w in ws})
+            elif P.name == 'daily' and fld in _KEYED_LISTS and len(path) == 2 and typ in ('add', 'del') and not str(path[1]).startswith('第'):
+                if typ == 'add':
+                    added.setdefault(fld, []).append(str(path[1]))
+                else:
+                    words.setdefault(fld, {})[str(path[1])] = {'gone'}
+            elif P.name == 'daily' and fld in _KEYED_LISTS and len(path) >= 2:
+                words.setdefault(fld, {}).setdefault(str(path[1]), set()).add(typ)
+            else:
+                other.setdefault(fld, set()).add(typ)
+        for fld, ws in added.items():
+            lines.append('   ＋ 新增%s %d 個：%s' % (FIELD_ZH.get(fld, fld), len(ws), cut(ws)))
+        for fld, m in words.items():
+            nm = FIELD_ZH.get(fld, fld)
+            for t, ws in (('   ＋ 補充%s %d 個（只加內容，原有的不動）：%s', [w for w, c in m.items() if c == {'add'}]),
+                          ('   ⚠ 修改%s %d 個：%s', [w for w, c in m.items() if c != {'add'} and 'gone' not in c]),
+                          ('   ⚠ 刪除%s %d 個：%s', [w for w, c in m.items() if 'gone' in c])):
+                if ws:
+                    lines.append(t % (nm, len(ws), cut(ws)))
+                    risky = risky or '⚠' in t
+        for t, fs in (('   ＋ 新增欄位：%s', [f_ for f_, c in other.items() if c == {'add'}]),
+                      ('   ⚠ 修改：%s', [f_ for f_, c in other.items() if c not in ({'add'}, {'del'})]),
+                      ('   ⚠ 刪除：%s', [f_ for f_, c in other.items() if c == {'del'} and f_ != 'review_pending'])):
+            if fs:
+                lines.append(t % cut([FIELD_ZH.get(f_, str(f_)) for f_ in fs]))
+                risky = risky or '⚠' in t
+        if other.get('review_pending') == {'del'}:
+            lines.append('   • 清除「待檢查」標記')
+    return lines, risky
 
 
 def preview_changes(P, data, items, keep):
@@ -6374,7 +6461,7 @@ def run_gui(start):
     mid = ttk.Frame(root, padding=(12, 8, 12, 4))
     mid.pack(fill='x')
     ttk.Label(mid, text='副檔（可多選：Ctrl / Shift）', font=(None, 10, 'bold')).pack(side='left')
-    ttk.Button(mid, text='重新掃描', command=lambda: refresh()).pack(side='right')
+    ttk.Button(mid, text='重新掃描', command=lambda: outdated() or refresh()).pack(side='right')
     ttk.Checkbutton(mid, text='顯示不相關／內容相同的檔案', variable=show_hidden_var, command=lambda: refresh()).pack(side='right', padx=(0, 12))
     ttk.Button(mid, text='刪除內容相同的副檔', command=lambda: delete_same()).pack(side='right', padx=(0, 8))
     force_btn = ttk.Menubutton(mid, text='指定種類…')
@@ -6467,7 +6554,10 @@ def run_gui(start):
         if not ps:
             messagebox.showinfo('沒有選取檔案', '請先在清單中點選要指定種類的檔案。', parent=root)
             return
-        st['force'].update({p: k for p in ps})
+        ext = [p for p in ps if k != 'daily' and is_ext_file(p)]
+        if ext:
+            messagebox.showinfo('種類已經確定', '延伸單字清單一律併進「每日文章」，不用另外指定：\n\n%s' % '\n'.join(os.path.basename(p) for p in ext), parent=root)
+        st['force'].update({p: 'daily' if p in ext else k for p in ps})
         refresh(select=ps)
 
     def open_default_main():
@@ -6490,6 +6580,15 @@ def run_gui(start):
                                                filetypes=[('JSON', '*.json'), ('所有檔案', '*.*')])
                 if p:
                     set_main(os.path.abspath(p))
+
+    def outdated():
+        """視窗開著時程式檔被更新了 → 說明並重新開啟。回傳 True＝這次先不要繼續。"""
+        if tool_mtime() in (None, TOOL_MTIME):
+            return False
+        if messagebox.askokcancel('合併工具有新版', '這個視窗開啟之後，合併工具更新過了。\n舊視窗可能認不出新的檔案，要重新開啟才能繼續。\n\n按「確定」自動重新開啟（不會改到任何資料）。', parent=root):
+            subprocess.Popen([sys.executable, os.path.abspath(__file__)], cwd=BASE)
+            root.destroy()
+        return True
 
     def refresh(select=None):
         tree.delete(*tree.get_children())
@@ -6701,6 +6800,8 @@ def run_gui(start):
         return [(PROFILES[k], by[k]) for k in ORDER if k in by]
 
     def do_preview():
+        if outdated():
+            return
         secs, notes, audio, skipped, titles = [], [], [], [], []
         groups = picked()
         for p_, paths in groups:
@@ -6727,6 +6828,8 @@ def run_gui(start):
 
     def do_merge():
         """每種題庫各確認一次、依序合併；中途取消就停在那裡，前面已合併的會照實回報。"""
+        if outdated():
+            return
         groups, done = picked(), []
         for n, (p_, paths) in enumerate(groups, 1):
             step = '（%d／%d）%s' % (n, len(groups), p_.title) if len(groups) > 1 else ''
@@ -6786,14 +6889,23 @@ def run_gui(start):
                 messagebox.showwarning('無法合併' + step, msg, parent=root)
             return ''
 
-        lines = ['即將合併 %d 筆到 %s：' % (total, os.path.basename(main)), '']
-        if plan['add']:
-            lines.append('新增：' + fmt(plan['add']))
+        chg, risky = [], False
         if plan['replace']:
-            lines.append('內容不同、將更新（覆蓋舊的）：')
-            for k in plan['replace']:
-                lines.append('  • %s  舊：%s' % (p_.fmt_key(k), p_.describe(plan['existing'][k])))
-                lines.append('      新：%s' % p_.describe(plan['batch'][k][0]))
+            root.config(cursor='watch')
+            root.update_idletasks()
+            try:
+                chg, risky = change_summary(p_, data, items, plan['batch'])
+            except Exception:   # 算不出差異：不擋合併，但一律當成會修改來警告
+                traceback.print_exc()
+                chg, risky = ['%s　⚠ 算不出詳細差異，內容可能會被修改' % fmt(plan['replace'])], True
+            finally:
+                root.config(cursor='')
+        lines = ['即將合併到 %s：' % os.path.basename(main), '']
+        if plan['add']:
+            lines.append('＋ 新增 %d 筆：%s' % (len(plan['add']), fmt(plan['add'])))
+        if plan['replace']:
+            lines += ([''] if plan['add'] else []) + chg
+            lines += ['', '⚠ 會改到主檔原有的內容，請確認上面標示 ⚠ 的項目。沒有列出的內容不變。' if risky else '只會新增上面這些，其他內容不變。']
         if plan['same']:
             lines.append('內容與主檔相同（略過）：' + fmt(plan['same']))
         if plan['warned']:
@@ -6804,8 +6916,8 @@ def run_gui(start):
         lines += ['', '寫入前會自動備份到 backup 資料夾。']
 
         if plan['replace']:
-            lines += ['', '主檔已有 %s，但內容和副檔不同。' % fmt(plan['replace']),
-                      '「是」＝用副檔更新　「否」＝保留主檔舊的（只新增其他）　「取消」＝中止']
+            no = '不%s %s' % ('改' if risky else '加進', fmt(plan['replace']) if len(plan['replace']) <= 5 else '這 %d 筆' % len(plan['replace']))
+            lines += ['', '「是」＝%s　「否」＝%s%s　「取消」＝中止' % ('照上面更新' if risky else '加入', no, '（只新增全新的那幾筆）' if plan['add'] else '')]
             ans = ask_text(root, '確認合併' + step, '\n'.join(lines), 'yesnocancel')
             if ans is None:
                 return None

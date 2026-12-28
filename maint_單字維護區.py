@@ -166,14 +166,15 @@ def merge_path():
 
 
 def jm():
-    if 'm' not in _JM:
-        p = merge_path()
+    p = merge_path()
+    ver = os.path.getmtime(p) if p else None
+    if 'm' not in _JM or (p and _JM['ver'] != ver):        # 合併工具更新過 → 重新載入，不用關掉這個視窗
         if not p:
             raise FileNotFoundError('找不到 json_merge_合併JSON.py（要和本程式放在同一個資料夾）')
         spec = importlib.util.spec_from_file_location('json_merge', p)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        _JM['m'] = m
+        _JM['m'], _JM['ver'] = m, ver
     return _JM['m']
 
 
