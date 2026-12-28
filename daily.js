@@ -717,7 +717,7 @@ const MX = {
       <span class="block font-semibold">${wdLab(last)} ${thName(last)}</span>
       <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
     },
-    legend: () => '🎧 文章語音　🔤 單字語音（核心單字＋詳解延伸）　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整格變綠＝三項都完成。點格子進入當天內容。<span class="md:hidden">手機上每格三條由上到下＝🎧、🔤、📝。</span>'
+    legend: () => '🎧 文章語音<br>🔤 單字語音（核心單字＋詳解延伸）<br>📝 綜合測驗掌握度'
   },
   media: {
     label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
@@ -772,7 +772,7 @@ const MX = {
 const VOL_BASE = [{ id: 'daily', name: 'Toeic Daily' }];
 let VOLID = 'daily', VOLADD = null; // VOLADD＝新增中的名稱（null＝沒有在新增）
 try { VOLID = sessionStorage.getItem('dailyBook') || 'daily'; } catch (e) {}
-const volList = () => VOL_BASE.concat(projVols());
+const volList = () => VOL_BASE.concat(projVols()).sort((a, b) => (a.name === '未歸檔') - (b.name === '未歸檔')); // 「未歸檔」永遠排最後
 const volNow = () => mxMode() === 'topics' ? VOL_BASE[0] : volList().find(b => b.id === VOLID) || VOL_BASE[0]; // 題材只有 Toeic Daily
 function volSet(id) { VOLID = id; VOLADD = null; try { sessionStorage.setItem('dailyBook', id); } catch (e) {} cur.view = inMaint() ? 'maint' : 'home'; delete cur.nv; render(); }
 function volAdd() { VOLADD = ''; renderMatrix(); document.getElementById('vol-name').focus(); }
@@ -805,7 +805,7 @@ function volProjects(id) { // 專案本：一個專案一張卡，每篇一列�
     if (!open) return head + '</section>';
     return head + `<div class="space-y-1 mt-2">`
       + xs.map((x, i) => `<button onclick="openFromMatrix(${x.week},${x.day})" title="${esc((x.tag || '') + (M ? '' : pgTip(gs[i])))}" class="w-full text-left rounded-lg px-3 py-2 flex items-center gap-2 cursor-pointer ${PG_ST[M ? 'new' : gs[i].st][1]}"><b class="shrink-0 text-sm" style="width:3rem">${wdLab(x)}</b><span class="flex-1 min-w-0 text-sm break-words">${esc(x.tag || '')}</span>${M ? `<span class="flex flex-wrap justify-end gap-1 shrink-0">${stChips(x)}</span>` : `<span class="shrink-0" style="width:5.5rem">${pgLines(gs[i])}</span>`}</button>`).join('') + '</div></section>';
-  }).join('') + (M ? '<p class="text-xs text-slate-400 mb-5">♪＝mp3，⏱＝timing。點文章看細節。</p>' : `<p class="text-xs text-slate-400 mb-5">🎧 文章語音　🔤 單字語音　📝 綜合測驗掌握度<br>灰＝還沒開始，黃＝進行中，綠＝達標；整列變綠＝三項都完成。</p>`);
+  }).join('') + (M ? '<p class="text-xs text-slate-400 mb-5">♪＝mp3，⏱＝timing。點文章看細節。</p>' : `<p class="text-xs text-slate-400 mb-5">🎧 文章語音<br>🔤 單字語音（核心單字＋詳解延伸）<br>📝 綜合測驗掌握度</p>`);
 }
 /* 書本列（手機可以左右滑）：重畫總表後捲動位置會歸零，所以要補回來。剛回到總表 → 選中的本放在中間；同一本重畫 → 留在原位；換了一本 → 選中框滑過去，書本列同時滑到中間 */
 let VBAR_ID = null, VBAR_GO = null; // VBAR_GO＝滑動中的資料 { x 目的位置 }
