@@ -822,3 +822,9 @@ html:not(.dark) #main .day-read .tsent.active{background:rgba(47,75,199,.22);box
 .dark .dark\:hover\:bg-indigo-950:hover{background-color:#222b4a}
 .dark .dark\:hover\:text-indigo-400:hover{color:#8ea2ff}
 body.bg-slate-50{background-color:#f7f8fa;color:#1c2434}
+
+/* 進度條：藍色深淺（深＝完成，淺＝進行中） */
+:root{--bar-done:#2f4bc7;--bar-part:#7f9bf0}
+.dark{--bar-done:#a9bbff;--bar-part:#5a73d6}
+/* 書本／主題／D1–D7 進度：交界改成淺藍→灰白漸層（0% 全灰白、100% 全淺藍） */
+.vb,.pf-btn.pf-y,.mx-wk thead th.dy-y{--w:min(var(--p,0%),100% - var(--p,0%),1.5rem);background:linear-gradient(90deg,var(--f) calc(var(--p,0%) - var(--w)),var(--b) calc(var(--p,0%) + var(--w)))}

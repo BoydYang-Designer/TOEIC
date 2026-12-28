@@ -730,7 +730,7 @@ function pctStep() { // 每次最多算 25 毫秒，不卡住畫面；離開總�
 }
 const PG_ST = { done: ['已完成', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'], doing: ['學習中', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'], new: ['未開始', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'] };
 function pgLines(g) { // 格子裡的三條進度條（🎧🔤 分左右：左＝聽力、右＝口說）：灰＝還沒開始、黃＝進行中、綠＝達標
-  const seg = o => `<span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span>`;
+  const seg = o => `<span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? 'var(--bar-done,#2f4bc7)' : 'var(--bar-part,#7f9bf0)'}"></span></span>`;
   return [['🎧', g.voice.lis, g.voice], ['🔤', g.word.lis, g.word], ['📝', g.quiz]].map(([ic, ...os]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span>${os.map(seg).join('')}</span>`).join('');
 }
 function pgTip(g) { // 滑鼠停留時的說明
@@ -993,7 +993,7 @@ function tslSection() {
   let h = `<section id="tsl-sec" class="${sec}"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-sm">📚 TSL 單字詳解</h3>
     <div class="flex gap-2">${g.miss ? `<button onclick="tslCopyWords(this)" class="${sb}">複製缺詳解單字</button>` : ''}<a href="vocab.html" onclick="tslPreset('gap')" class="${sb}">TSL 總表 →</a></div></div>
     <p class="mt-1 text-xs text-slate-500">文章核心單字中屬於 TSL 的字：共 <b>${g.total}</b> 個，已有詳解 <b class="text-emerald-600 dark:text-emerald-400">${g.ok}</b>，缺詳解 <b class="${g.miss ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${g.miss}</b>。</p>
-    <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden"><div class="h-full bg-emerald-500" style="width:${g.total ? Math.round(g.ok / g.total * 100) : 0}%"></div></div>`;
+    <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden"><div class="h-full" style="background:var(--bar-done,#2f4bc7);width:${g.total ? Math.round(g.ok / g.total * 100) : 0}%"></div></div>`;
   if (!g.miss) return h + `<p class="mt-3 text-sm text-emerald-600 dark:text-emerald-400">✔ 目前每個 TSL 核心單字都有詳解</p></section>`;
   h += `<div class="mt-3 space-y-3">` + g.groups.map(o => {
     const x = o.x, id = idOf(x);
