@@ -1975,7 +1975,8 @@ function renderDay() {
 
 
   <!-- 短文/聽力卡片 -->
-  <section class="${card} day-read p-4 md:p-6 mb-5 md:mb-6">
+  <section class="${card} day-read p-4 md:p-6 mb-5 md:mb-6" style="--p:${lisPct(id)}%">
+    <p id="lis-n" class="lis-n" title="整篇播過 9 成、而且播到最後，才算聽過一次；${LIS_FULL} 次滿格">${lisTx(id)}</p>
     ${isListening ? '<p class="mb-2 text-xs text-indigo-600 dark:text-indigo-400">建議先聽聲音作答</p>' : ''}
     <div id="sp-bar" class="sticky top-0 z-20 rounded-xl bg-slate-50/95 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 shadow-sm p-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       <button onclick="backHome()" class="nv nv-2 sp-bk" aria-label="返回">←</button>

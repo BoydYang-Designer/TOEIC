@@ -728,6 +728,12 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 /* 文章區（英文內文、中文翻譯那一塊）的底：非常淡的藍，比五張卡片更淡；單字黃底稍微加深，在藍底上才清楚 */
 #main .day-read{background:#f3f6fe;border-color:#d9e0f8}
 .dark #main .day-read{background:#121930;border-color:#2b3658}
+/* 文章區最上面的聽力進度條：樣式和五張卡片相同，--p＝聽過的次數 ÷ 3（ux.js lisPct）。不能用 overflow:hidden，播放列會黏不住 */
+.day-read{--f:#a9b8f2;--b:#fff;position:relative}
+.dark .day-read{--f:#6b82e0;--b:#0f1526}
+#main .day-read{padding-top:1.375rem}
+.day-read::before{content:"";position:absolute;inset:0 0 auto;height:12px;border-radius:calc(.75rem - 1px) calc(.75rem - 1px) 0 0;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--b) var(--p,0%));transition:none}
+.lis-n{margin-bottom:.5rem;font-size:.8125rem;line-height:1.25rem;color:var(--muted)}
 html:not(.dark) #main .day-read mark.hl,html:not(.dark) #main .day-read .mk-word{background:rgba(253,216,77,.36)}
 html:not(.dark) #main .day-read mark.hl .mk-word,html:not(.dark) #main .day-read .mk-word mark.hl{background:transparent}
 html:not(.dark) #main .day-read .tsent.active{background:rgba(47,75,199,.22);box-shadow:0 0 0 3px rgba(47,75,199,.22)}

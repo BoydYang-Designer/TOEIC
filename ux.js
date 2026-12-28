@@ -300,8 +300,7 @@ function uxFinDraw() {
   const x = find(cur.w, cur.d), id = x && idOf(x); if (UX.fin && UX.fin !== id) UX.fin = '';
   const on = !!UX.fin && (Sp.st === 'idle' || Sp.st === 'paused' && Sp.id === id && Sp.endIdx != null && Sp.endIdx === tmOf(x).length - 1), y = on && uxNextArt(x, 1);
   const again = `<button type="button" onclick="uxRestart('${id}')" class="nv nv-2">⏮ 再播一次</button>`;
-  const ln = id ? `<small>整篇聽過 ${lisN(id)} 次（${LIS_FULL} 次滿格）</small>` : '';
-  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p>${ln}<div>${again}<button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button></div><small>下一篇：${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : `<p>✓ 這篇播完了，這一本已經聽到最後一篇</p>${ln}<div>${again}</div>`;
+  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p><div>${again}<button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button></div><small>下一篇：${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : `<p>✓ 這篇播完了，這一本已經聽到最後一篇</p><div>${again}</div>`;
   if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
 }
 function uxPlayNext() {
@@ -320,7 +319,14 @@ const LIS_FULL = 3;    // 整篇聽幾次算滿格
 const LIS_PART = 0.9;  // 整篇要播過幾成才算聽過一次
 const LIS_LS = 'dailyHeard', LIS = { id: '', b: [], at: null, au: null, hold: false, sv: 0, ch: false };
 const lisN = id => +(S.lis || {})[id] || 0;
-function lisAdd(id) { if (!id) return; S.lis = S.lis || {}; S.lis[id] = lisN(id) + 1; save(); }
+function lisAdd(id) { if (!id) return; S.lis = S.lis || {}; S.lis[id] = lisN(id) + 1; save(); lisPaint(id); }
+/* 文章區最上面的聽力進度條（style.css 的 .day-read::before 讀 --p），和總表 🎧 左半條同一份次數 */
+const lisPct = id => Math.min(100, Math.round(lisN(id) / LIS_FULL * 100));
+const lisTx = id => lisN(id) > LIS_FULL ? `🎧 整篇聽過 ${lisN(id)} 次（${LIS_FULL} 次滿格）` : `🎧 整篇聽過 ${lisN(id)}/${LIS_FULL} 次`;
+function lisPaint(id) { // 聽完一次馬上更新，不重畫文章
+  const p = document.getElementById('lis-n'), x = p && find(cur.w, cur.d); if (!x || idOf(x) !== id) return;
+  p.textContent = lisTx(id); p.closest('.day-read').style.setProperty('--p', lisPct(id) + '%');
+}
 function lisMap() { try { const o = JSON.parse(localStorage.getItem(LIS_LS) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
 function lisSave() { // 把這一次聽到哪些秒數存起來
   if (!LIS.id || !LIS.ch) return;
