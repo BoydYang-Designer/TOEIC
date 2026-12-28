@@ -62,6 +62,10 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
      只標等級、不動其他內容：頂層 cefr＝詞條本身；level_set 每筆指到現有詳解的某一項（block：derived／family／confusable／similar／collocations；
      鍵：derived、family 用 w，confusable 用 word 或 phrase，similar 用 phrase 或 word，collocations 用 phrase），在該項寫入 cefr。同一區塊有兩個同樣的字（delegate v.／n.）時，可加 zh（照抄中文）指定是哪一個。沒有延伸字要標時 level_set 寫 []。
      cefr 值只能是 A1／A2／A2+／B1／B1+／B2／B2+／C1／C2；找不到對應項目會擋下。不影響音檔。完整詳解（整筆取代）也可以直接帶 cefr 欄位，缺的會提醒。
+  3j. 延伸單字清單 w1d3_ext.json（網頁文章頁工具列「🔗 請 AI 選延伸單字」專用）：
+     {"week":1,"day":3,"max":8,"ext_add":[{"text":"confirm receipt of","type":"phrase","from":"confirm","why":"回信常用"}]}
+     只有單字、沒有詳解：接在該篇的 ext_words 後面，網頁會放進「🔗 詳解延伸」並列為待補詳解；不動其他欄位，也不影響音檔。
+     重複的自動略過並提醒：本篇已有的、別篇的核心單字、已經有詳解的、已在別篇延伸的。超過 max（沒寫＝EXT_ADD_MAX）的也略過。
   3g. 綜合測驗題（方案 B）：選上方「綜合測驗題（quiz_items.json）」。副檔 w1d1_quiz.json（網頁綜合測驗「📋 資料（給 AI）」的提示詞，AI 回傳）：
      {"a":"w1d1","quiz_items":[{"id","a","w","src","kind","stem","opts":[…3~4 個],"ans":正解位置(從 0 算；複選寫陣列，如 [0,2]),"why","cov":[考點 ID…],"retired":true（只有淘汰舊題才加）}],"skipped":[…給人看，不合併]}
      合併進獨立的主檔 quiz_items.json（第一次會自動建立）；不會動 daily.json。以 id 為鍵：同 id 覆蓋（作答紀錄也以 id 為鍵，所以不要隨便改 id）。
@@ -103,6 +107,9 @@ TAGS_RE = re.compile(r'_tags(?:[\s_-]*\(?\d+\)?)?\.json(?:[\s_-]*\(?\d+\)?)?$', 
 def _suffix_re(kind):
     return re.compile(r'_' + kind + r'(?:[\s_\-(][^\\/]*?)?\.json$', re.I)
 QUIZ_RE, DEEP_RE, EXPLAIN_RE = _suffix_re('quiz'), _suffix_re('deep'), _suffix_re('explain')
+
+
+EXT_ADD_MAX = 15   # 延伸單字清單沒寫 max 時，一次最多收幾個（平常以網頁提示詞帶的 max 為準）
 
 
 # ---------- 詳解音檔位置檢查（與 auto_speech_產生語音mp3.py 的 plan_daily／網頁 notes.js 的檔名規則一致）----------
@@ -1162,6 +1169,60 @@ class Daily(Profile):
         return isinstance(e, dict) and 'passage' in e and set(e) <= set(Daily.TEXT_PATCH_KEYS)
 
     @staticmethod
+    def is_ext(e):
+        """延伸單字清單：只有 week／day／ext_add（max 選填）。"""
+        return isinstance(e, dict) and 'ext_add' in e and set(e) <= {'week', 'day', 'max', 'ext_add'}
+
+    def ext_filter(self, e, olds):
+        """→ (要加的, [(字, 略過原因)])。olds＝{(week, day): 文章}。"""
+        me, used = self.key(e), {}
+        for k, x in olds.items():
+            here = k == me
+            for v in x.get('vocab') or []:
+                if isinstance(v, dict):
+                    for f in self.word_forms(v.get('word')):
+                        used.setdefault(f, '本篇的核心單字' if here else '%s 的核心單字' % self.fmt_key(k))
+            for v in x.get('extra_vocab') or []:
+                used.setdefault(self.xkey(v), '已經有詳解（%s）' % ('TSL 字庫' if x.get('library') else self.fmt_key(k)))
+            for v in x.get('ext_words') or []:
+                used.setdefault(self.xkey(v), '本篇選過了' if here else '已在 %s 延伸' % self.fmt_key(k))
+        used.pop('', None)
+        cap = e['max'] if isinstance(e.get('max'), int) and not isinstance(e.get('max'), bool) and e['max'] > 0 else EXT_ADD_MAX
+        keep, skip = [], []
+        for v in e['ext_add']:
+            t = re.sub(r'\s+', ' ', v['text'].strip())
+            why = used.get(t.lower()) or ('超過這次的上限 %d 個' % cap if len(keep) >= cap else '')
+            if why:
+                skip.append((t, why))
+                continue
+            used[t.lower()] = '清單裡重複'
+            keep.append({'text': t, 'type': v.get('type') or ('phrase' if ' ' in t else 'word'), 'from': str(v.get('from') or '').strip(), 'why': str(v.get('why') or '').strip()})
+        return keep, skip
+
+    def validate_ext(self, e, ctx):
+        er, old = self._patch_target(e, ctx, '延伸單字')
+        wa, xs = [], e.get('ext_add')
+        if old is not None and old.get('library'):
+            er.append('延伸單字要放在文章裡，不能放在 TSL 字庫')
+        if not isinstance(xs, list) or not xs:
+            er.append('ext_add 必須是非空陣列')
+            return er, wa
+        for i, v in enumerate(xs, 1):
+            t = v.get('text') if isinstance(v, dict) else None
+            if not isinstance(t, str) or not re.search(r'[A-Za-z]', t) or re.search(r'[\u4e00-\u9fff]', t) or len(t.strip()) > 80:
+                er.append('ext_add 第 %d 項的 text 必須是英文單字或片語' % i)
+            elif v.get('type') not in (None, '', 'word', 'phrase'):
+                er.append('「%s」type 只能是 word 或 phrase' % t)
+        if er:
+            return er, wa
+        keep, skip = self.ext_filter(e, ctx.get('olds') or {})
+        wa += ['略過「%s」：%s' % s for s in skip]
+        if not keep:
+            wa.append('沒有新的延伸單字可以加')
+        e['ext_add'] = keep   # 之後的合併與預覽只處理留下來的
+        return er, wa
+
+    @staticmethod
     def wkey(v):
         return re.sub(r'\s+', ' ', str(v.get('word') if isinstance(v, dict) else v or '').strip().lower())
 
@@ -1256,6 +1317,8 @@ class Daily(Profile):
         return bool(self.name_re.match(fname)) and not QUIZ_RE.search(fname) and not DEEP_RE.search(fname) and not TAGS_RE.search(fname)
 
     def describe(self, e):
+        if self.is_ext(e):
+            return '延伸單字 %d 個' % len(e.get('ext_add') or [])
         if isinstance(e, dict) and self.is_fix(e):
             f = self.fix_body(e)
             names = [k for k in ('zh', 'level', 'vocab', 'extra_vocab', 'questions', 'presentation_phrases') if f.get(k)]
@@ -1267,6 +1330,8 @@ class Daily(Profile):
 
     def same_content(self, a, b):
         """不比對 timing（主檔的 timing 通常已對時、副檔是空的）。補丁：每一筆都已經在主檔且內容相同才算「相同」。"""
+        if self.is_ext(b):   # 驗證時已經拿掉重複的：沒有剩下的字＝不用合併
+            return isinstance(a, dict) and not b['ext_add']
         if self.is_text_patch(b):
             pp = b.get('presentation_phrases')
             return isinstance(a, dict) and self.norm_passage(b['passage']) == a.get('passage') and (not pp or pp == a.get('presentation_phrases'))
@@ -1281,6 +1346,12 @@ class Daily(Profile):
         return isinstance(a, dict) and isinstance(b, dict) and strip(a) == strip(b)
 
     def finalize(self, e, old):
+        if self.is_ext(e):   # 延伸單字清單：接在 ext_words 後面，其他欄位不動
+            merged, at = copy.deepcopy(old), int(time.time() * 1000)
+            merged['ext_words'] = list(merged.get('ext_words') or []) + [dict(v, at=at) for v in e['ext_add']]
+            e.clear()
+            e.update(merged)
+            return
         if self.is_fix(e) or self.is_text_patch(e):   # 文稿補丁／修正補丁：e 整個換成合併後的文章
             merged = self.apply_fix(old, e) if self.is_fix(e) else self.apply_text_patch(old, e)
             e.clear()
@@ -1313,6 +1384,8 @@ class Daily(Profile):
             return
         if old and 'extra_vocab' not in e and old.get('extra_vocab'):
             e['extra_vocab'] = old['extra_vocab']   # 整篇重新合併時，保留已寫回的詳解
+        if old and 'ext_words' not in e and old.get('ext_words'):
+            e['ext_words'] = old['ext_words']   # 整篇重新合併時，保留 AI 選的延伸單字
         if old and 'book' not in e and old.get('book'):
             e['book'] = old['book']   # 整篇重新合併時，仍留在原本那一本
         e.setdefault('timing', [])
@@ -1351,6 +1424,8 @@ class Daily(Profile):
         return notes
 
     def extra_detail(self, e):
+        if self.is_ext(e):
+            return ['     延伸單字 %d 個：%s' % (len(e['ext_add']), '、'.join(v['text'] for v in e['ext_add'] if isinstance(v, dict) and v.get('text')))] if isinstance(e.get('ext_add'), list) else []
         if self.is_text_patch(e) or self.is_fix(e):
             return ['     ' + self.describe(e)]
         if self.is_patch(e):
@@ -2037,6 +2112,8 @@ class Daily(Profile):
         er, wa = [], []
         if not isinstance(e, dict):
             return ['內容不是物件'], wa
+        if self.is_ext(e):
+            return self.validate_ext(e, ctx)
         if self.is_fix(e):
             return self.validate_fix(e, ctx)
         if self.is_text_patch(e):
@@ -5838,7 +5915,7 @@ def simulate_merge(P, data, items, keep):
 
 
 _ID_KEYS = ('text', 'word', 'phrase', 'id')   # 陣列裡用來認「同一筆」的欄位（只用在 extra_vocab、vocab、usages）
-_KEYED_LISTS = ('extra_vocab', 'vocab', 'usages')
+_KEYED_LISTS = ('extra_vocab', 'vocab', 'usages', 'ext_words')
 
 
 def _brief(v, lim=300):

@@ -1,0 +1,63 @@
+{
+"week": 1,
+"day": 1,
+"extra_vocab": [
+{
+  "text": "orbit",
+  "type": "word",
+  "cefr": "C1",
+  "ipa": "/ˈɔːrbɪt/",
+  "pos": "n.",
+  "zh": "軌道；勢力範圍",
+  "en": "the curved path that one object takes around another in space, or an area of power or influence",
+  "en_zh": "一個物體在太空中繞著另一個物體運行的彎曲路線，或權力、影響力所及的範圍",
+  "note": "所在句只有 “orbit” 這個字本身：名詞指星球、衛星繞行的「軌道」，在科技與新聞類文章中常見；也能引申為某人的「勢力範圍、影響圈」。商務英文裡多出現在衛星、太空產業或比喻用法。",
+  "ctx_zh": "軌道",
+  "grammar_note": "【文法】orbit 當動詞時後面直接接受詞，不加介系詞。\n✓ The satellite orbits the Earth.\n✗ The satellite orbits to the Earth.（動詞後直接接受詞）\n\n【搭配】泛指「在軌道上」時用 in orbit，不加 the。\n✓ The satellite is in orbit.\n✗ The satellite is in the orbit.（泛指狀態不加 the；指特定軌道才用 the）",
+  "forms": [
+    {"w": "orbits", "label": "複數", "pos": "n.", "zh": "軌道（複數）", "ipa": "/ˈɔːrbɪts/", "example": {"en": "The two satellites follow different orbits around the planet.", "zh": "這兩顆衛星沿著不同的軌道繞行行星。"}},
+    {"w": "orbits", "label": "第三人稱單數", "pos": "v.", "zh": "繞…運行", "ipa": "/ˈɔːrbɪts/", "example": {"en": "The moon orbits the Earth about once a month.", "zh": "月球大約每個月繞地球一圈。"}},
+    {"w": "orbited", "label": "過去式／過去分詞", "pos": "v.", "zh": "繞…運行", "ipa": "/ˈɔːrbɪtɪd/", "example": {"en": "The probe orbited the planet for three years.", "zh": "這個探測器繞著這顆行星運行了三年。"}},
+    {"w": "orbiting", "label": "現在分詞", "pos": "v.", "zh": "正在繞行", "ipa": "/ˈɔːrbɪtɪŋ/", "example": {"en": "Our company tracks hundreds of satellites orbiting the Earth.", "zh": "我們公司追蹤數百顆繞著地球運行的衛星。"}}
+  ],
+  "collocations": [
+    {"phrase": "in orbit", "cefr": "B2", "zh": "在軌道上【正式】", "example": {"en": "The new satellite has been in orbit since March.", "zh": "這顆新衛星從三月起就在軌道上運行。"}},
+    {"phrase": "enter orbit", "cefr": "B2", "zh": "進入軌道【正式】", "example": {"en": "The spacecraft will enter orbit early next week.", "zh": "這艘太空船將在下週初進入軌道。"}},
+    {"phrase": "orbit the Earth", "cefr": "B2", "zh": "繞地球運行【正式】", "example": {"en": "Thousands of communication satellites now orbit the Earth.", "zh": "現在有數千顆通訊衛星繞著地球運行。"}},
+    {"phrase": "low Earth orbit", "cefr": "C1", "zh": "近地軌道【正式・商業】", "example": {"en": "The firm plans to launch ten satellites into low Earth orbit.", "zh": "這家公司計畫發射十顆衛星到近地軌道。"}},
+    {"phrase": "put into orbit", "cefr": "B2", "zh": "送入軌道【正式】", "example": {"en": "The rocket put the communications satellite into orbit on Friday.", "zh": "火箭在週五把通訊衛星送入軌道。"}},
+    {"phrase": "in someone's orbit", "cefr": "C1", "zh": "在某人的影響圈內【正式・非直覺：字面是「在某人的軌道上」，實際指經常圍繞在某個有影響力的人身邊】", "example": {"en": "Many young investors are now in that famous CEO's orbit.", "zh": "許多年輕投資人都圍繞在那位知名執行長身邊。"}}
+  ],
+  "examples": [
+    {"tag": "科技新聞", "en": "The satellite stays in orbit about 500 kilometers above Earth.", "zh": "這顆衛星停留在距地表約五百公里的軌道上。"},
+    {"tag": "產業報導", "en": "Several companies compete to send communication satellites into orbit.", "zh": "好幾家公司競相把通訊衛星送入軌道。"},
+    {"tag": "比喻", "en": "Smaller suppliers often work within the orbit of one large manufacturer.", "zh": "較小的供應商常在一家大型製造商的勢力範圍內經營。"}
+  ],
+  "confusable": [
+    {"word": "audit", "ipa": "/ˈɔːdɪt/", "cefr": "C1", "diff": "兩個音節、重音在第一音節且尾音都是 -it，念起來相近，但 audit 是「查帳、稽核」。", "zh": "查帳；稽核", "kind": ["sound"], "example": {"en": "An outside firm will audit our accounts next month.", "zh": "外部公司下個月將查核我們的帳目。"}},
+    {"word": "track", "ipa": "/træk/", "cefr": "B1", "diff": "中文也常翻成「軌道」，但 track 是鐵軌或跑道，orbit 是天體運行的軌道。", "zh": "鐵軌；追蹤", "kind": ["zhsame"], "example": {"en": "Workers are repairing the train track near the station.", "zh": "工人正在修理車站附近的鐵軌。"}}
+  ],
+  "similar": [
+    {"word": "path", "ipa": "/pæθ/", "cefr": "B1", "diff": "path 泛指任何路徑；orbit 專指繞著另一物體的彎曲路線。", "zh": "路徑", "example": {"en": "The storm's path will take it across the northern coast.", "zh": "暴風雨的路徑會經過北部海岸。"}},
+    {"word": "trajectory", "ipa": "/trəˈdʒektəri/", "cefr": "C1", "diff": "指物體飛行或移動的軌跡，也可比喻發展走向，較正式。", "zh": "軌跡；發展走向", "example": {"en": "The company's growth trajectory looks very strong this year.", "zh": "這家公司今年的成長軌跡看起來非常強勁。"}}
+  ],
+  "family": [
+    {"w": "satellite", "pos": "n.", "zh": "衛星", "ipa": "/ˈsætəˌlaɪt/", "cefr": "B2", "example": {"en": "The phone company uses a satellite to cover remote areas.", "zh": "這家電信公司用衛星涵蓋偏遠地區。"}},
+    {"w": "planet", "pos": "n.", "zh": "行星", "ipa": "/ˈplænɪt/", "cefr": "A2", "example": {"en": "Earth is the third planet from the sun.", "zh": "地球是離太陽第三近的行星。"}},
+    {"w": "spacecraft", "pos": "n.", "zh": "太空船", "ipa": "/ˈspeɪsˌkræft/", "cefr": "B2", "example": {"en": "The spacecraft carried several scientific tools to the moon.", "zh": "這艘太空船把數項科學儀器帶到月球。"}}
+  ],
+  "derived": [
+    {"w": "orbital", "pos": "adj.", "zh": "軌道的", "ipa": "/ˈɔːrbɪtl/", "cefr": "C1", "link": "orbit + -al，形容詞字尾，像 national、digital，表示「軌道的」", "example": {"en": "The orbital data helps engineers plan each satellite launch.", "zh": "軌道數據幫助工程師規劃每次衛星發射。"}},
+    {"w": "orbiter", "pos": "n.", "zh": "軌道飛行器", "ipa": "/ˈɔːrbɪtər/", "cefr": "C1", "link": "orbit + -er，做事的東西，像 printer、computer", "example": {"en": "The orbiter sends new photos to the research team daily.", "zh": "這個軌道飛行器每天傳新照片給研究團隊。"}}
+  ],
+  "pos_uses": [
+    {"pos": "n.", "ipa": "/ˈɔːrbɪt/", "zh": "軌道", "en": "the path of an object that moves around a planet or star", "en_zh": "物體繞著行星或恆星運行的路線", "in_passage": true, "example": {"en": "The satellite will reach its final orbit next Monday.", "zh": "這顆衛星將在下週一抵達最終軌道。"}},
+    {"pos": "v.", "ipa": "/ˈɔːrbɪt/", "zh": "繞…運行", "en": "to move around a planet or star in a curved path", "en_zh": "沿著彎曲的路線繞著行星或恆星移動", "example": {"en": "The probe will orbit the planet for two years.", "zh": "這個探測器將繞著這顆行星運行兩年。"}}
+  ],
+  "senses": [
+    {"pos": "n.", "ipa": "/ˈɔːrbɪt/", "zh": "軌道", "en": "the path of an object that moves around a planet or star", "en_zh": "物體繞著行星或恆星運行的路線", "in_passage": true, "example": {"en": "The new satellite is now in a stable orbit.", "zh": "這顆新衛星現在位於穩定的軌道上。"}},
+    {"pos": "n.", "ipa": "/ˈɔːrbɪt/", "zh": "勢力範圍；影響圈", "en": "the area where a person or group has power or influence", "en_zh": "一個人或團體擁有權力或影響力的範圍", "distinguish": "和太空無關，句中通常有 within / outside the orbit of 某人或某組織。", "example": {"en": "Several small firms fall within the orbit of the parent company.", "zh": "幾家小公司都在母公司的勢力範圍之內。"}}
+  ]
+}
+]
+}

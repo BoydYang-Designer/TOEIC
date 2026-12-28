@@ -237,7 +237,7 @@ def default_name(kind, data, items):
         if not a:
             return None
         D = J.PROFILES['daily']
-        return a + ('_fix' if D.is_fix(e) else '_passage' if D.is_text_patch(e) else '_extra' if D.is_patch(e) else '') + '.json'
+        return a + ('_fix' if D.is_fix(e) else '_passage' if D.is_text_patch(e) else '_extra' if D.is_patch(e) else '_ext' if D.is_ext(e) else '') + '.json'
     if kind == 'quiz':
         a = str((data.get('a') if isinstance(data, dict) else '') or e.get('a') or 'w0d1').strip().lower()
         return re.sub(r'[^\w\-]', '', a) + '_quiz.json'

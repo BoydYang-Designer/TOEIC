@@ -19,7 +19,7 @@ const SUBTOPICS = {"D1": ["郵件與備忘錄", "公告與公司規定", "設備
 /* 題庫資料由 daily.json 載入（生成規則見 daily.json 的 _spec，題目在 items） */
 let DATA = [], LIB = null; // LIB＝「TSL 字庫」虛擬項目（library:true、week 0）：裝沒有文章的 TSL 字的通用詳解。不放進 DATA，所以週次表、統計、mp3／timing 都看不到它
 const isLib = x => !!(x && x.library);
-function setItems(items) { LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x)); projSet(DATA); try { scPurge(); } catch (e) { console.error(e); } }
+function setItems(items) { LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x)); projSet(DATA); try { scPurge(); } catch (e) { console.error(e); } try { extPull(); } catch (e) { console.error(e); } }
 const itemsOf = j => Array.isArray(j) ? j : (j && j.items) || []; // daily.json 可為陣列，或 { _spec, items }
 
 /* 狀態管理 */
@@ -1902,13 +1902,15 @@ function exrMove() {
   let ok = false; try { const t = new Set(JSON.parse(localStorage.getItem(NW_KEY) || '[]').map(n => dnKey(n.text))); ok = ms.every(m => t.has(dnKey(m.text))); } catch (e) {}
   if (!ok) { exrNwBack(undo); dnToast('存檔失敗，沒有移除任何字'); render(); return; } // 新單字沒存成功就不動本篇
   const ids = new Set(ms.map(m => m.id)); undo.stars.forEach(k => { delete S.saved[k]; });
-  S.marks = dnMarks().filter(m => !(m.qid === undo.id && ids.has(m.id))); save();
+  S.marks = dnMarks().filter(m => !(m.qid === undo.id && ids.has(m.id)));
+  const off = (S.extOff = S.extOff || {})[undo.id] = (S.extOff || {})[undo.id] || {}; ms.forEach(m => { off[dnKey(m.text)] = 1; }); save(); // 這篇的綜合測驗不再考這些字
   EXR_UNDO = undo; EXR = null; render(); exrTop(); dnToast(`已移到新單字 ${ms.length} 個`);
 }
 function exrNwBack(u) { const add = new Set(u.add), old = new Map(u.old.map(n => [n.id, n])); NW = nwList().filter(n => !add.has(n.id)).map(n => old.get(n.id) || n); nwSave(); }
 function exrUndo() {
   const u = EXR_UNDO; if (!u) return; EXR_UNDO = null;
   const have = new Set(dnMarks().map(m => m.id)); S.marks = dnMarks().concat(u.marks.filter(m => !have.has(m.id)));
+  const off = (S.extOff || {})[u.id]; if (off) u.marks.forEach(m => { delete off[dnKey(m.text)]; });
   u.stars.forEach(k => { S.saved[k] = 1; }); save(); exrNwBack(u); render(); exrTop(); dnToast('已復原');
 }
 function exrPanel(x) {
@@ -1917,10 +1919,37 @@ function exrPanel(x) {
     const e = dnFindExtraAny(x, m.text), star = S.saved && S.saved[dnSaveKey(m)];
     return `<label class="flex items-center gap-3 py-2 cursor-pointer"><input type="checkbox" data-exr="${esc(m.id)}" ${EXR.sel.has(m.id) ? 'checked' : ''} onchange="exrTog(this.dataset.exr,this.checked)" class="h-4 w-4 shrink-0"><span class="flex-1 min-w-0"><b class="text-sm break-words">${esc(m.text)}</b>${star ? ' <span title="已收藏到生詞本">★</span>' : ''}<span class="block text-xs text-slate-500 truncate">${esc((e && e.zh) || '尚無詳解')}</span></span>${prBest(prNorm(m.text)) ? '<span class="shrink-0 text-xs text-emerald-600 dark:text-emerald-400">練過</span>' : ''}</label>`;
   };
-  return `<div id="exr" class="${card} p-4 mb-6"><h3 class="font-bold mb-1">移除延伸詳解</h3><p class="text-xs text-slate-500 mb-3">勾選不想留在這一篇的字，按「移除」後會移到「🆕 新單字」。詳解內容和練習紀錄都會保留。</p>
+  return `<div id="exr" class="${card} p-4 mb-6"><h3 class="font-bold mb-1">移除延伸詳解</h3><p class="text-xs text-slate-500 mb-3">勾選不想留在這一篇的字，按「移除」後會移到「🆕 新單字」。詳解內容和練習紀錄都會保留，這篇的綜合測驗和進度不再算這些字。</p>
     <div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="exrPick('all')" class="${sb}">全選</button><button onclick="exrPick('new')" class="${sb}">只選沒練過的</button><button onclick="exrPick('none')" class="${sb}">全不選</button></div>
     <div class="divide-y divide-slate-100 dark:divide-slate-800">${L.map(row).join('')}</div>
     <div class="flex items-center justify-between gap-2 py-3" style="position:sticky;bottom:0;background:inherit"><button onclick="exrClose()" class="${sb}">取消</button>${go}</div></div>`;
+}
+/* ===== AI 選的延伸單字（daily.json 每篇的 ext_words）→ 這篇的「🔗 詳解延伸」 =====
+   來源：工具列「🔗 請 AI 選延伸單字」（dailyai.js）→ json_merge_合併JSON.py 合併 w1d1_ext.json → ext_words:[{ text, type, from, why, at }]。
+   載入題庫時把還沒收過的放進 S.marks（和詳解頁按「＋ 入庫」的一樣，所以待補詳解、入庫彙整、進度、移除都照原本的流程）。
+   id 由文章＋字＋合併時間組成，每台裝置算出來都相同，不會重複；S.extGot 記「收過了」，之後移走或刪掉就不會又跑回來。
+   這裡不主動 save()：下次有存檔時才一起寫入，避免只是打開網頁就讓兩台裝置的紀錄不一致。 */
+function extPull() {
+  DATA.forEach(x => (Array.isArray(x.ext_words) ? x.ext_words : []).forEach(o => {
+    const t = String((o && o.text) || '').trim(); if (!t) return;
+    const id = idOf(x), at = Number(o.at) || 0, k = dnKey(t), mid = `xw-${id}-${t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${at.toString(36)}`;
+    const got = S.extGot || (S.extGot = {}); if (got[mid]) return; got[mid] = 1;
+    if (dnMarksOf(id).some(m => dnKey(m.text) === k) || extOff(x).has(k)) return; // 本篇已經有，或使用者從這篇移走過
+    dnMarks().push({ id: mid, qid: id, text: t, type: o.type === 'phrase' || o.type === 'word' ? o.type : /\s/.test(t) ? 'phrase' : 'word', ctx: extCtx(x, o.from, t), from: 0, to: 0, src: 'detail', head: String(o.from || ''), note: '', why: String(o.why || ''), created: at, updated: at });
+  }));
+}
+function extCtx(x, from, t) { // 所在句：來源單字的詳解裡，第一個用到這個字的例句；找不到就用字本身
+  const e = from && dnFindExtraAny(x, from), q = t.toLowerCase(); let hit = '';
+  const walk = v => { if (hit || !v || typeof v !== 'object') return; if (typeof v.en === 'string' && /\s/.test(v.en) && v.en.toLowerCase().includes(q) && !/[\u4e00-\u9fff]/.test(v.en)) { hit = v.en.trim(); return; } Object.values(v).forEach(walk); };
+  if (e) walk([e.collocations, e.derived, e.family, e.similar, e.confusable, e.examples]); return hit || t;
+}
+/* 從這篇「移除延伸詳解」移走的字（dnKey）：詳解還留在 daily.json，但不再出現在這篇的綜合測驗（quiz.js qzBuild、wqWords）。
+   來源：S.extOff[文章]（移走時記下）＋新單字的 mv（以前移走的）。又回到這篇（復原、重新加到詳解延伸）就自動恢復 */
+function extOff(x) {
+  const id = idOf(x), s = new Set(Object.keys((S.extOff || {})[id] || {}));
+  if (typeof nwList === 'function') nwList().forEach(n => { if (n && n.mv === id) s.add(dnKey(n.text)); });
+  if (s.size) { (x.vocab || []).forEach(v => s.delete(dnKey(v.word))); dnMarksOf(id).forEach(m => s.delete(dnKey(m.text))); }
+  return s;
 }
 function dyLibSec(x, key) { // key：art 本篇文章（文章裡的字句）／ext 詳解延伸（在詳解頁看到後才入庫的）
   const { art, ext } = dyLibItems(x);
@@ -1985,7 +2014,7 @@ function dayBtnsHtml(x, r) {
 }
 /* 文章頁最下方的「🧰 工具列」：平常收合；內容由 quiz.js wqPatchArt（本篇單字測驗現況）和 dailyai.js daiMount（給 AI 的檔案）放進 #dt-body */
 let DTOPEN = false;
-const dayToolsHtml = () => `<details id="day-tools" ${DTOPEN ? 'open' : ''} ontoggle="DTOPEN=this.open"><summary><b>🧰 工具列</b><span>單字測驗現況・給 AI 的檔案</span><i aria-hidden="true">▾</i></summary><div id="dt-body"></div></details>`;
+const dayToolsHtml = () => `<details id="day-tools" ${DTOPEN ? 'open' : ''} ontoggle="DTOPEN=this.open"><summary><b>🧰 工具列</b><span>單字測驗現況・給 AI 的檔案・請 AI 選延伸單字</span><i aria-hidden="true">▾</i></summary><div id="dt-body"></div></details>`;
 function renderDayPop() {
   const k = dpKind(), x = k && find(cur.w, cur.d); if (!x) { if (cur.view === 'day') DPTOP = { k: '', y: 0 }; return; }
   const pop = document.createElement('div'); pop.id = 'day-pop'; pop.className = 'note-pop';
@@ -2977,6 +3006,7 @@ function trClear(id) {
   S.marks = dnMarks().filter(m => m.qid !== id);
   Object.keys(S.saved || {}).forEach(k => { if (k.split(':')[1] === id) delete S.saved[k]; });
   if (S.sig) delete S.sig[id];
+  Object.keys(S.extGot || {}).forEach(k => { if (k.startsWith('xw-' + id + '-')) delete S.extGot[k]; }); ['extOff', 'extAsk'].forEach(k => { if (S[k]) delete S[k][id]; });
   save(); dnToast('已清除 ' + id + ' 的紀錄'); render();
 }
 

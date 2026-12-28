@@ -3,6 +3,7 @@
    · 程式檔與 daily.json：用 fetch 讀同資料夾的檔案（要用 http 開網頁；用 file:// 開讀不到）
    · 「這一篇的 JSON」（@article）：從 daily.json 只取目前這篇（含 _spec 規格），檔名 w{週}d{天}.json，比整份 daily.json 小很多
    · 「AI prompts 維護更新」分頁：顯示這篇目前的狀態（單字等級還缺多少），並複製「補評 CEFR 等級」的提示詞（notes.js 的 dnLevelPrompt，分批）
+   · 「🔗 請 AI 選延伸單字」分頁：複製文章＋文章單字的詳解重點，AI 只回單字清單（w1d1_ext.json），合併後由 daily.js extPull 放進「🔗 詳解延伸」
    · 「我的需求」有填的話，會一起附上一個「我的需求.txt」
    · 多個檔案：逐一下載（瀏覽器第一次可能問「允許下載多個檔案」，請按允許）；手機可用「分享」一次送出
    依賴全域（daily.js／notes.js）：find／cur／idOf／esc／card／btn／dnInp／dnPri／dnSm／dnToast
@@ -131,7 +132,8 @@ function daiHtml(x) {
   const s = daiSel(), nChk = s.length;
   let h = `<div id="dai-sec" class="${card} p-3 md:p-4 mb-4 border-indigo-200 dark:border-indigo-900"><button onclick="daiToggle()" class="font-bold text-sm cursor-pointer">${DAI.open ? '▾' : '▸'} 🤖 給 AI 的檔案（要改程式時用）</button>`;
   if (DAI.open) {
-    h += `<div class="mt-2 flex flex-wrap gap-2">${[['files', '📁 檔案'], ['maint', '🛠 AI prompts 維護更新']].map(([k, lb]) => `<button onclick="daiTab('${k}')" class="${DAI.tab === k ? btn + ' ' + dnPri + ' !py-1.5 text-xs' : dnSm}">${lb}</button>`).join('')}</div>`;
+    h += `<div class="mt-2 flex flex-wrap gap-2">${[['files', '📁 檔案'], ['ext', '🔗 請 AI 選延伸單字' + (daiExtUpd(x).length ? '（可再選）' : '')], ['maint', '🛠 AI prompts 維護更新']].map(([k, lb]) => `<button onclick="daiTab('${k}')" class="${DAI.tab === k ? btn + ' ' + dnPri + ' !py-1.5 text-xs' : dnSm}">${lb}</button>`).join('')}</div>`;
+    if (DAI.tab === 'ext') return h + daiExtHtml(x) + '</div>';
     if (DAI.tab === 'maint') return h + daiMaintHtml(x) + '</div>';
     h += `<p class="text-xs text-slate-500 mt-2 leading-relaxed">勾選要給 AI 的檔案，按「下載」得到檔案，再到 AI 對話裡上傳（手機可按「分享」直接送出）。要改哪一類，可先點下面的常用組合。</p>
     <div class="mt-3 flex flex-wrap items-center gap-2">${DAI_SETS.map((r, i) => `<button onclick="daiSet(${i})" class="${dnSm}">${esc(r[0])}</button>`).join('')}</div>
@@ -162,6 +164,71 @@ function daiMaintHtml(x) {
       <div class="mt-2 flex flex-wrap items-center gap-2">${done ? '' : Array.from({ length: nb }, (_, i) => `<button onclick="daiLvCopy(${i})" class="${i === 0 ? btn + ' ' + dnPri + ' !py-1.5 text-xs' : dnSm}">${nb > 1 ? `複製第 ${i + 1}／${nb} 批` : '複製提示詞'}</button>`).join('')}</div>
       <p class="text-[0.6875rem] text-slate-400 mt-2 leading-relaxed"><b>流程：</b>① 複製一批提示詞貼給 AI → ② AI 回傳 <code>w${x.week}d${x.day}_extra.json</code>（只含 cefr 與 level_set）→ ③ 放進 json_merge_合併JSON.py 所在資料夾，選「每日文章」合併（確認視窗會列出每個字的等級變動）→ ④ 重新整理網頁。<b>分批時請一批合併完，再貼下一批</b>（每批的檔名相同）。合併後這裡的數字會減少，詳解頁每個字旁邊會出現自己的 CEFR 小標籤。</p>
     </div>`;
+}
+/* ---------- 「🔗 請 AI 選延伸單字」分頁 ----------
+   候選＝文章單字（📄 本篇文章的單字、片語）詳解裡的搭配、衍生、同字族、近義、易混淆；先用程式拿掉已經有的字，AI 就不必讀整份清單。
+   S.extMax＝每篇上限；S.extAsk[文章]＝{ t, w:{ 字: 詳解候選的簡碼 } }：上次複製提示詞時的文章單字，用來提示「單字有更新，可以再選一次」 */
+const EXT_MAX = 15; // 每篇延伸單字的預設上限（畫面上可改）
+const EXT_BLK = [['collocations', '搭配'], ['derived', '衍生'], ['family', '同字族'], ['similar', '近義'], ['confusable', '易混淆']];
+const daiExtMax = () => Number(S.extMax) || EXT_MAX;
+const daiExtRaw = e => EXT_BLK.map(([b, lb]) => [lb, dnArr(e && e[b]).map(o => String((o && (o.w || o.phrase || o.word || o.p)) || '').trim()).filter(t => /[A-Za-z]/.test(t) && !/[\u4e00-\u9fff]/.test(t) && t.length <= 60)]);
+const daiExtSig = e => { let h = 7; for (const c of JSON.stringify(daiExtRaw(e))) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+function daiExtHeads(x) { // 文章單字 → [{ t 字, e 詳解 }]
+  const { art } = dyLibItems(x); return art.word.concat(art.phrase).map(o => { const t = o.k === 'core' ? o.v.word : o.m.text; return { t, e: dnFindExtraAny(x, t) || null }; });
+}
+function daiExtUpd(x) { // 上次請 AI 選之後，新增或詳解有變的文章單字；沒選過回傳空的
+  const a = (S.extAsk || {})[idOf(x)]; if (!a || !a.w) return [];
+  return daiExtHeads(x).filter(h => h.e && a.w[dnKey(h.t)] !== daiExtSig(h.e)).map(h => h.t);
+}
+function daiExtInfo(x) {
+  const heads = daiExtHeads(x), { ext } = dyLibItems(x), now = ext.word.concat(ext.phrase).map(o => o.m), used = new Set(), seen = new Set();
+  dnMarks().forEach(m => used.add(dnKey(m.text))); nwList().forEach(n => used.add(dnKey(n.text))); extOff(x).forEach(k => used.add(k));
+  dnArts().forEach(a => { (a.vocab || []).forEach(v => used.add(dnKey(v.word))); dnExtraOf(a).forEach(e => used.add(dnKey(e.text || e.word))); (a.ext_words || []).forEach(o => used.add(dnKey(o.text))); });
+  heads.forEach(h => dnArr(h.e && h.e.forms).forEach(f => f && f.w && used.add(dnKey(f.w)))); // 變化形不算延伸
+  heads.forEach(h => { h.c = daiExtRaw(h.e).map(([lb, L]) => [lb, L.filter(t => { const k = dnKey(t); if (used.has(k) || seen.has(k) || dnInPassage(x, t) >= 0) return false; seen.add(k); return true; })]).filter(r => r[1].length); });
+  const max = daiExtMax();
+  return { heads, now, max, left: Math.max(0, max - now.length), cand: seen.size, miss: heads.filter(h => !h.e).map(h => h.t), todo: now.filter(m => !dnFindExtraAny(x, m.text)).length };
+}
+function daiExtPrompt(x, I) {
+  const n = I.left, strict = I.cand >= n * 2, id = idOf(x);
+  return ['你是多益（TOEIC）教材編輯。請替下面這篇文章挑「延伸單字」：從文章單字往外延伸、最值得一起學的單字或片語。只要挑字，不要寫詳解。', '',
+    '【規則】',
+    `1. 最多 ${n} 個，寧可少，不要湊數。`,
+    strict ? '2. 只能從下面的「候選」裡選，text 照抄候選的寫法。候選已經排除學過的字。' : '2. 優先從下面的「候選」裡選，text 照抄候選的寫法。候選不夠好時，可以自己補文章單字的常用搭配或衍生字（用原形）。',
+    '3. 優先選：和這篇文章的情境有關、多益常考、工作上用得到的。不選太簡單、太冷僻，或意思幾乎重複的字。',
+    '4. 每個字都要能直接連回一個文章單字，不要再從延伸字往外延伸。盡量分散，同一個文章單字最多選 3 個。',
+    I.now.length ? `5. 這篇已經有的延伸單字，不要重複，也不要選意思太接近的：${I.now.map(m => m.text).join('、')}` : '', '',
+    `【文章】${dnLabel(x)}　${x.tag || ''}`, String(x.passage || '').trim(), '',
+    '【文章單字與候選】',
+    ...I.heads.map(h => `- ${h.t}${h.e && h.e.zh ? `（${h.e.zh}）` : ''}${h.c.map(([lb, L]) => `｜${lb}：${L.join('、')}`).join('')}`), '',
+    '【輸出格式】',
+    `只回一個 JSON 程式碼區塊（檔名 ${id}_ext.json），不要其他說明。week、day、max 照抄：`,
+    `{ "week": ${x.week}, "day": ${x.day}, "max": ${n}, "ext_add": [ { "text": "單字或片語", "type": "word", "from": "從哪個文章單字延伸", "why": "一句理由" } ] }`,
+    '- type：單字寫 word，兩個字以上寫 phrase。', '- from：照抄上面的文章單字。', '- why：一句繁體中文，20 字以內。'
+  ].filter((s, i, a) => s || a[i - 1]).join('\n');
+}
+function daiExtHtml(x) {
+  const I = daiExtInfo(x), asked = (S.extAsk || {})[idOf(x)], upd = daiExtUpd(x), has = I.heads.some(h => h.e), can = I.left > 0 && has;
+  const row = (a, b) => `<div class="flex items-baseline justify-between gap-3 py-1 text-sm"><span class="text-slate-500">${a}</span><b class="shrink-0">${b}</b></div>`;
+  const note = t => `<p class="mt-2 text-sm text-amber-700 dark:text-amber-400 leading-relaxed">${t}</p>`, lst = L => esc(L.slice(0, 6).join('、')) + (L.length > 6 ? ` 等 ${L.length} 個` : '');
+  return `<p class="text-xs text-slate-500 mt-3 leading-relaxed">AI 會看這篇文章和文章單字的詳解，挑出值得一起學的字，只回單字清單。已經學過的字會先排除。</p>
+    <div class="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
+      ${row('這篇的延伸單字', `${I.now.length} / ${I.max} 個`)}
+      ${row('可以挑的候選字', `${I.cand} 個`)}
+      <label class="flex items-center justify-between gap-3 py-1 text-sm"><span class="text-slate-500">每篇上限</span><select onchange="daiExtSetMax(this.value)" class="${dnInp} !w-auto !py-1">${[...new Set([5, 8, 10, 12, 15, 20, 30, I.max])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === I.max ? 'selected' : ''}>${n} 個</option>`).join('')}</select></label>
+    </div>
+    ${I.miss.length ? note(`還有 ${I.miss.length} 個文章單字沒有詳解：${lst(I.miss)}。先補好再選，結果會比較準。`) : ''}
+    ${upd.length ? note(`文章單字有更新：${lst(upd)}。${I.left ? '可以再選一次。' : ''}`) : ''}
+    ${I.left ? '' : note('已經到上限。想換字，先到「🔗 詳解延伸」用「移除延伸詳解」移走幾個，或調高每篇上限。')}
+    ${I.todo ? note(`有 ${I.todo} 個延伸單字還沒有詳解，到「📌 入庫彙整」複製提示詞補上。`) : ''}
+    <div class="mt-3 flex flex-wrap items-center gap-2"><button onclick="daiExtCopy()" ${can ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">🔗 請 AI 選延伸單字${can ? `（最多 ${I.left} 個）` : ''}</button>${I.todo ? `<button onclick="dnNav('marks')" class="${dnSm}">📌 入庫彙整</button>` : ''}${asked ? `<span class="text-xs text-slate-400">上次複製：${new Date(asked.t).toLocaleDateString('zh-TW')}</span>` : ''}</div>
+    <ol class="text-xs text-slate-500 mt-3 leading-relaxed list-decimal pl-5"><li>按上面的按鈕，貼給 AI，再複製 AI 的回覆。</li><li>雙擊 <code>maint_單字維護區.py</code>，按「② 貼上並存檔」，再按「③」合併。</li><li>回來按 Ctrl+F5，新的字會出現在「🔗 詳解延伸」。</li><li>到「📌 入庫彙整」複製提示詞，補這些字的詳解。</li></ol>`;
+}
+function daiExtSetMax(v) { S.extMax = Number(v) || EXT_MAX; save(); daiRepaint(); }
+function daiExtCopy() {
+  const x = find(cur.w, cur.d); if (!x) return; const I = daiExtInfo(x); if (!I.left) return;
+  auCopy(daiExtPrompt(x, I)); const w = {}; I.heads.forEach(h => { if (h.e) w[dnKey(h.t)] = daiExtSig(h.e); });
+  (S.extAsk = S.extAsk || {})[idOf(x)] = { t: Date.now(), w }; save(); daiRepaint(); dnToast(`已複製，請 AI 最多選 ${I.left} 個延伸單字`);
 }
 function daiTab(k) { DAI.tab = k; daiRepaint(); }
 function daiLvCopy(i) {

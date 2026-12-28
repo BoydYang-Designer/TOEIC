@@ -1,0 +1,81 @@
+{
+  "a": "w1d1",
+  "quiz_items": [
+    {
+      "id": "w1d1-orbit-n-5",
+      "a": "w1d1",
+      "w": "orbit",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Most of the data in this space report is ______ in nature, such as speed and position.",
+      "opts": [
+        "orbit",
+        "orbiter",
+        "orbits",
+        "orbital"
+      ],
+      "ans": 3,
+      "why": "is ______ in nature 要填形容詞，orbital 意思是「軌道的」。orbit、orbiter、orbits 是名詞或動詞形式，不能用在這個句型。",
+      "cov": [
+        "der:orbital"
+      ]
+    },
+    {
+      "id": "w1d1-orbit-p-2",
+      "a": "w1d1",
+      "w": "orbit",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The spacecraft will ______ orbit around Mars early next week.",
+      "opts": [
+        "open",
+        "enter",
+        "arrive",
+        "sign"
+      ],
+      "ans": 1,
+      "why": "「進入軌道」是 enter orbit。arrive 是不及物動詞，不能直接接 orbit；open、sign 不能和 orbit 搭成這個意思。",
+      "cov": [
+        "col:enter orbit"
+      ]
+    },
+    {
+      "id": "w1d1-orbit-p-3",
+      "a": "w1d1",
+      "w": "orbit",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Hundreds of weather satellites now ______ the Earth.",
+      "opts": [
+        "orbit to",
+        "orbit",
+        "orbits to",
+        "orbiting to"
+      ],
+      "ans": 1,
+      "why": "orbit 當動詞是及物動詞，後面直接接受詞 the Earth，主詞 satellites 是複數，所以用原形 orbit。後面不加 to，orbits 也不符合複數主詞。",
+      "cov": [
+        "col:orbit the earth"
+      ]
+    },
+    {
+      "id": "w1d1-orbit-p-6",
+      "a": "w1d1",
+      "w": "orbit",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Many young investors are in that famous CEO's ______ and follow her advice.",
+      "opts": [
+        "audit",
+        "rate",
+        "habit",
+        "orbit"
+      ],
+      "ans": 3,
+      "why": "in someone's orbit 是比喻用法，指在某人的影響圈內，經常圍繞在有影響力的人身邊。audit、rate、habit 放在 in someone's ... 這個位置都不能表示這個意思。",
+      "cov": [
+        "col:in someone s orbit"
+      ]
+    }
+  ]
+}

@@ -887,7 +887,14 @@ function qzBorrowed(x) {
   });
   return out;
 }
-function qzBuild(x) { // 本篇原有的題目不變；另外補上「詳解在別處」的本篇字的題目
+function qzCut(x) { // 使用者從這篇「移除延伸詳解」移走的字 → { x: 拿掉那些詳解的文章, w: 不再出題的字鍵 }；沒有就回傳 null
+  const off = typeof extOff === 'function' && x && !isLib(x) ? extOff(x) : null; if (!off || !off.size) return null;
+  const out = [], keep = []; qzExtras(x).forEach(e => (e && off.has(dnKey(e.text || e.word)) ? out : keep).push(e)); if (!out.length) return null;
+  const k = e => qzKey((e && (e.lemma || e.text)) || ''), has = new Set(keep.map(k).concat((x.vocab || []).map(v => qzKey(v.word))));
+  return { x: Object.assign({}, x, { extra_vocab: keep }), w: new Set(out.map(k).filter(q => !has.has(q))) };
+}
+function qzBuild(x, all) { // 本篇原有的題目不變；另外補上「詳解在別處」的本篇字的題目。all＝連移走的字也要（詳解頁的單字小測驗用）
+  const cut = all ? null : qzCut(x); if (cut) return qzBuild(cut.x, true).filter(q => !cut.w.has(q.w));
   /* 來源是 TSL 字庫：成績記在本篇（鍵沿用本篇 id，和以前一樣，舊紀錄不動）。
      來源是別週的文章：只借「詳解題」（不出原文題，因為原文句子屬於那一篇），鍵改用來源那篇的 id →
      和在那一篇考同一題寫同一筆紀錄，成績共用（q.srcA 讓題目標「來自 w?d?」）。整回成績、「✓ 已通過」仍只記在本篇。 */
@@ -1123,7 +1130,7 @@ function qzCatClose() {
   qzCatGoHome(); QZ.demo = false; QZ.cat = null; QZ.catHome = null; QZ.st = 'setup'; QZ.pool = null;
   render(); qzTop();
 }
-function qzCatPoolOf(x) { const c = QZ.catPool; if (c && c.a === idOf(x) && c.n === QZ_ITEMS.length) return c.q; const q = qzBuild(x); QZ.catPool = { a: idOf(x), n: QZ_ITEMS.length, q }; return q; }
+function qzCatPoolOf(x) { const c = QZ.catPool, n = QZ_ITEMS.length + ':' + (typeof extOff === 'function' ? [...extOff(x)].join() : ''); if (c && c.a === idOf(x) && c.n === n) return c.q; const q = qzBuild(x); QZ.catPool = { a: idOf(x), n, q }; return q; }
 function qzCatRender() {
   const x = QZ.x; if (!x) { qzMain().innerHTML = '<p class="text-sm text-slate-500">找不到這一篇。</p>'; return; }
   qzReload(); const rm = qzRecMap(), N = QZ_CATP.n, rec = !!QZ_CATP.rec;
@@ -1964,7 +1971,7 @@ function wqGroups(x) { // 這一篇的題池依字分組（有快取；詳解資
   const aid = idOf(x), sig = aid + '|' + (typeof QZ_ITEMS !== 'undefined' ? QZ_ITEMS.length : 0) + '|' + (window.dpSig ? window.dpSig() : '') + '|' + qzExtras(x).length + '|' + (x.vocab || []).length + '|' + qzBorrowed(x).map(o => qzKey(o.e.text) + '@' + idOf(o.src)).join(',');
   const c = WQ.cache.get(aid); if (c && c.sig === sig) return c.g;
   const g = new Map();
-  try { qzBuild(x).forEach(q => { if (!q.w) return; if (!g.has(q.w)) g.set(q.w, []); g.get(q.w).push(q); }); } catch (e) { console.error('wordquiz', e); }
+  try { qzBuild(x, true).forEach(q => { if (!q.w) return; if (!g.has(q.w)) g.set(q.w, []); g.get(q.w).push(q); }); } catch (e) { console.error('wordquiz', e); }
   WQ.cache.set(aid, { sig, g }); return g;
 }
 const wqUsable = q => !(qzIsSpeak(q) && qzNoMic()) && !(QZ.nosnd && (qzIsSpeak(q) || q.lis || q.sec === 'listen')); // 沒麥克風／勾了不出口說題 → 不算進這個字的題數
@@ -1973,7 +1980,8 @@ function wqWords(x) { // 本篇的字／片語（順序：核心單字，再接 
   const V = x.vocab || [], vk = new Set(V.map(v => qzKey(v.word))), out = [], seen = new Set();
   const add = (key, text, det) => { if (!key || seen.has(key)) return; seen.add(key); out.push({ key, text, det }); };
   V.forEach((v, i) => { const k = qzKey(v.word), ex = qzExtras(x).find(e => e && e.type !== 'sentence' && qzKey(e.text) === k) || (typeof dnFindExtraAny === 'function' ? [dnFindExtraAny(x, v.word)].find(e => e && e.type !== 'sentence') : null); add(qzKey(ex ? (ex.lemma || ex.text) : v.word), v.word, { kind: 'vocab', i }); });
-  qzExtras(x).forEach(e => { if (!e || e.type === 'sentence' || !e.text || vk.has(qzKey(e.text))) return; add(qzKey(e.lemma || e.text), e.text, { kind: 'extra', text: e.text }); });
+  const cut = qzCut(x); // 移走的延伸單字不列
+  qzExtras(cut ? cut.x : x).forEach(e => { if (!e || e.type === 'sentence' || !e.text || vk.has(qzKey(e.text))) return; add(qzKey(e.lemma || e.text), e.text, { kind: 'extra', text: e.text }); });
   if (typeof dnMarksOf === 'function' && typeof dnExtraSrc === 'function') dnMarksOf(idOf(x)).forEach(m => { // 本篇入庫、但詳解寫在別篇的字（例如 W1D1 的 revised → W2D4）
     if (m.type === 'sentence') return;
     const s = dnExtraSrc(x, m.text), e = s && dnFindExtra(s, m.text);
@@ -2036,7 +2044,7 @@ function wqPick(x, wk, weak) { // 重新建題（題目物件每回都用新的�
   qzReload(); const rm = qzRecMap();
   const all = wk === '*', P = all ? wqArtPlan(x) : wqWordPool(x, wk), ks = all ? P.keys : null; // 先決定這一回用哪個來源／哪些字，再從新建的題池裡取
   if (all ? !P.words.length : P.short) return [];
-  let pool = qzBuild(x).filter(q => (all ? ks.has(q.w) : q.w === wk) && wqUsable(q) && wqOrgIn(q, P.mode)); if (weak) pool = pool.filter(q => qzBucketOf(rm, q) !== 'right'); if (WQ.only === 'sv') pool = pool.filter(qzIsSpeak); if (WQ.kind) pool = pool.filter(q => q.kind === WQ.kind); if (!pool.length) return [];
+  let pool = qzBuild(x, true).filter(q => (all ? ks.has(q.w) : q.w === wk) && wqUsable(q) && wqOrgIn(q, P.mode)); if (weak) pool = pool.filter(q => qzBucketOf(rm, q) !== 'right'); if (WQ.only === 'sv') pool = pool.filter(qzIsSpeak); if (WQ.kind) pool = pool.filter(q => q.kind === WQ.kind); if (!pool.length) return [];
   if (all) return qzSelect(pool, { vocab: 1, listen: 1, sent: 1 }, Math.min(WQ.na, pool.length)); // 本篇全部單字：沿用綜合測驗的選題（每字 1–3 題、相鄰不同字）
   const ctx = { wc: {}, base: new Set(), taken: new Set(), capOf: () => Infinity };
   const k = Math.min(WQ.kind ? QZ_CATP.n : WQ.n, pool.length); let got = qzSecPick(pool, k, ctx, rm);
