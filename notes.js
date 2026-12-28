@@ -1008,7 +1008,7 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
     const isS = D && D.e && D.e.type === 'sentence' && dnNorm(fb) === dnNorm(D.e.text); // 整句詳解：句子本身放 vocab/，不是單字庫
     const shared = !!f.wf && !isS, dir = inW ? 'audio/daily/words/' : 'audio/daily/vocab/';
     const name = inW ? f.wf : !inV && !shared && D && D.e && DN_SENT_SUF.test(suf) ? dnFutureName(D.e, suf, fb) : f.nf; // 還沒錄的句子：顯示之後會用的新檔名
-    out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: (c => c ? `🔊 播文章 ${c.id} 第 ${c.i + 1} 句；這個檔是備用` : inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3')(dnClip(fb, suf)), has: !!(inW || inV) });
+    out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: (c => c ? `🔊 播文章 ${c.id} 第 ${c.i + 1} 句${inV ? '；這個檔是備用' : '（沒有自錄 mp3，不用補錄）'}` : inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3')(dnClip(fb, suf)), has: !!(inW || inV) });
   });
   const seen = new Set(); return out.filter(r => { const k = r.dir + r.name + '|' + r.suf + '|' + r.text; if (seen.has(k)) return false; seen.add(k); return true; });
 }

@@ -1,6 +1,6 @@
 /* clip.js — 單字的「文章那一句」：句子和文章裡的某一句完全相同時，直接播文章 mp3 的那一段（daily.html、practice.html 共用）
    資料：audio/daily/clips.json → { v, items: { 句子識別碼（dnSentId）: [文章id, timing 第幾段, start, end, 播放起點, 播放終點] } }
-   只收對時正常、前後有停頓的句子；不在清單裡的照舊播 audio/daily/vocab/ 的句子 mp3。
+   收全部文章裡對時正常、前後有停頓的句子（不管有沒有自錄 mp3）；不在清單裡的照舊播 audio/daily/vocab/ 的句子 mp3，也沒有就用機器發音。
    播放前會核對文章目前的文字和對時：文稿改過或重新對時過就不用這份資料，自動改播句子 mp3。
    播單句不經過文章播放器，所以不會算進「整篇聽過幾次」。
    緊急關閉：把 CLIP_ON 改成 false，全部恢復播原本的句子 mp3。
