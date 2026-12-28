@@ -287,7 +287,7 @@ const spArr = f => e => { const a = e[f]; return Array.isArray(a) ? (a.length ? 
 const spStr = f => e => String(e[f] || '').trim() ? 1 : 0;
 const SP_BLK = [
   { k: 'en', t: ['word', 'phrase'], lab: '英文解說 en', has: spStr('en'), ins: 'en（英文解說）：用同程度的簡單英文一句話解釋' },
-  { k: 'grammar_note', t: ['word', 'phrase'], lab: '文法說明 grammar_note', has: spStr('grammar_note'), ins: 'grammar_note（文法說明）：我明確想要這個區塊，請寫出這個字最實用、最容易用錯的文法點（一到兩句繁體中文，具體、可直接套用，例如詞性與用法、可數或不可數、後面接的介系詞或句型）；只有真的完全沒有可說的，才不寫並在 nw_done 填 covered' },
+  { k: 'grammar_note', t: ['word', 'phrase'], lab: '文法說明 grammar_note', has: spStr('grammar_note'), ins: 'grammar_note（文法說明）：我明確想要這個區塊，請寫出這個字最實用、最容易用錯的文法點（一到兩句繁體中文，具體、可直接套用，例如詞性與用法、可數或不可數、後面接的介系詞或句型；網頁會和 note 合併顯示成同一塊「重點說明」，note 已經寫的不要重複）；只有真的完全沒有可說的，才不寫並在 nw_done 填 covered' },
   { k: 'pattern', t: ['phrase', 'sentence'], lab: '句型模板 pattern', has: spStr('pattern'), ins: 'pattern（句型模板）：抽成可重複使用的模板，可替換的部分用 V、N、時間、人物 等標示' },
   { k: 'pos_uses', t: ['word'], lab: '多詞性 pos_uses', has: spArr('pos_uses'), ins: 'pos_uses（多詞性）：每個常見詞性一筆，含 pos、ipa、zh、example；只有單一詞性就輸出 []' },
   { k: 'senses', t: ['word'], lab: '多義 senses', has: spArr('senses'), ins: 'senses（多義）：同詞性內不同意思，每筆含 pos、ipa（該詞性的美式音標）、zh、en、example；只有單一意思就輸出 []' },

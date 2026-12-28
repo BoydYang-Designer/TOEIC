@@ -2658,7 +2658,7 @@ function render() {
   if (render.k !== undefined && render.k !== key) { spStop(); skStopAll(); if (typeof qzStopAudio === 'function') qzStopAudio(); } // 切換頁面即停止語音／錄音
   render.k = key;
   render.wd = { w: cur.w, d: cur.d }; // 這次畫面顯示的是哪一篇（供 dnNav 記錄返回位置）
-  if (!['day', 'mitem', 'speak', 'detail', 'topics'].includes(cur.view)) TBACK = null;
+  if (['launch', 'home', 'maint', 'pmaint'].includes(cur.view)) TBACK = null; // 只有回到總表那一層才清掉；測驗、詳解、單字總覽…離開後文章頁仍記得從哪裡來
   Sp.hlIdx = -2;
   document.documentElement.classList.toggle('dark', S.dark);
   document.body.dataset.view = cur.view; // 供 CSS 依頁面調整（例如詳解頁的 🔊／🎙 加大）
@@ -2718,7 +2718,9 @@ function weekNeighbor(x, step) {
 const dnvBtn = (cls, lb, n, fn) => n ? `<button onclick="${fn}(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${cls}">${lb}</button>` : `<button disabled class="${cls}">${lb}</button>`;
 const weekBtnHtml = (x, step, fn) => dnvBtn('dnv-2 dnv-w', (step < 0 ? '↑&nbsp;<span class="dx">上一</span>' : '↓&nbsp;<span class="dx">下一</span>') + (d8n(x) ? '專案' : '週'), weekNeighbor(x, step), fn);
 const navBtnHtml = (x, step, fn) => dnvBtn('dnv-1', step < 0 ? '← 上一篇' : '下一篇 →', neighborOf(x, step), fn);
-const backBtnHtml = () => tFrom() ? `<button onclick="goBack()" class="dnv-2 dnv-b">←&nbsp;<span class="dx">${tLabel().slice(0, -2)}</span>${tLabel().slice(-2)}</button>` : '';
+/* 「← 回文章總表」一定會出現：有來源紀錄就回原處；沒有（例如從「繼續上次」、別頁連結進來）就回文章總表，單篇維護頁回維護總覽 */
+const backBtnHtml = () => { const lb = TBACK && TBACK.w == cur.w && TBACK.d == cur.d ? tLabel() : inMaint() ? '回維護總覽' : '回文章總表'; return `<button onclick="backToList()" class="dnv-2 dnv-b">←&nbsp;<span class="dx">${lb.slice(0, -2)}</span>${lb.slice(-2)}</button>`; };
+function backToList() { if (!tFrom() && (cur.view === 'day' || cur.view === 'mitem')) { VBACK = null; TBACK = { w: cur.w, d: cur.d, y: 0, v: inMaint() ? 'maint' : 'home' }; } goBack(); }
 function nextBtnHtml(x, maint, noBack) { // 回總表 上一週 上一篇 下一篇 下一週；maint＝單篇維護頁（切換後仍留在維護頁）；noBack＝頁尾那一組，不放「回…」
   const fn = maint ? 'openItemNext' : 'goNext', bk = noBack ? '' : backBtnHtml();
   return `<nav class="dnv${bk ? ' dnv-5' : ''}" aria-label="文章切換">${bk}${weekBtnHtml(x, -1, fn)}${navBtnHtml(x, -1, fn)}${navBtnHtml(x, 1, fn)}${weekBtnHtml(x, 1, fn)}</nav>`;
