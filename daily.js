@@ -121,7 +121,7 @@ function spRun(from, end) { // end＝只念到這個字元位置就暫停（單�
     setVoice(u); u.rate = Sp.rate;
     UX.fin = ''; Sp.endIdx = null; Sp.offset = from; Sp.pos = from; Sp.gotB = false; Sp.t0 = Date.now(); Sp.st = 'playing';
     u.onboundary = e => { if (tok === Sp.tok) { Sp.gotB = true; Sp.pos = from + e.charIndex; } };
-    u.onend = () => { if (tok === Sp.tok) { if (end) { Sp.st = 'paused'; Sp.pos = end; spMarkEnd(end, true); } else { Sp.st = 'idle'; Sp.pos = 0; spUI(); uxFin(Sp.id); return; } spUI(); } };
+    u.onend = () => { if (tok === Sp.tok) { if (end) { Sp.st = 'paused'; Sp.pos = end; spMarkEnd(end, true); } else { if (!from && !spQuiet) lisAdd(Sp.id); Sp.st = 'idle'; Sp.pos = 0; spUI(); uxFin(Sp.id); return; } spUI(); } };
     u.onerror = e => { if (tok === Sp.tok && e.error !== 'canceled' && e.error !== 'interrupted') { Sp.st = 'idle'; spUI(); } };
     speechSynthesis.speak(u);
   } catch(e) { alert('您的瀏覽器不支援即時語音朗讀'); Sp.st = 'idle'; }
@@ -135,8 +135,9 @@ function spAudioFail(au) { // 找不到／無法播放 mp3 → 自動改用瀏�
 }
 function spWire(au, x) { // 播放器的事件（第一次播放、連續聽換下一篇共用）
   const id = idOf(x); Sp.au = au; UX.fin = '';
-  au.ontimeupdate = () => { if (Sp.au === au) { spHl(id, au.currentTime); uxPlaySave(2000); if (uxTail(au, x)) { au.pause(); au.onended(); } } };
-  au.onended = () => { if (Sp.au !== au) return; const q = spQuiet; if (!q) uxPlayDel(id); if (uxEnded(au)) return; Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); if (!q) uxFin(id); };
+  au.ontimeupdate = () => { if (Sp.au === au) { lisTick(au, x); spHl(id, au.currentTime); uxPlaySave(2000); if (uxTail(au, x)) { au.pause(); au.onended(); } } };
+  au.onseeking = () => { if (Sp.au === au) LIS.at = null; }; // 跳到別處：中間跳過的不算聽過
+  au.onended = () => { if (Sp.au !== au) return; lisTick(au, x); lisSave(); const q = spQuiet; if (!q) uxPlayDel(id); if (uxEnded(au)) return; Sp.au = null; Sp.mode = ''; Sp.st = 'idle'; Sp.id = null; spClearHl(); spUI(); if (!q) uxFin(id); };
   au.onerror = () => spAudioFail(au);
   au.onplaying = () => { if (Sp.au === au && Sp.st === 'loading') { Sp.st = 'playing'; spUI(); } };
   au.onpause = () => { if (Sp.au === au && Sp.st === 'playing' && !au.ended) { Sp.st = 'paused'; uxPlaySave(); spUI(); } }; // 被系統暫停（來電、拔耳機）：按鈕跟著變
@@ -618,6 +619,8 @@ function topicSections() { // 題材模式：每個 D 的小主題清單（✔ �
       不用「全部題目」當分母：一篇的題庫中位數約 500 題、W1D1 超過 9,000 題，永遠不會滿。PG_QN 與詳解頁「✓ 已掌握」的 8 題相同
       要算的字＝文章頁「📄 本篇文章」＋「🔗 詳解延伸」的單字、片語；移除的延伸詳解就不算
    🔤 單字語音：核心單字＋詳解延伸（單字、片語）的「詳解語音總分」（pron.js 的 prDetailPct，和單字卡右上角的數字相同）達門檻的字數／總字數
+   🎧 和 🔤 各分左右兩段：左＝聽力、右＝口說（上面說的是口說）。聽力只影響進度條，不影響「已完成」的判斷：
+      🎧 左＝整篇聽過的次數 ÷ LIS_FULL（ux.js 第 10 段）；🔤 左＝每個字按 🔊 聽的次數 ÷ PR_PL_FULL（pron.js，都是 3 次滿）的平均
    三項都達標＝已完成；都沒有紀錄＝未開始；其他＝學習中。要調整標準改 PG_QUIZ、PG_WORD、PG_WORDS 就好 */
 const PG_QUIZ = 80;   // 綜合測驗掌握度達標（%）
 const PG_QN = 8;      // 每個字至少要答對幾題不同的題目才算滿
@@ -654,7 +657,7 @@ function pgCountRun() {
   const n = new Map(); try { qzBuild(x).forEach(q => { if (q.w) n.set(q.w, (n.get(q.w) || 0) + 1); }); } catch (e) {}
   PG_CNT.set(idOf(x), { sig: pgCntSig(x), n }); pgStore(x, n);
   if (PG_TODO.size) { PG_TM = setTimeout(pgCountRun, 30); return; }
-  if (cur.view === 'home' && VOLADD === null) { PG_REC = null; const y = window.scrollY, t = main.querySelector('.overflow-x-auto'), l = t ? t.scrollLeft : 0; renderMatrix(); const t2 = main.querySelector('.overflow-x-auto'); if (t2) t2.scrollLeft = l; window.scrollTo({ top: y }); }
+  if (cur.view === 'home' && VOLADD === null) { PG_REC = null; const y = window.scrollY, t = main.querySelector('.overflow-x-auto'), l = t ? t.scrollLeft : 0; renderMatrix(); const t2 = main.querySelector('.overflow-x-auto'); if (t2) t2.scrollLeft = l; window.scrollTo({ top: y }); pctSweep(); }
 }
 function pgRecs() { // 文章id|字 → { ok 最近答對的題數, n 考過的題數 }；畫一次總表只整理一次
   if (PG_REC) return PG_REC;
@@ -679,26 +682,61 @@ function pgQuiz(x) {
 function pgOf(x) {
   const id = idOf(x), r = (S.spk || {})[id] || {}, wk = r.wk || {}, sc = r.s || {};
   const sn = skList(x).length, sok = scOn(x) ? scOkN(x) : Math.min(sn, Object.keys(sc).filter(k => sc[k] >= SK_PASS && !wk[k]).length);
-  const voice = { n: sn, ok: sok, whole: r.w || 0, done: skDone(x), on: (r.w || 0) > 0 || Object.keys(sc).some(k => sc[k] > 0) || Object.values((r.c || {}).s || {}).some(v => v > 0) };
+  const avg = sn ? Math.round(skList(x).reduce((t, q, i) => t + (skGet(id, q, i, 's') || 0), 0) / sn) : 0; // 每句平分 100 分、照得分比例累加，沒練的句子算 0
+  const voice = { n: sn, ok: sok, avg, whole: r.w || 0, done: skDone(x), on: (r.w || 0) > 0 || Object.keys(sc).some(k => sc[k] > 0) || Object.values((r.c || {}).s || {}).some(v => v > 0) };
   const quiz = pgQuiz(x);
-  const ws = pgWords(x).map(o => ({ own: prBest(o.k), pct: o.keys.length ? Math.round(o.keys.reduce((t, k) => t + prBest(k), 0) / o.keys.length) : 0 })); // 與 prDetailPct 同一套算法
+  const ws = pgWords(x).map(o => ({ own: prBest(o.k), pl: Math.min(1, prPlays(o.k) / PR_PL_FULL), pct: o.keys.length ? Math.round(o.keys.reduce((t, k) => t + prBest(k), 0) / o.keys.length) : 0 })); // 與 prDetailPct 同一套算法
   const wok = ws.filter(o => o.pct >= PG_WORD).length;
   const word = { n: ws.length, ok: wok, avg: ws.length ? Math.round(ws.reduce((t, o) => t + o.pct, 0) / ws.length) : 0, done: ws.length > 0 && wok >= Math.ceil(ws.length * PG_WORDS), on: ws.some(o => o.own > 0 || o.pct >= PG_WORD) }; // 練過單字本身才算開始（例句、搭配詞會和別篇共用紀錄，只有那些不算）
-  /* bar＝進度條長度 0–100：滿格就是達標（不是滿分） */
+  /* bar＝進度條長度 0–100：滿格就是達標（不是滿分）；🎧🔤 的口說是照實際分數 */
   const bar = (g, v) => { g.bar = g.done ? 100 : g.on ? Math.max(8, Math.min(95, Math.round(v * 100))) : 0; };
-  bar(voice, Math.max(sn ? sok / sn : 0, voice.whole / 100));
+  voice.bar = voice.on ? Math.max(4, Math.min(100, Math.max(avg, voice.whole))) : 0; // 🎧 口說：長度＝實際分數（句子平均、整篇錄音最佳，取高的），達標只變綠、不會拉成滿格
   bar(quiz, quiz.pct / PG_QUIZ);
-  bar(word, ws.length ? ws.reduce((t, o) => t + Math.min(1, o.pct / PG_WORD), 0) / ws.length : 0);
-  return { voice, quiz, word, st: voice.done && quiz.done && word.done ? 'done' : voice.on || quiz.on || word.on ? 'doing' : 'new' };
+  word.bar = word.on ? Math.max(4, Math.min(100, word.avg)) : 0; // 🔤 口說：長度＝所有字的平均分數，達標只變綠、不會拉成滿格
+  const ln = lisN(id), wl = ws.filter(o => o.pl >= 1).length;
+  voice.lis = { n: ln, on: ln > 0, done: ln >= LIS_FULL }; bar(voice.lis, ln / LIS_FULL);
+  word.lis = { ok: wl, on: ws.some(o => o.pl > 0), done: ws.length > 0 && wl === ws.length }; bar(word.lis, ws.length ? ws.reduce((t, o) => t + o.pl, 0) / ws.length : 0);
+  const g = { voice, quiz, word, st: voice.done && quiz.done && word.done ? 'done' : voice.on || quiz.on || word.on || voice.lis.on || word.lis.on ? 'doing' : 'new' };
+  pctKeep(id, g); return g;
+}
+/* ===== 綜合完成度（書本、主題標題列、D1–D7 的黃色進度）=====
+   一篇＝5 條進度條的平均（已完成的文章算 100，還沒完成最多 99）；主題、本、D＝裡面所有文章的平均，全部完成才是 100。
+   全部文章重算要幾百毫秒，所以先用上次算好的（localStorage dayPctV1，只存在這台、不同步），回到總表時在空閒時間分批重算，再直接更新畫面上的數字 */
+let PCT = {}; try { PCT = JSON.parse(localStorage.getItem('dayPctV1') || '{}') || {}; } catch (e) {}
+let PCT_TM = 0, PCT_Q = [];
+function pctKeep(id, g) { PCT[id] = g.st === 'done' ? 100 : Math.min(99, Math.round((g.voice.lis.bar + g.voice.bar + g.word.lis.bar + g.word.bar + g.quiz.bar) / 5)); }
+function pctAvg(xs) { // → 0–100；還沒算過回傳 null
+  const v = xs.map(x => PCT[idOf(x)]).filter(n => n >= 0); if (!v.length) return null;
+  const a = v.reduce((t, n) => t + n, 0) / v.length; return a > 0 && a < 1 ? 1 : v.some(n => n < 100) ? Math.min(99, Math.round(a)) : 100;
+}
+const pctXs = k => { const t = k.slice(0, 2), q = k.slice(2); return DATA.filter(x => t === 'd:' ? x.day === +q : t === 'p:' ? x.day > CORE_DAYS && x.week === +q : q === 'daily' ? x.day <= CORE_DAYS : x.day > CORE_DAYS && volOf(x) === q); }; // d:星期幾｜p:專案週次｜v:哪一本
+const pctAt = (k, n) => `data-pct="${k}" style="--p:${n || 0}%"`;
+const pctTx = n => n === null ? '' : n + '%';
+const pctOkN = xs => xs.filter(x => PCT[idOf(x)] === 100).length;
+function pctPaint() { // 只改數字和進度長度，不重畫總表
+  main.querySelectorAll('[data-pct]').forEach(e => {
+    const xs = pctXs(e.dataset.pct), n = pctAvg(xs), t = e.querySelector('.pct-t'), c = e.querySelector('.pct-n');
+    e.style.setProperty('--p', (n || 0) + '%'); if (t) t.textContent = pctTx(n); if (c) c.textContent = `完成 ${pctOkN(xs)}/${xs.length}`;
+  });
+}
+function pctSweep() { clearTimeout(PCT_TM); PCT_Q = DATA.slice(); PCT_TM = setTimeout(pctStep, 200); }
+function pctStep() { // 每次最多算 25 毫秒，不卡住畫面；離開總表就停
+  if (cur.view !== 'home') { PCT_Q = []; return; }
+  const t0 = performance.now(); while (PCT_Q.length && performance.now() - t0 < 25) { try { pgOf(PCT_Q.shift()); } catch (e) {} }
+  if (PCT_Q.length) { PCT_TM = setTimeout(pctStep, 15); return; }
+  const ids = new Set(DATA.map(idOf)); Object.keys(PCT).forEach(k => { if (!ids.has(k)) delete PCT[k]; });
+  try { localStorage.setItem('dayPctV1', JSON.stringify(PCT)); } catch (e) {} pctPaint();
 }
 const PG_ST = { done: ['已完成', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'], doing: ['學習中', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'], new: ['未開始', 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'] };
-function pgLines(g) { // 格子裡的三條進度條：灰＝還沒開始、黃＝進行中、綠（滿格）＝達標
-  return [['🎧', g.voice], ['🔤', g.word], ['📝', g.quiz]].map(([ic, o]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span><span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span></span>`).join('');
+function pgLines(g) { // 格子裡的三條進度條（🎧🔤 分左右：左＝聽力、右＝口說）：灰＝還沒開始、黃＝進行中、綠＝達標
+  const seg = o => `<span class="flex-1 rounded-full overflow-hidden" style="height:6px;background:rgba(148,163,184,.35)"><span class="block rounded-full" style="height:6px;width:${o.bar}%;background:${o.done ? '#10b981' : '#f59e0b'}"></span></span>`;
+  return [['🎧', g.voice.lis, g.voice], ['🔤', g.word.lis, g.word], ['📝', g.quiz]].map(([ic, ...os]) => `<span class="flex items-center gap-1 text-[0.6875rem] leading-4 px-0.5"><span class="shrink-0">${ic}</span>${os.map(seg).join('')}</span>`).join('');
 }
 function pgTip(g) { // 滑鼠停留時的說明
   const v = g.voice, q = g.quiz, w = g.word;
-  return `\n【${PG_ST[g.st][0]}】\n🎧 文章語音：句子達標 ${v.ok}/${v.n}${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n🔤 單字語音：${w.ok}/${w.n} 個達標，平均 ${w.avg}%\n📝 綜合測驗掌握度 ${q.pct}%：考過 ${q.tried} 題、最近答對 ${q.ok} 題，${q.full}/${q.words} 個字已掌握`;
+  return `\n【${PG_ST[g.st][0]}】\n🎧 文章聽力：整篇聽過 ${v.lis.n} 次（${LIS_FULL} 次滿格）\n🎧 文章口說：句子平均 ${v.avg} 分（沒練的算 0），達標 ${v.ok}/${v.n} 句${v.whole ? `，整篇最佳 ${v.whole}%` : ''}\n🔤 單字聽力：${w.lis.ok}/${w.n} 個聽滿 ${PR_PL_FULL} 次\n🔤 單字口說：${w.ok}/${w.n} 個達標，平均 ${w.avg}%\n📝 綜合測驗掌握度 ${q.pct}%：考過 ${q.tried} 題、最近答對 ${q.ok} 題，${q.full}/${q.words} 個字已掌握`;
 }
+const pgLeg = () => `🎧 文章語音：左＝聽力（整篇聽 ${LIS_FULL} 次滿格）、右＝口說（每句得分的平均，沒練的算 0）<br>🔤 單字語音（核心單字＋詳解延伸）：左＝聽力（每個字聽 ${PR_PL_FULL} 次滿格）、右＝口說（每個字得分的平均，沒練的算 0）<br>📝 綜合測驗掌握度`;
 
 const MX = {
   progress: {
@@ -717,7 +755,7 @@ const MX = {
       <span class="block font-semibold">${wdLab(last)} ${thName(last)}</span>
       <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
     },
-    legend: () => '🎧 文章語音<br>🔤 單字語音（核心單字＋詳解延伸）<br>📝 綜合測驗掌握度'
+    legend: pgLeg
   },
   media: {
     label: '🎧 音檔', weeks: () => mxWeeks() + 1, // 多一列給「＋ 新增」
@@ -774,7 +812,7 @@ let VOLID = 'daily', VOLADD = null; // VOLADD＝新增中的名稱（null＝沒�
 try { VOLID = sessionStorage.getItem('dailyBook') || 'daily'; } catch (e) {}
 const volList = () => VOL_BASE.concat(projVols()).sort((a, b) => (a.name === '未歸檔') - (b.name === '未歸檔')); // 「未歸檔」永遠排最後
 const volNow = () => mxMode() === 'topics' ? VOL_BASE[0] : volList().find(b => b.id === VOLID) || VOL_BASE[0]; // 題材只有 Toeic Daily
-function volSet(id) { VOLID = id; VOLADD = null; try { sessionStorage.setItem('dailyBook', id); } catch (e) {} cur.view = inMaint() ? 'maint' : 'home'; delete cur.nv; render(); }
+function volSet(id) { if (id !== VOLID) projShut(); VOLID = id; VOLADD = null; try { sessionStorage.setItem('dailyBook', id); } catch (e) {} cur.view = inMaint() ? 'maint' : 'home'; delete cur.nv; render(); }
 function volAdd() { VOLADD = ''; renderMatrix(); document.getElementById('vol-name').focus(); }
 function volCancel() { VOLADD = null; renderMatrix(); }
 function volSave() {
@@ -788,30 +826,34 @@ function volSave() {
 function volKey(e) { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter') volSave(); else if (e.key === 'Escape') volCancel(); } // 中文選字時的 Enter 不算送出
 function volBar() {
   const now = volNow().id, off = 'bg-slate-100 dark:bg-slate-800';
-  return `<div class="flex flex-wrap gap-2 mb-3 vol-bar relative">${volList().map(b => `<button onclick="volSet('${b.id}')" ${b.id === now ? 'aria-current="true" ' : ''}class="${btn} ${b.id === now ? 'bg-indigo-600 text-white' : off}">📘 ${esc(b.name)}</button>`).join('')}<button onclick="volAdd()" aria-label="新增一本" title="新增一本" class="${btn} border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋</button></div>`
+  const learn = !inMaint(), ico = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6 2h13a1 1 0 0 1 1 1v14H7a1.5 1.5 0 0 0 0 3h13v2H6.5A3.5 3.5 0 0 1 3 18.5V5a3 3 0 0 1 3-3z"/></svg>';
+  const one = b => { const xs = pctXs('v:' + b.id), n = pctAvg(xs); return `<button onclick="volSet('${b.id}')" ${b.id === now ? 'aria-current="true" ' : ''}${pctAt('v:' + b.id, n)} class="${btn} vb">${ico}<span>${esc(b.name)}</span>${xs.length ? `<span class="pct-t">${pctTx(n)}</span>` : ''}</button>`; }; // 學習：黃底＝綜合完成度，選中的本是紫色外框（樣式 .vb 在 style.css）；維護：照舊
+  return `<div class="flex flex-wrap gap-2 mb-3 vol-bar relative">${volList().map(b => learn ? one(b) : `<button onclick="volSet('${b.id}')" ${b.id === now ? 'aria-current="true" ' : ''}class="${btn} ${b.id === now ? 'bg-indigo-600 text-white' : off}">📘 ${esc(b.name)}</button>`).join('')}<button onclick="volAdd()" aria-label="新增一本" title="新增一本" class="${btn} border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋</button></div>`
     + (VOLADD === null ? '' : `<div class="${card} p-4 mb-4"><label for="vol-name" class="block text-xs text-slate-500 mb-1">新的一本叫什麼名字？</label><div class="flex flex-wrap items-center gap-2"><input id="vol-name" type="text" maxlength="30" autocomplete="off" value="${esc(VOLADD)}" oninput="VOLADD=this.value" onkeydown="volKey(event)" class="flex-1 min-w-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"><button onclick="volSave()" class="${btn} bg-indigo-600 text-white">新增</button><button onclick="volCancel()" class="${btn} border border-slate-300 dark:border-slate-700">取消</button></div></div>`);
 }
-/* 專案收合：記在這台裝置（localStorage dailyProjFold＝收合中的週次），預設展開 */
-let PFOLD = new Set(); try { PFOLD = new Set(JSON.parse(localStorage.getItem('dailyProjFold') || '[]')); } catch (e) {}
-function projFold(w) { PFOLD.has(w) ? PFOLD.delete(w) : PFOLD.add(w); try { localStorage.setItem('dailyProjFold', JSON.stringify([...PFOLD])); } catch (e) {} const y = window.scrollY; renderMatrix(); window.scrollTo({ top: y }); const b = document.getElementById('pf-' + w); if (b) b.focus({ preventScroll: true }); }
+/* 專案（主題）預設都收合；打開的只記在這個分頁（sessionStorage projOpen＝打開中的週次），看完文章回來還是開的，換一本就全部收合 */
+let POPEN = new Set(); try { POPEN = new Set(JSON.parse(sessionStorage.getItem('projOpen') || '[]')); } catch (e) {}
+function projKeep() { try { sessionStorage.setItem('projOpen', JSON.stringify([...POPEN])); } catch (e) {} }
+function projShut() { POPEN.clear(); projKeep(); }
+function projFold(w) { POPEN.has(w) ? POPEN.delete(w) : POPEN.add(w); projKeep(); const y = window.scrollY; renderMatrix(); window.scrollTo({ top: y }); const b = document.getElementById('pf-' + w); if (b) b.focus({ preventScroll: true }); }
 function volProjects(id) { // 專案本：一個專案一張卡，每篇一列（編號、標題、三條進度條）
   const G = new Map();
   DATA.filter(x => volOf(x) === id).sort(volCmp).forEach(x => { if (!G.has(x.week)) G.set(x.week, []); G.get(x.week).push(x); });
   if (!G.size) return '';
   const M = inMaint();
   return [...G.values()].map(xs => {
-    const gs = M ? [] : xs.map(pgOf), okN = M ? xs.filter(itemOk).length : gs.filter(g => g.st === 'done').length, w = xs[0].week, open = !PFOLD.has(w), nd = genNextDay(w);
-    const head = `<section class="${card} p-3 mb-4"><div class="flex items-center gap-2"><button id="pf-${w}" onclick="projFold(${w})" aria-expanded="${open}" class="pf-btn flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer rounded-lg"><svg class="pf-ar shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="font-bold min-w-0 flex-1"><span class="text-indigo-600 dark:text-indigo-400">${projOf(w).code}${projOf(w).no}</span> ${esc(projName(xs[0]))}</span><span class="text-xs text-slate-500 shrink-0">${M ? 'mp3・timing ' : ''}完成 ${okN}/${xs.length}</span></button><button onclick="openGen(${w},${nd})" aria-label="新增篇章 ${genLab(w, nd)}" title="新增篇章 ${genLab(w, nd)}" class="shrink-0 flex items-center justify-center rounded-lg text-sm cursor-pointer border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400" style="width:2.75rem;align-self:stretch">＋</button></div>`; // 標題列整條都是展開／收合的按鈕（樣式 .pf-btn 在 style.css）；新增篇章放在右邊，不另外佔一整列
+    const w = xs[0].week, open = POPEN.has(w), gs = M || !open ? [] : xs.map(pgOf), okN = M ? xs.filter(itemOk).length : pctOkN(xs), nd = genNextDay(w), pn = M ? null : pctAvg(xs);
+    const head = `<section class="${card} p-3 mb-4"><div class="flex items-center gap-2"><button id="pf-${w}" onclick="projFold(${w})" aria-expanded="${open}" ${M ? '' : pctAt('p:' + w, pn)} class="pf-btn ${M ? '' : 'pf-y '}flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer rounded-lg"><svg class="pf-ar shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="font-bold min-w-0 flex-1"><span class="text-indigo-600 dark:text-indigo-400">${projOf(w).code}${projOf(w).no}</span> ${esc(projName(xs[0]))}</span><span class="pf-r shrink-0">${M ? '' : `<span class="pct-t">${pctTx(pn)}</span>`}<span class="pct-n text-xs text-slate-500 shrink-0">${M ? 'mp3・timing ' : ''}完成 ${okN}/${xs.length}</span></span></button><button onclick="openGen(${w},${nd})" aria-label="新增篇章 ${genLab(w, nd)}" title="新增篇章 ${genLab(w, nd)}" class="shrink-0 flex items-center justify-center rounded-lg text-sm cursor-pointer border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400" style="width:2.75rem;align-self:stretch">＋</button></div>`; // 標題列整條都是展開／收合的按鈕（樣式 .pf-btn 在 style.css）；新增篇章放在右邊，不另外佔一整列
     if (!open) return head + '</section>';
     return head + `<div class="space-y-1 mt-2">`
       + xs.map((x, i) => `<button onclick="openFromMatrix(${x.week},${x.day})" title="${esc((x.tag || '') + (M ? '' : pgTip(gs[i])))}" class="w-full text-left rounded-lg px-3 py-2 flex items-center gap-2 cursor-pointer ${PG_ST[M ? 'new' : gs[i].st][1]}"><b class="shrink-0 text-sm" style="width:3rem">${wdLab(x)}</b><span class="flex-1 min-w-0 text-sm break-words">${esc(x.tag || '')}</span>${M ? `<span class="flex flex-wrap justify-end gap-1 shrink-0">${stChips(x)}</span>` : `<span class="shrink-0" style="width:5.5rem">${pgLines(gs[i])}</span>`}</button>`).join('') + '</div></section>';
-  }).join('') + (M ? '<p class="text-xs text-slate-400 mb-5">♪＝mp3，⏱＝timing。點文章看細節。</p>' : `<p class="text-xs text-slate-400 mb-5">🎧 文章語音<br>🔤 單字語音（核心單字＋詳解延伸）<br>📝 綜合測驗掌握度</p>`);
+  }).join('') + (M ? '<p class="text-xs text-slate-400 mb-5">♪＝mp3，⏱＝timing。點文章看細節。</p>' : `<p class="text-xs text-slate-400 mb-5">${pgLeg()}</p>`);
 }
 /* 書本列（手機可以左右滑）：重畫總表後捲動位置會歸零，所以要補回來。剛回到總表 → 選中的本放在中間；同一本重畫 → 留在原位；換了一本 → 選中框滑過去，書本列同時滑到中間 */
 let VBAR_ID = null, VBAR_GO = null; // VBAR_GO＝滑動中的資料 { x 目的位置 }
 function renderMatrix() {
   const o = main.querySelector('.vol-bar'), x = o ? o.scrollLeft : 0;
-  mxDraw();
+  mxDraw(); if ((!o || VBAR_ID === null || !o.querySelector('.vb')) && !inMaint()) pctSweep(); // 剛打開網頁或從別頁回來才重算
   const b = main.querySelector('.vol-bar'), on = b && b.querySelector('[aria-current]'), id = volNow().id; if (!on) return;
   const from = VBAR_ID, go = VBAR_GO, to = Math.max(0, Math.min(b.scrollWidth - b.clientWidth, on.offsetLeft - (b.clientWidth - on.offsetWidth) / 2));
   VBAR_ID = id; VBAR_GO = null;
@@ -827,15 +869,16 @@ function volSlide(b, old, on, x0, x1) { // 上面蓋一層「全部都是選中�
     const c = document.createElement('button'); c.tabIndex = -1; c.className = on.className; c.textContent = e.textContent;
     c.style.cssText = `position:absolute;box-sizing:border-box;white-space:nowrap;margin:0;border-radius:0;left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px`; lay.appendChild(c);
   });
-  const bg = document.createElement('div'); bg.className = 'bg-indigo-600'; bg.style.cssText = 'position:absolute;inset:0'; lay.prepend(bg); // 兩本中間的空隙也要有底色
+  const ring = on.classList.contains('vb'); if (ring) { lay.innerHTML = '<div class="vb-ring"></div>'; } // 學習的書本列：只移動紫色外框
+  const bg = document.createElement('div'); bg.className = 'bg-indigo-600'; bg.style.cssText = 'position:absolute;inset:0'; if (!ring) lay.prepend(bg); // 兩本中間的空隙也要有底色
   const box = e => [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight], A = box(old), B = box(on), rad = getComputedStyle(on).borderTopLeftRadius, cls = on.className;
   let hold = false; const stop = () => { hold = true; }; // 滑到一半用手指去滑：書本列聽手指的
   ['touchstart', 'pointerdown', 'wheel'].forEach(t => b.addEventListener(t, stop, { passive: true, once: true }));
   const draw = k => {
     const [l, t, w, h] = A.map((v, i) => v + (B[i] - v) * k);
-    lay.style.clipPath = `inset(${t}px ${W - l - w}px ${H - t - h}px ${l}px round ${rad})`; if (!hold) b.scrollLeft = x0 + (x1 - x0) * k;
+    if (ring) lay.firstChild.style.cssText = `left:${l}px;top:${t}px;width:${w}px;height:${h}px`; else lay.style.clipPath = `inset(${t}px ${W - l - w}px ${H - t - h}px ${l}px round ${rad})`; if (!hold) b.scrollLeft = x0 + (x1 - x0) * k;
   };
-  on.style.transition = 'none'; on.className = old.className; draw(0); b.appendChild(lay);
+  on.style.transition = 'none'; on.className = ring ? cls + ' vb-mv' : old.className; draw(0); b.appendChild(lay);
   let t0 = 0; const step = t => {
     if (!b.isConnected) return;
     t0 = t0 || t; const p = Math.min(1, (t - t0) / MS); draw(p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2);
@@ -856,7 +899,7 @@ function mxDraw() {
   const bd = 'border-b border-slate-100 dark:border-slate-800', edge = 'border-slate-200 dark:border-slate-800';
   let h = bar + (C.head ? `<header class="mb-3"><h2 class="text-xl md:text-2xl font-bold">${C.head()}</h2></header>` : '');
   h += `<div class="flex gap-1 mb-3">${modes.map(m => `<button onclick="mxSet('${m}')" class="${btn} !py-1.5 text-xs ${m === mode ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${MX[m].label}</button>`).join('')}</div>` + (C.top ? C.top() : '');
-  h += `<div class="${card} overflow-hidden mb-2"><div class="overflow-x-auto"><table class="border-separate border-spacing-0 text-center${mode === 'media' ? '' : ' mx-wk mx-' + mode}"><thead><tr><th class="sticky left-0 z-10 w-14 min-w-[3.5rem] bg-white dark:bg-slate-900 border-b border-r ${edge}"></th>${THEMES.slice(0, NC).map((t, i) => `<th title="${esc(t)}" class="min-w-[5.5rem] px-1 py-2 border-b ${edge}"><span class="block text-sm font-bold">D${i + 1}</span><span class="block text-[0.625rem] font-normal text-slate-500 truncate max-w-[5.5rem]">${t}</span></th>`).join('')}</tr></thead><tbody>`;
+  h += `<div class="${card} overflow-hidden mb-2"><div class="overflow-x-auto"><table class="border-separate border-spacing-0 text-center${mode === 'media' ? '' : ' mx-wk mx-' + mode}"><thead><tr><th class="sticky left-0 z-10 w-14 min-w-[3.5rem] bg-white dark:bg-slate-900 border-b border-r ${edge}"></th>${THEMES.slice(0, NC).map((t, i) => { const n = mode === 'progress' ? pctAvg(pctXs('d:' + (i + 1))) : null; return `<th title="${esc(t)}" ${mode === 'progress' ? pctAt('d:' + (i + 1), n) : ''} class="${mode === 'progress' ? 'dy-y ' : ''}min-w-[5.5rem] px-1 py-2 border-b ${edge}"><span class="block text-sm font-bold">D${i + 1}</span><span class="block text-[0.625rem] font-normal text-slate-500 truncate max-w-[5.5rem]">${t}</span>${mode === 'progress' ? `<span class="pct-t">${pctTx(n)}</span>` : ''}</th>`; }).join('')}</tr></thead><tbody>`;
   for (let w = 1; w <= NW; w++) {
     h += `<tr><th class="sticky left-0 z-10 px-2 py-2 bg-white dark:bg-slate-900 border-r border-b ${edge} text-sm font-bold text-indigo-600 dark:text-indigo-400">W${w}${C.rowSub ? `<span class="block text-[0.6875rem] font-normal text-slate-500">${C.rowSub(w, ctx)}</span>` : ''}</th>`;
     for (let d = 1; d <= NC; d++) {
@@ -2727,15 +2770,16 @@ const trMobBtn = () => `<button onclick="openTrash()" class="nv nv-2" aria-label
 /* 這台瀏覽器裡某一篇的學習紀錄：作答（S.ans）、語音練習（S.spk）、入庫（S.marks，qid＝文章 id） */
 function trRecs(id) {
   const a = (S.ans || {})[id], sp = (S.spk || {})[id];
-  return { saved: Object.keys(S.saved || {}).filter(k => k.split(':')[1] === id).length, ans: !!(a && (a.done || (a.sel || []).some(v => v !== null))), spk: sp ? (Object.keys(sp.s || {}).length + Object.keys((sp.c || {}).s || {}).length || (sp.w ? 1 : 0)) : 0, spkObj: !!sp, marks: dnMarks().filter(m => m.qid === id).length };
+  return { saved: Object.keys(S.saved || {}).filter(k => k.split(':')[1] === id).length, ans: !!(a && (a.done || (a.sel || []).some(v => v !== null))), spk: sp ? (Object.keys(sp.s || {}).length + Object.keys((sp.c || {}).s || {}).length || (sp.w ? 1 : 0)) : 0, spkObj: !!sp, lis: lisN(id), marks: dnMarks().filter(m => m.qid === id).length };
 }
 const trKeepKey = (w, d) => (trAt(w, d)[0] || {}).folder || ''; // 「保留」只對目前這一次刪除有效；之後再刪一次會重新詢問
 function trKeep(id, key) { S.trKeep = S.trKeep || {}; S.trKeep[id] = key; save(); render(); }
 function trClear(id) {
   const r = trRecs(id);
-  if (!confirm(`清除這台裝置上 ${id} 的紀錄？\n\n作答${r.ans ? '（有）' : '（無）'}、語音練習 ${r.spk} 句、入庫 ${r.marks} 筆、生詞本／錯題本收藏 ${r.saved} 筆\n\n清除後無法復原（若有登入雲端同步，其他裝置的同一份紀錄也會在下次同步時被覆蓋）。`)) return;
+  if (!confirm(`清除這台裝置上 ${id} 的紀錄？\n\n作答${r.ans ? '（有）' : '（無）'}、語音練習 ${r.spk} 句、整篇聽過 ${r.lis} 次、入庫 ${r.marks} 筆、生詞本／錯題本收藏 ${r.saved} 筆\n\n清除後無法復原（若有登入雲端同步，其他裝置的同一份紀錄也會在下次同步時被覆蓋）。`)) return;
   if (S.ans) delete S.ans[id];
   if (S.spk) delete S.spk[id];
+  lisClear(id);
   dnMarks().filter(m => m.qid === id).forEach(m => { if (typeof nwOnMarkDel === 'function') nwOnMarkDel(m.id); });
   S.marks = dnMarks().filter(m => m.qid !== id);
   Object.keys(S.saved || {}).forEach(k => { if (k.split(':')[1] === id) delete S.saved[k]; });
@@ -2746,10 +2790,10 @@ function trClear(id) {
 /* 空位頁：此日沒有文章。位置固定，不重新編號；Trash 有同位置舊版就提示可還原；還有學習紀錄就問保留或清除 */
 function emptySlot(w, d, note) {
   const id = idOf({ week: w, day: d }), T = trAt(w, d), r = trRecs(id), key = trKeepKey(w, d);
-  const has = r.ans || r.spk || r.marks || r.spkObj || r.saved, kept = !!(S.trKeep && S.trKeep[id] === key && key !== '');
+  const has = r.ans || r.spk || r.marks || r.spkObj || r.lis || r.saved, kept = !!(S.trKeep && S.trKeep[id] === key && key !== '');
   const box = 'mt-4 text-left rounded-lg border p-3 text-xs leading-relaxed';
   const tb = T.length ? `<div class="${box} border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-200">🗑 Trash 裡有這天的舊版：<b>${esc(T[0].tag || '')}</b>（${trTime(T[0].deleted)} 刪除${T.length > 1 ? `，共 ${T.length} 版` : ''}）。<br>要還原：雙擊 <code>daily_trash.bat</code> →「2 Trash 管理」→ 輸入 <code>r</code> 加編號。<button onclick="openTrash()" class="underline ml-1 cursor-pointer">看 Trash 清單</button></div>` : '';
-  const rb = has && !kept ? `<div class="${box} border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950 text-rose-800 dark:text-rose-200">這台裝置上還留著 ${id} 的學習紀錄：作答${r.ans ? '有' : '無'}、語音練習 ${r.spk} 句、入庫 ${r.marks} 筆、收藏 ${r.saved} 筆。<br>作答與收藏是依題號存的，如果之後在這一天做一篇<b>新文章</b>，舊作答會被套到新題目上；舊入庫也會留著指向不存在的文章。<div class="flex gap-2 mt-2"><button onclick="trKeep('${id}','${esc(key)}')" class="${btn} !py-1.5 text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">保留</button><button onclick="trClear('${id}')" class="${btn} !py-1.5 text-xs bg-rose-600 text-white">清除這些紀錄</button></div></div>` : '';
+  const rb = has && !kept ? `<div class="${box} border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950 text-rose-800 dark:text-rose-200">這台裝置上還留著 ${id} 的學習紀錄：作答${r.ans ? '有' : '無'}、語音練習 ${r.spk} 句、整篇聽過 ${r.lis} 次、入庫 ${r.marks} 筆、收藏 ${r.saved} 筆。<br>作答與收藏是依題號存的，如果之後在這一天做一篇<b>新文章</b>，舊作答會被套到新題目上；舊入庫也會留著指向不存在的文章。<div class="flex gap-2 mt-2"><button onclick="trKeep('${id}','${esc(key)}')" class="${btn} !py-1.5 text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">保留</button><button onclick="trClear('${id}')" class="${btn} !py-1.5 text-xs bg-rose-600 text-white">清除這些紀錄</button></div></div>` : '';
   return `<div class="${card} p-6 md:p-12 text-center text-slate-500"><h3 class="text-lg font-bold mb-2">此日內容尚未建置</h3>${note ? `<p class="text-sm">請在 daily.json 新增 week:${w}, day:${d} 的資料。</p>` : ''}<button onclick="openGen(${w},${d})" class="${btn} mt-4 bg-indigo-600 text-white">＋ 產生 AI 提示詞</button>${tb}${rb}</div>`;
 }
 

@@ -258,6 +258,7 @@ const uxPlayAt = id => +uxPlayMap()[id] || 0;
 const uxPlayDel = id => uxPlayPut(id, 0);
 const uxClock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 function uxPlaySave(gap) { // gap＝距離上次至少幾毫秒才存（播放中）；沒給＝馬上存（暫停、離開）
+  if (!gap) lisSave();
   const a = Sp.au; if (!a || Sp.mode !== 'audio' || !Sp.id || spQuiet || Sp.st === 'loading') return;
   if (gap && Date.now() - uxLsT < gap) return;
   const t = a.currentTime; if (!t) return; // 還沒載入：不要蓋掉原本的紀錄
@@ -299,7 +300,8 @@ function uxFinDraw() {
   const x = find(cur.w, cur.d), id = x && idOf(x); if (UX.fin && UX.fin !== id) UX.fin = '';
   const on = !!UX.fin && (Sp.st === 'idle' || Sp.st === 'paused' && Sp.id === id && Sp.endIdx != null && Sp.endIdx === tmOf(x).length - 1), y = on && uxNextArt(x, 1);
   const again = `<button type="button" onclick="uxRestart('${id}')" class="nv nv-2">⏮ 再播一次</button>`;
-  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p><div>${again}<button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button></div><small>下一篇：${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : `<p>✓ 這篇播完了，這一本已經聽到最後一篇</p><div>${again}</div>`;
+  const ln = id ? `<small>整篇聽過 ${lisN(id)} 次（${LIS_FULL} 次滿格）</small>` : '';
+  const h = !on ? '' : y ? `<p>✓ 這篇播完了</p>${ln}<div>${again}<button type="button" onclick="uxPlayNext()" class="nv nv-1">▶ 播下一篇</button></div><small>下一篇：${esc(wdLab(y))}　${esc(y.tag || '')}</small>` : `<p>✓ 這篇播完了，這一本已經聽到最後一篇</p>${ln}<div>${again}</div>`;
   if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
 }
 function uxPlayNext() {
@@ -307,6 +309,40 @@ function uxPlayNext() {
   if (Sp.id) spStop();
   const au = new Audio(); try { au.preservesPitch = true; au.webkitPreservesPitch = true; } catch (e) {}
   uxListenTo(y, au);
+}
+
+/* ===== 10. 整篇聽過幾次（總表「🎧 文章語音」左半條） =====
+   次數存在 S.lis＝{ 文章id: 次數 }，跟著學習紀錄一起同步。
+   怎麼算一次：mp3 每一秒都記有沒有真的播過，整篇播過 LIS_PART 以上、而且最後一秒也播過 → 加 1 次，再重新累計。
+   可以分幾次聽、可以用單句模式；直接跳到結尾、一直重播同一句都不會加。常用句播放（spQuiet）不算。
+   還沒聽完的那一次只存在這台裝置（dailyHeard，不同步），最多留 40 篇 */
+const LIS_FULL = 3;    // 整篇聽幾次算滿格
+const LIS_PART = 0.9;  // 整篇要播過幾成才算聽過一次
+const LIS_LS = 'dailyHeard', LIS = { id: '', b: [], at: null, au: null, hold: false, sv: 0, ch: false };
+const lisN = id => +(S.lis || {})[id] || 0;
+function lisAdd(id) { if (!id) return; S.lis = S.lis || {}; S.lis[id] = lisN(id) + 1; save(); }
+function lisMap() { try { const o = JSON.parse(localStorage.getItem(LIS_LS) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function lisSave() { // 把這一次聽到哪些秒數存起來
+  if (!LIS.id || !LIS.ch) return;
+  const o = lisMap(); delete o[LIS.id]; if (LIS.b.includes(1)) o[LIS.id] = LIS.b.join('');
+  const ks = Object.keys(o); ks.slice(0, Math.max(0, ks.length - 40)).forEach(k => delete o[k]);
+  LIS.ch = false; LIS.sv = Date.now(); try { localStorage.setItem(LIS_LS, JSON.stringify(o)); } catch (e) {}
+}
+function lisClear(id) { // 清除某一篇的聽力紀錄
+  if (S.lis) delete S.lis[id]; if (LIS.id === id) { LIS.id = ''; LIS.ch = false; }
+  const o = lisMap(); delete o[id]; try { localStorage.setItem(LIS_LS, JSON.stringify(o)); } catch (e) {}
+}
+function lisTick(au, x) { // 播放中一直呼叫（daily.js 的 spWire）
+  if (spQuiet || au.seeking) { LIS.at = null; return; }
+  const id = idOf(x), end = Math.min(au.duration || Infinity, uxLastEnd(id)), t = au.currentTime; if (!isFinite(end) || !t) return;
+  const n = Math.max(1, Math.floor(end));
+  if (LIS.id !== id || LIS.b.length !== n) { lisSave(); const s = String(lisMap()[id] || ''); Object.assign(LIS, { id, at: null, hold: false, b: Array.from({ length: n }, (_, i) => s.length === n && s[i] === '1' ? 1 : 0) }); }
+  const from = LIS.au === au && LIS.at != null && t >= LIS.at && t - LIS.at < 5 ? LIS.at : t; LIS.au = au; LIS.at = t;
+  if (LIS.hold && t >= n - 1) return; // 剛加完一次、還停在結尾：不要算進下一次
+  LIS.hold = false;
+  for (let i = Math.floor(from); i <= Math.min(n - 1, Math.floor(t)); i++) if (!LIS.b[i]) { LIS.b[i] = 1; LIS.ch = true; }
+  if (LIS.b[n - 1] && LIS.b.reduce((a, v) => a + v, 0) >= n * LIS_PART) { LIS.b.fill(0); LIS.hold = true; LIS.ch = true; lisSave(); lisAdd(id); }
+  else if (Date.now() - LIS.sv > 3000) lisSave();
 }
 
 /* 每次 render 之後（daily.js 呼叫） */

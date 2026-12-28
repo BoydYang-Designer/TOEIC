@@ -654,3 +654,22 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 .mx-progress td>button>span.block{margin-top:.125rem;font-size:.75rem;line-height:1rem}
 .mx-topics td>button{height:4.25rem;font-size:.875rem;line-height:1.25rem}
 }
+
+/* 綜合完成度：書本、主題標題列、D1–D7 都用同一種黃色，--p＝完成多少（daily.js 的 pctAt／pctPaint） */
+.vb,.pf-btn.pf-y,.mx-wk thead th.dy-y{--f:#fcd34d;--b:#fef3c7;--t:#5c3208;color:var(--t);background:linear-gradient(90deg,var(--f) var(--p,0%),var(--b) var(--p,0%))}
+.dark .vb,.dark .pf-btn.pf-y,.dark .mx-wk thead th.dy-y{--f:#8a5a06;--b:#38280a;--t:#fef3c7}
+.vb{display:inline-flex;align-items:center;gap:.4375rem;white-space:nowrap}
+.vb>svg{flex:none}
+.vb>.pct-t{min-width:2.25rem;text-align:right}
+.pct-t{font-size:.8125rem;font-variant-numeric:tabular-nums}
+.vb[aria-current]{box-shadow:inset 0 0 0 3px #4f46e5}
+.vb-ring{position:absolute;border-radius:.5rem;box-shadow:inset 0 0 0 3px #4f46e5}
+.dark .vb[aria-current],.dark .vb-ring{box-shadow:inset 0 0 0 3px #a5b4fc}
+.vb.vb-mv[aria-current]{box-shadow:none}
+.pf-btn.pf-y{border-color:#eab53a}
+.dark .pf-btn.pf-y{border-color:#a16207}
+.pf-btn.pf-y .pf-ar,.pf-btn.pf-y span{color:var(--t)!important}
+.pf-r{display:flex;align-items:center;gap:.625rem}
+@media (max-width:767px){.pf-r{flex-direction:column;align-items:flex-end;gap:0}}
+.mx-wk thead th.dy-y>span{color:var(--t)}
+.mx-wk thead th.dy-y>.pct-t{display:block;font-size:.75rem;font-weight:400;line-height:1.35}
