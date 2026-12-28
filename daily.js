@@ -539,7 +539,7 @@ function enterSec(s) {
 }
 function openAudio() { SEC = 'maint'; cur = Object.assign({}, cur, { view: 'audio' }); push(); render(); window.scrollTo({ top: 0 }); }
 function openItem(w, d) { TBACK = TKEEP; TKEEP = null; SEC = 'maint'; cur = { w, d, nw: w, view: 'mitem' }; push(); render(); window.scrollTo({ top: 0 }); }
-function goSpeak(w, d) { SEC = 'learn'; cur = { w, d, nw: w, view: 'speak' }; SPY = 0; S.last = { w, d }; save(); push(); render(); window.scrollTo({ top: 0 }); }
+function goSpeak(w, d) { SEC = 'learn'; cur = { w, d, nw: w, view: 'speak' }; SPY = 0; lastSet(w, d); save(); push(); render(); window.scrollTo({ top: 0 }); }
 async function recheckAudio() { await auLoad(); render(); }
 
 /* ===== 狀態小標籤：mp3／timing ===== */
@@ -738,6 +738,18 @@ function pgTip(g) { // 滑鼠停留時的說明
 }
 const pgLeg = () => `🎧 文章語音：左＝聽力（整篇聽 ${LIS_FULL} 次滿格）、右＝口說（每句得分的平均，沒練的算 0）<br>🔤 單字語音（核心單字＋詳解延伸）：左＝聽力（每個字聽 ${PR_PL_FULL} 次滿格）、右＝口說（每個字得分的平均，沒練的算 0）<br>📝 綜合測驗掌握度`;
 
+/* 「繼續上次」：每一本各記各的（S.lastV＝{ 本: { w, d } }，跟學習紀錄一起同步）；S.last＝全部裡面最後一篇（首頁、選單用）。還沒有紀錄的本不顯示 */
+const lastVol = x => x.day <= CORE_DAYS ? 'daily' : volOf(x);
+function lastSet(w, d) { S.last = { w, d }; const x = find(w, d); if (x) S.lastV = Object.assign({}, S.lastV, { [lastVol(x)]: { w, d } }); }
+function lastBox(id) {
+  const l = (S.lastV || {})[id], g = S.last && find(S.last.w, S.last.d), x = l && find(l.w, l.d) || (g && lastVol(g) === id ? g : null);
+  if (!x || lastVol(x) !== id) return '';
+  return `<button onclick="go(${x.week},${x.day})" class="w-full mb-4 rounded-xl px-4 py-3 text-left bg-indigo-600 text-white cursor-pointer">
+      <span class="block text-xs text-indigo-100">▶ 繼續上次</span>
+      <span class="block font-semibold">${wdLab(x)} ${id === 'daily' ? thName(x) : esc(projName(x))}</span>
+      <span class="block text-xs text-indigo-100 truncate">${esc(x.tag || '')}</span></button>`;
+}
+
 const MX = {
   progress: {
     label: '📖 進度', weeks: mxWeeks,
@@ -748,13 +760,7 @@ const MX = {
       return { title: mxTitle(x) + pgTip(g), cls: PG_ST[g.st][1],
         html: pgLines(g) + (sub ? `<span class="block text-[0.5625rem] font-normal leading-3 opacity-70 truncate px-0.5">${esc(sub)}</span>` : '') };
     },
-    top() {
-      const last = S.last && find(S.last.w, S.last.d);
-      return last ? `<button onclick="go(${last.week},${last.day})" class="w-full mb-4 rounded-xl px-4 py-3 text-left bg-indigo-600 text-white cursor-pointer">
-      <span class="block text-xs text-indigo-100">▶ 繼續上次</span>
-      <span class="block font-semibold">${wdLab(last)} ${thName(last)}</span>
-      <span class="block text-xs text-indigo-100 truncate">${esc(last.tag || '')}</span></button>` : '';
-    },
+    top: () => lastBox('daily'),
     legend: pgLeg
   },
   media: {
@@ -890,7 +896,7 @@ function volSlide(b, old, on, x0, x1) { // 上面蓋一層「全部都是選中�
 function mxDraw() {
   const bar = volBar(), vol = volNow(), M = inMaint();
   if (vol.id !== 'daily') {
-    main.innerHTML = bar + (M ? `<header class="mb-3"><h2 class="text-xl md:text-2xl font-bold">${MX.media.head()}</h2></header>${MX.media.top()}` : '') + (volProjects(vol.id) || `<div class="${card} p-6 md:p-12 mb-4 text-center text-slate-500"><h3 class="text-lg font-bold mb-2">${esc(vol.name)}</h3><p class="text-sm">這一本還沒有文章。</p></div>`)
+    main.innerHTML = bar + (M ? `<header class="mb-3"><h2 class="text-xl md:text-2xl font-bold">${MX.media.head()}</h2></header>${MX.media.top()}` : lastBox(vol.id)) + (volProjects(vol.id) || `<div class="${card} p-6 md:p-12 mb-4 text-center text-slate-500"><h3 class="text-lg font-bold mb-2">${esc(vol.name)}</h3><p class="text-sm">這一本還沒有文章。</p></div>`)
       + `<button onclick="openGenBook('${vol.id}')" class="${btn} border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400">＋ 在「${esc(vol.name)}」新增專案</button>` + (M ? `<div class="mt-5">${MX.media.extra()}</div>` : '');
     return;
   }
@@ -2684,8 +2690,8 @@ function weekNeighbor(x, step) {
   if (w == null) return null;
   return find(w, d8n(x) ? 8 : x.day) || volArts(x).filter(a => a.week == w).sort((a, b) => a.day - b.day)[0] || null;
 }
-/* 文章頁最上方的導覽按鈕（樣式在 style.css 的 .dnv）：dnv-1＝主要（上一篇／下一篇）、dnv-2＝次要（回文章總表、上一週／下一週）。
-   要換主從，改按鈕上的 dnv-1／dnv-2 即可。沒有上一篇／下一週時顯示淡色、不能按，其他按鈕不會跑位 */
+/* 文章頁最上方的導覽按鈕（樣式在 style.css 的 .dnv）：dnv-1＝上一篇／下一篇、dnv-2＝上一週／下一週，都是淺藍；dnv-b＝回文章總表（深一點、較高）。
+   沒有上一篇／下一週時是透明底、不能按，其他按鈕不會跑位 */
 const dnvBtn = (cls, lb, n, fn) => n ? `<button onclick="${fn}(${n.week},${n.day})" title="${wdLab(n)} ${esc(n.tag || '')}" class="${cls}">${lb}</button>` : `<button disabled class="${cls}">${lb}</button>`;
 const weekBtnHtml = (x, step, fn) => dnvBtn('dnv-2 dnv-w', (step < 0 ? '↑&nbsp;<span class="dx">上一</span>' : '↓&nbsp;<span class="dx">下一</span>') + (d8n(x) ? '專案' : '週'), weekNeighbor(x, step), fn);
 const navBtnHtml = (x, step, fn) => dnvBtn('dnv-1', step < 0 ? '← 上一篇' : '下一篇 →', neighborOf(x, step), fn);
@@ -2701,7 +2707,7 @@ function goNext(w, d) {
 }
 function go(w, d) {
   TBACK = TKEEP; TKEEP = null; SEC = 'learn'; cur = Object.assign({ w, d, nw: w, view: 'day', showTranscript: false }, TXPREF || {});
-  S.last = { w, d }; save(); if (find(w, d)) uxLastInfo(find(w, d));
+  lastSet(w, d); save(); if (find(w, d)) uxLastInfo(find(w, d));
   push(); render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }

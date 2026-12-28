@@ -211,7 +211,7 @@ function uxListenTo(y, au) { // 換到另一篇繼續播。沿用同一個播放
   Sp.au = null; Sp.id = null; Sp.st = 'idle'; Sp.mode = ''; Sp.stopAt = null; au.onended = au.onerror = au.ontimeupdate = au.onplaying = au.onpause = null;
   const keep = TBACK; cur = Object.assign({ w: y.week, d: y.day, nw: y.week, view: 'day', showTranscript: false }, TXPREF || {}); SEC = 'learn';
   if (keep) TBACK = Object.assign({}, keep, { w: y.week, d: y.day });
-  S.last = { w: y.week, d: y.day }; save(); uxLastInfo(y); render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  lastSet(y.week, y.day); save(); uxLastInfo(y); render(); window.scrollTo({ top: 0, behavior: 'instant' });
   spFollowSet(true); Sp.id = idOf(y); Sp.text = y.passage; Sp.cps = 0; Sp.mode = 'audio'; Sp.st = 'loading';
   uxPlayDel(idOf(y)); // 接下一篇（播下一篇、連續聽、鎖定畫面的上／下一首）：一律從第一句開始
   au.src = audioSrc(y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
