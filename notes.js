@@ -2075,8 +2075,13 @@ function dnDetailData() {
   const e = Object.assign({}, base || {}, ex || {}); e.text = text; e.at = (ex && (ex.text || ex.word)) || text; e.type = (ex && ex.type) || (d.kind === 'pp' ? 'sentence' : base ? (/\s/.test(text) ? 'phrase' : 'word') : (m && m.type) || 'word');
   return { x, e, base, ex, m, src, i: d.i, kind: d.kind };
 }
+function dnNoLab(ctx, text) { // 播文章 mp3 的句子：畫面不顯示開頭的說話者名稱（Traveler:）。只改顯示，資料、mp3 對應、評分都用原句；要學的字就在名稱裡時照舊顯示
+  const c = String(ctx), k = dnClip(c, '_ctx'), s = k && k.cut ? c.slice(k.cut) : c, t = String(text).toLowerCase();
+  return s !== c && c.toLowerCase().includes(t) && !s.toLowerCase().includes(t) ? c : s;
+}
+const dnNoLabZh = (ctx, text, zh) => (ctx && dnNoLab(ctx, text) !== String(ctx) ? String(zh).replace(/^[^：:，。！？\s]{1,10}[：:]\s*/, '') : zh); // 中文翻譯開頭的「旅客：」一起去掉
 function dnHiCtx(ctx, text, x) { // 詳解頁「在文章裡」：本字黃底；傳入 x（所在文章）時，同一句裡本篇已入庫的片語另外畫紫色底線，點一下開該片語詳解
-  const c = String(ctx), lc = c.toLowerCase(), i = lc.indexOf(String(text).toLowerCase());
+  const c = dnNoLab(ctx, text), lc = c.toLowerCase(), i = lc.indexOf(String(text).toLowerCase());
   const ph = x ? dnCtxPhrases(c, text, x) : [];
   const wf = i < 0 && typeof wfFindIn === 'function' ? wfFindIn(c, text) : null, main = i >= 0 ? { a: i, b: i + String(text).length } : wf ? { a: wf.i, b: wf.i + wf.w.length } : null; // 句子裡是變化形（left）：標那個字
   if (!ph.length) return main ? esc(c.slice(0, main.a)) + `<b class="bg-amber-100 dark:bg-amber-400/20 rounded">${esc(c.slice(main.a, main.b))}</b>` + esc(c.slice(main.b)) : esc(c);
@@ -2375,7 +2380,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
       <div class="mt-2 flex flex-wrap gap-2">${(m || D.base || isLib(x)) ? `<button onclick="dnCopyOne()" class="text-xs rounded-lg px-2.5 py-1 ${dnPri} cursor-pointer">複製 AI 提示詞（這個字）</button>` : ''}${m ? `<button onclick="dnNav('marks')" class="${dnSm}">前往 📌 入庫彙整</button>` : D.base ? `<button onclick="${D.kind === 'pp' ? 'dnAddFromPP' : 'dnAddFromVocab'}(${D.i})" class="${dnSm}">＋ 入庫（請 AI 補詳解）</button>` : ''}</div></div>`;
   }
   if (ex && src && src !== x && !isLib(src)) h += `<p class="rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-xs px-3 py-2 mb-3">這個字已在 ${dnLabV(src)} 入庫並寫好詳解，這裡沿用同一份。「說明」寫的是當時那篇的用法。</p>`;
-  const primaryHtml = ctx ? `<div class="flex items-start gap-2">${T === 'sentence' ? '' : `<button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button>`}<div class="flex-1 min-w-0"><p class="text-sm leading-relaxed">${dnHiCtx(ctx, e.text, T === 'sentence' ? null : x)}</p>${T !== 'sentence' && e.ctx_zh ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${esc(e.ctx_zh)}</p>` : ''}</div></div>${T !== 'sentence' && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-1.5 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}` : '';
+  const primaryHtml = ctx ? `<div class="flex items-start gap-2">${T === 'sentence' ? '' : `<button onclick="vplay('${idOf(x)}', this.dataset.t, '_ctx', this.dataset.w)" data-t="${esc(e.text)}" data-w="${esc(ctx)}" class="text-slate-400 hover:text-indigo-600 shrink-0" aria-label="發音">🔊</button>`}<div class="flex-1 min-w-0"><p class="text-sm leading-relaxed">${dnHiCtx(ctx, e.text, T === 'sentence' ? null : x)}</p>${T !== 'sentence' && e.ctx_zh ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${esc(dnNoLabZh(ctx, e.text, e.ctx_zh))}</p>` : ''}</div></div>${T !== 'sentence' && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-1.5 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}` : '';
   { // 其他文章的用法：usages＝AI 依「新單字備註」寫回的各篇所在句＋解說；別篇已入庫、AI 還沒寫回的，先列所在句並標「待 AI 補解說」
     const uk = t => { const mm = /W(\d+)\D+(\d+)/i.exec(String(t || '')); return mm ? mm[1] + '-' + mm[2] : String(t || '').trim(); };
     const us = T === 'sentence' ? [] : dnArr(e.usages).filter(u => u && typeof u === 'object' && (u.zh || u.ctx));
@@ -2389,7 +2394,7 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
       .concat(pend.map(q => ({ lab: dnLabV(dnArt(q.qid)), a: dnArt(q.qid), ctx: q.ctx, zh: '', wait: true })))
       .filter(o => { const k = ck(o.ctx); if (k && seenC.has(k)) return false; if (k) seenC.add(k); return true; }) // 與前面重複的句子只留一次
       .sort((p, q) => ord(p.a) - ord(q.a));
-    const rows = (ctx && others.length ? [row(dnLabV(x), x, ctx, T !== 'sentence' ? (e.ctx_zh || '') : '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
+    const rows = (ctx && others.length ? [row(dnLabV(x), x, ctx, T !== 'sentence' ? dnNoLabZh(ctx, e.text, e.ctx_zh || '') : '', false, x)] : []).concat(others.map(o => row(o.lab, o.a, o.ctx, o.zh, o.wait)));
     h += sec('在文章裡', others.length
       ? `<ul class="space-y-3">${rows.join('')}</ul>${T !== 'sentence' && ctx && dnCtxPhrases(ctx, e.text, x).length ? '<p class="mt-2 text-[0.6875rem] text-slate-400">紫色底線＝這一句裡本篇已入庫的片語，點一下看詳解</p>' : ''}`
       : primaryHtml); // 沒有任何句子時 sec 收到空字串 → 整個「在文章裡」區塊不顯示
