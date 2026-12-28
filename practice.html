@@ -12,6 +12,7 @@ const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)docum
 <script src="tsl.js"></script>
 <script src="propernoun.js?v=20261226b"></script>
 <script src="timing.js"></script>
+<script src="clip.js?v=20261228a"></script>
 <script src="speechmatch.js"></script>
 <script src="cloud-sync.js?v=20261227u"></script>
 </head>
@@ -94,7 +95,8 @@ function dnSentId(t){const k=dnNorm(t).replace(/[\u2018\u2019]/g,"'").replace(/[
 let QA=null;
 function stopQ(){try{if(QA){QA.onerror=null;QA.pause();QA.removeAttribute('src');QA.load();QA=null}speechSynthesis.cancel()}catch(e){}}
 function playUrl(u,fb){stopQ();const a=QA=new Audio(u);a.onerror=()=>speak(fb);a.play().catch(()=>speak(fb))}
-function playQ(x){const q=x&&x.q;if(!q)return;const f=(q.suf&&VA.ids.size&&VA.ids.get(dnSentId(q.en)))||dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
+function playQ(x){const q=x&&x.q;if(!q)return;const c=typeof clipOf==='function'&&q.suf?clipOf(q.en,id=>ALLIT.find(it=>artId(it)===id),it=>it.audio||'audio/daily/'+artId(it)+'.mp3'):null;if(c){stopQ();const a=QA=clipAudio(c);a.onerror=()=>speak(q.en);a.play().catch(()=>{});return} // 文章裡的句子：播文章 mp3 的那一段（clip.js）
+  const f=(q.suf&&VA.ids.size&&VA.ids.get(dnSentId(q.en)))||dnSlug(x.e.at||x.w)+(q.suf||'')+'.mp3';if(q.suf&&VA.files&&VA.files.has(f))playUrl('audio/daily/vocab/'+f+(VA.v?'?v='+VA.v:''),q.en);else{stopQ();speak(q.en)}}
 function playW(w){const f=dnSlug(w)+'.mp3';if(VW.files&&VW.files.has(f))playUrl('audio/daily/words/'+f+(VW.v?'?v='+VW.v:''),w);else{stopQ();speak(w)}}
 let dh=false;try{dh=localStorage.getItem('practiceDhV1')==='1'}catch(e){}
 const SRC=[['all','全部'],['tsl','TSL'],['bank','入庫（非 TSL）'],['nw','新單字']],MODES=[['flash','閃卡'],['cloze','例句克漏字'],['dict','聽寫'],['say','🎤 聽讀（他說我念）']];

@@ -704,7 +704,7 @@ function prGateCaught(g, el, src) {
   PR.exEl = el;
   setTimeout(() => { try { if (el.hasAttribute('src')) { el.removeAttribute('src'); el.load(); } } catch (e) {} }, 0); // 防載入沒生效（例如用 setAttribute 設 src）時的補救：現在就放掉，不要等到錄音那一刻
   if (!src) { prExTts(g.tk); return; }
-  prExPlayWeb(src, g.tk);
+  prExPlayWeb(src, g.tk, el._clip); // _clip＝只播文章 mp3 的那一段（clip.js）
 }
 function prGateTimeout(g) { // 1.5 秒內 vplay 既沒呼叫 play()、也沒用語音合成：沒有東西會播放
   if (g.mode !== 'play' || PR.ex !== 'play' || PR.exTk !== g.tk || PR.exNode || PR.exTts) return;
@@ -740,17 +740,22 @@ async function prExPlayWeb(src, tk, seg, txt) {
   if (txt == null && document.getElementById('pron-ov')) Object.assign(PR, { refUrl: src, refSeg: seg || null, refKey: PR.key }); // 給「☁ 評範例」用（單字按鈕念別的字時不記）
   skLog('PR 範例播放 開始（Web Audio）' + prShort(src));
   try {
-    const ab = await prExFetch(src);
-    const buf = await new Promise((res, rej) => { const p = ctx.decodeAudioData(ab.slice(0), res, rej); if (p && p.then) p.then(res, rej); });
+    let buf = seg && PR.clipBuf && PR.clipBuf.src === src && PR.clipBuf.buf.sampleRate === ctx.sampleRate ? PR.clipBuf.buf : null; // 同一篇再播一次：不用重新解碼（只留最近一篇）
+    if (!buf) {
+      const ab = await prExFetch(src);
+      buf = await new Promise((res, rej) => { const p = ctx.decodeAudioData(ab.slice(0), res, rej); if (p && p.then) p.then(res, rej); });
+      if (seg) PR.clipBuf = { src, buf };
+    }
     if (tk !== PR.exTk || PR.ex !== 'play' || PR.exCtx !== ctx) return;
     const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination);
     s.onended = () => { if (tk === PR.exTk && PR.exNode === s) prExFinish(); };
-    PR.exNode = s;
+    PR.exNode = s; s._seg = seg || null;
     const dur = seg ? Math.max(0.2, Math.min(seg.e, buf.duration) - seg.s) : buf.duration;
     if (seg) s.start(0, seg.s, dur); else s.start(0);
     clearTimeout(PR.exT); PR.exT = setTimeout(() => { if (tk === PR.exTk) prExFinish(); }, (dur + 3) * 1000); // 保險：onended 沒來也會結束
     prRender();
   } catch (e) {
+    if (seg && seg.fb && tk === PR.exTk && PR.ex === 'play') { skLog('PR 文章片段失敗，改播句子 mp3'); prExPlayWeb(seg.fb, tk, null, txt); return; }
     skLog('PR 範例 Web Audio 失敗 ' + (e && (e.message || e.name)) + '，改用語音合成');
     if (PR.refUrl === src) PR.refUrl = ''; // 這個 mp3 放不出來，不提供評範例
     if (tk === PR.exTk && PR.ex === 'play') prExTts(tk, txt);
@@ -798,7 +803,7 @@ function prExReplay() { // 播放中按 Enter：中斷、從頭播。沿用同�
   const old = PR.exNode, c = PR.exCtx, tk = PR.exTk;
   if (old && c) {
     old.onended = null; try { old.stop(); } catch (e) {} try { old.disconnect(); } catch (e) {}
-    const s = c.createBufferSource(), seg = PR.seg; s.buffer = old.buffer; s.connect(c.destination);
+    const s = c.createBufferSource(), seg = old._seg || PR.seg; s._seg = seg; s.buffer = old.buffer; s.connect(c.destination);
     s.onended = () => { if (tk === PR.exTk && PR.exNode === s) prExFinish(); };
     PR.exNode = s;
     const dur = seg ? Math.max(0.2, Math.min(seg.e, s.buffer.duration) - seg.s) : s.buffer.duration;

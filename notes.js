@@ -948,6 +948,7 @@ function dnFutureName(e, suf, text) { // 詳解 e 的某一格（suf）還沒有
   return dnNewName(text, keep.filter(w => typeof w === 'string' && w));
 }
 let dnAu = null;
+const dnClip = (text, suf) => (typeof clipOf === 'function' && DN_SENT_SUF.test(suf || '') ? clipOf(text, id => DATA.find(x => idOf(x) === id), audioSrc) : null); // 這一句就是文章裡的一句 → 播文章 mp3 的那一段（clip.js）
 function vplay(qid, text, suf, fallback) {
   const done = spkBtn(); // 按下立刻脈動，播完／失敗才停
   suf = suf || '';
@@ -957,7 +958,19 @@ function vplay(qid, text, suf, fallback) {
      例句等（_c1／_e1／_fx1…）→ 依單字：{單字slug}{後綴}.mp3（qid 參數保留給呼叫端，已不參與檔名） */
   const { wf, nf } = dnAuFiles(text, suf, fallback), f = VA.files && VA.files.has(nf) ? nf : ''; // 單字類：先找共用庫 words/，再找 vocab/，最後語音合成（檔名規則在 dnAuFiles）
   try { if (dnAu) { dnAu.pause(); dnAu = null; } } catch (e) {}
-  if (wf && VW.files && VW.files.has(wf)) {
+  const clip = dnClip(fallback, suf);
+  if (clip) {
+    try { if (typeof spStop === 'function') spStop(); speechSynthesis.cancel(); } catch (e) {}
+    const a = dnAu = clipAudio(clip); let bad = false;
+    if (f) a._clip.fb = 'audio/daily/vocab/' + f + (VA.v ? '?v=' + VA.v : '');
+    const old = () => { // 文章 mp3 放不出來：改播原本的句子 mp3，再不行才用機器發音
+      if (bad || dnAu !== a) return; bad = true; a.onpause = a.onended = null;
+      if (!a._clip.fb) { speak(fallback, done, '文章 mp3 讀不到'); return; }
+      const b = dnAu = new Audio(a._clip.fb); b.onended = b.onpause = done; b.onerror = () => speak(fallback, done, 'vocab/' + f + ' 讀不到'); b.play().catch(() => {});
+    };
+    a.onended = a.onpause = done; a.onerror = old;
+    a.play().catch(e => { if (e && e.name === 'AbortError') return; old(); });
+  } else if (wf && VW.files && VW.files.has(wf)) {
     try { if (typeof spStop === 'function') spStop(); speechSynthesis.cancel(); } catch (e) {}
     const a = dnAu = new Audio('audio/daily/words/' + wf + (VW.v ? '?v=' + VW.v : ''));
     a.onended = a.onpause = done;
@@ -995,7 +1008,7 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
     const isS = D && D.e && D.e.type === 'sentence' && dnNorm(fb) === dnNorm(D.e.text); // 整句詳解：句子本身放 vocab/，不是單字庫
     const shared = !!f.wf && !isS, dir = inW ? 'audio/daily/words/' : 'audio/daily/vocab/';
     const name = inW ? f.wf : !inV && !shared && D && D.e && DN_SENT_SUF.test(suf) ? dnFutureName(D.e, suf, fb) : f.nf; // 還沒錄的句子：顯示之後會用的新檔名
-    out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3', has: !!(inW || inV) });
+    out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: (c => c ? `🔊 播文章 ${c.id} 第 ${c.i + 1} 句；這個檔是備用` : inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3')(dnClip(fb, suf)), has: !!(inW || inV) });
   });
   const seen = new Set(); return out.filter(r => { const k = r.dir + r.name + '|' + r.suf + '|' + r.text; if (seen.has(k)) return false; seen.add(k); return true; });
 }
