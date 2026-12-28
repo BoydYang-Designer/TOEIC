@@ -728,7 +728,8 @@ body.rd-min #sp-ctl>div>button>span[aria-hidden]{font-size:1rem}
 /* 文章區（英文內文、中文翻譯那一塊）的底：非常淡的藍，比五張卡片更淡；單字黃底稍微加深，在藍底上才清楚 */
 #main .day-read{background:#f3f6fe;border-color:#d9e0f8}
 .dark #main .day-read{background:#121930;border-color:#2b3658}
-#main .day-read mark.hl{background:rgba(251,191,36,.26)}
+html:not(.dark) #main .day-read mark.hl,html:not(.dark) #main .day-read .mk-word{background:rgba(251,191,36,.26)}
+html:not(.dark) #main .day-read mark.hl .mk-word,html:not(.dark) #main .day-read .mk-word mark.hl{background:transparent}
 /* 五張卡片點進去的視窗（#day-pop）：和卡片同一套淺藍，只影響這五個視窗。
    --c1 卡片底、--c2 卡片框、--c3 一般按鈕、--c4 滑過、--c5 選中／主要按鈕、--c6 選中的框、--c7 選項底、--t1 按鈕字、--t2 選中的字。
    答對綠、答錯紅、收藏黃、錄音紅、圓形麥克風都不動 */
