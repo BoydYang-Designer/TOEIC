@@ -4484,6 +4484,15 @@
    "text": "A large portion of sales comes from online.",
    "size": 30336
   },
+  "audio/daily/vocab/a-large-portion-of-the-budget-goes-to-rent-fe5f93a0a0a6.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "A large portion of the budget goes to rent.",
+   "size": 25536
+  },
   "audio/daily/vocab/a-large-portion-of-the-budget-is-for-ads-7c2c5f229dca.mp3": {
    "voice": "am_puck",
    "want": "am_puck",
@@ -14940,6 +14949,15 @@
    "text": "After the takeover, the new owner kept all current staff.",
    "size": 26352
   },
+  "audio/daily/vocab/after-the-team-dinner-we-decided-to-split-the-bill-d67e83bb679a.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "After the team dinner, we decided to split the bill.",
+   "size": 27840
+  },
   "audio/daily/vocab/after-the-trade-show-we-felt-completely-exhausted-90bda351c49e.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -17253,6 +17271,15 @@
    "date": "2026-12-24 17:23",
    "text": "All new drivers need a physical exam before starting work.",
    "size": 38208
+  },
+  "audio/daily/vocab/all-new-employees-are-required-to-attend-the-safety-training-911618cfd171.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "All new employees are required to attend the safety training.",
+   "size": 33600
   },
   "audio/daily/vocab/all-new-employees-are-subject-to-a-three-month-trial-period-631a4d3fa515.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -30367,6 +30394,15 @@
    "date": "2026-12-27 04:30",
    "text": "Be careful not to fall.",
    "size": 17472
+  },
+  "audio/daily/vocab/be-careful-not-to-spill-coffee-on-the-contract-edbd9f4635f4.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Be careful not to spill coffee on the contract.",
+   "size": 27840
   },
   "audio/daily/vocab/be-careful-not-to-spill-the-soup-7338eeaddf89.mp3": {
    "voice": "af_jessica",
@@ -85217,6 +85253,33 @@
    "text": "For example, many people drink more in social situations than they would ever drink alone.",
    "size": 52416
   },
+  "audio/daily/vocab/excavate_en.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to dig in the ground to make a space, or to dig out old things",
+   "size": 36864
+  },
+  "audio/daily/vocab/excavate_se1.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to remove earth to make a hole or space",
+   "size": 24192
+  },
+  "audio/daily/vocab/excavate_se2.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to carefully dig out old things from the ground",
+   "size": 28800
+  },
   "audio/daily/vocab/exceed_en.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -130327,6 +130390,15 @@
    "text": "I am writing to inquire about the status of my order.",
    "size": 21888
   },
+  "audio/daily/vocab/i-am-writing-to-inquire-about-your-delivery-options-cf663f62794c.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "I am writing to inquire about your delivery options.",
+   "size": 31488
+  },
   "audio/daily/vocab/i-am-writing-to-request-authorization-for-the-overseas-trip-9a557b9e2e3f.mp3": {
    "text": "I am writing to request authorization for the overseas trip.",
    "size": 29088
@@ -142120,12 +142192,10 @@
    "size": 28800
   },
   "audio/daily/vocab/i-was-reimbursed-for-the-hotel-bill-last-friday-28aa8080a7fc.mp3": {
-   "voice": "en-US-AvaMultilingualNeural",
-   "rate": "-10%",
-   "engine": "azure",
-   "date": "2026-10-15 12:01",
    "text": "I was reimbursed for the hotel bill last Friday.",
-   "size": 21312
+   "size": 62494,
+   "engine": "manual",
+   "date": "2026-12-28 21:43"
   },
   "audio/daily/vocab/i-was-relieved-to-hear-the-good-news-37c5994ca752.mp3": {
    "voice": "af_heart",
@@ -142435,6 +142505,15 @@
    "date": "2026-12-27 05:17",
    "text": "I will ask a colleague to help us with the budget.",
    "size": 27072
+  },
+  "audio/daily/vocab/i-will-ask-tina-to-send-you-the-meeting-notes-11ce89f2fc45.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "I will ask Tina to send you the meeting notes.",
+   "size": 25344
   },
   "audio/daily/vocab/i-will-at-in-dcb741d04f60.mp3": {
    "voice": "af_jessica",
@@ -143715,6 +143794,15 @@
    "date": "2026-12-27 16:15",
    "text": "I will show you around the office.",
    "size": 22272
+  },
+  "audio/daily/vocab/i-will-split-the-parking-fee-with-you-today-d37816db65dc.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "I will split the parking fee with you today.",
+   "size": 23040
   },
   "audio/daily/vocab/i-will-sum-up-the-main-results-in-the-last-slide-422b04ffc6c0.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -169218,6 +169306,15 @@
    "text": "Let's split the bill.",
    "size": 15360
   },
+  "audio/daily/vocab/lets-split-up-and-visit-more-clients-this-afternoon-7d28e64a59d6.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Let's split up and visit more clients this afternoon.",
+   "size": 29952
+  },
   "audio/daily/vocab/lets-start-now-3a41c256a1cf.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -175022,6 +175119,15 @@
    "text": "The manager will deal with the customer complaint this afternoon.",
    "size": 22176
   },
+  "audio/daily/vocab/manager-will-divide-new-tasks-among-five-team-members-c0a4f384842d.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The manager will divide the new tasks among five team members.",
+   "size": 36288
+  },
   "audio/daily/vocab/manager-will-inspect-factory-before-shipment-leaves-fec34cb1119e.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -177769,6 +177875,15 @@
    "date": "2026-12-27 05:24",
    "text": "Many people travel in quest of peace.",
    "size": 28224
+  },
+  "audio/daily/vocab/many-people-want-to-apply-for-the-marketing-position-8d07edcc8a32.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "Many people want to apply for the marketing position.",
+   "size": 29760
   },
   "audio/daily/vocab/many-people-work-hard-behind-the-scenes-bca5c8a9f665.mp3": {
    "voice": "af_heart",
@@ -207690,6 +207805,15 @@
    "text": "Our manager sightsees in every city she visits on business.",
    "size": 30816
   },
+  "audio/daily/vocab/our-manager-splits-the-tasks-fairly-every-monday-morning-56705982deed.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Our manager splits the tasks fairly every Monday morning.",
+   "size": 33600
+  },
   "audio/daily/vocab/our-manager-suggested-selling-the-old-machines-by-auction-fb7f40d5f585.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -228737,6 +228861,15 @@
    "text": "Please distribute the handouts.",
    "size": 20544
   },
+  "audio/daily/vocab/please-divide-the-report-into-four-clear-sections-3df79d44e43f.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Please divide the report into four clear sections.",
+   "size": 30336
+  },
   "audio/daily/vocab/please-divide-the-tickets-evenly-among-all-departments-c95c31f27870.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -228906,6 +229039,15 @@
    "date": "2026-11-10 16:09",
    "text": "Please do not disturb the guests in the meeting room.",
    "size": 19296
+  },
+  "audio/daily/vocab/please-do-not-drill-holes-in-the-office-walls-b426ea30a919.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Please do not drill holes in the office walls.",
+   "size": 26688
   },
   "audio/daily/vocab/please-do-not-duplicate-the-work-that-sam-already-finished-ad7dd0cc9b80.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -229364,6 +229506,15 @@
    "date": "2026-11-29 17:12",
    "text": "Please do not overlook the small details in the contract.",
    "size": 33216
+  },
+  "audio/daily/vocab/please-do-not-park-here-while-we-excavate-the-road-388a174b5d86.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "Please do not park here while we excavate the road.",
+   "size": 29184
   },
   "audio/daily/vocab/please-do-not-park-trucks-in-front-of-the-warehouse-2a365c7dd1bf.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -239292,6 +239443,15 @@
    "text": "Please request clarification if the instructions are unclear.",
    "size": 23328
   },
+  "audio/daily/vocab/please-reserve-a-meeting-room-for-our-client-on-monday-c7d564d141b0.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "Please reserve a meeting room for our client on Monday.",
+   "size": 30912
+  },
   "audio/daily/vocab/please-reserve-a-meeting-room-for-ten-oclock-tomorrow-da98f252e4d3.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -243596,6 +243756,15 @@
    "date": "2026-12-27 02:37",
    "text": "Please specify the size you want.",
    "size": 20160
+  },
+  "audio/daily/vocab/please-split-into-three-teams-for-the-next-activity-cf1b42d416bf.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Please split into three teams for the next activity.",
+   "size": 29568
   },
   "audio/daily/vocab/please-split-the-files-into-two-groups-e62ae33c21db.mp3": {
    "voice": "af_heart",
@@ -269465,6 +269634,15 @@
    "date": "2026-12-27 06:07",
    "text": "Scientists hope to cure the disease one day.",
    "size": 24192
+  },
+  "audio/daily/vocab/scientists-hope-to-excavate-the-old-city-next-summer-0fa57347bb9a.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "Scientists hope to excavate the old city next summer.",
+   "size": 29952
   },
   "audio/daily/vocab/scientists-refer-to-as-dedecd6f414c.mp3": {
    "voice": "af_jessica",
@@ -298935,6 +299113,69 @@
    "engine": "azure",
    "date": "2026-11-11 13:29"
   },
+  "audio/daily/vocab/split_en.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to divide into parts, or to share something; also to break open or to separate into groups that disagree",
+   "size": 59520
+  },
+  "audio/daily/vocab/split_pe1.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to divide something into parts",
+   "size": 18816
+  },
+  "audio/daily/vocab/split_pe2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "a way of dividing something, or a disagreement in a group",
+   "size": 30144
+  },
+  "audio/daily/vocab/split_se1.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to divide into smaller parts or groups",
+   "size": 25536
+  },
+  "audio/daily/vocab/split_se2.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to share money or work with other people",
+   "size": 23232
+  },
+  "audio/daily/vocab/split_se3.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to break or tear along a line",
+   "size": 22080
+  },
+  "audio/daily/vocab/split_se4.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "to make people in a group disagree",
+   "size": 22080
+  },
   "audio/daily/vocab/spoil_en.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -308709,6 +308950,15 @@
    "text": "Team events help staff bond with one another quickly.",
    "size": 21600
   },
+  "audio/daily/vocab/team-excavates-ground-before-building-each-new-warehouse-67c79be98320.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "The team excavates the ground before building each new warehouse.",
+   "size": 36288
+  },
   "audio/daily/vocab/team-executed-marketing-plan-without-any-serious-problems-708e9b4cfce6.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -316034,6 +316284,15 @@
    "text": "The ancient temple is on a hill.",
    "size": 25536
   },
+  "audio/daily/vocab/the-angry-customer-demanded-a-full-refund-from-the-store-f29355f424fe.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The angry customer demanded a full refund from the store.",
+   "size": 32832
+  },
   "audio/daily/vocab/the-angry-man-shouted-at-the-clerk-a7e04304abfe.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -322664,6 +322923,15 @@
    "text": "The board is in session, so please wait outside.",
    "size": 28416
   },
+  "audio/daily/vocab/the-board-is-split-over-the-plan-to-move-offices-4509ed5276b0.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The board is split over the plan to move offices.",
+   "size": 27072
+  },
   "audio/daily/vocab/the-board-made-a-bold-decision-to-enter-the-asian-market-1e67350ccc7b.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -324219,6 +324487,15 @@
    "text": "The box should not be open in the first place.",
    "size": 24768
   },
+  "audio/daily/vocab/the-box-split-open-while-the-driver-was-moving-it-30bdadbcf889.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The box split open while the driver was moving it.",
+   "size": 28608
+  },
   "audio/daily/vocab/the-boxes-are-in-the-way-so-nobody-can-enter-5e0bc9055548.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -325382,6 +325659,15 @@
    "text": "The builder underestimated the cost of the roof.",
    "size": 31296
   },
+  "audio/daily/vocab/the-builders-are-excavating-the-area-for-a-parking-garage-aa8008b1d372.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "The builders are excavating the area for a parking garage.",
+   "size": 32256
+  },
   "audio/daily/vocab/the-builders-are-making-good-progress-5a749cf242ea.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -325514,6 +325800,15 @@
    "date": "2026-12-23 09:06",
    "text": "The building manager will permit parking here on weekends.",
    "size": 31296
+  },
+  "audio/daily/vocab/the-building-needs-a-strong-foundation-to-be-safe-3cfa6c10ab1b.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The building needs a strong foundation to be safe.",
+   "size": 27648
   },
   "audio/daily/vocab/the-building-offers-concierge-service-from-eight-to-six-af338dc64022.mp3": {
    "text": "The building offers concierge service from eight to six.",
@@ -332138,6 +332433,15 @@
    "date": "2026-11-09 13:33",
    "text": "The city plans to build three new clinics in rural areas.",
    "size": 24624
+  },
+  "audio/daily/vocab/the-city-plans-to-excavate-a-tunnel-under-the-busy-road-e765297337d5.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "The city plans to excavate a tunnel under the busy road.",
+   "size": 32256
   },
   "audio/daily/vocab/the-city-plans-to-impose-a-new-parking-fee-9291f449e6b1.mp3": {
    "voice": "am_puck",
@@ -344594,6 +344898,15 @@
    "text": "The contractor was accused of cutting corners on the project.",
    "size": 35328
   },
+  "audio/daily/vocab/the-contractor-will-excavate-soil-and-remove-it-by-truck-ed8e62edcd5c.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "The contractor will excavate soil and remove it by truck.",
+   "size": 31872
+  },
   "audio/daily/vocab/the-contractor-will-finish-the-new-office-by-june-267ba37c3421.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -346323,6 +346636,15 @@
    "text": "The crew is flooring the new conference room today.",
    "size": 26880
   },
+  "audio/daily/vocab/the-crew-must-excavate-a-trench-for-the-new-water-pipes-f910cf765cd3.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "The crew must excavate a trench for the new water pipes.",
+   "size": 30912
+  },
   "audio/daily/vocab/the-crew-prepared-the-cabin-for-the-passengers-fc70796f1ee6.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -346356,6 +346678,15 @@
    "date": "2026-11-09 12:44",
    "text": "The crew unloaded the entire shipment within two hours.",
    "size": 23328
+  },
+  "audio/daily/vocab/the-crew-will-begin-to-excavate-the-land-on-monday-a97a9aa61f0e.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "The crew will begin to excavate the land on Monday.",
+   "size": 30720
   },
   "audio/daily/vocab/the-crisis-showed-the-fragility-of-our-supply-chain-e0e03c8e46ab.mp3": {
    "voice": "am_echo",
@@ -354629,6 +354960,15 @@
    "date": "2026-12-27 07:43",
    "text": "The examiner asked me three questions.",
    "size": 25344
+  },
+  "audio/daily/vocab/the-excavation-will-take-about-three-weeks-to-finish-d15afb0a28b0.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The excavation will take about three weeks to finish.",
+   "size": 28992
   },
   "audio/daily/vocab/the-excessive-cost-of-the-repair-surprised-the-manager-8d42c4611f0e.mp3": {
    "text": "The excessive cost of the repair surprised the manager.",
@@ -385511,6 +385851,15 @@
    "text": "The museum opens at ten.",
    "size": 17664
   },
+  "audio/daily/vocab/the-museum-paid-a-team-to-excavate-ancient-coins-f214036aa3c2.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The museum paid a team to excavate ancient coins.",
+   "size": 30144
+  },
   "audio/daily/vocab/the-museum-pays-for-several-expeditions-55afe1d0f7b9.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -388352,6 +388701,15 @@
    "text": "The new machine can cut and drill parts at the same time.",
    "size": 24912
   },
+  "audio/daily/vocab/the-new-machine-can-elevate-heavy-boxes-to-the-second-floor-ee71915094ef.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The new machine can elevate heavy boxes to the second floor.",
+   "size": 35712
+  },
   "audio/daily/vocab/the-new-machine-can-pack-two-hundred-boxes-an-hour-bbb4af895c81.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -389830,6 +390188,15 @@
    "date": "2026-10-16 17:43",
    "text": "The new policy aligns with our goals for the next year.",
    "size": 21456
+  },
+  "audio/daily/vocab/the-new-policy-could-split-the-team-into-two-sides-bb9bf4ed3f56.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The new policy could split the team into two sides.",
+   "size": 28992
   },
   "audio/daily/vocab/the-new-policy-establishes-a-clear-process-for-refunds-dabd34892888.mp3": {
    "voice": "af_heart",
@@ -398072,6 +398439,15 @@
    "date": "2026-12-15 10:20",
    "text": "The participation rate in the survey was higher this year.",
    "size": 33024
+  },
+  "audio/daily/vocab/the-partners-agreed-on-an-equal-split-of-the-income-cccbf52e7d3c.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The partners agreed on an equal split of the income.",
+   "size": 31488
   },
   "audio/daily/vocab/the-partnership-will-open-up-avenues-in-the-european-market-1d1a11280ba2.mp3": {
    "voice": "af_heart",
@@ -409228,6 +409604,15 @@
    "text": "The rest of the order arrived undamaged.",
    "size": 21312
   },
+  "audio/daily/vocab/the-restaurant-asked-her-to-work-a-split-shift-on-friday-61250b6d4fb8.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The restaurant asked her to work a split shift on Friday.",
+   "size": 31296
+  },
   "audio/daily/vocab/the-restaurant-bill-was-higher-than-we-expected-b31dc23a0cdd.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -413888,6 +414273,15 @@
    "date": "2026-12-26 21:02",
    "text": "The screen is sensitive to the lightest touch.",
    "size": 24768
+  },
+  "audio/daily/vocab/the-screen-may-crack-if-you-drop-the-phone-d7e7876150f5.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The screen may crack if you drop the phone.",
+   "size": 24192
   },
   "audio/daily/vocab/the-screen-on-my-laptop-is-too-small-for-reports-98ca8e3d93de.mp3": {
    "voice": "am_puck",
@@ -432678,6 +433072,15 @@
    "text": "The trainer will explain the new system to our staff.",
    "size": 20736
   },
+  "audio/daily/vocab/the-trainer-will-split-the-new-staff-into-small-groups-5c25b297b52a.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The trainer will split the new staff into small groups.",
+   "size": 28032
+  },
   "audio/daily/vocab/the-trainer-will-take-attendance-at-the-start-of-each-class-5513f8e7d74d.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -434489,6 +434892,15 @@
    "text": "The two companies reached a settlement over the late payment.",
    "size": 31488
   },
+  "audio/daily/vocab/the-two-companies-split-the-advertising-budget-last-year-ec8248189ca3.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The two companies split the advertising budget last year.",
+   "size": 32832
+  },
   "audio/daily/vocab/the-two-companies-struck-a-deal-last-friday-e00f051fd6c1.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
@@ -434614,6 +435026,15 @@
    "date": "2026-12-27 06:37",
    "text": "The two countries trade in food.",
    "size": 19968
+  },
+  "audio/daily/vocab/the-two-departments-agreed-to-split-the-cost-of-training-3d29d0f77006.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The two departments agreed to split the cost of training.",
+   "size": 29568
   },
   "audio/daily/vocab/the-two-departments-finally-reached-an-agreement-on-costs-50ed4c5c14c3.mp3": {
    "voice": "af_heart",
@@ -435595,6 +436016,15 @@
    "date": "2026-12-27 08:56",
    "text": "The two rulings do not agree with each other.",
    "size": 24384
+  },
+  "audio/daily/vocab/the-two-sales-teams-will-merge-in-january-5940697017d5.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The two sales teams will merge in January.",
+   "size": 27648
   },
   "audio/daily/vocab/the-two-satellites-follow-different-orbits-around-the-planet-b162b6b8cd65.mp3": {
    "voice": "af_heart",
@@ -439520,6 +439950,15 @@
    "date": "2026-12-27 04:17",
    "text": "The wood has a reddish color.",
    "size": 23808
+  },
+  "audio/daily/vocab/the-wooden-desk-may-split-if-it-gets-too-dry-9a703dd85929.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "The wooden desk may split if it gets too dry.",
+   "size": 25920
   },
   "audio/daily/vocab/the-word-has-different-meanings-in-different-contexts-5b36b6d3ae34.mp3": {
    "voice": "af_jessica",
@@ -451136,6 +451575,15 @@
    "text": "They will construct a new bridge.",
    "size": 19968
   },
+  "audio/daily/vocab/they-will-demolish-the-old-warehouse-next-month-c084cd2cf82e.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "They will demolish the old warehouse next month.",
+   "size": 28032
+  },
   "audio/daily/vocab/they-will-discharge-her-when-she-can-walk-1abfc280e9cc.mp3": {
    "voice": "am_puck",
    "want": "am_puck",
@@ -451144,6 +451592,15 @@
    "date": "2026-12-27 08:57",
    "text": "They will discharge her when she can walk.",
    "size": 21312
+  },
+  "audio/daily/vocab/they-will-excavate-the-foundation-of-the-new-factory-in-may-a07b2072531d.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "They will excavate the foundation of the new factory in May.",
+   "size": 31872
   },
   "audio/daily/vocab/they-will-film-the-interview-in-the-main-lobby-e5ef86b814c9.mp3": {
    "voice": "af_heart",
@@ -475013,6 +475470,15 @@
    "text": "Visitors must get permission before taking photos in the factory.",
    "size": 39168
   },
+  "audio/daily/vocab/visitors-must-not-spit-on-the-factory-floor-69bb4f564a51.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Visitors must not spit on the factory floor.",
+   "size": 27456
+  },
   "audio/daily/vocab/visitors-must-put-on-dust-mask-before-entering-factory-floor-cf127d4dc88b.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -480851,6 +481317,15 @@
    "text": "We are specializing in cold storage for food products now.",
    "size": 24048
   },
+  "audio/daily/vocab/we-are-splitting-the-large-order-into-two-shipments-71b5c23e847f.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We are splitting the large order into two shipments.",
+   "size": 27456
+  },
   "audio/daily/vocab/we-are-still-deciding-where-to-eat-55e5b70ebf69.mp3": {
    "voice": "af_jessica",
    "want": "af_jessica",
@@ -482977,6 +483452,15 @@
    "date": "2026-12-26 20:51",
    "text": "We can solve the problem in a short online meeting.",
    "size": 29184
+  },
+  "audio/daily/vocab/we-can-split-the-meeting-into-two-shorter-sessions-6e7ab8d46f97.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We can split the meeting into two shorter sessions.",
+   "size": 27456
   },
   "audio/daily/vocab/we-can-split-these-four-steps-into-two-phases-16cabc13fb28.mp3": {
    "voice": "af_jessica",
@@ -488113,6 +488597,15 @@
    "text": "We had to decline the request because of budget limits.",
    "size": 30912
   },
+  "audio/daily/vocab/we-had-to-dig-a-small-hole-for-the-sign-9d5f56521a99.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We had to dig a small hole for the sign.",
+   "size": 24384
+  },
   "audio/daily/vocab/we-had-to-disable-the-link-because-it-contained-an-error-481e139fd66c.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -493166,6 +493659,15 @@
    "text": "We must establish clear rules before the project starts.",
    "size": 32064
   },
+  "audio/daily/vocab/we-must-excavate-two-meters-before-laying-the-pipes-c56833fec51f.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We must excavate two meters before laying the pipes.",
+   "size": 31296
+  },
   "audio/daily/vocab/we-must-explain-the-situation-to-our-customers-ed3c36f13877.mp3": {
    "voice": "af_jessica",
    "want": "af_jessica",
@@ -494657,6 +495159,15 @@
    "date": "2026-12-27 05:38",
    "text": "We need a parking permit.",
    "size": 16896
+  },
+  "audio/daily/vocab/we-need-a-permit-before-we-can-excavate-the-site-23c657a76563.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "We need a permit before we can excavate the site.",
+   "size": 28224
   },
   "audio/daily/vocab/we-need-a-permit-before-we-reopen-the-adit-25dee19c15ec.mp3": {
    "voice": "af_heart",
@@ -501865,6 +502376,15 @@
    "text": "We rented a trade show booth for the three-day event.",
    "size": 22752
   },
+  "audio/daily/vocab/we-rented-an-excavator-for-the-building-project-1d836fd852de.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We rented an excavator for the building project.",
+   "size": 27840
+  },
   "audio/daily/vocab/we-rented-an-oceanfront-room-efe5fd97ffa0.mp3": {
    "voice": "am_puck",
    "want": "am_puck",
@@ -501924,6 +502444,15 @@
    "date": "2026-11-10 15:52",
    "text": "We will reply to your correspondence within three working days.",
    "size": 23904
+  },
+  "audio/daily/vocab/we-request-that-you-reply-by-friday-afternoon-fd5f6df0ef76.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We request that you reply by Friday afternoon.",
+   "size": 29952
   },
   "audio/daily/vocab/we-requested-a-quotation-for-two-hundred-printer-cartridges-1720d1176913.mp3": {
    "voice": "af_heart",
@@ -503116,6 +503645,15 @@
    "text": "We sent you a coupon as a thank-you for your order.",
    "size": 20448
   },
+  "audio/daily/vocab/we-separate-urgent-emails-from-the-other-messages-63e18a265c61.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We separate urgent emails from the other messages.",
+   "size": 28800
+  },
   "audio/daily/vocab/we-separated-the-urgent-orders-from-the-regular-ones-3bc1d249d8db.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -503320,6 +503858,15 @@
    "date": "2026-12-27 16:14",
    "text": "We share an office on the third floor.",
    "size": 21504
+  },
+  "audio/daily/vocab/we-share-an-office-with-the-marketing-team-b61ecb0ef37e.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We share an office with the marketing team.",
+   "size": 25536
   },
   "audio/daily/vocab/we-share-ideas-at-the-monday-meeting-f74c78e041ca.mp3": {
    "voice": "am_puck",
@@ -510365,6 +510912,15 @@
    "text": "We will split the cost of the venue equally.",
    "size": 18144
   },
+  "audio/daily/vocab/we-will-split-the-profits-at-the-end-of-the-year-258b29472695.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We will split the profits at the end of the year.",
+   "size": 24192
+  },
   "audio/daily/vocab/we-will-start-with-a-pilot-in-the-taipei-office-ba3d81984be2.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -510862,6 +511418,15 @@
    "date": "2026-12-12 15:43",
    "text": "We would like to put forward a proposal for your review.",
    "size": 30144
+  },
+  "audio/daily/vocab/we-would-like-to-request-a-copy-of-the-invoice-64c88c379c9e.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "We would like to request a copy of the invoice.",
+   "size": 26112
   },
   "audio/daily/vocab/we-would-like-to-show-you-a-revolutionary-way-to-cut-costs-d647e35cbb0d.mp3": {
    "voice": "af_heart",
@@ -517552,6 +518117,15 @@
    "text": "Workers dug a hole in the road.",
    "size": 19584
   },
+  "audio/daily/vocab/workers-excavated-a-large-hole-behind-the-office-last-week-13de16eebc17.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "Workers excavated a large hole behind the office last week.",
+   "size": 37056
+  },
   "audio/daily/vocab/workers-fill-the-boxes-with-samples-before-shipping-d432fd8933d5.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -517676,6 +518250,15 @@
    "date": "2026-12-26 21:17",
    "text": "Workers may be restless before a long holiday.",
    "size": 27072
+  },
+  "audio/daily/vocab/workers-may-unearth-old-objects-during-the-building-work-22a36aeefb83.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Workers may unearth old objects during the building work.",
+   "size": 31488
   },
   "audio/daily/vocab/workers-moved-the-table-sideways-to-make-more-room-e05af3d0b035.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -519080,6 +519663,15 @@
    "date": "2026-12-27 05:30",
    "text": "Would you like to sit outside?",
    "size": 17856
+  },
+  "audio/daily/vocab/would-you-like-to-split-the-hotel-charges-between-us-c9d2e933de13.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "Would you like to split the hotel charges between us?",
+   "size": 27264
   },
   "audio/daily/vocab/would-you-like-to-take-part-in-the-charity-run-000ba0ef7366.mp3": {
    "voice": "am_puck",
@@ -521790,6 +522382,15 @@
    "date": "2026-12-23 15:17",
    "text": "You can rent a pickup truck for fifty dollars a day.",
    "size": 29184
+  },
+  "audio/daily/vocab/you-can-request-a-refund-through-our-website-5c04d3d6c125.mp3": {
+   "voice": "af_heart",
+   "want": "af_heart",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "You can request a refund through our website.",
+   "size": 27072
   },
   "audio/daily/vocab/you-can-request-leave-through-the-employee-portal-92012f16ee00.mp3": {
    "text": "You can request leave through the employee portal.",
@@ -524940,6 +525541,15 @@
   "audio/daily/vocab/you-obtain-approval-from-your-manager-before-booking-trip-fe0f6972bd51.mp3": {
    "text": "You must obtain approval from your manager before booking the trip.",
    "size": 28800
+  },
+  "audio/daily/vocab/you-offer-80-and-i-ask-100-so-lets-split-the-difference-00f2e2899afb.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "You offer $80 and I ask $100, so let's split the difference.",
+   "size": 40896
   },
   "audio/daily/vocab/you-often-decide-what-to-do-next-based-on-9f08961996a9.mp3": {
    "voice": "am_echo",
@@ -531373,6 +531983,15 @@
    "engine": "kokoro",
    "date": "2026-12-27 07:44",
    "text": "a rehabilitation program",
+   "size": 19392
+  },
+  "audio/daily/words/a-request-for.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "a request for",
    "size": 19392
   },
   "audio/daily/words/a-revised-edition.mp3": {
@@ -541962,6 +542581,15 @@
    "text": "as previously mentioned",
    "size": 22464
   },
+  "audio/daily/words/as-required-by-law.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "as required by law",
+   "size": 16704
+  },
   "audio/daily/words/as-required.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -542143,6 +542771,15 @@
    "engine": "azure",
    "date": "2026-11-11 12:09"
   },
+  "audio/daily/words/ask-a-question.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "ask a question",
+   "size": 14784
+  },
   "audio/daily/words/ask-a-salesperson.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -542164,6 +542801,15 @@
    "date": "2026-12-27 07:10",
    "text": "ask for directions",
    "size": 14592
+  },
+  "audio/daily/words/ask-for-help.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "ask for help",
+   "size": 9600
   },
   "audio/daily/words/ask-for-permission.mp3": {
    "voice": "af_heart",
@@ -542189,6 +542835,15 @@
    "date": "2026-12-27 08:36",
    "text": "ask politely",
    "size": 18624
+  },
+  "audio/daily/words/ask-someone-to.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "ask someone to",
+   "size": 20928
   },
   "audio/daily/words/ask-the-cashier.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -542228,13 +542883,10 @@
    "date": "2026-12-03 08:52"
   },
   "audio/daily/words/ask.mp3": {
-   "voice": "af_sky",
-   "want": "af_sky",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-27 04:32",
    "text": "ask",
-   "size": 9984
+   "size": 31565,
+   "engine": "manual",
+   "date": "2026-12-28 21:43"
   },
   "audio/daily/words/asleep.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -547927,6 +548579,15 @@
    "date": "2026-12-27 07:53",
    "text": "be replaced by",
    "size": 15744
+  },
+  "audio/daily/words/be-requested-to-attend.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "be requested to attend",
+   "size": 18432
   },
   "audio/daily/words/be-required-to.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -575574,12 +576235,30 @@
    "engine": "azure",
    "date": "2026-11-10 15:43"
   },
+  "audio/daily/words/demand-a-refund.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "demand a refund",
+   "size": 15360
+  },
   "audio/daily/words/demand-for.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-21 22:43"
+  },
+  "audio/daily/words/demand-to-know.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "demand to know",
+   "size": 19008
   },
   "audio/daily/words/demanded.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -580697,6 +581376,15 @@
    "text": "divide into groups",
    "size": 15168
   },
+  "audio/daily/words/divide-something-among-someone.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "divide something among someone",
+   "size": 19584
+  },
   "audio/daily/words/divide-the-cost.mp3": {
    "voice": "am_echo",
    "want": "am_echo",
@@ -580722,13 +581410,10 @@
    "size": 19008
   },
   "audio/daily/words/divided.mp3": {
-   "voice": "am_echo",
-   "want": "am_echo",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-24 08:55",
    "text": "divided",
-   "size": 11712
+   "size": 32819,
+   "engine": "manual",
+   "date": "2026-12-28 21:43"
   },
   "audio/daily/words/dividend-payment.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -580758,13 +581443,10 @@
    "date": "2026-11-10 16:09"
   },
   "audio/daily/words/divides.mp3": {
-   "voice": "af_jessica",
-   "want": "af_jessica",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-27 07:26",
    "text": "divides",
-   "size": 8640
+   "size": 36581,
+   "engine": "manual",
+   "date": "2026-12-28 21:43"
   },
   "audio/daily/words/dividing-into.mp3": {
    "voice": "am_echo",
@@ -589532,6 +590214,105 @@
    "date": "2026-12-24 17:23",
    "text": "exams",
    "size": 16896
+  },
+  "audio/daily/words/excavate-a-site.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavate a site",
+   "size": 20160
+  },
+  "audio/daily/words/excavate-a-trench.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavate a trench",
+   "size": 14784
+  },
+  "audio/daily/words/excavate-a-tunnel.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavate a tunnel",
+   "size": 15744
+  },
+  "audio/daily/words/excavate-soil.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavate soil",
+   "size": 15360
+  },
+  "audio/daily/words/excavate-the-foundation.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavate the foundation",
+   "size": 18432
+  },
+  "audio/daily/words/excavate.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavate",
+   "size": 11904
+  },
+  "audio/daily/words/excavated.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavated",
+   "size": 14016
+  },
+  "audio/daily/words/excavates.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavates",
+   "size": 17280
+  },
+  "audio/daily/words/excavating.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:46",
+   "text": "excavating",
+   "size": 13632
+  },
+  "audio/daily/words/excavation.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "excavation",
+   "size": 13632
+  },
+  "audio/daily/words/excavator.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "excavator",
+   "size": 14400
   },
   "audio/daily/words/exceed-expectations.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -600729,6 +601510,15 @@
    "engine": "azure",
    "date": "2026-11-09 11:03"
   },
+  "audio/daily/words/further-inquiries.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "further inquiries",
+   "size": 20352
+  },
   "audio/daily/words/further.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -608465,6 +609255,15 @@
    "date": "2026-12-27 04:46",
    "text": "high ceiling",
    "size": 13056
+  },
+  "audio/daily/words/high-demand-for.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "high demand for",
+   "size": 15744
   },
   "audio/daily/words/high-frequency.mp3": {
    "voice": "af_jessica",
@@ -617380,6 +618179,24 @@
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-10-16 16:45"
+  },
+  "audio/daily/words/inquire-about.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "inquire about",
+   "size": 14208
+  },
+  "audio/daily/words/inquire-whether.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "inquire whether",
+   "size": 12096
   },
   "audio/daily/words/inquire.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -640665,13 +641482,10 @@
    "size": 14592
   },
   "audio/daily/words/off-site.mp3": {
-   "voice": "am_echo",
-   "want": "am_echo",
-   "rate": "-10%",
-   "engine": "kokoro",
-   "date": "2026-12-23 17:16",
    "text": "off-site",
-   "size": 11328
+   "size": 31565,
+   "engine": "manual",
+   "date": "2026-12-28 21:43"
   },
   "audio/daily/words/off-the-shelf-parts.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -667116,6 +667930,15 @@
    "engine": "azure",
    "date": "2026-10-12 20:17"
   },
+  "audio/daily/words/request-a-replacement.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "request a replacement",
+   "size": 16896
+  },
   "audio/daily/words/request-an-extension.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -667141,6 +667964,24 @@
    "text": "request for quotation",
    "size": 17280
   },
+  "audio/daily/words/request-information.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "request information",
+   "size": 16512
+  },
+  "audio/daily/words/request-permission.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "request permission",
+   "size": 11712
+  },
   "audio/daily/words/request-reinstatement.mp3": {
    "voice": "af_heart",
    "want": "af_heart",
@@ -667149,6 +667990,15 @@
    "date": "2026-12-04 17:32",
    "text": "request reinstatement",
    "size": 16896
+  },
+  "audio/daily/words/request-time-off.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:48",
+   "text": "request time off",
+   "size": 14400
   },
   "audio/daily/words/request.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
@@ -683395,6 +684245,15 @@
    "text": "spiritual",
    "size": 13824
   },
+  "audio/daily/words/spit.mp3": {
+   "voice": "af_sky",
+   "want": "af_sky",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "spit",
+   "size": 9024
+  },
   "audio/daily/words/spite.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "rate": "-10%",
@@ -683413,6 +684272,24 @@
    "engine": "azure",
    "date": "2026-11-10 15:49"
   },
+  "audio/daily/words/split-into.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "split into",
+   "size": 13824
+  },
+  "audio/daily/words/split-shift.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "split shift",
+   "size": 17472
+  },
   "audio/daily/words/split-the-bill.mp3": {
    "voice": "af_sarah",
    "want": "af_sarah",
@@ -683422,12 +684299,57 @@
    "text": "split the bill",
    "size": 18816
   },
+  "audio/daily/words/split-the-cost.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "split the cost",
+   "size": 12864
+  },
+  "audio/daily/words/split-the-difference.mp3": {
+   "voice": "af_aoede",
+   "want": "af_aoede",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "split the difference",
+   "size": 15168
+  },
+  "audio/daily/words/split-up.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "split up",
+   "size": 15552
+  },
   "audio/daily/words/split.mp3": {
    "voice": "en-US-AvaMultilingualNeural",
    "want": "en-US-Ava:DragonHDLatestNeural",
    "rate": "-10%",
    "engine": "azure",
    "date": "2026-11-20 13:21"
+  },
+  "audio/daily/words/splits.mp3": {
+   "voice": "af_sarah",
+   "want": "af_sarah",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "splits",
+   "size": 14784
+  },
+  "audio/daily/words/splitting.mp3": {
+   "voice": "af_jessica",
+   "want": "af_jessica",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "splitting",
+   "size": 8448
   },
   "audio/daily/words/spoil-a-child.mp3": {
    "voice": "af_aoede",
@@ -702458,6 +703380,15 @@
    "date": "2026-12-21 08:59",
    "text": "unduly",
    "size": 13248
+  },
+  "audio/daily/words/unearth.mp3": {
+   "voice": "af_kore",
+   "want": "af_kore",
+   "rate": "-10%",
+   "engine": "kokoro",
+   "date": "2026-12-28 21:47",
+   "text": "unearth",
+   "size": 10560
   },
   "audio/daily/words/uneasily.mp3": {
    "voice": "af_sky",
