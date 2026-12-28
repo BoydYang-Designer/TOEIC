@@ -196,7 +196,7 @@
       const useW = inW || (!inV && !!wf), name = useW ? wf : nf, dir = useW ? 'audio/daily/words/' : 'audio/daily/vocab/';
       if (seen.has(dir + name)) return;
       seen.add(dir + name);
-      slots.push({ label: o.label, text: s ? s.dataset.w : o.text, dir, name: !(inW || inV) && !useW && !s ? dnNewName(o.text, r.words && r.words.length ? r.words : [r.word]) : name, has: inW || inV, tag: !(inW || inV) ? '無 mp3' : s ? '沿用詳解音檔' : inW ? '共用單字庫' : '深入詳解例句' });
+      slots.push({ label: o.label, text: s ? s.dataset.w : o.text, dir, name: !(inW || inV) && !useW && !s ? dnNewName(o.text, r.words && r.words.length ? r.words : [r.word]) : name, has: inW || inV, clip: !useW && !!dnClip(s ? s.dataset.w : o.text, '_ctx'), tag: !(inW || inV) ? (!useW && dnClip(s ? s.dataset.w : o.text, '_ctx') ? '🔊 播文章 mp3（不用補錄）' : '無 mp3') : s ? '沿用詳解音檔' : inW ? '共用單字庫' : '深入詳解例句' });
     }));
     const all = FILE.concat(load()), gone = new Set(all.flatMap(v => v.replaces && v.a ? v.replaces : []));
     const used = new Set(all.filter(r => r.a && !gone.has(r.id)).flatMap(speakables).filter(o => !o.isWord).map(o => dnSentFile(o.text) || dnSlug(o.text) + '.mp3'));

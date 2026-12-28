@@ -344,6 +344,16 @@ else:
         json.dump(vi, f, ensure_ascii=False, separators=(',', ':'))
     print('\nTSL 單字總表：已收錄 %d / %d 字，還缺 %d 字 → 已寫入 vocab_index.json' % (len(learned), len(tsl), len(tsl) - len(learned)))
 
+# ===== 文章原句清單 audio/daily/clips.json：單字的「文章那一句」能直接播文章 mp3 的哪一段（clip.js 使用）=====
+try:
+    import importlib.util
+    _cs = importlib.util.spec_from_file_location('clips_mod', os.path.join(ROOT, 'clips_文章片段清單.py'))
+    _cm = importlib.util.module_from_spec(_cs)
+    _cs.loader.exec_module(_cm)
+    _cm.update(ROOT)
+except Exception as _e:
+    print('⚠ 文章原句清單沒有更新（其他清單不受影響）：%s' % _e)
+
 # ===== 網站檔案清單 site_files.json（給 index 維護總覽的「專案地圖」找沒用到的檔案）=====
 _skip = {'.git', '.vscode', '__pycache__', 'node_modules'}
 _sf = {'v': int(time.time()), 'files': [], 'dirs': {}}

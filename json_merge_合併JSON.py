@@ -5002,6 +5002,11 @@ class _MergedSpeech(object):
     def write_manifest(self, root, log=print):
         return self.mod.write_manifest(root, log)
 
+    def note(self):
+        """待錄清單的補充說明（有句子在等文章對時才有）。"""
+        f = getattr(self.mod, 'clip_note', None)
+        return f() if f and self.part == 'daily' else ''
+
 
 def _load_script(modname, path):
     spec = importlib.util.spec_from_file_location(modname, path)
@@ -5367,7 +5372,11 @@ def open_manual(root, key, folder, scope, state):
         timing_btn.configure(state='normal' if S['key'] == 'daily' else 'disabled')
         groups = []
         try:
-            groups = speech_module(S['key']).build_plan(Path(S['folder']))
+            sm = speech_module(S['key'])
+            groups = sm.build_plan(Path(S['folder']))
+            note = getattr(sm, 'note', lambda: '')()
+            if note:
+                log('※ ' + note)
         except Exception as ex:
             messagebox.showerror('無法讀取待錄清單', '%s' % ex, parent=win)
         sc = S['scope'] if (only_var.get() and S['scope'] is not None) else None

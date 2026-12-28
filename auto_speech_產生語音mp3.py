@@ -74,6 +74,7 @@ Azure 設定：金鑰與區域只從 Windows 環境變數讀取（絕不寫進�
 """
 import asyncio
 import importlib
+import importlib.util
 import json
 import math
 import os
@@ -173,6 +174,7 @@ MAKE_DEEP = True              # 深入詳解（word_deep.json）：單字（共�
 MAKE_PASSAGE = True           # 文章整篇 audio/daily/{id}.mp3
 MAKE_VOCAB = True             # 詳解項目本身（單字／片語／句子）
 MAKE_CTX = True               # 含該字的那一句
+USE_CLIPS = True              # 句子就是文章裡的一句、而且能直接播文章 mp3 的，不另外錄（判斷在 clips_文章片段清單.py）；改成 False＝全部都錄
 MAKE_EXAMPLES = True          # 詳解頁的例句
 MAKE_COLLOC = True            # 常用搭配的片語與例句（collocations[].phrase／example）
 MAKE_FORMS = True             # 屈折變化的字（forms[].w，共用庫）＋ 它的例句（forms[].example.en）_fx{k}.mp3（逐篇存放）
@@ -348,6 +350,41 @@ def need(path, sig, rate, text=None):
     same = (rec.get("engine") == ENGINE and want == sig and (rec.get("mark") or sig_ok(rec.get("voice") or "", sig))
             and (rec.get("rate") or "") == (rate or ""))
     return None if same else "redo"
+
+
+def load_clips(root, items):
+    """plan_daily 開始時呼叫：每一句文章原句能不能直接播文章 mp3 → STATE["clips"]＝{識別碼: clip／wait／rec}。算不出來就照舊全部列入。"""
+    STATE.update(clips={}, clip_skip=set(), clip_wait=set())
+    f = Path(root) / "clips_文章片段清單.py"
+    if not USE_CLIPS:
+        return
+    try:
+        spec = importlib.util.spec_from_file_location("clips_mod", f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        STATE["clips"] = mod.build(root, items)[1]
+    except Exception as ex:
+        print(f"⚠ 無法判斷哪些句子能播文章 mp3，這次照舊全部列入：{ex}")
+
+
+def need_sent(path, sig, rate, text):
+    """句子 mp3 用：能直接播文章 mp3 的不用錄；文章還沒對時的先不錄（對時後才知道要不要錄）。其餘同 need()。
+    清理孤兒檔時（STATE["wanted"]）不套用，所以現有的句子 mp3 不會被當成孤兒。"""
+    st = None if STATE.get("wanted") is not None or OLD_KEEP.search(Path(path).name) else (STATE.get("clips") or {}).get(sent_id(text))
+    if st == "clip":
+        STATE["clip_skip"].add(sent_id(text))
+        return None
+    r = need(path, sig, rate, text)
+    if r == "new" and st == "wait":
+        STATE["clip_wait"].add(sent_id(text))
+        return None
+    return r
+
+
+def clip_note():
+    """清單下方的說明：有幾句先不錄。沒有就回傳空字串。"""
+    w = len(STATE.get("clip_wait") or ())
+    return f"有 {w} 句文章原句先不錄：文章還沒有 mp3 或還沒對時。請先對時（daily_timestamps_文章對時.py），再回來按「重新掃描」；能播文章 mp3 的就不用錄。" if w else ""
 
 
 def record(path, sig, rate, want=None, text=""):
@@ -1174,7 +1211,7 @@ def deep_jobs(root: Path, items, vdir, wdir, seen):
         jobs = []
         for p, t in want:
             voice = daily_voice(olds.get(p, p), t, "例句" if p.parent == vdir else None)
-            state = need(p, voice, VOCAB_RATE, t)
+            state = (need_sent if p.parent == vdir else need)(p, voice, VOCAB_RATE, t)
             if not state or p in seen:
                 continue
             seen.add(p)
@@ -1309,6 +1346,7 @@ def plan_daily(root: Path):
         if legacy:
             print(f"⚠ vocab/ 還有 {len(legacy)} 個舊檔名（{legacy[0]} …）。請先執行 migrate_vocab_names.py，否則下面會把它們當成「缺檔」重錄一次。")
         scan_sents(root)
+        load_clips(root, items)
         shared = lambda t: f"@{slug(t)}.mp3"   # 「@」開頭＝共用發音庫 words/ 的檔
         for e in collect_entries(root, items):
             own = [e["text"], e.get("lemma") or ""] + [f["w"] for f in e.get("forms") or [] if isinstance(f, dict) and isinstance(f.get("w"), str)]   # 新檔名永遠保留的字：主單字與它的變化形（want 第三欄＝這一筆自己的字，也保留）
@@ -1440,7 +1478,7 @@ def plan_daily(root: Path):
                     if not p:
                         continue
                     voice = daily_voice(vdir / n, t)   # 聲音照舊規則的檔名挑（類別與輪流方式不變）
-                    r = need(p, voice, VOCAB_RATE, t)
+                    r = need_sent(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
@@ -1464,7 +1502,7 @@ def plan_daily(root: Path):
                     if not p:
                         continue
                     voice = daily_voice(vdir / f"{slug(s)}.mp3", s, "其他")
-                    r = need(p, voice, VOCAB_RATE, s)
+                    r = need_sent(p, voice, VOCAB_RATE, s)
                     if not r or p in seen:
                         continue
                     seen.add(p)
@@ -1484,7 +1522,7 @@ def plan_daily(root: Path):
                     if not p:
                         continue
                     voice = daily_voice(vdir / f"{slug(t)}.mp3", t, "片語")
-                    r = need(p, voice, VOCAB_RATE, t)
+                    r = need_sent(p, voice, VOCAB_RATE, t)
                     if not r or p in seen:
                         continue
                     seen.add(p)
@@ -2767,6 +2805,8 @@ def run_gui(root: Path, spec: Spec):
 
     def reload_plan():
         S["groups"] = spec.plan(root)
+        if spec.daily and clip_note():
+            log("※ " + clip_note())
         S["checked"] = set()
         if spec.daily:
             files = [f.name for f in sorted(root.glob(MARK_GLOB))]
@@ -3129,6 +3169,8 @@ def parse_selection(ans, groups):
 
 def run_cli(root: Path, spec: Spec, dry: bool):
     groups = spec.plan(root)
+    if spec.daily and clip_note():
+        print("※ " + clip_note())
     if "--marked" in sys.argv:   # 只做網頁標記的檔
         groups = [dict(g, jobs=[j for j in g["jobs"] if j.get("marked")]) for g in groups]
         groups = [g for g in groups if g["jobs"]]

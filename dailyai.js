@@ -17,7 +17,7 @@ const DAI_FILES = [
   ['notes.js', '回報、入庫、選字面板（圈選後跳出的入庫列 dnBar）、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
   ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps_文章對時.py 一致）。'],
   ['audio.js', '音檔載入與 auCopy 複製（audio/index.json）。'],
-  ['clip.js', '單字的「文章那一句」直接播文章 mp3 的那一段（資料在 audio/daily/clips.json）。'],
+  ['clip.js', '單字的「文章那一句」直接播文章 mp3 的那一段（資料在 audio/daily/clips.json，由 clips_文章片段清單.py 產生）。'],
   ['speak.js', '語音練習（一句一句）。'],
   ['sentcut.js', '長句分段：播放和跟讀時把超過 16 個字的句子切成小段（切點規則、套用哪幾本、開關、小段的跟讀紀錄）。'],
   ['speechmatch.js', '語音辨識結果與目標句的比對（依檔名推測，用途請自行確認）。'],

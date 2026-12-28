@@ -1008,7 +1008,7 @@ function dnAuSlots() { // 從目前畫面上的 🔊 讀出每一格：和使用
     const isS = D && D.e && D.e.type === 'sentence' && dnNorm(fb) === dnNorm(D.e.text); // 整句詳解：句子本身放 vocab/，不是單字庫
     const shared = !!f.wf && !isS, dir = inW ? 'audio/daily/words/' : 'audio/daily/vocab/';
     const name = inW ? f.wf : !inV && !shared && D && D.e && DN_SENT_SUF.test(suf) ? dnFutureName(D.e, suf, fb) : f.nf; // 還沒錄的句子：顯示之後會用的新檔名
-    out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: (c => c ? `🔊 播文章 ${c.id} 第 ${c.i + 1} 句${inV ? '；這個檔是備用' : '（沒有自錄 mp3，不用補錄）'}` : inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3')(dnClip(fb, suf)), has: !!(inW || inV) });
+    out.push({ suf, label: dnAuLabel(suf), text: fb, base: t, dir: shared && !inV ? 'audio/daily/words/' : dir, name: shared && !inW && !inV ? f.wf : name, tag: (c => c ? `🔊 播文章 ${c.id} 第 ${c.i + 1} 句${inV ? '；這個檔是備用' : '（沒有自錄 mp3，不用補錄）'}` : inW ? '共用單字庫' : inV ? '詳解例句庫' : '無 mp3')(dnClip(fb, suf)), has: !!(inW || inV), clip: !!dnClip(fb, suf) });
   });
   const seen = new Set(); return out.filter(r => { const k = r.dir + r.name + '|' + r.suf + '|' + r.text; if (seen.has(k)) return false; seen.add(k); return true; });
 }
@@ -1044,9 +1044,9 @@ async function dnAuLoadLog() { try { const x = await fetch('voices-log.json', { 
    正規化規則要和 auto_speech_產生語音mp3.py 的 text_key 一致。 */
 const dnAuKey = t => String(t == null ? '' : t).toLowerCase().replace(/[^a-z0-9$%À-ɏ一-鿿]+/g, ' ').trim();
 async function dnAuState(r, log) { // r.state：ok／changed（文字已更新）／replaced（已手動覆蓋）／norec（沒有文字紀錄）／miss（沒有 mp3）
-  if (!r.has) { r.state = 'miss'; return; }
+  if (!r.has) { r.state = r.clip ? 'clip' : 'miss'; return; } // clip＝播文章 mp3，不用錄
   Object.assign(r, await dnAuMeta(r));
-  if (r.gone) { r.has = false; r.state = 'miss'; r.tag = '已刪除（尚未重錄）'; return; }
+  if (r.gone) { r.has = false; r.state = r.clip ? 'clip' : 'miss'; r.tag = '已刪除（尚未重錄）'; return; }
   const rec = log && log[r.dir + r.name];
   if (rec) { r.rec = rec.date || ''; r.voice = rec.voice || ''; }
   if (!rec || !rec.text) { r.state = 'norec'; return; }
@@ -1089,7 +1089,7 @@ function dnAuRender() {
     <td class="p-1.5 whitespace-nowrap"><span class="${dnChip}">${esc(r.label)}</span></td>
     <td class="p-1.5 min-w-[12rem]">${r.state === 'changed' || r.state === 'replaced' ? `<p class="text-xs text-slate-500">舊（紀錄）：<span class="line-through">${esc(r.old)}</span></p><p>新：${esc(r.text)}</p>` : `<p>${esc(r.text)}</p>`}${badge(r)}</td>
     <td class="p-1.5"><button onclick="${play(r, i)}" class="${dnSm}" ${r.has ? '' : 'disabled'}>▶</button></td>
-    <td class="p-1.5 text-xs break-all"><span class="${r.has ? 'text-slate-500' : 'text-rose-500 font-semibold'}">${esc(r.tag)}</span><br><code>${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}</td>
+    <td class="p-1.5 text-xs break-all"><span class="${r.has || r.clip ? 'text-slate-500' : 'text-rose-500 font-semibold'}">${esc(r.tag)}</span><br><code>${esc(r.dir + r.name)}</code>${dnAuCpBtn(r.name)}</td>
     <td class="p-1.5 text-xs whitespace-nowrap text-slate-500">${r.has ? `${r.rec ? '錄 ' + esc(r.rec) : '改 ' + fm(r.mtime)}<br>${kb(r.size)}${r.voice ? '<br>' + esc(r.voice.replace('en-US-', '').replace(':DragonHDLatestNeural', ' HD').replace('MultilingualNeural', ' Multi')) : ''}` : '—'}</td></tr>`;
   const rows = A.slots.map(tr('dn-au-r', (r, i) => `dnAuPlayOne(${i})`)).join('');
   const drows = A.deep.map(tr('dn-au-d', r => `dnAuPlayFile('${esc(r.dir + r.name)}')`)).join('');
@@ -1162,7 +1162,7 @@ function dnSelAudio(t, type) { // 圈選的字／片語 → 共用單字庫 word
       if (hit) return { dir: hit.dir, name: hit.name };
       const no = all.concat(typeof dpAudioSlots === 'function' ? dpAudioSlots().slots : []).filter(r => dnAuKey(r.text) === q), ok = no.find(r => r.has);
       if (ok) return { dir: ok.dir, name: ok.name };
-      if (no.length && VA.files && VW.files) todo = { dir: no[0].dir, name: no[0].name, todo: true };
+      if (no.length && !no[0].clip && VA.files && VW.files) todo = { dir: no[0].dir, name: no[0].name, todo: true };
     } catch (e) {}
   }
   const k = dnSlug(t) + '.mp3', w = VW.files && VW.files.has(k) ? { dir: 'audio/daily/words/', name: k } : null, s = dnSentFile(t), v = s || (VA.files && VA.files.has(k)) ? { dir: 'audio/daily/vocab/', name: s || k } : null;

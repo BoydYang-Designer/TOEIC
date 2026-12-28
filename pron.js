@@ -467,7 +467,7 @@ async function prFAudio() { // 這個詳解每一個 🔊：念的文字、檔�
   const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
   const slots = dnAuSlots(), orph = dnAuOrphans(slots), log = await dnAuLoadLog();
   await Promise.all(slots.map(r => dnAuState(r, log)));
-  const zh = { ok: '正常', changed: '文字已更新，mp3 是舊的', replaced: '已手動覆蓋', norec: '沒有文字紀錄', miss: '沒有 mp3' };
+  const zh = { ok: '正常', changed: '文字已更新，mp3 是舊的', replaced: '已手動覆蓋', norec: '沒有文字紀錄', miss: '沒有 mp3', clip: '播文章 mp3，不用錄' };
   return prFJson('ref_' + prFSlug(D) + '_audio.json', { _說明: '「' + D.e.text + '」詳解頁的音檔清單。', slots: slots.map(r => ({ 位置: r.label, 現在文字: r.text, 錄音時文字: r.old, 檔案: r.dir + r.name, 狀態: zh[r.state] })), 孤兒檔: orph.map(o => ({ 檔案: 'audio/daily/vocab/' + o.name, 理由: o.why })) });
 }
 const prFQCtx = () => { const C = typeof dnReviseCtx === 'function' ? dnReviseCtx() : null; if (!C || typeof qzWordQuizData !== 'function') throw new Error('找不到這個項目（需要新版 quiz.js 與 notes.js）'); return C; };

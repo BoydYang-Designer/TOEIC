@@ -938,6 +938,15 @@ def main():
         return messagebox.showinfo("沒有變更", msg)
 
     json_merge().write_main(jpath, data, compact=True)
+    try:   # 重新判斷哪些句子能直接播文章 mp3（audio/daily/clips.json）
+        import importlib.util
+        root = os.path.dirname(os.path.abspath(jpath))
+        cs = importlib.util.spec_from_file_location("clips_mod", os.path.join(root, "clips_文章片段清單.py"))
+        cm = importlib.util.module_from_spec(cs)
+        cs.loader.exec_module(cm)
+        cm.update(root)
+    except Exception as e:
+        print(f"⚠ 文章原句清單沒有更新（對時已存好）；請執行 scan_audio_更新音檔索引.py：{e}")
 
     msg = f"完成！對時 {n_time} 個、語調資料 {n_curve} 個、重音標註 {n_stress} 個（模型：{MODEL}）。"
     if skipped:
