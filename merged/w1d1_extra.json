@@ -1,0 +1,31 @@
+{
+  "week": 1,
+  "day": 1,
+  "extra_vocab": [
+    {
+      "text": "agenda",
+      "collocation_add": [
+        {
+          "phrase": "have one's own agenda",
+          "zh": "有自己的盤算；另有意圖",
+          "example": {
+            "en": "Some team members have their own agenda during budget meetings.",
+            "zh": "有些團隊成員在預算會議上有自己的盤算。"
+          }
+        },
+        {
+          "phrase": "pursue one's own agenda",
+          "zh": "追求自己的目的；按自己的盤算行事",
+          "example": {
+            "en": "The manager warned us not to pursue our own agenda.",
+            "zh": "經理提醒我們不要只顧追求自己的目的。"
+          }
+        }
+      ],
+      "ex_done": [
+        { "id": "xmy85uc17vuu6", "result": "added" },
+        { "id": "xmy85ukqinsw1", "result": "added" }
+      ]
+    }
+  ]
+}

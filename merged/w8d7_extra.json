@@ -1,0 +1,216 @@
+{
+ "week": 8,
+ "day": 7,
+ "extra_vocab": [
+  {
+   "text": "enrollment",
+   "type": "word",
+   "ipa": "/ɪnˈroʊlmənt/",
+   "pos": "n.",
+   "zh": "註冊、報名；註冊人數",
+   "en": "the act of joining a course, program, or school",
+   "note": "在這篇指領導力工作坊的報名手續，以前用紙本表單，現在全部線上完成。多益常見於課程、福利方案（open enrollment）和學校人數的說明。",
+   "grammar_note": "對應的動詞是 enroll，後面常接 in：enroll in a course；enrollment 這個拼法是美式，英式拼成 enrolment。",
+   "forms": [
+    {
+     "w": "enrollments",
+     "label": "複數",
+     "pos": "n.",
+     "zh": "報名（複數）",
+     "ipa": "/ɪnˈroʊlmənts/",
+     "example": {
+      "en": "Enrollments for the spring workshops increased by thirty percent.",
+      "zh": "春季工作坊的報名人數增加了三成。"
+     }
+    }
+   ],
+   "collocations": [
+    {
+     "phrase": "enrollment in",
+     "zh": "報名參加…",
+     "example": {
+      "en": "Enrollment in the safety course is required for all new staff.",
+      "zh": "所有新進員工都必須報名參加安全課程。"
+     }
+    },
+    {
+     "phrase": "open enrollment",
+     "zh": "開放登記期",
+     "example": {
+      "en": "Open enrollment for health insurance begins on November first.",
+      "zh": "健保方案的開放登記期從十一月一日開始。"
+     }
+    },
+    {
+     "phrase": "enrollment form",
+     "zh": "報名表",
+     "example": {
+      "en": "Please fill out the enrollment form and return it to HR.",
+      "zh": "請填寫報名表並交回人資部門。"
+     }
+    },
+    {
+     "phrase": "enrollment deadline",
+     "zh": "報名截止日",
+     "example": {
+      "en": "The enrollment deadline for the evening class is next Friday.",
+      "zh": "夜間課程的報名截止日是下週五。"
+     }
+    }
+   ],
+   "examples": [
+    {
+     "tag": "電子郵件",
+     "en": "Thank you for your enrollment; your confirmation is attached.",
+     "zh": "謝謝您的報名，確認信已附上。"
+    },
+    {
+     "tag": "學校",
+     "en": "Parents can complete their child's enrollment on the school website.",
+     "zh": "家長可以在學校網站上完成孩子的註冊。"
+    },
+    {
+     "tag": "會議",
+     "en": "Falling enrollment may force us to cancel the advanced course.",
+     "zh": "報名人數下滑可能迫使我們取消進階課程。"
+    }
+   ],
+   "confusable": [
+    {
+     "word": "employment",
+     "ipa": "/ɪmˈplɔɪmənt/",
+     "diff": "拼法開頭相近，但 employment 是「僱用、就業」，不是報名。",
+     "example": {
+      "en": "Proof of employment is required for the loan application.",
+      "zh": "申請貸款需要在職證明。"
+     },
+     "cefr": "B1+",
+     "zh": "僱用、就業",
+     "kind": [
+      "spell",
+      "sound"
+     ]
+    },
+    {
+     "word": "withdrawal",
+     "cefr": "C1",
+     "ipa": "/wɪðˈdrɔːəl/",
+     "diff": "withdrawal 在課程情境指退出，和報名加入相反。",
+     "zh": "退出、撤回",
+     "kind": [
+      "antonym"
+     ],
+     "example": {
+      "en": "Course withdrawal after the first week will not be refunded.",
+      "zh": "第一週之後退出課程將不予退費。"
+     }
+    }
+   ],
+   "similar": [
+    {
+     "word": "registration",
+     "ipa": "/ˌredʒɪˈstreɪʃn/",
+     "diff": "registration 是範圍較廣的登記（活動、車輛、帳號）；enrollment 偏課程、學校或方案。",
+     "example": {
+      "en": "Online registration closes at five o'clock on Friday.",
+      "zh": "線上登記在星期五下午五點截止。"
+     },
+     "cefr": "B2",
+     "zh": "登記、註冊"
+    },
+    {
+     "word": "sign-up",
+     "ipa": "/ˈsaɪnʌp/",
+     "diff": "sign-up 比較口語，常指報名表或報名這個動作；enrollment 較正式。",
+     "example": {
+      "en": "The sign-up sheet for the workshop is on the notice board.",
+      "zh": "工作坊的報名表貼在布告欄上。"
+     },
+     "cefr": "B2",
+     "zh": "報名"
+    }
+   ],
+   "family": [
+    {
+     "w": "tuition",
+     "ipa": "/tuˈɪʃən/",
+     "pos": "n.",
+     "zh": "學費",
+     "example": {
+      "en": "The company will pay the tuition for approved courses.",
+      "zh": "公司會支付核准課程的學費。"
+     }
+    },
+    {
+     "w": "curriculum",
+     "ipa": "/kəˈrɪkjələm/",
+     "pos": "n.",
+     "zh": "課程（整體內容）",
+     "example": {
+      "en": "The training curriculum covers leadership and communication skills.",
+      "zh": "這份訓練課程涵蓋領導與溝通技巧。"
+     }
+    },
+    {
+     "w": "participant",
+     "ipa": "/pɑːrˈtɪsəpənt/",
+     "pos": "n.",
+     "zh": "參加者",
+     "example": {
+      "en": "Each participant will receive a certificate after the workshop.",
+      "zh": "每位參加者在工作坊結束後都會拿到證書。"
+     }
+    }
+   ],
+   "derived": [
+    {
+     "w": "enroll",
+     "ipa": "/ɪnˈroʊl/",
+     "pos": "v.",
+     "zh": "註冊、報名",
+     "link": "enroll 是詞幹，加 -ment 變成名詞，像 pay → payment、agree → agreement",
+     "example": {
+      "en": "Managers are encouraged to enroll in the leadership workshop this spring.",
+      "zh": "公司鼓勵主管今年春天報名參加領導力工作坊。"
+     }
+    },
+    {
+     "w": "enrollee",
+     "ipa": "/ɪnˌroʊˈliː/",
+     "pos": "n.",
+     "zh": "已註冊者、被登記的人",
+     "link": "enroll + -ee，被登記的人，像 employee、trainee",
+     "example": {
+      "en": "Each enrollee will receive the workshop materials by e-mail next week.",
+      "zh": "每位報名者下週都會透過電子郵件收到工作坊教材。"
+     }
+    }
+   ],
+   "pos_uses": [],
+   "senses": [
+    {
+     "pos": "n.",
+     "ipa": "/ɪnˈroʊlmənt/",
+     "zh": "註冊、報名",
+     "en": "the act of joining a course or program",
+     "in_passage": true,
+     "example": {
+      "en": "Enrollment in the leadership program closes at the end of the month.",
+      "zh": "領導力方案的報名在月底截止。"
+     }
+    },
+    {
+     "pos": "n.",
+     "ipa": "/ɪnˈroʊlmənt/",
+     "zh": "註冊人數",
+     "en": "the number of people who have joined a course or school",
+     "distinguish": "前面常有 total、falling、rising 這類字，談的是人數而不是手續。",
+     "example": {
+      "en": "Total enrollment at the training center reached five hundred this year.",
+      "zh": "今年訓練中心的註冊總人數達到五百人。"
+     }
+    }
+   ]
+  }
+ ]
+}
