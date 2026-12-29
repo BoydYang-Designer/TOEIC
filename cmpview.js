@@ -33,7 +33,7 @@ function cmpItem(xs, e, g, exTail) {
   const first = f => g.parts.map(p => p.o[f]).find(Boolean) || '';
   const zh = uniq('zh'), pos = first('pos'), ipa = first('ipa'), p0 = g.parts[0];
   const cefr = g.parts.map(p => p.o).find(o => o.cefr) || p0.o;
-  const head = `<div class="flex items-start gap-2">${g.name ? dnSpk(xs, e, p0.src.w + (p0.i + 1), g.name, zh[0], pos) : ''}<div><b>${esc(g.name)}</b>${dnCefr(cefr)}${ipa ? ` <span class="text-slate-500">${esc(ipa)}</span>` : ''}${pos ? ` <i class="text-slate-500">${esc(pos)}</i>` : ''}${dnKindChips({ kind: g.kinds.slice(1) })}${zh.length ? `　<b>${esc(zh.join('／'))}</b>` : ''}${uniq('diff').map(d => `<p class="leading-relaxed">${esc(d)}</p>`).join('')}</div></div>`;
+  const head = `<div class="flex items-start gap-2">${g.name ? dnSpk(xs, e, p0.src.w + (p0.i + 1), g.name, zh[0], pos) : ''}<div><b>${esc(g.name)}</b>${dnCefr(cefr)}${ipa ? ` <span class="text-slate-500">${esc(ipa)}</span>` : ''}${pos ? ` <i class="text-slate-500">${esc(pos)}</i>` : ''}${dnKindChips({ kind: g.kinds.slice(1) })}${zh.length ? `　<b>${esc(zh.join('／'))}</b>` : ''}${ukBadge(g.parts.some(p => ukRow(e, p.src.fld, p.o)) ? 'all' : '')}${uniq('diff').map(d => `<p class="leading-relaxed">${esc(d)}</p>`).join('')}</div></div>`;
   const usage = uniq('usage').map(u => `<details class="mt-1 ml-6 text-xs text-slate-600 dark:text-slate-300"><summary class="cursor-pointer select-none text-indigo-600 dark:text-indigo-400">用法／文法差異</summary><p class="mt-1 leading-relaxed whitespace-pre-line">${esc(u)}</p></details>`).join('');
   // 順序：這個字的所有句子（各欄位的例句＋追加的例句）→ 待處理 → 一顆「＋ 例句」。按鈕固定在最下面，不夾在句子中間
   const seen = new Set(); let pend = '', plus = '';

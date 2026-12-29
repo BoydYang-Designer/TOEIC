@@ -308,7 +308,7 @@ const spCan = e => !!e && (e.type === 'word' || e.type === 'phrase' || e.type ==
 const spBlocks = e => SP_BLK.filter(b => b.t.includes(e.type));
 const spPending = e => { const k = dnKey(cfOwnText(e)); return nwList().filter(n => n.sup && dnKey(n.text) === k && !nwIsDone(n)); };
 function spBtn(e) { // 放在詳解頁標題的字旁邊
-  return spCan(e) ? `<button onclick="spOpen()" class="ml-1 w-7 h-7 inline-flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 text-base leading-none align-middle cursor-pointer" aria-label="補充詳解區塊" title="看這個字缺哪些區塊，補上去">＋</button>` : '';
+  return spCan(e) ? `<button onclick="spOpen()" class="ml-1 w-7 h-7 inline-flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 text-base leading-none align-middle cursor-pointer" aria-label="補充詳解區塊、英式標籤" title="補充詳解區塊；設定英式用法">＋</button>` : '';
 }
 function spBanner(e) { // 標題下方：已加入、等 AI 補的區塊
   if (!spCan(e)) return '';
@@ -323,8 +323,9 @@ function spOpen() {
   const row = (b, m) => `<label class="flex items-start gap-2 text-sm py-1 cursor-pointer"><input type="checkbox" data-spk="${b.k}" data-spm="${m}" class="w-4 h-4 mt-0.5"><b>${esc(b.lab)}</b></label>`;
   const miss = by(0), conf = by(2), have = by(1);
   const sub = (t, arr, m, open) => arr.length ? `<details class="mb-3" ${open ? 'open' : ''}><summary class="text-xs text-slate-500 cursor-pointer select-none mb-1">${t}（${arr.length}）</summary>${arr.map(b => row(b, m)).join('')}</details>` : '';
-  dnModal(`<div class="${card} w-full max-w-lg p-4 md:p-5 max-h-[90vh] overflow-y-auto"><div class="flex items-center justify-between mb-3"><h2 class="font-bold">＋ 補充詳解區塊</h2><button onclick="dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
+  dnModal(`<div class="${card} w-full max-w-lg p-4 md:p-5 max-h-[90vh] overflow-y-auto"><div class="flex items-center justify-between mb-3"><h2 class="font-bold">＋ 補充與設定</h2><button onclick="dnClose()" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer" aria-label="關閉">×</button></div>
     <p class="text-lg font-bold mb-1 break-words">${esc(cfOwnText(e))}</p>
+    ${e.type !== 'sentence' && typeof ukPanel === 'function' ? ukPanel(e) : ''}<p class="text-sm font-bold mb-1">補充詳解區塊</p>
     <p class="text-xs text-slate-500 mb-3">下面列出這個字目前沒有的區塊；要補的才勾，不需要的（例如這個字本來就不需要文法說明）不勾就好。</p>
     ${miss.length ? `<p class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">目前沒有（${miss.length}）</p><div class="mb-3">${miss.map(b => row(b, 'm')).join('')}</div>` : '<p class="text-sm text-emerald-600 dark:text-emerald-400 mb-3">所有區塊都有了。想加更多，可以展開下面「已有的區塊」。</p>'}
     ${sub('AI 當時已確認「沒有」的區塊（想要仍可勾，請 AI 重新評估）', conf, 'c', false)}

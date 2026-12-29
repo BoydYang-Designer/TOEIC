@@ -3,7 +3,7 @@
    依賴（執行時才用到）：daily.js／notes.js 的 esc／card／btn／main／render／cur／DATA／LIB／auCopy／dnToast／dnNav／dnBackBtn／dnInp／dnLine／dnPri／dnSm／dnChip，tsl.js 的 TSL_WORDS
 
    資料：vocab_tags.json（放在 daily.json 同一個資料夾，要用 http 開網頁；file:// 讀不到）
-     { _spec: { topics, ctx, reg, rules, example … }, items: [ { word, topic, ctx[], cross[], reg, cefr, why, review } ] }
+     { _spec: { topics, ctx, reg, rules, example … }, items: [ { word, topic, ctx[], cross[], reg, cefr, why, review, uk? } ] }（uk＝英式標籤，見 uktags.js）
      · 分類資料與 daily.json 分開：其他網站（例如 Small Talk）只要讀這個檔案，不必依賴 TOEIC 專用的 daily.json
      · 本頁只「讀」這個檔案；寫入一律由 json_merge_合併JSON.py（選「單字分類」）合併 AI 回傳的 *_tags.json
      · 詳解提示詞（notes.js 的 dnPrompt）也會用 vtInline 附上同一份規格，請 AI 順便替「還沒分類」的字分類；json_merge 合併詳解時一起寫進本檔（已分類的不覆蓋）
@@ -12,7 +12,7 @@
    對外函式：vtGet(單字) → 該字的分類（沒有就 null）、vtTopicName(代碼) */
 
 const VT_CAPS = [30, 60, 100, 150];
-const VT = { spec: null, map: new Map(), loaded: false, loading: false, err: '', f: 'todo', src: 'all', topic: '', q: '', show: 100, cb: {}, items: null, sig: '' };
+const VT = { spec: null, map: new Map(), loaded: false, loading: false, err: '', f: 'todo', src: 'all', topic: '', uk: '', q: '', show: 100, cb: {}, items: null, sig: '' };
 
 const vtKey = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '); // 與 json_merge_合併JSON.py 的 _nz 同一套：不去重音符號，résumé 與 resume 是兩個字
 const vtGet = t => VT.map.get(vtKey(t)) || null;
@@ -30,6 +30,7 @@ async function vtLoad(force) {
     VT.spec = (j && j._spec) || null;
     VT.map = new Map();
     (j && Array.isArray(j.items) ? j.items : []).forEach(e => { if (e && e.word) VT.map.set(vtKey(e.word), e); });
+    ukFile(j && j.items);
     VT.err = ''; VT.loaded = true;
   } catch (e) { VT.err = String((e && e.message) || e); VT.loaded = false; }
   VT.loading = false; VT.sig = '';
@@ -46,7 +47,7 @@ function vtItems() {
   src.forEach(x => (x.extra_vocab || []).forEach(e => {
     if (!e || !e.text || e.type === 'sentence') return;
     const k = vtKey(e.text); if (!k || m.has(k)) return;
-    m.set(k, { k, text: String(e.text).trim(), type: e.type || 'word', pos: e.pos || '', zh: e.zh || '', cefr: e.cefr || '', src: 'detail' });
+    m.set(k, { k, text: String(e.text).trim(), type: e.type || 'word', pos: e.pos || '', zh: e.zh || '', cefr: e.cefr || '', src: 'detail', e });
   }));
   src.forEach(x => (x.vocab || []).forEach(v => {
     const k = vtKey(v && v.word); if (!k || m.has(k)) return;
@@ -72,6 +73,7 @@ function vtList() {
     if (VT.src === 'detail' && o.src !== 'detail') return false;
     if (VT.src === 'nod' && o.src === 'detail') return false;
     if (VT.topic) { const c = VT.map.get(o.k); if (!c || c.topic !== VT.topic) return false; }
+    if (VT.uk) { const l = o.e ? ukLevel(o.e) : ukOver(o.k) === true ? 'all' : ''; if (VT.uk === 'any' ? !l : l !== VT.uk) return false; }
     if (q && !o.k.includes(q) && !String(o.zh).includes(VT.q.trim())) return false;
     return true;
   });
@@ -97,6 +99,7 @@ function vtSpecLines(sp, cefrLine) { // 分類規格＋判斷規則：單字分�
     cefrLine,
     `6. review：true＝待確認；false＝有把握。`,
     `7. why：一句繁體中文，說明判斷依據。`,
+    `8. ${UK_RULE}`,
     ``,
     `【判斷規則】`,
     (sp.rules || []).map((r, i) => `${i + 1}. ${r}`).join('\n')
@@ -148,7 +151,7 @@ function vtPrompt(its) {
 /* 複製提示詞：同一組清單連按會依序換批；清單變了（例如合併後已分類的字消失）就從第 1 批重來 */
 function vtBatch(list) {
   const N = vtCap(), nb = Math.max(1, Math.ceil(list.length / N));
-  const sig = [VT.f, VT.src, VT.topic, VT.q, N, list.length, list.length ? list[0].k : '', list.length ? list[list.length - 1].k : ''].join('|');
+  const sig = [VT.f, VT.src, VT.topic, VT.uk, VT.q, N, list.length, list.length ? list[0].k : '', list.length ? list[list.length - 1].k : ''].join('|');
   const i = VT.cb.sig === sig ? VT.cb.i % nb : 0;
   return { N, nb, i, sig, lo: i * N, hi: Math.min(list.length, i * N + N) };
 }
@@ -162,6 +165,7 @@ function vtCopy() {
   render();
 }
 function vtSet(k, v) { VT[k] = v; VT.show = 100; VT.cb = {}; render(); }
+function vtSetUk(v) { if (v && VT.f === 'todo') VT.f = 'all'; vtSet('uk', v); } // 選了英式就從「未分類」切到「全部」，不然清單會是空的
 function vtMore() { VT.show += 100; render(); }
 
 /* ---------- 畫面 ---------- */
@@ -177,7 +181,7 @@ function vtRow(o) {
     + (c.cefr ? `<span class="${chip}">${esc(c.cefr)}</span>` : '')
     + (st === 'review' ? '<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">⚠ 待確認</span>' : '');
   return `<div class="py-2 border-b border-slate-200 dark:border-slate-800">
-    <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1"><b class="text-sm">${esc(o.text)}</b><span class="text-xs text-slate-400">${esc(o.type === 'phrase' ? 'phr.' : o.pos)}</span><span class="text-xs text-slate-600 dark:text-slate-300">${esc(o.zh)}</span>${srcTag}</div>
+    <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1"><b class="text-sm">${esc(o.text)}</b><span class="text-xs text-slate-400">${esc(o.type === 'phrase' ? 'phr.' : o.pos)}</span><span class="text-xs text-slate-600 dark:text-slate-300">${esc(o.zh)}</span>${o.e ? ukHead(o.e) : ''}${srcTag}</div>
     <div class="flex flex-wrap items-center gap-1 mt-1">${cls}</div>${c && c.why ? `<p class="text-xs text-slate-500 mt-1">${esc(c.why)}</p>` : ''}</div>`;
 }
 function vtRender() {
@@ -201,8 +205,10 @@ function vtRender() {
     <div class="flex flex-wrap items-center gap-2 mt-2">
       <select onchange="vtSet('src',this.value)" class="${sel}"><option value="all" ${VT.src === 'all' ? 'selected' : ''}>全部來源</option><option value="detail" ${VT.src === 'detail' ? 'selected' : ''}>已有詳解</option><option value="nod" ${VT.src === 'nod' ? 'selected' : ''}>還沒有詳解（TSL／核心字）</option></select>
       <select onchange="vtSet('topic',this.value)" class="${sel}"><option value="">全部主題</option>${tOpts}</select>
+      <select onchange="vtSetUk(this.value)" class="${sel}">${[['', '英式：不限'], ['any', '英式（全部）'], ['all', '整個字是英式'], ['part', '部分意思是英式']].map(([v, t]) => `<option value="${v}" ${VT.uk === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
       <input value="${esc(VT.q)}" onchange="vtSet('q',this.value)" placeholder="搜尋單字或中文（Enter）" autocomplete="off" spellcheck="false" class="${dnInp} !py-1 !px-2 text-xs flex-1 min-w-[10rem]">
     </div></div>`;
+  h += ukBar();
   const b = vtBatch(list), nxt = list.length ? b : null;
   h += `<div class="${card} p-3 mb-3"><div class="flex flex-wrap items-center gap-2">
     <button onclick="vtCopy()" ${VT.spec && list.length ? '' : 'disabled'} class="${btn} ${dnPri} !py-1.5 text-xs disabled:opacity-40">複製 AI 提示詞（${nxt ? (nxt.nb > 1 ? `第 ${nxt.i + 1}／${nxt.nb} 批・` : '') + (nxt.hi - nxt.lo) + ' 個字' : '0'}）</button>

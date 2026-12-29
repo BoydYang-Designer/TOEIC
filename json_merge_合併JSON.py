@@ -75,6 +75,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
   3i. 單字分類：選上方「單字分類（vocab_tags.json）」。副檔 vt20260101-1530_tags.json（網頁「🏷 單字分類」的提示詞，AI 回傳；檔名結尾 _tags.json）：
      {"words":{"negotiate":{"topic":"BO","ctx":["biz","work"],"cross":["FL"],"reg":"neutral","cefr":"B2","why":"…","review":false}}}
      合併進獨立的主檔 vocab_tags.json（第一次會自動建立）；不會動 daily.json，也不影響音檔。以 word（小寫）為鍵：同一個字覆蓋。
+     英式標籤（網頁按「複製給電腦」）只有 {"words":{"lorry":{"uk":true}}}：只改 uk，其他分類不變；還沒分類的字會擋下。
      主題／情境／語域的代碼表以主檔 _spec 為準；代碼不在表內、缺 topic 或 reg 會擋下；word 不在詳解或 TSL 清單、AL 沒有 cross、UC 沒標 review 會提醒。
      也可以跟詳解放在同一份 w1d3_extra.json：在最外層多一個 "words"（格式同上）。合併詳解時會一起寫進 vocab_tags.json；
      只新增還沒分類的字，已有分類的一律不覆蓋；分類有誤只會略過該字的分類，不影響詳解。
@@ -3946,6 +3947,7 @@ VT_DEFAULT_SPEC = json.loads(r'''{
     "reg": "語域代碼，必填（見 reg）",
     "cefr": "A1／A2／A2+／B1／B1+／B2／B2+／C1／C2，或 null（待確認；不可猜）",
     "why": "一句繁中判斷依據",
+    "uk": "（選填）英式用法：true＝整個字都是英式；陣列＝只有這幾個意思是英式（寫詳解裡那個意思的 zh）；false＝不是英式。沒有這個欄位＝依詳解有沒有寫「英式」自動判斷",
     "review": "true＝待確認（模糊、多義或資訊不足），網頁會列在「待確認」"
   },
   "topics": {
@@ -4248,6 +4250,11 @@ def _vt_clean(e):
     c['review'] = e.get('review') if isinstance(e.get('review'), bool) else False
     if isinstance(c['cross'], list) and isinstance(c['topic'], str):
         c['cross'] = [x for x in c['cross'] if x != c['topic']]
+    uk = e.get('uk')   # 英式標籤（選填）：true／false／[意思…]；null 或空陣列＝不寫，恢復自動判斷
+    if isinstance(uk, list):
+        uk = [str(x).strip() for x in uk if str(x).strip()]
+    if uk is not None and uk != []:
+        c['uk'] = uk
     return c
 
 
@@ -4257,7 +4264,7 @@ class VTags(Profile):
     main_name = 'vocab_tags.json'
     backup_prefix = 'vtags'
     compact = False
-    FIELDS = ('word', 'topic', 'ctx', 'cross', 'reg', 'cefr', 'why', 'review')
+    FIELDS = ('word', 'topic', 'ctx', 'cross', 'reg', 'cefr', 'why', 'review', 'uk')
     CEFR_OK = ('A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2')
     empty_hint = ('資料夾內沒有找到副檔。\n請把 AI 回傳的 JSON 存成 vt20260101-1530_tags.json 這類檔名（結尾是 _tags.json），'
                   '放在這個資料夾後按「重新掃描」。')
@@ -4301,12 +4308,24 @@ class VTags(Profile):
         return {'topics': pick('topics'), 'ctx': pick('ctx'), 'reg': pick('reg')}
 
     def make_ctx(self, items, data):
-        return dict(self.codes(data), known=vtags_known_words())
+        return dict(self.codes(data), known=vtags_known_words(), have={self.key(x): x for x in items if isinstance(x, dict)})
 
     def validate(self, e, ctx):
         er, wa = [], []
         if not isinstance(e, dict):
             return ['內容不是物件'], wa
+        old = (ctx.get('have') or {}).get(self.key(e))
+        if 'uk' in e and not any(k in e for k in ('topic', 'reg')):   # 網頁「複製給電腦」的英式標籤：只有 uk，其他欄位沿用原本的分類
+            if not old:
+                return ['還沒有分類，不能只加英式標籤（請先補這個字的分類）'], wa
+            e.update({k: copy.deepcopy(v) for k, v in old.items() if k not in ('uk', 'word')})
+        else:   # AI 給的分類：只收「整個字是英式」；沒寫就保留原本的標籤
+            if e.get('uk') is not True:
+                e.pop('uk', None)
+            if 'uk' not in e and old and old.get('uk') is not None:
+                e['uk'] = copy.deepcopy(old['uk'])
+        if not (e.get('uk') is None or isinstance(e['uk'], bool) or isinstance(e['uk'], list) and all(isinstance(x, str) for x in e['uk'])):
+            er.append('uk（英式標籤）必須是 true、false、null 或中文意思的陣列')
         c = _vt_clean(e)
         topics, cx, rg = ctx.get('topics') or {}, ctx.get('ctx') or {}, ctx.get('reg') or {}
         w = c['word']

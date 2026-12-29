@@ -81,6 +81,7 @@ import os
 import queue
 import random
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -267,7 +268,7 @@ def clear_done_marks(root, log):
             left = sum(1 for k, t in files.items() if ((STATE["log"].get(k) or {}).get("mark") or 0) < int(t))
             if left:
                 log(f"{f.name} 還有 {left} 個未重錄，先保留。")
-            else:
+            elif save_uk(root, log):   # 清單帶的英式標籤先存好，才能刪清單
                 f.unlink()
                 log(f"標記的檔都重錄完了，已刪除 {f.name}")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as ex:
@@ -1140,7 +1141,7 @@ def daily_cat(path, text):
     return "例句" if k and k != "pr" else "其他"
 
 
-# ---- 英式用法：只有詳解明確標示「英式」的字和它的例句，才用你勾選的英國聲音（bf_／bm_）；看不出來的一律美式 ----
+# ---- 英式用法：只有你標成英式、或詳解明確標示「英式」的字和它的例句，才用你勾選的英國聲音（bf_／bm_）；看不出來的一律美式 ----
 UK_BLOCKS = ("pos_uses", "senses", "forms", "collocations", "similar", "confusable", "family", "derived")
 UK_OWN = UK_BLOCKS[:4]   # 整個單字都是英式（例 lorry）時，這幾區是它自己的用法，一起算英式；近義、易混淆等是別的字，各看各的標示
 
@@ -1154,6 +1155,8 @@ def is_uk(o, w=""):
     own = (r"(?<![A-Za-z])(?<![A-Za-z] )" + re.escape(w) + r"[」”\"']?\s*(?:是|為|屬於|多用於|主要用於|偏|多見於)\s*(?:偏)?英式(?![^，。；]*(?:較常見|(?:和|與|、|也|都)美式))") if w else None
     for f in ("note", "diff", "usage", "distinguish", "grammar_note", "link"):
         s = str(o.get(f) or "")
+        if "英式" not in s:   # 先擋掉絕大多數，不然每個字都要編一次比對式，很慢
+            continue
         if own and re.search(own, s, re.I):
             return True
         if re.match(r"(?:偏|多用於|主要用於|多見於)英式|英式(?:英語|英文)?(?:常用|較常用|用法|說法|拼法|口語)(?=[，。；、（]|$)", s):
@@ -1161,8 +1164,78 @@ def is_uk(o, w=""):
     return False
 
 
-def uk_texts(items):
-    """→ 要用英國聲音念的文字（單字、片語、例句、英文解說）。同一個字另有一般意思的詳解（lift、flat、boot）時，單字本身維持美式，只有英式那個意思的例句和解說用英國聲音。"""
+def uk_key(s):
+    return re.sub(r"\s+", " ", str(s or "").strip().lower())
+
+
+def uk_over(root):
+    """你在網頁加、合併進 vocab_tags.json 的英式標籤 → {單字: True／False／[英式的意思…]}。讀不到就當作沒有。"""
+    try:
+        data = json.loads((Path(root) / "vocab_tags.json").read_text(encoding="utf-8-sig"))
+        out = {uk_key(x["word"]): x["uk"] for x in data.get("items") or [] if isinstance(x, dict) and x.get("word") and x.get("uk") is not None}
+    except (OSError, ValueError, AttributeError):
+        out = {}
+    for k, v in redo_uk(root).items():   # 重錄清單帶來的比較新
+        out[k] = v
+    return {k: v for k, v in out.items() if v is not None}
+
+
+def redo_uk(root):
+    """audio-redo*.json 帶的英式標籤（網頁上改過、還沒寫進 vocab_tags.json 的）→ {單字: True／False／[意思…]／None＝恢復自動判斷}；多份時取最新。"""
+    got = {}
+    for f in Path(root).glob(MARK_GLOB):
+        try:
+            for k, r in (json.loads(f.read_text(encoding="utf-8-sig")).get("uk") or {}).items():
+                v, t = r["v"], int(r.get("t") or 0)
+                if (v is None or isinstance(v, bool) or isinstance(v, list) and v and all(isinstance(s, str) for s in v)) and t >= got.get(uk_key(k), (0, 0))[1]:
+                    got[uk_key(k)] = (v, t)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return {k: v for k, (v, _) in got.items()}
+
+
+def save_uk(root, log):
+    """把重錄清單帶的英式標籤寫進 vocab_tags.json（先備份到 backup/），網頁和語音工具才會一致。回傳 False＝沒寫成功，清單先保留。"""
+    new, path = redo_uk(root), Path(root) / "vocab_tags.json"
+    if not new:
+        return True
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        have = {uk_key(x["word"]): x for x in data["items"] if isinstance(x, dict) and x.get("word")}
+        done = [k for k in new if k in have and have[k].get("uk") != new[k]]
+        miss = [k for k in new if k not in have and new[k] is not None]
+        for k in done:
+            if new[k] is None:
+                have[k].pop("uk", None)
+            else:
+                have[k]["uk"] = new[k]
+        if done:
+            bak = Path(root) / "backup"
+            bak.mkdir(exist_ok=True)
+            shutil.copy2(path, bak / f"vtags_{datetime.now():%Y%m%d_%H%M%S}.json")
+            tmp = path.with_name(path.name + ".tmp")
+            tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")   # 排版和 json_merge 寫的相同
+            tmp.replace(path)
+            log(f"英式標籤已寫進 vocab_tags.json：{'、'.join(done)}")
+        if miss:
+            log(f"⚠ 這些字還沒分類，英式標籤沒有寫入（網頁上仍有效）：{'、'.join(miss)}")
+        return True
+    except (OSError, ValueError, KeyError, TypeError) as ex:
+        log(f"⚠ 英式標籤沒有寫進 vocab_tags.json，重錄清單先保留：{ex}")
+        return False
+
+
+def uk_row(o, w, block, whole, v, over):
+    """詳解某一區塊裡的這一筆是不是英式（和網頁 uktags.js 的 ukRow 同一套，改一邊要改兩邊）。v＝這個字自己的標籤。"""
+    if block in ("pos_uses", "senses") and v is not None and v is not True:   # 你指定了哪幾個意思（或「不是英式」）→ 以你的為準
+        z = lambda s: re.sub(r"\s+", "", re.sub(r"[（(]英式[）)]", "", str(s or "")))
+        return isinstance(v, list) and z(o.get("zh")) in [z(s) for s in v]
+    return is_uk(o, w) or (whole and block in UK_OWN) or (block not in UK_OWN and bool(w) and over.get(uk_key(w)) is True)
+
+
+def uk_texts(items, over=None):
+    """→ 要用英國聲音念的文字（單字、片語、例句、英文解說）。同一個字另有一般意思的詳解（lift、flat、boot）時，單字本身維持美式，只有英式那個意思的例句和解說用英國聲音。over＝uk_over() 讀到的標籤，優先於詳解的文字。"""
+    over = over or {}
     words, sents, plain = set(), set(), set()
 
     def add(o):
@@ -1176,7 +1249,8 @@ def uk_texts(items):
             if not isinstance(e, dict):
                 continue
             t = str(e.get("text") or e.get("word") or "").strip()
-            whole = is_uk(e, t) and len({str(o.get("pos") or "") for o in e.get("pos_uses") or [] if isinstance(o, dict)}) < 2   # 有好幾種詞性時（transport 只有名詞偏英式），不整個算英式
+            v = over.get(uk_key(t))
+            whole = v is True or v is None and is_uk(e, t) and len({str(o.get("pos") or "") for o in e.get("pos_uses") or [] if isinstance(o, dict)}) < 2   # 有好幾種詞性時（transport 只有名詞偏英式），不整個算英式
             if t:
                 (words if whole else plain).add(norm(speak_text(t)))
             if whole:
@@ -1187,7 +1261,7 @@ def uk_texts(items):
                         continue
                     w = o.get("w") or o.get("word") or o.get("phrase") or o.get("p") or ""
                     w = w.strip() if isinstance(w, str) else ""
-                    if is_uk(o, w) or (whole and b in UK_OWN):
+                    if uk_row(o, w, b, whole, v, over):
                         add(o)
                         if w:
                             words.add(norm(speak_text(w)))
@@ -1388,7 +1462,7 @@ def plan_daily(root: Path):
     """回傳 groups：list of dict(key, kind, total, voice, jobs[])，只包含有缺檔的項目。"""
     begin(root)
     items = load_daily_items(root)
-    STATE["uk"] = uk_texts(items)
+    STATE["uk"] = uk_texts(items, uk_over(root))
     audio = root / "audio"
     groups = []
     if MAKE_PASSAGE:
@@ -2180,7 +2254,7 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     busy = dict(v=False)
 
     help_text = ("Daily 專用設定。每一欄都可以勾任意多個聲音輪流念（至少一個，不分男女、不限人數）。"
-                 "口音「英」的聲音只用在詳解標示「英式」的字和例句；文章和其他內容用「美」的聲音。"
+                 "口音「英」的聲音只用在有「英式」標籤的字和例句；文章和其他內容用「美」的聲音。"
                  "其他＝所在句、整句、同義改寫。" if daily else
                  "Part 1～7 專用設定。「輪流」可複選（至少一女一男），同一題固定同一個聲音；選項字母 A～E 單選一個。")
     ttk.Label(dlg, justify="left", foreground="#555", wraplength=740,

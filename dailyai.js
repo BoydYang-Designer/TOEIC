@@ -28,6 +28,7 @@ const DAI_FILES = [
   ['quizart.js', '綜合測驗的出題與顯示（quiz.js 的輔助）。'],
   ['groups.js', '詳解頁的分組功能（gpBar）。'],
   ['deep.js', '深入詳解：選字面板的「加到深入詳解」與深入詳解頁；也提供深入詳解的練習題（dpQuizItems，來源＝深入詳解題）和給出題提示詞用的 dpWordRecs。資料在 word_deep.json。'],
+  ['uktags.js', '「英式」標籤：判斷、修改視窗、複製給電腦（語音工具的 is_uk 用同一套規則）。'],
   ['vocabtags.js', '單字標籤（依檔名推測，用途請自行確認）。'],
   ['levelcheck.js', '🎚 等級檢查：找出同一個字等級不一致，產生提示詞。'],
   ['tsl.js', 'TSL 字庫與單字卡。'],
