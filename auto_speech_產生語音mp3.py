@@ -174,7 +174,6 @@ MAKE_DEEP = True              # 深入詳解（word_deep.json）：單字（共�
 MAKE_PASSAGE = True           # 文章整篇 audio/daily/{id}.mp3
 MAKE_VOCAB = True             # 詳解項目本身（單字／片語／句子）
 MAKE_CTX = True               # 含該字的那一句
-DAILY_FEMALE_ONLY = True      # Daily（文章、單字、例句、片語…）只用女聲錄；改成 False＝恢復可以選男聲。Part 1～7 的男女對話不受影響
 USE_CLIPS = True              # 句子就是文章裡的一句、而且能直接播文章 mp3 的，不另外錄（判斷在 clips_文章片段清單.py）；改成 False＝全部都錄
 MAKE_EXAMPLES = True          # 詳解頁的例句
 MAKE_COLLOC = True            # 常用搭配的片語與例句（collocations[].phrase／example）
@@ -286,8 +285,11 @@ def swap_voice(job):
     """同性別、同口音換下一個 Kokoro 聲音（優先用你勾選過的聲音）。"""
     rec = STATE["log"].get(rel_key(job["path"])) or {}
     now = kokoro_voice(rec.get("voice") or job["voice"])[0]
-    if DAILY_FEMALE_ONLY and now[1] == "m" and rel_key(job["path"]).startswith("audio/daily/"):
-        return job["voice"]   # 原本是男聲：直接改成這次排到的女聲
+    if rel_key(job["path"]).startswith("audio/daily/") and KSEL:   # Daily：只在你勾選的聲音裡換下一個，不分男女
+        art = Path(job["path"]).parent.name == "daily"
+        mine = KSEL["daily_f"] + KSEL["daily_m"] if art else KSEL["daily"][daily_cat(job["path"], job.get("text", ""))]
+        if [n for n in mine if n != now]:
+            return mine[(mine.index(now) + 1 if now in mine else 0) % len(mine)]
     mine = [n for k in ("pool_f", "pool_m", "daily_f", "daily_m") for n in KSEL.get(k) or []]
     mine += [n for vs in KSEL.get("daily", {}).values() for n in vs]
     pool = [n for n in dict.fromkeys(mine) if n[:2] == now[:2]]
@@ -1118,8 +1120,7 @@ def collect_entries(root, items):
     return out
 
 
-DAILY_CATS = ("單字", "解釋", "例句", "片語", "其他")   # Daily 詳解分類，Kokoro 每類可選 1～4 個聲音輪流
-DAILY_MAX = 4
+DAILY_CATS = ("單字", "解釋", "例句", "片語", "其他")   # Daily 詳解分類，Kokoro 每類可選一個以上的聲音輪流（不限人數、不分男女）
 
 
 def daily_cat(path, text):
@@ -2016,22 +2017,19 @@ def load_ksel(root):
             if j.get(k) in valid:
                 d[k] = j[k]
         for key, g in (("daily_f", "f"), ("daily_m", "m")):
-            d[key] = [n for n in j.get(key) or [] if n in valid and n[1] == g] or None
+            if isinstance(j.get(key), list):   # 有存過就照存的（可以只有女聲或只有男聲）
+                d[key] = [n for n in j[key] if n in valid and n[1] == g]
         for c, v in (j.get("daily") or {}).items():
-            vs = [n for n in ([v] if isinstance(v, str) else v) if n in valid][:DAILY_MAX]   # 舊格式是單一字串
+            vs = [n for n in ([v] if isinstance(v, str) else v) if n in valid]   # 舊格式是單一字串
             if c in DAILY_CATS and vs:
                 d["daily"][c] = vs
         if isinstance(j.get("text"), str) and j["text"].strip():
             d["text"] = j["text"]
     except (OSError, ValueError, AttributeError, TypeError):
         pass
-    d["daily_f"] = d["daily_f"] or list(d["pool_f"])   # 舊的設定檔沒有 Daily 欄位：沿用原本的，聲音不會變
-    d["daily_m"] = d["daily_m"] or list(d["pool_m"])
-    if DAILY_FEMALE_ONLY:
-        d["daily_m"] = []
-        d["daily"] = {c: [n for n in vs if n[1] == "f"] for c, vs in d["daily"].items()}
-        if d["vocab"][1] != "f":
-            d["vocab"] = d["daily_f"][0]
+    if not (d["daily_f"] or d["daily_m"]):   # 舊的設定檔沒有 Daily 欄位：沿用原本的
+        d["daily_f"], d["daily_m"] = list(d["pool_f"]), list(d["pool_m"])
+    d["daily_f"], d["daily_m"] = d["daily_f"] or [], d["daily_m"] or []
     d["daily"] = {c: d["daily"].get(c) or [d["vocab"]] for c in DAILY_CATS}
     KSEL.clear()
     KSEL.update(d)
@@ -2043,9 +2041,7 @@ def save_ksel(root):
 
 
 def build_voices(f, m):
-    """女聲 f、男聲 m 交錯成 VOICES（偶數位＝女、奇數位＝男）。兩邊數量不同時補到最小公倍數，每個聲音被挑到的機會才會一樣。沒有男聲時只用女聲。"""
-    if not m:
-        return list(f)
+    """女聲 f、男聲 m 交錯成 VOICES（偶數位＝女、奇數位＝男）。兩邊數量不同時補到最小公倍數，每個聲音被挑到的機會才會一樣。"""
     n = math.lcm(len(f), len(m))
     out = []
     for i in range(n):
@@ -2059,12 +2055,12 @@ def sync_voices(root=None):
     if ENGINE == "kokoro":
         sel = load_ksel(root or find_root() or HERE)
         VOICES[:] = build_voices(sel["pool_f"], sel["pool_m"])   # 就地修改：PASSAGE_VOICES 和 VOICES 是同一個 list
-        PASSAGE_VOICES = build_voices(sel["daily_f"], sel["daily_m"])   # Daily 文章自己的輪流清單
+        PASSAGE_VOICES = sel["daily_f"] + sel["daily_m"]   # Daily 文章自己的輪流清單：每個人機會一樣，不分男女
         LETTER_VOICE, VOCAB_VOICE = sel["letter"], sel["daily"]["單字"][0]
     else:
         VOICES[:] = _AZ_VOICES
         LETTER_VOICE, VOCAB_VOICE = _AZ_LETTER, _AZ_VOCAB
-        PASSAGE_VOICES = VOICES[::2] if DAILY_FEMALE_ONLY else VOICES   # 偶數位＝女聲
+        PASSAGE_VOICES = VOICES
 
 
 def preview_wav(voice, text, rate):
@@ -2114,8 +2110,6 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     import tkinter as tk
     from tkinter import ttk, messagebox
 
-    f_only = daily and DAILY_FEMALE_ONLY
-    voices = [v for v in KOKORO_ALL if v[1] == "F"] if f_only else KOKORO_ALL
     dlg = tk.Toplevel(parent)
     dlg.title("Kokoro 聲音：" + ("Daily" if daily else "Part 1～7"))
     dlg.geometry("780x700")
@@ -2124,7 +2118,7 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     pq = queue.Queue()
     busy = dict(v=False)
 
-    help_text = ("Daily 專用設定（目前只用女聲）。「文章輪流」可複選（至少一個）；單字／解釋／例句／片語／其他各勾 1～4 個聲音輪流念。"
+    help_text = ("Daily 專用設定。每一欄都可以勾任意多個聲音輪流念（至少一個，不分男女、不限人數）。"
                  "其他＝所在句、整句、同義改寫。" if daily else
                  "Part 1～7 專用設定。「輪流」可複選（至少一女一男），同一題固定同一個聲音；選項字母 A～E 單選一個。")
     ttk.Label(dlg, justify="left", foreground="#555", wraplength=740,
@@ -2156,18 +2150,18 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     cv.bind("<Leave>", lambda e: cv.unbind_all("<MouseWheel>"))
 
     chosen = set(sel[fkey]) | set(sel[mkey])
-    pool = {n: tk.BooleanVar(value=n in chosen) for n, _, _ in voices}
+    pool = {n: tk.BooleanVar(value=n in chosen) for n, _, _ in KOKORO_ALL}
     letter_var = tk.StringVar(value=sel["letter"])
-    picks = {c: {n: tk.BooleanVar(value=n in sel["daily"][c]) for n, _, _ in voices}
+    picks = {c: {n: tk.BooleanVar(value=n in sel["daily"][c]) for n, _, _ in KOKORO_ALL}
              for c in DAILY_CATS} if daily else {}
     count = tk.StringVar()
 
     def update_count(*_):
-        nf = sum(1 for n, g, _ in voices if g == "F" and pool[n].get())
-        nm = sum(1 for n, g, _ in voices if g == "M" and pool[n].get())
+        nf = sum(1 for n, g, _ in KOKORO_ALL if g == "F" and pool[n].get())
+        nm = sum(1 for n, g, _ in KOKORO_ALL if g == "M" and pool[n].get())
         warn = ""
-        if f_only:
-            count.set(f"輪流：女聲 {nf} 個" + ("" if nf else "　⚠ 至少要選一個"))
+        if daily:
+            count.set(f"文章輪流：女聲 {nf} 個、男聲 {nm} 個" + ("" if nf or nm else "　⚠ 至少要選一個"))
             return
         if not nf or not nm:
             warn = "　⚠ 女聲、男聲各至少要選一個"
@@ -2177,7 +2171,7 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
 
     for c, h in enumerate(("試聽", "聲音", "性別", "口音", "文章輪流" if daily else "輪流") + singles):
         ttk.Label(inner, text=h, font=("TkDefaultFont", 9, "bold")).grid(row=0, column=c, padx=8, pady=(2, 4), sticky="w")
-    for r, (n, g, acc) in enumerate(voices, 1):
+    for r, (n, g, acc) in enumerate(KOKORO_ALL, 1):
         ttk.Button(inner, text="▶", width=3, command=lambda n=n: preview(n)).grid(row=r, column=0, padx=8, pady=1)
         ttk.Label(inner, text=n).grid(row=r, column=1, padx=8, sticky="w")
         ttk.Label(inner, text="女" if g == "F" else "男").grid(row=r, column=2, padx=8)
@@ -2185,8 +2179,7 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
         ttk.Checkbutton(inner, variable=pool[n]).grid(row=r, column=4, padx=8)
         for c, name in enumerate(singles, 5):
             if daily:
-                ttk.Checkbutton(inner, variable=picks[name][n],
-                                command=lambda name=name, n=n: limit(name, n)).grid(row=r, column=c, padx=8)
+                ttk.Checkbutton(inner, variable=picks[name][n]).grid(row=r, column=c, padx=8)
             else:
                 ttk.Radiobutton(inner, variable=letter_var, value=n).grid(row=r, column=c, padx=8)
     for v in pool.values():
@@ -2194,11 +2187,6 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     update_count()
 
     ttk.Label(dlg, textvariable=count).pack(anchor="w", padx=10, pady=(6, 0))
-
-    def limit(cat, name):
-        if sum(v.get() for v in picks[cat].values()) > DAILY_MAX:
-            picks[cat][name].set(False)
-            status.set(f"「{cat}」最多選 {DAILY_MAX} 個，要換人請先取消一個。")
 
     def preview(name):
         if busy["v"]:
@@ -2241,11 +2229,11 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     def apply():
         def keep(gg, key):   # 原本已選的維持原順序、新勾的排後面，避免什麼都沒改卻打亂分配
             old = [n for n in sel[key] if pool[n].get()]
-            return old + [n for n, g, _ in voices if g == gg and pool[n].get() and n not in old]
+            return old + [n for n, g, _ in KOKORO_ALL if g == gg and pool[n].get() and n not in old]
 
         f, m = keep("F", fkey), keep("M", mkey)
-        if not f or (not m and not f_only):
-            messagebox.showwarning("還不能套用", "至少要勾選一個女聲「輪流」。" if f_only else "女聲、男聲各至少要勾選一個「輪流」。", parent=dlg)
+        if not (f or m) if daily else not (f and m):
+            messagebox.showwarning("還不能套用", "「文章輪流」至少要勾選一個聲音。" if daily else "女聲、男聲各至少要勾選一個「輪流」。", parent=dlg)
             return
         chosen_by_cat = {}
         for c, vs in picks.items():
