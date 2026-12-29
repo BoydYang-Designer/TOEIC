@@ -35,16 +35,22 @@ function cmpItem(xs, e, g, exTail) {
   const cefr = g.parts.map(p => p.o).find(o => o.cefr) || p0.o;
   const head = `<div class="flex items-start gap-2">${g.name ? dnSpk(xs, e, p0.src.w + (p0.i + 1), g.name, zh[0], pos) : ''}<div><b>${esc(g.name)}</b>${dnCefr(cefr)}${ipa ? ` <span class="text-slate-500">${esc(ipa)}</span>` : ''}${pos ? ` <i class="text-slate-500">${esc(pos)}</i>` : ''}${dnKindChips({ kind: g.kinds.slice(1) })}${zh.length ? `　<b>${esc(zh.join('／'))}</b>` : ''}${uniq('diff').map(d => `<p class="leading-relaxed">${esc(d)}</p>`).join('')}</div></div>`;
   const usage = uniq('usage').map(u => `<details class="mt-1 ml-6 text-xs text-slate-600 dark:text-slate-300"><summary class="cursor-pointer select-none text-indigo-600 dark:text-indigo-400">用法／文法差異</summary><p class="mt-1 leading-relaxed whitespace-pre-line">${esc(u)}</p></details>`).join('');
-  const seen = new Set();
-  const rest = g.parts.map(p => {
-    const ex = p.o.example, k = ex && ex.en ? ex.en.toLowerCase().replace(/\s+/g, ' ').trim() : '';
+  // 順序：這個字的所有句子（各欄位的例句＋追加的例句）→ 待處理 → 一顆「＋ 例句」。按鈕固定在最下面，不夾在句子中間
+  const seen = new Set(); let pend = '', plus = '';
+  const rows = g.parts.map(p => {
+    const ex = p.o.example, k = ex && ex.en ? ex.en.toLowerCase().replace(/\s+/g, ' ').trim() : '', fld = p.src.fld;
     let h = '';
     if (k && !seen.has(k)) { seen.add(k); h = `<div class="flex items-start gap-2 mt-1 ml-6">${dnSpk(xs, e, p.src.ex + (p.i + 1), ex.en)}<div>${dnExHtml(ex)}</div></div>`; }
-    let tail = p.o._s === undefined && typeof exTail === 'function' ? exTail(xs, e, p.src.fld, p.i, p.o) : '';
-    if (tail && p !== p0) tail = tail.replace(exPlusHtml(p.src.fld, p.i, EX_BLK[p.src.fld].ml), ''); // 同一個字只留一顆「＋ 例句」
+    let tail = p.o._s === undefined && typeof exTail === 'function' ? exTail(xs, e, fld, p.i, p.o) : '';
+    if (tail) { // exTail＝追加的句子＋待處理＋按鈕：後兩項拿出來，最後再接
+      const ml = EX_BLK[fld].ml, pl = exPlusHtml(fld, p.i, ml), pd = exPendHtml(EXC.text, fld, exKeyOf(fld, p.o), ml);
+      tail = tail.replace(pl, () => '');
+      if (pd) { tail = tail.replace(pd, () => ''); pend += pd; }
+      if (p === p0) plus = pl; // 同一個字只留一顆「＋ 例句」
+    }
     return h + tail;
   }).join('');
-  return `<li>${head}${usage}${rest}</li>`;
+  return `<li>${head}${usage}${rows}${pend}${plus}</li>`;
 }
 
 /* sec／exTail 由 dnRenderDetail 傳進來；ex2／cols 給「本字」那一列用 */
