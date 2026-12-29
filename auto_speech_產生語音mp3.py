@@ -288,6 +288,7 @@ def swap_voice(job):
     if rel_key(job["path"]).startswith("audio/daily/") and KSEL:   # Daily：只在你勾選的聲音裡換下一個，不分男女
         art = Path(job["path"]).parent.name == "daily"
         mine = KSEL["daily_f"] + KSEL["daily_m"] if art else KSEL["daily"][daily_cat(job["path"], job.get("text", ""))]
+        mine = accent_pool(mine, not art and norm(speak_text(job.get("text", ""))) in STATE.get("uk", ()))
         if [n for n in mine if n != now]:
             return mine[(mine.index(now) + 1 if now in mine else 0) % len(mine)]
     mine = [n for k in ("pool_f", "pool_m", "daily_f", "daily_m") for n in KSEL.get(k) or []]
@@ -1139,11 +1140,70 @@ def daily_cat(path, text):
     return "例句" if k and k != "pr" else "其他"
 
 
+# ---- 英式用法：只有詳解明確標示「英式」的字和它的例句，才用你勾選的英國聲音（bf_／bm_）；看不出來的一律美式 ----
+UK_BLOCKS = ("pos_uses", "senses", "forms", "collocations", "similar", "confusable", "family", "derived")
+UK_OWN = UK_BLOCKS[:4]   # 整個單字都是英式（例 lorry）時，這幾區是它自己的用法，一起算英式；近義、易混淆等是別的字，各看各的標示
+
+
+def is_uk(o, w=""):
+    """這一筆詳解有沒有明確標成英式。① 中文／標籤寫「英式」且沒提到美式；② 說明寫「{這個字} 是英式…」或一開頭就說是英式用法。"""
+    for f in ("zh", "label"):
+        s = str(o.get(f) or "")
+        if "英式" in s and "美式" not in s and not re.search(r"英式[^，。；】）]*說\s*[A-Za-z]", s):   # 「英式常說 fill in」講的是別的字
+            return True
+    own = (r"(?<![A-Za-z])(?<![A-Za-z] )" + re.escape(w) + r"[」”\"']?\s*(?:是|為|屬於|多用於|主要用於|偏|多見於)\s*(?:偏)?英式(?![^，。；]*(?:較常見|(?:和|與|、|也|都)美式))") if w else None
+    for f in ("note", "diff", "usage", "distinguish", "grammar_note", "link"):
+        s = str(o.get(f) or "")
+        if own and re.search(own, s, re.I):
+            return True
+        if re.match(r"(?:偏|多用於|主要用於|多見於)英式|英式(?:英語|英文)?(?:常用|較常用|用法|說法|拼法|口語)(?=[，。；、（]|$)", s):
+            return True
+    return False
+
+
+def uk_texts(items):
+    """→ 要用英國聲音念的文字（單字、片語、例句、英文解說）。同一個字另有一般意思的詳解（lift、flat、boot）時，單字本身維持美式，只有英式那個意思的例句和解說用英國聲音。"""
+    words, sents, plain = set(), set(), set()
+
+    def add(o):
+        exs = [o.get("example")] + list(o.get("examples") or []) + list(o.get("extra_examples") or [])
+        for s in [x.get("en") if isinstance(x, dict) else x for x in exs] + [o.get("en"), o.get("en2")]:
+            if isinstance(s, str) and s.strip():
+                sents.add(norm(speak_text(s)))
+
+    for x in items:
+        for e in x.get("extra_vocab") or []:
+            if not isinstance(e, dict):
+                continue
+            t = str(e.get("text") or e.get("word") or "").strip()
+            whole = is_uk(e, t) and len({str(o.get("pos") or "") for o in e.get("pos_uses") or [] if isinstance(o, dict)}) < 2   # 有好幾種詞性時（transport 只有名詞偏英式），不整個算英式
+            if t:
+                (words if whole else plain).add(norm(speak_text(t)))
+            if whole:
+                add(e)
+            for b in UK_BLOCKS:
+                for o in e.get(b) or []:
+                    if not isinstance(o, dict):
+                        continue
+                    w = o.get("w") or o.get("word") or o.get("phrase") or o.get("p") or ""
+                    w = w.strip() if isinstance(w, str) else ""
+                    if is_uk(o, w) or (whole and b in UK_OWN):
+                        add(o)
+                        if w:
+                            words.add(norm(speak_text(w)))
+    return sents | (words - plain)
+
+
+def accent_pool(pool, uk=False):
+    """從勾選的聲音挑出英國（bf_／bm_）或美國的；那一種一個都沒勾，就用原本勾選的全部。"""
+    return [n for n in pool if (n[0] == "b") == uk] or list(pool)
+
+
 def daily_voice(path, text, cat=None):
-    """Kokoro：依分類的輪流清單，按檔名固定挑一個（重跑結果相同）；其他引擎：固定用 VOCAB_VOICE。"""
+    """Kokoro：依分類的輪流清單，按檔名固定挑一個（重跑結果相同），英式用法才用英國聲音；其他引擎：固定用 VOCAB_VOICE。"""
     if ENGINE != "kokoro" or not KSEL:
         return VOCAB_VOICE
-    pool = KSEL["daily"][cat or daily_cat(path, text)]
+    pool = accent_pool(KSEL["daily"][cat or daily_cat(path, text)], norm(speak_text(text)) in STATE.get("uk", ()))
     return pool[zlib.crc32(Path(path).name.encode("utf-8")) % len(pool)]
 
 
@@ -1328,6 +1388,7 @@ def plan_daily(root: Path):
     """回傳 groups：list of dict(key, kind, total, voice, jobs[])，只包含有缺檔的項目。"""
     begin(root)
     items = load_daily_items(root)
+    STATE["uk"] = uk_texts(items)
     audio = root / "audio"
     groups = []
     if MAKE_PASSAGE:
@@ -2055,7 +2116,7 @@ def sync_voices(root=None):
     if ENGINE == "kokoro":
         sel = load_ksel(root or find_root() or HERE)
         VOICES[:] = build_voices(sel["pool_f"], sel["pool_m"])   # 就地修改：PASSAGE_VOICES 和 VOICES 是同一個 list
-        PASSAGE_VOICES = sel["daily_f"] + sel["daily_m"]   # Daily 文章自己的輪流清單：每個人機會一樣，不分男女
+        PASSAGE_VOICES = accent_pool(sel["daily_f"] + sel["daily_m"])   # Daily 文章自己的輪流清單：每個人機會一樣，不分男女；整篇文章用美國聲音
         LETTER_VOICE, VOCAB_VOICE = sel["letter"], sel["daily"]["單字"][0]
     else:
         VOICES[:] = _AZ_VOICES
@@ -2119,6 +2180,7 @@ def open_kokoro_dialog(parent, root, on_done, daily=False):
     busy = dict(v=False)
 
     help_text = ("Daily 專用設定。每一欄都可以勾任意多個聲音輪流念（至少一個，不分男女、不限人數）。"
+                 "口音「英」的聲音只用在詳解標示「英式」的字和例句；文章和其他內容用「美」的聲音。"
                  "其他＝所在句、整句、同義改寫。" if daily else
                  "Part 1～7 專用設定。「輪流」可複選（至少一女一男），同一題固定同一個聲音；選項字母 A～E 單選一個。")
     ttk.Label(dlg, justify="left", foreground="#555", wraplength=740,
