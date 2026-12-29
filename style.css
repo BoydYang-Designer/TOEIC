@@ -449,6 +449,9 @@ html.pop body>div{max-width:none;padding:0 .25rem 1rem}
 .bk-tabs button[aria-selected="true"]{background:#f59e0b;color:#fff}
 .bk-word{font-size:1.3rem;font-weight:700;text-align:left;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
 .bk-word:hover{color:#b45309}
+.bk-sent{font-size:1.125rem;line-height:1.6;overflow-wrap:anywhere}
+#detail-text .sn-on>p:first-child::after{content:" ★";color:#f59e0b}
+@media (max-width:767px){.bk-tabs button{flex:1;padding:.5rem .25rem;white-space:nowrap}.bk-ic{display:none}}
 /* 生詞本／錯題本：字級加大一級（只影響這個視窗） */
 .bk-note:not(.dp-note) .text-xs{font-size:.9375rem;line-height:1.55}
 .bk-note:not(.dp-note) .text-sm{font-size:1.0625rem;line-height:1.6}

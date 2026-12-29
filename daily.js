@@ -1650,9 +1650,9 @@ function dayNav(nw, M) {
 }
 
 function renderSide() {
-  const n = Object.keys(S.saved).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
+  const n = Object.keys(S.saved).length + Object.keys(S.sents || {}).length, nw = cur.nw ?? cur.w, v = cur.view, M = inMaint();
   const line = 'border border-slate-300 dark:border-slate-700';
-  const label = v === 'book' ? '★ 生詞本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '✏️ 改文章流程' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${esc(thName(find(cur.w, cur.d) || { week: cur.w, day: cur.d }))}`;
+  const label = v === 'book' ? '★ 生詞本／例句本／錯題本' : v === 'gen' ? `＋ 新增 ${genLab(cur.w, cur.d)}` : v === 'audio' ? '🎧 音檔／Timing 清單' : v === 'mitem' ? `🛠 ${wdLab({ week: cur.w, day: cur.d })}` : v === 'pmaint' ? '🧩 文章待補' : v === 'topics' ? '🗂 題材總覽' : v === 'drafts' ? '✏️ 改文章流程' : v === 'trash' ? '🗑 Trash' : v === 'recs' ? '🎙 語音錄音管理' : v === 'marks' ? '📌 入庫彙整' : v === 'bank' ? '📚 單字總覽' : v === 'nw' ? '🆕 新單字' : v === 'vtags' ? '🏷 單字分類' : v === 'levels' ? '🎚 等級檢查' : v === 'reports' ? '⚑ 詳解回報' : v === 'qbank' ? '🎯 AI 考題維護' : v === 'qrep' ? '🧪 測驗回報' : v === 'detail' ? '📖 詳解' : v === 'speak' ? `🎙 語音練習 ${wdLab({ week: cur.w, day: cur.d })}` : `${wdLab({ week: cur.w, day: cur.d })} ${esc(thName(find(cur.w, cur.d) || { week: cur.w, day: cur.d }))}`;
   const dk = `<button onclick="toggleDark()" class="nv nv-2 shrink-0" aria-label="切換深淺色">${S.dark ? '☀' : '☾'}</button>`;
   const root = v === 'launch' || v === 'home' || v === 'maint';
   // ===== 手機：選單／學習首頁／維護總覽顯示標題列；其他頁顯示「← 返回」列 =====
@@ -1661,7 +1661,7 @@ function renderSide() {
         <div class="flex flex-wrap justify-end gap-2${v === 'home' ? ' sd-mob' : ''}">
           ${v === 'launch' || v === 'home' || (v === 'maint' && WM) ? `<a href="index.html" class="nv nv-2" aria-label="回到首頁">⌂${v === 'home' ? '' : ' 首頁'}</a>` : `<button onclick="showLaunch()" class="nv nv-2">☰ 選單</button>`}
           ${v === 'maint' && !WM ? `<button onclick="openTopics()" class="nv nv-2" aria-label="題材總覽">🗂</button>` : ''}
-          ${v === 'home' ? `<button onclick="openBook()" class="nv nv-2" aria-label="生詞本／錯題本">★ ${n}</button>` : ''}
+          ${v === 'home' ? `<button onclick="openBook()" class="nv nv-2" aria-label="生詞本／例句本／錯題本">★ ${n}</button>` : ''}
           ${v === 'home' ? `<button onclick="dnNav('bank')" class="nv nv-2" aria-label="單字總覽">📚</button>` : ''}
           ${v === 'maint' && !WM ? `<button onclick="openAudio()" class="nv nv-2" aria-label="音檔／Timing 清單">🎧${AU.idx ? DATA.filter(x => !itemOk(x)).length : ''}</button>` : ''}
           ${v === 'maint' && !WM ? trMobBtn() + dfMobBtn() + skRecsMobBtn() : ''}
@@ -1681,7 +1681,7 @@ function renderSide() {
     h += `<div class="sd-list">`
       + sdItem("enterSec('learn')", 'grid', '文章總表', `測驗 ${DATA.filter(x => (S.ans[idOf(x)] || {}).done).length}/${DATA.length}`, v === 'home')
       + sdItem("dnNav('bank')", 'book', '單字總覽', dnBankItems(true).length, v === 'bank')
-      + sdItem('openBook()', 'star', '生詞本／錯題本', n, v === 'book')
+      + sdItem('openBook()', 'star', '生詞本／例句本／錯題本', n, v === 'book')
       + sdItem('pwOpen()', 'mic', '我的錄音', null, false, 'pw-side')
       + sdItem('openPractice()', 'cards', '單字練習', null, false) + `</div>`;
   } else if (SEC === 'maint' && WM) {
@@ -2218,6 +2218,7 @@ function renderBook() {
   if (BKF.l && !letters.includes(BKF.l)) BKF.l = '';
   const chip = (l, t) => `<button class="bk-chip" data-l="${l}" onclick="bkPick('${l}')">${t}</button>`;
 
+  const sn = bkSents();
   let pop = document.getElementById('bk-pop');
   if (!pop) {
     pop = document.createElement('div'); pop.id = 'bk-pop';
@@ -2225,14 +2226,15 @@ function renderBook() {
     document.body.appendChild(pop);
   }
   const top = pop.firstElementChild ? pop.firstElementChild.scrollTop : BKTOP;
-  pop.innerHTML = `<div class="bk-note" role="dialog" aria-label="生詞本與錯題本"><div class="bk-wrap">
+  pop.innerHTML = `<div class="bk-note" role="dialog" aria-label="生詞本、例句本與錯題本"><div class="bk-wrap">
     <div class="flex items-center justify-between gap-3 mb-3">
-      <h2 class="text-xl md:text-2xl font-bold">${BKF.tab === 'w' ? '生詞本' : '錯題本'}</h2>
+      <h2 class="text-xl md:text-2xl font-bold">${{ w: '生詞本', s: '例句本', q: '錯題本' }[BKF.tab]}</h2>
       <button class="bk-close" onclick="closeBook()" aria-label="關閉" title="關閉">✕</button>
     </div>
     <div class="bk-tabs" role="tablist">
-      <button role="tab" aria-selected="${BKF.tab === 'w'}" onclick="bkTab('w')">📖 生詞本（${vn}）</button>
-      <button role="tab" aria-selected="${BKF.tab === 'q'}" onclick="bkTab('q')">🎯 錯題本（${ks.filter(k=>k.startsWith('q:')).length}）</button>
+      <button role="tab" aria-selected="${BKF.tab === 'w'}" onclick="bkTab('w')"><span class="bk-ic">📖 </span>生詞本 ${vn}</button>
+      <button role="tab" aria-selected="${BKF.tab === 's'}" onclick="bkTab('s')"><span class="bk-ic">💬 </span>例句本 ${sn.length}</button>
+      <button role="tab" aria-selected="${BKF.tab === 'q'}" onclick="bkTab('q')"><span class="bk-ic">🎯 </span>錯題本 ${ks.filter(k=>k.startsWith('q:')).length}</button>
     </div>
     <div ${BKF.tab === 'w' ? '' : 'hidden'}>
     <input id="bk-q" class="bk-input" value="${esc(BKF.q)}" oninput="BKF.q=this.value;bkFilter()" placeholder="搜尋生詞，或打字加入新單字" autocomplete="off" autocapitalize="off">
@@ -2240,20 +2242,45 @@ function renderBook() {
     <div id="bk-add" hidden><button class="bk-addbtn" onclick="bkAdd()"></button></div>
         <div class="space-y-3">${V.map(o => o[1].replace('<div ', `<div data-bk="${esc(o[0].toLowerCase())}" data-l="${bkLetter(o[0])}" `)).join('') || '<p class="text-xs text-slate-400">目前沒有收藏任何生詞。</p>'}</div>
     </div>
+    <div ${BKF.tab === 's' ? '' : 'hidden'}>
+    ${sn.length ? `<input id="bk-sq" class="bk-input mb-3" value="${esc(BKF.sq)}" oninput="BKF.sq=this.value;bkSentFilter()" placeholder="搜尋例句（英文、中文或單字）" autocomplete="off" autocapitalize="off">` : ''}
+    <div class="space-y-3">${sn.map(bkSentCard).join('') || '<p class="text-sm text-slate-500">還沒有收藏例句。在單字詳解頁圈選例句，按「☆ 收藏例句」就會放進來。</p>'}</div>
+    <p id="bk-snone" class="text-sm text-slate-500" hidden>找不到符合的例句。</p>
+    </div>
     <div ${BKF.tab === 'q' ? '' : 'hidden'} class="space-y-3">${q || '<p class="text-xs text-slate-400">目前沒有收藏任何錯題。</p>'}</div>
     </div></div>`;
   pop.firstElementChild.scrollTop = top;
-  bkFilter();
+  bkFilter(); bkSentFilter();
+}
+/* ----- 例句本：S.sents（在詳解頁圈選收藏，見 notes.js 的 snPick／snToggle），新收的在最上面 ----- */
+const bkSents = () => Object.entries(S.sents || {}).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+function bkSentHi(o) { // 圈選的那幾個字標黃底；圈整句就標這個單字本身
+  if (!o.hi) return dnHiCtx(o.en, o.w);
+  const i = o.en.toLowerCase().indexOf(o.hi.toLowerCase()); if (i < 0) return esc(o.en);
+  return esc(o.en.slice(0, i)) + `<b class="bg-amber-100 dark:bg-amber-400/20 rounded">${esc(o.en.slice(i, i + o.hi.length))}</b>` + esc(o.en.slice(i + o.hi.length));
+}
+const bkSentCard = ([k, o]) => `<div class="${card} p-4" data-sk="${esc((o.en + ' ' + o.zh + ' ' + o.w).toLowerCase())}">
+      <div class="flex items-start gap-2"><button onclick="vplay('', this.dataset.t, '${/^\w*$/.test(o.suf || '') ? o.suf || '' : ''}', this.dataset.w)" data-t="${esc(o.a || o.en)}" data-w="${esc(o.en)}" class="text-sm shrink-0" aria-label="發音">🔊</button>
+        <div class="flex-1 min-w-0"><p class="bk-sent">${bkSentHi(o)}</p>${o.zh ? `<p class="text-sm text-slate-500 mt-1">${esc(o.zh)}</p>` : ''}</div></div>
+      <div class="flex items-center justify-between gap-3 mt-2"><button onclick="bkGo('s','${k}')" class="text-xs text-left underline cursor-pointer text-slate-500">${esc(o.w.length > 40 ? o.w.slice(0, 40) + '…' : o.w)} 的詳解 ›</button><button onclick="bkSentDel('${k}')" class="text-xs text-rose-500 hover:underline shrink-0">移除</button></div>
+    </div>`;
+function bkSentDel(k) { if (S.sents) delete S.sents[k]; save(); render(); if (cur.view === 'detail') snMark(); }
+function bkSentFilter() {
+  const q = BKF.sq.trim().toLowerCase(), L = [...document.querySelectorAll('#bk-pop [data-sk]')]; let n = 0;
+  L.forEach(el => { const ok = !q || el.dataset.sk.includes(q); el.style.display = ok ? '' : 'none'; if (ok) n++; });
+  const e = document.getElementById('bk-snone'); if (e) e.hidden = !L.length || n > 0;
 }
 
 /* ----- 生詞本：搜尋、A–Z 分類、打字加入 ----- */
-const BKF = { q: '', l: '', tab: 'w' };
+const BKF = { q: '', sq: '', l: '', tab: 'w' }; // tab：w 生詞本｜s 例句本｜q 錯題本
 var BKTOP = 0; // 點單字離開視窗前的捲動位置
 function bkTab(t) { BKF.tab = t; renderBook(); document.querySelector('#bk-pop .bk-note').scrollTop = 0; }
 /* 點單字 → 該單字詳解；詳解頁按「返回」回到生詞本（返回堆疊那一筆記 bk:1，up() 看到就重開視窗） */
 function bkGo(type, key) {
   let open = null;
-  if (type === 'n') {
+  if (type === 's') {
+    const o = (S.sents || {})[key]; if (o && dnArt(o.q)) open = () => dnOpenExtra(o.q, o.w);
+  } else if (type === 'n') {
     const n = nwList().find(o => o.id === key), h = n && nwEntry(n);
     if (h) open = () => dnOpenExtra(idOf(h.a), h.e.text || h.e.word);
   } else {
@@ -2292,7 +2319,7 @@ function bkAdd() {
   const n = find(); if (n) { n.bk = 1; n.updated = n.t = Date.now(); nwSave(); BKF.l = ''; render(); }
 }
 function closeBook() {
-  BKOPEN = false; BKTOP = 0; BKF.q = ''; BKF.l = '';
+  BKOPEN = false; BKTOP = 0; BKF.q = ''; BKF.sq = ''; BKF.l = '';
   const pop = document.getElementById('bk-pop'); if (pop) pop.remove();
 }
 

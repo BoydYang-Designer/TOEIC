@@ -2081,6 +2081,22 @@
       "review": false
     },
     {
+      "word": "aim",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "formal",
+        "exam"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "泛指目標與意圖，不限特定領域，常見於公司計畫",
+      "review": false
+    },
+    {
       "word": "aim to",
       "topic": "AL",
       "ctx": [
@@ -26640,6 +26656,22 @@
       "review": false
     },
     {
+      "word": "hand in",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "conv",
+        "acad"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "指繳交文件，職場與學校都常用。",
+      "review": false
+    },
+    {
       "word": "hand over",
       "topic": "BW",
       "ctx": [
@@ -26998,6 +27030,22 @@
       "cefr": null,
       "why": "有害物質與廢棄物，屬環境安全",
       "review": false
+    },
+    {
+      "word": "head",
+      "topic": "HM",
+      "ctx": [
+        "conv",
+        "work",
+        "exam"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "A1",
+      "why": "基本義是身體部位，但主管義在職場很常見，主題待確認",
+      "review": true
     },
     {
       "word": "head in",
@@ -31548,6 +31596,19 @@
       "review": false
     },
     {
+      "word": "invincible",
+      "topic": "SC",
+      "ctx": [],
+      "cross": [
+        "BO",
+        "PB"
+      ],
+      "reg": "neutral",
+      "cefr": "C2",
+      "why": "核心意思是無法被擊敗，最典型在勝負競爭情境。",
+      "review": false
+    },
+    {
       "word": "invisible",
       "topic": "DC",
       "ctx": [
@@ -32839,6 +32900,20 @@
       "review": true
     },
     {
+      "word": "lay off",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "work",
+        "exam"
+      ],
+      "cross": [],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "指公司裁員，屬於雇用與離職。",
+      "review": false
+    },
+    {
       "word": "lay out",
       "topic": "AL",
       "ctx": [
@@ -33323,6 +33398,23 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "才藝課、學習與工作經驗",
+      "review": false
+    },
+    {
+      "word": "letter",
+      "topic": "BW",
+      "ctx": [
+        "email",
+        "formal",
+        "conv"
+      ],
+      "cross": [
+        "SP",
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "A1",
+      "why": "以書信往來為主，多益多見於商業信函",
       "review": false
     },
     {
@@ -39283,6 +39375,20 @@
       "review": false
     },
     {
+      "word": "order of business",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "biz",
+        "formal"
+      ],
+      "cross": [],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "多用於會議議程與工作事項的安排",
+      "review": false
+    },
+    {
       "word": "order status",
       "topic": "BO",
       "ctx": [
@@ -39412,6 +39518,21 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "退換貨、折扣與原定計畫",
+      "review": false
+    },
+    {
+      "word": "osaka",
+      "topic": "GP",
+      "ctx": [
+        "biz",
+        "conv"
+      ],
+      "cross": [
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "日本城市名稱，常見於出差與旅遊。",
       "review": false
     },
     {
@@ -51734,6 +51855,22 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "活動佈置、出發與立志",
+      "review": false
+    },
+    {
+      "word": "set the agenda",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "PI"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "以會議議程為主，也用於政策與輿論主導。",
       "review": false
     },
     {

@@ -693,7 +693,7 @@ function dnSelDetail() { // 詳解頁：選取例句／說明裡的英文字、�
   let ctx = blk ? (() => { const c = blk.cloneNode(true); c.querySelectorAll('button,.pr-badge').forEach(q => q.remove()); return dnCleanUi(c.textContent); })() : text; // 先拿掉 🔊／🎙／分數／＋ 這些按鈕再取文字
   if (/[\u4e00-\u9fff]/.test(ctx) || ctx.length > 400) ctx = text;
   const n = dnWordN(text);
-  DN.sel = { qid: idOf(D.x), text, type: n <= 1 ? 'word' : n <= 6 ? 'phrase' : 'sentence', ctx, src: 'detail', head: D.e.text };
+  DN.sel = { qid: idOf(D.x), text, type: n <= 1 ? 'word' : n <= 6 ? 'phrase' : 'sentence', ctx, src: 'detail', head: D.e.text, ex: snPick(host, text, D) };
   dnBar();
 }
 /* 文稿的「英文區」有兩種：單語＝#passage-text（整個元素的文字就是 passage，位置從 0 起算）；
@@ -845,7 +845,8 @@ function dnBar() {
   const mkB = auS && !auS.todo ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 待重錄' : '🚩 重錄'}</button>` : '';
   const keyOn = !!dnKeyMark(S_.text); // ⭐ 重點單字（＝收藏到生詞本）；句子不收
   const keyB = S_.type === 'sentence' ? '' : `<button onmousedown="event.preventDefault()" onclick="dnToggleKey()" class="dnb-tp" aria-pressed="${keyOn}" title="列為重點單字，並收藏到生詞本"${keyOn ? ' style="background:#f59e0b;color:#fff"' : ''}>${keyOn ? '★ 重點' : '☆ 重點'}</button>`;
-  const myB = det ? '' : mb('warn', 'myphAddSel()', '⭐ 常用句');
+  const snOn = !!(S_.ex && snAll()[dnSentId(S_.ex.en)]);
+  const myB = det ? (S_.ex ? mb('warn', 'snToggle()', snOn ? '★ 已收藏例句' : '☆ 收藏例句', ` title="${snOn ? '從例句本移除' : '把這一整句收進「例句本」'}"`) : '') : mb('warn', 'myphAddSel()', '⭐ 常用句');
   const seeRow = `${seeB}${relBtn}${relSolo}`; // 「看詳解」獨立一列、放最大最明顯
   const acts = two ? `${mb('sec', "dnAddMark('own')", '＋ 本篇入庫（複習）')}${mb('pri', "dnAddMark('sup')", '＋ 入庫補充詳解')}${myB}`
     : `${upg ? mb('sec', "dnAddMark('sup')", '改為補充詳解') : ''}${mainB}${soloBtn}${nwBtnD}${myB}`; // 第二列：看詳解 → 入庫（主要動作）→ 加到詳解延伸 → 新單字
@@ -1306,6 +1307,45 @@ function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補�
   const sup = !own && !!(el && el.merged && s.type !== 'sentence' && typeof nwAddSupplement === 'function' && nwAddSupplement(s, cx, x)); // 別篇已有詳解：把這篇的句子交給「新單字」流程，請 AI 判斷要不要補充用法
   save(); dnSelClear();
   dnToast(own ? `已在本篇入庫（複習用），沿用 ${el.label} 的詳解，不補充詳解` : el && el.merged ? (sup ? `已入庫，沿用 ${el.label} 的詳解；這句已加進「新單字」，會請 AI 判斷要不要補充用法` : `已入庫，沿用 ${el.label} 的詳解`) : `已入庫（${DNT[s.type]}）`); render();
+}
+/* ---------- 例句本：在詳解頁圈選例句（整句或其中幾個字）→ 收藏整句。畫面在 daily.js 的 renderBook ----------
+   存在 S.sents[句子識別碼] = { en, zh, w 哪個單字的詳解, q 文章id, a／suf vplay 找 mp3 用的文字與後綴, hi 圈選的那幾個字（整句＝空字串）, t 收藏時間 } */
+const snAll = () => S.sents || (S.sents = {});
+function snPick(node, text, D) { // 圈選的位置在哪一句例句：往上找旁邊的 🔊；單字、片語、英文解說的 🔊 不算
+  let b = null;
+  for (let el = node; el && el.id !== 'detail-text' && !b; el = el.parentElement) b = [...el.children].find(c => c.tagName === 'BUTTON' && /^vplay\(/.test(c.getAttribute('onclick') || '')) || null;
+  if (!b) return null;
+  const mm = /this\.dataset\.(\w+), '(\w*)', this\.dataset\.w\)/.exec(b.getAttribute('onclick')), en = String(b.dataset.w || '').trim(); if (!mm || !en) return null;
+  const suf = mm[2], own = suf === '' && D.e.type === 'sentence';
+  if (!own && (DN_WORD_SUF.test(suf) || !DN_SENT_SUF.test(suf))) return null;
+  const a = dnNorm(en), t = dnNorm(text); if (!a.includes(t) && !t.includes(a)) return null;
+  let zh = own ? D.e.zh || '' : '';
+  const walk = o => { if (zh || !o || typeof o !== 'object') return; if (o.en === b.dataset.w && o.zh && o !== D.ex) { zh = o.zh; return; } Object.values(o).forEach(walk); };
+  if (!own) walk(D.ex);
+  const li = b.closest('li');
+  if (!zh && suf === '_ctx' && D.e.ctx_zh && (!li || li.textContent.includes('（本篇）'))) zh = dnNoLabZh(en, D.e.text, D.e.ctx_zh);
+  if (!zh) { const p = [...(b.parentElement.querySelectorAll('p') || [])].find(q => /[\u4e00-\u9fff]/.test(q.textContent)); if (p) { const c = p.cloneNode(true); c.querySelectorAll('span,button').forEach(q => q.remove()); zh = dnCleanUi(c.textContent); } }
+  if (!zh && suf === '_ctx') zh = snArtZh(en);
+  return { en, zh: String(zh), w: D.e.text, q: idOf(D.x), a: b.dataset[mm[1]] || '', suf, hi: a.includes(t) && t.length < a.replace(/[.!?]+$/, '').length ? text : '' };
+}
+function snArtZh(en) { // 文章原句的中文：用文章的中英逐句對應（zhPlan）找；找不到就留白
+  try {
+    const x = dnArts().find(o => String(o.passage || '').includes(en)), P = x && zhPlan(x); if (!P) return '';
+    const i = x.timing.findIndex(t => String(x.passage).slice(t.from, t.to).trim() === en); if (i < 0) return '';
+    return P.toks.filter(t => /\S/.test(t)).filter((t, j) => P.map[j] <= i && i <= P.map2[j]).map(t => t.trim()).join('');
+  } catch (e) { return ''; }
+}
+function snToggle() {
+  const s = DN.sel, o = s && s.ex; if (!o) return;
+  const k = dnSentId(o.en), on = snAll()[k];
+  if (on) delete S.sents[k]; else S.sents[k] = Object.assign({}, o, { t: Date.now() });
+  save(); dnSelClear(); snMark(); renderSide(); dnToast(on ? '已從例句本移除' : '★ 已收進例句本');
+}
+function snMark() { // 詳解頁：收藏過的例句後面顯示 ★（用 CSS 畫，不影響圈選到的文字）
+  document.querySelectorAll('#detail-text button[onclick^="vplay("]').forEach(b => {
+    let n = b.nextElementSibling; while (n && n.tagName !== 'DIV') n = n.nextElementSibling;
+    if (n) n.classList.toggle('sn-on', !!snAll()[dnSentId(b.dataset.w || '')]);
+  });
 }
 /* ---------- ⭐ 重點單字：圈選 → 收藏到生詞本。生詞本認的是入庫項目（鍵 m:文章id:入庫id），所以還沒入庫的會順便入庫 ---------- */
 function dnKeyMark(text) { // 這個字已收藏的那一筆；沒有＝undefined
@@ -2466,7 +2506,8 @@ ${e.zh ? `<p class="text-base font-semibold mt-2">${esc(e.zh)}</p>` : ''}${e.en_
   h += dnCmpHtml(xs, e, sec, exTail, ex2, cols); // 易混淆／近義片語／相關字 → 依分類顯示（cmpview.js）
   h += typeof gpBar === 'function' ? gpBar(e) : '';
   h += `<div class="flex flex-wrap items-center gap-2 mt-4"><button onclick="up()" class="nv nv-2">← 返回</button>${dnRpBtn(idOf(x), '', 'vocab')}${ex ? `<button onclick="dnOpenAudioFix()" class="${dnSm}">🔧 音檔修復</button>` : ''}</div>${dnWordReports(x, e)}`;
-  main.innerHTML = `<div id="detail-text">${h}</div><p class="mt-3 text-[0.6875rem] text-slate-400">💡 選取例句或說明裡的英文字、片語或句子，下方會跳出「＋ 入庫」；入庫的字不分週次，全域共用。</p>`;
+  main.innerHTML = `<div id="detail-text">${h}</div><p class="mt-3 text-[0.6875rem] text-slate-400">💡 選取例句或說明裡的英文字、片語或句子，下方會跳出「＋ 入庫」；入庫的字不分週次，全域共用。圈選例句可以按「☆ 收藏例句」，收進「★ 生詞本」裡的「例句本」。</p>`;
+  snMark();
 }
 
 
@@ -2747,7 +2788,7 @@ function dnTrailSave() { try { sessionStorage.setItem(DN_TRAIL_KEY, JSON.stringi
 function dnTrailLabel(c) {
   const x = find(c.w, c.d), wd = wdLab({ week: c.w, day: c.d }, '·'), v = c.view;
   if (v === 'detail') { const d = c.det || {}, t = d.kind === 'vocab' ? (x && x.vocab && x.vocab[d.i] ? x.vocab[d.i].word : '') : d.text; return '📖 ' + (t || '詳解'); }
-  const N = { marks: '📌 入庫彙整', reports: '⚑ 詳解回報', qrep: '🧪 測驗回報', qbank: '🎯 AI 考題維護', nw: '🆕 新單字', bank: '📚 單字總覽', book: '★ 生詞本／錯題本', speak: '🎙 語音練習 ' + wd, home: '▦ 總表', launch: '☰ 選單', maint: '🛠 維護', mitem: '🛠 ' + wd };
+  const N = { marks: '📌 入庫彙整', reports: '⚑ 詳解回報', qrep: '🧪 測驗回報', qbank: '🎯 AI 考題維護', nw: '🆕 新單字', bank: '📚 單字總覽', book: '★ 生詞本／例句本／錯題本', speak: '🎙 語音練習 ' + wd, home: '▦ 總表', launch: '☰ 選單', maint: '🛠 維護', mitem: '🛠 ' + wd };
   return N[v] || ('📄 ' + wd + (x && x.tag ? ' ' + x.tag : ''));
 }
 function dnTrailPush() { // 記下「目前這一頁」，之後可以回來
