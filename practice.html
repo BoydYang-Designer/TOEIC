@@ -16,7 +16,7 @@ const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)docum
 <script src="speechmatch.js"></script>
 <script src="uktags.js?v=20261229c"></script>
 <script src="cloud-sync.js?v=20261230h"></script>
-<script src="voicepick.js?v=20261230e"></script>
+<script src="voicepick.js?v=20261230g"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
 <div class="max-w-2xl mx-auto p-3 md:p-8 pb-16">
@@ -63,7 +63,7 @@ const markCtx=(id,t)=>{const m=(Array.isArray(S.marks)?S.marks:[]).find(q=>q&&q.
 let VM=new Map(); // dnKey(核心單字) → {it, v}：該字的核心單字卡所在的文章（pron.js 以那一篇的入庫標註與文稿找原句） // 入庫標註存的原句（pron.js 優先用它）
 function ctxOf(w,passage){const p=String(passage||'');if(!p)return'';const i=p.toLowerCase().indexOf(String(w).toLowerCase());if(i<0)return''; // 與 notes.js 的 dnCtxOf 相同：用 timing.js 的 splitSentences 找出包含該字的那一句
   const f=s=>s[0]<=i&&i<s[1],ss=typeof splitSentences==='function'?splitSentences(p):[],h=ss.find(f);return h?p.slice(h[0],h[1]).trim():w}
-function itemKeys(e0,it0){const vm=VM.get(dnKey(e0.text)),it=vm?vm.it:it0,e=Object.assign({},vm?vm.v:{},e0);e.text=e0.text;const passage=it.passage;
+function itemKeys(e0,it0,raw){const vm=VM.get(dnKey(e0.text)),it=vm?vm.it:it0,e=Object.assign({},vm?vm.v:{},e0);e.text=e0.text;const passage=it.passage;
   const out=new Map(),add=t=>{t=String(t==null?'':t).replace(/\s+/g,' ').trim();if(/[A-Za-z0-9]/.test(t))out.set(pk(t),t)};
   const arr=a=>Array.isArray(a)?a:(a?[a]:[]),obj=a=>arr(a).filter(o=>o&&typeof o==='object'),exEn=o=>{if(o&&o.example&&o.example.en)add(o.example.en)};
   add(e.text);if(e.en)add(e.en);
@@ -81,7 +81,7 @@ function itemKeys(e0,it0){const vm=VM.get(dnKey(e0.text)),it=vm?vm.it:it0,e=Obje
   obj(e.confusable).forEach(o=>{add(o.word||o.phrase||'');exEn(o)});
   obj(e.similar).forEach(o=>{add(o.phrase||o.word||'');exEn(o)});
   obj(e.family).forEach(o=>{if(o.w)add(o.w);exEn(o)});
-  return[...out.keys()]}
+  return raw?out:[...out.keys()]} // raw：連原本的大小寫一起要（voicepick.js）
 const spOf=x=>{const say=(P[x.k]||{}).say||{};let sum=0,done=0,s2=0,d2=0;x.items.forEach(k=>{const p0=pronBest(k),b=Math.max(p0,say[k]||0);if(b){sum+=b;done++}if(p0){s2+=p0;d2++}});
   const T=x.items.length;return{done,total:T,pct:T?Math.round(sum/T):0,d:{done:d2,total:T,pct:T?Math.round(s2/T):0}}};
 

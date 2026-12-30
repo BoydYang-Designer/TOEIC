@@ -1998,7 +1998,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 window.addEventListener('pagehide', () => { try { if (PR.ex === 'play') prExFinish(true); } catch (e) {} prCancel(); });
 
 /* ================= 🎲 語音練習（單字練習頁挑好題目，一題一題練） =================
-   題目由 voicepick.js 挑好、排好順序，放在 sessionStorage：vpQ＝{ back 'pop'／'page', L 題目 }、vpI＝做到第幾題（重新載入頁面會接著做）。
+   題目由 voicepick.js 挑好、排好順序（vpTake／vpNext）；sessionStorage 的 vpI＝做到第幾題（重新載入頁面會接著做）。
    兩種開法，都留在單字練習、視窗疊在上面：
      · 從 Daily 的便利貼（back＝pop）：這一頁直接開視窗，疊在便利貼上。
      · 單獨的 practice.html（back＝page）：practice.html 用透明的 iframe 開 daily.html?vp=1，只畫視窗（vpEmbed），題庫直接用外層已經讀好的，不重新下載。
@@ -2008,20 +2008,18 @@ const VP = { L: null, i: 0, back: '', btn: null };
 const vpOn = () => !!VP.L; // 語音練習開著時，↑／↓ 一律走這份清單（單獨練錯字卡的字時也一樣），不會走到詳解頁的順序
 function vpBusy() { return !!VP.L; } // practice.html（便利貼裡的 iframe）會來問
 function vpClear() { try { sessionStorage.removeItem('vpQ'); sessionStorage.removeItem('vpI'); } catch (e) {} }
-function vpResume() { // 讀出清單並開始；沒有清單回 false
-  let o = null, i = 0; try { o = JSON.parse(sessionStorage.getItem('vpQ') || 'null'); i = +sessionStorage.getItem('vpI') || 0; } catch (e) {}
-  if (!o || !Array.isArray(o.L) || !o.L.length) return false;
+const vpHost = () => VPEMB ? window.parent : document.querySelector('#pr-pop iframe').contentWindow; // 單字練習頁（voicepick.js）
+function vpResume() { // 向單字練習頁拿清單並開始；沒有清單回 false
+  let o = null; try { o = vpHost().vpTake(); } catch (e) { console.error(e); }
+  if (!o) return false; const i = o.i;
   if (VPEMB) try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); document.documentElement.classList.toggle('dark', !!S.dark); } catch (e) {} // 視窗會重複使用：每次打開都重讀紀錄
-  Object.assign(VP, { L: o.L, back: o.back });
+  Object.assign(VP, { L: o.L, back: VPEMB ? 'page' : 'pop' });
   if (!VP.btn) { VP.btn = document.createElement('button'); VP.btn.type = 'button'; VP.btn.style.display = 'none'; document.body.appendChild(VP.btn); }
   try { if (document.activeElement) document.activeElement.blur(); window.focus(); } catch (e) {} // 焦點從便利貼的 iframe 拿回來，快捷鍵才有作用
   vpShow(Math.min(i, o.L.length - 1));
   return true;
 }
-function vpBoot() { // daily.js 啟動時呼叫：在便利貼上練習到一半重新載入 → 接著做
-  let o = null, re = false; try { o = JSON.parse(sessionStorage.getItem('vpQ') || 'null'); re = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload'; } catch (e) {}
-  if (o && re && o.back === 'pop') vpResume(); else if (o) vpClear();
-}
+function vpBoot() { if (!document.getElementById('pr-pop')) vpClear(); } // daily.js 啟動時呼叫：便利貼沒開著就清掉沒做完的清單；開著的話由裡面的單字練習頁接著做（vpAgain）
 function vpEmbed() { // daily.html?vp=1：不畫任何頁面、不整理紀錄，只準備好題庫就開視窗
   const items = window.parent.vpItems(); LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x));
   render = function () {}; // 入庫後會重畫頁面：這裡沒有頁面
@@ -2037,11 +2035,12 @@ function vpNav(dir) {
   const j = VP.i + dir, n = VP.L.length;
   if (j < 0) { try { dnToast('已經是第一題'); } catch (e) {} return; }
   if (j < n) { vpShow(j); return; }
-  const now = PR.key; let L = VP.L.slice();
-  try { const H = VPEMB ? window.parent : document.querySelector('#pr-pop iframe').contentWindow; H.loadVp(); L = H.vpSort(L); } catch (e) { console.error(e); } // 照單字練習頁選的順序、用最新的紀錄重排（voicepick.js）
+  const now = PR.key; let L = null;
+  try { L = vpHost().vpNext(); } catch (e) { console.error(e); L = VP.L; } // 照單字練習頁選的順序、用最新的紀錄重排（voicepick.js）
+  if (!L) { try { dnToast('🎉 這個範圍沒有題目了'); } catch (e) {} return; }
   if (L.length > 1 && L[0].k === now) [L[0], L[1]] = [L[1], L[0]]; // 不要連續兩次同一題
-  VP.L = L; try { sessionStorage.setItem('vpQ', JSON.stringify({ back: VP.back, L })); } catch (e) {}
-  vpShow(0); try { dnToast('這一輪練完了，重新排好再來一輪（' + L.length + ' 題）'); } catch (e) {}
+  VP.L = L;
+  vpShow(0); try { dnToast('這一輪練完了，接著下一輪（' + L.length + ' 題）'); } catch (e) {}
 }
 function vpEnd(stay) { // 關視窗：回單字練習；stay＝要去看詳解，留在這一頁
   const back = VP.back; VP.L = null; vpClear(); if (stay) return;
