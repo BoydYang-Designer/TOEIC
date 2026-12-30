@@ -8,7 +8,7 @@
      proper＝1：專有名詞（地名、人名、公司名）。新增時勾「🌏 專有名詞」→ 保留大小寫（不會把 Tokyo 轉成 tokyo）；被文章採用後入庫項目也帶 proper:1，
      提示詞（notes.js dnPrompt）改用專有名詞模板，AI 寫回的詳解多 proper:true＋pk（json_merge_合併JSON.py 驗證）
      mv＝'w1d1'：從那一篇的「🔗 詳解延伸」移過來的（daily.js 的 exrMove）。原本的詳解與練習紀錄都還在，但不因為「已有詳解」就算已採用：維持「待採用」，等之後的新文章（不在 base 裡的）用到
-     own＝1：想讓這個字獨立產生詳解，不要當成「收在別的字的屈折變化／衍生字裡」。它維持「待採用」，等新文章採用後才入庫（掛在那篇新文章底下）
+     own＝1（原形已在庫時入庫變化形／衍生字會自動加，見 nwSoloBase；首頁加入的先記 ck＝1，打開 Daily 時才判斷）：想讓這個字獨立產生詳解，不要當成「收在別的字的屈折變化／衍生字裡」。它維持「待採用」，等新文章採用後才入庫（掛在那篇新文章底下）
    寫回主檔（daily.json）的欄位：extra_vocab 每筆可加 nw_done:[{ id, result:'added|covered|unclear', fix? }]
      → 由「入庫彙整」產生的 AI 提示詞要求 AI 回傳；網頁看到 nw_done 含該 id，就把這個新單字標為「已更新、可移除」。
 
@@ -94,6 +94,30 @@ function nwCovered(text, noLib) { // 這個拼法已收在別的字詳解的屈�
   for (const a of dnArts()) for (const e of (noLib && isLib(a) ? [] : dnExtraOf(a))) if (dnArr(e.forms).concat(dnArr(e.derived)).some(f => f && f.w && dnKey(f.w) === k)) return { a, e };
   return null;
 }
+/* 原形已在庫（入庫清單／核心單字／詳解），又另外入庫它的變化形或衍生字 → 自動放進「單獨入庫」，做自己的詳解。
+   回傳在庫的那個字；這個字自己已在庫（只差 -s 也算同一字）、或找不到在庫的原形，回傳 ''。 */
+function nwSoloBase(text) {
+  const t = String(text || '').trim(); if (!t || dnBanked(t)) return '';
+  const B = typeof wfBases === 'function' ? wfBases(t) : null, b = B && B.list.find(w => dnBanked(w)); if (b) return b;
+  const c = nwCovered(t); return c ? String(c.e.text || c.e.word) : ''; // 收在別的字詳解的變化形／衍生字裡
+}
+const nwSoloN = (t, proper) => !proper && nwSoloBase(t) ? { own: 1 } : {};    // 新單字要多存的欄位
+const nwSoloM = (t, type) => type !== 'sentence' && !PN.isName(t) && nwSoloBase(t) ? { solo: 1 } : {}; // 文章／詳解頁圈選入庫（S.marks）要多存的欄位
+const nwSoloMsg = t => `已放進「🆕 新單字 → 單獨入庫」：${t} 會有自己的詳解`;
+const nwSoloHas = k => nwList().some(n => n.own && dnKey(n.text) === k);
+function nwSoloMarks() { // 圈選入庫、要做自己的詳解但還沒寫回的（新單字清單已有同一個字就不重複列）
+  return dnMarks().filter(m => m && m.solo && !m.own && dnArt(m.qid) && dnIsPrimary(m) && !dnMerged(m) && !nwSoloHas(dnKey(m.text)));
+}
+function nwSoloCopy(id) { // 只複製這個字的詳解提示詞（用它所在那一篇的句子）
+  const m = dnMarks().find(q => q.id === id); if (!m) return;
+  auCopy(dnPrompt(m.qid, new Set([dnKey(m.text)]))); dnToast(`已複製「${m.text}」的詳解提示詞，貼給 AI`);
+}
+function nwSoloMarkRow(m) {
+  return `<div class="py-3 flex items-start gap-2"><button onclick="speak(this.dataset.t)" data-t="${esc(m.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0 mt-0.5" aria-label="發音">🔊</button>
+    <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5"><b class="text-base break-words">${esc(m.text)}</b><span class="${dnChip}">${m.type === 'phrase' ? '片語' : '單字'}</span><span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${NW_ST.waitdetail.c}">等 AI 詳解</span></div>
+      <p class="text-xs text-slate-500 mt-1 leading-relaxed">獨立詳解，已在 <button onclick="dnGoArt('${m.qid}')" class="underline cursor-pointer">${esc(dnArtLabel(m.qid))}</button> 入庫${m.ctx && dnKey(m.ctx) !== dnKey(m.text) ? `<br>${esc(m.ctx)}` : ''}</p></div>
+    <div class="flex flex-col gap-1 shrink-0"><button onclick="nwSoloCopy('${m.id}')" class="${dnSm}">複製提示詞</button><button onclick="dnMarkMenu('${m.id}')" class="${dnSm}">備註／刪除</button></div></div>`;
+}
 function nwBanked(n) { // 已在庫（掛在文章底下）：入庫清單／核心單字／詳解，或收在別的字的屈折變化。字庫（TSL 字庫＝通用詳解）不算：沒有文章採用，新單字仍留在「待採用」
   const lid = nwLibId(), k = dnKey(n.text), old = n.mv ? new Set(n.base || []) : null;
   const mk = dnMarks().find(q => q.qid !== lid && dnKey(q.text) === k); if (mk) return { where: 'mark', qid: mk.qid };
@@ -124,7 +148,7 @@ function nwStatus(n) {
   let st, supp = false;
   if (!adopted) { st = 'pending'; supp = !!(note && libEnt && !rec); } // supp：通用詳解已有、但備註還沒被 AI 處理 → 也列進「待補充詳解」
   else if (note) st = ent ? (rec ? 'updated' : 'supplement') : 'waitdetail';
-  else st = 'removable';
+  else st = n.own && !ent && dnMarks().some(m => m.qid !== nwLibId() && dnKey(m.text) === dnKey(n.text)) ? 'waitdetail' : 'removable'; // 獨立詳解已被文章採用、但還沒寫：不能算可移除
   return { st, art, bk, ent, rec, note, lm, supp, lib: libEnt || mvEnt ? 'done' : (lm ? 'wait' : ''), tsl: n.proper ? null : nwTslHit(n.text) };
 }
 const nwIsDone = n => !!nwDoneRec(n);
@@ -202,7 +226,9 @@ function nwNotesFor(m) { // 這筆入庫項目還沒被 AI 處理的新單字備
 }
 const nwCfOnly = m => { const ns = nwNotesFor(m); return ns.length > 0 && ns.every(n => n.cf); }; // 這筆待處理的備註全都來自「＋新增易混淆字」→ 提示詞走「只追加」模式（AI 只回新增的易混淆字，由 json_merge_合併JSON.py 接在最後面，不整筆重寫）
 function nwNoteTxt(m) { // 提示詞「要寫的項目」每一行後面接的備註
+  const solo = m.solo || nwList().some(n => n.own && [].concat(m.nw || []).includes(n.id));
   let t = m.note ? `｜我的備註：${m.note}` : '';
+  if (solo && !String(m.note || '').startsWith(NW_OWN_NOTE)) t += '｜' + NW_OWN_NOTE;
   nwNotesFor(m).forEach(n => { t += `｜新單字備註[id=${n.id}]：${String(n.note).trim().replace(/\s+/g, ' ')}`; });
   return t;
 }
@@ -236,8 +262,12 @@ function nwAutoFix() {
   if (n) { dnPvReset(); save(); dnToast(`已把 ${n} 個變化形改成原形`); }
   return n;
 }
+function nwCkFix() { // 首頁加入的字（ck）：首頁沒有變化形規則，到這裡才判斷要不要放進「單獨入庫」
+  let n = 0; nwList().forEach(q => { if (!q.ck) return; delete q.ck; if (!q.own) Object.assign(q, nwSoloN(q.text, q.proper)); nwTouch(q); n++; });
+  if (n) nwSave();
+}
 function nwAutoMark() {
-  nwAutoFix();
+  nwCkFix(); nwAutoFix();
   let add = 0; const now = Date.now();
   nwList().forEach(n => {
     if (n.noauto || dnMarks().some(m => m.nw === n.id && m.qid !== nwLibId()) || nwBanked(n)) return;
@@ -380,9 +410,9 @@ function nwHint() {
   const row = (c, s) => `<span class="block ${c}">${s}</span>`, out = [], tsl = isP ? null : nwTslHit(t);
   const Q = PN.ask(D, NW_HEARD); if (Q) out.push(row('text-sky-700 dark:text-sky-300 mb-1', '🌏 ' + esc(Q.msg) + Q.btns.map(b => ` <button type="button" onclick="nwPick(this)" data-t="${esc(b.t)}" data-p="${b.p}" class="${dnSm} ml-1">${esc(b.label)}</button>`).join('')));
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) out.push(row('text-amber-600 dark:text-amber-400', '⚠ 這個字已經在新單字清單裡（有不同的備註才能再加一筆）'));
-  const bk = dnBanked(t), cv = nwCovered(t);
+  const bk = dnBanked(t), sb = isP ? '' : nwSoloBase(t);
   if (bk) out.push(row('text-emerald-600 dark:text-emerald-400', `✔ 已是入庫單字：${bk.where === 'vocab' ? '文章核心單字' : bk.where === 'extra' ? '已有詳解' : '在入庫清單'}（${esc(dnArtLabel(bk.qid))}）。仍可加入，備註會用來請 AI 補充詳解。`));
-  else if (cv) out.push(row('text-emerald-600 dark:text-emerald-400', `✔ 已收在「${esc(cv.e.text)}」詳解的屈折變化／衍生字裡。仍可加入；想讓它獨立產生詳解，加入後按該列的「單獨入庫」（會等新文章採用後再入庫）。`));
+  else if (sb) out.push(row('text-emerald-600 dark:text-emerald-400', `✔ 「${esc(sb)}」已在庫，和這個字是同一家族（變化形或衍生字）。加入後會直接放進「單獨入庫」，做自己的詳解。`));
   out.push(row('text-slate-500', tsl ? `多益核心單字（TSL #${tsl.r}）：新增文章時優先排進文章與核心單字。` : '不是 TSL 核心單字：文章採用後會自動入庫。'));
   h.innerHTML = out.join('');
 }
@@ -395,10 +425,10 @@ function nwAdd() {
   const dup = nwList().filter(n => dnKey(n.text) === dnKey(t));
   if (dup.length && (!note || dup.some(n => String(n.note || '').trim() === note))) { dnToast('這個字已經在新單字清單裡'); return; }
   const now = Date.now();
-  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note, ...(isP ? { proper: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note, ...(isP ? { proper: 1 } : {}), ...nwSoloN(t, isP), created: now, updated: now, t: now, base: DATA.map(idOf) });
   nwSave(); DN.nwDraft = { w: '', n: '', p: 0 };
-  const s = nwStatus(nwList()[nwList().length - 1]);
-  dnToast(s.st === 'pending' ? `已加入新單字：${t}${isP ? '（🌏 專有名詞）' : ''}` : '已加入（這個字已在庫' + (nwHasNote(nwList()[nwList().length - 1]) ? '，備註會用來補充詳解）' : '）'));
+  const nn = nwList()[nwList().length - 1], s = nwStatus(nn); if (nn.own && cur.view === 'nw') DN.nwTab = 'own';
+  dnToast(nn.own ? nwSoloMsg(t) : s.st === 'pending' ? `已加入新單字：${t}${isP ? '（🌏 專有名詞）' : ''}` : '已加入（這個字已在庫' + (nwHasNote(nwList()[nwList().length - 1]) ? '，備註會用來補充詳解）' : '）'));
   render();
 }
 function nwDel(id) {
@@ -427,7 +457,7 @@ function nwEditSave() {
   if (!t || !/[A-Za-z]/.test(t) || /[\u4e00-\u9fff]/.test(t)) { dnToast('請輸入英文單字或片語'); return; }
   if (note !== String(n.note || '').trim()) { const old = n.id; n.id = dnId('n'); dnMarks().forEach(m => { if (m.nw === old) m.nw = n.id; }); save(); } // 備註改了 → 換新 id，舊的「已更新」紀錄就不再算數
   if (nwLibOn() && dnKey(t) !== dnKey(n.text)) { const lid = idOf(LIB), idn = n.id; dnMarks().forEach(m => { if (m.qid === lid && [].concat(m.nw || []).includes(idn)) m.text = t; }); save(); } // 字庫的入庫項目跟著改
-  const n0 = n.text; n.text = t; n.type = /\s/.test(t) ? 'phrase' : 'word'; n.note = note; if (ep || (t !== n0 && !/[A-Z]/.test(raw0) && PN.isName(t))) n.proper = 1; else delete n.proper; nwTouch(n); nwSave(); dnClose(); render();
+  const n0 = n.text; if (dnKey(t) !== dnKey(n0)) { if (!ep && nwSoloBase(t)) n.own = 1; else delete n.own; } n.text = t; n.type = /\s/.test(t) ? 'phrase' : 'word'; n.note = note; if (ep || (t !== n0 && !/[A-Z]/.test(raw0) && PN.isName(t))) n.proper = 1; else delete n.proper; nwTouch(n); nwSave(); dnClose(); render();
 }
 function nwTab(t) { DN.nwTab = t; nwRefresh(); }
 
@@ -451,6 +481,7 @@ function nwSoloOpen(n) {
 function nwCounts() {
   const c = { all: 0, pending: 0, todo: 0, rem: 0, own: 0 };
   nwList().forEach(n => { const o = nwStatus(n), s = o.st; c.all++; if (nwSoloOpen(n)) c.own++; if (s === 'pending') c.pending++; else if (s !== 'waitdetail' && s !== 'supplement') c.rem++; if (nwNeedDetail(o)) c.todo++; });
+  c.own += nwSoloMarks().length;
   return c;
 }
 const nwMobBtn = () => `<button onclick="dnNav('nw')" class="nv nv-2" aria-label="新單字">🆕</button>`;
@@ -478,15 +509,15 @@ function nwAddSupplement(s, ctx, art) {
   nwSave(); return true;
 }
 function nwRow(n) {
-  const s = nwStatus(n), st = NW_ST[s.st], done = s.st === 'updated' || s.st === 'removable';
+  const s = nwStatus(n), st = NW_ST[s.st], done = s.st === 'updated' || s.st === 'removable', om = n.own && !s.ent && s.st === 'waitdetail' ? dnMarks().find(m => m.qid !== nwLibId() && dnKey(m.text) === dnKey(n.text)) : null; // om：獨立詳解已在文章入庫，用那一筆產生提示詞
   const via = !n.own && !!(s.ent && dnKey(s.ent.e.text || s.ent.e.word) !== dnKey(n.text) && !(s.ent.e.lemma && dnKey(s.ent.e.lemma) === dnKey(n.text))); // via：這個字沒有自己的詳解，只是收在別的字詳解的衍生字／屈折變化裡（differentiate ← differ）
   const msg = {
     pending: s.tsl ? `多益核心單字（TSL #${s.tsl.r}）：新增文章時優先排進文章與核心單字` : '非核心單字：被文章採用後會自動入庫',
-    waitdetail: '已入庫、詳解還沒寫回：備註會隨詳解提示詞一起交給 AI（到「📌 入庫彙整」複製）',
+    waitdetail: n.own ? '已入庫、等 AI 寫它自己的詳解' : '已入庫、詳解還沒寫回：備註會隨詳解提示詞一起交給 AI（到「📌 入庫彙整」複製）',
     supplement: '已有詳解、備註還沒處理：到「📌 入庫彙整」的「新單字補充」複製提示詞',
     updated: s.rec ? esc(NW_RES[s.rec.o.result] || '已處理') + (s.rec.o.fix ? `（AI 判斷備註有誤字：${esc(s.rec.o.fix)}）` : '') : '',
     removable: '已被文章採用或已在庫'
-  }[s.st] + (n.own && s.st === 'pending' ? '<br>獨立詳解：等新文章採用後入庫，不併入其他字的詳解' : '')
+  }[s.st] + (n.own && s.st === 'pending' ? '<br>獨立詳解：按「通用詳解」複製它自己的提示詞，不併入其他字的詳解；也可以等新文章採用' : '')
     + (s.st === 'pending' && via ? `<br>這個字沒有自己的詳解，只收在「${esc(s.ent.e.text || s.ent.e.word)}」的詳解裡：按「單獨入庫」→ 再按「通用詳解」，就能複製它自己的 AI 提示詞` : s.st === 'pending' && s.lib === 'done' && n.mv ? `<br>從 ${esc(String(n.mv).toUpperCase().replace('D', '·D'))} 的詳解延伸移過來；原本的詳解和練習紀錄都還在` : s.st === 'pending' && s.lib === 'done' ? '<br>已有通用詳解（TSL 字庫）；仍留在待採用，新文章會優先帶入，採用後補「本篇用法」' : s.st === 'pending' && s.lib === 'wait' ? '<br>已在 TSL 字庫入庫、等 AI 通用詳解：貼給 AI → w0d1_extra.json → json_merge_合併JSON.py 合併' : '')
     + (nwWordFix(n) ? `<br><span class="text-amber-600 dark:text-amber-400">⚠ AI 判斷這個字拼錯了，應該是 <b>${esc(nwWordFix(n))}</b></span> <button onclick="nwFixWord('${n.id}')" class="${dnSm}">改正</button>` : ''), wh = nwWhere(s);
   return `<div class="py-3 flex items-start gap-2">
@@ -494,7 +525,7 @@ function nwRow(n) {
     <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5"><b class="text-base break-words">${esc(n.text)}</b><span class="${dnChip}">${n.type === 'phrase' ? '片語' : '單字'}</span>${n.proper ? `<span class="${dnChip} !bg-teal-100 !text-teal-800 dark:!bg-teal-950 dark:!text-teal-300">🌏 專有名詞</span>` : ''}${s.tsl ? `<span class="${dnChip} !bg-indigo-100 !text-indigo-800 dark:!bg-indigo-950 dark:!text-indigo-300">TSL #${s.tsl.r}</span>` : ''}<span class="text-[0.6875rem] font-semibold rounded px-1.5 py-0.5 ${st.c}">${st.label}</span></div>
       ${nwHasNote(n) ? `<p class="text-xs text-amber-700 dark:text-amber-300 mt-1 break-words">備註：${esc(n.note)}</p>` : ''}
       <p class="text-xs text-slate-500 mt-1 leading-relaxed">${msg}${wh ? `<br>${wh}` : ''}</p></div>
-    <div class="flex flex-col gap-1 shrink-0">${!s.ent && s.st === 'pending' && nwLibOn() ? `<button onclick="nwLibCopy('${n.id}')" class="${dnSm}" title="不掛任何文章，直接請 AI 寫通用詳解">${s.lm ? '再複製' : '通用詳解'}</button>` : ''}${s.ent ? `<button onclick="dnOpenExtra('${idOf(s.ent.a)}',this.dataset.t)" data-t="${esc(s.ent.e.text || s.ent.e.word)}" class="${dnSm}">詳解</button>` : ''}${s.ent && !via && typeof wqBtn === 'function' ? wqBtn(s.ent.a, s.ent.e.text || s.ent.e.word, s.ent.e.type, dnSm, '') : ''}${n.own ? (s.st === 'pending' && !s.ent && s.lib !== 'done' ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">取消獨立</button>` : '') : ((s.bk && s.bk.where === 'forms') || (s.st === 'pending' && via) ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">單獨入庫</button>` : '')}<button onclick="nwEdit('${n.id}')" class="${dnSm}">✎</button><button onclick="nwDel('${n.id}')" class="text-xs ${done ? 'rounded-lg px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700' : 'text-rose-500 hover:underline'} cursor-pointer">移除</button></div></div>`;
+    <div class="flex flex-col gap-1 shrink-0">${!s.ent && s.st === 'pending' && nwLibOn() ? `<button onclick="nwLibCopy('${n.id}')" class="${dnSm}" title="不掛任何文章，直接請 AI 寫通用詳解">${s.lm ? '再複製' : '通用詳解'}</button>` : ''}${om ? `<button onclick="nwSoloCopy('${om.id}')" class="${dnSm}">複製提示詞</button>` : ''}${s.ent ? `<button onclick="dnOpenExtra('${idOf(s.ent.a)}',this.dataset.t)" data-t="${esc(s.ent.e.text || s.ent.e.word)}" class="${dnSm}">詳解</button>` : ''}${s.ent && !via && typeof wqBtn === 'function' ? wqBtn(s.ent.a, s.ent.e.text || s.ent.e.word, s.ent.e.type, dnSm, '') : ''}${n.own ? (s.st === 'pending' && !s.ent && s.lib !== 'done' ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">取消獨立</button>` : '') : ((s.bk && s.bk.where === 'forms') || (s.st === 'pending' && via) ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">單獨入庫</button>` : '')}<button onclick="nwEdit('${n.id}')" class="${dnSm}">✎</button><button onclick="nwDel('${n.id}')" class="text-xs ${done ? 'rounded-lg px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700' : 'text-rose-500 hover:underline'} cursor-pointer">移除</button></div></div>`;
 }
 function nwListHtml() {
   const only = mtTodo(); if (only && DN.nwTab !== 'own') DN.nwTab = 'todo'; // py 開的維護區：只留「待補充詳解」「單獨入庫」
@@ -502,10 +533,11 @@ function nwListHtml() {
   const hid = only ? nwList().filter(n => !nwNeedDetail(nwStatus(n)) && !nwSoloOpen(n)).length : 0;
   const tb = ([t, n, k]) => `<button onclick="nwTab('${t}')" class="${btn} !py-1.5 !px-3 text-xs ${tab === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${k ? '' : ' opacity-50'}">${n} <span class="opacity-70">${k}</span></button>`;
   const rows = nwList().slice().sort((a, b) => (b.created || 0) - (a.created || 0)).filter(n => { const o = nwStatus(n), s = o.st; return tab === 'all' || (tab === 'pending' ? s === 'pending' : tab === 'todo' ? nwNeedDetail(o) : tab === 'own' ? nwSoloOpen(n) : s === 'removable' || s === 'updated'); });
+  const sm = tab === 'own' ? nwSoloMarks().sort((a, b) => (b.created || 0) - (a.created || 0)) : [];
   return `<div class="flex flex-wrap items-center gap-2 mb-3">${T.map(tb).join('')}${c.rem && !only ? `<button onclick="nwRemoveDone()" class="${btn} !py-1.5 !px-3 text-xs ml-auto bg-emerald-600 text-white hover:bg-emerald-700">移除全部可移除（${c.rem}）</button>` : ''}</div>${mtHid(hid, '個字')}`
     + (nwLibEligible().length ? `<div class="${card} p-3 mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-slate-500 leading-relaxed flex-1 min-w-[12rem]"><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_extra.json）。寫完這個字仍留在待採用，之後文章用到時會補「本篇用法」。</p><div class="w-full">${dnQzCtl()}</div><div class="flex flex-col items-end gap-1"><button onclick="nwLibCopy()" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">${(bi => bi.nb > 1 ? `複製 AI 提示詞（第 ${bi.i + 1}／${bi.nb} 批・${bi.n} 個）` : `複製 AI 提示詞（${bi.total}）`)(nwLibBatchInfo())}</button>${(bi => bi.nb > 1 ? `<span class="text-[0.6875rem] text-slate-400">共 ${bi.total} 個字，分 ${bi.nb} 批；貼完再按一次就換下一批</span>` : '')(nwLibBatchInfo())}</div></div>` : '')
     + (tab === 'todo' ? nwSupSec() + (typeof exSec === 'function' ? exSec() : '') : '')
-    + (rows.length ? `<div class="${card} px-4 divide-y divide-slate-100 dark:divide-slate-800">${rows.map(nwRow).join('')}</div>` : `<p class="text-sm text-slate-400 text-center py-8">${c.all ? (only && tab === 'todo' ? mtOk : tab === 'own' ? '目前沒有可單獨入庫、還沒建詳解的字。' : '這個分類沒有項目。') : '還沒有新單字。在上面輸入或按 🎤 說出一個單字。'}</p>`);
+    + (rows.length + sm.length ? `<div class="${card} px-4 divide-y divide-slate-100 dark:divide-slate-800">${sm.map(nwSoloMarkRow).join('')}${rows.map(nwRow).join('')}</div>` : `<p class="text-sm text-slate-400 text-center py-8">${c.all ? (only && tab === 'todo' ? mtOk : tab === 'own' ? '目前沒有可單獨入庫、還沒建詳解的字。' : '這個分類沒有項目。') : '還沒有新單字。在上面輸入或按 🎤 說出一個單字。'}</p>`);
 }
 function nwRefresh() { const el = document.getElementById('nw-list'); if (el) el.innerHTML = nwListHtml(); }
 function nwRender() {

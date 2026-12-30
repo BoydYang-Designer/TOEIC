@@ -56,7 +56,9 @@
   Storage.prototype.getItem = function (k) { const v = rawGet.call(this, k); if (this === ls && isSync(k)) mem[k] = v; return v; };
 
   /* 單字練習開在 daily 的便利貼（iframe，practice.html?pop=1）裡：存檔交給外層頁面寫入，由外層負責同步，這裡不另外登入、不顯示按鈕 */
-  if (window.parent !== window && /[?&]pop=1/.test(location.search)) {
+  if (window.parent !== window && /[?&](?:pop|vp)=1/.test(location.search)) { // vp=1：反過來，單字練習頁裡只拿來開發音練習視窗的 daily（voicepick.js）
+    window.csQuiet = fn => { const P = window.parent; return P.csQuiet ? P.csQuiet(fn) : fn(); };
+    window.csBase = (k, v) => { const P = window.parent; if (P.csBase) P.csBase(k, v); };
     const put = (k, v) => { const P = window.parent; if (P.csPut) P.csPut(k, v); else if (v === null) P.localStorage.removeItem(k); else P.localStorage.setItem(k, v); };
     Storage.prototype.setItem = function (k, v) {
       if (this !== ls) { rawSet.call(this, k, v); return; }

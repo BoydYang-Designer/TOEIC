@@ -6,7 +6,9 @@
 <title>TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261229135705">
 <link rel="stylesheet" href="style.css?v=20261230a">
-<script src="cloud-sync.js?v=20261230g"></script>
+<script src="cloud-sync.js?v=20261230h"></script>
+<script>/* ?vp=1：疊在單字練習頁上，只顯示發音練習視窗（pron.js 的 vpEmbed）；其他畫面都不畫 */
+var VPEMB=window.parent!==window&&/[?&]vp=1/.test(location.search);if(VPEMB)document.documentElement.classList.add('vp')</script>
 <script>
 /* 字級：只有 2 段（標準＝這台裝置原本的大小：手機 18px、電腦 16px／特大 20px），存在這台裝置（不跨裝置同步） */
 var FONT_NM=['標準','特大'];
@@ -26,6 +28,8 @@ fontApply();
 .srch>input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .srch-x{position:absolute;top:0;bottom:0;right:0;width:2.75rem;display:flex;align-items:center;justify-content:center;font-size:1.125rem;color:#64748b;cursor:pointer}
 .srch>input:placeholder-shown+.srch-x{display:none}
+html.vp,html.vp body{background:transparent!important}
+html.vp body>.flex,html.vp #mini{display:none!important}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
@@ -47,9 +51,9 @@ fontApply();
 <script src="wordforms.js?v=20261227a"></script>
 <script src="clip.js?v=20261228b"></script>
 <script src="uktags.js?v=20261229c"></script>
-<script src="notes.js?v=20261230d"></script>
+<script src="notes.js?v=20261230e"></script>
 <script src="cmpview.js?v=20261229b"></script>
-<script src="newwords.js?v=20261230b"></script>
+<script src="newwords.js?v=20261230c"></script>
 <script src="quiz.js?v=20261228x1"></script>
 <script src="quizart.js?v=20261226u"></script>
 <script src="groups.js?v=20261230a"></script>
@@ -58,8 +62,8 @@ fontApply();
 <script src="levelcheck.js?v=20261226r"></script>
 <script src="tsl.js?v=20261215a"></script>
 <script src="ux.js?v=20261230b"></script>
-<script src="daily.js?v=20261230d"></script>
-<script src="pron.js?v=20261228f"></script>
+<script src="daily.js?v=20261230g"></script>
+<script src="pron.js?v=20261230d"></script>
 <script src="pronweak.js?v=20261224a"></script>
 <script src="dailyai.js?v=20261229b"></script>
 <script src="tw-check.js?v=20261215a"></script>

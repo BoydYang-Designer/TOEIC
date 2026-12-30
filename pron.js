@@ -599,6 +599,7 @@ function prClose() {
   const ov = document.getElementById('pron-ov'); if (ov) ov.remove();
   prRefreshBadges();
   if (typeof pwRender === 'function') pwRender(); // 從「我的錄音」進來練習的：回去時清單要更新
+  if (VP.L) vpEnd(); // 🎲 語音練習：回單字練習
 }
 /* 錄音前放掉其他會佔用音訊通道的東西（speak.js 的 skReleaseAudio＋詳解的 <audio>＋語音合成）。
    範例播放用的 <audio> 在「聽範例」那一刻就已經處理掉（見 prGateCaught／prElDone），這裡只是保險。 */
@@ -1083,6 +1084,7 @@ function prNavList() {
 }
 const prNavOk = m => m.offsetParent !== null && prNorm(m.dataset.pt) !== PR.key;
 function prNavInfo() { // → { pos, total, prev, next }；不在清單裡（常用句）或清單只有這一項 → null
+  if (vpOn()) return VP.L.length > 1 ? { pos: VP.i + 1, total: VP.L.length, prev: VP.i > 0, next: true } : null; // 🎲 語音練習：走自己的清單
   const { L, ci } = prNavList(); if (ci < 0) return null;
   const seen = new Set(); let pos = 0;
   L.forEach((m, i) => { if (m.offsetParent === null && i !== ci) return; const k = prNorm(m.dataset.pt); seen.add(k); if (i === ci) pos = [...seen].indexOf(k) + 1; });
@@ -1091,6 +1093,7 @@ function prNavInfo() { // → { pos, total, prev, next }；不在清單裡（常
   return o.total > 1 ? o : null;
 }
 function prNav(dir) { // dir＝-1 上一句／+1 下一句；已經是頭尾就只提示
+  if (vpOn()) { vpNav(dir); return; }
   const { L, ci } = prNavList(); if (ci < 0) return;
   for (let j = ci + dir; j >= 0 && j < L.length; j += dir) {
     const m = L[j]; if (!prNavOk(m)) continue;
@@ -1143,7 +1146,7 @@ function prRender() {
   }
   const hot = PR.dead || PR.fail >= 2 || !!PR.err; // 平常是不顯眼的小字；麥克風全靜音、連續沒收到聲音或出錯時變成明顯的橘色提示
   const reset = hot
-    ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${PR.dead ? 'iPhone 的麥克風被系統卡住了（錄到的是全靜音），這個狀態在這個頁面裡救不回來。' : PR.fail >= 2 ? '連續 ' + PR.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(PR.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<p>請按「重新載入頁面」；還是不行，請把 App 從多工畫面上滑關掉再開。</p><button onclick="location.reload()" class="${skCtl} mt-2">🔄 重新載入頁面</button></div>`
+    ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 text-center"><p class="mb-1.5">${PR.dead ? 'iPhone 的麥克風被系統卡住了（錄到的是全靜音），這個狀態在這個頁面裡救不回來。' : PR.fail >= 2 ? '連續 ' + PR.fail + ' 次沒收到聲音，麥克風可能卡住了。' : '麥克風可能卡住了。'}</p>${/權限/.test(PR.err) ? skPermHelp() + '<div class="h-2"></div>' : ''}<p>請按「重新載入頁面」；還是不行，請把 App 從多工畫面上滑關掉再開。</p><button onclick="(VPEMB ? window.parent : window).location.reload()" class="${skCtl} mt-2">🔄 重新載入頁面</button></div>`
     : '';
   const mrRow = prAzRowH();
   const dbg = PR.dbg
@@ -1151,7 +1154,7 @@ function prRender() {
     : `<div class="mt-3 text-center"><button onclick="prDbg()" class="text-xs text-slate-400 underline underline-offset-2 cursor-pointer">🎙 麥克風測試紀錄</button></div>`;
   ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)prClose()">
     <div class="pr-sheet w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
-      <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">🎙 發音練習${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
+      <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">${VP.L ? '🎲 語音練習' : '🎙 發音練習'}${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}${rc.az ? `<span class="block mt-1" title="用 Azure 評分的歷來最高分">☁ Azure 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.az)}">${rc.az}%</b></span>` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
       ${PR.back ? `<p class="mb-2"><button onclick="prBackSent()" class="nv nv-2" style="max-width:100%"><span class="truncate">← 回到原句：${esc(PR.back.text.length > 38 ? PR.back.text.slice(0, 38) + '…' : PR.back.text)}</span></button></p>` : ''}${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text) || PR.ipa; return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
@@ -1981,9 +1984,67 @@ function prSelRead() {
 (function () { // 從入庫列進入別的詳解／學習頁時（dnNav），先把練習視窗關掉，不然視窗會蓋在新頁面上
   if (typeof dnNav !== 'function' || dnNav._pr) return;
   const orig = dnNav;
-  dnNav = function () { try { if (document.getElementById('pron-ov')) prClose(); } catch (e) {} return orig.apply(this, arguments); };
+  dnNav = function (view) {
+    if (VPEMB) { // 疊在單字練習頁上：這裡沒有詳解頁，請單字練習頁換過去
+      const d = cur.det, x = find(cur.w, cur.d), w = view === 'detail' && d ? d.text || (x && x.vocab && x.vocab[d.i] || {}).word : '';
+      vpEnd(true); prClose(); window.parent.vpGoWord(w || ''); return;
+    }
+    try { if (document.getElementById('pron-ov')) { if (VP.L) { vpEnd(true); closePractice(); } prClose(); } } catch (e) {} return orig.apply(this, arguments);
+  };
   dnNav._pr = true;
 })();
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (PR.ex === 'play') prExFinish(true); if (document.getElementById('pron-ov')) { prCancel(); prRender(); } } });
 window.addEventListener('pagehide', () => { try { if (PR.ex === 'play') prExFinish(true); } catch (e) {} prCancel(); });
+
+/* ================= 🎲 語音練習（單字練習頁挑好題目，一題一題練） =================
+   題目由 voicepick.js 挑好、排好順序，放在 sessionStorage：vpQ＝{ back 'pop'／'page', L 題目 }、vpI＝做到第幾題（重新載入頁面會接著做）。
+   兩種開法，都留在單字練習、視窗疊在上面：
+     · 從 Daily 的便利貼（back＝pop）：這一頁直接開視窗，疊在便利貼上。
+     · 單獨的 practice.html（back＝page）：practice.html 用透明的 iframe 開 daily.html?vp=1，只畫視窗（vpEmbed），題庫直接用外層已經讀好的，不重新下載。
+   視窗就是原本的發音練習視窗；差別只有 ↑／↓ 走這份清單。最後一題再按 ↓＝照選的順序重排再來一輪。
+   範例音檔：用一顆看不見的 🔊（VP.btn）走 vplay，和詳解頁同一套找檔規則。 */
+const VP = { L: null, i: 0, back: '', btn: null };
+const vpOn = () => !!VP.L; // 語音練習開著時，↑／↓ 一律走這份清單（單獨練錯字卡的字時也一樣），不會走到詳解頁的順序
+function vpBusy() { return !!VP.L; } // practice.html（便利貼裡的 iframe）會來問
+function vpClear() { try { sessionStorage.removeItem('vpQ'); sessionStorage.removeItem('vpI'); } catch (e) {} }
+function vpResume() { // 讀出清單並開始；沒有清單回 false
+  let o = null, i = 0; try { o = JSON.parse(sessionStorage.getItem('vpQ') || 'null'); i = +sessionStorage.getItem('vpI') || 0; } catch (e) {}
+  if (!o || !Array.isArray(o.L) || !o.L.length) return false;
+  if (VPEMB) try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); document.documentElement.classList.toggle('dark', !!S.dark); } catch (e) {} // 視窗會重複使用：每次打開都重讀紀錄
+  Object.assign(VP, { L: o.L, back: o.back });
+  if (!VP.btn) { VP.btn = document.createElement('button'); VP.btn.type = 'button'; VP.btn.style.display = 'none'; document.body.appendChild(VP.btn); }
+  try { if (document.activeElement) document.activeElement.blur(); window.focus(); } catch (e) {} // 焦點從便利貼的 iframe 拿回來，快捷鍵才有作用
+  vpShow(Math.min(i, o.L.length - 1));
+  return true;
+}
+function vpBoot() { // daily.js 啟動時呼叫：在便利貼上練習到一半重新載入 → 接著做
+  let o = null, re = false; try { o = JSON.parse(sessionStorage.getItem('vpQ') || 'null'); re = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload'; } catch (e) {}
+  if (o && re && o.back === 'pop') vpResume(); else if (o) vpClear();
+}
+function vpEmbed() { // daily.html?vp=1：不畫任何頁面、不整理紀錄，只準備好題庫就開視窗
+  const items = window.parent.vpItems(); LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x));
+  render = function () {}; // 入庫後會重畫頁面：這裡沒有頁面
+  auLoad(); window.parent.vpReady(vpResume());
+}
+function vpShow(i) {
+  const x = VP.L[i], b = VP.btn; VP.i = i; try { sessionStorage.setItem('vpI', i); } catch (e) {}
+  b.setAttribute('onclick', `vplay('', this.dataset.t, '${x.y === 'd' && /^_\w+$/.test(x.u) ? x.u : x.y === 's' ? '_ctx' : ''}', this.dataset.w)`);
+  b.dataset.t = x.w || x.t; b.dataset.w = x.t; if (x.h) b.dataset.het = '1'; else delete b.dataset.het;
+  prOpen(x.t, b);
+}
+function vpNav(dir) {
+  const j = VP.i + dir, n = VP.L.length;
+  if (j < 0) { try { dnToast('已經是第一題'); } catch (e) {} return; }
+  if (j < n) { vpShow(j); return; }
+  const now = PR.key; let L = VP.L.slice();
+  try { const H = VPEMB ? window.parent : document.querySelector('#pr-pop iframe').contentWindow; H.loadVp(); L = H.vpSort(L); } catch (e) { console.error(e); } // 照單字練習頁選的順序、用最新的紀錄重排（voicepick.js）
+  if (L.length > 1 && L[0].k === now) [L[0], L[1]] = [L[1], L[0]]; // 不要連續兩次同一題
+  VP.L = L; try { sessionStorage.setItem('vpQ', JSON.stringify({ back: VP.back, L })); } catch (e) {}
+  vpShow(0); try { dnToast('這一輪練完了，重新排好再來一輪（' + L.length + ' 題）'); } catch (e) {}
+}
+function vpEnd(stay) { // 關視窗：回單字練習；stay＝要去看詳解，留在這一頁
+  const back = VP.back; VP.L = null; vpClear(); if (stay) return;
+  if (VPEMB) { window.parent.vpClosed(); return; }
+  try { const f = document.querySelector('#pr-pop iframe'); if (f) f.contentWindow.refresh(); } catch (e) { console.error(e); } // 便利貼：更新題數
+}

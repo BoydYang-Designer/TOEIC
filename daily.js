@@ -3200,6 +3200,7 @@ function ldRestore(o) { // 先把那一篇開成內文頁（返回鍵才會回�
   return true;
 }
 async function boot() {
+  if (VPEMB) { if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); vpEmbed(); return; } // 疊在單字練習頁上的發音練習視窗（pron.js）
   try {
     const pos0 = uxPosLoad();
     uxLoadStart(!location.hash && VOLID === 'daily' && !localStorage.getItem(LD_KEY) && !(pos0 && pos0.v !== 'home')); // 載入進度＋上次的總表
@@ -3222,6 +3223,7 @@ async function boot() {
       const re = sessionStorage.getItem('prPop') && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
       if (re) openPractice(); else sessionStorage.removeItem('prPop');
     } catch (e) {}
+    try { vpBoot(); } catch (e) { console.error(e); } // 🎲 語音練習：從單字練習頁過來（pron.js）
   } catch (e) { console.error(e); main.innerHTML = `<div class="${card} p-8 text-center text-sm text-rose-600">畫面渲染失敗：${esc(e.message)}（請按 F12 看 Console）</div>`; }
 }
 function bootFail(e) {

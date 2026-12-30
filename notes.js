@@ -798,14 +798,14 @@ const dnWfRowBtn = m => { // 入庫彙整的待補項目是變化形：可以改
 };
 function dnWfConv(t, id) { // 舊的入庫（strayed）改成原形（stray）：同一筆紀錄，只換 text，原本的拼法記在 form
   const s = DN.sel, mid = id || (s && s.conv && s.conv.id), m = mid && dnMarks().find(q => q.id === mid); if (!m) return;
-  m.form = m.text; m.text = t; m.updated = Date.now(); dnPvReset(); save(); dnSelClear(); dnToast(`已改成用原形 ${t} 入庫`); render();
+  m.form = m.text; m.text = t; delete m.solo; m.updated = Date.now(); dnPvReset(); save(); dnSelClear(); dnToast(`已改成用原形 ${t} 入庫`); render();
 }
 const dnFormOf = s => s.form && s.src !== 'detail' && s.form !== s.text ? { form: s.form } : {}; // 入庫紀錄要多存的欄位
 const dnRelWhere = r => r.where === 'vocab' ? '是核心單字' : r.where === 'extra' ? '已有詳解' : '已入庫';
 function dnRelAsk(text) { // 要入庫前：有變化形已在庫就問一下；回傳 true＝照樣入庫
   if (dnBanked(text)) return true;
   const r = dnRelated(text); if (!r) return true;
-  return confirm(`「${r.text}」${dnRelWhere(r)}。\n\n還要另外入庫「${text}」嗎？`);
+  return confirm(`「${r.text}」${dnRelWhere(r)}。\n\n還要另外入庫「${text}」嗎？${nwSoloBase(text) ? '會放進「單獨入庫」，做自己的詳解。' : ''}`);
 }
 function dnBar() {
   let el = document.getElementById('dn-bar');
@@ -1280,8 +1280,8 @@ function dnAddNw() { // 詳解頁：把選取的字／片語加入「🆕 新單
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
   const now = Date.now();
-  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(PN.isName(t) ? { proper: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
-  nwSave(); dnSelClear(); dnToast('已加入新單字（不綁週次）'); render();
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(PN.isName(t) ? { proper: 1 } : {}), ...nwSoloN(t, PN.isName(t)), created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwSave(); dnSelClear(); dnToast(nwList()[nwList().length - 1].own ? nwSoloMsg(t) : '已加入新單字（不綁週次）'); render();
 }
 function dnAddRelSolo() { // 詳解頁選到變化形（stranded）、原形（strand）已在庫：把「原形」加到本篇詳解延伸（own＝複習用，沿用原本詳解；所在句＝選到的這一句）
   const s = DN.sel; if (!s || s.src !== 'detail' || s.type === 'sentence') return;
@@ -1298,9 +1298,9 @@ function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補�
     const solo = mode === 'solo'; // 加到詳解延伸：字已因詳解／核心單字／別篇入庫算在庫，仍要在本篇自己一筆（複習用，沿用原本詳解）；只擋「本篇詳解延伸已有同一筆」
     if (solo ? dnMarks().some(m => m.qid === s.qid && m.src === 'detail' && dnKey(m.text) === dnKey(s.text)) : dnBanked(s.text)) { if (!dnAskStudy(s.text)) dnToast('這個已經在庫了'); return; }
     if (!solo && !dnRelAsk(s.text)) return;
-    const now = Date.now();
-    dnMarks().push({ id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: s.type === 'sentence' ? s.text : (s.ctx || s.text), from: 0, to: 0, src: 'detail', head: s.head || '', note: '', ...(solo ? { own: true } : {}), created: now, updated: now });
-    save(); dnSelClear(); dnToast(`已入庫（${DNT[s.type]}），到「📌 入庫彙整」補詳解`); render(); return;
+    const now = Date.now(), so = solo ? {} : nwSoloM(s.text, s.type); // 原形已在庫 → 單獨入庫
+    dnMarks().push({ id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: s.type === 'sentence' ? s.text : (s.ctx || s.text), from: 0, to: 0, src: 'detail', head: s.head || '', note: '', ...(solo ? { own: true } : so), created: now, updated: now });
+    save(); dnSelClear(); dnToast(so.solo ? nwSoloMsg(s.text) : `已入庫（${DNT[s.type]}），到「📌 入庫彙整」補詳解`); render(); return;
   }
   const exM = dnMarks().find(m => m.qid === s.qid && dnKey(m.text) === dnKey(s.text));
   if (exM && !(exM.own && mode === 'sup')) { if (!dnAskStudy(s.text)) dnToast(exM.own ? '這個已經在本篇入庫（複習用）了' : '這個已經入庫了'); return; }
@@ -1311,11 +1311,12 @@ function dnAddMark(mode) { // mode：'own'＝本篇入庫（複習用，不補�
   const now = Date.now();
   const el = dnElsewhere(s.qid, s.text), cx = s.type === 'sentence' ? s.text : dnCtxOf(p, s.from, s.to, s.text);
   const own = mode === 'own' && !!(el && el.merged) && s.type !== 'sentence'; // 別篇已有詳解、只想在本篇複習：不補詳解
+  const so = exM ? {} : nwSoloM(s.text, s.type); // 原形已在庫、另外入庫變化形 → 單獨入庫
   if (exM) { delete exM.own; exM.updated = now; } // 本篇複習 → 改為補充詳解
-  else dnMarks().push({ id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: cx, from: s.from, to: s.to, note: '', ...dnFormOf(s), ...(own ? { own: true } : {}), created: now, updated: now });
+  else dnMarks().push({ id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: cx, from: s.from, to: s.to, note: '', ...dnFormOf(s), ...(own ? { own: true } : so), created: now, updated: now });
   const sup = !own && !!(el && el.merged && s.type !== 'sentence' && typeof nwAddSupplement === 'function' && nwAddSupplement(s, cx, x)); // 別篇已有詳解：把這篇的句子交給「新單字」流程，請 AI 判斷要不要補充用法
   save(); dnSelClear();
-  dnToast(own ? `已在本篇入庫（複習用），沿用 ${el.label} 的詳解，不補充詳解` : el && el.merged ? (sup ? `已入庫，沿用 ${el.label} 的詳解；這句已加進「新單字」，會請 AI 判斷要不要補充用法` : `已入庫，沿用 ${el.label} 的詳解`) : `已入庫（${DNT[s.type]}）`); render();
+  dnToast(so.solo ? nwSoloMsg(s.text) : own ? `已在本篇入庫（複習用），沿用 ${el.label} 的詳解，不補充詳解` : el && el.merged ? (sup ? `已入庫，沿用 ${el.label} 的詳解；這句已加進「新單字」，會請 AI 判斷要不要補充用法` : `已入庫，沿用 ${el.label} 的詳解`) : `已入庫（${DNT[s.type]}）`); render();
 }
 /* ---------- 例句本：在詳解頁圈選例句（整句或其中幾個字）→ 收藏整句。畫面在 daily.js 的 renderBook ----------
    存在 S.sents[句子識別碼] = { en, zh, w 哪個單字的詳解, q 文章id, a／suf vplay 找 mp3 用的文字與後綴, hi 圈選的那幾個字（整句＝空字串）, t 收藏時間 } */
@@ -1368,7 +1369,7 @@ function dnToggleKey() {
   let m = dnMarks().find(q => q.qid === s.qid && dnKey(q.text) === k) || dnMarks().find(q => dnKey(q.text) === k && /^[\w-]+$/.test(String(q.id)));
   if (!m) {
     const det = s.src === 'detail', x = dnArt(s.qid), now = Date.now();
-    m = { id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: det ? (s.ctx || s.text) : dnCtxOf(String(x ? x.passage : ''), s.from, s.to, s.text), from: det ? 0 : s.from, to: det ? 0 : s.to, note: '', ...dnFormOf(s), created: now, updated: now };
+    m = { id: dnId('m'), qid: s.qid, text: s.text, type: s.type, ctx: det ? (s.ctx || s.text) : dnCtxOf(String(x ? x.passage : ''), s.from, s.to, s.text), from: det ? 0 : s.from, to: det ? 0 : s.to, note: '', ...dnFormOf(s), ...nwSoloM(s.text, s.type), created: now, updated: now };
     if (det) Object.assign(m, { src: 'detail', head: s.head || '' });
     if (dnBanked(s.text)) m.own = true; // 已有詳解／核心單字：只供複習，不再請 AI 補
     dnMarks().push(m);
@@ -1541,9 +1542,9 @@ function dnOpenKw(el) { // 已在庫的重點字詞 → 開啟詳解（已有詳
 function dnAddKw(el) { // 句子詳解頁：把重點字詞直接入庫（之後到「📌 入庫彙整」請 AI 補詳解）
   const q = el.dataset.q, w = el.dataset.w, head = el.dataset.h || ''; if (!q || !w) return;
   if (dnBanked(w)) { if (!dnAskStudy(w)) { dnToast('這個已經在庫了'); render(); } return; }
-  const now = Date.now(), t = dnWordN(w) <= 1 ? 'word' : 'phrase';
-  dnMarks().push({ id: dnId('m'), qid: q, text: w, type: t, ctx: head || w, from: 0, to: 0, src: 'detail', head, note: '', created: now, updated: now });
-  save(); dnToast(`已入庫（${DNT[t]}），到「📌 入庫彙整」補詳解`); render();
+  const now = Date.now(), t = dnWordN(w) <= 1 ? 'word' : 'phrase', so = nwSoloM(w, t);
+  dnMarks().push({ id: dnId('m'), qid: q, text: w, type: t, ctx: head || w, from: 0, to: 0, src: 'detail', head, note: '', ...so, created: now, updated: now });
+  save(); dnToast(so.solo ? nwSoloMsg(w) : `已入庫（${DNT[t]}），到「📌 入庫彙整」補詳解`); render();
 }
 function dnToggleFill(k) { DN.fill[k] = !DN.fill[k]; render(); }
 function dnToggleCkind() { DN.fill.ckind = !DN.fill.ckind; if (DN.fill.ckind) DN.mf = 'gap'; render(); } // 開啟「易混淆分類」補齊：自動切到「未完整詳解」，缺分類的字才看得到
@@ -2093,9 +2094,9 @@ function dnImportMarks(input) {
       let add = 0, upd = 0;
       arr.forEach(r => {
         if (!r || typeof r.id !== 'string' || typeof r.qid !== 'string' || !r.text) return;
-        const n = { id: r.id, qid: r.qid, text: String(r.text), type: DNT[r.type] ? r.type : 'word', ctx: String(r.ctx || r.text), from: +r.from || 0, to: +r.to || 0, note: String(r.note || ''), ...(r.nw ? { nw: String(r.nw) } : {}), ...(r.own ? { own: true } : {}), ...(r.form ? { form: String(r.form) } : {}), created: +r.created || Date.now(), updated: +r.updated || +r.created || Date.now() };
+        const n = { id: r.id, qid: r.qid, text: String(r.text), type: DNT[r.type] ? r.type : 'word', ctx: String(r.ctx || r.text), from: +r.from || 0, to: +r.to || 0, note: String(r.note || ''), ...(r.nw ? { nw: String(r.nw) } : {}), ...(r.own ? { own: true } : {}), ...(r.form ? { form: String(r.form) } : {}), ...(r.solo ? { solo: 1 } : {}), created: +r.created || Date.now(), updated: +r.updated || +r.created || Date.now() };
         const o = dnMarks().find(q => q.id === n.id) || dnMarks().find(q => q.qid === n.qid && dnKey(q.text) === dnKey(n.text));
-        if (!o) { dnMarks().push(n); dnPvReset(); add++; } else if (n.updated > (o.updated || 0)) { n.id = o.id; Object.assign(o, n); if (!n.own) delete o.own; if (!n.form) delete o.form; dnPvReset(); upd++; }
+        if (!o) { dnMarks().push(n); dnPvReset(); add++; } else if (n.updated > (o.updated || 0)) { n.id = o.id; Object.assign(o, n); if (!n.own) delete o.own; if (!n.form) delete o.form; if (!n.solo) delete o.solo; dnPvReset(); upd++; }
       });
       save(); dnToast(`匯入完成：新增 ${add}、更新 ${upd}`); render();
     } catch (e) { alert('匯入失敗：' + e.message); }
@@ -2725,8 +2726,8 @@ function wsAddNw() {
   if (dnBanked(t)) { if (!dnAskStudy(t)) dnToast('這個已經在庫了'); return; }
   if (nwList().some(n => dnKey(n.text) === dnKey(t))) { dnToast('這個字已經在新單字清單裡'); return; }
   const now = Date.now();
-  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(PN.isName(t) ? { proper: 1 } : {}), created: now, updated: now, t: now, base: DATA.map(idOf) });
-  nwSave(); WS.q = ''; WS_IDX = null; dnToast(`已加入新單字「${t}」（不綁週次）`); render();
+  nwList().push({ id: dnId('n'), text: t, type: /\s/.test(t) ? 'phrase' : 'word', note: '', ...(PN.isName(t) ? { proper: 1 } : {}), ...nwSoloN(t, PN.isName(t)), created: now, updated: now, t: now, base: DATA.map(idOf) });
+  nwSave(); WS.q = ''; WS_IDX = null; dnToast(nwList()[nwList().length - 1].own ? nwSoloMsg(t) : `已加入新單字「${t}」（不綁週次）`); render();
 }
 function wsOpen(i) {
   const it = wsHits()[i]; if (!it) return;
