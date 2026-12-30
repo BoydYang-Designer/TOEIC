@@ -1761,7 +1761,7 @@ function renderAudioAdmin() {
 }
 
 /* ===== 單字・片語・句子（整合：核心單字＋我的入庫＋簡報句型）；文章區／延伸區 ===== */
-function dyVocabCard(x, v, i) {
+function dyVocabCard(x, v, i, prLine = '') {
   const id = idOf(x), k = `v:${id}:${i}`;
   return `<div class="${card} p-4 flex flex-col justify-between">
     <div>
@@ -1772,7 +1772,7 @@ function dyVocabCard(x, v, i) {
           <p class="text-xs text-slate-400">${esc(v.ipa)}</p>
         </div>
         <button onclick="vplay('${id}', this.dataset.w, '', this.dataset.w)" data-w="${esc(v.word)}" data-vq="${id}" data-vi="${i}" class="text-slate-400 hover:text-indigo-600 text-lg">🔊</button>${typeof dnLvSlot === 'function' && typeof dnFindExtraAny === 'function' ? dnLvSlot(dnFindExtraAny(x, v.word)) : ''}
-      </div>
+      </div>${prLine}
       <p class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(v.zh)}</p>
       <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">搭配詞：${esc(v.col)}</p>${dyMulti(x, v)}
     </div>
@@ -1782,12 +1782,12 @@ function dyVocabCard(x, v, i) {
     </div>
   </div>`;
 }
-function dyPPCard(x, p, i) {
+function dyPPCard(x, p, i, prLine = '') {
   return `<div class="${card} p-4">
     <div class="flex items-start justify-between gap-2">
       <button onclick="dnOpenPP(${i})" class="font-bold text-sm text-left underline decoration-dotted decoration-slate-400 underline-offset-4 hover:text-indigo-600 cursor-pointer">${esc(p.phrase)}</button>
       <button onclick="speakPhrase(${i})" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0" aria-label="播放發音">🔊</button>
-    </div>
+    </div>${prLine}
     <p class="mt-1 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(p.meaning)}</p>
     <p class="text-xs mt-1 text-slate-500 dark:text-slate-400">${esc(p.usage)}</p>
     ${typeof wqBtn === 'function' ? wqBtn(x, p.phrase, 'sentence', `${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800`, `<button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>`) : `<button onclick="dnOpenPP(${i})" class="${btn} mt-3 text-xs w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">詳解 ›${typeof dnFindExtraAny === 'function' && !dnFindExtraAny(x, p.phrase) ? ' <span class="text-slate-400">（待補）</span>' : ''}</button>`}
@@ -1809,7 +1809,16 @@ function dyLibItems(x) {
   pp.forEach((p, i) => art.sentence.push({ k: 'pp', p, i }));
   return { art, ext };
 }
-const dyItemHtml = (x, o) => o.k === 'core' ? dyVocabCard(x, o.v, o.i) : o.k === 'pp' ? dyPPCard(x, o.p, o.i) : dnMyCard(o.m);
+/* 卡片上的「練習度」：和「練習度」排序用同一個數字（dyPrOf）＝整份詳解的（🔊 聽力＋🎙 口說）÷ 2。練完發音後由 dyPrPaint 更新數字，排序等下次重畫才變 */
+const dyPrOf = r => (r.pct + r.pl) / 2;
+const dyPrGet = (qid, i, w) => typeof prDetailPct === 'function' ? prDetailPct(qid, i, w) : null;
+const dyPrTxt = r => `練習度 <b>${Math.round(dyPrOf(r) * 10) / 10}%</b>（聽力 ${r.pl}・口說 ${r.pct}）`;
+function dyPrLine(x, o) {
+  const id = idOf(x), w = o.k === 'core' ? '' : dyText(x, o), r = dyPrGet(id, o.i, w); if (!r) return '';
+  return `<p class="dy-pr mt-1 text-xs text-slate-500 dark:text-slate-400" data-q="${esc(id)}" data-i="${o.k === 'core' ? o.i : ''}" data-w="${esc(w)}" title="整份詳解的聽力和口說平均，沒練的算 0">${dyPrTxt(r)}</p>`;
+}
+function dyPrPaint() { document.querySelectorAll('.dy-pr').forEach(p => { const r = dyPrGet(p.dataset.q, +p.dataset.i, p.dataset.w); if (r) p.innerHTML = dyPrTxt(r); }); }
+const dyItemHtml = (x, o, mix) => { const l = dyPrLine(x, o); return o.k === 'core' ? dyVocabCard(x, o.v, o.i, l) : o.k === 'pp' ? dyPPCard(x, o.p, o.i, l) : dnMyCard(o.m, l, mix); };
 const dyCnt = g => g.word.length + g.phrase.length + g.sentence.length;
 /* 排序（本篇文章／詳解延伸各自記錄在 S.dySort）：按一下選排序方式，再按一次切換升冪／降冪；沒有等級、沒有入庫時間的永遠排最後 */
 const DY_SORT = [['', '原順序'], ['lv', '等級', 1], ['az', '字母', 1], ['pr', '練習度', 1], ['tm', '入庫時間', -1]]; // 第三欄＝第一次按的方向（1 升冪、-1 降冪）
@@ -1822,7 +1831,7 @@ function dySortVal(x, o, by) { // 回傳 null＝沒有資料
     const i = ['A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2'].indexOf(c); return i < 0 ? null : i;
   }
   if (by === 'pr') { // 聽力＋口說綜合＝（🎙 詳解總分＋🔊 聽力總進度）÷ 2
-    const r = typeof prDetailPct === 'function' ? prDetailPct(idOf(x), o.i, o.k === 'core' ? '' : t) : null; return r ? (r.pct + r.pl) / 2 : null;
+    const r = dyPrGet(idOf(x), o.i, o.k === 'core' ? '' : t); return r ? dyPrOf(r) : null;
   }
   if (by === 'tm') {
     if (o.k === 'mark') return o.m.created || null;
@@ -1855,10 +1864,11 @@ function dySortBar(key) {
   const st = (S.dySort || {})[key] || { by: '' };
   return `<div class="flex flex-wrap items-center gap-2 mb-3"><span class="text-xs text-slate-500">排序</span>${DY_SORT.map(([k, lb]) => `<button onclick="dySetSort('${key}','${k}')" aria-pressed="${st.by === k}" class="${btn} !py-1 !px-3 text-xs ${st.by === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${lb}${k && st.by === k ? (st.dir > 0 ? ' ↑' : ' ↓') : ''}</button>`).join('')}</div>`;
 }
-function dyGroup(x, label, arr, extra) {
+const dyMix = key => ((S.dySort || {})[key] || {}).by === 'pr'; // 練習度排序＋「全部」：單字、片語、句子混在一起排，練最少的才會真的在最上面
+function dyGroup(x, label, arr, extra, mix) {
   if (!arr.length) return '';
   return `<div class="flex items-center gap-2 flex-wrap mb-2"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${label}（${arr.length}）</p>${extra || ''}</div>
-    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">${arr.map(o => dyItemHtml(x, o)).join('')}</div>`;
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-6">${arr.map(o => dyItemHtml(x, o, mix)).join('')}</div>`;
 }
 function dyZone(x, key, hint, g, tools) { // 視窗裡的內容（標題在 renderDayPop）
   const n = dyCnt(g), h = tools ? `<div class="mb-3">${tools}</div>` : '';
@@ -1868,6 +1878,7 @@ function dyZone(x, key, hint, g, tools) { // 視窗裡的內容（標題在 rend
   const f = cur['zf' + key] || 'all', T = [['all', '全部', n], ['word', '單字', g.word.length], ['phrase', '片語', g.phrase.length], ['sentence', '句子', g.sentence.length]];
   const chips = `<div class="flex flex-wrap gap-2 mb-3">${T.map(([k, lb, c]) => `<button onclick="dyZoneFilter('${key}','${k}')" ${c ? '' : 'disabled'} class="${btn} !py-1 !px-3 text-xs ${f === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${c ? '' : ' opacity-40 cursor-not-allowed'}">${lb} <span class="opacity-70">${c}</span></button>`).join('')}</div>`;
   const show = k => f === 'all' || f === k, so = k => dySorted(x, key, g[k]);
+  if (f === 'all' && dyMix(key)) return h + chips + dySortBar(key) + dyGroup(x, '單字・片語・句子一起排', dySorted(x, key, [...g.word, ...g.phrase, ...g.sentence]), ppBtn, true) + '<div class="mb-2"></div>';
   return h + chips + dySortBar(key) + (show('word') ? dyGroup(x, '單字', so('word')) : '') + (show('phrase') ? dyGroup(x, '片語', so('phrase')) : '') + (show('sentence') ? dyGroup(x, '句子', so('sentence'), ppBtn) : '') + '<div class="mb-2"></div>';
 }
 function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
@@ -1875,7 +1886,7 @@ function dyZoneFilter(key, k) { cur['zf' + key] = k; render(); }
    只動兩份現有紀錄：S.marks（拿掉那幾筆入庫）與 toeicNewWordsV1（加入，帶 mv＝來源文章）。daily.json 的詳解、S.pron 的練習紀錄都不動。
    句子不能放進新單字，所以不列出。EXR＝{ id 文章, sel 勾選的入庫 id, undo 上一次移除的內容（只在重新整理前有效） } */
 let EXR = null, EXR_UNDO = null;
-const exrList = x => { const { ext } = dyLibItems(x); return ['word', 'phrase'].flatMap(k => dySorted(x, 'ext', ext[k])).map(o => o.m); };
+const exrList = x => { const { ext } = dyLibItems(x); return (dyMix('ext') ? dySorted(x, 'ext', [...ext.word, ...ext.phrase]) : ['word', 'phrase'].flatMap(k => dySorted(x, 'ext', ext[k]))).map(o => o.m); }; // 順序和畫面相同
 const exrTop = dpTop;
 function exrOpen() { EXR = { id: idOf(find(cur.w, cur.d)), sel: new Set() }; render(); exrTop(); }
 function exrClose() { EXR = null; render(); exrTop(); }
@@ -2005,7 +2016,7 @@ function dpBarsPaint() { // 只改進度長度，不重畫文章
     b.style.setProperty('--p', (o.p > 0 ? Math.max(4, o.p) : 0) + '%'); b.title = o.t;
   });
 }
-function dpBarsSoon() { clearTimeout(DPB_TM); DPB_TM = setTimeout(dpBarsPaint, 250); } // 練完發音、題數算好後更新
+function dpBarsSoon() { clearTimeout(DPB_TM); DPB_TM = setTimeout(() => { dpBarsPaint(); dyPrPaint(); }, 250); } // 練完發音、題數算好後更新
 function dayBtnsHtml(x, r) {
   const { art, ext } = dyLibItems(x), n = x.questions.length;
   const sum = g => dyCnt(g) ? `單字 ${g.word.length}・片語 ${g.phrase.length}・句子 ${g.sentence.length}` : '目前沒有';

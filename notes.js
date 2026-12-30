@@ -1431,14 +1431,14 @@ function dnDelMark2(id) { if (!confirm('確定刪除這筆入庫？')) return; i
 const dnSaveKey = m => 'm:' + m.qid + ':' + m.id;
 const dnSaveBtn = m => (m.type === 'sentence' || !/^[\w-]+$/.test(String(m.id)) || !/^[\w-]+$/.test(String(m.qid))) ? '' : `<button onclick="toggleSave('${dnSaveKey(m)}')" class="${btn} mt-2 text-xs w-full border border-slate-200 dark:border-slate-800 ${S.saved[dnSaveKey(m)] ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950 dark:text-amber-300' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}">${S.saved[dnSaveKey(m)] ? '★ 已加入生詞本' : '☆ 收藏單字'}</button>`;
 function dnSavedDrop(markId) { const m = dnMarks().find(q => q.id === markId); if (m && S.saved) delete S.saved[dnSaveKey(m)]; } // 刪掉入庫時一併移除它在生詞本的收藏
-function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致，初步說明取自已寫回的 extra_vocab（zh／en／note）
+function dnMyCard(m, prLine = '', mix = false) { // prLine＝練習度那一行、mix＝混排時句子不佔整列（daily.js）； 我的入庫卡片：版型與核心多益單字一致，初步說明取自已寫回的 extra_vocab（zh／en／note）
   const x = dnArt(m.qid), e = x && dnFindExtraAny(x, m.text), full = m.type === 'sentence';
   const sp = e && e.ipa ? `<p class="text-xs text-slate-400">${esc(e.ipa)}</p>` : '';
   const pos = e && e.pos ? `<span class="text-xs text-slate-500 italic ml-1">${esc(e.pos)}</span>` : '';
   const body = e
     ? `${e.zh ? `<p class="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-300">${esc(e.zh)}</p>` : ''}${e.en ? `<p class="text-xs mt-1 text-slate-500 dark:text-slate-400">${esc(e.en)}</p>` : ''}${e.note ? `<p class="text-xs mt-1.5 text-slate-600 dark:text-slate-300 line-clamp-3">${esc(e.note)}</p>` : ''}`
     : `<p class="mt-2 text-xs text-slate-400">尚無詳解，可到「📌 入庫彙整」產生提示詞請 AI 補。</p>${m.why ? `<p class="text-xs mt-1 text-slate-500 dark:text-slate-400">${m.head ? `從 ${esc(m.head)} 延伸：` : ''}${esc(m.why)}</p>` : ''}${m.note ? `<p class="text-xs mt-1 text-slate-500 dark:text-slate-400">我的備註：${esc(m.note)}</p>` : ''}`;
-  return `<div class="${card} p-4 flex flex-col justify-between${full ? ' sm:col-span-2 md:col-span-3' : ''}">
+  return `<div class="${card} p-4 flex flex-col justify-between${full && !mix ? ' sm:col-span-2 md:col-span-3' : ''}">
     <div>
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
@@ -1446,7 +1446,7 @@ function dnMyCard(m) { // 我的入庫卡片：版型與核心多益單字一致
           <span class="ml-1 align-middle whitespace-nowrap text-[0.625rem] rounded px-1.5 py-0.5 ${DNTC[m.type]}">${DNT[m.type]}</span>${m.own ? '<span class="ml-1 align-middle text-[0.625rem] rounded px-1.5 py-0.5 bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">複習用</span>' : ''}${sp}
         </div>
         <button onclick="vplay('${m.qid}', this.dataset.w, '', this.dataset.w)" data-w="${esc(m.text)}" data-vq="${m.qid}" data-vw="${esc(m.text)}" class="text-slate-400 hover:text-indigo-600 text-lg shrink-0">🔊</button>${dnLvSlot(e)}
-      </div>
+      </div>${prLine}
       ${body}
     </div>
     <div>
