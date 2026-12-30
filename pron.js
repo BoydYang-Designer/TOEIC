@@ -278,6 +278,58 @@ function prEnPosH(text) { // 練習視窗：英文解釋上方的詞性小標籤
     return `<p class="mb-1"><span class="inline-block align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(a.join(' / '))}</span></p>`;
   } catch (e) { return ''; }
 }
+/* ---------- 👁 這是哪個字？：練習「英文解釋」時先不說是哪個單字，讓人猜；按按鈕、或念完有分數，才顯示單字、詞性、中文、🔊。
+   語音練習和詳解頁的 🎙 都一樣。PR.hk＝已經按開的那一題（換題就清掉，自動藏回去）。 */
+let PR_DEF = null, PR_DEF_N = -1;
+function prDefMap() { // {英文解釋(小寫): [{ w 單字, h 所屬詳解, pos, zh }]}
+  const D = prArts();
+  const sig = D.length * 100000 + D.reduce((n, x) => n + ((x && x.extra_vocab) ? x.extra_vocab.length : 0) + ((x && x.vocab) ? x.vocab.length : 0), 0);
+  if (PR_DEF && PR_DEF_N === sig) return PR_DEF;
+  const m = new Map(), arr = a => Array.isArray(a) ? a : [], s = v => String(v == null ? '' : v).trim();
+  const add = (en, w, h, pos, zh) => {
+    en = prNorm(en); w = s(w); if (!en || !w) return;
+    const a = m.get(en) || []; if (!a.some(o => prNorm(o.w) === prNorm(w) && prNorm(o.h) === prNorm(h))) a.push({ w, h: s(h), pos: s(pos), zh: s(zh) }); m.set(en, a);
+  };
+  D.forEach(x => {
+    if (!x) return;
+    arr(x.extra_vocab).forEach(e => {
+      if (!e || typeof e !== 'object' || e.type === 'sentence') return;
+      const h = e.text || e.word, base = e.lemma || h;
+      add(e.en, h, h, e.pos, e.zh); add(e.en2, h, h, e.pos, e.zh);
+      arr(e.pos_uses).forEach(o => o && typeof o === 'object' && add(o.en, o.w || base, h, o.pos, o.zh));
+      arr(e.senses).forEach(o => o && typeof o === 'object' && add(o.en, base, h, o.pos, o.zh));
+    });
+    arr(x.vocab).forEach(v => v && typeof v === 'object' && add(v.en, v.word, v.word, v.pos, v.zh));
+  });
+  PR_DEF = m; PR_DEF_N = sig; return m;
+}
+function prDefOf() { // 目前這一題是英文解釋 → 它是哪個字（可能不只一個）；不是英文解釋回 null
+  try {
+    if (!PR.src || PR.back) return null;
+    const x = VP.L ? VP.L[VP.i] : null, head = x ? x.w : PR.src.dataset.t || '';
+    if (x ? x.y !== 'd' && x.y !== 's' : !/'_(en2?|pe\d+|se\d+)'/.test(PR.src.getAttribute('onclick') || '')) return null;
+    let a = prDefMap().get(PR.key) || []; const own = head ? a.filter(o => prNorm(o.h) === prNorm(head)) : []; if (own.length) a = own;
+    if (!a.length && head && (!x || x.y === 'd')) a = [{ w: head, h: head, pos: '', zh: '' }];
+    const seen = new Set(); a = a.filter(o => !seen.has(prNorm(o.w)) && seen.add(prNorm(o.w))).slice(0, 3);
+    return a.length ? a : null;
+  } catch (e) { console.error(e); return null; }
+}
+const prDefShown = () => PR.hk === PR.key || !!(PR.res && !PR.res.none);
+function prDefH(a) {
+  if (!a) return '';
+  if (!prDefShown()) return `<p class="mb-3"><button onclick="prDefShow()" class="${skCtl}">👁 這是哪個字？</button></p>`;
+  return `<div class="mb-3 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 space-y-1.5">${a.map((o, i) => { const ip = prIpaOf(o.w); return `<div class="flex flex-wrap items-center gap-2"><button onclick="prDefGo(${i})" title="看詳解" class="text-xl font-bold underline underline-offset-2 cursor-pointer">${esc(o.w)}</button><button onclick="prDefSay(${i})" class="${skCtl}" aria-label="聽單字發音">🔊</button>${ip ? `<span class="text-sm text-slate-500">${esc(ip)}</span>` : ''}<span class="text-sm">${esc([o.pos, o.zh || prZhOf(o.w)].filter(Boolean).join('　'))}</span></div>`; }).join('')}<p class="text-xs text-slate-400">點單字${VP.L ? '看詳解，按「返回」會回到這一題' : '關掉視窗，回到詳解'}</p></div>`;
+}
+const prDefZh = z => { const i = String(z || '').indexOf('\n（'); return i >= 0 ? z.slice(i + 1) : z ? '（這個字的中文先藏著，按「這是哪個字？」再看）' : ''; }; // 還在猜：中文只留英文解釋的翻譯，不顯示單字本身的中文
+function prDefShow() { PR.hk = PR.key; prRender(); }
+function prDefSay(i) { const o = (prDefOf() || [])[i]; if (o) prSayText(o.w); }
+function prDefGo(i) { // 看詳解：語音練習先記住做到哪一題（vpB），從詳解按「返回」時由 voicepick.js 的 vpAgain 接著做
+  const o = (prDefOf() || [])[i]; if (!o) return;
+  if (PR.st !== 'idle') { try { dnToast('錄音／辨識中，結束後再看詳解'); } catch (e) {} return; }
+  if (!VP.L) { prClose(); return; } // 詳解頁開的視窗：後面就是這個字的詳解
+  vpEnd('keep'); prClose();
+  if (VPEMB) window.parent.vpGoWord(o.h || o.w); else prVocab(o.h || o.w);
+}
 const prBest = k => ((S.pron || {})[k] || {}).b || 0;
 
 /* ---------- 紀錄 ---------- */
@@ -581,7 +633,7 @@ function prOpen(text, src, seg) {
   prCancel(); prMineDrop();
   if (PR.ex === 'play') prExFinish(true);
   try { spStop(); } catch (e) {} try { skStopAll(); } catch (e) {}
-  Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, ipa: '', back: null, st: 'idle', final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false, refUrl: '', refSeg: null, refKey: '', ref: null, refErr: '' });
+  Object.assign(PR, { text, key: prNorm(text), zh: (src && src.dataset && src.dataset.zh) || '', src: src || null, seg: seg || null, ipa: '', back: null, st: 'idle', final: '', interim: '', alts: [], confs: [], candCf: [], cands: null, err: '', res: null, nb: false, fail: 0, dead: false, refUrl: '', refSeg: null, refKey: '', ref: null, refErr: '', hk: '' });
   const hi = src && src.dataset && src.dataset.het ? prHetInfo(text) : { pos: '', zh: '' };
   PR.pos = hi.pos; if (!PR.zh) PR.zh = hi.zh;
   let ov = document.getElementById('pron-ov');
@@ -1124,6 +1176,7 @@ function prOwnPos(src, text) {
 
 function prRender() {
   const ov = document.getElementById('pron-ov'); if (!ov) { if (typeof pwRender === 'function') pwRender(); return; } // 沒開練習視窗時，回放狀態改變要更新「我的錄音」視窗
+  const df = prDefOf(), veil = df && !VP.L && !prDefShown(); // veil＝還在猜：後面詳解頁的標題就是答案，先把背景蓋黑
   const nv = prNavInfo(), mob = prMob(), old = ov.querySelector('.pr-sheet'), top0 = old && ov.dataset.k === PR.key && PR.st !== 'prep' ? old.scrollTop : 0; // 重畫後保留捲動位置，文字才不會跳；開始錄音時回到最上面（看得到要念的句子）
   const rec = PR.st === 'rec', prep = PR.st === 'prep', proc = PR.st === 'proc', r = PR.res, rc = (S.pron || {})[PR.key] || {}, long = prWc(PR.text) > 3;
   const warn = [];
@@ -1152,12 +1205,13 @@ function prRender() {
   const dbg = PR.dbg
     ? `<div class="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 p-3"><div class="flex flex-wrap items-center gap-2 mb-2"><button onclick="skLogCopy()" class="${skCtl}">📋 複製</button><button onclick="skLogClear()" class="${skCtl}">清除</button><button onclick="prDbg()" class="${skCtl}">收起</button></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">常駐麥克風</span><button onclick="prKeepSet(1)" class="${skSeg(prKeepOn())} !py-1">開</button><button onclick="prKeepSet(0)" class="${skSeg(!prKeepOn())} !py-1">關</button><span class="text-slate-400">開＝和語音練習一樣，整頁只開一次麥克風</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">錄音檔</span><button onclick="prRecSet(1)" class="${skSeg(prRecOn())} !py-1">開</button><button onclick="prRecSet(0)" class="${skSeg(!prRecOn())} !py-1">關</button><span class="text-slate-400">關＝只用語音辨識、不開 getUserMedia（沒有回放，對照測試用）</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">評分</span><button onclick="prStrictSet(0)" class="${skSeg(!prStrictOn())} !py-1">寬鬆</button><button onclick="prStrictSet(1)" class="${skSeg(prStrictOn())} !py-1">嚴格</button><span class="text-slate-400">寬鬆＝5 個候選取最高分；嚴格＝只看引擎第 1 候選</span></div><div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><span class="text-slate-500">直接重播</span><button onclick="prReplaySet(1)" class="${skSeg(prReplayOn())} !py-1">開</button><button onclick="prReplaySet(0)" class="${skSeg(!prReplayOn())} !py-1">關</button><span class="text-slate-400">開＝播放中按 Enter 或頁面的 🔊 立刻從頭播；關＝原本做法（按一下停止，關閉完才能再播）</span></div><pre id="sk-log" class="text-[0.6875rem] leading-snug whitespace-pre-wrap break-all max-h-60 overflow-y-auto text-slate-600 dark:text-slate-300">${esc(skLogText())}</pre></div>`
     : `<div class="mt-3 text-center"><button onclick="prDbg()" class="text-xs text-slate-400 underline underline-offset-2 cursor-pointer">🎙 麥克風測試紀錄</button></div>`;
-  ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50" onclick="if(event.target===this)prClose()">
+  ov.innerHTML = `<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/50"${veil ? ' style="background:#020617"' : ''} onclick="if(event.target===this)prClose()">
     <div class="pr-sheet w-full md:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-5 shadow-xl" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
       <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">${VP.L ? '🎲 語音練習' : '🎙 發音練習'}${nv ? ` <span class="text-xs font-normal text-slate-400">${nv.pos}/${nv.total}</span>` : ''}</h3>
         <span class="text-xs text-slate-500">${rc.b ? `🏆 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.b)}">${rc.b}%</b> · 練習 ${rc.n} 次` : '還沒練習過'}${rc.pl ? ` · 聽 ${rc.pl} 次` : ''}${rc.az ? `<span class="block mt-1" title="用 Azure 評分的歷來最高分">☁ Azure 最高 <b class="rounded px-1.5 py-0.5 ${skPctCls(rc.az)}">${rc.az}%</b></span>` : ''}</span>
         <button onclick="prClose()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-1 cursor-pointer" aria-label="關閉">×</button></div>
-      ${PR.back ? `<p class="mb-2"><button onclick="prBackSent()" class="nv nv-2" style="max-width:100%"><span class="truncate">← 回到原句：${esc(PR.back.text.length > 38 ? PR.back.text.slice(0, 38) + '…' : PR.back.text)}</span></button></p>` : ''}${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text) || PR.ipa; return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = S.prZh ? z0 : '', ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
+      ${PR.back ? `<p class="mb-2"><button onclick="prBackSent()" class="nv nv-2" style="max-width:100%"><span class="truncate">← 回到原句：${esc(PR.back.text.length > 38 ? PR.back.text.slice(0, 38) + '…' : PR.back.text)}</span></button></p>` : ''}${prEnPosH(PR.text)}${S.prEn ? '<p class="text-lg text-slate-400 leading-relaxed mb-3">（英文已隱藏：先聽範例，再憑耳朵念出來）</p>' : `<p id="pr-text" class="${long ? 'text-lg' : 'text-3xl'} font-bold leading-relaxed break-words mb-3">${esc(PR.text)}</p>${(() => { const ds = PR.src && PR.src.dataset, ip = (ds && ds.ipa) || prIpaOf(PR.text) || PR.ipa; return (ip ? `<p class="-mt-2 mb-3 text-base text-slate-500">${esc(ip)}</p>` : '') + (ds && ds.het ? '<p class="-mt-1 mb-3 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">📢 同字不同音：念：' + esc(PR.text) + '</p>' : ''); })()}`}${(() => { const z0 = PR.zh || prZhOf(PR.text), z = !S.prZh ? '' : df && !prDefShown() ? prDefZh(z0) : z0, ps = (PR.src && PR.src.dataset && PR.src.dataset.pos) || PR.pos || prOwnPos(PR.src, PR.text) || prPosOf(PR.text, z0, !!(PR.src && PR.src.dataset && PR.src.dataset.het)); if (!z && !ps) return ''; /* 詞性不受「中文」「英文」顯示開關影響，查得到就一律顯示 */ return `<p class="${prWc(PR.text) > 3 ? '' : '-mt-1 '}mb-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">${ps ? `<span class="inline-block mr-1.5 align-middle text-xs font-semibold rounded px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ps)}</span>` : ''}${esc(z).split('\n').map((s, i) => i ? `<span class="block text-sm text-slate-500 dark:text-slate-400">${s}</span>` : s).join('')}</p>`; })()}
+      ${prDefH(df)}
       ${warn.length ? `<div class="rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 mb-3 text-xs text-amber-800 dark:text-amber-300 space-y-1">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
       <div class="pr-tools flex flex-wrap items-center gap-2 mb-3"><button onclick="prListen()" ${PR.ex === 'settle' || PR.st !== 'idle' ? 'disabled' : ''} class="${skCtl} ${PR.ex === 'settle' || PR.st !== 'idle' ? 'opacity-50' : ''}">${PR.ex === 'settle' ? '⏳ 關閉中…' : PR.ex === 'play' ? '⏹ 停止' : '🔊 聽範例'}</button>${(() => { const has = PR.refUrl && PR.refKey === PR.key && navigator.onLine && window.isSecureContext && prAzLeft() > 0, on = has && PR.st === 'idle' && PR.ex === ''; return on || mob ? `<button onclick="prRefEval()" ${on ? '' : 'disabled'} title="先聽一次範例，才能評範例" class="${skCtl} ${on ? '' : 'opacity-50'}">☁ 評範例</button>` : ''; })()}
         <span class="ml-auto flex flex-wrap items-center justify-end gap-2"><button onclick="prEnToggle()" aria-pressed="${!!S.prEn}" title="鍵盤 ←" class="${skCtl}">${S.prEn ? '👁 英文' : '🙈 英文'}</button>${(() => { const z = PR.zh || prZhOf(PR.text); return z ? `<button onclick="prZhToggle()" title="鍵盤 →" class="${skCtl}">${S.prZh ? '🙈 中文' : '👁 中文'}</button>` : '<span class="text-xs text-slate-400">沒有中文翻譯</span>'; })()}</span></div>
@@ -1987,7 +2041,7 @@ function prSelRead() {
   dnNav = function (view) {
     if (VPEMB) { // 疊在單字練習頁上：這裡沒有詳解頁，請單字練習頁換過去
       const d = cur.det, x = find(cur.w, cur.d), w = view === 'detail' && d ? d.text || (x && x.vocab && x.vocab[d.i] || {}).word : '';
-      vpEnd(true); prClose(); window.parent.vpGoWord(w || ''); return;
+      vpEnd('keep'); prClose(); window.parent.vpGoWord(w || ''); return;
     }
     try { if (document.getElementById('pron-ov')) { if (VP.L) { vpEnd(true); closePractice(); } prClose(); } } catch (e) {} return orig.apply(this, arguments);
   };
@@ -2019,7 +2073,7 @@ function vpResume() { // 向單字練習頁拿清單並開始；沒有清單回 
   vpShow(Math.min(i, o.L.length - 1));
   return true;
 }
-function vpBoot() { if (!document.getElementById('pr-pop')) vpClear(); } // daily.js 啟動時呼叫：便利貼沒開著就清掉沒做完的清單；開著的話由裡面的單字練習頁接著做（vpAgain）
+function vpBoot() { let b = ''; try { b = sessionStorage.getItem('vpB'); } catch (e) {} if (!b && !document.getElementById('pr-pop')) vpClear(); } // daily.js 啟動時呼叫：便利貼沒開著就清掉沒做完的清單；開著的話由裡面的單字練習頁接著做（vpAgain）
 function vpEmbed() { // daily.html?vp=1：不畫任何頁面、不整理紀錄，只準備好題庫就開視窗
   const items = window.parent.vpItems(); LIB = items.find(isLib) || null; DATA = items.filter(x => !isLib(x));
   render = function () {}; // 入庫後會重畫頁面：這裡沒有頁面
@@ -2042,8 +2096,8 @@ function vpNav(dir) {
   VP.L = L;
   vpShow(0); try { dnToast('這一輪練完了，接著下一輪（' + L.length + ' 題）'); } catch (e) {}
 }
-function vpEnd(stay) { // 關視窗：回單字練習；stay＝要去看詳解，留在這一頁
-  const back = VP.back; VP.L = null; vpClear(); if (stay) return;
+function vpEnd(stay) { // 關視窗：回單字練習；stay＝要去看詳解，留在這一頁；'keep'＝看完詳解還要回到這一題（vpB）
+  VP.L = null; if (stay === 'keep') { try { sessionStorage.setItem('vpB', '1'); } catch (e) {} return; } vpClear(); if (stay) return;
   if (VPEMB) { window.parent.vpClosed(); return; }
   try { const f = document.querySelector('#pr-pop iframe'); if (f) f.contentWindow.refresh(); } catch (e) { console.error(e); } // 便利貼：更新題數
 }

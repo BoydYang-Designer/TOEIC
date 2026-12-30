@@ -174,17 +174,18 @@ function vpClosed() { // 視窗關掉（✕、Esc、點外面、返回鍵）
 }
 window.addEventListener('popstate', () => { if (!VPF.on) return; if (VPF.ok) VPF.el.contentWindow.prClose(); else vpClosed(); });
 function vpGoWord(w) { // 在視窗裡選字按「看詳解」
-  VPF.on = false; uiSave(); try { sessionStorage.setItem('vocabFromV1', 'practice.html'); } catch (e) {}
+  VPF.on = false; document.documentElement.style.overflow = ''; if (VPF.el) VPF.el.style.display = 'none'; uiSave(); try { sessionStorage.setItem('vocabFromV1', 'practice.html'); } catch (e) {}
   location.href = 'daily.html' + (w ? '#vocab=' + encodeURIComponent(w) : '');
 }
-async function vpAgain() { // practice.html 載入完：練到一半重新載入的，接著做
-  let o = null, re = false; try { o = JSON.parse(sessionStorage.getItem('vpQ') || 'null'); re = ((POP ? window.parent : window).performance.getEntriesByType('navigation')[0] || {}).type === 'reload'; } catch (e) {}
+async function vpAgain() { // practice.html 載入完：練到一半重新載入的、或從視窗去看詳解又回來的（vpB），接著做
+  let o = null, re = false, bk = ''; try { bk = sessionStorage.getItem('vpB'); sessionStorage.removeItem('vpB'); } catch (e) {} try { o = JSON.parse(sessionStorage.getItem('vpQ') || 'null'); re = ((POP ? window.parent : window).performance.getEntriesByType('navigation')[0] || {}).type === 'reload'; } catch (e) {}
   if (!o) return;
-  if (re && o.back === (POP ? 'pop' : 'page')) try {
+  if ((re || bk) && o.back === (POP ? 'pop' : 'page')) try {
     await vpBank(); while (vpNeed()) await new Promise(r => setTimeout(r, 50));
     if (VPA.length === o.n) VPC = { L: o.x.map(j => typeof j === 'number' ? VPA[j] : j), seen: new Set(o.seen) };
     if (VPC) { vpStart(); return; }
   } catch (e) { console.error(e); }
   try { sessionStorage.removeItem('vpQ'); sessionStorage.removeItem('vpI'); } catch (e) {}
 }
+window.addEventListener('pageshow', e => { let b = ''; try { b = sessionStorage.getItem('vpB'); } catch (x) {} if (e.persisted && b) vpAgain(); }); // 用瀏覽器的返回鍵回來，頁面沒有重新載入
 if (!POP) window.csBusy = () => VPF.on; // 練習中，雲端同步不要自動重新載入這一頁
