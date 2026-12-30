@@ -501,6 +501,10 @@ function openBook() { BKOPEN = true; renderBook(); } // 便利貼視窗：疊在
 let SEC = null; // null＝選單；'learn'＝學習；'maint'＝維護
 let WM = false; // true＝單字維護區（daily.html#wmaint）：維護頁只顯示 4 個單字維護方塊，返回回 index.html
 const inMaint = () => SEC === 'maint';
+/* maint_單字維護區.py 開的視窗（cloud-sync.js 的 syncHoldV1）裡的單字維護區：只列需要處理的項目。只是不顯示，不刪資料；從首頁進單字維護區照樣全部列出 */
+const mtTodo = () => { try { return WM && !!sessionStorage.getItem('syncHoldV1'); } catch (e) { return false; } };
+const mtHid = (n, u = '個') => mtTodo() && n ? `<p class="text-xs text-slate-400 mb-3">另有 ${n} ${u}不用處理，這裡不列出；要看的話，從首頁進單字維護區。</p>` : '';
+const mtOk = '✔ 都完成了，沒有需要處理的。';
 const push = () => { if (isMobile()) try { history.pushState({ v: 1 }, ''); } catch (e) {} }; // 手機：每往下一層就記一筆，返回鍵才能一層一層退
 function showLaunch() { SEC = null; WM = false; cur = Object.assign({}, cur, { view: 'launch' }); render(); window.scrollTo({ top: 0 }); }
 /* 從 vocab.html（TSL 單字總表）點進來：記住進入的那一天，之後「返回」就回到總表（總表會自動還原篩選與捲動位置） */
@@ -979,7 +983,7 @@ function tslEnsure(o) { o.miss.forEach(m => dnMarkVocab(o.x, o.x.vocab[m.i])); s
 function tslFlash(b, t) { if (!b) return; const o = b.dataset.o || (b.dataset.o = b.textContent); b.textContent = t; setTimeout(() => { b.textContent = o; }, 1200); }
 function tslCopy(qid, b) { // 把這篇缺詳解的 TSL 字加進入庫，並複製只含這些字的 AI 提示詞
   const o = tslGrp(qid); if (!o) return;
-  const only = tslEnsure(o);
+  const only = csQuiet(() => tslEnsure(o));
   auCopy(dnPrompt(qid, only)); tslFlash(b, '✓ 已複製');
 }
 function tslToMarks(qid) { const o = tslGrp(qid); if (!o) return; tslEnsure(o); DN.mf = 'todo'; dnNav('marks'); }
@@ -1546,11 +1550,12 @@ function renderLack() {
   const nOf = id => DATA.filter(x => (!id || volOf(x) === id) && lkTodo(x)).length, vols = volList().filter(v => DATA.some(x => volOf(x) === v.id));
   if (LK.vol && !vols.some(v => v.id === LK.vol)) LK.vol = '';
   const inV = DATA.filter(x => !LK.vol || volOf(x) === LK.vol), lackN = inV.filter(x => lackOf(x).length).length, mpN = inV.filter(x => mp3State(x) === 'none').length, tmN = inV.filter(x => tmInfo(x).state !== 'ok').length;
+  if (mtTodo()) LK.all = false;
   const chipB = (on, fn, t) => `<button onclick="${fn}" aria-pressed="${on}" class="${btn} !py-1.5 text-xs ${on ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}</button>`, num = n => `<b class="${n ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">${n}</b>`;
   let h = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🧩 文章待補</h2></header>
     <p class="mb-3 text-sm text-slate-500">共 ${inV.length} 篇　內容待補 ${num(lackN)}　缺 mp3 ${AU.idx ? num(mpN) : '（還沒讀到音檔清單）'}　未對時 ${num(tmN)}</p>
     <div class="flex flex-wrap gap-2 mb-3">${chipB(!LK.vol, "lkVol('')", `全部的本（${nOf('')}）`)}${vols.map(v => chipB(LK.vol === v.id, `lkVol('${v.id}')`, `📘 ${esc(v.name)}（${nOf(v.id)}）`)).join('')}</div>
-    <div class="flex flex-wrap gap-2 mb-4">${chipB(!LK.all, 'lkAll(false)', '只看沒做完的')}${chipB(LK.all, 'lkAll(true)', '全部文章')}</div>`;
+    ${mtTodo() ? '' : `<div class="flex flex-wrap gap-2 mb-4">${chipB(!LK.all, 'lkAll(false)', '只看沒做完的')}${chipB(LK.all, 'lkAll(true)', '全部文章')}</div>`}`;
   if (lackN) h += `<details class="${card} p-4 mb-3"><summary class="font-bold text-sm cursor-pointer">怎麼補？（一次補齊中文翻譯、難度、核心單字／片語、隨堂測驗、句型）</summary>${lackHow('')}
     <div class="flex flex-wrap items-center gap-2 mt-3 text-xs"><span class="text-slate-500">每批最多</span>${[1, 2, 3].map(n => chipB(n === PMN, `pmSetN(${n})`, `${n} 篇`)).join('')}<span class="text-slate-400">文章較長時會自動少放</span></div></details>`;
   if (tmN) h += `<p class="${card} p-4 mb-3 text-xs text-slate-500 leading-relaxed">⏱ 對時：雙擊 <code>daily_timestamps_文章對時.py</code>，可一次選多個 mp3，再執行 <code>scan_audio_更新音檔索引.py</code>。對時和補內容先後都可以。</p>`;
@@ -1726,12 +1731,13 @@ function mtItems() { // 文章待補／入庫彙整／新單字／單字分類�
     { on: "location.href='media.html'", on_: false, t: '🎬 影音維護', sub: mdN ? '未完成 ' + mdN + ' 支' : '影片做成文章', cls: mdN ? amber : '' }
   ];
 }
-const mtTile = o => `<button onclick="${o.on}" class="${btn} ${card} !px-3 !py-2.5 text-left leading-snug ${o.on_ ? 'ring-2 ring-indigo-400 bg-indigo-50 dark:bg-indigo-950' : 'hover:ring-1 hover:ring-indigo-300'}"><span class="block text-sm font-semibold">${o.t}</span><span class="block text-xs mt-0.5 ${o.cls || 'text-slate-500'}">${o.sub}</span></button>`;
-function mtSide(v) { // 桌機側欄：放在最下面，可收合
+const mtTile = o => `<button onclick="mtRun(() => { ${o.on} })" class="${btn} ${card} !px-3 !py-2.5 text-left leading-snug ${o.on_ ? 'ring-2 ring-indigo-400 bg-indigo-50 dark:bg-indigo-950' : 'hover:ring-1 hover:ring-indigo-300'}"><span class="block text-sm font-semibold">${o.t}</span><span class="block text-xs mt-0.5 ${o.cls || 'text-slate-500'}">${o.sub}</span></button>`;
+function mtSide(v) { // 桌機側欄：放在最下面，可收合；單字維護區的工具只列在這裡，所以固定展開
+  if (WM) return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500 mb-2 font-medium">維護工具</p><div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div></div>`;
   return `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="toggleMTools()" aria-expanded="${MTOPEN}" class="w-full flex items-center justify-between gap-2 text-left text-xs text-slate-500 mb-2 font-medium cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"><span>${MTOPEN ? '▾' : '▸'} 維護工具</span><span class="shrink-0">${mtItems().length}</span></button>${MTOPEN ? `<div class="grid grid-cols-2 gap-2">${mtItems().map(mtTile).join('')}</div>` : ''}</div>`;
 }
-function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：直接看到 4 個方塊與待處理數
-  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">新增文章・改文章流程・文章待補・入庫彙整・新單字・單字分類・等級檢查・深入詳解・AI 考題維護・詳解回報</p></header><div class="grid grid-cols-2 gap-3">${mtItems().map(mtTile).join('')}</div>`;
+function renderWMaint() { // 單字維護區首頁（daily.html#wmaint）：桌機的工具在左欄，這裡只放一句說明；手機沒有左欄，所以列在這裡
+  main.innerHTML = `<header class="mb-4"><h2 class="text-xl md:text-2xl font-bold">🔧 單字維護區</h2><p class="hidden md:block text-sm text-slate-500 dark:text-slate-400 mt-2">從左邊選一個工具，這裡會顯示它的操作畫面。</p></header><div class="grid grid-cols-2 gap-3 md:hidden">${mtItems().map(mtTile).join('')}</div>`;
 }
 function up2Maint() { cur.view = 'maint'; cur.nw = cur.w; render(); window.scrollTo({ top: 0 }); }
 
@@ -3202,13 +3208,13 @@ async function boot() {
     await Promise.all(side3); // quiz_items.json（考題）不在這裡讀：進到文章或維護才下載（ux.js 的 qzEnsure）
   } catch (e) { return bootFail(e); }
   try {
-    try { sigSync(); mkRelink(); } catch (e) { console.error(e); }
+    try { csQuiet(() => { sigSync(); mkRelink(); }); csBase(KEY, JSON.stringify(S)); } catch (e) { console.error(e); } // 自動整理的不算「你改的」（cloud-sync.js 的回傳提示）
     if (location.hash === '#last') { const l = S.last && find(S.last.w, S.last.d); history.replaceState(history.state, '', location.pathname + location.search); if (l) UX.pend = [l.week, l.day]; } // 首頁「繼續上次的文章」
     const ld = /^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
     if (/^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     const pos = !ld && !UX.pend && !location.hash ? uxPosLoad() : null, posY = pos ? uxPosApply(pos) : 0; // 重新整理：回到原本的文章與位置
-    render(); uxReady(); uxAfterRender(); uxScrollBack(posY); try { if (typeof nwMigrate === 'function') nwMigrate(); } catch (e) { console.error(e); }
+    render(); uxReady(); uxAfterRender(); uxScrollBack(posY); try { if (typeof nwMigrate === 'function') csQuiet(nwMigrate); } catch (e) { console.error(e); }
     if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#lack') { enterSec('maint'); openLack(); } else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }

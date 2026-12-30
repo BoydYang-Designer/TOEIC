@@ -189,7 +189,7 @@ function nwLibCopy(ids) { // ids：單一 id 字串，或 id 陣列；省略＝�
     if (n.proper) m.proper = 1; // 專有名詞：dnPrompt 才會改用專有名詞模板
     keys.add(dnKey(m.text));
   });
-  save();
+  csQuiet(save);
   let p = dnPrompt(idOf(LIB), keys); const rule = nwTypoRule(ns);
   p = p.includes('【輸出格式】') ? p.replace('【輸出格式】', () => rule + '【輸出格式】') : p + '\n\n' + rule;
   auCopy(p);
@@ -354,9 +354,9 @@ async function nwSweep() {
   const nz = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '), rm = new Map(L.filter(o => o && o.text).map(o => [nz(o.text), +o.at || 0]));
   const hit = (text, born) => { const at = rm.get(nz(text)); return at !== undefined && (+born || 0) <= at; };
   const all = nwList(), keep = all.filter(n => !hit(n.text, n.created)), a = all.length - keep.length;
-  if (a) { NW = keep; nwSave(); }
+  if (a) { NW = keep; csQuiet(nwSave); }
   let b = 0;
-  if (typeof S === 'object' && S && Array.isArray(S.marks)) { const k2 = S.marks.filter(m => !(m && hit(m.text, m.created || m.t))); b = S.marks.length - k2.length; if (b) { S.marks = k2; if (typeof save === 'function') save(); } }
+  if (typeof S === 'object' && S && Array.isArray(S.marks)) { const k2 = S.marks.filter(m => !(m && hit(m.text, m.created || m.t))); b = S.marks.length - k2.length; if (b) { S.marks = k2; if (typeof save === 'function') csQuiet(save); } }
   if (a || b) {
     if (typeof dnToast === 'function') dnToast('已依移除清單清掉 ' + a + ' 個新單字、' + b + ' 筆入庫項目');
     if (typeof render === 'function' && typeof DATA !== 'undefined' && DATA.length) render();
@@ -497,17 +497,19 @@ function nwRow(n) {
     <div class="flex flex-col gap-1 shrink-0">${!s.ent && s.st === 'pending' && nwLibOn() ? `<button onclick="nwLibCopy('${n.id}')" class="${dnSm}" title="不掛任何文章，直接請 AI 寫通用詳解">${s.lm ? '再複製' : '通用詳解'}</button>` : ''}${s.ent ? `<button onclick="dnOpenExtra('${idOf(s.ent.a)}',this.dataset.t)" data-t="${esc(s.ent.e.text || s.ent.e.word)}" class="${dnSm}">詳解</button>` : ''}${s.ent && !via && typeof wqBtn === 'function' ? wqBtn(s.ent.a, s.ent.e.text || s.ent.e.word, s.ent.e.type, dnSm, '') : ''}${n.own ? (s.st === 'pending' && !s.ent && s.lib !== 'done' ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">取消獨立</button>` : '') : ((s.bk && s.bk.where === 'forms') || (s.st === 'pending' && via) ? `<button onclick="nwOwn('${n.id}')" class="${dnSm}">單獨入庫</button>` : '')}<button onclick="nwEdit('${n.id}')" class="${dnSm}">✎</button><button onclick="nwDel('${n.id}')" class="text-xs ${done ? 'rounded-lg px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700' : 'text-rose-500 hover:underline'} cursor-pointer">移除</button></div></div>`;
 }
 function nwListHtml() {
-  const c = nwCounts(), tab = DN.nwTab, T = [['all', '全部', c.all], ['pending', '待採用', c.pending], ['todo', '待補充詳解', c.todo], ['own', '單獨入庫', c.own], ['rem', '可移除', c.rem]];
+  const only = mtTodo(); if (only && DN.nwTab !== 'own') DN.nwTab = 'todo'; // py 開的維護區：只留「待補充詳解」「單獨入庫」
+  const c = nwCounts(), tab = DN.nwTab, T = [['all', '全部', c.all], ['pending', '待採用', c.pending], ['todo', '待補充詳解', c.todo], ['own', '單獨入庫', c.own], ['rem', '可移除', c.rem]].filter(t => !only || t[0] === 'todo' || t[0] === 'own');
+  const hid = only ? nwList().filter(n => !nwNeedDetail(nwStatus(n)) && !nwSoloOpen(n)).length : 0;
   const tb = ([t, n, k]) => `<button onclick="nwTab('${t}')" class="${btn} !py-1.5 !px-3 text-xs ${tab === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}${k ? '' : ' opacity-50'}">${n} <span class="opacity-70">${k}</span></button>`;
   const rows = nwList().slice().sort((a, b) => (b.created || 0) - (a.created || 0)).filter(n => { const o = nwStatus(n), s = o.st; return tab === 'all' || (tab === 'pending' ? s === 'pending' : tab === 'todo' ? nwNeedDetail(o) : tab === 'own' ? nwSoloOpen(n) : s === 'removable' || s === 'updated'); });
-  return `<div class="flex flex-wrap items-center gap-2 mb-3">${T.map(tb).join('')}${c.rem ? `<button onclick="nwRemoveDone()" class="${btn} !py-1.5 !px-3 text-xs ml-auto bg-emerald-600 text-white hover:bg-emerald-700">移除全部可移除（${c.rem}）</button>` : ''}</div>`
+  return `<div class="flex flex-wrap items-center gap-2 mb-3">${T.map(tb).join('')}${c.rem && !only ? `<button onclick="nwRemoveDone()" class="${btn} !py-1.5 !px-3 text-xs ml-auto bg-emerald-600 text-white hover:bg-emerald-700">移除全部可移除（${c.rem}）</button>` : ''}</div>${mtHid(hid, '個字')}`
     + (nwLibEligible().length ? `<div class="${card} p-3 mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-slate-500 leading-relaxed flex-1 min-w-[12rem]"><b>通用詳解（不掛文章）</b>：和 TSL 單字一樣，不用等文章採用，直接請 AI 寫詳解（存成 w0d1_extra.json）。寫完這個字仍留在待採用，之後文章用到時會補「本篇用法」。</p><div class="w-full">${dnQzCtl()}</div><div class="flex flex-col items-end gap-1"><button onclick="nwLibCopy()" class="${btn} ${dnPri} !py-1 !px-2.5 text-xs">${(bi => bi.nb > 1 ? `複製 AI 提示詞（第 ${bi.i + 1}／${bi.nb} 批・${bi.n} 個）` : `複製 AI 提示詞（${bi.total}）`)(nwLibBatchInfo())}</button>${(bi => bi.nb > 1 ? `<span class="text-[0.6875rem] text-slate-400">共 ${bi.total} 個字，分 ${bi.nb} 批；貼完再按一次就換下一批</span>` : '')(nwLibBatchInfo())}</div></div>` : '')
     + (tab === 'todo' ? nwSupSec() + (typeof exSec === 'function' ? exSec() : '') : '')
-    + (rows.length ? `<div class="${card} px-4 divide-y divide-slate-100 dark:divide-slate-800">${rows.map(nwRow).join('')}</div>` : `<p class="text-sm text-slate-400 text-center py-8">${c.all ? (tab === 'own' ? '目前沒有可單獨入庫、還沒建詳解的字。' : '這個分類沒有項目。') : '還沒有新單字。在上面輸入或按 🎤 說出一個單字。'}</p>`);
+    + (rows.length ? `<div class="${card} px-4 divide-y divide-slate-100 dark:divide-slate-800">${rows.map(nwRow).join('')}</div>` : `<p class="text-sm text-slate-400 text-center py-8">${c.all ? (only && tab === 'todo' ? mtOk : tab === 'own' ? '目前沒有可單獨入庫、還沒建詳解的字。' : '這個分類沒有項目。') : '還沒有新單字。在上面輸入或按 🎤 說出一個單字。'}</p>`);
 }
 function nwRefresh() { const el = document.getElementById('nw-list'); if (el) el.innerHTML = nwListHtml(); }
 function nwRender() {
-  nwAutoMark();
+  csQuiet(nwAutoMark);
   const D = DN.nwDraft, sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const mic = (id, lang) => sr ? `<button onclick="nwMic('${id}','${lang}',this)" class="${btn} ${dnLine} !px-3 shrink-0" aria-label="語音輸入">🎤</button>` : '';
   main.innerHTML = `<header class="mb-4 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🆕 新單字</h2></header>

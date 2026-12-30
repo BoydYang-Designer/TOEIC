@@ -1,6 +1,83 @@
 {
   "items": [
     {
+      "id": "dpmy9kqbn4bnfw",
+      "word": "cafeteria",
+      "type": "compare",
+      "words": [
+        "cafeteria",
+        "buffet"
+      ],
+      "quote": "",
+      "q": "兩這差異",
+      "title": "吃飯的地方，還是自己夾菜的那一餐",
+      "text": "兩個中文都可能叫「自助餐」，但重點不同：cafeteria 是「地方」，buffet 主要是「供餐方式」或「那一餐、那一桌菜」。\n\n一、先看總表\n\n- cafeteria：n. 自助餐廳、員工餐廳。畫面：端著托盤排隊，拿好菜再到櫃台結帳。\nMost employees eat lunch in the company cafeteria.（大部分員工在公司的員工餐廳吃午餐。）\n\n- buffet：n. 自助餐（自行取菜的餐點）。畫面：長桌擺滿菜，客人拿盤子自己夾。\nThe hotel serves a breakfast buffet from seven to ten.（飯店七點到十點供應早餐自助餐。）\n\n二、判斷方法\n\n1. 說的是公司、學校或醫院裡吃飯的場所：用 cafeteria。\n2. 說的是菜擺出來讓人自己取用的那一餐：用 buffet。\n3. 付款方式多半不同：cafeteria 通常依拿的菜付錢，buffet 通常是固定價格，或已包含在活動、住宿費用裡。\n4. 兩者可以同時出現，因為 cafeteria 裡面也能辦 buffet。\nThe cafeteria offers a salad buffet every Friday.（員工餐廳每週五供應沙拉自助吧。）\n\n三、常考搭配\n\n- cafeteria：company cafeteria（員工餐廳）、school cafeteria（學校餐廳）、cafeteria staff（餐廳工作人員）\n- buffet：buffet lunch（自助式午餐）、breakfast buffet（早餐自助餐）、all-you-can-eat buffet（吃到飽自助餐）\n\n四、最容易混的地方\n\n- 介系詞：在員工餐廳吃飯多半說 in the cafeteria；在取餐檯旁多半說 at the buffet。\n- buffet 可以放在名詞前面，說明用餐形式。\nWe will have a buffet lunch after the meeting.（會議結束後我們會享用自助式午餐。）\n- buffet 不一定是吃到飽，要看有沒有 all-you-can-eat 等說明。\n- 有些餐廳本身也叫 buffet，指的是以自助取餐為主的餐廳。\n- 發音：cafeteria /ˌkæfəˈtɪriə/ 重音在 -te-；美式 buffet /bəˈfeɪ/ 重音在後，字尾的 t 不發音。\n\n五、練習\n\n先判斷空格要的是「場所」還是「用餐方式」。",
+      "examples": [
+        {
+          "en": "Most employees eat lunch in the company cafeteria.",
+          "zh": "大部分員工在公司的員工餐廳吃午餐。"
+        },
+        {
+          "en": "The hotel serves a breakfast buffet from seven to ten.",
+          "zh": "飯店七點到十點供應早餐自助餐。"
+        },
+        {
+          "en": "The cafeteria offers a salad buffet every Friday.",
+          "zh": "員工餐廳每週五供應沙拉自助吧。"
+        },
+        {
+          "en": "We will have a buffet lunch after the meeting.",
+          "zh": "會議結束後我們會享用自助式午餐。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Our office building has a ____ on the first floor where workers buy lunch.",
+          "options": [
+            "cafeteria",
+            "buffet",
+            "menu",
+            "snack"
+          ],
+          "answer": 0,
+          "why": "樓層裡可買午餐的場所是 cafeteria。"
+        },
+        {
+          "q": "The conference fee includes a lunch ____, so guests can choose their own dishes.",
+          "options": [
+            "cafeteria",
+            "buffet",
+            "hall",
+            "staff"
+          ],
+          "answer": 1,
+          "why": "lunch buffet 指自行取菜的午餐。"
+        },
+        {
+          "q": "For one fixed price, diners can refill their plates at the all-you-can-eat ____.",
+          "options": [
+            "menu",
+            "receipt",
+            "buffet",
+            "meal"
+          ],
+          "answer": 2,
+          "why": "固定搭配是 all-you-can-eat buffet。"
+        },
+        {
+          "q": "The school ____ will be closed next week for kitchen repairs.",
+          "options": [
+            "snack",
+            "lunch box",
+            "recipe",
+            "cafeteria"
+          ],
+          "answer": 3,
+          "why": "有廚房、會因整修而關閉的場所是 cafeteria。"
+        }
+      ]
+    },
+    {
       "id": "dpmxhaxl2gim52",
       "word": "competitor",
       "type": "compare",

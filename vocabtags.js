@@ -186,6 +186,7 @@ function vtRow(o) {
 }
 function vtRender() {
   if (!VT.loaded && !VT.loading && !VT.err) vtLoad();
+  const only = mtTodo(); if (only) { if (VT.f !== 'review') VT.f = 'todo'; VT.uk = ''; } // py 開的維護區：只留「未分類」「待確認」
   const cn = vtCounts(), list = vtList(), sm = `${btn} !py-1.5 text-xs`;
   const fb = (k, t, n) => `<button onclick="vtSet('f','${k}')" class="${sm} ${VT.f === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${t}（${n}）</button>`;
   const topicN = {}; VT.map.forEach(c => { topicN[c.topic] = (topicN[c.topic] || 0) + 1; });
@@ -201,11 +202,11 @@ function vtRender() {
   const sel = `${dnInp} !py-1 !px-2 text-xs !w-auto`;
   h += `<div class="${card} p-3 mb-3">
     <p class="text-sm">共 <b>${cn.all}</b> 項　<span class="text-emerald-600 dark:text-emerald-400">已分類 <b>${cn.done}</b></span>　<span class="text-amber-600 dark:text-amber-400">待確認 <b>${cn.review}</b></span>　<span class="${cn.todo ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}">未分類 <b>${cn.todo}</b></span>（其中有詳解 ${cn.todoDetail}）</p>
-    <div class="flex flex-wrap gap-1.5 mt-3">${fb('todo', '未分類', cn.todo)}${fb('review', '待確認', cn.review)}${fb('done', '已分類', cn.done)}${fb('all', '全部', cn.all)}</div>
+    <div class="flex flex-wrap gap-1.5 mt-3">${fb('todo', '未分類', cn.todo)}${fb('review', '待確認', cn.review)}${only ? '' : fb('done', '已分類', cn.done) + fb('all', '全部', cn.all)}</div>
     <div class="flex flex-wrap items-center gap-2 mt-2">
       <select onchange="vtSet('src',this.value)" class="${sel}"><option value="all" ${VT.src === 'all' ? 'selected' : ''}>全部來源</option><option value="detail" ${VT.src === 'detail' ? 'selected' : ''}>已有詳解</option><option value="nod" ${VT.src === 'nod' ? 'selected' : ''}>還沒有詳解（TSL／核心字）</option></select>
       <select onchange="vtSet('topic',this.value)" class="${sel}"><option value="">全部主題</option>${tOpts}</select>
-      <select onchange="vtSetUk(this.value)" class="${sel}">${[['', '英式：不限'], ['any', '英式（全部）'], ['all', '整個字是英式'], ['part', '部分意思是英式']].map(([v, t]) => `<option value="${v}" ${VT.uk === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      ${only ? '' : `<select onchange="vtSetUk(this.value)" class="${sel}">${[['', '英式：不限'], ['any', '英式（全部）'], ['all', '整個字是英式'], ['part', '部分意思是英式']].map(([v, t]) => `<option value="${v}" ${VT.uk === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`}
       <input value="${esc(VT.q)}" onchange="vtSet('q',this.value)" placeholder="搜尋單字或中文（Enter）" autocomplete="off" spellcheck="false" class="${dnInp} !py-1 !px-2 text-xs flex-1 min-w-[10rem]">
     </div></div>`;
   h += ukBar();

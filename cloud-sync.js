@@ -72,32 +72,82 @@
   const saveMeta = () => { try { rawSet.call(ls, META, JSON.stringify(meta)); } catch (e) {} };
   loadMeta();
 
-  /* ---- 暫停同步：只影響這台電腦的這個瀏覽器；暫停時修改照常存在本機並標記「待上傳」，恢復後一次補傳 ----
+  /* ---- 隨時同步／暫停同步（☁ 選單）：只影響這台電腦的這個瀏覽器，重開網頁也記得。
+     暫停時完全不自動同步，修改照常存在本機並標記「待上傳」；按「立即同步與更新」同步一次（上傳＋抓最新），做完仍是暫停；改回隨時同步就一次補傳 ----
      網址加 ?sync=pause／?sync=on 也能切換（maint_單字維護區.py 的按鈕用這個）；其他已開啟的分頁會自動跟著變。 */
   const PAUSE = 'syncPausedV1';                    // 不以 toeic 開頭，不會被同步到別台
   const paused = () => rawGet.call(ls, PAUSE) === '1';
   function setPaused(v) { try { if (v) rawSet.call(ls, PAUSE, '1'); else rawRemove.call(ls, PAUSE); } catch (e) {} onPause(); }
-  function onPause() { clearTimeout(timer); if (paused()) { if (user && !busy) setStatus('pause'); } else if (user) sync(); }
+  /* ---- 只接收：maint_單字維護區.py 用 ?sync=hold 開啟的視窗，不自動同步；按「🔄 更新」（或 ?sync=pull）才把雲端最新紀錄抓下來，不上傳 ----
+     在這個視窗改到個人紀錄時，才出現「⬆ 回傳」，按了才上傳。
+     這台還沒上傳的修改不會被蓋掉：和雲端合併後留著「待上傳」；沒按回傳的話，一般分頁（首頁、Daily）開著時也會照常上傳。
+     只影響這個視窗（sessionStorage），重新整理仍有效，關掉就沒了；其他分頁照常同步。 */
+  const HOLD = 'syncHoldV1', PULL_AT = 'syncPullAtV1', PULL_ALL = 'syncPullAllV1'; // 這個視窗的狀態、上次更新時間、通知其他只接收的視窗一起更新
+  let mode = '', next = '', lastMode = 'pull', wantPull = false; // mode＝這次同步的方式：pull 只接收、push 回傳（雙向）、空白＝一般同步；next＝同步中又按了一次；wantPull＝登入完成後要更新
+  let held = false; try { held = !!sessionStorage.getItem(HOLD); } catch (e) {}
+  const stopped = () => held || paused(), stopSt = () => held ? 'hold' : 'pause';
+  function update() { if (holdBar) { holdBar.remove(); holdBar = null; } if (!user) { wantPull = true; return; } wantPull = false; run('pull'); }
+  function run(m) { if (busy) { next = m; return; } mode = lastMode = m; sync(); }
 
-  let user = null, db = null, timer = null, busy = false, again = false, status = 'out';
+  /* 這個視窗裡「使用者自己改的」個人紀錄 → 記在 syncEditV1 { 鍵: 1 }，上傳後清掉。
+     網頁自動寫入的（csQuiet 包起來的）、顯示設定、看到哪裡、複製提示詞的紀錄都不算；那些照樣標記待上傳，只是不出現回傳提示。 */
+  const EDIT = 'syncEditV1', seen = {}; let quiet = 0, sendBar = null, sendBtn = null, sendHide = false;
+  window.csQuiet = fn => { quiet++; try { return fn(); } finally { quiet--; } };
+  window.csBase = (k, v) => { seen[k] = v; };      // 頁面載入時在記憶體裡自動整理過的內容：之後從這裡開始比對
+  const edits = () => { try { return JSON.parse(rawGet.call(ls, EDIT) || '{}') || {}; } catch (e) { return {}; } };
+  const editSave = o => { try { if (Object.keys(o).length) rawSet.call(ls, EDIT, JSON.stringify(o)); else rawRemove.call(ls, EDIT); } catch (e) {} };
+  const SKIP_KEY = /^toeicDaily(Mode|Th)V1$/, SKIP_S = /^(dark|last|lastV|sig|d8mig|dySort|gen|ext(Got|Ask|Max)|reporter|spk[A-Z]\w*|pr[A-Z]\w*)$/;
+  function strip(v) { // 去掉空的內容、固定欄位順序，只比對有意義的差別
+    if (Array.isArray(v)) { const a = v.map(strip); return a.some(x => x !== undefined) ? a.map(x => x === undefined ? 0 : x) : undefined; }
+    if (v && typeof v === 'object') { const o = {}; let n = 0; Object.keys(v).sort().forEach(k => { const x = strip(v[k]); if (x !== undefined) { o[k] = x; n++; } }); return n ? o : undefined; }
+    return v || undefined;
+  }
+  function gist(k, raw) {
+    let v = parse(raw); if (v === undefined) return raw || '';
+    if (k === 'toeicCoachV2' && isObj(v)) v = Object.fromEntries(Object.entries(v).filter(e => !SKIP_S.test(e[0])));
+    if (k === 'toeicDailyPickV1' && isObj(v)) v = v.done;
+    return JSON.stringify(strip(v)) || '';
+  }
+  function noteEdit(k, prev, v) {
+    if (!held || quiet || SKIP_KEY.test(k)) return;
+    try { if (gist(k, prev) === gist(k, v)) return; } catch (e) {}
+    const o = edits(); o[k] = 1; editSave(o);
+  }
+  const before = k => k in seen ? seen[k] : k in mem ? mem[k] : rawGet.call(ls, k);
+  function onPause() { clearTimeout(timer); if (stopped()) { if (user && !busy) setStatus(stopSt()); } else if (user) sync(); }
+
+  /* 還沒同步時改了資料：先記下「修改前、和雲端一致的那一份」，更新時才能把兩邊的修改合在一起（merge3），不用二選一 */
+  const HB = 'syncHoldBaseV1';                     // { 鍵: { ts, v } }；不以 toeic 開頭，不會被同步
+  const hbLoad = () => { try { return JSON.parse(rawGet.call(ls, HB) || '{}') || {}; } catch (e) { return {}; } };
+  const hbSave = o => { try { if (Object.keys(o).length) rawSet.call(ls, HB, JSON.stringify(o)); else rawRemove.call(ls, HB); } catch (e) {} };
+  function holdBase(k) {
+    if (!stopped()) return; loadMeta(); if (meta.dirty[k] || meta.base[k] === undefined) return;
+    const v = rawGet.call(ls, k); if (v === null) return;
+    const o = hbLoad(); o[k] = { ts: meta.base[k], v }; hbSave(o);
+  }
+  function write(k, v) { // 空間不足時，先丟掉上面那份，確保使用者的修改存得進去
+    try { rawSet.call(ls, k, v); } catch (e) { if (rawGet.call(ls, HB) === null) throw e; rawRemove.call(ls, HB); rawSet.call(ls, k, v); }
+  }
+
+  let holdBar = null, user = null, db = null, timer = null, busy = false, again = false, status = 'out';
 
   /* ---- 攔截 localStorage 寫入，標記為「待上傳」 ---- */
   function markDirty(k) { loadMeta(); meta.dirty[k] = 1; meta.mod[k] = Date.now(); saveMeta(); schedule(); }
   Storage.prototype.setItem = function (k, v) {
     if (this !== ls || !isSync(k)) { rawSet.call(this, k, v); return; }
-    v = String(v); rawSet.call(ls, k, guard(k, v)); mem[k] = v; markDirty(k);
+    v = String(v); holdBase(k); const old = before(k); write(k, guard(k, v)); noteEdit(k, old, v); mem[k] = v; if (k in seen) seen[k] = v; markDirty(k);
   };
-  Storage.prototype.removeItem = function (k) { rawRemove.call(this, k); if (this === ls && isSync(k)) { mem[k] = null; markDirty(k); } };
+  Storage.prototype.removeItem = function (k) { if (this === ls && isSync(k)) { holdBase(k); noteEdit(k, before(k), null); delete seen[k]; } rawRemove.call(this, k); if (this === ls && isSync(k)) { mem[k] = null; markDirty(k); } };
   /* 給便利貼（iframe）用：直接寫入，不更新這個分頁的 mem（這個分頁記憶體裡還是舊的，下次存檔會自動合併） */
-  window.csPut = (k, v) => { if (v === null) rawRemove.call(ls, k); else rawSet.call(ls, k, v); if (isSync(k)) markDirty(k); };
+  window.csPut = (k, v) => { if (isSync(k)) { holdBase(k); noteEdit(k, rawGet.call(ls, k), v); } if (v === null) rawRemove.call(ls, k); else write(k, v); if (isSync(k)) markDirty(k); };
 
-  function schedule() { if (!user) return; if (paused()) { setStatus('pause'); return; } clearTimeout(timer); timer = setTimeout(() => sync(), 1500); }
+  function schedule() { if (!user) return; if (stopped()) { setStatus(stopSt()); return; } clearTimeout(timer); timer = setTimeout(() => sync(), 1500); }
   const pending = () => Object.keys(meta.dirty).length;
   window.addEventListener('pagehide', () => { if (user && pending()) sync(); });
   window.addEventListener('online', () => { if (!db) boot(); else if (user) sync(); });
 
   /* ---- 紀錄被別的分頁或雲端更新 → 重新載入畫面；正在打字、錄音、作答時改成提示，不打斷 ---- */
-  let stale = false, bar = null; const mics = new Set();
+  let stale = false, behind = false, bar = null; const mics = new Set();
   try { // 記住使用中的麥克風
     const md = navigator.mediaDevices, gum = md.getUserMedia.bind(md);
     md.getUserMedia = c => gum(c).then(st => { mics.add(st); return st; });
@@ -120,7 +170,7 @@
     document.body.appendChild(bar);
   }
   const checkStale = () => { if (stale && !document.hidden) { stale = false; refreshPage(); } };
-  window.addEventListener('storage', e => { if (e.storageArea === ls && isSync(e.key) && e.key in mem && rawGet.call(ls, e.key) !== mem[e.key]) stale = true; });
+  window.addEventListener('storage', e => { if (e.storageArea === ls && isSync(e.key) && e.key in mem && rawGet.call(ls, e.key) !== mem[e.key]) { if (held) behind = true; else stale = true; } }); // 只接收的視窗：別的分頁同步了也不自動換資料，等按「更新」才重新載入
   document.addEventListener('visibilitychange', checkStale);
   window.addEventListener('focus', checkStale);
 
@@ -142,7 +192,7 @@
   async function sync() {
     if (!user || !db) return;
     if (busy) { again = true; return; }
-    if (paused()) { setStatus('pause'); return; }
+    if (stopped() && !mode) { setStatus(stopSt()); return; }
     clearTimeout(timer); busy = true; again = false; setStatus('sync');
     try {
       if (navigator.locks) await navigator.locks.request('toeicCloudSync', syncOnce); else await syncOnce();
@@ -150,20 +200,22 @@
       console.error('[sync]', e); loadMeta();
       if (!navigator.onLine || (e && e.code === 'unavailable')) { setStatus('off'); timer = setTimeout(() => sync(), 30000); }
       else setStatus('err', e && e.message);
-    } finally { busy = false; if (paused()) setStatus('pause'); else if (again) schedule(); }
+    } finally { busy = false; if (again && mode === 'push' && status === 'ok') next = next || 'push'; const was = mode; mode = ''; if (stopped()) { if (status === 'ok' && !held && was) { setStatus('done'); setTimeout(() => { if (status === 'done') setStatus(stopSt()); }, 3000); } else if (status === 'sync' || status === 'ok') setStatus(stopSt()); } else if (again) schedule(); if (next) { const m = next; next = ''; setTimeout(() => run(m), 1000); } }
   }
   async function syncOnce() {
+    const t0 = performance.now();
     const col = db.collection('users').doc(user.uid).collection('data');
     const snap = await col.get({ source: 'server' });
     const cloud = {}; snap.forEach(d => { cloud[d.id] = d.data(); });
+    if (held) { try { sessionStorage.setItem('syncPullMs', Math.round(performance.now() - t0)); } catch (e) {} } // 抓雲端花多久：滑鼠移到「更新」上看得到
     loadMeta();
     const keys = new Set(Object.keys(cloud));
     for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (isSync(k)) keys.add(k); }
     Object.keys(meta.dirty).forEach(k => keys.add(k));
 
-    const push = [], asks = []; let pulled = false;
+    const push = [], asks = [], hb = hbLoad(); let pulled = false;
     const pull = (k, v, ts) => { rawSet.call(ls, k, v); meta.base[k] = ts; delete meta.dirty[k]; pulled = true; };
-    const keep = (k, ts) => { meta.base[k] = ts; meta.dirty[k] = 1; push.push(k); };   // 用本機版本：先記成待上傳
+    const keep = (k, ts) => { meta.base[k] = ts; meta.dirty[k] = 1; if (stopped()) hb[k] = { ts, v: cloud[k].value }; push.push(k); };   // 用本機版本：先記成待上傳
     keys.forEach(key => {
       const c = cloud[key], cv = c && c.value != null ? c.value : null, base = meta.base[key];
       const local = rawGet.call(ls, key), dirty = !!meta.dirty[key];
@@ -173,12 +225,15 @@
       if (c.ts === base) { push.push(key); return; }                    // 雲端沒變，本機有改
       if (!dirty && base !== undefined && c.ts > base) { pull(key, cv, c.ts); return; } // 雲端有改，本機沒改（雲端比 base 舊＝舊版程式上傳失敗留下的，往下當衝突處理）
       // 兩邊都有不同內容 → 衝突
-      const merged = mergeById(local, cv);
-      if (merged) { rawSet.call(ls, key, merged); pulled = true; keep(key, c.ts); }
+      const h = hb[key], hv = h && h.ts === base && c.ts > base ? [h.v, cv, local].map(parse) : null; // 修改前的那一份還在 → 三方合併；合併前兩邊都先存進自動備份
+      const m3 = hv && (hv.every(isObj) || hv.every(objList)) ? JSON.stringify(merge3(hv[0], hv[1], hv[2])) : null;
+      if (m3) autoSave([{ why: '更新合併前：雲端那一份', data: { [key]: cv } }, { why: '更新合併前：這台裝置', data: { [key]: local } }]).catch(() => {});
+      const merged = m3 || mergeById(local, cv);
+      if (merged) { write(key, merged); pulled = true; keep(key, c.ts); }
       else if (picks[key] && picks[key].ts === c.ts) { const p = picks[key].pick; delete picks[key]; if (p === 'cloud') pull(key, cv, c.ts); else keep(key, c.ts); } // 使用者已選好（選之前兩邊都先備份過）
       else asks.push({ key, ts: c.ts, cloud: cv, local, mod: meta.mod[key], first: base === undefined }); // 還沒選：兩邊都先不動
     });
-    saveMeta();
+    saveMeta(); if (stopped()) hbSave(hb); if (mode === 'pull') push.length = 0; // 只接收：合併結果留在這台，不上傳
     let latest = 0; keys.forEach(k => { const c = cloud[k]; if (c && c.ts > latest) latest = c.ts; });
 
     const errs = [];
@@ -196,12 +251,14 @@
         saveMeta(); latest = Math.max(latest, ts);
       } catch (e) { errs.push(e); }
     }));
-    if (pulled) setTimeout(() => {                                      // 讓頁面用新資料重新載入（8 秒內最多一次）
+    if (pulled || (mode && behind)) setTimeout(() => {                                      // 讓頁面用新資料重新載入（8 秒內最多一次；自己按更新／回傳的不用等）
       try { sessionStorage.setItem('syncReload', Date.now()); } catch (e) {}
       if (document.hidden) stale = true; else refreshPage();
-    }, Math.max(0, 8000 - (Date.now() - Number(sessionStorage.getItem('syncReload') || 0))));
+    }, mode ? 0 : Math.max(0, 8000 - (Date.now() - Number(sessionStorage.getItem('syncReload') || 0))));
     if (errs.length) throw errs[0];
-    loadMeta(); meta.last = Date.now(); meta.cloudLast = latest || meta.cloudLast;
+    loadMeta(); { const o = hbLoad(); Object.keys(o).forEach(k => { if (!meta.dirty[k]) delete o[k]; }); hbSave(o); const E = edits(), n = Object.keys(E).length; Object.keys(E).forEach(k => { if (!meta.dirty[k]) delete E[k]; }); if (Object.keys(E).length !== n) editSave(E); } // 已上傳的就不用再留
+    if (held) { try { sessionStorage.setItem(PULL_AT, Date.now() + (mode === 'push' ? '|1' : '')); } catch (e) {} } if (mode !== 'pull') meta.last = Date.now();
+    meta.cloudLast = latest || meta.cloudLast;
     saveMeta();
     ASK = asks; if (asks.length) { setStatus('ask'); if (asks.some(a => later[a.key] !== a.ts)) askOpen(); } else setStatus('ok');
   }
@@ -255,7 +312,7 @@
       C.disabled = M.disabled = L.disabled = true; msg.textContent = '備份中…';
       try { const cd = {}; list.forEach(a => { cd[a.key] = a.cloud; }); await autoSave([{ why: '選擇前：雲端那一份', data: cd }, { why: '選擇前：這台裝置', data: snapshot() }]); }
       catch (e) { C.disabled = M.disabled = L.disabled = false; msg.textContent = '自動備份失敗，所以還沒有更動任何紀錄。可以先按「稍後再選」，再用「下載備份」存一份。'; return; }
-      list.forEach(a => { picks[a.key] = { ts: a.ts, pick }; }); closeDlg(); sync();
+      list.forEach(a => { picks[a.key] = { ts: a.ts, pick }; }); closeDlg(); if (stopped()) run(held ? lastMode : 'push'); else sync();
     };
     C.onclick = () => go('cloud'); M.onclick = () => go('local'); L.onclick = () => { list.forEach(a => { later[a.key] = a.ts; }); closeDlg(); };
     modal('兩邊的學習紀錄不一樣', box);
@@ -273,7 +330,7 @@
     const old = {}, ks = Object.keys(d).filter(k => rawGet.call(ls, k) !== d[k]);
     try { ks.forEach(k => { old[k] = rawGet.call(ls, k); rawSet.call(ls, k, d[k]); }); }
     catch (e) { Object.keys(old).forEach(k => { try { if (old[k] === null) rawRemove.call(ls, k); else rawSet.call(ls, k, old[k]); } catch (e2) {} }); throw new Error('瀏覽器空間不足，沒有還原，原本的紀錄沒有變。'); }
-    loadMeta(); ks.forEach(k => { meta.dirty[k] = 1; meta.mod[k] = Date.now(); }); saveMeta(); return ks.length;
+    const hb = hbLoad(); loadMeta(); ks.forEach(k => { meta.dirty[k] = 1; meta.mod[k] = Date.now(); delete hb[k]; }); saveMeta(); hbSave(hb); return ks.length;
   }
   async function restoreOpen() {
     const box = el('div'), msg = el('p', '', 'margin:10px 0 0;color:#be123c;font-size:13px');
@@ -281,7 +338,7 @@
       const b = el('div'), now = snapshot(), err = el('p', '', 'margin:10px 0 0;color:#be123c;font-size:13px');
       b.append(el('p', '要還原的備份：' + label, 'margin:0 0 10px'));
       ['toeicCoachV2', 'toeicQuizV1'].filter(k => k in d).forEach(k => { const c = el('div', null, 'margin-bottom:8px;padding:10px;border-radius:8px;background:#f1f5f9'); c.append(el('b', nameOf(k)), el('p', '備份：' + sumOf(k, d[k]), DIM), el('p', '現在：' + (now[k] == null ? '沒有紀錄' : sumOf(k, now[k])), DIM)); b.append(c); });
-      b.append(el('p', '還原後，這台裝置的紀錄會換成備份的內容' + (user && !paused() ? '，並上傳到雲端' : '') + '。現在的紀錄會先自動備份。', 'margin:0'));
+      b.append(el('p', '還原後，這台裝置的紀錄會換成備份的內容' + (user && !stopped() ? '，並上傳到雲端' : '') + '。現在的紀錄會先自動備份。', 'margin:0'));
       const Y = bigBtn('還原這份備份', '完成後會重新載入網頁', true), N = bigBtn('取消', '不更動任何紀錄', false); b.append(Y, N, err);
       N.onclick = closeDlg;
       Y.onclick = async () => {
@@ -324,48 +381,81 @@
     const slot = [...document.querySelectorAll('.cs-slot')].find(s => s.dataset.bp === bp);
     if (slot) { if (btn.parentNode !== slot) slot.appendChild(btn); btn.style.cssText = SLOT_CSS; }
     else { if (btn.parentNode !== document.body) document.body.appendChild(btn); btn.style.cssText = FLOAT_CSS; }
+    paint(); if (sendBtn) { btn.after(sendBtn); sendBtn.style.cssText = slot ? SLOT_CSS + ';background:#b45309;margin-left:6px' : FLOAT_CSS + ';background:#b45309;bottom:56px'; }
   }
   window.csPlace = place;
   function placePanel() { // 面板跟著按鈕：按鈕在側欄時，面板開在按鈕下方；浮動時維持在按鈕上方
     if (btn.parentNode === document.body) { panel.style.top = 'auto'; panel.style.bottom = '56px'; panel.style.right = '12px'; return; }
     const r = btn.getBoundingClientRect();
-    panel.style.bottom = 'auto'; panel.style.top = (r.bottom + 6) + 'px'; panel.style.right = Math.max(8, innerWidth - r.right) + 'px';
+    panel.style.bottom = 'auto'; panel.style.top = (r.bottom + 6) + 'px'; const W = document.documentElement.clientWidth; panel.style.right = Math.max(8, Math.min(W - r.right, W - 8 - Math.min(300, W - 16))) + 'px'; // 靠左的側欄：往右移，不超出畫面
   }
   function setStatus(s, msg) {
-    status = s; if (!btn) return;
-    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 已同步', err: '☁ ⚠ 同步失敗', ask: '☁ ⚠ 要選紀錄', off: '☁ 離線' + (pending() ? '，待上傳' : ''), pause: '☁ ⏸ 已暫停' + (pending() ? '（待上傳 ' + pending() + '）' : ''), nocfg: '☁ 尚未設定' }[s];
-    btn.title = msg || (user ? user.email + '\n上次同步：' + fmtT(meta.last) : '');
+    status = s; if (held && window.uxBar) uxBar[s === 'sync' ? 'on' : 'off']('sync'); if (!btn) return;
+    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 隨時同步', done: '☁ ✔ 同步完成', err: '☁ ⚠ 同步失敗', ask: '☁ ⚠ 要選紀錄', off: '☁ 離線' + (pending() ? '，待上傳' : ''), hold: '🔄 更新' + pullAt(), pause: '☁ ⏸ 暫停同步' + (pending() ? '（' + pending() + ' 類未上傳）' : ''), nocfg: '☁ 尚未設定' }[s];
+    paint(); if (s === 'hold') holdOpen();
+    sendUI();
+    btn.title = msg || (s === 'hold' ? '按一下抓雲端最新紀錄。這個視窗只接收、不上傳。\n' + costTxt() + (pending() ? '這台有 ' + pending() + ' 類資料還沒上傳，' + (paused() ? '網頁目前是暫停同步，要按「立即同步與更新」或改回隨時同步才會上傳。\n' : '打開首頁或 Daily 時會自動上傳。\n') : '') : '') + (user ? user.email + '\n上次同步：' + fmtT(meta.last) : '');
     if (panel) {
-      panel.querySelector('#cs-pause').textContent = paused() ? '▶ 恢復同步' : '⏸ 暫停同步';
-      panel.querySelector('#cs-now').style.display = paused() ? 'none' : '';
+      const P = paused(), n = pending();
+      [['#cs-auto', !P, '隨時同步'], ['#cs-pause', P, '暫停同步']].forEach(([q, on, t]) => { const b = panel.querySelector(q); b.textContent = (on ? '✔ ' : '') + t; b.setAttribute('aria-pressed', on); b.style.background = on ? '#4f46e5' : '#fff'; b.style.color = on ? '#fff' : '#1e293b'; });
+      panel.querySelector('#cs-mode').textContent = (P ? '不會自動同步，重開網頁也一樣。修改先存在這台，要同步時按「立即同步與更新」。只影響這台裝置的這個瀏覽器。' : '改了就自動上傳，打開網頁時自動抓最新。') + (n ? '\n還有 ' + n + ' 類紀錄沒上傳。' : '\n這台的修改都上傳了。');
       panel.querySelector('#cs-who').textContent = user ? user.email : '';
       panel.querySelector('#cs-time').innerHTML = user ? '上次同步：' + fmtT(meta.last) + '<br>雲端最後存檔：' + fmtT(meta.cloudLast) : '';
     }
   }
+  const paint = () => { const p = !held && !!user && paused() && status !== 'sync' && status !== 'done'; btn.style.setProperty('background', p ? '#b45309' : '#4f46e5', p ? 'important' : ''); btn.style.setProperty('color', '#fff', p ? 'important' : ''); }; // 暫停中＝橘色，一眼看得出來
+  function costTxt() { let c = 0; try { c = +sessionStorage.getItem('syncPullMs'); } catch (e) {} const s = n => (n / 1000).toFixed(1) + ' 秒', p = window.csLoadMs; return (c ? '上次抓雲端：' + s(c) + '\n' : '') + (p ? '這次打開網頁：' + s(p) + '\n' : ''); }
+  function pullAt() { let t = 0, p = ''; try { [t, p] = (sessionStorage.getItem(PULL_AT) || '').split('|'); t = +t; } catch (e) {} return t ? '（' + new Date(t).toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' }) + (p ? ' 已回傳）' : ' 已更新）') : ''; }
+  function holdOpen() { // 提示：目前看到的是這台電腦上次的資料
+    let v = ''; try { v = sessionStorage.getItem(HOLD); } catch (e) {}
+    if (holdBar || sendBar || v === '2' || pullAt()) return;
+    holdBar = el('div', null, 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99998;display:flex;align-items:center;gap:8px;width:max-content;max-width:94vw;padding:10px 14px;border-radius:12px;background:#1e293b;color:#fff;font:14px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.4)');
+    const U = el('button', '🔄 更新', 'flex-shrink:0;padding:6px 10px;border:0;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer'), X = el('button', '先不要', 'flex-shrink:0;padding:6px 10px;border:1px solid #64748b;border-radius:8px;background:transparent;color:#fff;cursor:pointer');
+    U.type = X.type = 'button'; U.onclick = update;
+    X.onclick = () => { try { sessionStorage.setItem(HOLD, '2'); } catch (e) {} holdBar.remove(); holdBar = null; };
+    holdBar.append(el('span', '還沒更新，目前是這台電腦上次的資料。'), U, X); document.body.append(holdBar);
+  }
+  function sendUI() { // 改到個人紀錄才出現的「⬆ 回傳」：按鈕跟在「更新」旁邊，第一次另外跳出提示
+    const on = held && !!user && status !== 'sync' && Object.keys(edits()).length > 0;
+    if (!on) { if (sendBtn) sendBtn.remove(); if (sendBar) sendBar.remove(); sendBtn = sendBar = null; return; }
+    if (!sendBtn) { sendBtn = el('button', '⬆ 回傳'); sendBtn.type = 'button'; sendBtn.title = '把你在這個視窗改的個人紀錄傳到雲端（也會一起抓最新的）'; sendBtn.onclick = send; place(); }
+    if (sendBar || sendHide) return;
+    if (holdBar) { holdBar.remove(); holdBar = null; }
+    sendBar = el('div', null, 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99998;display:flex;align-items:center;gap:8px;width:max-content;max-width:94vw;padding:10px 14px;border-radius:12px;background:#1e293b;color:#fff;font:14px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.4)');
+    const Y = el('button', '⬆ 回傳', 'flex-shrink:0;padding:6px 10px;border:0;border-radius:8px;background:#b45309;color:#fff;cursor:pointer'), X = el('button', '稍後', 'flex-shrink:0;padding:6px 10px;border:1px solid #64748b;border-radius:8px;background:transparent;color:#fff;cursor:pointer');
+    Y.type = X.type = 'button'; Y.onclick = send; X.onclick = () => { sendHide = true; sendBar.remove(); sendBar = null; };
+    sendBar.append(el('span', '你改了個人紀錄，還沒回傳。'), Y, X); document.body.append(sendBar);
+  }
+  function send() { sendHide = false; run('push'); }
   function buildUI() {
     btn = document.createElement('button'); btn.type = 'button';
     btn.style.cssText = FLOAT_CSS;
     panel = document.createElement('div');
-    panel.style.cssText = 'position:fixed;right:12px;bottom:56px;z-index:99999;display:none;max-width:min(320px,calc(100vw - 24px));line-height:2.6;padding:12px;border-radius:12px;background:#fff;color:#1e293b;font:13px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.35)';
+    panel.style.cssText = 'position:fixed;right:12px;bottom:56px;z-index:99999;display:none;box-sizing:border-box;width:min(300px,calc(100vw - 16px));line-height:2.6;padding:12px;border-radius:12px;background:#fff;color:#1e293b;font:13px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.35)';
     panel.innerHTML = '<div id="cs-who" style="margin-bottom:4px;word-break:break-all"></div>' +
       '<div id="cs-time" style="margin-bottom:8px;font-size:12px;color:#64748b;line-height:1.5"></div>' +
-      '<button type="button" id="cs-now" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">立即同步</button>' +
-      '<button type="button" id="cs-pause" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button>' +
+      '<div style="display:flex;gap:6px"><button type="button" id="cs-auto" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button><button type="button" id="cs-pause" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button></div>' +
+      '<div id="cs-mode" style="margin:8px 0;font-size:12px;color:#64748b;line-height:1.5;white-space:pre-line"></div>' +
+      '<button type="button" id="cs-now" style="display:block;width:100%;margin-bottom:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">🔄 立即同步與更新</button>' +
       '<button type="button" id="cs-bak" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">下載備份</button>' +
       '<button type="button" id="cs-res" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">還原備份</button>' +
       '<button type="button" id="cs-out" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#be123c">登出</button>';
     document.body.append(panel, btn);
     place();
     if (window.matchMedia) { const mq = matchMedia('(min-width:768px)'); (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place)); }
+    btn.onmouseenter = () => { if (status === 'hold') setStatus('hold'); }; // 更新說明文字裡的時間
     btn.onclick = () => {
       if (status === 'nocfg') { alert('請先在 cloud-sync.js 填入 Firebase 設定。'); return; }
       if (!db) { boot(); return; }
       if (!user) { signIn(); return; }
       if (status === 'ask' && ASK.length) { askOpen(); return; }
+      if (held) { update(); return; }
+      if (panel.style.display === 'none') { loadMeta(); setStatus(status); }
       placePanel(); panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
     };
-    panel.querySelector('#cs-now').onclick = () => { panel.style.display = 'none'; sync(); };
-    panel.querySelector('#cs-pause').onclick = () => { panel.style.display = 'none'; setPaused(!paused()); };
+    panel.querySelector('#cs-now').onclick = () => { panel.style.display = 'none'; if (paused()) run('push'); else sync(); };
+    panel.querySelector('#cs-auto').onclick = () => { panel.style.display = 'none'; if (paused()) setPaused(false); };
+    panel.querySelector('#cs-pause').onclick = () => { panel.style.display = 'none'; if (!paused()) setPaused(true); };
     panel.querySelector('#cs-bak').onclick = () => { panel.style.display = 'none'; backup(); };
     panel.querySelector('#cs-res').onclick = () => { panel.style.display = 'none'; restoreOpen(); };
     panel.querySelector('#cs-out').onclick = () => { panel.style.display = 'none'; firebase.auth().signOut(); };
@@ -382,10 +472,15 @@
 
   /* ---- 載入 Firebase SDK ---- */
   const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-  window.addEventListener('storage', e => { if (e.key === PAUSE) onPause(); });   // 別的分頁切換了暫停
-  (function () { // ?sync=pause／on → 套用後把參數拿掉（保留 #wmaint 等）
-    const u = new URL(location.href), v = u.searchParams.get('sync'); if (v !== 'pause' && v !== 'on') return;
-    try { if (v === 'pause') rawSet.call(ls, PAUSE, '1'); else rawRemove.call(ls, PAUSE); } catch (e) {}
+  window.addEventListener('storage', e => { if (e.key === PAUSE) onPause(); if (e.key === META && status === 'pause') { loadMeta(); setStatus('pause'); } if (e.key === PULL_ALL && held) update(); if (e.key === EDIT) sendUI(); });   // 別的分頁切換了暫停／按了更新
+  (function () { // ?sync=hold／pull／pause／on → 套用後把參數拿掉（保留 #wmaint 等）
+    const u = new URL(location.href), v = u.searchParams.get('sync'); if (v !== 'hold' && v !== 'pull' && v !== 'pause' && v !== 'on') return;
+    try {
+      held = v === 'hold' || v === 'pull';
+      if (held) { sessionStorage.setItem(HOLD, '1'); sessionStorage.removeItem(PULL_AT); if (v === 'pull') { wantPull = true; rawSet.call(ls, PULL_ALL, String(Date.now())); } } else sessionStorage.removeItem(HOLD);
+      if (v === 'pause') rawSet.call(ls, PAUSE, '1');
+      if (v === 'on') rawRemove.call(ls, PAUSE);
+    } catch (e) {}
     u.searchParams.delete('sync'); history.replaceState(history.state, '', u.href);
   })();
   let booting = false;
@@ -397,7 +492,7 @@
       if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
       firebase.auth().getRedirectResult().catch(() => {});
-      firebase.auth().onAuthStateChanged(u => { user = u; if (u) sync(); else setStatus('out'); });
+      firebase.auth().onAuthStateChanged(u => { user = u; if (u) { if (held && wantPull) update(); else sync(); } else setStatus('out'); });
     } catch (e) { console.error(e); setStatus(navigator.onLine ? 'err' : 'off', '無法載入 Firebase，點一下再試'); }
     finally { booting = false; }
   }

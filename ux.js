@@ -48,9 +48,28 @@ document.addEventListener('click', e => { // 題庫還沒好就點了：記住�
   dnToast(m ? '題庫載入好就會打開這一篇' : '題庫還在載入，請稍等');
 }, true);
 function uxReady() { // boot 畫完第一個畫面後呼叫
-  UX.ready = true; uxPlayTrim();
+  UX.ready = true; window.csLoadMs = Math.round(performance.now()); uxPlayTrim();
   if (UX.pend && find(UX.pend[0], UX.pend[1])) openFromMatrix(UX.pend[0], UX.pend[1]);
   UX.pend = null;
+}
+
+/* ===== 1b. 畫面最上面的載入條：點維護工具、下載考題、按「更新／回傳」時顯示，真的做完才收掉（不另外等待） =====
+   同時有好幾件事在跑時，全部做完才收。用法：uxBar.on('名稱') … uxBar.off('名稱') */
+window.uxBar = (() => {
+  const run = new Set(); let el = null, t = 0;
+  return {
+    on(k) { run.add(k); clearTimeout(t); if (!el) { el = document.createElement('div'); el.id = 'ux-bar'; el.setAttribute('role', 'progressbar'); el.setAttribute('aria-label', '載入中'); el.innerHTML = '<i></i>'; document.body.appendChild(el); } el.className = 'on'; },
+    off(k) { if (!run.delete(k) || run.size || !el) return; el.className = 'end'; t = setTimeout(() => { el.className = ''; }, 350); }
+  };
+})();
+function uxPaint(fn) { // 先讓載入條畫出來再做事；分頁在背景時不會畫，用計時器補
+  let done = false; const go = () => { if (done) return; done = true; fn(); };
+  requestAnimationFrame(() => setTimeout(go)); setTimeout(go, 120);
+}
+let UX_MT = false;
+function mtRun(fn) { // 點維護工具
+  if (UX_MT) return; UX_MT = true; uxBar.on('tool');
+  uxPaint(() => { UX_MT = false; try { fn(); } finally { uxBar.off('tool'); } });
 }
 
 /* ===== 2. 考題（quiz_items.json）延後載入：離開總表、進到文章／詳解／維護時才下載 ===== */
@@ -58,8 +77,10 @@ let QZ_READY = false, QZ_P = null;
 function qzEnsure() {
   if (QZ_P) return QZ_P;
   const first = !QZ_READY;
+  if (inMaint()) uxBar.on('quiz');
   return QZ_P = (async () => {
     try { await qzLoadItems(); } catch (e) {}
+    uxBar.off('quiz');
     QZ_READY = true; if (!QZ_ITEMS.length) QZ_P = null; // 沒讀到（例如斷網）：下次需要時再試
     if (first || QZ_ITEMS.length) uxQuizReady();
   })();

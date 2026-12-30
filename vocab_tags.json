@@ -8417,6 +8417,22 @@
       "review": false
     },
     {
+      "word": "call the roll",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "PI",
+        "EC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "多指會議開始或表決前唱名確認出席",
+      "review": false
+    },
+    {
       "word": "call volume",
       "topic": "BO",
       "ctx": [
@@ -45835,6 +45851,22 @@
       "review": false
     },
     {
+      "word": "quote",
+      "topic": "BO",
+      "ctx": [
+        "biz",
+        "email",
+        "exam"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "多益情境以向廠商詢價、採購報價最典型",
+      "review": false
+    },
+    {
       "word": "race",
       "topic": "AE",
       "ctx": [
@@ -62466,6 +62498,22 @@
       "reg": "neutral",
       "cefr": null,
       "why": "樂器，屬音樂表演",
+      "review": false
+    },
+    {
+      "word": "virtual",
+      "topic": "TC",
+      "ctx": [
+        "work",
+        "biz",
+        "exam"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "主要指透過電腦與網路進行，屬資訊科技用語",
       "review": false
     },
     {

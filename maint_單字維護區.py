@@ -8,8 +8,9 @@
        「這個瀏覽器＋這個網址」裡，換瀏覽器、換埠號或用 localhost 都會看不到，所以不會自動改用別的埠號。
   ② 貼上並存檔：把 AI 回覆整段複製後按一下 → 找出裡面的 JSON（可以不只一份）→ 檢查 → 用正確檔名存到專案資料夾。
   ③ 收進下載的檔案：把「下載」資料夾裡 AI 給的檔案（w1d3_extra.json、…_quiz.json、vt…_tags.json、w0d1_levels_….json…）移到專案資料夾。
-  ⏸ 暫停／恢復雲端同步：大量修改或測試時先暫停，網頁上的「☁」按鈕會顯示「已暫停」。修改照常存在這台電腦，恢復後一次上傳。
-     只影響這台電腦的 Edge；換到另一台電腦前，記得先恢復同步。
+  🔄 更新：本程式開啟的視窗平常只接收、不上傳，也不會自動同步。打開時是這台電腦上次的資料，按「更新」（這裡或網頁上的按鈕都可以）才抓雲端最新紀錄。
+     在維護區做的修改（刪入庫單字、處理回報…）存在這台電腦，更新時和雲端合併、不會被蓋掉；改了才會出現「⬆ 回傳」，按了就上傳；
+     沒按的話，用同一個 Edge 打開首頁或 Daily 時也會上傳。
   ④ 開啟合併工具：開 json_merge，由你確認後才合併。本程式不會改 daily.json 或任何主檔。
 
 只用 Python 內建功能。檔案種類與檔名規則直接借用 json_merge，不在這裡另外維護一份。
@@ -107,6 +108,8 @@ class Server(ThreadingHTTPServer):
 
 def probe(port):
     """'ours'＝這個埠已經是本專案的網站；'other'＝被別的程式佔用；None＝沒有人用。"""
+    if not _connectable(port):      # 先快速確認：Windows 連沒人用的埠要等 2 秒才會說「拒絕」，本機有人用的話一定馬上連得到
+        return None
     c = http.client.HTTPConnection(HOST, port, timeout=3)
     try:
         c.request('GET', '/' + PAGE)
@@ -114,7 +117,7 @@ def probe(port):
     except ConnectionRefusedError:
         return None
     except OSError:
-        return None if not _connectable(port) else 'other'
+        return 'other'
     except http.client.HTTPException:
         return 'other'
     finally:
@@ -125,7 +128,7 @@ def probe(port):
 def _connectable(port):
     import socket
     try:
-        socket.create_connection((HOST, port), timeout=1).close()
+        socket.create_connection((HOST, port), timeout=0.3).close()
         return True
     except OSError:
         return False
@@ -374,7 +377,6 @@ def run_gui():
     import tkinter as tk
     from tkinter import messagebox, ttk
     port = live_port()
-    url = 'http://%s:%d/%s#wmaint' % (HOST, port, PAGE)
     sync_url = 'http://%s:%d/%s?sync=%%s#wmaint' % (HOST, port, PAGE)
     st = {'srv': None, 'ok': False}
 
@@ -399,8 +401,7 @@ def run_gui():
                     command=lambda: root.attributes('-topmost', top.get())).pack(side='left', padx=(10, 0))
     row2 = ttk.Frame(box)
     row2.pack(fill='x', pady=3)
-    ttk.Button(row2, text='⏸ 暫停雲端同步', command=lambda: sync('pause')).pack(side='left', fill='x', expand=True, padx=(0, 4))
-    ttk.Button(row2, text='▶ 恢復雲端同步', command=lambda: sync('on')).pack(side='left', fill='x', expand=True)
+    ttk.Button(row2, text='🔄 更新（載入最新同步資料）', command=lambda: sync('pull')).pack(side='left', fill='x', expand=True)
     ttk.Label(box, text='等待合併的檔案', font=bold).pack(anchor='w', pady=(12, 4))
     tree = ttk.Treeview(box, columns=('k', 'f'), show='headings', height=5, selectmode='browse')
     tree.heading('k', text='種類')
@@ -450,11 +451,13 @@ def run_gui():
         refresh()
         if st['ok']:
             go(target)
+            if target is None:
+                say('已開啟，還沒更新。要載入最新資料請按「🔄 更新」。')
 
     def sync(v):
         go(sync_url % v)
         if st['ok']:
-            say('已要求暫停同步：維護區的 ☁ 按鈕會顯示「已暫停」。換電腦前記得恢復。' if v == 'pause' else '已要求恢復同步：待上傳的修改會一次上傳。')
+            say('更新中：在新開的視窗載入最新資料。舊的視窗可以關掉。')
 
     def go(target=None):
         if not st['ok']:
@@ -463,7 +466,7 @@ def run_gui():
         if st['srv'] is None and probe(port) != 'ours':      # 剛才用的 Go Live 已經關掉 → 自己接手
             boot(target)
             return
-        if not guard(lambda: open_page(target or url)):
+        if not guard(lambda: open_page(target or sync_url % 'hold')):
             say('找不到 Edge，已用預設瀏覽器開啟；若不是你平常用的瀏覽器，會看不到入庫資料。')
 
     def report(p, kind):

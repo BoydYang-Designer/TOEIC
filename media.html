@@ -6,7 +6,7 @@
 <title>影音維護 · TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261229135705">
 <link rel="stylesheet" href="style.css?v=20261227u">
-<script src="cloud-sync.js?v=20261227u"></script>
+<script src="cloud-sync.js?v=20261230g"></script>
 <script src="projects.js?v=20261227m"></script>
 <style>
 .b{border-radius:.5rem;padding:.5rem .875rem;font-size:.875rem;border:1px solid #cbd5e1;cursor:pointer;background:transparent;color:inherit}
@@ -89,7 +89,7 @@ async function load(extra) {
     const s = await call('state', Object.assign({ links: mine.map(x => ({ id: x.id, aids: x.ai.aids, url: x.url, note: x.note, book: x.ai.book })) }, extra));
     if (my !== seq) return; // 有更新的查詢，這份作廢
     SV = s; ON = true;
-    s.jobs.forEach(j => { if (!j.here && !j.arts) return; const f = { st: j.st, pc: s.pc }; if (j.title) f.title = j.title; if (j.arts) { f.aids = j.arts.map(a => a.id); f.book = { id: j.book.id, name: j.book.name, code: j.book.code }; } setAi(j.id, f); });
+    csQuiet(() => s.jobs.forEach(j => { if (!j.here && !j.arts) return; const f = { st: j.st, pc: s.pc }; if (j.title) f.title = j.title; if (j.arts) { f.aids = j.arts.map(a => a.id); f.book = { id: j.book.id, name: j.book.name, code: j.book.code }; } setAi(j.id, f); }));
   } catch (e) { if (my !== seq) return; ON = false; }
   draw(); timer = setTimeout(load, ON ? (SV.now.step ? 1000 : 8000) : 4000);
 }

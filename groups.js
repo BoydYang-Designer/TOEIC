@@ -190,7 +190,7 @@ function gpCopy(id) {
 /* ---------- 維護頁：🔗 深入詳解 ---------- */
 function gpRender() {
   const L = gpList().slice().sort((a, b) => (b.t || 0) - (a.t || 0)), c = gpCounts();
-  const rows = L.map(t => {
+  const rows = (mtTodo() ? L.filter(t => !gpIsDone(t)) : L).map(t => {
     const done = gpIsDone(t), seeds = (t.seeds || []).map(s => `<span class="${dnChip}">${esc(s.w)}</span>`).join(' ');
     return `<div class="${card} p-3 md:p-4 mb-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><b class="text-lg break-words">${esc(t.start)}</b><span class="${dnChip} ${done ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}">${done ? '已完成' : '待生成'}</span><span class="text-xs text-slate-500">約 ${esc(t.score || 600)} 分・${t.ai ? '允許 AI 增加' : '只處理指定的字'}</span></div>
       <p class="text-sm mt-2 leading-8">${seeds || '<span class="text-xs text-slate-500">（沒有指定種子字，由 AI 挑選）</span>'}</p>
@@ -198,9 +198,9 @@ function gpRender() {
       <p class="text-[0.6875rem] text-slate-400 mt-1">id：<code>${esc(t.id)}</code>　→ 回傳存成 <code>${esc(t.id)}_group.json</code></p></div></div>
       <div class="flex flex-wrap gap-2 mt-3">${done ? '' : `<button onclick="gpCopy('${esc(t.id)}')" class="${btn} ${dnPri} !py-1.5 text-xs">複製提示詞</button>`}<button onclick="gpEdit('${esc(t.id)}')" class="${btn} ${dnLine} !py-1.5 text-xs">編輯</button><button onclick="gpDel('${esc(t.id)}')" class="${btn} text-rose-500 !py-1.5 text-xs">移除</button></div></div>`;
   }).join('');
-  main.innerHTML = `<header class="mb-3 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🔗 深入詳解</h2></header><p class="text-xs text-slate-500 mb-3">待生成 ${c.todo}・已完成 ${c.done}</p>
+  main.innerHTML = `<header class="mb-3 flex items-center gap-3">${dnBackBtn()}<h2 class="text-xl md:text-2xl font-bold">🔗 深入詳解</h2></header><p class="text-xs text-slate-500 mb-3">待生成 ${c.todo}・已完成 ${c.done}</p>${mtHid(c.done)}
     <p class="text-xs text-slate-500 leading-relaxed mb-4"><b>流程：</b>① 在字的詳解頁按「加入深入詳解」建立待辦 → ② 這裡按「複製提示詞」貼給 AI → ③ AI 回傳的 JSON 存成 <code>{id}_group.json</code>，放在 daily.json 同資料夾 → ④ 執行 json_merge_合併JSON.py 合併 → ⑤ 重新整理網頁，待辦就會變成「已完成」，可以按「移除」清掉。</p>
-    ${rows || `<div class="${card} p-8 text-center text-sm text-slate-500">還沒有待辦。到任何一個字的詳解頁，在「深入詳解」列按「加入深入詳解」。</div>`}`;
+    ${rows || `<div class="${card} p-8 text-center text-sm text-slate-500">${mtTodo() && c.done ? mtOk + '<br>' : ''}還沒有待辦。到任何一個字的詳解頁，在「深入詳解」列按「加入深入詳解」。</div>`}`;
 }
 
 /* ======================= ＋ 新增易混淆字（詳解頁「易混淆」標題旁的 ＋）=======================
