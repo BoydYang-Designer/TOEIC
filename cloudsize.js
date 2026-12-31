@@ -9,7 +9,7 @@
     ['pron', '發音成績', 'p'], ['sig', '題目與核心單字比對', 'p'], ['ans', '隨堂測驗作答', 'p'], ['spk', '整篇語音練習', 'p'], ['myph', '自己加的常用句', 'p'], ['saved', '生詞本收藏', 'p'], ['sents', '例句本收藏', 'p'], ['lis', '聽文章次數', 'p'], ['rpDraft', '沒送出的回報草稿', 'p'], ['extOff', '從延伸移走的字', 'p']];
   const DOCS = [
     ['toeicNewWordsV1', '新單字', 't', 'nw'], ['toeicExAddV1', '例句追加', 't', 'ex'], ['toeicSayV1', '自訂唸法', 't', 'say'], ['toeicDeepV1', '深入詳解待辦', 't'], ['toeicGroupTodoV1', '深入詳解（整組）待辦', 't'],
-    ['toeicQuizV1', '綜合測驗紀錄', 'p'], ['toeicQuizDrillV1', '測驗加強練習', 'p'], ['toeicPronWeakV1', '弱點發音', 'p'], ['toeicPracticeV1', '單字練習紀錄', 'p'], ['toeicVocabV1', '舊版單字紀錄', 'p'], ['toeicAuRedo', '重錄標記', 'p'], ['toeicLinksV1', '網址紀錄', 'p'], ['toeicRecIndex', '錄音清單', 'p'], ['toeicDailyDrafts', '草稿', 'p'], ['toeicBooksV1', '自己加的本', 'p'], ['toeicArtFlow', '文章步驟勾選', 'p'], ['toeicDailyPickV1', '今日推薦單字', 'p']];
+    ['toeicQuizV1', '綜合測驗紀錄', 'p'], ['toeicQuizDrillV1', '測驗加強練習', 'p'], ['toeicPronWeakV1', '弱點發音', 'p'], ['toeicPracticeV1', '單字練習紀錄', 'p'], ['toeicVocabV1', '舊版單字紀錄', 't', 'old'], ['toeicAuRedo', '重錄標記', 'p'], ['toeicLinksV1', '網址紀錄', 'p'], ['toeicRecIndex', '錄音清單', 'p'], ['toeicDailyDrafts', '草稿', 'p'], ['toeicBooksV1', '自己加的本', 'p'], ['toeicArtFlow', '文章步驟勾選', 'p'], ['toeicDailyPickV1', '今日推薦單字', 'p']];
   const CAP = 1048576, COACH = 'toeicCoachV2', SMALL = 1024;
   const B = s => new Blob([s]).size, P = s => { try { return JSON.parse(s); } catch (e) { return null; } };
   const N = v => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : 0;

@@ -55,30 +55,6 @@ const nwSave = () => { try { nwList().forEach(nwPack); } catch (e) { console.err
 const nwTouch = n => { n.updated = Date.now(); n.t = n.updated; };
 const nwHasNote = n => !!String(n.note || '').trim();
 
-/* ---------- 舊「單字紀錄」（index.html 舊版，鍵 toeicVocabV1）→ 併入新單字 ----------
-   id 固定為 'nv_' + 舊 id：每台裝置各搬一次也不會重複（雲端同步依 id 合併）。舊鍵不動，當備份。
-   nwMigratedV1（不以 toeic 開頭 → 不同步）記這台裝置搬過哪些，搬過後你刪掉新單字也不會又被加回來。 */
-function nwMigrate() {
-  let old; try { old = JSON.parse(localStorage.getItem('toeicVocabV1') || '[]'); } catch (e) { return 0; }
-  if (!Array.isArray(old) || !old.length) return 0;
-  let done = []; try { done = JSON.parse(localStorage.getItem('nwMigratedV1') || '[]'); } catch (e) {}
-  const doneSet = new Set(done), have = new Set(nwList().map(n => n.id)), base = DATA.map(idOf);
-  let add = 0;
-  old.slice().reverse().forEach(o => {
-    if (!o || !o.id || doneSet.has(o.id)) return;
-    doneSet.add(o.id);
-    const text = nwNormText(o.word), note = String(o.note || '').trim(), id = 'nv_' + o.id;
-    if (!text || have.has(id)) return;
-    if (nwList().some(n => dnKey(n.text) === dnKey(text) && String(n.note || '').trim() === note)) return;
-    const tm = Number(o.t) || Date.now();
-    nwList().push({ id, text, type: /\s/.test(text) ? 'phrase' : 'word', note, created: tm, updated: tm, t: tm, base });
-    have.add(id); add++;
-  });
-  try { localStorage.setItem('nwMigratedV1', JSON.stringify([...doneSet])); } catch (e) {}
-  if (add) { nwSave(); if (typeof dnToast === 'function') dnToast('已把舊「單字紀錄」的 ' + add + ' 個字併入新單字'); }
-  return add;
-}
-
 /* ---------- 比對工具 ---------- */
 function nwTslHit(text) { // TSL 核心單字（含 -s／-ed／-ing 等變化形）→ { w, r } 或 null
   if (typeof TSL_WORDS === 'undefined' || typeof tslMap !== 'function') return null;

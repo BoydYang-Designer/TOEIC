@@ -76,7 +76,7 @@
   <section id="grid2" class="mt-4"></section>
 </div>
 
-<script src="cloud-sync.js?v=20261231b"></script>
+<script src="cloud-sync.js?v=20261231c"></script>
 <script src="projects.js?v=20261227m"></script>
 <script src="propernoun.js?v=20261226b"></script>
 <script>
@@ -233,10 +233,8 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 /* ===== 單字紀錄＝Daily 的「新單字」（同一份 toeicNewWordsV1，入口在 daily.html#nw）。這裡只顯示筆數 ===== */
 (function () {
   const rd = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-  let done = []; try { done = JSON.parse(localStorage.getItem('nwMigratedV1') || '[]'); } catch (e) {}
   const ids = new Set(rd('toeicNewWordsV1').map(n => n && n.id));
-  const pend = rd('toeicVocabV1').filter(o => o && !done.includes(o.id) && !ids.has('nv_' + o.id)).length;
-  const n = ids.size + pend, el = document.getElementById('vkn');
+  const n = ids.size, el = document.getElementById('vkn');
   if (el) el.textContent = n ? '（' + n + '）' : '';
 })();
 
@@ -324,7 +322,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
     try { localStorage.setItem(NWK, JSON.stringify(L)); } catch (e) { say('儲存失敗（瀏覽器空間不足或無痕模式）', 'text-rose-600'); return; }
     updCount(); paintRes(); say('✔ 已加入新單字：' + t, 'text-emerald-600 dark:text-emerald-400');
   }
-  function updCount() { const ids = new Set(newWords().map(n => n && n.id)); let done = []; try { done = JSON.parse(localStorage.getItem('nwMigratedV1') || '[]'); } catch (e) {} const pend = rd('toeicVocabV1', []).filter(o => o && !done.includes(o.id) && !ids.has('nv_' + o.id)).length, n = ids.size + pend; $('vkn').textContent = n ? '（' + n + '）' : ''; }
+  function updCount() { const ids = new Set(newWords().map(n => n && n.id)); const n = ids.size; $('vkn').textContent = n ? '（' + n + '）' : ''; }
 
   let open = false;
   async function setOpen(v, q) {

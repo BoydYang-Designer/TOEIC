@@ -373,7 +373,7 @@
 
   /* ---- 📊 雲端容量：雲端有哪些資料、各占多少（只讀；畫面在 cloudsize.js，按下才載入） ---- */
   async function sizeOpen() {
-    try { if (!window.csSizeOpen) await load('cloudsize.js?v=20261231a'); } catch (e) { alert('讀不到「雲端容量」畫面，請確認網路後再試。'); return; }
+    try { if (!window.csSizeOpen) await load('cloudsize.js?v=20261231b'); } catch (e) { alert('讀不到「雲端容量」畫面，請確認網路後再試。'); return; }
     window.csSizeOpen({ el, modal, close: closeDlg, fmtT, local: snapshot, pending, last: () => loadMeta().last,
       cloud: async () => { if (!db || !user) return null; const c = {}; (await db.collection('users').doc(user.uid).collection('data').get({ source: 'server' })).forEach(d => { if (isSync(d.id)) c[d.id] = d.data(); }); return c; } });
   }

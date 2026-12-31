@@ -88,9 +88,16 @@ function bmPost() {
   }, 800);
 }
 
+/* 舊版首頁的「單字紀錄」（toeicVocabV1，75 字）：早就併進新單字，使用者 2026-12-31 決定刪掉。
+   寫成 []、不用 removeItem：移除鍵的話，別台裝置會把舊的又傳回雲端。以前的程式在沒開過的瀏覽器會把舊字再加回新單字（id＝nv_＋舊 id），
+   使用者說不要留的 9 個字如果是這樣加回來、又沒改過，也一起拿掉。 */
+const BM_OLD = 'toeicVocabV1', BM_OLD9 = new Set(['concerns', 'reapply', 'necessity', 'exclude', 'consultant', 'employ', 'associated', 'managerial', 'excutive']);
+const bmOldList = () => { try { const a = JSON.parse(localStorage.getItem(BM_OLD) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const bmOld9 = n => !!n && /^nv_/.test(n.id) && BM_OLD9.has(String(n.text).trim().toLowerCase()) && (n.updated || 0) === (n.created || 0);
+
 /* ---------- 正式網站：雲端待辦已經在題庫完成 → 清掉 ---------- */
 function bmPlan() { // 只算、不改。回傳每一類要清的東西
-  const P = { marks: [], del: [], nw: [], ex: [], say: [], uk: [], gen: [], rep: [] }, X = dnXi();
+  const P = { marks: [], del: [], nw: [], ex: [], say: [], uk: [], gen: [], rep: [], old: bmOldList(), old9: nwList().filter(bmOld9) }, X = dnXi();
   (S.marks || []).forEach(m => {
     if (!m || BM.inj.has(m.id) || bmNote(m)) return; // 有自己寫的備註：留在雲端
     const b = BM.by.get(m.id);
@@ -112,6 +119,8 @@ function bmPlan() { // 只算、不改。回傳每一類要清的東西
 }
 const bmCount = P => Object.values(P).reduce((n, a) => n + a.length, 0);
 function bmApply(P) {
+  if (P.old.length) localStorage.setItem(BM_OLD, '[]');
+  if (P.old9.length) { const g = new Set(P.old9); P.nw = P.nw.filter(n => !g.has(n)); NW = nwList().filter(n => !g.has(n)); nwSave(); }
   if (P.nw.length) {
     P.nw.forEach(n => { if (n.mv) { const o = S.extOff || (S.extOff = {}); (o[n.mv] = o[n.mv] || {})[dnKey(n.text)] = 1; } }); // 從那篇移走的字：綜合測驗仍不考
     const gone = new Set(P.nw); NW = nwList().filter(n => !gone.has(n)); nwSave(); NW = null; // 重讀：還沒用過的改由題庫檔併進來

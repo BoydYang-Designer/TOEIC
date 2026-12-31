@@ -3220,7 +3220,7 @@ async function boot() {
     if (/^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
     else { const l = S.last && find(S.last.w, S.last.d) ? S.last : { w: cur.w, d: cur.d }; SEC = 'learn'; cur = { w: l.w, d: l.d, nw: l.w, view: 'home', showTranscript: false }; } // 預設：直接進「▦ 總表（進度）」
     const pos = !ld && !UX.pend && !location.hash ? uxPosLoad() : null, posY = pos ? uxPosApply(pos) : 0; // 重新整理：回到原本的文章與位置
-    render(); uxReady(); uxAfterRender(); uxScrollBack(posY); try { if (typeof nwMigrate === 'function') csQuiet(nwMigrate); } catch (e) { console.error(e); }
+    render(); uxReady(); uxAfterRender(); uxScrollBack(posY);
     if (location.hash === '#tsl') { enterSec('maint'); setTimeout(() => { const e = document.getElementById('tsl-sec'); if (e) e.scrollIntoView({ block: 'start' }); }, 50); } else if (location.hash === '#wmaint') { WM = true; enterSec('maint'); } else if (location.hash === '#maint') enterSec('maint'); else if (location.hash === '#lack') { enterSec('maint'); openLack(); } else if (location.hash === '#learn') enterSec('learn'); else if (location.hash === '#nw') dnFromLaunch('nw');
     else if (/^#vocab=/.test(location.hash)) openVocabByHash();
     else if (ld) { try { ldRestore(ld); } catch (e) { console.error(e); } }
