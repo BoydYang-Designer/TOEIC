@@ -10,7 +10,7 @@ const VP_PT = 95; // 「口說 95 分以上」的 95
 const VP_MODE = [['new', '🆕 練新的', '還沒達標的，包含沒練過的'], ['rev', '🔁 複習', '已達標：' + VP_PT + ' 分以上，也聽滿 ' + VP_PL + ' 次']];
 const VP_ORD = [['art', '文章順序（W1 D1 起）'], ['az', 'A–Z'], ['rand', '隨機'], ['b0', '分數高→低'], ['b1', '分數低→高'], ['c0', '次數多→少'], ['c1', '次數少→多']]; // 出題順序；次數＝口說次數＋聽的次數
 const VP_N = [[10, '10'], [20, '20'], [50, '50'], [0, '全部']]; // 每輪幾題
-const VP_TYPE = [['s', '句子'], ['w', '單字'], ['p', '片語'], ['d', '英文解釋']];
+const VP_TYPE = [['s', '句子'], ['w', '單字'], ['p', '片語'], ['d', '英文解釋＋單字／片語']];
 const VPK = 'practiceVoiceV4'; // 上次的選擇（只存這台裝置）
 let VPO = { m: 'new', t: ['s', 'w', 'p'], n: 20, hard: false, ear: false, o: { new: 'art', rev: 'rand' } }; // m 模式、t 範圍、n 每輪題數、hard 加強模式（只用在複習）、ear 只練聽過沒念的（只用在練新的）、o 兩種模式各自的順序
 try {
@@ -69,10 +69,21 @@ function vpNeed() { // 還沒整理過、或有新的紀錄：先顯示「整理
   }, 30);
   return true;
 }
-const vpAll = m => m === 'rev' ? VPL.filter(x => vpDone(x.k)) : VPA.concat(VPL.filter(x => !VPAK.has(x.k))).filter(x => !vpDone(x.k)); // 這個模式的全部題目，不分範圍
-const vpPick = () => vpAll(VPO.m).filter(x => VPO.t.includes(x.y) && (VPO.m !== 'new' || !VPO.ear || vpEar(x.k)));
+const vpRaw = m => m === 'rev' ? VPL.filter(x => vpDone(x.k)) : VPA.concat(VPL.filter(x => !VPAK.has(x.k))).filter(x => !vpDone(x.k)); // 這個模式的全部題目，不分範圍
+/* 有選英文解釋時，解釋和它的單字／片語算一組，整組只屬於一種模式：
+   練新的＝其中一個還沒達標就整組出（這裡補上解釋；要補的是單字時，由 vpPair 接上）；複習＝兩個都達標才出。沒有英文解釋的字照原本單獨出 */
+function vpAll(m, ear) { // ear：只練聽過沒念的，其中一個符合就整組出
+  const L = ear ? vpRaw(m).filter(x => vpEar(x.k)) : vpRaw(m); if (!VPO.t.includes('d')) return L;
+  if (m === 'rev') {
+    const R = L.filter(x => x.y !== 'd' || !x.w || vpDone(pk(x.w))), H = new Set(R.filter(x => x.y === 'd' && x.w).map(x => pk(x.w)));
+    return R.filter(x => x.y === 'd' || !VPDW.has(x.k) || H.has(x.k));
+  }
+  const H = new Set(L.filter(x => x.y === 'd' && x.w).map(x => pk(x.w)));
+  return L.concat(L.filter(x => x.y !== 'd' && VPDW.has(x.k) && !H.has(x.k)).map(x => VPDW.get(x.k)));
+}
+const vpPick = () => vpAll(VPO.m, VPO.m === 'new' && VPO.ear).filter(x => VPO.t.includes(x.y));
 /* 整個題庫（練新的用）：每個單字詳解裡有 🎙 的項目，和詳解頁算進度的是同一批（practice.html 的 itemKeys）。約 8 萬題，分段整理，畫面才不會卡住；整理一次就留著 */
-let VPA = null, VPAK = null /* 文字 → 題目 */, vpaRun = null, vpaPct = 0; // VPA 的每一筆和 VPL 相同，另有 j＝第幾筆（重新載入後用來找回清單）
+let VPA = null, VPAK = null /* 文字 → 題目 */, VPDW = null /* 單字／片語 → 它的英文解釋那一題 */, vpaRun = null, vpaPct = 0; // VPA 的每一筆和 VPL 相同，另有 j＝第幾筆（重新載入後用來找回清單）
 function vpBank() {
   if (VPA) return Promise.resolve();
   if (!vpaRun) vpaRun = (async () => {
@@ -88,6 +99,7 @@ function vpBank() {
       itemKeys(x.e, x.it, true).forEach((t, k) => k === en ? put(t, i, 'd', String(x.w).replace(/^🎙\s*/u, ''), '_en') : put(t, i));
       n++; if (performance.now() - t0 > 40) { vpaPct = Math.round(n / POOL.length * 100); const p = document.getElementById('vp-pct'); if (p) p.textContent = vpaPct + '%'; await new Promise(r => setTimeout(r, 0)); t0 = performance.now(); }
     }
+    VPDW = new Map(); m.forEach(x => { if (x.y === 'd' && x.w && !VPDW.has(pk(x.w))) VPDW.set(pk(x.w), x); });
     VPAK = m; VPA = [...m.values()];
   })();
   return vpaRun;
@@ -96,7 +108,7 @@ let vpMore = false; // 「更多設定」有沒有展開
 function vpView() {
   if (!VPA) { if (VPALL) vpBank().then(() => { if (tab === 'voice') paint(); }, e => console.error(e)); return `<div class="${bd} bg-white dark:bg-slate-900 p-4 text-sm text-slate-500">正在整理整個題庫… <span id="vp-pct">${vpaPct}%</span></div>`; }
   if (vpNeed()) return `<div class="${bd} bg-white dark:bg-slate-900 p-4 text-sm text-slate-500">正在整理練習紀錄…</div>`;
-  const rev = VPO.m === 'rev', all = { new: vpAll('new'), rev: vpAll('rev') }, ears = all.new.filter(x => vpEar(x.k)), inM = !rev && VPO.ear ? ears : all[VPO.m], cnt = L => L.filter(x => VPO.t.includes(x.y)).length, n = cnt(inM), n2 = n + vpMoreN(inM), go = VPO.n ? Math.min(VPO.n, n2) : n2;
+  const rev = VPO.m === 'rev', all = { new: vpAll('new'), rev: vpAll('rev') }, ears = rev ? [] : vpAll('new', true), inM = !rev && VPO.ear ? ears : all[VPO.m], cnt = L => L.filter(x => VPO.t.includes(x.y)).length, n = cnt(inM), n2 = n + vpMoreN(inM), go = VPO.n ? Math.min(VPO.n, n2) : n2;
   const on = 'bg-indigo-600 border-indigo-600 text-white', off = 'hover:bg-slate-100 dark:hover:bg-slate-800', chip = (d, x, t) => `<button ${d} aria-pressed="${x}" class="${bd} px-3 py-1.5 ${x ? on : off}">${t}</button>`;
   const why = !VPO.t.length ? '請至少選一種範圍。' : inM.length ? '這個範圍沒有題目，可以多選幾種範圍。' : rev ? '還沒有達標的題目，先按「練新的」。' : VPO.ear ? '目前沒有聽滿 ' + VP_PL + ' 次、還沒念過的題目，可以關掉「只練聽過沒念的」。' : '全部都達標了 🎉 可以按「複習」。';
   return `<div class="${bd} bg-white dark:bg-slate-900 p-4 space-y-3 text-sm">
@@ -104,7 +116,7 @@ function vpView() {
   ${rev ? `<button data-vph="1" role="checkbox" aria-checked="${VPO.hard}" class="w-full flex items-center gap-2 ${bd} px-3 py-2 text-left ${VPO.hard ? on : off}"><span class="w-4">${VPO.hard ? '☑' : '☐'}</span><span>💪 加強模式：從練得最少的開始</span></button>` : `<button data-vpe="1" role="checkbox" aria-checked="${VPO.ear}" class="w-full flex items-center gap-2 ${bd} px-3 py-2 text-left ${VPO.ear ? on : off}"><span class="w-4">${VPO.ear ? '☑' : '☐'}</span><span>🎧 只練聽過沒念的（聽滿 ${VP_PL} 次）</span><span class="ml-auto shrink-0">${cnt(ears)} 題</span></button>`}
   <p class="font-semibold">範圍（可以選好幾個）</p>
   <div class="flex flex-wrap gap-1.5">${VP_TYPE.map(([k, t]) => chip(`data-vpt="${k}"`, VPO.t.includes(k), `${VPO.t.includes(k) ? '✓ ' : ''}${t} ${inM.filter(x => x.y === k).length}`)).join('')}</div>
-  ${VPO.t.includes('d') ? '<p class="text-xs text-slate-400">英文解釋的下一題，會接它的單字或片語。</p>' : ''}
+  ${VPO.t.includes('d') ? `<p class="text-xs text-slate-400">英文解釋和它的單字或片語是一組：先出解釋，再出字。${rev ? '兩個都達標，才會在這裡出現。' : '只要其中一個還沒達標，兩個就一起出。'}句子不配對。</p>` : ''}
   <p class="font-semibold">每輪幾題</p>
   <div class="flex flex-wrap gap-1.5">${VP_N.map(([v, t]) => chip(`data-vpn="${v}"`, VPO.n === v, t)).join('')}</div>
   <button data-vpmore="1" aria-expanded="${vpMore}" class="text-slate-500">${vpMore ? '▾' : '▸'} 更多設定</button>
@@ -123,7 +135,7 @@ function vpSort(L) { // 分數或次數相同的隨機排
   return L.sort((a, b) => (v(a) - v(b)) * d);
 }
 /* 英文解釋的下一題固定是它的單字／片語（單向：單字後面不用接解釋）。兩個都在清單裡時，排在前面那一個的位置，單字不再另外單獨出現；
-   單字已達標或不符合篩選，也照樣接在解釋後面。max＝每輪題數；最後剛好是一組時不拆開，會多一題 */
+   單字已達標或不符合篩選，也照樣接在解釋後面（反過來，單字沒達標、解釋已達標時，解釋由 vpAll 補進清單）。max＝每輪題數；最後剛好是一組時不拆開，會多一題 */
 const vpWord = d => { const k = pk(d.w), x = VPAK.get(k); return x && x.y !== 'd' ? x : { k, t: d.w, y: /\s/.test(d.w) ? 'p' : 'w', w: '', u: '', g: d.g }; };
 function vpPair(R, max) {
   const D = new Map(), out = [], used = new Set(); R.forEach(x => { if (x.y === 'd' && x.w) { const k = pk(x.w); if (D.has(k)) D.get(k).push(x); else D.set(k, [x]); } });

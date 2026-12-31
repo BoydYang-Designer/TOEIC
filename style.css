@@ -906,3 +906,9 @@ body.bg-slate-50{background-color:#f7f8fa;color:#1c2434}
 .af-t th,.af-t td{text-align:left;padding:.375rem .5rem;border-bottom:1px solid #cfd8f6;vertical-align:top}
 .af-t :is(th,td):not(:first-child){min-width:3.25rem}
 .dark .af-t th,.dark .af-t td{border-color:#33406e}
+
+/* 單字練習頁（practice.html 的 body.pc-lt）：深藍按鈕改淺藍，和文章頁同一組顏色。答對綠、答錯紅不動 */
+.pc-lt button.bg-indigo-600,.pc-lt .nv-1{background:#a9b7f0;border-color:#8496e4;color:#1a2b7a}
+.pc-lt button.bg-indigo-600:not(:disabled):hover,.pc-lt .nv-1:not(:disabled):hover{background:#96a7ec}
+.dark .pc-lt button.bg-indigo-600,.dark .pc-lt .nv-1{background:#4259b5;border-color:#6479d0;color:#fff}
+.dark .pc-lt button.bg-indigo-600:not(:disabled):hover,.dark .pc-lt .nv-1:not(:disabled):hover{background:#4d65c6}
