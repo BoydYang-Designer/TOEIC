@@ -1,0 +1,44 @@
+{
+  "a": "w1d8-4",
+  "quiz_items": [
+    {
+      "id": "w1d8-4-valid-n-14",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The warranty becomes ______ if anyone other than our technicians opens the device.",
+      "opts": [
+        "validation",
+        "invalidate",
+        "invalid",
+        "validity"
+      ],
+      "ans": 2,
+      "why": "become 後面用形容詞描述狀態，非指定人員拆機會讓保固「無效」(invalid)。invalidate 是動詞，validation、validity 是名詞。",
+      "cov": [
+        "deep:dpmyayb7a8pu6v:先給結論"
+      ]
+    },
+    {
+      "id": "w1d8-4-valid-n-15",
+      "a": "w1d8-4",
+      "w": "valid",
+      "src": "note",
+      "kind": "重點",
+      "stem": "The test results have not yet been ______ by an outside laboratory.",
+      "opts": [
+        "validity",
+        "validated",
+        "validation",
+        "validating"
+      ],
+      "ans": 1,
+      "why": "have been 加過去分詞是完成式被動，表示結果尚未「被驗證」，用 validated。validity、validation 是名詞，validating 不能表示被動。",
+      "cov": [
+        "deep:dpmyayb7a8pu6v:判斷方法"
+      ]
+    }
+  ],
+  "skipped": []
+}

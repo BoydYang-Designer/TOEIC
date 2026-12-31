@@ -2807,6 +2807,167 @@
       "replaces": []
     },
     {
+      "id": "dpmyayb7a8pu6v",
+      "word": "validate",
+      "type": "grammar",
+      "words": [
+        "validate",
+        "valid",
+        "validation",
+        "validity",
+        "invalid"
+      ],
+      "quote": "",
+      "q": "三、練習 部分是否可以再完整一些?多出幾題涵蓋這些用法.",
+      "replaces": [
+        "dpmxyg0qz6kk58"
+      ],
+      "title": "看位置選詞形：動作、狀態還是名詞",
+      "text": "一、先給結論\n看空格在句子裡的位置和意思：要表示動作用 validate，要描述狀態用 valid 或 invalid，要名詞用 validation 或 validity。\n\n- validate：v. 驗證、使生效。\n- valid：adj. 有效的；合理的。\n- invalid：adj. 無效的，是 valid 的相反。\n- validation：n. 驗證的動作或程序。\n- validity：n. 有效性、效力，指「有沒有效」這個性質。\n\n二、判斷方法\n1. will、must、to 後面接原形動詞，而且後面有受詞：多半是 validate。\nThe manager will validate the sales figures on Friday.（經理星期五會核實銷售數字。）\n\n2. 被動語態用 be validated，表示「被驗證」。\nYour ticket must be validated before you enter the hall.（進入展廳前，你的票必須先經過驗證。）\n\n3. be 動詞後面描述狀態，用 valid 或 invalid。\nThis discount coupon is valid until the end of June.（這張折價券的有效期限到六月底。）\nThe form is invalid without your signature.（沒有你的簽名，這份表格無效。）\n\n4. 修飾名詞用形容詞。a valid reason 的 valid 是「合理的、正當的」。\nShe had a valid reason for missing the meeting.（她缺席會議有正當的理由。）\n\n5. 指「做驗證這件事」或驗證程序，用 validation。\nThe system requires email validation before you can log in.（登入前，系統要求先完成電子郵件驗證。）\n\n6. 指「是否有效」，常見 the validity of 或 validity period（有效期間），用 validity。\nThe lawyer questioned the validity of the old contract.（律師質疑那份舊合約的效力。）\n\n三、練習\n依句子的位置和意思，選出最適合空格的字。",
+      "examples": [
+        {
+          "en": "The manager will validate the sales figures on Friday.",
+          "zh": "經理星期五會核實銷售數字。"
+        },
+        {
+          "en": "Your ticket must be validated before you enter the hall.",
+          "zh": "進入展廳前，你的票必須先經過驗證。"
+        },
+        {
+          "en": "This discount coupon is valid until the end of June.",
+          "zh": "這張折價券的有效期限到六月底。"
+        },
+        {
+          "en": "She had a valid reason for missing the meeting.",
+          "zh": "她缺席會議有正當的理由。"
+        },
+        {
+          "en": "The form is invalid without your signature.",
+          "zh": "沒有你的簽名，這份表格無效。"
+        },
+        {
+          "en": "The system requires email validation before you can log in.",
+          "zh": "登入前，系統要求先完成電子郵件驗證。"
+        },
+        {
+          "en": "The lawyer questioned the validity of the old contract.",
+          "zh": "律師質疑那份舊合約的效力。"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Our accountant will ____ all expense reports before payment.",
+          "options": [
+            "validity",
+            "validate",
+            "valid",
+            "validation"
+          ],
+          "answer": 1,
+          "why": "will 後接原形動詞，且後面有受詞 all expense reports。"
+        },
+        {
+          "q": "Please click the link to ____ your new account.",
+          "options": [
+            "validation",
+            "valid",
+            "validate",
+            "validity"
+          ],
+          "answer": 2,
+          "why": "to 後接原形動詞，表示「為了驗證帳戶」。"
+        },
+        {
+          "q": "All parking tickets must be ____ at the front desk.",
+          "options": [
+            "validated",
+            "validate",
+            "validity",
+            "validation"
+          ],
+          "answer": 0,
+          "why": "must be 加過去分詞構成被動，停車票是「被驗證」。"
+        },
+        {
+          "q": "Please wait while the system finishes ____ your payment.",
+          "options": [
+            "validation",
+            "valid",
+            "validity",
+            "validating"
+          ],
+          "answer": 3,
+          "why": "finish 後接 V-ing，且後面有受詞 your payment。"
+        },
+        {
+          "q": "Visitors need a ____ photo ID to enter the building.",
+          "options": [
+            "validity",
+            "valid",
+            "validate",
+            "validation"
+          ],
+          "answer": 1,
+          "why": "修飾名詞 photo ID 要用形容詞 valid「有效的」。"
+        },
+        {
+          "q": "The supplier gave no ____ explanation for the late delivery.",
+          "options": [
+            "validate",
+            "validity",
+            "valid",
+            "validation"
+          ],
+          "answer": 2,
+          "why": "修飾 explanation 用形容詞，valid 在此是「合理的」。"
+        },
+        {
+          "q": "Your password is ____, so please enter it again.",
+          "options": [
+            "invalid",
+            "validate",
+            "validity",
+            "validation"
+          ],
+          "answer": 0,
+          "why": "系統要求重新輸入，表示密碼「無效」，be 後用形容詞 invalid。"
+        },
+        {
+          "q": "Data ____ helps our team find errors before reports are sent.",
+          "options": [
+            "valid",
+            "validate",
+            "invalid",
+            "validation"
+          ],
+          "answer": 3,
+          "why": "Data validation 是「資料驗證」這項程序，作主詞要用名詞。"
+        },
+        {
+          "q": "Several managers doubted the ____ of the survey results.",
+          "options": [
+            "validate",
+            "validity",
+            "valid",
+            "invalid"
+          ],
+          "answer": 1,
+          "why": "the 和 of 之間要用名詞，指結果是否可靠有效。"
+        },
+        {
+          "q": "Check the ____ period printed on the back of your gift card.",
+          "options": [
+            "validate",
+            "validation",
+            "validity",
+            "validly"
+          ],
+          "answer": 2,
+          "why": "validity period 是「有效期間」的固定說法。"
+        }
+      ]
+    },
+    {
       "id": "dpmxsehop8i5j7",
       "word": "voucher",
       "type": "compare",
