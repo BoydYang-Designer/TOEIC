@@ -2012,7 +2012,7 @@ const vpHost = () => VPEMB ? window.parent : document.querySelector('#pr-pop ifr
 function vpResume() { // 向單字練習頁拿清單並開始；沒有清單回 false
   let o = null; try { o = vpHost().vpTake(); } catch (e) { console.error(e); }
   if (!o) return false; const i = o.i;
-  if (VPEMB) try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); document.documentElement.classList.toggle('dark', !!S.dark); } catch (e) {} // 視窗會重複使用：每次打開都重讀紀錄
+  if (VPEMB) try { S = Object.assign(S, { marks: [] }, JSON.parse(localStorage.getItem(KEY) || '{}')); bmInject(S); document.documentElement.classList.toggle('dark', !!S.dark); } catch (e) {} // 視窗會重複使用：每次打開都重讀紀錄
   Object.assign(VP, { L: o.L, back: VPEMB ? 'page' : 'pop' });
   if (!VP.btn) { VP.btn = document.createElement('button'); VP.btn.type = 'button'; VP.btn.style.display = 'none'; document.body.appendChild(VP.btn); }
   try { if (document.activeElement) document.activeElement.blur(); window.focus(); } catch (e) {} // 焦點從便利貼的 iframe 拿回來，快捷鍵才有作用

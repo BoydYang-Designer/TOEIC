@@ -26,7 +26,7 @@ const itemsOf = j => Array.isArray(j) ? j : (j && j.items) || []; // daily.json 
 const KEY = 'toeicCoachV2';
 let S = { dark: false, ans: {}, saved: {}, gen: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(bmOut(S))); } catch(e){} bmPost(); }; // bmOut：題庫裡的入庫不存回雲端（bankmarks.js）
 /* 一次性搬家：舊的 w{N}d8 → w1d8-{N}（作答、語音、入庫、回報、草稿、上次位置）。做過會記在 S.d8mig，不會重複 */
 const D8_RE = /^w(\d+)d8(?!\d|-\d)/;
 function d8Walk(v) {
@@ -1911,7 +1911,7 @@ function exrMove() {
   const now = Date.now(), base = DATA.map(idOf), undo = { id: EXR.id, marks: ms, stars: stars.map(dnSaveKey), add: [], old: [] };
   ms.forEach((m, i) => {
     const has = nwList().find(n => dnKey(n.text) === dnKey(m.text) && !n.cf && !n.sup); // 新單字裡已經有 → 沿用那一筆，不重複
-    if (has) { undo.old.push(JSON.parse(JSON.stringify(has))); has.mv = EXR.id; has.base = base; delete has.noauto; nwTouch(has); return; }
+    if (has) { undo.old.push(JSON.parse(JSON.stringify(has))); has.mv = EXR.id; has.base = base; delete has.bx; delete has.noauto; nwTouch(has); return; }
     const n = { id: dnId('n') + i.toString(36), text: m.text, type: /\s/.test(m.text.trim()) ? 'phrase' : 'word', note: dnFindExtraAny(x, m.text) ? '' : String(m.note || '').trim(), ...(m.proper ? { proper: 1 } : {}), mv: EXR.id, created: now, updated: now, t: now, base };
     nwList().push(n); undo.add.push(n.id);
   });
@@ -3209,12 +3209,12 @@ async function boot() {
   try {
     const pos0 = uxPosLoad();
     uxLoadStart(!location.hash && VOLID === 'daily' && !localStorage.getItem(LD_KEY) && !(pos0 && pos0.v !== 'home')); // 載入進度＋上次的總表
-    const side3 = [auLoad(), Promise.resolve(typeof vtLoad === 'function' ? vtLoad() : 0).catch(() => {}), trLoad()]; // 音檔索引、vocab_tags.json（側欄「未分類」數）、trash-index.json：和題庫同時下載
-    setItems(itemsOf(await uxFetchJson('daily.json')));
+    const side3 = [auLoad(), Promise.resolve(typeof vtLoad === 'function' ? vtLoad() : 0).catch(() => {}), trLoad()], bm = bmLoad(); // 音檔索引、vocab_tags.json（側欄「未分類」數）、trash-index.json：和題庫同時下載
+    const dj = await uxFetchJson('daily.json'); await bm; bmInject(S); setItems(itemsOf(dj)); NW = null; // 題庫裡的入庫要先併進來，延伸單字（extPull）才不會重複加
     await Promise.all(side3); // quiz_items.json（考題）不在這裡讀：進到文章或維護才下載（ux.js 的 qzEnsure）
   } catch (e) { return bootFail(e); }
   try {
-    try { csQuiet(() => { sigSync(); mkRelink(); }); csBase(KEY, JSON.stringify(S)); } catch (e) { console.error(e); } // 自動整理的不算「你改的」（cloud-sync.js 的回傳提示）
+    try { csQuiet(() => { sigSync(); mkRelink(); }); csBase(KEY, JSON.stringify(bmOut(S))); nwPackDirty(); } catch (e) { console.error(e); } // 自動整理的不算「你改的」（cloud-sync.js 的回傳提示）
     if (location.hash === '#last') { const l = S.last && find(S.last.w, S.last.d); history.replaceState(history.state, '', location.pathname + location.search); if (l) UX.pend = [l.week, l.day]; } // 首頁「繼續上次的文章」
     const ld = /^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash) ? null : ldLoad(); // 要在第一次 render 之前讀（render 會清掉記錄）
     if (/^#(tsl|wmaint|maint|lack|learn|nw|vocab=)/.test(location.hash)) cur.view = 'launch'; // 帶有指定去處的連結：維持原本流程
@@ -3228,6 +3228,7 @@ async function boot() {
       const re = sessionStorage.getItem('prPop') && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
       if (re) openPractice(); else sessionStorage.removeItem('prPop');
     } catch (e) {}
+    csOk(); // 同步可能比題庫先完成：再檢查一次要不要送出／清理
     try { vpBoot(); } catch (e) { console.error(e); } // 🎲 語音練習：從單字練習頁過來（pron.js）
   } catch (e) { console.error(e); main.innerHTML = `<div class="${card} p-8 text-center text-sm text-rose-600">畫面渲染失敗：${esc(e.message)}（請按 F12 看 Console）</div>`; }
 }

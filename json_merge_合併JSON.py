@@ -6282,7 +6282,7 @@ def list_candidates(P, folder, main_path):
 
 # ---------- 自動判斷副檔種類：檔名和內容都對得上才算確定 ----------
 SITE_JSON = {'audio_check_cache.json', 'audio-renames.json', 'azure-usage.json', 'deep-audio.json', 'kokoro-voices.json', 'site_files.json',
-             'trash-index.json', 'vocab_index.json', 'voices-log.json'}   # 網站自己用的檔案，不是副檔
+             'trash-index.json', 'vocab_index.json', 'voices-log.json', 'bank_marks.json'}   # 網站自己用的檔案，不是副檔
 
 
 def name_kinds(fname):
@@ -6338,6 +6338,214 @@ def list_auto(folder):
         if (n.lower().endswith('.json') or TAGS_RE.search(n)) and not n.startswith('.') and n.lower() not in MAIN_NAMES and os.path.isfile(p):
             out.append((p,) + detect_kind(p))
     return sorted(out, key=lambda x: ORDER.index(x[1]) if x[1] else len(ORDER))
+
+
+# ───────────────────────── 入庫來源寫進題庫（bank_marks.json）─────────────────────────
+# 手機／網頁的入庫（哪個字、從哪一篇、哪個位置）存在雲端，本程式讀不到；單字維護區視窗按「更新」後，由 maint_單字維護區.py 收成 BANK_PENDING。
+# 合併時把「daily.json 已有詳解」的那些寫進 bank_marks.json；push 後正式網站讀到，才會從雲端拿掉（bankmarks.js）。我的備註不寫進來（倉庫是公開的）。
+
+BANK_NAME = 'bank_marks.json'
+BANK_PENDING = os.path.join(os.path.expanduser('~'), 'TOEIC維護暫存', 'pending_marks.json')
+RP_DONE = {}    # 這次合併成功的修正檔裡寫的回報碼：{回報 id: 複製提示詞的時間}
+BANK_DAYS = 3   # 太久以前收到的不用（可能已經在別處刪掉），請他重新按「更新」
+_SG_STOP = {'news', 'series', 'species', 'this', 'does', 'has', 'was', 'yes', 'its', 'plus', 'thus', 'means', 'always', 'perhaps', 'sometimes',
+            'whereas', 'physics', 'economics', 'analytics', 'logistics', 'headquarters', 'goods'}
+
+
+def _dn_sg(m):   # 和 notes.js 的 dnSg 一致
+    w = m.group(0)
+    if len(w) < 4 or w in _SG_STOP:
+        return w
+    if re.search(r'[^aeiou]ies$', w) and len(w) > 4:
+        return w[:-3] + 'y'
+    if re.search(r'(sses|shes|ches|xes)$', w):
+        return w[:-2]
+    if w.endswith('s') and not re.search(r'(ss|us|is)$', w):
+        return w[:-1]
+    return w
+
+
+def dn_key(s):   # 和 notes.js 的 dnKey 一致：小寫、空白合併、單複數視為同一個字
+    return re.sub(r'[a-z]+', _dn_sg, re.sub(r'\s+', ' ', str(s or '').strip().lower()))
+
+
+def bank_id(x):
+    d = int(x['day'])
+    return 'w%sd%s' % (x['week'], d if d < 8 else '8-%d' % (d - 7))
+
+
+def bank_clean(m):
+    return {k: m[k] for k in sorted(m) if k not in ('note', 'updated') and m[k] is not None}
+
+
+def bank_plan(items, bank, pend):
+    """→ (新的清單, 新增數, 更新數, 移除數)。只收「已有詳解、文章還在」的；已經有的（同 id，或同一篇同一個字）不重複加。"""
+    arts, words = set(), set()
+    for x in items:
+        arts.add(bank_id(x))
+        words.update(dn_key(e.get('text') or e.get('word')) for e in x.get('extra_vocab') or [] if isinstance(e, dict))
+    slot = lambda m: (m['qid'], re.sub(r'\s+', ' ', str(m['text']).strip().lower()), bool(m.get('own')))
+    marks = [bank_clean(m) for m in pend.get('marks') or [] if isinstance(m, dict) and m.get('id') and m.get('qid') and m.get('text')]
+    here = {m['id'] for m in marks}
+    gone = {i for i in pend.get('del') or [] if i not in here}
+    out = [m for m in bank if m['id'] not in gone]
+    removed = len(bank) - len(out)
+    at, slots = {m['id']: i for i, m in enumerate(out)}, {slot(m) for m in out}
+    add = upd = 0
+    for m in marks:
+        if m['qid'] not in arts or dn_key(m['text']) not in words:
+            continue
+        if m['id'] in at:
+            if out[at[m['id']]] != m:
+                slots.discard(slot(out[at[m['id']]]))
+                out[at[m['id']]] = m
+                slots.add(slot(m))
+                upd += 1
+        elif slot(m) not in slots:
+            at[m['id']] = len(out)
+            slots.add(slot(m))
+            out.append(m)
+            add += 1
+    return out, add, upd, removed
+
+
+def bank_words(items, words, used, pend):
+    """新單字：已有詳解的從雲端移到題庫檔。words＝還沒有文章用過（新文章優先帶入），used＝{字: 日期}（用過了，只留給單字練習認得）。
+    → (words, used, 新增數, 移到 used 的數量, 移除數)"""
+    have, recs = set(), set()
+    for x in items:
+        for e in x.get('extra_vocab') or []:
+            if isinstance(e, dict):
+                have.add(dn_key(e.get('text') or e.get('word')))
+                recs.update(q.get('id') for q in e.get('nw_done') or [] if isinstance(q, dict))
+    used, add, moved = dict(used), 0, 0
+    mine = {n['id'] for n in pend.get('words') or []}
+    gone = {i for i in pend.get('del') or [] if i not in mine}
+    out = [n for n in words if n['id'] not in gone]
+    removed = len(words) - len(out)
+    adopted = set(pend.get('used') or [])
+    for n in [n for n in out if n['id'] in adopted]:
+        out.remove(n)
+        used[n['k']] = n.get('created') or 0
+        moved += 1
+    at = {n['id']: i for i, n in enumerate(out)}
+    keys = {n['k'] for n in out}
+    for n in pend.get('words') or []:
+        k = dn_key(n['text'])
+        if k not in have or (n.get('wait') and n['id'] not in recs):   # 還沒有詳解、或備註還沒處理：留在雲端
+            continue
+        if n.get('used'):
+            if n['id'] in at or k not in used and k not in keys:
+                moved += 1
+            if n['id'] in at:
+                out[at[n['id']]] = None
+            if k not in keys or n['id'] in at:
+                used[k] = n.get('created') or 0
+            continue
+        m = {q: n[q] for q in sorted(n) if q not in ('wait', 'used', 'note', 'updated', 't', 'k')}
+        m['k'] = k
+        if n['id'] in at:
+            if out[at[n['id']]] != m:
+                out[at[n['id']]] = m
+                add += 1
+        elif k not in keys:
+            keys.add(k)
+            at[n['id']] = len(out)
+            out.append(m)
+            used.pop(k, None)
+            add += 1
+    return [n for n in out if n], used, add, moved, removed
+
+
+def rp_collect(paths):
+    """修正檔最外層的 rp_done（"回報id@時間"）：檔案整份合併成功才算處理好，所以由 merge_one 在寫入後呼叫。"""
+    for p in paths:
+        try:
+            data, err = read_json(p)
+        except (OSError, ValueError):
+            continue
+        for d in ([] if err else data if isinstance(data, list) else [data]):
+            for t in (d.get('rp_done') or [] if isinstance(d, dict) else []):
+                m = re.fullmatch(r'\s*(r\w+)@(\d{13})\s*', str(t))
+                if m:
+                    RP_DONE[m.group(1)] = max(int(m.group(2)), RP_DONE.get(m.group(1), 0))
+
+
+def bank_load(path):
+    if not os.path.isfile(path):
+        return {'v': 1, 'items': [], 'words': [], 'used': {}, 'reports': {}}
+    with open(path, encoding='utf-8') as f:
+        d = json.load(f)
+    return {'v': 1, 'items': d['items'], 'words': d.get('words') or [], 'used': d.get('used') or {}, 'reports': d.get('reports') or {}}
+
+
+def bank_read(path):
+    return bank_load(path)['items']
+
+
+def bank_write(path, items, words=(), used=None, reports=None):
+    """一筆一行；寫完讀回來逐筆核對，不對就不換掉原本的檔。"""
+    if len({m['id'] for m in items}) != len(items):
+        raise ValueError('入庫編號重複')
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('{"v":1,"items":[\n' + '\n,'.join(json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in items) + '\n],"words":[\n' + '\n,'.join(json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in words) + '\n],"used":' + json.dumps(used or {}, ensure_ascii=False, separators=(',', ':'))
+                + ',"reports":' + json.dumps(reports or {}, separators=(',', ':')) + '}\n')
+    if bank_load(tmp) != {'v': 1, 'items': items, 'words': list(words), 'used': used or {}, 'reports': reports or {}}:
+        os.remove(tmp)
+        raise ValueError('寫入後核對不符，沒有更新')
+    os.replace(tmp, path)
+
+
+def bank_pending(path=None):
+    """→ (待入庫資料 或 None, 說明)"""
+    p = path or BANK_PENDING
+    if not os.path.isfile(p):
+        return None, ''
+    with open(p, encoding='utf-8') as f:
+        d = json.load(f)
+    if datetime.now().timestamp() - d.get('t', 0) / 1000 > BANK_DAYS * 86400:
+        return None, '入庫清單是超過 %d 天前收到的，這次沒有使用：請在單字維護區按「更新」再合併一次。' % BANK_DAYS
+    return d, ''
+
+
+def bank_update(write=True):
+    """用目前的 daily.json 更新 bank_marks.json，回傳要顯示的一句話（沒有要做的事＝空字串）。write=False 只算不寫。"""
+    pend, why = bank_pending()
+    if not pend and not RP_DONE:
+        return why
+    pend = pend or {}
+    main = os.path.join(BASE, 'daily.json')
+    data, err = read_json(main)
+    if err:
+        raise ValueError(err)
+    path = os.path.join(BASE, BANK_NAME)
+    was, items = bank_load(path), split_main(data)[0]
+    old = was['items']
+    out, add, upd, rem = bank_plan(items, old, pend)
+    words, used, wa, wu, wr = bank_words(items, was['words'], was['used'], pend)
+    reps = dict(was['reports'])
+    for k, t in RP_DONE.items():
+        reps[k] = max(t, reps.get(k, 0))
+    wp = sum(1 for k in reps if reps[k] != was['reports'].get(k))
+    if not (add or upd or rem or wa or wu or wr or wp):
+        return why
+    if write:
+        if old or was['words']:
+            backup_main(path, 'bankmarks')
+        bank_write(path, out, words, used, reps)
+        RP_DONE.clear()
+    return '入庫來源：新增 %d 筆%s%s；新單字：%d 個完成詳解、%d 個文章已用過%s%s。Commit、push 後，雲端的這幾筆會自動清掉。%s' % (
+        add, '、更新 %d 筆' % upd if upd else '', '、移除 %d 筆' % rem if rem else '', wa, wu, '、移除 %d 個' % wr if wr else '',
+        '；回報：%d 則處理完成' % wp if wp else '', '\n' + why if why else '')
+
+
+def bank_try(write=True):
+    try:
+        return bank_update(write)
+    except Exception as ex:   # 不影響已經完成的合併；雲端那幾筆還在，下次合併會再試
+        traceback.print_exc()
+        return '⚠ 入庫來源沒有寫進 %s：%s（雲端的紀錄還在，下次合併會再試）' % (BANK_NAME, ex)
 
 
 # ───────────────────────── 介面 ─────────────────────────
@@ -6706,7 +6914,8 @@ def run_gui(start):
             if hidden_same:
                 hid.append('%d 個內容與主檔相同的副檔' % hidden_same)
             if not P() and not hidden_same:
-                set_detail('沒有等待合併的副檔。\n請把 AI 回傳的 JSON 放在這個資料夾，再按「重新掃描」。')
+                b = bank_try(False)
+                set_detail('沒有等待合併的副檔。\n請把 AI 回傳的 JSON 放在這個資料夾，再按「重新掃描」。' + ('\n\n' + b + '\n要現在寫入，請直接按「合併」。' if '：新增' in b else '\n\n' + b if b else ''))
             elif hid:
                 set_detail('沒有需要合併的副檔。\n（已隱藏：%s；勾選上方「顯示不相關／內容相同的檔案」可顯示）' % '、'.join(hid))
             else:
@@ -6849,6 +7058,10 @@ def run_gui(start):
         """每種題庫各確認一次、依序合併；中途取消就停在那裡，前面已合併的會照實回報。"""
         if outdated():
             return
+        if not st['rows'] and bank_try(False):   # 沒有副檔，但有已經寫好詳解的入庫：也用「合併」寫進題庫
+            messagebox.showinfo('合併完成', bank_try(), parent=root)
+            refresh()
+            return
         groups, done = picked(), []
         for n, (p_, paths) in enumerate(groups, 1):
             step = '（%d／%d）%s' % (n, len(groups), p_.title) if len(groups) > 1 else ''
@@ -6860,6 +7073,9 @@ def run_gui(start):
             if msg:
                 done.append(('【%s】' % p_.title if len(groups) > 1 else '') + msg)
         if done:
+            b = bank_try()
+            if b:
+                done.append(b)
             st['force'].clear()   # 檔名會重複使用（w0d1_extra.json），指定的種類不留到下一次
             refresh()
             messagebox.showinfo('合併完成', '\n\n'.join(done), parent=root)
@@ -6955,6 +7171,7 @@ def run_gui(start):
             messagebox.showerror('寫入失敗', '主檔沒有被修改。\n\n%s' % ex, parent=root)
             return None
 
+        rp_collect([p for p, ok in plan['file_ok'].items() if ok])   # 要在搬走副檔之前讀
         moved, removed = [], []
         same_set = set(st['same'])
         for p, ok in plan['file_ok'].items():

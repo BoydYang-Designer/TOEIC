@@ -4,7 +4,7 @@
    dnKey／dnId／dnArr／dnArts／dnArt／dnMarks／dnBanked／dnExtraOf／dnFindExtra／dnFindExtraAny／dnExtraSrc／dnCtxOf／dnPrompt／dnModal／dnClose／dnToast／dnNav／dnGoArt／dnOpenExtra／dnInp／dnLine／dnPri／dnSm／dnChip／tslMap／tslNz
 
    資料：localStorage 鍵 toeicNewWordsV1（鍵名以 toeic 開頭 → cloud-sync.js 會自動同步；是「每筆都有 id 的陣列」，兩台裝置都有新增時會依 id 自動合併，不會跳衝突視窗）
-     { id:'n…', text, type:'word|phrase', note, created, updated, t, base:[建立當下已有的文章 id], noauto?, own?, proper? }
+     { id:'n…', text, type:'word|phrase', note, created, updated, t, base:[建立當下已有的文章 id], bx?（base 的完整清單，範圍寫法，見 nwEnc）, noauto?, own?, proper? }
      proper＝1：專有名詞（地名、人名、公司名）。新增時勾「🌏 專有名詞」→ 保留大小寫（不會把 Tokyo 轉成 tokyo）；被文章採用後入庫項目也帶 proper:1，
      提示詞（notes.js dnPrompt）改用專有名詞模板，AI 寫回的詳解多 proper:true＋pk（json_merge_合併JSON.py 驗證）
      mv＝'w1d1'：從那一篇的「🔗 詳解延伸」移過來的（daily.js 的 exrMove）。原本的詳解與練習紀錄都還在，但不因為「已有詳解」就算已採用：維持「待採用」，等之後的新文章（不在 base 裡的）用到
@@ -23,8 +23,35 @@ const NW_KEY = 'toeicNewWordsV1';
 const NW_OWN_NOTE = '使用者要求：請當成獨立入庫項目寫完整詳解，lemma 用它自己，不要併進其他字的詳解';
 const NW_POOL = 5; // 每篇新文章最多優先帶入幾個新單字
 let NW = null, NW_TM = null, NW_REC = null;
-const nwList = () => { if (NW) return NW; try { NW = JSON.parse(localStorage.getItem(NW_KEY) || '[]'); } catch (e) { NW = []; } if (!Array.isArray(NW)) NW = []; return NW; };
-const nwSave = () => { try { localStorage.setItem(NW_KEY, JSON.stringify(nwList())); } catch (e) {} };
+const nwList = () => { if (NW) return NW; try { NW = JSON.parse(localStorage.getItem(NW_KEY) || '[]'); } catch (e) { NW = []; } if (!Array.isArray(NW)) NW = []; return NW = bmNwInject(NW); }; // 加上題庫檔裡「有詳解、還沒有文章用過」的（bankmarks.js）
+/* base（建立當下已有的文章）每個字都是一長串，615 個字就超過雲端單一份約 1 MB 的上限 → 完整清單改用範圍寫法存在 bx，例 "1-30:1-7;101:8-9"＝第 1–30 週的第 1–7 天、第 101 週的 8-1、8-2。
+   base 仍是陣列，只留「會影響判斷」的文章（舊文稿裡有這個字、或那篇已有它的詳解），還沒更新的裝置照樣讀得懂。讀的時候一律用 nwBase(n)。 */
+function nwRng(a) { const s = [...new Set(a)].sort((x, y) => x - y), o = []; for (let i = 0; i < s.length;) { let j = i; while (s[j + 1] === s[j] + 1) j++; o.push(i === j ? s[i] : s[i] + '-' + s[j]); i = j + 1; } return o.join(','); }
+function nwEnc(ids) {
+  const W = new Map(), G = new Map(), rest = [];
+  ids.forEach(id => { const m = /^w(\d+)d([1-7]|8-(\d+))$/.exec(id); if (!m) { rest.push(id); return; } const w = +m[1]; if (!W.has(w)) W.set(w, []); W.get(w).push(m[3] ? 7 + +m[3] : +m[2]); });
+  W.forEach((d, w) => { const k = nwRng(d); if (!G.has(k)) G.set(k, []); G.get(k).push(w); });
+  return [...G].map(([d, w]) => nwRng(w) + ':' + d).join(';') + (rest.length ? '|' + rest.join(',') : '');
+}
+const NW_DEC = new Map();
+function nwDec(s) {
+  if (NW_DEC.has(s)) return NW_DEC.get(s);
+  const [a, r] = String(s).split('|'), out = (r || '').split(',').filter(Boolean), ex = t => t.split(',').flatMap(q => { const [x, y] = q.split('-').map(Number), o = []; for (let i = x; i <= (y || x); i++) o.push(i); return o; });
+  a.split(';').filter(Boolean).forEach(g => { const [w, d] = g.split(':'), D = ex(d); ex(w).forEach(x => D.forEach(y => out.push(`w${x}d${y > 7 ? '8-' + (y - 7) : y}`))); });
+  NW_DEC.set(s, out); return out;
+}
+const nwBase = n => new Set((n.bx ? nwDec(n.bx) : []).concat(n.base || []));
+function nwPack(n) { // 把一長串 base 換成 bx；已經換過、或本來就很短的不動
+  if (!n || n.bx || !Array.isArray(n.base) || n.base.length < 12 || !DATA.length) return false;
+  const bx = nwEnc(n.base), a = new Set(n.base), b = new Set(nwDec(bx)); if (a.size !== b.size || [...a].some(x => !b.has(x))) return false; // 還原不回來就不換
+  const re = nwRe(n.text, n.proper), k = dnKey(n.text);
+  n.base = DATA.filter(x => a.has(idOf(x)) && ((re && re.test(String(x.passage || ''))) || (n.mv && (dnFindExtra(x, n.text) || (x.vocab || []).some(v => dnKey(v.word) === k))))).map(idOf);
+  n.bx = bx; return true;
+}
+function nwPackDirty() { // 開啟網頁時：只處理本來就還沒上傳的清單（已同步的裝置不動，以免拿舊的蓋掉雲端較新的）
+  try { const m = JSON.parse(localStorage.getItem('syncMetaV1') || '{}'); if (!(m.dirty || {})[NW_KEY]) return; if (nwList().some(n => n && !n.bx && (n.base || []).length >= 12)) csQuiet(nwSave); } catch (e) { console.error(e); }
+}
+const nwSave = () => { try { nwList().forEach(nwPack); } catch (e) { console.error(e); } try { localStorage.setItem(NW_KEY, JSON.stringify(bmNwOut(nwList()))); } catch (e) {} };
 const nwTouch = n => { n.updated = Date.now(); n.t = n.updated; };
 const nwHasNote = n => !!String(n.note || '').trim();
 
@@ -76,7 +103,7 @@ function nwRe(text, proper) {
   try { return new RegExp('\\b' + w.map(nwTok).join('[\\s-]+') + '\\b', 'i'); } catch (e) { return null; }
 }
 function nwFindArt(n) { // 這個新單字被哪一篇文章採用：核心單字／詳解（一律算）、文稿裡出現（只算建立之後才有的文章）
-  const k = dnKey(n.text), base = new Set(n.base || []);
+  const k = dnKey(n.text), base = nwBase(n);
   for (const a of dnArts()) {
     if (isLib(a) || (n.mv && base.has(idOf(a)))) continue; // 字庫（通用詳解）不算被文章採用；從詳解延伸移過來的（mv）只看之後的新文章
     if ((a.vocab || []).some(v => dnKey(v.word) === k)) return { x: a, via: 'vocab' };
@@ -119,7 +146,7 @@ function nwSoloMarkRow(m) {
     <div class="flex flex-col gap-1 shrink-0"><button onclick="nwSoloCopy('${m.id}')" class="${dnSm}">複製提示詞</button><button onclick="dnMarkMenu('${m.id}')" class="${dnSm}">備註／刪除</button></div></div>`;
 }
 function nwBanked(n) { // 已在庫（掛在文章底下）：入庫清單／核心單字／詳解，或收在別的字的屈折變化。字庫（TSL 字庫＝通用詳解）不算：沒有文章採用，新單字仍留在「待採用」
-  const lid = nwLibId(), k = dnKey(n.text), old = n.mv ? new Set(n.base || []) : null;
+  const lid = nwLibId(), k = dnKey(n.text), old = n.mv ? nwBase(n) : null;
   const mk = dnMarks().find(q => q.qid !== lid && dnKey(q.text) === k); if (mk) return { where: 'mark', qid: mk.qid };
   for (const a of dnArts()) {
     if (isLib(a) || (old && old.has(idOf(a)))) continue;

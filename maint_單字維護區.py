@@ -11,6 +11,8 @@
   🔄 更新：本程式開啟的視窗平常只接收、不上傳，也不會自動同步。打開時是這台電腦上次的資料，按「更新」（這裡或網頁上的按鈕都可以）才抓雲端最新紀錄。
      在維護區做的修改（刪入庫單字、處理回報…）存在這台電腦，更新時和雲端合併、不會被蓋掉；改了才會出現「⬆ 回傳」，按了就上傳；
      沒按的話，用同一個 Edge 打開首頁或 Daily 時也會上傳。
+  📥 收入庫清單：在本程式開啟的視窗按「更新」後，網頁把「還在雲端的入庫、新單字」送到 127.0.0.1:5504，本程式存成
+     使用者資料夾的 TOEIC維護暫存/pending_marks.json（不在專案裡），合併工具合併時用它把來源寫進 bank_marks.json。
   ④ 開啟合併工具：開 json_merge，由你確認後才合併。本程式不會改 daily.json 或任何主檔。
 
 只用 Python 內建功能。檔案種類與檔名規則直接借用 json_merge，不在這裡另外維護一份。
@@ -28,7 +30,7 @@ import threading
 import time
 import traceback
 import webbrowser
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 HOST = '127.0.0.1'          # 不要改成 localhost：瀏覽器會當成另一個網站，資料會看不到
@@ -99,6 +101,48 @@ class Handler(SimpleHTTPRequestHandler):
             fn()
         except (ConnectionError, BrokenPipeError):   # 瀏覽器中途取消，正常
             pass
+
+
+INBOX_PORT = 5504   # 收件用的埠（bankmarks.js 的 BM_PORT）；和網站分開，用 Go Live 開網站時也收得到
+INBOX = {'fn': None}
+
+
+class Inbox(BaseHTTPRequestHandler):
+    """收單字維護區網頁送來的「還在雲端的入庫」，存成本機暫存檔給 json_merge 用（使用者資料夾裡，不在專案、不會上傳）。"""
+
+    def log_message(self, *a):
+        pass
+
+    def _origin(self):
+        o = self.headers.get('Origin') or ''
+        return o if o == 'http://%s:%d' % (HOST, live_port()) else ''
+
+    def _end(self, code):
+        self.send_response(code)
+        if self._origin():
+            self.send_header('Access-Control-Allow-Origin', self._origin())
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
+    def do_POST(self):
+        n = int(self.headers.get('Content-Length') or 0)
+        if self.path != '/marks' or not self._origin() or not 0 < n < 20000000:   # 只收本專案網頁送來的
+            return self._end(403)
+        try:
+            d = json.loads(self.rfile.read(n).decode('utf-8'))
+            if d.get('v') != 1 or not isinstance(d.get('marks'), list) or not isinstance(d.get('del'), list):
+                raise ValueError('格式不對')
+            p = jm().BANK_PENDING
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p + '.tmp', 'w', encoding='utf-8') as f:
+                json.dump(d, f, ensure_ascii=False)
+            os.replace(p + '.tmp', p)
+        except (ValueError, OSError, AttributeError):
+            traceback.print_exc()
+            return self._end(400)
+        self._end(200)
+        if INBOX['fn']:
+            INBOX['fn'](len(d['marks']))
 
 
 class Server(ThreadingHTTPServer):
@@ -525,6 +569,20 @@ def run_gui():
 
     root.protocol('WM_DELETE_WINDOW', close)
     root.bind('<FocusIn>', lambda e: refresh() if e.widget is root else None)   # 合併完回到視窗時，清單自動更新
+    got = {'n': None, 'shown': None}   # 收件在別的執行緒：由主執行緒定時顯示
+    INBOX['fn'] = lambda n: got.update(n=n)
+
+    def tick():
+        if got['n'] is not None and got['n'] != got['shown']:
+            got['shown'] = got['n']
+            say('已收到最新的入庫清單（雲端還有 %d 筆），合併時會自動帶入來源。' % got['n'])
+        root.after(700, tick)
+    try:
+        box_srv = Server((HOST, INBOX_PORT), Inbox)
+        threading.Thread(target=box_srv.serve_forever, daemon=True).start()
+    except OSError:
+        say('⚠ 收不到入庫清單：另一個單字維護區視窗已經開著。請只留一個。')
+    tick()
     root.after(100, boot)
     root.mainloop()
 

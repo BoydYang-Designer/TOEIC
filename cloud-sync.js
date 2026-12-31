@@ -201,9 +201,16 @@
     } catch (e) {
       console.error('[sync]', e); loadMeta();
       if (!navigator.onLine || (e && e.code === 'unavailable')) { setStatus('off'); timer = setTimeout(() => sync(), 30000); }
-      else setStatus('err', e && e.message);
-    } finally { busy = false; if (again && mode === 'push' && status === 'ok') next = next || 'push'; const was = mode; mode = ''; if (stopped()) { if (status === 'ok' && !held && was) { setStatus('done'); setTimeout(() => { if (status === 'done') setStatus(stopSt()); }, 3000); } else if (status === 'sync' || status === 'ok') setStatus(stopSt()); } else if (again) schedule(); if (next) { const m = next; next = ''; setTimeout(() => run(m), 1000); } }
+      else setStatus(e && e.big ? 'big' : 'err', e && e.message);
+    } finally { busy = false; if (OK1) { OK1 = false; setTimeout(() => { if (window.csOk) window.csOk(); }, 0); } if (again && mode === 'push' && status === 'ok') next = next || 'push'; const was = mode; mode = ''; if (stopped()) { if (status === 'ok' && !held && was) { setStatus('done'); setTimeout(() => { if (status === 'done') setStatus(stopSt()); }, 3000); } else if (status === 'sync' || status === 'ok') setStatus(stopSt()); } else if (again) schedule(); if (next) { const m = next; next = ''; setTimeout(() => run(m), 1000); } }
   }
+  /* 雲端一份文件上限約 1 MiB：上傳前先量，超過就說是哪一類；到 85% 先提醒（中文一個字佔 3 個位元組） */
+  const LIMIT = 1047000, WARN = 890000, bytes = s => s == null ? 0 : new Blob([s]).size, kb = n => Math.round(n / 1024).toLocaleString() + ' KB';
+  let OK1 = false, near = '';
+  function nearly() { const L = []; for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (!isSync(k)) continue; const v = rawGet.call(ls, k); if (v.length * 3 > WARN && bytes(v) > WARN) L.push(nameOf(k) + ' ' + kb(bytes(v))); } near = L.length ? '⚠ 快滿了：' + L.join('、') + '（上限約 1,024 KB）。滿了就傳不上去，請告訴 Claude。' : ''; }
+  /* 給 bankmarks.js：目前的同步狀態、清理前先備份 */
+  window.csInfo = () => ({ ok: status === 'ok', held, paused: paused(), pulled: !!pullAt(), fresh: !stale && !behind && !bar && !Object.keys(loadMeta().dirty).length && Object.keys(mem).every(k => rawGet.call(ls, k) === mem[k]) });
+  window.csBackup = why => autoSave([{ why, data: snapshot() }]);
   async function syncOnce() {
     const t0 = performance.now();
     const col = db.collection('users').doc(user.uid).collection('data');
@@ -242,6 +249,7 @@
     await Promise.all(push.map(async key => {
       const v = rawGet.call(ls, key), seen = cloud[key] ? cloud[key].ts : 0, ts = Math.max(Date.now(), seen + 1), ref = col.doc(key);
       try {
+        const n = bytes(v); if (n > LIMIT) { const e = new Error(nameOf(key) + '有 ' + kb(n) + '，超過雲端一類最多約 1,024 KB 的上限，所以傳不上去。這台的紀錄都還在，請不要清除瀏覽器資料。'); e.big = 1; throw e; }
         const ok = await db.runTransaction(async tx => {
           const d = await tx.get(ref);
           if ((d.exists ? d.data().ts : 0) !== seen) return false;      // 剛剛被別台改過 → 重新比對
@@ -257,19 +265,19 @@
       try { sessionStorage.setItem('syncReload', Date.now()); } catch (e) {}
       if (document.hidden) stale = true; else refreshPage();
     }, mode ? 0 : Math.max(0, 8000 - (Date.now() - Number(sessionStorage.getItem('syncReload') || 0))));
-    if (errs.length) throw errs[0];
+    if (errs.length) throw errs.find(e => e && e.big) || errs[0];
     loadMeta(); { const o = hbLoad(); Object.keys(o).forEach(k => { if (!meta.dirty[k]) delete o[k]; }); hbSave(o); const E = edits(), n = Object.keys(E).length; Object.keys(E).forEach(k => { if (!meta.dirty[k]) delete E[k]; }); if (Object.keys(E).length !== n) editSave(E); } // 已上傳的就不用再留
     if (held) { try { sessionStorage.setItem(PULL_AT, Date.now() + (mode === 'push' ? '|1' : '')); } catch (e) {} } if (mode !== 'pull') meta.last = Date.now();
     meta.cloudLast = latest || meta.cloudLast;
     saveMeta();
-    ASK = asks; if (asks.length) { setStatus('ask'); if (asks.some(a => later[a.key] !== a.ts)) askOpen(); } else setStatus('ok');
+    ASK = asks; if (asks.length) { setStatus('ask'); if (asks.some(a => later[a.key] !== a.ts)) askOpen(); } else { setStatus('ok'); OK1 = true; }
   }
 
   /* ---- 兩邊紀錄不同 → 讓使用者選「用雲端的」或「用這台的」 ----
      選之前先把兩邊都存進「自動備份」（IndexedDB，只在這台裝置，不佔 localStorage），選錯可以從「還原備份」救回來。
      按「稍後再選」就兩邊都不動，雲端按鈕會顯示「要選紀錄」，點一下再打開。 */
   const picks = {}, later = {}; let ASK = [], dlg = null;
-  const NAMES = { toeicCoachV2: '學習紀錄（文章、入庫單字、收藏、錄音成績）', toeicQuizV1: '綜合測驗紀錄', toeicPracticeV1: '單字練習紀錄', toeicDailyPickV1: '今日推薦單字', toeicSayV1: '口說紀錄', toeicDeepV1: '深入詳解清單', toeicGroupTodoV1: '深入詳解待辦', toeicDailyThV1: '單字達標門檻', toeicDailyModeV1: '測驗題型設定' };
+  const NAMES = { toeicNewWordsV1: '新單字清單', toeicExAddV1: '例句追加待辦', toeicPronWeakV1: '弱點發音', toeicCoachV2: '學習紀錄（文章、入庫單字、收藏、錄音成績）', toeicQuizV1: '綜合測驗紀錄', toeicPracticeV1: '單字練習紀錄', toeicDailyPickV1: '今日推薦單字', toeicSayV1: '口說紀錄', toeicDeepV1: '深入詳解清單', toeicGroupTodoV1: '深入詳解待辦', toeicDailyThV1: '單字達標門檻', toeicDailyModeV1: '測驗題型設定' };
   const nameOf = k => NAMES[k] || '其他設定（' + k.replace(/[^\w-]/g, '') + '）';
   function sumOf(key, v) { // 這一份裡有多少紀錄，幫助判斷
     const o = parse(v), n = x => x && typeof x === 'object' ? Object.keys(x).length : 0; if (!o || typeof o !== 'object') return '';
@@ -371,7 +379,7 @@
   }
 
   /* ---- UI ---- */
-  let btn, panel;
+  let btn, panel, lastMsg = '';
   const FLOAT_CSS = 'position:fixed;right:12px;bottom:12px;z-index:99999;padding:8px 14px;border-radius:999px;border:0;background:#4f46e5;color:#fff;font:600 13px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer';
   const SLOT_CSS = 'position:static;padding:5px 12px;border-radius:999px;border:0;background:#4f46e5;color:#fff;font:600 12px system-ui,sans-serif;white-space:nowrap;cursor:pointer';
   /* 位置：頁面有 .cs-slot（daily.html 的側欄／標題列，字級「Aa」按鈕正下方、靠右）就放進去；沒有（其他頁面）維持右下角浮動。
@@ -392,15 +400,16 @@
     panel.style.bottom = 'auto'; panel.style.top = (r.bottom + 6) + 'px'; const W = document.documentElement.clientWidth; panel.style.right = Math.max(8, Math.min(W - r.right, W - 8 - Math.min(300, W - 16))) + 'px'; // 靠左的側欄：往右移，不超出畫面
   }
   function setStatus(s, msg) {
-    status = s; if (held && window.uxBar) uxBar[s === 'sync' ? 'on' : 'off']('sync'); if (!btn) return;
-    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: '☁ ✔ 隨時同步', done: '☁ ✔ 同步完成', err: '☁ ⚠ 同步失敗', ask: '☁ ⚠ 要選紀錄', off: '☁ 離線' + (pending() ? '，待上傳' : ''), hold: '🔄 更新' + pullAt(), pause: '☁ ⏸ 暫停同步' + (pending() ? '（' + pending() + ' 類未上傳）' : ''), nocfg: '☁ 尚未設定' }[s];
+    status = s; lastMsg = s === 'err' || s === 'big' ? msg || lastMsg : ''; msg = msg || lastMsg; if (s === 'ok') nearly(); if (held && window.uxBar) uxBar[s === 'sync' ? 'on' : 'off']('sync'); if (!btn) return;
+    btn.textContent = { out: '☁ 登入同步', sync: '☁ 同步中…', ok: near ? '☁ ⚠ 快滿了' : '☁ ✔ 隨時同步', done: '☁ ✔ 同步完成', err: '☁ ⚠ 同步失敗', big: '☁ ⚠ 容量滿了，沒上傳', ask: '☁ ⚠ 要選紀錄', off: '☁ 離線' + (pending() ? '，待上傳' : ''), hold: '🔄 更新' + pullAt(), pause: '☁ ⏸ 暫停同步' + (pending() ? '（' + pending() + ' 類未上傳）' : ''), nocfg: '☁ 尚未設定' }[s];
     paint(); if (s === 'hold') holdOpen();
     sendUI();
-    btn.title = msg || (s === 'hold' ? '按一下抓雲端最新紀錄。這個視窗只接收、不上傳。\n' + costTxt() + (pending() ? '這台有 ' + pending() + ' 類資料還沒上傳，' + (paused() ? '網頁目前是暫停同步，要按「立即同步與更新」或改回隨時同步才會上傳。\n' : '打開首頁或 Daily 時會自動上傳。\n') : '') : '') + (user ? user.email + '\n上次同步：' + fmtT(meta.last) : '');
+    btn.title = msg || (near ? near + '\n' : '') + (s === 'hold' ? '按一下抓雲端最新紀錄。這個視窗只接收、不上傳。\n' + costTxt() + (pending() ? '這台有 ' + pending() + ' 類資料還沒上傳，' + (paused() ? '網頁目前是暫停同步，要按「立即同步與更新」或改回隨時同步才會上傳。\n' : '打開首頁或 Daily 時會自動上傳。\n') : '') : '') + (user ? user.email + '\n上次同步：' + fmtT(meta.last) : '');
     if (panel) {
       const P = paused(), n = pending();
       [['#cs-auto', !P, '隨時同步'], ['#cs-pause', P, '暫停同步']].forEach(([q, on, t]) => { const b = panel.querySelector(q); b.textContent = (on ? '✔ ' : '') + t; b.setAttribute('aria-pressed', on); b.style.background = on ? '#4f46e5' : '#fff'; b.style.color = on ? '#fff' : '#1e293b'; });
       panel.querySelector('#cs-mode').textContent = (P ? '不會自動同步，重開網頁也一樣。修改先存在這台，要同步時按「立即同步與更新」。只影響這台裝置的這個瀏覽器。' : '改了就自動上傳，打開網頁時自動抓最新。') + (n ? '\n還有 ' + n + ' 類紀錄沒上傳。' : '\n這台的修改都上傳了。');
+      const M = panel.querySelector('#cs-msg'); M.textContent = lastMsg || near; M.style.display = M.textContent ? 'block' : 'none';
       panel.querySelector('#cs-who').textContent = user ? user.email : '';
       panel.querySelector('#cs-time').innerHTML = user ? '上次同步：' + fmtT(meta.last) + '<br>雲端最後存檔：' + fmtT(meta.cloudLast) : '';
     }
@@ -435,6 +444,7 @@
     panel = document.createElement('div');
     panel.style.cssText = 'position:fixed;right:12px;bottom:56px;z-index:99999;display:none;box-sizing:border-box;width:min(300px,calc(100vw - 16px));line-height:2.6;padding:12px;border-radius:12px;background:#fff;color:#1e293b;font:13px system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.35)';
     panel.innerHTML = '<div id="cs-who" style="margin-bottom:4px;word-break:break-all"></div>' +
+      '<div id="cs-msg" style="display:none;margin-bottom:8px;padding:8px;border-radius:8px;background:#fef3c7;color:#78350f;font-size:12px;line-height:1.5;word-break:break-word"></div>' +
       '<div id="cs-time" style="margin-bottom:8px;font-size:12px;color:#64748b;line-height:1.5"></div>' +
       '<div style="display:flex;gap:6px"><button type="button" id="cs-auto" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button><button type="button" id="cs-pause" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button></div>' +
       '<div id="cs-mode" style="margin:8px 0;font-size:12px;color:#64748b;line-height:1.5;white-space:pre-line"></div>' +

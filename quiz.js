@@ -1925,7 +1925,7 @@ function qzWordQuizDl() { // 詳解頁回報視窗的「⬇ 這個字的測驗�
 }
 /* 詳解頁「重整提示詞」（notes.js dnRevisePrompt）會呼叫這個：附上這個字現有的 AI 補寫題＋還沒處理的題目回報；沒有就回 []。
    AI 發現題目要修時，另外輸出 w?d?_quiz.json（格式和「請 AI 補寫重點／片語題」一樣，id 不變），用 json_merge_合併JSON.py 的「綜合測驗題」合併。 */
-function qzReviseLines(C) {
+function qzReviseLines(C, now) {
   try {
     const keys = new Set([qzKey(C.text), qzKey((C.ex && C.ex.lemma) || C.text)]), aid = idOf(C.s);
     const items = QZ_ITEMS.filter(it => it && !it.retired && keys.has(qzKey(it.w || '')));
@@ -1937,7 +1937,7 @@ function qzReviseLines(C) {
       '- 題目規則：' + QZ_CASE_RULE + '4 個選項，單選題只有 1 個正確；不算正解的選項必須在文法或用法上「確實錯誤」，不可以是放進句子也說得通的近義字、family 或 similar 裡的字；why 用繁體中文 1–2 句，說明規則與其他選項為什麼錯；opts 的順序不重要，ans 是正解在 opts 裡的位置（從 0 算）。',
       '- 回報裡 src＝auto 的是「程式自動出的題」（不在 quiz_items.json，AI 不能直接改題目）：請在聊天裡說明問題出在詳解的哪個欄位（例如 en／zh 的寫法讓兩個選項都符合），能靠改詳解解決的就在 ' + aid + '_extra.json 修正，其餘說明即可。'];
     if (items.length) O.push('', '【現有 AI 補寫題（' + items.length + ' 題）】', '```json', JSON.stringify(items.map(it => ({ id: it.id, a: it.a, w: it.w, src: it.src, kind: it.kind, stem: it.stem, opts: it.opts, ans: it.ans, why: it.why, cov: Array.isArray(it.cov) ? it.cov : undefined })), null, 2), '```');
-    if (reps.length) { O.push('', '【還沒處理的題目回報（' + reps.length + ' 筆）】'); reps.forEach(r => { const s = r.snap; O.push('- ' + (s.src === 'ai' ? 'AI 補寫題 id＝' : '程式自動題 key＝') + r.ref + '｜' + (s.kind || '') + '｜回報：' + String(r.note || '').replace(/\s+/g, ' '), '  題幹：' + s.q, '  選項：' + (s.opts || []).map((t, i) => 'ABCD'[i] + '. ' + t + (qzHas(s.ans, i) ? '（正解）' : '') + (qzHas(s.sel, i) && !qzHas(s.ans, i) ? '（回報人選）' : '')).join('　')); }); }
+    if (reps.length) { O.push('', '【還沒處理的題目回報（' + reps.length + ' 筆）】'); reps.forEach(r => { const s = r.snap; O.push('- ' + (s.src === 'ai' ? 'AI 補寫題 id＝' : '程式自動題 key＝') + r.ref + (now ? '｜回報碼＝' + dnRpTok(r, now) : '') + '｜' + (s.kind || '') + '｜回報：' + String(r.note || '').replace(/\s+/g, ' '), '  題幹：' + s.q, '  選項：' + (s.opts || []).map((t, i) => 'ABCD'[i] + '. ' + t + (qzHas(s.ans, i) ? '（正解）' : '') + (qzHas(s.sel, i) && !qzHas(s.ans, i) ? '（回報人選）' : '')).join('　')); }); }
     O.push('');
     return O;
   } catch (e) { return []; }

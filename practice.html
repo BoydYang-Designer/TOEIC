@@ -15,7 +15,8 @@ const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)docum
 <script src="clip.js?v=20261228b"></script>
 <script src="speechmatch.js"></script>
 <script src="uktags.js?v=20261229c"></script>
-<script src="cloud-sync.js?v=20261230h"></script>
+<script src="cloud-sync.js?v=20261231a"></script>
+<script src="bankmarks.js?v=20261231a"></script>
 <script src="voicepick.js?v=20261231b"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
@@ -52,7 +53,7 @@ let NW=new Set();try{JSON.parse(localStorage.getItem('toeicNewWordsV1')||'[]').f
    單字的「語音總分」＝詳解頁所有 🎙 項目（單字、原形、詞性、屈折、搭配、例句、同義改寫、重點字詞、易混淆、近義、字族、衍生字…）
    各項最高分加總 ÷ 項目總數（沒練的算 0），與 daily 單字卡右上角的百分比同一套算法。 */
 const pk=t=>String(t==null?'':t).trim().toLowerCase().replace(/\s+/g,' ');
-const loadS=()=>{try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}if(!S||typeof S!=='object')S={}};
+const loadS=()=>{try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}if(!S||typeof S!=='object')S={};bmInject(S);bmNames().forEach((t,w)=>NW.add(norm(w)))}; // 題庫裡的入庫併進來（bankmarks.js；這一頁只讀不存）
 const pronBest=k=>(((S.pron||{})[k])||{}).b||0;
 const frLab=s=>String(s).replace(/^W(\d+)D(\d+)$/,(m,w,d)=>wdLab({week:+w,day:+d},'')); // 專案文章顯示成 P1-1、V1-1
 const artId=it=>`w${it.week}d${it.day>=8?'8-'+(it.day-7):it.day}`; // 與 daily.js 的 idOf 相同
@@ -164,9 +165,9 @@ function refresh(){if(vpHold())return;loadS();dpLoad();try{P=JSON.parse(localSto
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&POOL.length)refresh()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
-async function boot(){let j=null;try{j=await(await fetch('daily.json',{cache:'no-cache'})).json()}catch(e){}
+async function boot(){const bm=bmLoad();let j=null;try{j=await(await fetch('daily.json',{cache:'no-cache'})).json()}catch(e){}
   if(!j){document.getElementById('sum').textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return}
-  await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}VPALL=j.items||j;ALLIT=(j.items||j).filter(it=>!it.library);projSet(ALLIT);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
+  await bm;loadS();await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}VPALL=j.items||j;ALLIT=(j.items||j).filter(it=>!it.library);projSet(ALLIT);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;
     const forms=(e.forms||[]).map(f=>f.w).filter(Boolean);
     const x={k,w:e.text,zh:e.zh,en:e.en||'',ipa:e.ipa||'',pos:e.pos||'',ex:(e.examples||[]).map((z,i)=>Object.assign({},typeof z==='string'?{en:z}:z,{suf:'_e'+(i+1)})).filter(z=>z.en),forms,wrong:[...(e.confusable||[]).map(c=>c.word),...(e.similar||[]).map(c=>c.phrase)].filter(Boolean),
@@ -369,6 +370,7 @@ function pickReview(n,ex){const now=Date.now(),t0=dayStart(),c=POOL.filter(x=>!e
 function stamps(){const m=new Map(),put=(t,c)=>{const k=dnKey(t);c=+c||0;if(k&&c>(m.get(k)||0))m.set(k,c)};
   (Array.isArray(S.marks)?S.marks:[]).forEach(q=>{if(q)put(q.text,q.created||q.t)});
   try{JSON.parse(localStorage.getItem('toeicNewWordsV1')||'[]').forEach(n=>{if(n)put(n.text||n.word||n.w,n.created||n.t)})}catch(e){}
+  bmNames().forEach((t,w)=>put(w,t));
   return m}
 const savedAt=(x,m)=>Math.max(m.get(dnKey(x.w))||0,...x.forms.map(f=>m.get(dnKey(f))||0));
 function pickNew(n,ex){const pool=POOL.filter(x=>!ex.has(x.k)&&x.sp.d.pct<DPTH),ord=x=>(+x.it.week||0)*100+(+x.it.day||0),mx=Math.max(1,...pool.map(ord)),day=dayStr(),stm=stamps(),now=Date.now();

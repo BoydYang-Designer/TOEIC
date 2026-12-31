@@ -85,6 +85,10 @@ function dnMaintN() {
     return { n: g + e + w, g, e, w };
   } catch (err) { return null; }
 }
+/* 回報編號碼：提示詞附上「回報 id@複製時間」，AI 把它抄進修正檔最外層的 rp_done → json_merge_合併JSON.py 合併那個檔案後記進 bank_marks.json
+   → 正式網站讀到，這則回報就從雲端清掉（bankmarks.js）。只認編號，同一個字的其他合併不會誤清；複製之後又「再回報」的（更新時間較晚）也不會清。 */
+const dnRpTok = (r, now) => r.id + '@' + now;
+const dnRpDoneRule = '每一個修正檔（_extra.json、_quiz.json）的最外層都要加 "rp_done": ["回報碼", …]，只放「這個檔案合併後就完全處理好」的回報，回報碼逐字照抄；同一則回報要改兩個檔案時，只寫在最後一個檔案；還要改 JS、或還沒解決的回報不要寫。';
 function dnRpBtn(qid, ref, kind) {
   const n = ref ? 0 : dnRpOf(qid).length, dr = dnRpDrafts()[dnRpDk(qid, ref, kind)];
   const mt = !ref && kind === 'vocab' && cur.view === 'detail' ? dnMaintN() : null, hasM = !!(mt && mt.n);
@@ -148,11 +152,11 @@ function dnSaveReport() {
     S.reporter = reporter; if (p.dk && dnRpDrafts()[p.dk]) delete dnRpDrafts()[p.dk]; dnToast('已回報，謝謝！');
   } else {
     const r = dnReports().find(q => q.id === p.id); if (!r) return dnClose();
-    Object.assign(r, { ref, kind, note, reporter, status: g('dn-s') || r.status, adminNote: g('dn-a').trim(), updated: now }); dnToast('已更新');
+    Object.assign(r, { ref, kind, note, reporter, me: 1, status: g('dn-s') || r.status, adminNote: g('dn-a').trim(), updated: now }); dnToast('已更新');
   }
   save(); dnClose(); render();
 }
-function dnSetRs(id, st) { const r = dnReports().find(q => q.id === id); if (!r) return; r.status = st; r.updated = Date.now(); save(); render(); }
+function dnSetRs(id, st) { const r = dnReports().find(q => q.id === id); if (!r) return; r.status = st; r.me = 1; r.updated = Date.now(); save(); render(); } // me＝自己改的狀態：已修正／不處理就可以從雲端清掉
 function dnReReport(id) { // 詳解頁：已修正／不處理的回報，還有要更新的 → 補一句說明，狀態回到「待處理」（會再附進給 AI 的資料）
   const r = dnReports().find(q => q.id === id); if (!r) return;
   const t = prompt('這個字還有哪裡需要更新？（可留空，直接再回報）'); if (t === null) return;
@@ -404,7 +408,7 @@ async function dnPullReports() {
     (Array.isArray(j.items) ? j.items : []).forEach(r => {
       const o = r && dnReports().find(q => q.id === r.id);
       if (!o || !DRS[r.status] || !(+r.updated > o.updated)) return;
-      Object.assign(o, { status: r.status, adminNote: String(r.adminNote || ''), updated: +r.updated }); n++;
+      Object.assign(o, { status: r.status, adminNote: String(r.adminNote || ''), updated: +r.updated }); delete o.me; n++;
     });
     if (n) { save(); dnToast('已套用 ' + n + ' 筆回報回覆'); render(); }
   } catch (e) {} // 還沒有檔案
@@ -430,7 +434,7 @@ function dnQrSec() {
     <div class="flex flex-wrap gap-2 mt-3">${sts.map(k => fb(k, DRS[k], all.filter(r => r.status === k).length)).join('')}</div>
     <div class="flex flex-wrap items-center gap-2 mt-3">${mb('art', '依文章')}${mb('abc', '依字（A–Z）')}<span class="ml-auto">${dnCapCtl()}</span></div>
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnQrCopy(dnQrAll(), 'all')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="全部待處理的測驗回報（太多會分批）">🛠 複製全部待處理（${todo.length}${dnCapTag(todo.length)}）</button><button onclick="dnRpExportJs('quiz')" ${todo.length ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${todo.length ? '' : ' opacity-40'}" title="把待處理測驗回報會用到的 quiz.js 程式碼（出題段落＋共用函式）存成檔案，AI 要看更多程式碼時給它">📄 匯出所需 JS</button><label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
-    <p class="text-xs text-slate-400 mt-2 leading-relaxed">🛠 流程：複製提示詞貼給 AI → AI 產生 reports-ai-….json（每筆回報的狀態＋管理員回覆，這裡「匯入合併 JSON」）；要改內容時另有 {文章}_quiz.json（AI 題庫）或 w?d?_extra.json（詳解），存檔後用 json_merge_合併JSON.py 合併；要改 JS 的，AI 會給修改片段。改完自己標「已修正」。回報只存在這個瀏覽器，手機的回報請先在「⚑ 詳解回報」頁「匯出 JSON」，再到這裡匯入合併。</p></section>
+    <p class="text-xs text-slate-400 mt-2 leading-relaxed">🛠 流程：複製提示詞貼給 AI → AI 產生 reports-ai-….json（每筆回報的狀態＋管理員回覆，這裡「匯入合併 JSON」）；要改內容時另有 {文章}_quiz.json（AI 題庫）或 w?d?_extra.json（詳解），存檔後用 json_merge_合併JSON.py 合併；要改 JS 的，AI 會給修改片段。合併修正檔、push 後，那則回報會自動從雲端清掉；改 JS 或不用改的，自己標「已修正／不處理」。回報只存在這個瀏覽器，手機的回報請先在「⚑ 詳解回報」頁「匯出 JSON」，再到這裡匯入合併。</p></section>
     ${mtHid(hid, '筆')}${all.length ? (list.length ? body : '<p class="text-sm text-slate-400 text-center py-6">沒有符合篩選的回報。</p>') : hid ? `<p class="text-sm text-emerald-600 dark:text-emerald-400 text-center py-10">${mtOk}</p>` : '<p class="text-sm text-slate-400 text-center py-10">目前沒有測驗回報。作答時按題目旁的「⚑ 回報」即可記錄。</p>'}`;
 }
 function dnRenderQrep() {
@@ -449,7 +453,7 @@ function dnRenderReports() {
     <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800"><button onclick="dnRpPrompt(true, 'nq')" ${dnOpenRpN(0, 'nq') ? '' : 'disabled'} class="${btn} ${dnLine} !py-1.5 text-xs${dnOpenRpN(0, 'nq') ? '' : ' opacity-40'}" title="含這個字的詳解 JSON、題目原文、出題程式碼；AI 判斷要改 JSON（你合併）還是改 JS">🛠 複製修復提示詞（${dnOpenRpN(0, 'nq')}）</button><button onclick="dnExportReports('json')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 JSON</button><button onclick="dnExportReports('csv')" class="${btn} ${dnLine} !py-1.5 text-xs">匯出 CSV（Excel）</button>
     <label class="${btn} ${dnLine} !py-1.5 text-xs cursor-pointer">匯入合併 JSON<input type="file" accept=".json,application/json" class="hidden" onchange="dnImportReports(this)"></label></div>
     <p class="text-xs text-slate-400 mt-2">回報只存在這個瀏覽器的 localStorage。要彙整時，從手機「匯出 JSON」傳到電腦，再在這裡「匯入合併」（以編號去重，較新的版本優先）。</p>
-    <p class="text-xs text-slate-400 mt-1">🛠 流程：按「複製修復提示詞」貼給 AI（測驗題的回報請到「🧪 測驗回報」處理）→ AI 判斷改 JSON（存檔後用 json_merge_合併JSON.py 合併）還是改 JS（給你修改片段），並產生 JSON（每筆回報的狀態＋管理員回覆）→ 這裡「匯入合併 JSON」。改完自己標「已修正」。</p></div>
+    <p class="text-xs text-slate-400 mt-1">🛠 流程：按「複製修復提示詞」貼給 AI（測驗題的回報請到「🧪 測驗回報」處理）→ AI 判斷改 JSON（存檔後用 json_merge_合併JSON.py 合併）還是改 JS（給你修改片段），並產生 JSON（每筆回報的狀態＋管理員回覆）→ 這裡「匯入合併 JSON」。合併修正檔、push 後，那則回報會自動從雲端清掉；改 JS 或不用改的，自己標「已修正／不處理」。</p></div>
     ${mtHid(hid, '筆')}${list.length ? `<p class="text-xs text-slate-500 mb-2">共 ${list.length} 筆</p>` + list.map(dnRpCard).join('') : `<p class="text-sm text-slate-400 text-center py-10">${all.length ? '沒有符合篩選的回報。' : hid ? mtOk : '目前沒有回報。閱讀或作答時按「⚑ 回報」即可記錄。'}</p>`}`;
 }
 /* 🤖 回報 → AI 提示詞：只收「待處理／處理中」的回報，每筆附上當時的內容與相關資料（題目快照、這個字目前的詳解、文章原文）。
@@ -479,7 +483,7 @@ async function dnRpPrompt(fix, sel) { // sel：'quiz'／'nq'／回報編號陣�
   const blocks = rs.map((r, i) => {
     const x = dnArt(r.qid), sn = r.snap, O = [];
     const w = r.kind === 'quiz' ? String((sn && sn.w) || '') : r.kind === 'vocab' ? String(r.ref || '') : '';
-    O.push(`### 回報 ${i + 1}｜id＝${r.id}｜qid＝${r.qid}（${x ? dnArtLabel(r.qid) : '文章已不存在'}）｜類型：${DRK[r.kind] || r.kind}${r.ref ? '｜位置：' + r.ref : ''}｜目前狀態：${DRS[r.status]}｜回報時間：${dnTime(r.created)}`);
+    O.push(`### 回報 ${i + 1}｜id＝${r.id}｜回報碼＝${dnRpTok(r, now)}｜qid＝${r.qid}（${x ? dnArtLabel(r.qid) : '文章已不存在'}）｜類型：${DRK[r.kind] || r.kind}${r.ref ? '｜位置：' + r.ref : ''}｜目前狀態：${DRS[r.status]}｜回報時間：${dnTime(r.created)}`);
     O.push('回報內容：' + String(r.note || '').replace(/\s+/g, ' ').trim());
     if (r.adminNote) O.push('先前的管理員備註：' + String(r.adminNote).replace(/\s+/g, ' ').trim());
     if (sn && sn.q) {
@@ -535,6 +539,7 @@ A. 一定要有：reports-ai-${stamp}.json（UTF-8、純 JSON、不要包 markdo
 {"app":"toeic-daily-reports","v":1,"reports":[{"id":"","qid":"","status":"fixing","adminNote":"","updated":${now}}]}
 B. 改 JSON 時：w{週}d{天}_extra.json＝{ "week": 週, "day": 天, "extra_vocab": [ 完整的一筆 ] }（week／day 用上面各回報標示的位置）。每筆都是「完整的詳解」，會整筆取代舊的：沒問題的欄位逐字照抄，只改有問題的欄位；新增的項目要照該筆裡既有項目的格式寫齊（ipa 用美式、每筆有 cefr、zh、example）。
 C. 改題庫時：{文章}_quiz.json＝{"a":"文章代號","quiz_items":[{"id":"","a":"","w":"","src":"","kind":"","stem":"","opts":["","","",""],"ans":0,"why":""}],"skipped":[]}（id 沿用要覆蓋的舊題）。ans：單選寫整數；有 2 個以上明確正解且值得一起學時寫陣列（複選題，至少留 1 個錯的選項）。
+B、C 共同規則：${dnRpDoneRule}例：{ "week": 1, "day": 2, "rp_done": ["r…@…"], "extra_vocab": [ … ] }。
 D. 改 JS 時：不要輸出整個檔案，在聊天裡用程式碼區塊，每個修改一組：檔名、「原文」（從我附的程式碼逐字複製，要夠長、在檔案裡唯一）、「改成」、一句話說明。需要看別的程式碼才能改，就直接說要哪個檔案的哪個函式（我可以再給你 qzDistract 等共用函式，或整份 quiz.js），不要憑空猜。
 聊天裡用繁體中文一行一筆列出結論（回報編號＋判斷＋改哪裡）。檔案都無法產生時，才改成輸出 json 程式碼區塊。
 
@@ -2243,6 +2248,12 @@ function dnReviseDl() { // ⬇ 下載現有詳解
   dnToast('已下載「' + C.text + '」現有詳解');
 }
 function dnReviseCopyJson() { const C = dnReviseCtx(); if (!C) return; auCopy(dnReviseJson(C)); dnToast('已複製現有詳解 JSON'); }
+function dnRvReports(C, now) { // 這個字還沒處理的「單字／片語／句子詳解」回報；有任何回報（含題目回報）時，附上回報碼的寫法
+  const K = typeof qzKey === 'function' ? qzKey : dnKey, ks = new Set([K(C.text), K((C.ex && C.ex.lemma) || C.text), dnKey(C.text)]), td = dnQrTodo(dnReports());
+  const v = td.filter(r => r.kind === 'vocab' && r.ref && (ks.has(K(r.ref)) || ks.has(dnKey(r.ref)))), q = td.some(r => r.kind === 'quiz' && r.snap && ks.has(K(r.snap.w || '')));
+  if (!v.length && !q) return [];
+  return ['【這個字還沒處理的回報】', '- ' + dnRpDoneRule, ...v.map(r => '- 回報碼＝' + dnRpTok(r, now) + '｜' + String(r.note || '').replace(/\s+/g, ' ').trim() + (r.adminNote ? '｜先前的判斷：' + String(r.adminNote).replace(/\s+/g, ' ').trim() : '')), ''];
+}
 function dnRevisePrompt(note) {
   const C = dnReviseCtx(); if (!C) return '';
   const now = Date.now(), pe = typeof document !== 'undefined' ? document.getElementById('dn-rv-proper') : null, m = { id: '~rv', qid: idOf(C.s), text: C.text, type: C.type, ctx: C.ctx, from: 0, to: 0, note: '', created: now, updated: now, ...(pe ? { proper: pe.checked ? 1 : 0 } : {}) };
@@ -2257,7 +2268,8 @@ function dnRevisePrompt(note) {
     '- 輸出「完整的一筆」（會用 text 整筆取代舊的，所以不能只寫改過的欄位）；text 必須與現有詳解的 text 完全相同。現有詳解裡的 nw_done、ex_done（待辦完成紀錄）與 usages（別篇的用法，每一筆）一併原樣保留，不可刪除或改寫；其他規則沒提到的欄位也一律原樣抄回。',
     '- 聊天裡用 2–5 行說明你改了哪些欄位、為什麼；檔案裡不要放說明文字。',
     '',
-    ...(typeof qzReviseLines === 'function' ? qzReviseLines(C) : []), // 這個字的測驗題與題目回報（quiz.js）；沒有就不加
+    ...dnRvReports(C, now),
+    ...(typeof qzReviseLines === 'function' ? qzReviseLines(C, now) : []), // 這個字的測驗題與題目回報（quiz.js）；沒有就不加
     '【現有詳解（JSON）】',
     FENCE + 'json',
     JSON.stringify(C.ex, null, 2),
