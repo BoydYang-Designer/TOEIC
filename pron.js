@@ -2038,7 +2038,7 @@ function vpNav(dir) {
   const now = PR.key; let L = null;
   try { L = vpHost().vpNext(); } catch (e) { console.error(e); L = VP.L; } // 照單字練習頁選的順序、用最新的紀錄重排（voicepick.js）
   if (!L) { try { dnToast('🎉 這個範圍沒有題目了'); } catch (e) {} return; }
-  if (L.length > 1 && L[0].k === now) [L[0], L[1]] = [L[1], L[0]]; // 不要連續兩次同一題
+  if (L.length > 1 && L[0].k === now) L.splice(L[1].y === 'd' ? 2 : 1, 0, L.shift()); // 不要連續兩次同一題（英文解釋和它的字不拆開）
   VP.L = L;
   vpShow(0); try { dnToast('這一輪練完了，接著下一輪（' + L.length + ' 題）'); } catch (e) {}
 }
