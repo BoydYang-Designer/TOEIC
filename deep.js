@@ -56,7 +56,7 @@
   }
   function askSel(type) {
     const D = data(); if (!D || !DN.sel) return;
-    sel = { text: DN.sel.text, ctx: DN.sel.ctx || sel.ctx };
+    sel = { text: DN.sel.raw || DN.sel.text, ctx: DN.sel.ctx || sel.ctx };
     DN.sel = null; dnBar();
     if (type !== 'story') return dpAsk(type);
     const w = /^[A-Za-z][A-Za-z' -]{0,39}$/.test(sel.text) && kk(sel.text) !== kk(D.e.text) ? sel.text : ''; // 短文：圈到的字一起綁定
@@ -69,7 +69,7 @@
   const keepB = x => { try { if (x.words.length) localStorage.setItem(BKEY, JSON.stringify(x)); else localStorage.removeItem(BKEY); } catch (e) { dnToast('儲存失敗'); } tray(); };
   function cmpAdd() {
     const D = data(); if (!D || !DN.sel) return;
-    let t = DN.sel.text.trim();
+    let t = (DN.sel.raw || DN.sel.text).trim();
     if (!/^[A-Za-z][A-Za-z' -]{0,39}$/.test(t)) return dnToast('比較籃只收單字或短片語');
     t = t.replace(/^[A-Z](?=[a-z' -]*$)/, ch => ch.toLowerCase()); // 句首大寫改回小寫（Edit → edit）
     const B = basket(); if (!B.words.length) B.word = D.e.text; // 第一次加入時的那一頁＝主字

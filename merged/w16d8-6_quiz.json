@@ -1,0 +1,282 @@
+{
+  "a": "w16d8-6",
+  "quiz_items": [
+    {
+      "id": "w16d8-6-drain-p-1",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Constant interruptions can ______ your energy long before lunch.",
+      "opts": [
+        "drag",
+        "drainage",
+        "drain",
+        "draining"
+      ],
+      "ans": 2,
+      "why": "drain your energy 是「耗光精力」，can 後面接原形動詞；drag 是拖拉，drainage 是名詞，draining 不能直接接在 can 後。",
+      "cov": [
+        "col:drain your energy",
+        "cf:drag"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-p-2",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Leaving the video call app open will ______ the battery quickly.",
+      "opts": [
+        "drain",
+        "train",
+        "drag",
+        "drainage"
+      ],
+      "ans": 0,
+      "why": "drain the battery 是「耗光電池」；train 是訓練，drag 是拖拉，drainage 是名詞「排水」。",
+      "cov": [
+        "col:drain the battery",
+        "cf:train"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-p-3",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "Outdated software can ______ resources that the firm needs elsewhere.",
+      "opts": [
+        "drag",
+        "drainage",
+        "drained",
+        "drain"
+      ],
+      "ans": 3,
+      "why": "drain resources 是「消耗資源」，can 後面接原形動詞；drag 意思不符，drainage 是名詞，drained 是過去式。",
+      "cov": [
+        "col:drain resources",
+        "sn:v:耗盡 精力 金錢"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-p-4",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "The company raised salaries to stop the brain ______ to foreign competitors.",
+      "opts": [
+        "train",
+        "drain",
+        "drag",
+        "drainage"
+      ],
+      "ans": 1,
+      "why": "brain drain 是「人才外流」的固定說法，其他選項不能和 brain 組成這個意思。",
+      "cov": [
+        "col:brain drain"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-p-5",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "pattern",
+      "kind": "片語句型",
+      "stem": "If the client cancels now, months of hard work will go down the ______.",
+      "opts": [
+        "train",
+        "drain",
+        "drag",
+        "drainage"
+      ],
+      "ans": 1,
+      "why": "go down the drain 表示「付諸流水」，是固定片語，不能換成其他字。",
+      "cov": [
+        "col:go down the drain"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-n-1",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Please ______ all the water from the coffee machine before moving it.",
+      "opts": [
+        "train",
+        "drag",
+        "drainage",
+        "drain"
+      ],
+      "ans": 3,
+      "why": "drain the water 是「把水排掉」；train 是訓練，drag 是拖拉，drainage 是名詞，不能用在祈使句開頭動詞的位置。",
+      "cov": [
+        "sn:v:排掉 液體",
+        "pos:v:耗盡 排掉"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-n-2",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "note",
+      "kind": "重點",
+      "stem": "A plumber was called because the restroom ______ was blocked.",
+      "opts": [
+        "drain",
+        "train",
+        "drag",
+        "draining"
+      ],
+      "ans": 0,
+      "why": "這裡需要名詞 drain「排水管」作主詞；train、drag 意思不符，draining 不是指水管。",
+      "cov": [
+        "pos:n:排水管 消耗",
+        "cf:train"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-n-3",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Keeping the unused warehouse is a constant ______ on our finances.",
+      "opts": [
+        "train",
+        "drainage",
+        "drain",
+        "drained"
+      ],
+      "ans": 2,
+      "why": "a drain on 表示「對…的消耗」，drain 在此是名詞；drainage 指排水，drained 是動詞過去式或形容詞。",
+      "cov": [
+        "pos:n:排水管 消耗"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-g-1",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "The office renovation ______ our budget, so we postponed the annual party.",
+      "opts": [
+        "trained",
+        "dragged",
+        "drained",
+        "drainage"
+      ],
+      "ans": 2,
+      "why": "受詞是 budget 時，drain 表示「耗掉」，過去式是 drained；drainage 是名詞，trained、dragged 意思不符。",
+      "cov": [
+        "gn:the project drained our budget",
+        "sn:v:耗盡 精力 金錢"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-g-2",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "Everyone agreed that the three-hour contract negotiation was extremely ______.",
+      "opts": [
+        "draining",
+        "drained",
+        "drain",
+        "drainage"
+      ],
+      "ans": 0,
+      "why": "形容事情「令人耗神」用 draining；drained 用來形容人的感受，drain、drainage 不能放在 extremely 後作形容詞。",
+      "cov": [
+        "gn:the meeting was draining"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-g-3",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "grammar_note",
+      "kind": "文法",
+      "stem": "After answering complaints all day, the receptionist felt completely ______.",
+      "opts": [
+        "draining",
+        "drain",
+        "drainage",
+        "drained"
+      ],
+      "ans": 3,
+      "why": "形容人「精疲力盡」用 drained；draining 是形容事情令人耗神。",
+      "cov": [
+        "gn:the meeting was draining"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-n-4",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Some employees drain their energy ______ about rumors they cannot control.",
+      "opts": [
+        "worry",
+        "worrying",
+        "worried",
+        "worries"
+      ],
+      "ans": 1,
+      "why": "drain energy + V-ing 表示「因為做某事而耗盡精力」，所以用 worrying。",
+      "cov": [
+        "note:main",
+        "col:drain your energy"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-n-5",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Poor ______ caused the company parking lot to flood after the storm.",
+      "opts": [
+        "drain",
+        "drainage",
+        "drained",
+        "drainable"
+      ],
+      "ans": 1,
+      "why": "drainage 是不可數名詞「排水（系統）」；drain 是可數名詞，單數前需要冠詞，drained、drainable 不是名詞。",
+      "cov": [
+        "der:drainage"
+      ]
+    },
+    {
+      "id": "w16d8-6-drain-n-6",
+      "a": "w16d8-6",
+      "w": "drain",
+      "src": "note",
+      "kind": "重點",
+      "stem": "Running the booth alone for three days would ______ even our most energetic salesperson.",
+      "opts": [
+        "exhaust",
+        "drainage",
+        "drain",
+        "exhaustion"
+      ],
+      "ans": [
+        0,
+        2
+      ],
+      "why": "exhaust 強調徹底累壞，drain 強調精力逐漸流失，兩者都可用；drainage 和 exhaustion 是名詞，不能接在 would 後。",
+      "cov": [
+        "sim:exhaust"
+      ]
+    }
+  ],
+  "skipped": []
+}

@@ -2002,10 +2002,13 @@ function dpDrop() { delete cur.dp; EXR = null; DPTOP = { k: '', y: 0 }; render()
 function dpKeep() { const b = document.getElementById('dp-body'); if (b) DPTOP = { k: b.dataset.k, y: b.scrollTop }; } // 重畫前記住捲動位置
 function dpTop() { const b = document.getElementById('dp-body'); if (b) b.scrollTop = 0; }
 /* 五張卡片最上面的進度條（0–100，style.css 的 .dp-btns>button::before 讀 --p）；只讀現有紀錄：
-   本篇文章／詳解延伸＝練過口說的單字、片語數 ÷ 全部（句子不算）；隨堂測驗＝做完後的得分；語音練習／綜合測驗＝和文章總表同一條（pgOf） */
+   本篇文章／詳解延伸＝分左右兩半：左半＝🔊 聽力、右半＝🎙 口說，各是裡面每個單字、片語「練習度」（dyPrLine 的聽力、口說，整份詳解）的平均，沒練的算 0、句子不算，只聽不念最多半條；隨堂測驗＝做完後的得分；語音練習／綜合測驗＝和文章總表同一條（pgOf） */
 function dpBarsOf(x) {
   const { art, ext } = dyLibItems(x), r = rec(x), n = x.questions.length;
-  const said = g => { const v = g.word.concat(g.phrase), k = v.filter(o => prBest(prNorm(o.k === 'core' ? o.v.word : o.m.text)) > 0).length; return { p: v.length ? k / v.length * 100 : 0, t: `練過口說 ${k}/${v.length} 個單字、片語` }; };
+  const said = g => {
+    const v = g.word.concat(g.phrase).map(o => dyPrGet(idOf(x), o.i, o.k === 'core' ? '' : dyText(x, o)) || { pl: 0, pct: 0 }), avg = k => v.length ? v.reduce((t, r) => t + Math.min(100, r[k]), 0) / v.length : 0;
+    const l = avg('pl'), s = avg('pct'), f = n => Math.round(n * 10) / 10; return { l, s, t: `左半＝聽力 ${f(l)}%（每項聽 ${PR_PL_FULL} 次滿格）、右半＝口說 ${f(s)}%（照分數）；整份詳解的平均，沒練的算 0` };
+  };
   let g = null; try { g = pgOf(x); } catch (e) { console.error(e); }
   return {
     art: said(art), ext: said(ext), quiz: { p: r.done && n ? r.score / n * 100 : 0, t: r.done ? `得分 ${r.score}/${n}` : '還沒做完' },
@@ -2019,7 +2022,9 @@ function dpBarsPaint() { // 只改進度長度，不重畫文章
   const B = dpBarsOf(x);
   w.querySelectorAll('button').forEach(b => {
     const o = B[(/^dpOpen\('(\w+)'\)/.exec(b.getAttribute('onclick')) || [])[1] || 'qz']; if (!o) return;
-    b.style.setProperty('--p', (o.p > 0 ? Math.max(4, o.p) : 0) + '%'); b.title = o.t;
+    const w = n => (n > 0 ? Math.max(4, n) : 0); b.title = o.t;
+    if (o.l == null) { b.style.setProperty('--p', w(o.p) + '%'); return; }
+    b.classList.add('dp-2'); b.style.setProperty('--l', w(o.l) / 2 + '%'); b.style.setProperty('--s', 50 + w(o.s) / 2 + '%'); // 左半聽力、右半口說
   });
 }
 function dpBarsSoon() { clearTimeout(DPB_TM); DPB_TM = setTimeout(() => { dpBarsPaint(); dyPrPaint(); }, 250); } // 練完發音、題數算好後更新
