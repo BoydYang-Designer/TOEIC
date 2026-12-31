@@ -13,6 +13,7 @@ const DAI = { open: false, tab: 'files', chk: {}, note: '', blobs: {}, pre: fals
 const DAI_ART = '@article'; // 特殊項目：只含目前這一篇的 JSON（檔名依目前文章，如 w1d1.json）
 const DAI_FILES = [
   [DAI_ART, '只有「目前這一篇」的資料（含 _spec 規格），檔名會是這篇的編號，例如 w1d1.json。改這篇的詳解、翻譯、題目時給這個就夠，比整份 daily.json 小很多。'],
+  ['dailydata.js', '讀題庫 daily.json：問有沒有新版、存在這台裝置、下載進度與重試（djGet）。'],
   ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁；文章頁「📄 本篇文章／🔗 詳解延伸」的入庫分類在 dyLibItems）。改頁面流程或資料結構時給。很大。'],
   ['ux.js', '使用體驗：載入進度、考題延後載入（qzEnsure）、單字小卡片、手機縮成一排、重新整理留在原文章、電腦上一頁、連續聽。'],
   ['notes.js', '回報、入庫、選字面板（圈選後跳出的入庫列 dnBar）、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
@@ -64,8 +65,7 @@ const daiSel = () => DAI_FILES.map(r => r[0]).filter(n => DAI.chk[n]);
 /* 這一篇的 JSON：讀 daily.json（不快取整份），只留目前這篇；若是 { _spec, items } 就一併保留 _spec */
 async function daiBuildArt() {
   const x = find(cur.w, cur.d); if (!x) throw 0;
-  const r = await fetch('daily.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
-  const j = await r.json(), hit = itemsOf(j).filter(a => a.week == x.week && a.day == x.day); if (!hit.length) throw 0;
+  const j = await djGet(), hit = itemsOf(j).filter(a => a.week == x.week && a.day == x.day); if (!hit.length) throw 0;
   const o = Array.isArray(j) ? hit : { _spec: j._spec, items: hit };
   return new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' });
 }

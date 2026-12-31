@@ -3,20 +3,10 @@
 
 /* ===== 1. 載入題庫：顯示進度；先放上次的總表（只供看與預先點選），題庫好了才換成真的 ===== */
 const UX = { ready: false, pend: null, snapT: 0, snapSig: '' };
-async function uxFetchJson(url) { // 讀大檔並回報進度。伺服器有壓縮時拿不到總大小，所以用上一次的大小估計
-  const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status);
-  if (!r.body || !r.body.getReader) return r.json();
-  let total = 0; try { total = +localStorage.getItem('dailyDataLen') || 0; } catch (e) {}
-  const rd = r.body.getReader(), parts = []; let n = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; uxLoadPct(total ? Math.min(99, Math.round(n / total * 100)) : 0); }
-  try { localStorage.setItem('dailyDataLen', n); } catch (e) {}
-  uxLoadPct(100);
-  return new Response(new Blob(parts)).json();
-}
-function uxLoadPct(p) {
+function uxLoadPct(o) { // o＝dailydata.js 的 djGet 回報的進度
   const b = document.getElementById('ux-ld'); if (!b) return;
-  b.querySelector('i').style.width = (p || 8) + '%';
-  b.querySelector('span').textContent = p >= 100 ? '整理題庫中…' : '正在載入題庫…' + (p ? ' ' + p + '%' : '（第一次比較久）');
+  b.querySelector('i').style.width = (o.parse ? 100 : o.pct || 8) + '%';
+  b.querySelector('span').textContent = o.parse ? '整理題庫中…' : (o.no > 1 ? '重新載入題庫（第 ' + o.no + ' 次）…' : '正在載入題庫…') + (o.pct ? ' ' + o.pct + '%' : o.mb ? ' ' + o.mb + ' MB' : '');
 }
 const uxSnapUrl = 'ux-home-snapshot'; // 上次總表的畫面，只存在這台裝置（Cache Storage，不佔學習紀錄的空間）
 async function uxLoadStart(useSnap) {

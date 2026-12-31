@@ -7,17 +7,17 @@ daily_timestamps_文章對時.py — 為 TOEIC Daily Coach 的 mp3 產生「句�
           （有帶參數就不再跳出選檔視窗，直接處理）
 原理：用 faster-whisper 聽出每個字的時間，再與 daily.json 裡該天的 passage 對齊，
       只在對應那一天新增／更新 "timing" 欄位，其他資料一律不動。
-【逐字對時】timing 每一句多一個 "words"：[[字元起, 字元迄, 開始秒, 結束秒], ...]，語音練習的語調曲線靠它把每個字釘在曲線上。
+【逐字對時】timing 每一句多一個 "words"：[[字元起, 字元迄, 開始秒, 結束秒], ...]，逐字亮起來、長句分段都靠它。
   舊資料（沒有 words）重新執行一次就會自動補上。
 第一次執行會自動安裝 faster-whisper 並下載語音模型（約 150MB，需連網）。
 
-【語調曲線】除了 timing，也會順便把整個 mp3 的「音高（F0）＋音量」算出來，寫進同一天的 "prosody" 欄位，
-  網頁「語音練習 → 一句一句」會畫成曲線給你看（高低起伏＝語調、底下的柱狀＝輕重）。
-  只用 numpy 計算，不需要另外安裝東西；4 分鐘的音檔約幾秒。
+【只存需要的結果】對時的時候會把整個 mp3 的音高、音量算一次，拿來判斷重音和「哪裡安靜、可以切」，算完就丟掉，不寫進 daily.json。
+  寫進 daily.json 的只有：timing（每句時間、逐字時間、stress、acc、clip、cut）和 "prosody": {"src": mp3 檔案大小}（判斷 mp3 有沒有換過）。
+  clip／cut 由 clips_文章片段清單.py 的 annotate 計算，說明在那裡。
   每個選到的 mp3 會自己判斷要做什麼：
-    ・還沒有 timing                → 聽寫對時（慢）＋算曲線
-    ・已有 timing、但沒有曲線／曲線是舊版 → 只補曲線，不重新聽寫（很快）← 補舊檔就是選舊的 mp3 再跑一次
-    ・mp3 檔案跟上次算曲線時不一樣（重錄過）→ 視為音檔換了，重新對時＋重算曲線
+    ・還沒有 timing                → 聽寫對時（慢）＋重音、片段
+    ・已有 timing，但缺重音或片段資料 → 只補這些，不重新聽寫（很快）
+    ・mp3 檔案跟上次對時的不一樣（重錄過）→ 視為音檔換了，重新對時
     ・已經都有、也沒換過           → 略過
   想強制全部重新對時：命令列加 --retime（或把下方 RETIME_EXISTING 改成 True）。
 
@@ -34,7 +34,7 @@ daily_timestamps_文章對時.py — 為 TOEIC Daily Coach 的 mp3 產生「句�
 import sys, os, re, json, subprocess, difflib, traceback, math
 
 MODEL = "base.en"   # 想更準可改 "small.en"（較慢、模型較大）
-RETIME_EXISTING = False   # True＝已經有 timing 的檔案也一律重新聽寫對時（跟舊版一樣）；False＝有 timing 就只補曲線
+RETIME_EXISTING = False   # True＝已經有 timing 的檔案也一律重新聽寫對時（跟舊版一樣）；False＝有 timing 就只補缺的重音／片段資料
 
 # 一句話要同時滿足這些條件才算「對到」並寫入 timing；沒過的句子會在報告顯示 ✗，維護總覽會顯示「部分」
 #   min_ratio：這句的字有多少比例在辨識結果裡找得到（舊版是 0.3，太鬆）
@@ -441,13 +441,10 @@ def transcribe_cached(model_getter, mp3, cache_dir, prompt=None, log=print):
     return words
 
 
-# ───────────────────────── 語調曲線：音高（F0）＋音量，整個 mp3 一條線 ─────────────────────────
-# 寫進 daily.json 該天的 "prosody"：{"v":1,"hop":0.05,"src":<mp3 檔案大小>,"f0":[Hz…],"vol":[0–100…]}
+# ───────────────────────── 音高（F0）＋音量：只在對時的時候用，不寫進 daily.json ─────────────────────────
+# analyze_prosody 回傳 {"hop":0.05,"f0":[Hz…],"vol":[0–100…]}
 #   f0 ：每 hop 秒一個點，單位 Hz（整數），0＝沒有音高（無聲、氣音、停頓）
 #   vol：每 hop 秒一個點，0–100（以這個音檔最大聲的地方當 100，往下 50 dB 當 0）
-#   src：mp3 的檔案大小；mp3 換掉（重錄）後大小不同 → 下次執行會知道曲線過期，自動重算
-#   網頁依 timing 的 start/end 從這條線切出每一句，所以句子被合併、剪裁微調都不用重算。
-PROSODY_VER = 1
 P_SR, P_HOP, P_WIN = 16000, 800, 1024      # 取樣率；每 800 點（0.05 秒）一格；每格看 1024 點（64ms）
 P_FMIN, P_FMAX = 65.0, 420.0               # 找音高的範圍（男聲約 85–180、女聲約 165–255）
 P_VOICED = 0.38                            # 週期性要有多明顯才算「有音高」（0–1，越高越嚴格）
@@ -482,7 +479,7 @@ def _p_decode(mp3):
 
 
 def analyze_prosody(mp3, log=print):
-    """讀 mp3 → 回傳 prosody 字典。只用 numpy（faster-whisper 已經裝了），不需要 librosa。"""
+    """讀 mp3 → 回傳音高、音量。只用 numpy（faster-whisper 已經裝了），不需要 librosa。"""
     import numpy as np
     y = np.asarray(_p_decode(mp3), dtype=np.float64)
     n = max(1, int(np.ceil(len(y) / P_HOP)))
@@ -528,8 +525,7 @@ def analyze_prosody(mp3, log=print):
     f0 = _p_clean(f0)
     v = np.clip(100 + (db - top) * 100.0 / 50.0, 0, 100)
     v[rms < 1e-6] = 0
-    return {"v": PROSODY_VER, "hop": P_HOP / P_SR,
-            "src": os.path.getsize(mp3),
+    return {"hop": P_HOP / P_SR,
             "f0": [int(round(x)) for x in f0], "vol": [int(round(x)) for x in v]}
 
 
@@ -568,7 +564,7 @@ def _p_clean(f0):
 # ───────────────────────── 重音標註：句子重音（聽 mp3 的數據）＋ 單字重音（發音字典） ─────────────────────────
 # 寫進 daily.json 該天 timing 每一句的 "stress"（句子重音字的起始字元位置）與 "acc"（單字重音，平的 [位置, 字元, 位置, 字元…]）。
 STRESS_FRAC = 0.4                 # 內容字裡取前 40% 當句子重音（至少 1 個）
-W_VOL, W_DUR, W_F0 = 1.0, 1.0, 0.7   # 響度、每音節長度、音高 的權重（網頁錄音比對用同一套）
+W_VOL, W_DUR, W_F0 = 1.0, 1.0, 0.7   # 響度、每音節長度、音高 的權重
 STOP = set("a an the to of in on at by for from with and or but so that this these those is are was were be been am it its as if into than then there their they them he she we you your our us i me my his her will would can could shall should may might do does did has have had not no up out about over per via".split())
 _CMU = None
 
@@ -765,11 +761,20 @@ def transcribe(model, mp3, prompt=None):
     return words
 
 
-def fresh_prosody(entry, mp3):
-    """這天已經有、而且是用目前這個 mp3 算的最新版曲線？"""
-    pr = entry.get("prosody")
-    return (isinstance(pr, dict) and pr.get("v") == PROSODY_VER and bool(pr.get("f0"))
-            and pr.get("src") == os.path.getsize(mp3))
+def clips_mod(root):
+    """借用 clips_文章片段清單.py（哪裡安靜、能不能直接播文章 mp3，只在那裡判斷）。"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("clips_mod", os.path.join(root, "clips_文章片段清單.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def complete(entry, mp3):
+    """這天的對時是用目前這個 mp3 做的，而且重音、片段資料都有了？"""
+    pr, tm = entry.get("prosody"), entry.get("timing") or []
+    return (isinstance(pr, dict) and pr.get("src") == os.path.getsize(mp3)
+            and all("clip" in t and (not t.get("words") or "stress" in t) for t in tm))
 
 
 def main():
@@ -794,7 +799,7 @@ def main():
     if mp3s and jpath:
         print(f"由參數帶入：{len(mp3s)} 個音檔 → {jpath}")
     else:
-        mp3s = filedialog.askopenfilenames(title="1/2 選擇 mp3 音檔（可複選；舊檔也選，會自動補語調資料與重音標註）", initialdir=here,
+        mp3s = filedialog.askopenfilenames(title="1/2 選擇 mp3 音檔（可複選；舊檔也選，會自動補重音和片段資料）", initialdir=here,
                                            filetypes=[("音檔", "*.mp3 *.wav *.m4a"), ("所有檔案", "*.*")])
         if not mp3s: return print("已取消。")
         jpath = filedialog.askopenfilename(title="2/2 選擇要寫入的 daily.json", initialdir=here,
@@ -809,8 +814,8 @@ def main():
         return messagebox.showerror("格式錯誤", "daily.json 需為陣列，或含 items 陣列的物件。")
 
     print(f"共選了 {len(mp3s)} 個音檔｜模型：{MODEL}" + ("｜強制重新對時" if retime else ""))
-    model = None   # 要聽寫時才載入（只補曲線的檔案不需要模型）
-    n_time, n_curve, n_stress, failed, partial, skipped = 0, 0, 0, [], [], []
+    model = None   # 要聽寫時才載入（只補重音／片段的檔案不需要模型）
+    n_time, n_mark, failed, partial, skipped = 0, 0, [], [], []
 
     for mp3 in sorted(mp3s):
         name = os.path.basename(mp3)
@@ -844,17 +849,15 @@ def main():
 
         # 這個檔案要做什麼？
         old = entry.get("prosody")
-        changed = isinstance(old, dict) and old.get("src") not in (None, os.path.getsize(mp3))   # 曲線是用別的 mp3 算的 → 音檔換過
+        changed = isinstance(old, dict) and old.get("src") not in (None, os.path.getsize(mp3))   # 上次是用別的 mp3 對時 → 音檔換過
         no_words = bool(entry.get("timing")) and any(isinstance(t, dict) and not t.get("words") for t in entry["timing"]
                                                    if t.get("end", 0) - t.get("start", 0) > 0.0)   # 舊版對時沒有逐字時間
         # 文稿改過、有句子還沒有時間（用「全.py」套用文稿時會留下沒改到的句子）→ 也要重新對時，不能當成已完成
         have = {(t.get("from"), t.get("to")) for t in entry.get("timing") or [] if isinstance(t, dict)}
         edited = bool(entry.get("edited") and have) and any(r not in have for r in split_sentences(entry["passage"]))
         need_time = retime or not entry.get("timing") or changed or no_words or edited
-        need_stress = bool(entry.get("timing")) and any(isinstance(q, dict) and q.get("words") and "stress" not in q for q in entry["timing"])
-        need_curve = need_time or not fresh_prosody(entry, mp3) or need_stress
-        if not need_curve:
-            print("✓ 已經有 timing、語調資料和重音標註，略過（要重新對時請加 --retime）。")
+        if not need_time and complete(entry, mp3):
+            print("✓ 已經有 timing、重音標註和片段資料，略過（要重新對時請加 --retime）。")
             skipped.append(name)
             continue
         if no_words and not retime and not changed:
@@ -862,7 +865,7 @@ def main():
         if edited and not changed and not no_words and not retime:
             print("※ 這篇改過文稿，有句子還沒有時間，重新對時。")
         if changed and not retime and entry.get("timing"):
-            print("※ 這個 mp3 跟上次算曲線時不一樣（重錄過？），重新對時並重算曲線。")
+            print("※ 這個 mp3 跟上次對時的不一樣（重錄過？），重新對時。")
 
         timing = None
         if need_time:
@@ -882,44 +885,41 @@ def main():
                 failed.append(f"{name}（沒有句子對得上）")
                 continue
         else:
-            print("已有 timing，只補語調資料／重音標註（不需要聽寫）。")
+            print("已有 timing，只補重音標註／片段資料（不需要聽寫）。")
 
         old_t = entry.get("timing") or []
         if timing is not None and old_t and len(timing) < len(old_t) and not retime:
-            # 新結果比原本少很多句：多半是 mp3 和這一天的文稿不是同一篇。不覆蓋，原本的 timing 與曲線都保留
+            # 新結果比原本少很多句：多半是 mp3 和這一天的文稿不是同一篇。不覆蓋，原本的 timing 保留
             print(f"✗ 這次只對到 {len(timing)} 句，原本有 {len(old_t)} 句；為了不蓋掉原本的資料，略過這個檔案。")
             print("  （檔名對應到 Week %d Day %d，請確認 mp3 檔名；真的要覆蓋請加 --retime）" % (week, day))
             failed.append(f"{name}（只對到 {len(timing)}/{len(old_t)} 句，已保留原本的 timing；檔名是否對應到正確的那一天？）")
             continue
 
         try:
-            if not need_time and fresh_prosody(entry, mp3):
-                pros = entry["prosody"]
-                print("語調資料已是最新，沿用。")
-            else:
-                print("計算語調資料（音高＋音量）…")
-                pros = analyze_prosody(mp3)
-                voiced = sum(1 for v in pros["f0"] if v > 0)
-                print(f"  共 {len(pros['f0'])} 點（{len(pros['f0']) * pros['hop']:.1f} 秒），有音高的佔 {voiced / max(1, len(pros['f0'])):.0%}")
+            print("分析聲音（音高＋音量，判斷重音和安靜的地方）…")
+            pros = analyze_prosody(mp3)
+            voiced = sum(1 for v in pros["f0"] if v > 0)
+            print(f"  共 {len(pros['f0'])} 點（{len(pros['f0']) * pros['hop']:.1f} 秒），有音高的佔 {voiced / max(1, len(pros['f0'])):.0%}")
         except Exception as e:
             traceback.print_exc()
-            print("⚠ 語調資料計算失敗（timing 仍會照常寫入，但這次沒有重音標註）。")
-            failed.append(f"{name}（語調資料失敗：{e}）")
+            print("⚠ 聲音分析失敗（timing 仍會照常寫入，但這次沒有重音標註和片段資料）。")
+            failed.append(f"{name}（聲音分析失敗：{e}）")
             pros = None
 
         tm = timing if timing is not None else entry.get("timing")
         if pros is not None and tm:
             try:
                 ss = annotate_stress(entry["passage"], tm, pros)
-                n_stress += 1
+                clips_mod(os.path.dirname(os.path.abspath(jpath))).annotate(entry["passage"], tm, pros["vol"])
+                n_mark += 1
                 print(f"重音標註：{ss['sent']} 句、句子重音 {ss['stressed']} 個字、單字重音 {ss['acc']} 個字")
                 if ss["bad"]:
                     bad = sorted(set(w.lower() for w in ss["bad"]))
                     print(f"  ⚠ 這些字查不到字典或拼字對不上，沒有標單字重音（可在該句的 acc 手動補）：{', '.join(bad)}")
             except Exception as e:
                 traceback.print_exc()
-                print("⚠ 重音標註失敗（timing 與語調資料仍會寫入）。")
-                failed.append(f"{name}（重音標註失敗：{e}）")
+                print("⚠ 重音標註／片段資料失敗（timing 仍會寫入）。")
+                failed.append(f"{name}（重音標註／片段資料失敗：{e}）")
 
         if timing is not None:
             entry["timing"] = timing
@@ -928,32 +928,27 @@ def main():
             if len(timing) < total:
                 partial.append(f"{name}（{len(timing)}/{total}）")
         if pros is not None:
-            entry["prosody"] = pros
-            n_curve += 1
+            entry["prosody"] = {"src": os.path.getsize(mp3)}
         elif timing is not None:
-            entry.pop("prosody", None)   # 音檔換了但曲線算不出來：不要留舊的
+            entry.pop("prosody", None)   # 音檔換了但分析失敗：不要留舊的
 
-    if n_time == 0 and n_curve == 0 and n_stress == 0:
+    if n_time == 0 and n_mark == 0:
         if failed:
             msg = "所有檔案都處理失敗，未寫入任何資料。\n\n" + "\n".join(failed)
             print("\n" + msg)
             return messagebox.showerror("沒有可寫入的資料", msg)
-        msg = "選的檔案都已經有 timing、語調資料和重音標註，沒有需要更新的。\n（要重新對時：命令列加 --retime）"
+        msg = "選的檔案都已經有 timing、重音標註和片段資料，沒有需要更新的。\n（要重新對時：命令列加 --retime）"
         print("\n" + msg)
         return messagebox.showinfo("沒有變更", msg)
 
     json_merge().write_main(jpath, data, compact=True)
     try:   # 重新判斷哪些句子能直接播文章 mp3（audio/daily/clips.json）
-        import importlib.util
         root = os.path.dirname(os.path.abspath(jpath))
-        cs = importlib.util.spec_from_file_location("clips_mod", os.path.join(root, "clips_文章片段清單.py"))
-        cm = importlib.util.module_from_spec(cs)
-        cs.loader.exec_module(cm)
-        cm.update(root)
+        clips_mod(root).update(root)
     except Exception as e:
         print(f"⚠ 文章原句清單沒有更新（對時已存好）；請執行 scan_audio_更新音檔索引.py：{e}")
 
-    msg = f"完成！對時 {n_time} 個、語調資料 {n_curve} 個、重音標註 {n_stress} 個（模型：{MODEL}）。"
+    msg = f"完成！對時 {n_time} 個、重音標註和片段資料 {n_mark} 個（模型：{MODEL}）。"
     if skipped:
         msg += f"\n略過 {len(skipped)} 個（已經完成）。"
     if partial:

@@ -2,6 +2,7 @@
 """clips_文章片段清單.py — 判斷「單字的文章那一句」能不能直接播文章 mp3，寫進 audio/daily/clips.json
 
 平常不用自己執行：對時（daily_timestamps_文章對時.py）和「更新音檔清單」（scan_audio_更新音檔索引.py）會自動呼叫。
+每一句「播放起點／終點」在對時的時候就用 mp3 的音量算好（annotate），存在 timing 的 clip；daily.json 不再存整條音量資料。
 auto_speech_產生語音mp3.py 也用同一套判斷：能播文章的句子不列入「缺 mp3」。
 雙擊執行＝重新判斷一次並顯示結果。只讀 daily.json 和檔案大小，不讀、不產生、不移動任何 mp3。
 
@@ -14,6 +15,7 @@ clips.json：{ v, items: { 句子識別碼: [文章id, timing 第幾段（0 起�
 規則：清單裡已經有的句子，條件沒變就維持原樣；本來就有自錄 mp3、又不在清單裡的句子，照舊播自錄的。
 """
 import json
+import math
 import os
 import re
 import sys
@@ -80,16 +82,16 @@ def split_sentences(text):
 
 
 def _ready(root, x):
-    """這篇的 mp3、對時、音量資料都在，而且互相符合。"""
+    """這篇的 mp3、對時、播放起點終點（timing 的 clip）都在，而且互相符合。"""
     T, P = x.get('timing'), x.get('prosody') or {}
     f = os.path.join(root, x['audio']) if x.get('audio') else os.path.join(root, 'audio', 'daily', art_id(x) + '.mp3')
     try:
         size = os.path.getsize(f)
     except OSError:
         return False
-    if size < 1000 or not isinstance(T, list) or not T or not P.get('vol') or P.get('hop') != HOP:
+    if size < 1000 or not isinstance(T, list) or not T or not P.get('src') or any('clip' not in t for t in T):
         return False
-    if P.get('src') and P['src'] != size:   # 對時之後又換過 mp3
+    if P['src'] != size:   # 對時之後又換過 mp3
         return False
     try:
         return all(t['start'] < t['end'] for t in T) and {(t['from'], t['to']) for t in T} <= set(split_sentences(x['passage']))
@@ -97,12 +99,11 @@ def _ready(root, x):
         return False
 
 
-def _cut(x, i, thr):
+def _cut(passage, T, V, i, thr):
     """第 i 段 → [播放起點, 播放終點]；不適合時回傳 None。播到真的安靜為止（對時的 end 常常早 0.3～0.6 秒），但不碰到隔壁句。"""
-    T, V = x['timing'], x['prosody']['vol']
     N, t = len(V), T[i]
     S, E = t['start'], t['end']
-    n, d = len(re.findall(r"[A-Za-z0-9][\w'’-]*", x['passage'][t['from']:t['to']])), E - S
+    n, d = len(re.findall(r"[A-Za-z0-9][\w'’-]*", passage[t['from']:t['to']])), E - S
     if d < 0.5 or n / d > 5.5 or (n > 2 and n / d < 1):   # 太短、每秒字數不合理：對時可疑
         return None
 
@@ -143,6 +144,35 @@ def _cut(x, i, thr):
     return None if t1 < E - 0.1 or t1 - t0 < 0.4 else [round(t0, 2), round(t1, 2)]
 
 
+def _soft(W, nxt, V):
+    """每個字和下一個字之間：連著念的地方，附近最小聲的那一格（網頁 sentcut.js 把長句切小段時用，兩邊算法要一致）。
+    W＝這一句的逐字時間、nxt＝下一句的第一個字。一個字一個字元：數字＝從空檔中點前 0.1 秒起算第幾格，-＝有停頓或沒有資料。"""
+    out = []
+    for p, q in zip(W, W[1:] + nxt):
+        a, b = p[3], max(p[3], q[2])
+        mid, best, lo = (a + b) / 2, None, math.inf
+        k0 = k = math.ceil((mid - 0.1) / HOP - 0.5)
+        while b - a < 0.12 and (k + 0.5) * HOP <= mid + 0.1:
+            if 0 <= k < len(V):
+                s = V[k] + abs((k + 0.5) * HOP - mid) * 60
+                if s < lo:
+                    best, lo = k - k0, s
+            k += 1
+        out.append('-' if best is None else str(best))
+    return ''.join(out).ljust(len(W), '-')
+
+
+def annotate(passage, timing, vol):
+    """對時的時候呼叫：用整個 mp3 的音量（每 0.05 秒一格，0–100）算好需要的結果，寫進每一句，音量本身就不用存。
+    clip＝[播放起點, 播放終點]，切不乾淨或對時可疑是 []；cut＝長句切小段用（見 _soft），沒有逐字時間的句子沒有。"""
+    thr = max(12, sorted(vol)[len(vol) // 20] + 5)   # 安靜的標準：有背景聲的文章放寬一點
+    for i, t in enumerate(timing):
+        t['clip'] = _cut(passage, timing, vol, i, thr) or []
+        t.pop('cut', None)
+        if t.get('words'):
+            t['cut'] = _soft(t['words'], (timing[i + 1].get('words') or [])[:1] if i + 1 < len(timing) else [], vol)
+
+
 def build(root, items=None):
     """→ (clips, state)。state：{句子識別碼: 'clip'／'wait'／'rec'}，只含文章裡的句子。只計算，不寫檔。"""
     root = str(root)
@@ -167,9 +197,6 @@ def build(root, items=None):
         a, p = art_id(x), x['passage']
         ok = _ready(root, x)
         at = {(t['from'], t['to']): i for i, t in enumerate(x['timing'])} if ok else {}
-        if ok:
-            V = x['prosody']['vol']
-            thr = max(12, sorted(V)[len(V) // 20] + 5)   # 安靜的標準：有背景聲的文章放寬一點
         for r in split_sentences(p):
             s = p[r[0]:r[1]]
             k = sent_id(s)
@@ -177,7 +204,7 @@ def build(root, items=None):
                 state.setdefault(k, 'wait')
                 continue
             i = at.get(r)
-            c = _cut(x, i, thr) if i is not None else None
+            c = x['timing'][i]['clip'] if i is not None else None
             if c and k not in prev and (k in own or _slug(s) + '.mp3' in files):   # 已有自錄 mp3：照舊播自錄的
                 c = None
             if not c:

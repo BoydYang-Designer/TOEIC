@@ -87,6 +87,7 @@ TOEIC Coach ─ 題庫合併工具（daily / photo / part2 / part3 / part4 / par
 import copy
 import difflib
 import importlib.util
+import hashlib
 import json
 import os
 import queue
@@ -1393,7 +1394,7 @@ class Daily(Profile):
         if old and not e['timing'] and old.get('passage') == e.get('passage'):
             e['timing'] = old.get('timing', [])   # 文稿沒變 → 保留舊的對時資料
         if old and 'prosody' not in e and old.get('prosody') and old.get('passage') == e.get('passage'):
-            e['prosody'] = old['prosody']   # 語調曲線是 mp3 的資料，文稿沒變就一起保留
+            e['prosody'] = old['prosody']   # 上次對時用的 mp3 檔案大小（判斷 mp3 有沒有換過），文稿沒變就一起保留
 
     def sort_items(self, items):
         if all(isinstance(x, dict) and isinstance(x.get('week'), int) and isinstance(x.get('day'), int) for x in items):
@@ -5009,8 +5010,6 @@ def question_diff(old, new, lim=60):
 def _write_json_file(path, obj):
     tmp = path + '.tmp'
     text = json.dumps(obj, ensure_ascii=False, indent=2)
-    # 語調曲線（prosody 的 f0／vol 數字陣列）壓成一行，不然一個數字一行，daily.json 會暴增好幾倍
-    text = re.sub(r'("(?:f0|vol)": )\[([^\]]*)\]', lambda m: m.group(1) + '[' + re.sub(r'\s+', '', m.group(2)) + ']', text)
     with open(tmp, 'w', encoding='utf-8') as f:
         f.write(text)
         f.write('\n')
@@ -5830,6 +5829,25 @@ def write_main(main_path, data, compact=False):
     with open(tmp, 'w', encoding='utf-8', newline='\n' if compact else None) as f:
         f.write(text)
     os.replace(tmp, main_path)
+    if os.path.basename(main_path).lower() == 'daily.json':
+        write_ver(main_path)
+
+
+def write_ver(main_path):
+    """daily-ver.txt：daily.json 的「大小 識別碼」。手機靠它知道題庫有沒有新版（dailydata.js），沒有新版就不用重新下載。
+    用程式直接改 daily.json（沒經過 write_main）時，要再呼叫這個函式，或執行 scan_audio_更新音檔索引.py。"""
+    with open(main_path, 'rb') as f:
+        b = f.read().replace(b'\r\n', b'\n')   # 網站上的檔案是 LF
+    line = '%d %s\n' % (len(b), hashlib.sha256(b).hexdigest()[:16])
+    p = os.path.join(os.path.dirname(os.path.abspath(main_path)), 'daily-ver.txt')
+    try:
+        with open(p, encoding='ascii') as f:
+            if f.read() == line:
+                return
+    except (OSError, ValueError):
+        pass
+    with open(p, 'w', encoding='ascii', newline='\n') as f:
+        f.write(line)
 
 
 def move_to_merged(path):
@@ -6026,7 +6044,7 @@ def diff_values(old, new, path=(), field=''):
     return [('chg', path, old, new)]
 
 
-FIELD_ZH = {'passage': '英文文稿', 'zh': '中文翻譯', 'timing': '對時資料', 'prosody': '語調資料', 'questions': '隨堂測驗題', 'presentation_phrases': '簡報句型', 'level': '等級',
+FIELD_ZH = {'passage': '英文文稿', 'zh': '中文翻譯', 'timing': '對時資料', 'prosody': '對時用的 mp3 紀錄', 'questions': '隨堂測驗題', 'presentation_phrases': '簡報句型', 'level': '等級',
             'tag': '標題', 'subtopic': '子題材', 'type': '文章類型', 'edited': '修改日期', 'review_pending': '「待檢查」標記', 'project': '專案名稱', 'book': '所在的本',
             'extra_vocab': '單字詳解', 'vocab': '核心單字', 'ext_words': '延伸單字'}
 

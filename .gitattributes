@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# 兩台都改過時不要跳衝突（變成兩行，網頁會當成「不確定」而直接下載；下次更新就恢復）
+daily-ver.txt merge=union

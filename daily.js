@@ -3210,7 +3210,7 @@ async function boot() {
     const pos0 = uxPosLoad();
     uxLoadStart(!location.hash && VOLID === 'daily' && !localStorage.getItem(LD_KEY) && !(pos0 && pos0.v !== 'home')); // 載入進度＋上次的總表
     const side3 = [auLoad(), Promise.resolve(typeof vtLoad === 'function' ? vtLoad() : 0).catch(() => {}), trLoad()], bm = bmLoad(); // 音檔索引、vocab_tags.json（側欄「未分類」數）、trash-index.json：和題庫同時下載
-    const dj = await uxFetchJson('daily.json'); await bm; bmInject(S); setItems(itemsOf(dj)); NW = null; // 題庫裡的入庫要先併進來，延伸單字（extPull）才不會重複加
+    const dj = await djGet(uxLoadPct); await bm; bmInject(S); setItems(itemsOf(dj)); NW = null; // 題庫裡的入庫要先併進來，延伸單字（extPull）才不會重複加
     await Promise.all(side3); // quiz_items.json（考題）不在這裡讀：進到文章或維護才下載（ux.js 的 qzEnsure）
   } catch (e) { return bootFail(e); }
   try {
@@ -3233,7 +3233,10 @@ async function boot() {
   } catch (e) { console.error(e); main.innerHTML = `<div class="${card} p-8 text-center text-sm text-rose-600">畫面渲染失敗：${esc(e.message)}（請按 F12 看 Console）</div>`; }
 }
 function bootFail(e) {
-  {
+  if (location.protocol !== 'file:') {
+    main.innerHTML = `<div class="${card} p-8 text-center text-sm leading-relaxed">題庫沒有下載完成（${esc(String(e && e.message || e))}）。<br>請確認網路，載入時不要切到別的 App。<br><button type="button" onclick="location.reload()" class="${btn} mt-4 bg-indigo-600 text-white">再試一次</button></div>`;
+    renderSide();
+  } else {
     main.innerHTML = `<div class="${card} p-8 text-center">
       <h3 class="text-lg font-bold mb-2">請選取 daily.json</h3>
       <p class="text-sm text-slate-500 leading-relaxed mb-4">目前是直接雙擊開啟網頁（file://），瀏覽器不允許自動讀取 daily.json。<br>

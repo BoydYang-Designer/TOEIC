@@ -158,11 +158,6 @@ body[data-view="detail"] #main li>.flex.items-start~.flex.items-start{margin-top
 .dark .sk-ws{color:#f1f5f9}
 .sk-ac{-webkit-text-emphasis:"´";text-emphasis:"´";-webkit-text-emphasis-position:over right;text-emphasis-position:over right;-webkit-text-emphasis-color:#2f4bc7;text-emphasis-color:#2f4bc7}
 .dark .sk-ac{-webkit-text-emphasis-color:#8ea2ff;text-emphasis-color:#8ea2ff}
-.sk-ws.sk-ok{color:#0f766e}
-.dark .sk-ws.sk-ok{color:#5eead4}
-.sk-ws.sk-miss{color:#d97706;text-decoration:underline dotted;text-underline-offset:6px}
-.dark .sk-ws.sk-miss{color:#fbbf24}
-.sk-extra{text-decoration:underline dotted #c8374a;text-decoration-thickness:2px;text-underline-offset:6px}
 
 /* 固定播放列：桌機貼視窗頂端；手機貼在最上面 #side 之下（--side-h 由 daily.js 設定） */
 #sp-bar{top:var(--day-h,0px)}

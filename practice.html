@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字練習 · TOEIC Daily Coach</title>
 <link rel="stylesheet" href="tailwind.css?v=20261229135705">
-<link rel="stylesheet" href="style.css?v=20261231d">
+<link rel="stylesheet" href="style.css?v=20270101a">
+<script src="dailydata.js?v=20270101a"></script>
 <script src="projects.js?v=20261227m"></script>
 <script>/* ?pop=1：開在 daily 的「單字練習」便利貼裡（不顯示標題與回首頁，背景透明） */
 const POP=window.parent!==window&&/[?&]pop=1/.test(location.search);if(POP)document.documentElement.classList.add('pop')</script>
@@ -165,13 +166,10 @@ function refresh(){if(vpHold())return;loadS();dpLoad();try{P=JSON.parse(localSto
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&POOL.length)refresh()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&POOL.length)refresh()});
 window.addEventListener('storage',e=>{if((e.key===KEY||e.key===PK||e.key===DPK)&&POOL.length)refresh()});
-/* 讀題庫（約 25 MB，手機容易中斷）：顯示進度，失敗自動再試 2 次；還是不行就寫出真正原因，並給「再試一次」按鈕 */
-async function djLoad(){const el=document.getElementById('sum');let err='';if(location.protocol==='file:'){el.textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return null}
-  for(let i=0;i<3;i++){if(i)await new Promise(r=>setTimeout(r,i*1500));const t=(i?'重新載入題庫（第 '+(i+1)+' 次）…':'正在載入題庫…');el.textContent=t;
-    try{const r=await fetch('daily.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);if(!r.body||!r.body.getReader)return await r.json();
-      const rd=r.body.getReader(),parts=[];let n=0,mb=-1;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;const m=Math.floor(n/1048576);if(m!==mb){mb=m;el.textContent=t+' '+m+' MB'}}
-      el.textContent='整理題庫中…';return await new Response(new Blob(parts)).json()}catch(e){err=String(e&&e.message||e);console.error('daily.json',e)}}
-  el.innerHTML='題庫沒有下載完成（'+esc(err)+'）。請確認網路，載入時不要切到別的 App。<button type="button" onclick="location.reload()" class="ml-2 underline font-bold">再試一次</button>';return null}
+/* 讀題庫（dailydata.js）：顯示進度，失敗自動再試 2 次；還是不行就寫出真正原因，並給「再試一次」按鈕 */
+async function djLoad(){const el=document.getElementById('sum');if(location.protocol==='file:'){el.textContent='讀不到 daily.json，請從網站網址開啟（不要直接雙擊檔案）。';return null}
+  try{return await djGet(o=>{el.textContent=o.parse?'整理題庫中…':(o.no>1?'重新載入題庫（第 '+o.no+' 次）…':'正在載入題庫…')+(o.pct?' '+o.pct+'%':o.mb?' '+o.mb+' MB':'')})}
+  catch(e){el.innerHTML='題庫沒有下載完成（'+esc(String(e&&e.message||e))+'）。請確認網路，載入時不要切到別的 App。<button type="button" onclick="location.reload()" class="ml-2 underline font-bold">再試一次</button>';return null}}
 async function boot(){const bm=bmLoad(),j=await djLoad();if(!j)return;
   await bm;loadS();await loadTags();try{skSetDataSrc(()=>j.items||j)}catch(e){}VPALL=j.items||j;ALLIT=(j.items||j).filter(it=>!it.library);projSet(ALLIT);VM=new Map();(j.items||j).forEach(it=>(it.vocab||[]).forEach(v=>{const k=v&&dnKey(v.word);if(k&&!VM.has(k))VM.set(k,{it,v})}));
   const seen=new Map();(j.items||j).forEach(it=>(it.extra_vocab||[]).forEach(e=>{const k=norm(e.text);if(!k)return;if(seen.has(k)){seen.get(k).froms.add('W'+it.week+'D'+it.day);return}if(!e.zh||!(e.type==='word'||e.type==='phrase'||!e.type))return;

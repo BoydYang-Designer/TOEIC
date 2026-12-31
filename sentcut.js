@@ -50,13 +50,13 @@ function scCuts(t, base, words, keep) {
   const out = []; for (let b = best.get(N)[1]; b; b = best.get(b)[1]) out.unshift(base + toks[b].a);
   return out;
 }
-/* 兩段之間的時間點：有停頓就各留各的；連著念的，在附近找聲音最小的一瞬間（prosody.vol），聽起來比較不會切到字 */
-function scSplitAt(x, a, b) { // a＝前一個字的結束、b＝下一個字的開始 → [前段結束, 後段開始]
+/* 兩段之間的時間點：有停頓就各留各的；連著念的，切在附近聲音最小的一瞬間，聽起來比較不會切到字。
+   最小的位置在對時的時候就算好，存在 timing 的 cut（clips_文章片段清單.py 的 _soft，兩邊算法要一致）；沒有就切在正中間 */
+const SC_HOP = 0.05;
+function scSplitAt(c, a, b) { // c＝cut 裡這個空檔的字元、a＝前一個字的結束、b＝下一個字的開始 → [前段結束, 後段開始]
   if (b - a >= 0.12) return [a, b];
-  const P = x.prosody, V = P && P.vol, hop = P && P.hop, mid = (a + b) / 2; if (!V || !hop) return [mid, mid];
-  let m = mid, lo = Infinity;
-  for (let k = Math.ceil((mid - 0.1) / hop - 0.5); (k + 0.5) * hop <= mid + 0.1; k++) { const v = V[k]; if (v != null && v + Math.abs((k + 0.5) * hop - mid) * 60 < lo) { lo = v + Math.abs((k + 0.5) * hop - mid) * 60; m = (k + 0.5) * hop; } }
-  return [m, m];
+  const mid = (a + b) / 2; if (!(c >= '0' && c <= '9')) return [mid, mid];
+  const m = (Math.ceil((mid - 0.1) / SC_HOP - 0.5) + +c + 0.5) * SC_HOP; return [m, m];
 }
 function scKeep(x) { // 本篇的單字／片語（兩個字以上）在文稿裡的範圍
   const p = String(x.passage || '').toLowerCase(), out = [];
@@ -78,7 +78,7 @@ function scCut(x, s, keep) {
     const o = { from: e[i], to, t: p.slice(e[i], to).trim(), words, start: s.start, end: s.end };
     if (Array.isArray(s.stress)) { o.stress = s.stress.filter(q => q >= e[i] && q < to); o.acc = ac; }
     if (i) {
-      const q = out[i - 1], w0 = q.words[q.words.length - 1][3], [a, b] = scSplitAt(x, w0, Math.max(w0, words[0][2])), half = (b - a) / 2;
+      const q = out[i - 1], w0 = q.words[q.words.length - 1][3], [a, b] = scSplitAt(s.cut && s.cut.length === W.length ? s.cut[W.indexOf(words[0]) - 1] : '', w0, Math.max(w0, words[0][2])), half = (b - a) / 2;
       q.end = a; o.start = b; q.tl = half; o.ld = half;
     }
     out.push(o);

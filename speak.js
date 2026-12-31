@@ -7,7 +7,7 @@
    ② 語音練習頁       cur.view === 'speak'：「一句一句」與「整篇」兩種模式
                      錄音＋語音辨識＋逐字比對的做法沿用 quiz.js（MediaRecorder＋SpeechRecognition＋LCS）
    ③ 麥克風重置       手機錄幾次之後收不到聲音時，按「🔧 重置麥克風」把辨識、錄音、麥克風、AudioContext 全部關掉重來（skReset）
-   ④ 重音顯示與比對   一句一句模式的「重音」開關：句子重音字大寫粗體、單字重音在母音上方畫撇；錄完音後多一個「重音 xx%」（你有沒有把原音加重的字念重）。資料來自 daily.json 該天 timing 的 stress／acc（由 daily_timestamps_文章對時.py 產生） */
+   ④ 重音顯示         一句一句模式的「重音」開關：句子重音字大寫粗體、單字重音在母音上方畫撇。資料來自 daily.json 該天 timing 的 stress／acc（由 daily_timestamps_文章對時.py 產生） */
 
 /* ================= ① timing 完成度：已搬到 timing.js（tmInfo／tmBadge／TM_LABEL／TM_COLOR），HTML 需先載入 timing.js ================= */
 
@@ -78,7 +78,7 @@ function skBuild(x) {
   const p = String(x.passage || ''), st = tmInfo(x).state, base = (st === 'ok' || st === 'partial') ? x.timing : [], segs = [];
   let pos = 0;
   const gap = (a, b) => splitSent(p, a, b).forEach(s => segs.push(s));
-  base.forEach(t => { if (t.from > pos) gap(pos, t.from); segs.push({ from: t.from, to: t.to, start: t.start, end: t.end, words: t.words, stress: t.stress, acc: t.acc }); pos = t.to; });
+  base.forEach(t => { if (t.from > pos) gap(pos, t.from); segs.push({ from: t.from, to: t.to, start: t.start, end: t.end, words: t.words, stress: t.stress, acc: t.acc, cut: t.cut }); pos = t.to; });
   if (pos < p.length) gap(pos, p.length);
   return skMerge(p, segs.map(s => Object.assign(s, { t: p.slice(s.from, s.to).trim() })).filter(s => /[A-Za-z0-9]/.test(s.t)));
 }
@@ -94,7 +94,7 @@ function skMerge(p, L) {
   L = L.slice();
   const join = (a, b) => {
     const o = { from: a.from, to: b.to, t: p.slice(a.from, b.to).trim() };
-    if (a.start != null && b.start != null) { o.start = a.start; o.end = b.end; if (a.words && b.words) { o.words = a.words.concat(b.words); if (Array.isArray(a.stress) && Array.isArray(b.stress)) { o.stress = a.stress.concat(b.stress); o.acc = (a.acc || []).concat(b.acc || []); } } } // 兩句都有 timing 才保留原音；否則整句改用機器發音
+    if (a.start != null && b.start != null) { o.start = a.start; o.end = b.end; if (a.words && b.words) { o.words = a.words.concat(b.words); if (a.cut && b.cut) o.cut = a.cut + b.cut; if (Array.isArray(a.stress) && Array.isArray(b.stress)) { o.stress = a.stress.concat(b.stress); o.acc = (a.acc || []).concat(b.acc || []); } } } // 兩句都有 timing 才保留原音；否則整句改用機器發音
     return o;
   };
   let i = 0;
@@ -983,7 +983,7 @@ function skFinish(tk) {
   if (skIsSent()) {
     const i = SK.i, old = SK.res[i]; if (old && old.url) URL.revokeObjectURL(old.url);
     if (sup && heard) { const b = skScoreHeard([SK.sents[i]], heard, alts), c = b.c; r.heard = b.h; r.pct = c.pct; r.words = c.sents[0].words; r.diff = c.diff; skBest(idOf(x), 's', i, c.pct); }
-    SK.res[i] = r; skStressAnalyze(r, i, x);
+    SK.res[i] = r;
   } else {
     if (SK.wres && SK.wres.url) URL.revokeObjectURL(SK.wres.url);
     if (sup && heard) { const b = skScoreHeard(SK.sents, heard, alts); r.c = b.c; r.heard = b.h; r.pct = r.c.pct; skBest(idOf(x), 'w', 0, r.pct); SK.pend = r.c.sents.map((q, k) => ({ k, p: q.pct })).filter(q => q.p < SK_PASS); }
@@ -1113,7 +1113,7 @@ function skMic() {
     const x = skX(), s = SK.sents[SK.i], r = SK.res[SK.i], busy = rec || m.prep || SK.st === 'proc';
     let body;
     if (busy || !r) body = `<p class="text-xs text-slate-500">🗣 你說的 <span class="ml-1 text-slate-400">${esc(lbl)}</span></p><p id="sk-heard" class="mt-1 text-base leading-relaxed break-words empty:hidden">${rec ? esc((SK.final + ' ' + SK.interim).trim()) : ''}</p>` + (busy ? '' : skSavedH('s'));
-    else body = skResultH(r, '', 's').replace('mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-left', 'text-left') + skStressPanelH(x, s, r) + skSavedH('s');
+    else body = skResultH(r, '', 's').replace('mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-left', 'text-left') + skSavedH('s');
     return `<section class="${card} px-4 py-3 mb-3">${body}</section>
   <div class="mb-4 flex flex-col items-center gap-2">${SK.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(SK.err)}</p>` : ''}${skResetH()}</div>`;
   }
@@ -1172,144 +1172,12 @@ function skResultH(r, wordsH, sc) { // r：本次結果；wordsH：已上色的�
   if (!r.sup) head = '<span class="text-sm">錄音完成。此瀏覽器沒有自動評分，請回放後對照原文。</span>';
   else if (!r.heard) head = '<span class="text-sm text-rose-600 dark:text-rose-400">沒有辨識到聲音，靠近麥克風再試一次。</span>';
   else head = `<span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.pct)}">${r.pct}%</span><span class="text-sm">${skMsg(r.pct)}</span>`;
-  if (S.spkStress !== 1) { /* 沒開重音顯示：不顯示重音評分 */ } else if (r.stBusy) head += '<span class="text-xs text-slate-400">重音分析中…</span>'; else if (r.st && r.st.score != null) head += `<span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(r.st.score)}">重音 ${r.st.score}%</span>`;
   return `<div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-left"><div class="flex flex-wrap items-center gap-2 mb-2">${head}</div>
     ${wordsH ? `<p class="leading-relaxed">${wordsH}</p>` : ''}
     ${r.heard ? skDiffH(r) : ''}
     <div class="flex flex-wrap gap-2 mt-3">${r.blob ? `<button onclick="skSave('${sc}')" class="${skCtl}">💾 ${skSv(SK.id, skKey(sc)) ? '覆蓋儲存' : '儲存語音練習'}</button>` : ''}${sc === 'w' ? '' : `<button onclick="skRetry('${sc}')" class="${skCtl}">↻ 重來</button>`}</div></div>`;
 }
 
-/* ================= 音高／音量資料 =================
-   x.prosody＝{hop, f0:[Hz…], vol:[0–100…]}：整個 mp3 每 hop 秒一個點（daily_timestamps_文章對時.py 產生）。
-   現在不再畫曲線；這份資料只用來把你的錄音和原音對齊（錄音比對重音位置）。 */
-const skPros = x => { const p = x && x.prosody; return p && p.hop > 0 && Array.isArray(p.f0) && p.f0.length > 3 ? p : null; };
-/* ===== 分析錄音的音高與音量（做法與 daily_timestamps_文章對時.py 的 analyze_prosody 相同，所以可以和原音直接比） ===== */
-const SKP = { SR: 16000, HOP: 800, WIN: 1024, FMIN: 65, FMAX: 420, VOICED: 0.38, GATE: 40 };
-const skMedian = a => { if (!a.length) return 0; const b = Array.from(a).sort((p, q) => p - q), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
-function skPClean(f) { // 去掉單獨亂跳的點、修正差八度的點、5 點中位數平滑
-  const n = f.length; let i = 0;
-  while (i < n) {
-    if (f[i] <= 0) { i++; continue; }
-    let j = i; while (j < n && f[j] > 0) j++;
-    if (j - i < 3) { for (let t = i; t < j; t++) f[t] = 0; }
-    else {
-      const seg = Array.from(f.slice(i, j)), med = skMedian(seg);
-      for (let t = 0; t < seg.length; t++) {
-        while (seg[t] > med * 1.65 && seg[t] / 2 >= SKP.FMIN) seg[t] /= 2;
-        while (seg[t] < med / 1.65 && seg[t] * 2 <= SKP.FMAX) seg[t] *= 2;
-      }
-      for (let t = 0; t < seg.length; t++) f[i + t] = skMedian(seg.slice(Math.max(0, t - 2), Math.min(seg.length, t + 3)));
-    }
-    i = j;
-  }
-  return f;
-}
-function skPitchAnalyze(y) { // y：16kHz 單聲道 Float32Array → {hop, f0:[Hz], vol:[0–100]}
-  const { SR, HOP, WIN, FMIN, FMAX, VOICED, GATE } = SKP, n = Math.max(1, Math.ceil(y.length / HOP));
-  const win = new Float64Array(WIN); for (let i = 0; i < WIN; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (WIN - 1));
-  const lmin = Math.floor(SR / FMAX), lmax = Math.floor(SR / FMIN), L0 = lmin - 1, L1 = lmax + 1;
-  const rw = new Float64Array(L1 + 1); for (let l = 0; l <= L1; l++) { let a = 0; for (let i = 0; i + l < WIN; i++) a += win[i] * win[i + l]; rw[l] = a; }
-  for (let l = L1; l >= 0; l--) rw[l] /= rw[0];
-  const fr = new Float64Array(WIN), xw = new Float64Array(WIN), rms = new Float64Array(n), db = new Float64Array(n), f0 = new Float64Array(n), frames = [];
-  for (let k = 0; k < n; k++) {
-    const s0 = k * HOP - (WIN >> 1); let ss = 0, sum = 0;
-    for (let i = 0; i < WIN; i++) { const v = (s0 + i >= 0 && s0 + i < y.length) ? y[s0 + i] : 0; fr[i] = v; ss += v * v; sum += v; }
-    rms[k] = Math.sqrt(ss / WIN); db[k] = 20 * Math.log10(rms[k] + 1e-9); frames.push(sum / WIN);
-  }
-  const dbs = []; for (let k = 0; k < n; k++) if (rms[k] > 1e-6) dbs.push(db[k]); dbs.sort((p, q) => p - q);
-  const top = dbs.length ? dbs[Math.min(dbs.length - 1, Math.floor(0.98 * (dbs.length - 1) + 0.5))] : 0;
-  const r = new Float64Array(L1 + 1);
-  for (let k = 0; k < n; k++) {
-    if (db[k] < top - GATE) continue;
-    const s0 = k * HOP - (WIN >> 1), mean = frames[k]; let r0 = 0;
-    for (let i = 0; i < WIN; i++) { const v = (s0 + i >= 0 && s0 + i < y.length) ? y[s0 + i] : 0; xw[i] = (v - mean) * win[i]; r0 += xw[i] * xw[i]; }
-    if (r0 <= 1e-12) continue;
-    for (let l = L0; l <= L1; l++) { let a = 0; for (let i = 0; i + l < WIN; i++) a += xw[i] * xw[i + l]; r[l] = a / r0 / Math.max(rw[l], 1e-3); }
-    const seg = Array.from(r.subarray(L0, L1 + 1)), pk = [];
-    for (let i = 1; i < seg.length - 1; i++) if (seg[i] > seg[i - 1] && seg[i] >= seg[i + 1] && seg[i] > VOICED) pk.push(i);
-    if (!pk.length) continue;
-    const best = Math.max.apply(null, pk.map(i => seg[i])), i0 = pk.find(i => seg[i] >= 0.88 * best);
-    const a = seg[i0 - 1], b = seg[i0], c = seg[i0 + 1], den = a - 2 * b + c, off = Math.abs(den) > 1e-12 ? 0.5 * (a - c) / den : 0, lag = L0 + i0 + off;
-    if (lag > 0) f0[k] = SR / lag;
-  }
-  skPClean(f0);
-  const vol = new Array(n);
-  for (let k = 0; k < n; k++) vol[k] = rms[k] < 1e-6 ? 0 : Math.round(Math.max(0, Math.min(100, 100 + (db[k] - top) * 2)));
-  return { hop: HOP / SR, f0: Array.from(f0, v => Math.round(v)), vol };
-}
-/* 補滿沒有音高的空檔（線性連起來）並平滑；st＝音高（半音）陣列，沒有音高的位置是 null */
-function skDtw(a, b) { // 兩條曲線的對齊路徑 [[i, j]…]；限制在對角線附近，並對「一邊停住等另一邊」小小扣分，避免亂拉
-  const n = a.length, m = b.length; if (n < 3 || m < 3) return null;
-  const band = Math.max(Math.ceil(0.3 * Math.max(n, m)), Math.abs(n - m) + 3), PEN = 0.25, D = new Float32Array(n * m).fill(Infinity), B = new Uint8Array(n * m);
-  for (let i = 0; i < n; i++) {
-    const jc = i * (m - 1) / Math.max(1, n - 1);
-    for (let j = Math.max(0, Math.round(jc - band)); j <= Math.min(m - 1, Math.round(jc + band)); j++) {
-      const c = Math.abs(a[i] - b[j]);
-      if (!i && !j) { D[0] = c; continue; }
-      let best = Infinity, dir = 0;
-      if (i && j && D[(i - 1) * m + j - 1] < best) { best = D[(i - 1) * m + j - 1]; dir = 0; }
-      if (i && D[(i - 1) * m + j] + PEN < best) { best = D[(i - 1) * m + j] + PEN; dir = 1; }
-      if (j && D[i * m + j - 1] + PEN < best) { best = D[i * m + j - 1] + PEN; dir = 2; }
-      D[i * m + j] = best + c; B[i * m + j] = dir;
-    }
-  }
-  if (!isFinite(D[n * m - 1])) return null;
-  const path = []; let i = n - 1, j = m - 1;
-  while (true) { path.push([i, j]); if (!i && !j) break; const d = B[i * m + j]; if (d === 0) { i--; j--; } else if (d === 1) i--; else j--; }
-  return path.reverse();
-}
-const SK_STOP = new Set('a an the to of in on at by for from with and or but so that this these those is are was were be been am it its as if into than then there their they them he she we you your our us i me my his her will would can could shall should may might do does did has have had not no up out about over per via'.split(' '));
-/* 重音：在內容字裡挑念得最響的前 40%。scoreOf(w)＝這個字的響度（w＝[第幾個字, 開始秒, 結束秒]） */
-function skStressPick(toks, wt, scoreOf) {
-  const c = [];
-  wt.forEach(w => {
-    const tx = (toks[w[0]] || '').toLowerCase().replace(/[^a-z0-9]/g, ''); if (!tx) return;
-    if (SK_STOP.has(tx) || (tx.length < 3 && !/\d/.test(tx))) return;
-    const m = scoreOf(w); if (m != null) c.push([w[0], m]);
-  });
-  const out = new Set(); if (!c.length) return out;
-  const sorted = c.map(q => q[1]).sort((p, q) => p - q), th = sorted[Math.floor(sorted.length * 0.6)];
-  c.forEach(q => { if (q[1] >= th && q[1] > 0) out.add(q[0]); });
-  return out;
-}
-/* ===== 錄音的重音比對 =====
-   做法與 daily_timestamps_文章對時.py 的 annotate_stress 相同：內容字各算「響度、每音節長度、音高」三項，標準化後加權（SK_W），取前幾名。
-   原音的重音字已經存在 timing 的 stress；你的錄音先用 DTW 對齊到原音的時間軸，再對每個內容字算同樣三項，取前 N 名（N＝原音重音字數）。
-   重音位置分數＝原音的重音字裡，你也念成重音的比例。 */
-const SK_W = { vol: 1, dur: 1, f0: 0.7 };
-const skSyl = tx => Math.max(1, (tx.toLowerCase().replace(/[^a-z]/g, '').replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '').match(/[aeiouy]{1,2}/g) || []).length);
-function skZ(a) { const o = a.filter(v => v != null); if (o.length < 2) return a.map(() => 0); const m = o.reduce((p, q) => p + q, 0) / o.length, sd = Math.sqrt(o.reduce((p, q) => p + (q - m) ** 2, 0) / o.length); return sd < 1e-9 ? a.map(() => 0) : a.map(v => (v == null ? 0 : (v - m) / sd)); }
-/* M＝原音這一句 {st, a, k0, k1, hop, wt, toks, ms}；U＝我的錄音 {hop, f0, vol}。回傳 {score, ms, su}；抓不到音高回傳 {err} */
-function skStressCompute(M, U) {
-  const hop = M.hop, vf = U.f0.map(h => (h > 0 ? h : null)), voiced = vf.filter(h => h != null);
-  let u0 = vf.findIndex(h => h != null), u1 = vf.length - 1; while (u1 > u0 && vf[u1] == null) u1--;
-  if (voiced.length < 8) return { err: 'novoice' };
-  const med = skMedian(voiced), ust = vf.map(h => (h == null ? null : 12 * Math.log2(h / med)));
-  /* 對齊只看「有沒有音高」（字與字之間的停頓、無聲子音），不看音高高低或音量大小：
-     否則你念重音放錯字時，對齊會把你的高音點硬拉到原音重音字上，看起來就像念對了。 */
-  const vsm = a => { const b = a.map(v => (v == null ? 0 : 1)); return b.map((v, k) => (b[Math.max(0, k - 1)] + v + b[Math.min(b.length - 1, k + 1)]) / 3); };
-  const mseq = vsm(M.st.slice(M.k0, M.k1 + 1)), useq = vsm(ust.slice(u0, u1 + 1));
-  const path = skDtw(mseq, useq); if (!path) return { err: 'short' };
-  const n = mseq.length, jlo = new Array(n).fill(1e9), jhi = new Array(n).fill(-1);
-  path.forEach(([i, j]) => { jlo[i] = Math.min(jlo[i], j); jhi[i] = Math.max(jhi[i], j); });
-  const cand = [];
-  (M.wt || []).forEach(w => {
-    const tx = (M.toks[w[0]] || '').toLowerCase().replace(/[^a-z0-9]/g, ''); if (!tx) return;
-    if (SK_STOP.has(tx) || (tx.length < 3 && !/\d/.test(tx))) return;
-    const fa = Math.max(0, Math.floor(w[1] / hop) - (M.a + M.k0)), fb = Math.min(n - 1, Math.ceil(w[2] / hop) - (M.a + M.k0)); if (fb < fa) return;
-    let lo = 1e9, hi = -1; for (let i = fa; i <= fb; i++) { lo = Math.min(lo, jlo[i]); hi = Math.max(hi, jhi[i]); }
-    if (hi < lo) return;
-    let v = 0, pk = null; for (let j = lo; j <= hi; j++) { v = Math.max(v, U.vol[u0 + j] || 0); const q = ust[u0 + j]; if (q != null && (pk == null || q > pk)) pk = q; }
-    cand.push({ k: w[0], v, d: (hi - lo + 1) * hop / skSyl(tx), p: pk });
-  });
-  const ms = M.ms || new Set(); if (!ms.size || !cand.length) return { err: 'nostress' };
-  const zv = skZ(cand.map(c => c.v)), zd = skZ(cand.map(c => c.d)), zp = skZ(cand.map(c => c.p));
-  const order = cand.map((c, i) => [c.k, SK_W.vol * zv[i] + SK_W.dur * zd[i] + SK_W.f0 * zp[i], i]).sort((p, q) => (q[1] - p[1]) || (p[2] - q[2])).slice(0, Math.min(ms.size, cand.length));
-  const su = new Set(order.map(o => o[0])); let ok = 0; ms.forEach(k => { if (su.has(k)) ok++; });
-  return { score: Math.round(100 * ok / ms.size), ms, su };
-}
-
-/* ===== 重音：原音每個字的響度，挑出內容字裡最響的幾個，畫成粗體＋曲線上的圓點 ===== */
 function skSentWt(x, s) { // 這一句每個字的時間：[[第幾個字, 開始秒, 結束秒]]；沒有 words 回傳 null
   if (!s.words || !s.words.length) return null;
   const full = String(x.passage || '').slice(s.from, s.to), base = s.from + (full.length - full.trimStart().length), tk = {};
@@ -1317,27 +1185,21 @@ function skSentWt(x, s) { // 這一句每個字的時間：[[第幾個字, 開�
   const wt = s.words.map(w => [tk[w[0]], w[2], w[3]]).filter(w => w[0] != null && w[2] > w[1] - 0.001);
   return wt.length ? wt : null;
 }
-function skStressSet(x, s) { // 原音的重音字（Set：第幾個字）
-  const P = skPros(x), wt = skSentWt(x, s);
-  if (!P || !wt || !P.vol) return new Set();
-  return skStressPick(s.t.match(/\S+/g) || [], wt, w => { let m = 0; for (let k = Math.floor(w[1] / P.hop); k <= Math.ceil(w[2] / P.hop); k++) m = Math.max(m, P.vol[k] || 0); return m; });
-}
-/* 沒開語調曲線時：每個字包一層 <span class="skw" data-k=第幾個字>，播放原音時依 timing 的 words 一個字一個字亮起來 */
+/* 每個字包一層 <span class="skw" data-k=第幾個字>，播放原音時依 timing 的 words 一個字一個字亮起來 */
 function skWordsPlain(text) {
   let k = 0;
   return text.split(/(\s+)/).map(p => /\S/.test(p) ? `<span class="skw" data-k="${k++}">${esc(p)}</span>` : esc(p)).join('');
 }
 /* ===== 重音顯示 =====
    句子重音＝整個字大寫粗體（.sk-ws，只改顯示，不改原文）；單字重音＝重音母音上方一個撇（.sk-ac，純 CSS，不改原文，所以選取入庫、錄音比對都不受影響）。
-   資料：timing 的 stress（字的起始字元位置）與 acc（[位置, 字元, …]），由 daily_timestamps_文章對時.py 產生；舊資料沒有 stress 時，句子重音退回用音量即時估（skStressSet），沒有 acc 就沒有撇。 */
-function skStressInfo(x, s) { // → {set: Set(第幾個字), acc: Map(第幾個字 → 重音母音在字裡的位置), src: 'json' | 'audio' | null}
+   資料：timing 的 stress（字的起始字元位置）與 acc（[位置, 字元, …]），由 daily_timestamps_文章對時.py 產生；沒有 stress／acc 就不顯示。 */
+function skStressInfo(x, s) { // → {set: Set(第幾個字), acc: Map(第幾個字 → 重音母音在字裡的位置)}
   const full = String(x.passage || '').slice(s.from, s.to), base = s.from + (full.length - full.trimStart().length), tk = {};
   [...s.t.matchAll(/\S+/g)].forEach((m, k) => { tk[base + m.index] = k; });
-  const set = new Set(), acc = new Map(); let src = null;
-  if (Array.isArray(s.stress)) { s.stress.forEach(p => { if (tk[p] != null) set.add(tk[p]); }); src = 'json'; }
-  else { const u = skStressSet(x, s); if (u.size) { u.forEach(k => set.add(k)); src = 'audio'; } }
+  const set = new Set(), acc = new Map();
+  if (Array.isArray(s.stress)) s.stress.forEach(p => { if (tk[p] != null) set.add(tk[p]); });
   const a = Array.isArray(s.acc) ? s.acc : []; for (let q = 0; q + 1 < a.length; q += 2) if (tk[a[q]] != null) acc.set(tk[a[q]], a[q + 1]);
-  return { set, acc, src };
+  return { set, acc };
 }
 function skAccH(p, idx) { // 重音母音包一層 span（畫撇用）
   if (idx == null || idx < 0 || idx >= p.length) return esc(p);
@@ -1351,78 +1213,6 @@ function skStressWordsH(text, info, wrap) { // wrap＝每個字包 .skw（播放
     if (!cls && !wrap) return inner;
     return `<span class="${wrap ? 'skw' + (cls ? ' ' : '') : ''}${cls}"${wrap ? ` data-k="${n}"` : ''}>${inner}</span>`;
   }).join('');
-}
-function skStressCmpH(text, info, ms, su) { // 錄音後的比對：都重＝青綠；原音重你沒重＝橘色點線；你多重＝紅色點線
-  let k = 0;
-  return text.split(/(\s+)/).map(p => {
-    if (!/\S/.test(p)) return esc(p);
-    const n = k++, inner = skAccH(p, info.acc.get(n)), a = ms.has(n), b = su.has(n);
-    if (a && b) return `<span class="sk-ws sk-ok">${inner}</span>`;
-    if (a) return `<span class="sk-ws sk-miss" title="原音有加重、你沒有">${inner}</span>`;
-    if (b) return `<span class="sk-extra" title="原音沒有加重、你加重了">${inner}</span>`;
-    return inner;
-  }).join('');
-}
-
-/* 取這一句原音的音高資料（含剪裁微調後的實際播放範圍）；錄音比對要靠它把你的錄音對齊到原音。失敗回傳 {err} */
-function skCurveData(x, id, i, s, hidden) {
-  const P = skPros(x); if (!P) return { err: 'nopros' };
-  const tr = skTrim(id, i, s), t0 = Math.max(0, s.start - skLd(s) + tr[0]), t1 = s.end + skTl(s) + tr[1], hop = P.hop;
-  const a = Math.max(0, Math.floor(t0 / hop)), b = Math.min(P.f0.length - 1, Math.ceil(t1 / hop));
-  if (!(t1 > t0) || b - a < 3) return { err: 'short' };
-  const f = P.f0.slice(a, b + 1), vv = (P.vol || []).slice(a, b + 1);
-  const voiced = f.filter(h => h > 0).sort((p, q) => p - q);
-  if (voiced.length < 3) return { err: 'novoice' };
-  const med = voiced[voiced.length >> 1], st = f.map(h => (h > 0 ? 12 * Math.log2(h / med) : null));
-  const sv = st.filter(v => v != null), lo = Math.min(Math.min.apply(null, sv) - 0.7, -4), hi = Math.max(Math.max.apply(null, sv) + 0.7, 4);
-  let k0 = st.findIndex(v => v != null), k1 = st.length - 1; while (k1 > k0 && st[k1] == null) k1--;
-  return { st, vv, hop, a, t0, t1, lo, hi, k0, k1, ts: (a + k0) * hop, te: (a + k1 + 1) * hop, wt: hidden ? null : skSentWt(x, s), nt: (s.t.match(/\S+/g) || []).length };
-}
-const skDot = c => `<i class="inline-block w-2 h-2 rounded-full mr-1 align-middle" style="background:${c}"></i>`;
-/* ===== 重音比對：錄完音自動分析我的音高與音量，和原音的重音字比，算分 ===== */
-function skDecode16k(blob) { // 錄音檔 → 16kHz 單聲道（用離線解碼，不會佔用音訊通道）
-  return blob.arrayBuffer().then(ab => new Promise((res, rej) => {
-    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return rej(new Error('noctx'));
-    const c = new OC(1, 16000, 16000), p = c.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej);
-  })).then(buf => {
-    const ch = buf.getChannelData(0), ratio = buf.sampleRate / 16000; if (Math.abs(ratio - 1) < 0.01) return ch;
-    const n = Math.floor(ch.length / ratio), out = new Float32Array(n);
-    for (let i = 0; i < n; i++) { const a = Math.floor(i * ratio), b = Math.max(a + 1, Math.floor((i + 1) * ratio)); let sum = 0; for (let k = a; k < b; k++) sum += ch[k]; out[i] = sum / (b - a); }
-    return out;
-  });
-}
-function skStressAnalyze(r, i, x) {
-  const s = SK.sents[i]; if (!r.blob || !s || s.start == null) return;
-  const info = skStressInfo(x, s); if (!info.set.size) return;
-  const cd = skCurveData(x, idOf(x), i, s, false); if (cd.err) { r.stErr = cd.err === 'nopros' ? 'nopros' : 'novoice'; return; }
-  const toks = s.t.match(/\S+/g) || [];
-  r.stBusy = true;
-  skDecode16k(r.blob).then(y => {
-    const T = skStressCompute({ st: cd.st, a: cd.a, k0: cd.k0, k1: cd.k1, hop: cd.hop, wt: cd.wt, toks, ms: info.set }, skPitchAnalyze(y));
-    if (T.err) { r.stErr = T.err; return; }
-    r.st = T;
-  }).catch(() => { r.stErr = 'fail'; }).then(() => { r.stBusy = false; if (skIsSent() && SK.res[i] === r) skRender(); });
-}
-function skStressAdvice(T, s) {
-  const toks = s.t.match(/\S+/g) || [], nm = ks => ks.slice(0, 4).map(k => (toks[k] || '').replace(/^[^\w]+|[^\w]+$/g, '')).filter(Boolean).join('、');
-  const miss = [...T.ms].filter(k => !T.su.has(k)), extra = [...T.su].filter(k => !T.ms.has(k)), out = [];
-  if (miss.length) out.push('原音加重、你還不夠突出的字：' + nm(miss) + '。念這幾個字時再大聲、再拉長一點。');
-  if (extra.length) out.push('你多加重了：' + nm(extra) + '。這幾個字在原音裡是輕輕帶過。');
-  return out.length ? out.join('') : '重音位置和原音很接近，繼續保持！';
-}
-function skStressPanelH(x, s, r) {
-  if (!r || S.spkStress !== 1) return ''; // 沒開重音顯示：不顯示重音比對
-  const box = 'mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-left', note = t => `<div class="${box} text-xs text-slate-400">${t}</div>`;
-  if (r.stBusy) return note('重音分析中…');
-  if (r.stErr === 'nopros') return note('這一篇還沒有音高資料，沒辦法比對重音。到電腦執行 daily_timestamps_文章對時.py 補上。');
-  if (r.stErr === 'novoice') return note('這次錄音抓不到明顯的音高，沒辦法比對重音（靠近麥克風、念大聲一點再試）。');
-  const T = r.st; if (!T) return '';
-  const info = skStressInfo(x, s), miss = T.ms.size - [...T.ms].filter(k => T.su.has(k)).length;
-  return `<div class="${box}">
-    <div class="flex flex-wrap items-center gap-2 mb-2"><span class="text-sm font-semibold">🎯 重音比對</span><span class="rounded-full px-3 py-1 text-sm font-bold ${skPctCls(T.score)}">${T.score}%</span></div>
-    <p class="text-lg leading-relaxed rounded-xl border border-amber-100 dark:border-slate-800 bg-[#fbf8f1] dark:bg-slate-900 text-slate-600 dark:text-slate-300 px-4 py-3">${skStressCmpH(s.t, info, T.ms, T.su)}</p>
-    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-slate-400 mt-2"><span>${skDot('#0d9488')}青綠大寫＝你也念成重音</span>${miss ? `<span>${skDot('#d97706')}橘色大寫＝原音有加重、你沒有</span>` : ''}<span>${skDot('#e11d48')}紅色點線＝你多加重了</span></div>
-    <p class="mt-2 text-sm leading-relaxed">${skStressAdvice(T, s)}</p></div>`;
 }
 function skStressToggle() { S.spkStress = S.spkStress === 1 ? 0 : 1; save(); skRender(); }
 function skPhLoop() { // 播放時把正在念的字亮起來
@@ -1481,9 +1271,9 @@ function skSentH(x, inl) {
   const playing = SK.playing === 'model' && SK.pk === i;
   const plain = `<p id="sk-txt" class="text-lg leading-relaxed">${body}</p>`;
   const stNote = S.spkStress === 1 && s.start != null && !hidden && !stOn ? '<p class="mt-2 text-xs text-slate-400 leading-relaxed">這一篇還沒有重音標註。到電腦執行 daily_timestamps_文章對時.py（選這篇的 mp3 和 daily.json）會自動補上；上傳 daily.json 後重新整理就會出現。</p>' : '';
-  const stLegend = stOn ? `<div class="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-slate-400 mt-2"><span><b class="sk-ws">ABC</b> 大寫粗體＝句子重音（念最響、最久）</span>${sInfo.acc.size ? '<span>母音上的撇（<span class="sk-ac">a</span>）＝單字重音節</span>' : ''}<span>小寫＝輕輕帶過</span>${sInfo.src === 'audio' ? '<span class="text-amber-500">⚠ 這篇是舊版資料（只靠音量估），重新執行 daily_timestamps_文章對時.py 會更準</span>' : ''}</div>` : '';
+  const stLegend = stOn ? `<div class="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-slate-400 mt-2"><span><b class="sk-ws">ABC</b> 大寫粗體＝句子重音（念最響、最久）</span>${sInfo.acc.size ? '<span>母音上的撇（<span class="sk-ac">a</span>）＝單字重音節</span>' : ''}<span>小寫＝輕輕帶過</span></div>` : '';
   const shown = plain + stNote + stLegend;
-  const res = skResultH(r, '', 's') + skStressPanelH(x, s, r) + skSavedH('s'); // 錄音結果放在句子下方；麥克風按鈕放在句子上方，不用滑到最下面
+  const res = skResultH(r, '', 's') + skSavedH('s'); // 錄音結果放在句子下方；麥克風按鈕放在句子上方，不用滑到最下面
   if (inl) { // 整篇頁面裡就地練這一句：麥克風列（固定在上面）由整篇畫面提供，這裡只放句子卡、結果和簡單的上下句切換
     const W = SK.weak || [], left = W.filter(q => (skGet(id, SK.sents[q.k], q.k, 's') || 0) < SK_PASS), nx = left.find(q => q.k > i) || left[0];
     return `<section class="${card} p-4 md:p-6 mb-4 !border-indigo-300 dark:!border-indigo-700">

@@ -466,7 +466,7 @@ function prFSame() { // 同一個字在所有文章裡的條目（核心單字�
   return prFJson('ref_' + prFSlug(D) + '_all.json', { _說明: '所有文章裡出現「' + D.e.text + '」的條目（核心單字 vocab、詳解 extra_vocab；含詞形變化裡有它的）。共 ' + out.length + ' 篇。', items: out });
 }
 async function prFFetch(name) { const r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw new Error(name + ' 讀不到（HTTP ' + r.status + '）'); return prFOut(name, await r.text()); }
-async function prFSpec() { const r = await fetch('daily.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('daily.json 讀不到（HTTP ' + r.status + '）'); const j = await r.json(); if (!j || !j._spec) throw new Error('daily.json 裡沒有 _spec'); return prFJson('ref_daily_spec.json', j._spec); }
+async function prFSpec() { const j = await djGet(); if (!j || !j._spec) throw new Error('daily.json 裡沒有 _spec'); return prFJson('ref_daily_spec.json', j._spec); }
 function prFRules() { // 修改詳解的完整提示詞（extra_vocab 的欄位規則＋現有詳解＋順序鎖定）
   const D = dnDetailData(); if (!D) throw new Error('找不到這個項目');
   const t = typeof dnRevisePrompt === 'function' ? dnRevisePrompt('') : '';

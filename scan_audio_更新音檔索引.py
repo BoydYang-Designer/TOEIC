@@ -354,6 +354,16 @@ try:
 except Exception as _e:
     print('⚠ 文章原句清單沒有更新（其他清單不受影響）：%s' % _e)
 
+# ===== 題庫版本 daily-ver.txt：手機靠它知道 daily.json 有沒有新版（dailydata.js）；格式與 json_merge_合併JSON.py 的 write_ver 相同 =====
+try:
+    import hashlib
+    with open(os.path.join(ROOT, 'daily.json'), 'rb') as f:
+        _b = f.read().replace(b'\r\n', b'\n')
+    with open(os.path.join(ROOT, 'daily-ver.txt'), 'w', encoding='ascii', newline='\n') as f:
+        f.write('%d %s\n' % (len(_b), hashlib.sha256(_b).hexdigest()[:16]))
+except OSError as _e:
+    print('⚠ daily-ver.txt 沒有更新（其他清單不受影響）：%s' % _e)
+
 # ===== 網站檔案清單 site_files.json（給 index 維護總覽的「專案地圖」找沒用到的檔案）=====
 _skip = {'.git', '.vscode', '__pycache__', 'node_modules'}
 _sf = {'v': int(time.time()), 'files': [], 'dirs': {}}

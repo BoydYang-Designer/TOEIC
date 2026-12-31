@@ -647,7 +647,7 @@ class Hub(tk.Tk):
              '請 AI 依 daily.json 的 _spec 產生，存成 w{週}d{天}.json 放到專案資料夾後：',
              [('開「合併 JSON」→ 選題庫「每日文章」→ 勾選那個檔 → 合併', ('page', 'merge')),
               ('做 mp3：用「自動語音」產生，或自己錄好放進 audio/daily/', ('page', 'audio')),
-              ('對時（mp3 → timing、語調曲線）', ('launch', 'timing')),
+              ('對時（mp3 → timing、重音）', ('launch', 'timing')),
               ('更新索引', ('scan',))]),
             ('🩹  套用 AI 回傳的修正（_fix.json／_extra.json）',
              '網頁「複製調整提示詞」給 AI 後，AI 回傳的 JSON 存成 w1d8-3_fix.json（或詳解 _extra.json）：',
@@ -1260,14 +1260,14 @@ class Hub(tk.Tk):
         sf = ScrollFrame(fr, C['bg'])
         sf.pack(fill='both', expand=True)
         b = sf.inner
-        self.header(b, '錄音與對時', '一篇文章要在網頁上能「跟讀、看語調」，需要三樣東西：① mp3 → ② timing（每句的時間）→ ③ 索引。照順序做。')
+        self.header(b, '錄音與對時', '一篇文章要在網頁上能「跟讀、看重音」，需要三樣東西：① mp3 → ② timing（每句的時間）→ ③ 索引。照順序做。')
         self.tool_card(b, '① 做 mp3：自動語音', '用 Azure 語音替「還沒有 mp3 的文章」產生音檔（視窗裡勾選要做的項目）。'
                        '需要先設定好 SPEECH_KEY／SPEECH_REGION 環境變數。', [('開啟自動語音（每日文章）', lambda: self.launch('speech', ['daily']), 'primary'),
                                                               ('開啟 audio/daily 資料夾', lambda: open_path(os.path.join(BASE, 'audio', 'daily')), 'plain')], '自動')
         self.tool_card(b, '① 做 mp3：自己錄', '自己錄好 mp3，檔名用文章編號（例如 w1d8-3.mp3），放進 audio/daily/ 資料夾。'
                        '不確定缺哪些、檔名怎麼取？開「維護精靈」，它會列出缺的檔名並引導你。', [('開啟 audio/daily 資料夾', lambda: open_path(os.path.join(BASE, 'audio', 'daily')), 'plain'),
                                                                   ('維護精靈（手動錄音引導）', lambda: self.launch('fix', console=True), 'ghost')], '手動')
-        self.tool_card(b, '② 對時（timing ＋ 語調曲線）', '用 whisper 聽 mp3，算出每一句的開始／結束時間，寫進 daily.json。'
+        self.tool_card(b, '② 對時（timing ＋ 重音）', '用 whisper 聽 mp3，算出每一句的開始／結束時間，寫進 daily.json。'
                        '開啟後依序選：mp3（可複選）→ daily.json。第一次會自動安裝 faster-whisper（需要連網）。',
                        [('開啟對時工具', lambda: self.launch('timing'), 'primary')], '重要')
         self.tool_card(b, '③ 更新索引（audio/index.json 等）', '掃描 audio 資料夾與 daily.json，產生網頁「維護總覽」讀的索引。每次改完 mp3 或 timing 都跑一次。',
@@ -1501,7 +1501,7 @@ class Hub(tk.Tk):
         w, c = self.card(b)
         w.pack(fill='x', padx=28, pady=6)
         tk.Label(c, text='腳本檢查', font=F['h2'], bg=C['card']).pack(anchor='w', pady=(0, 6))
-        desc = {'merge': '合併 json 的檢查與寫入邏輯（本工作台直接引用）', 'speech': '用 Azure 語音產生 mp3', 'timing': '用 whisper 對時，寫入 timing 與語調曲線',
+        desc = {'merge': '合併 json 的檢查與寫入邏輯（本工作台直接引用）', 'speech': '用 Azure 語音產生 mp3', 'timing': '用 whisper 對時，寫入 timing 與重音',
                 'scan': '更新 audio/index.json、vocab_index.json 等索引', 'fix': '維護精靈：缺 mp3／timing 一步步補齊', 'trash': '刪除文章與永久清除 Trash',
                 'ai': '產生給 AI 看的專案掃描文件、維護總檢查、單篇診斷'}
         for k, (fn, nm) in SCRIPTS.items():
