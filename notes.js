@@ -762,20 +762,32 @@ function dnStems(w) { // 這個字可能的原形（含自己）
   else if (w.length >= 6 && w.endsWith('est')) base(w.slice(0, -3));
   return S;
 }
+/* 詳解的「變化形／衍生字」是雙向列的（innumerable 的詳解列了 number）→ 只有 base 是 word 的來源才算數：
+   · base 是 word 的規則變化（cause → caused）：同一個字，算
+   · base 比較短、去掉字尾後包在 word 裡（valid → validation、credible → credibility）：算；反過來（number → innumerable、news → newly）或只是親戚（careless／careful）都不算 */
+const DN_NOSTEM = new Set('flower digest banner earnest corner master counter meter butter bitter ladder hammer pepper copper dinner summer supper litter manner tender hamburger'.split(' ')); // 剛好 -er／-est 結尾、和前面那個字無關
+function dnFromBase(base, word) {
+  const w = String(word || '').trim().toLowerCase(), h = String(base || '').toLowerCase().replace(/[^a-z]/g, ''); if (!/^[a-z]+$/.test(w)) return true; // 片語照舊
+  if (typeof wfForms === 'function' && !WF_AMB.has(h) && (wfForms(w).includes(h) || wfForms(h).includes(w))) return true;
+  if (!h || h.length > w.length || DN_NOSTEM.has(dnKey(w))) return false;
+  const cut = h.length === w.length ? 1 : /ble$/.test(h) ? 2 : /(ful|less|ing|ed|er|or|al|ic|y|ment|ence|ance|ent|ant|ure|age|ion|ive|ism|ist|ics|s)$/.test(h) || h.length < 5 ? 1 : h.length < 6 ? 2 : 3;
+  for (let n = 0; n <= cut; n++) { const s = h.slice(0, h.length - n); if (s.length >= 3 && w.includes(s)) return true; }
+  return false;
+}
 function dnRelated(text) { // 找「同一個字的另一種變化形」已入庫／已是核心單字／已有詳解的項目；找不到回傳 null
   const t = dnKey(text); if (!t || !/^[a-z]+$/.test(t)) return null;
-  const S1 = dnStems(t), hit = w => { const k = dnKey(w); if (!k || k === t || !/^[a-z]+$/.test(k)) return false; const S2 = dnStems(k); for (const x of S1) if (S2.has(x)) return true; return false; };
+  const S1 = dnStems(t), hit = w => { const k = dnKey(w); if (!k || k === t || !/^[a-z]+$/.test(k)) return false; if (!(S1.has(k) && !DN_NOSTEM.has(t)) && !dnFromBase(k, t)) return false; const S2 = dnStems(k); for (const x of S1) if (S2.has(x)) return true; return false; };
   for (const a of dnArts()) {
     const i = (a.vocab || []).findIndex(v => hit(v.word)); if (i >= 0) return { text: a.vocab[i].word, where: 'vocab', qid: idOf(a), i };
     const e = dnExtraOf(a).find(q => hit(q.text || q.word)); if (e) return { text: e.text || e.word, where: 'extra', qid: idOf(a) };
-    const dv = dnExtraOf(a).find(q => dnArr(q.forms).concat(dnArr(q.derived)).some(f => f && f.w && dnKey(f.w) === t)); // 衍生字／屈折變化：valid 的 derived 列了 validation → 選到 validation 也算「valid 已有詳解」
+    const dv = dnExtraOf(a).find(q => dnArr(q.forms).concat(dnArr(q.derived)).some(f => f && f.w && dnKey(f.w) === t) && dnFromBase(q.text || q.word, t)); // 衍生字／屈折變化：valid 的 derived 列了 validation → 選到 validation 也算「valid 已有詳解」
     if (dv) return { text: dv.text || dv.word, where: 'extra', qid: idOf(a) };
   }
   const m = dnMarks().find(q => dnArt(q.qid) && hit(q.text));
   return m ? { text: m.text, where: 'mark', qid: m.qid, merged: dnMerged(m) } : null;
 }
 /* ---- 圈選變化形（submitted、left…）：文章頁和詳解頁同一套規則 ----
-     · 這個拼法自己已在庫 → 當一般的字，不再問
+     · 這個拼法自己已在庫 → 當一般的字，不再問；另外給它的原形（newest → new，見 dnSelAlt）
      · 有把握是變化形、原形已在庫 → rel＝原形：看原形的詳解、原形加到這一篇，或這個變化形「單獨入庫」
      · 有把握、原形沒入庫 → 改用原形入庫，文章裡的拼法記在 form，可以改回照文章的拼法
      · 沒把握（building、experienced…，或有兩種可能、可能是人名）→ opts：先讓使用者選
@@ -834,6 +846,19 @@ function dnBarSee(t) { // 「看詳解」：有沒有寫好都開同一頁
   const x = dnExtraSrc(null, t), i = ((dnArt(s.qid) || {}).vocab || []).findIndex(v => dnKey(v.word) === dnKey(t)), m = dnMarks().filter(q => dnKey(q.text) === dnKey(t) && dnArt(q.qid)), h = m.find(q => q.qid === s.qid) || m[0];
   if (x) { dnSelClear(); dnOpenExtra(idOf(x), t); } else if (i >= 0) { const a = dnArt(s.qid); dnSelClear(); cur.w = a.week; cur.d = a.day; dnOpenVocab(i); } else if (h) { dnSelClear(); dnOpenExtra(h.qid, h.text); } else dnStudyGo(t);
 }
+/* 圈到的變化形照自己的拼法處理時（自己已在庫，或選了「照原文」），另外列出它的原形：
+   see＝已在庫、可以看詳解；add＝還沒入庫、而且確定只有一個原形，可以入庫 */
+function dnSelAlt(s, bk) {
+  const R = { see: [], add: [] }, w = s.raw || s.text;
+  if (s.type !== 'word' || s.rel || s.opts || dnKey(s.text) !== dnKey(w) || typeof wfBases !== 'function' || (typeof PN !== 'undefined' && PN.isName(w))) return R;
+  const B = wfBases(w), L = B ? B.list.filter(t => dnKey(t) !== dnKey(w)) : [];
+  R.see = L.filter(t => dnBanked(t));
+  if (bk && !s.conv && L.length === 1 && !R.see.length && !WF_AMB.has(w.toLowerCase()) && wfKnown().all.has(L[0])) R.add = L;
+  return R;
+}
+function dnBarAddBase(t) { // 變化形已在庫，再把原形入庫：記住文章裡的拼法，也不用再問一次「變化形已入庫」
+  const s = DN.sel; if (!s) return; s.form = s.raw || s.text; s.rel = { text: t }; dnBarAdd(t);
+}
 function dnBarAdd(t, mode) { // 入庫按鈕：t＝要入庫的字（原形，或圈到的拼法）
   const s = DN.sel; if (!s) return; s.text = t; if (s.type !== 'sentence') s.type = /\s/.test(t.trim()) ? 'phrase' : 'word';
   dnAddMark(mode || undefined);
@@ -860,6 +885,7 @@ function dnBar() {
   const add = (cls, t, mode, label, tip) => mb(cls, `dnBarAdd(this.dataset.t,'${mode}')`, '＋ ' + label, ` data-t="${esc(t)}" title="${esc(tip)}"`);
   const D = det && cur.view === 'detail' ? dnDetailData() : null, self = !!(D && dnKey(D.e.text) === dnKey(T)); // 正在看的就是這個字：不用再給「看詳解」
   const seeB = bk && !self ? mb('see', 'dnBarSee(this.dataset.t)', nmd ? `看 ${esc(T)} 的詳解` : '看詳解', ` data-t="${esc(T)}"`) : '';
+  const alt = dnSelAlt(S_, bk), seeA = alt.see.filter(t => !(D && dnKey(D.e.text) === dnKey(t))).map(t => mb('see', 'dnBarSee(this.dataset.t)', `看 ${esc(t)} 的詳解`, ` data-t="${esc(t)}"`)).join(''); // 原形（newest → new）
   const soloOf = t => !sent && typeof nwSoloBase === 'function' ? nwSoloBase(t) : '', pick = !!(S_.fk && !rel && S_.text === S_.form); // pick＝選了「照文章的拼法」
   const A = [], pl = dnPlace(S_, T), nm = nmd ? esc(T) + ' ' : '';
   const soloB = t => add('blue', t, '', `${esc(t)} 單獨入庫`, `${t} 有自己的詳解：放進「新單字 → 單獨入庫」，之後請 AI 寫`);
@@ -868,6 +894,7 @@ function dnBar() {
   const PF = rel ? dnPlaces(S_, S_.text) : null;
   if (rel && !(PF.nw && PF.nw.own)) A.push(soloOf(S_.text) ? soloB(S_.text) : add('amb', S_.text, '', `${esc(S_.text)} 入庫${dnPlace(S_, S_.text)}`, '這個字自己入庫，之後請 AI 寫詳解'));
   if (!bk && !rel && !sent && !P.nw && !(pick && soloOf(T)) && typeof nwList === 'function') A.push(mb('blue', 'dnAddNw()', '＋ 入庫新單字', ' title="先放進「新單字」，不綁這一篇：之後新文章優先帶入，或到新單字頁請 AI 寫詳解"'));
+  alt.add.forEach(t => A.push(mb('amb', 'dnBarAddBase(this.dataset.t)', `＋ ${esc(t)} 入庫${dnPlace(S_, t)}`, ` data-t="${esc(t)}" title="原形還沒入庫：入庫之後請 AI 寫詳解，就能從這裡看"`)));
   const ownM = dnMarks().some(m => m.own && m.qid === S_.qid && dnKey(m.text) === dnKey(T));
   if (el2 && el2.merged && (!P.here || ownM)) A.push(add('sm', T, 'sup', P.here ? '補充詳解' : '入庫並補充詳解', '請 AI 看這一句的用法，原本的詳解沒寫到才補'));
   const snOn = !!(S_.ex && snAll()[dnSentId(S_.ex.en)]);
@@ -889,7 +916,7 @@ function dnBar() {
   const inL = [P.list.length ? `${nm}已收在：${P.list.map(esc).join('、')}` : '', PF && PF.list.length ? `${esc(S_.text)} 已收在：${PF.list.map(esc).join('、')}` : ''].filter(Boolean);
   const acts = A.join('') + myB;
   el.innerHTML = `<div class="dnb-main">${head(S_.raw || S_.text, chip)}${inL.map(t => `<p class="dnb-row dnb-in">${t}</p>`).join('')}
-    ${wfRow}${seeB ? `<div class="dnb-row dnb-see">${seeB}</div>` : ''}${acts ? `<div class="dnb-row dnb-act">${acts}</div>` : ''}</div>`;
+    ${wfRow}${seeB || seeA ? `<div class="dnb-row dnb-see">${seeB}${seeA}</div>` : ''}${acts ? `<div class="dnb-row dnb-act">${acts}</div>` : ''}</div>`;
 }
 function dnToggleMk() { // 標註模式開關（與文稿卡片上的 Reading/Listening 標籤共用）
   cur.mk = !cur.mk;

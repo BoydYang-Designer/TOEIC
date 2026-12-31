@@ -94,7 +94,7 @@ function nwFindArt(n) { // 這個新單字被哪一篇文章採用：核心單�
 }
 function nwCovered(text, noLib) { // 這個拼法已收在別的字詳解的屈折變化／衍生字裡（noLib＝不算字庫：字庫只是通用詳解，不代表被文章採用）
   const k = dnKey(text);
-  for (const a of dnArts()) for (const e of (noLib && isLib(a) ? [] : dnExtraOf(a))) if (dnArr(e.forms).concat(dnArr(e.derived)).some(f => f && f.w && dnKey(f.w) === k)) return { a, e };
+  for (const a of dnArts()) for (const e of (noLib && isLib(a) ? [] : dnExtraOf(a))) if (dnArr(e.forms).concat(dnArr(e.derived)).some(f => f && f.w && dnKey(f.w) === k) && dnFromBase(e.text || e.word, k)) return { a, e }; // 要真的是從那個字變來的（number 不算收在 innumerable 裡）
   return null;
 }
 /* 原形已在庫（入庫清單／核心單字／詳解），又另外入庫它的變化形或衍生字 → 自動放進「單獨入庫」，做自己的詳解。
