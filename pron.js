@@ -1165,7 +1165,7 @@ function prRender() {
         <button onclick="prToggle()" ${busy ? 'disabled' : ''} class="h-12 w-12 shrink-0 rounded-full text-xl shadow ${micCls}" aria-label="錄音">${rec ? '⏹' : '🎙'}</button>
         <div class="min-w-0 flex-1"><p class="pr-lbl text-xs text-slate-500 leading-snug">${mob ? lblM : lbl}</p>
           ${mob ? '' : `<p id="pr-heard" class="text-xs text-slate-500 italic break-words line-clamp-2 empty:hidden">${rec ? esc((PR.final + ' ' + PR.interim).trim()) : ''}</p>`}</div>${nv ? [[-1, '↑', nv.prev, '上一句'], [1, '↓', nv.next, '下一句']].map(([d, ic, ok, nm]) => `<button onclick="prNav(${d})" ${ok ? '' : 'disabled'} class="h-10 w-10 shrink-0 rounded-full text-base bg-slate-100 dark:bg-slate-800 ${ok ? 'hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer' : 'opacity-40'}" aria-label="${nm}" title="${nm}（鍵盤 ${d < 0 ? '↑' : '↓'}）">${ic}</button>`).join('') : ''}</div>${mob ? '<p id="pr-heard" class="pr-live" aria-live="off"></p>' : ''}</section>
-      <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}</div>
+      <div class="mb-3 flex flex-col items-center gap-2">${PR.err ? `<p class="text-xs text-rose-600 dark:text-rose-400 text-center">${esc(PR.err)}</p>` : ''}${reset}${mrRow}<div id="pr-redo" class="w-full text-center empty:hidden">${prRedoH()}</div></div>
       ${res ? `<div class="mt-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-left">${res}</div>` : ''}
       ${prRefH()}
       ${dbg}
@@ -1173,6 +1173,7 @@ function prRender() {
     </div></div>`;
   ov.dataset.k = PR.key;
   if (top0) ov.querySelector('.pr-sheet').scrollTop = top0;
+  prRedoWait();
   if (mob) prHeardSet();
 }
 const prMob = () => !!(window.matchMedia && matchMedia('(max-width:767px)').matches);
@@ -1922,6 +1923,54 @@ function prAzRowH() { // 視窗下方：瀏覽器辨識／Azure 兩個按鈕（A
   return `<div class="pr-eng mt-2 flex flex-wrap justify-center items-center gap-2 text-xs"><button onclick="prAzSet(1)" class="${skSeg(on)} !py-1">Azure 本月約 <span${hot ? ' style="color:#d97706;font-weight:700"' : ''}>${min}</span>／${cap} 分鐘</button><button onclick="prAzSet(0)" class="${skSeg(!on)} !py-1">瀏覽器辨識</button></div>`
     + (out ? '<p class="mt-1 text-[0.6875rem] text-center text-amber-600">Azure 免費額度已用完，已自動改用瀏覽器</p>' : '')
     + (on ? `<p class="mt-1 text-[0.6875rem] text-slate-400 text-center">${sw('盲測：' + (prBlindOn() ? '開' : '關'), `prBlindSet(${prBlindOn() ? 0 : 1})`)} · ${sw('韻律：' + (prProsOn() ? '開' : '關'), `prProsSet(${prProsOn() ? 0 : 1})`)}</p>` : '');
+}
+
+/* ---------- 🚩 標記範例音檔要重錄（語音練習、詳解頁的練習視窗共用） ----------
+   和詳解頁圈選的「🚩 重錄」、「🔧 音檔修復」是同一份清單（notes.js 的 dnAuSet，會雲端同步）；這裡只做標記，不會動到 mp3。
+   找檔順序和 vplay 相同：文章 mp3 的一段 → words/ → vocab/ → 沒有 mp3。 */
+function prRedoFile() { // → { k 路徑 } 可以標記；{ why } 不能標記的原因；{ wait } 清單還在讀；null＝這一項不顯示按鈕（沒有對應的 🔊）
+  const b = PR.src, m = b && !PR.seg && /vplay\('[^']*',\s*this\.dataset\.(\w),\s*'([^']*)',\s*this\.dataset\.(\w)\)/.exec(b.getAttribute('onclick') || ''); if (!m) return null;
+  if (!VA.files || !VW.files) return { wait: 1 };
+  const fb = b.dataset[m[3]], { wf, nf } = dnAuFiles(b.dataset[m[1]], m[2], fb);
+  if (dnClip(fb, m[2])) return { why: '範例是文章原音，不能單獨重錄這一句' };
+  if (wf && VW.files.has(wf)) return { k: 'audio/daily/words/' + wf };
+  if (VA.files.has(nf)) return { k: 'audio/daily/vocab/' + nf };
+  return { why: '還沒有 mp3（現在是機器發音），不用標記' };
+}
+function prRedoH() {
+  let f = null; try { f = prRedoFile(); } catch (e) { console.error(e); } if (!f || f.wait) return '';
+  if (f.why) return `<button disabled class="${skCtl} !py-1.5 !text-xs opacity-50">🚩 重錄範例</button><p class="mt-1 text-[0.6875rem] text-slate-400">${f.why}</p>`;
+  const on = !!dnAuMarks()[f.k];
+  return `<button onclick="prRedoToggle()" aria-pressed="${on}" title="${esc(f.k)}" class="${skCtl} !py-1.5 !text-xs"${on ? ' style="background:#e11d48;color:#fff"' : ''}>${on ? '🚩 範例待重錄（再按取消）' : '🚩 重錄範例'}</button>`;
+}
+function prRedoPaint() { const el = document.getElementById('pr-redo'); if (!el) return; const h = prRedoH(); if (el._h !== h) el.innerHTML = el._h = h; } // 沒變就不重畫，才不會吃掉正在按的那一下
+let PR_RDT = 0, PR_RDN = 0;
+function prRedoWait() { // 音檔清單比視窗晚讀到：讀到後補畫按鈕（最多等 30 秒）
+  if (PR_RDT || PR_RDN > 60 || VA.files && VW.files && CLIP.items) return;
+  PR_RDT = setTimeout(() => { PR_RDT = 0; PR_RDN++; prRedoPaint(); prRedoWait(); }, 500);
+}
+let PR_RDLOG = null; // 錄音紀錄的精簡版 Map（路徑 → 檔案大小；-1＝手動覆蓋）。整份約 22 MB，手機不要一直留著
+function prRedoLog() {
+  if (!PR_RDLOG) PR_RDLOG = (async () => {
+    const had = DN.auLog, L = had || await dnAuLoadLog(); if (!had) DN.auLog = null; if (!L) throw new Error('讀不到 voices-log.json');
+    const m = new Map(); for (const k in L) if (L[k] && L[k].engine) m.set(k, L[k].engine === 'manual' ? -1 : L[k].size || 0);
+    return m;
+  })().catch(e => { PR_RDLOG = null; throw e; });
+  return PR_RDLOG;
+}
+function prRedoToggle() {
+  const f = prRedoFile(), k = f && f.k; if (!k) return;
+  const on = !dnAuMarks()[k]; dnAuSet([k], on); prRedoPaint();
+  dnToast(on ? '已標記重錄（共 ' + Object.keys(dnAuMarks()).length + ' 個）' : '已取消標記');
+  if (on) prRedoOwn(k, PR.text);
+}
+async function prRedoOwn(k, text) { // 標記後檢查是不是使用者自己錄的：是的話問要不要保留標記（錄音、播放中先不問，才不會打斷）
+  try {
+    const m = await prRedoLog(), z = m.get(k), own = await dnAuOwn(k, { [k]: z === undefined ? null : z < 0 ? { engine: 'manual' } : { engine: 'x', size: z } }); if (!own) return;
+    while (PR.st !== 'idle' || PR.ex !== '' || prPlaying()) await new Promise(r => setTimeout(r, 400));
+    if (!dnAuMarks()[k]) return; // 等的時候已經取消
+    if (!confirm(`「${text.length > 60 ? text.slice(0, 60) + '…' : text}」的範例${own === 'own' ? '是你自己錄的' : '沒有錄音紀錄，可能是你自己錄的'}，重錄會蓋掉。\n\n確定要重錄嗎？（按取消就拿掉標記）`)) { dnAuSet([k], false); prRedoPaint(); }
+  } catch (e) { console.error(e); } // 讀不到紀錄：標記照樣留著，下載清單前還會再檢查一次
 }
 
 /* ---------- 快捷鍵（視窗開著時） ----------
