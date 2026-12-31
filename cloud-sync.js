@@ -277,7 +277,7 @@
      選之前先把兩邊都存進「自動備份」（IndexedDB，只在這台裝置，不佔 localStorage），選錯可以從「還原備份」救回來。
      按「稍後再選」就兩邊都不動，雲端按鈕會顯示「要選紀錄」，點一下再打開。 */
   const picks = {}, later = {}; let ASK = [], dlg = null;
-  const NAMES = { toeicNewWordsV1: '新單字清單', toeicExAddV1: '例句追加待辦', toeicPronWeakV1: '弱點發音', toeicCoachV2: '學習紀錄（文章、入庫單字、收藏、錄音成績）', toeicQuizV1: '綜合測驗紀錄', toeicPracticeV1: '單字練習紀錄', toeicDailyPickV1: '今日推薦單字', toeicSayV1: '口說紀錄', toeicDeepV1: '深入詳解清單', toeicGroupTodoV1: '深入詳解待辦', toeicDailyThV1: '單字達標門檻', toeicDailyModeV1: '測驗題型設定' };
+  const NAMES = { toeicNewWordsV1: '新單字清單', toeicExAddV1: '例句追加待辦', toeicPronWeakV1: '弱點發音', toeicCoachV2: '學習紀錄（文章、入庫單字、收藏、錄音成績）', toeicQuizV1: '綜合測驗紀錄', toeicPracticeV1: '單字練習紀錄', toeicDailyPickV1: '今日推薦單字', toeicSayV1: '自訂唸法', toeicDeepV1: '深入詳解待辦', toeicGroupTodoV1: '深入詳解（整組）待辦', toeicDailyThV1: '單字達標門檻', toeicDailyModeV1: '測驗題型設定' };
   const nameOf = k => NAMES[k] || '其他設定（' + k.replace(/[^\w-]/g, '') + '）';
   function sumOf(key, v) { // 這一份裡有多少紀錄，幫助判斷
     const o = parse(v), n = x => x && typeof x === 'object' ? Object.keys(x).length : 0; if (!o || typeof o !== 'object') return '';
@@ -361,13 +361,21 @@
     };
     const f = el('input'); f.type = 'file'; f.accept = '.json,application/json'; f.style.display = 'none';
     f.onchange = async () => { const F = f.files[0]; f.value = ''; if (!F) return; try { let o; try { o = JSON.parse(await F.text()); } catch (e) { throw new Error('這個檔案讀不出來，請選「下載備份」存下來的 .json 檔。'); } confirmRestore(readBackup(o), fmtT(Date.parse(o.at)) + '（備份檔）'); } catch (e) { msg.textContent = e.message; } };
-    const P = bigBtn('選擇備份檔', '用「下載備份」存下來的 toeic-backup-….json', true); P.onclick = () => f.click(); box.append(P, f, msg);
+    box.append(el('p', '把紀錄換回以前存的那一份，之後新增的紀錄會被換掉。換之前會先把現在的自動備份起來，換錯可以再換回來。', DIM));
+    const P = bigBtn('選擇備份檔', '你按「下載備份」存在電腦或手機裡的檔案（toeic-backup-….json）', true); P.onclick = () => f.click(); box.append(P, f, msg);
     let L = []; try { L = await autoList(); } catch (e) {}
     box.append(el('h3', '自動備份（只在這台裝置，最多 10 份）', 'margin:16px 0 0;font-size:15px;font-weight:700'));
-    if (!L.length) box.append(el('p', '目前沒有。選「用雲端的／用這台的」或還原備份之前，會自動存一份。', DIM));
+    if (!L.length) box.append(el('p', '目前沒有。選「用雲端的／用這台的」、還原備份或自動清理之前，會自動存一份。', DIM));
     L.forEach(o => { const b = bigBtn(fmtT(o.at), o.why, false); b.onclick = () => { try { confirmRestore(readBackup({ app: 'toeic-daily-coach', data: o.data }), fmtT(o.at) + '（' + o.why + '）'); } catch (e) { msg.textContent = e.message; } }; box.append(b); });
     const X = el('button', '關閉', 'display:block;margin:12px auto 0;padding:8px 16px;border:0;background:none;color:#475569;text-decoration:underline;cursor:pointer;font:inherit'); X.type = 'button'; X.onclick = closeDlg; box.append(X);
     modal('還原備份', box);
+  }
+
+  /* ---- 📊 雲端容量：雲端有哪些資料、各占多少（只讀；畫面在 cloudsize.js，按下才載入） ---- */
+  async function sizeOpen() {
+    try { if (!window.csSizeOpen) await load('cloudsize.js?v=20261231a'); } catch (e) { alert('讀不到「雲端容量」畫面，請確認網路後再試。'); return; }
+    window.csSizeOpen({ el, modal, close: closeDlg, fmtT, local: snapshot, pending, last: () => loadMeta().last,
+      cloud: async () => { if (!db || !user) return null; const c = {}; (await db.collection('users').doc(user.uid).collection('data').get({ source: 'server' })).forEach(d => { if (isSync(d.id)) c[d.id] = d.data(); }); return c; } });
   }
 
   /* ---- 下載備份：把這台裝置上所有會同步的紀錄存成一個 JSON 檔 ---- */
@@ -449,6 +457,7 @@
       '<div style="display:flex;gap:6px"><button type="button" id="cs-auto" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button><button type="button" id="cs-pause" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b"></button></div>' +
       '<div id="cs-mode" style="margin:8px 0;font-size:12px;color:#64748b;line-height:1.5;white-space:pre-line"></div>' +
       '<button type="button" id="cs-now" style="display:block;width:100%;margin-bottom:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">🔄 立即同步與更新</button>' +
+      '<button type="button" id="cs-size" style="display:block;width:100%;margin-bottom:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">📊 雲端容量</button>' +
       '<button type="button" id="cs-bak" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">下載備份</button>' +
       '<button type="button" id="cs-res" style="margin-right:6px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1e293b">還原備份</button>' +
       '<button type="button" id="cs-out" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#be123c">登出</button>';
@@ -468,6 +477,7 @@
     panel.querySelector('#cs-now').onclick = () => { panel.style.display = 'none'; if (paused()) run('push'); else sync(); };
     panel.querySelector('#cs-auto').onclick = () => { panel.style.display = 'none'; if (paused()) setPaused(false); };
     panel.querySelector('#cs-pause').onclick = () => { panel.style.display = 'none'; if (!paused()) setPaused(true); };
+    panel.querySelector('#cs-size').onclick = () => { panel.style.display = 'none'; sizeOpen(); };
     panel.querySelector('#cs-bak').onclick = () => { panel.style.display = 'none'; backup(); };
     panel.querySelector('#cs-res').onclick = () => { panel.style.display = 'none'; restoreOpen(); };
     panel.querySelector('#cs-out').onclick = () => { panel.style.display = 'none'; firebase.auth().signOut(); };
