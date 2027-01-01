@@ -16,7 +16,7 @@ const DAI_FILES = [
   ['dailydata.js', '讀題庫 daily.json：問有沒有新版、存在這台裝置、下載進度與重試（djGet）。'],
   ['daily.js', '主程式（存檔、頁面切換、讀取 daily.json、文章頁／維護頁；文章頁「📄 本篇文章／🔗 詳解延伸」的入庫分類在 dyLibItems）。改頁面流程或資料結構時給。很大。'],
   ['ux.js', '使用體驗：載入進度、考題延後載入（qzEnsure）、單字小卡片、手機縮成一排、重新整理留在原文章、電腦上一頁、鎖定畫面控制。'],
-  ['playlist.js', '文章播完後接什麼（停止／完整／文章），以及「完整」的單字詳解連續播放。'],
+  ['playlist.js', '文章頁播什麼、播完怎樣（文章／全部、停止／繼續），以及「全部」的單字詳解連續播放（精簡／詳細）。'],
   ['notes.js', '回報、入庫、選字面板（圈選後跳出的入庫列 dnBar）、詳解頁的畫面與資料處理（顯示哪些區塊、🔊 vplay、AI 提示詞）。'],
   ['timing.js', 'timing 檢查與切句規則（splitSentences，和 daily_timestamps_文章對時.py 一致）。'],
   ['audio.js', '音檔載入與 auCopy 複製（audio/index.json）。'],

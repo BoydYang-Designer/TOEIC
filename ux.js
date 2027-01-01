@@ -211,7 +211,7 @@ function uxPop() { // popstate；回傳 true＝已處理
 }
 document.addEventListener('click', () => setTimeout(uxGuard, 0));
 
-/* ===== 7. 播完後接什麼（停止／完整／文章，選項與單字播放在 playlist.js）；鎖定畫面、耳機按鍵可以控制 ===== */
+/* ===== 7. 播完後接什麼（文章／全部、停止／繼續，選項與單字播放在 playlist.js）；鎖定畫面、耳機按鍵可以控制 ===== */
 function uxNextArt(x, step) { // 同一本裡，下一篇有 mp3 的文章
   for (let y = neighborOf(x, step); y; y = neighborOf(y, step)) if (dyHas(y)) return y;
   return null;
@@ -225,13 +225,14 @@ function uxListenTo(y, au) { // 換到另一篇繼續播。沿用同一個播放
   if (keep) TBACK = Object.assign({}, keep, { w: y.week, d: y.day });
   lastSet(y.week, y.day); save(); uxLastInfo(y); render(); window.scrollTo({ top: 0, behavior: 'instant' });
   spFollowSet(true); Sp.id = idOf(y); Sp.text = y.passage; Sp.cps = 0; Sp.mode = 'audio'; Sp.st = 'loading';
-  uxPlayDel(idOf(y)); // 接下一篇（播下一篇、完整／文章自動接、鎖定畫面的上／下一首）：一律從第一句開始
+  uxPlayDel(idOf(y)); // 接下一篇（播下一篇、自動接、鎖定畫面的上／下一首）：一律從第一句開始
   au.src = audioSrc(y); spWire(au, y); au.playbackRate = au.defaultPlaybackRate = Sp.speed; spPlay(au); spUI(); return true;
 }
 function uxEnded(au) { // 整篇播完；回傳 true＝已接著播單字或下一篇
-  if (Sp.flow === 'stop' || spQuiet || cur.view !== 'day' || cur.dp || WC.o) return false;
+  if (!Sp.all && !Sp.cont || spQuiet || cur.view !== 'day' || cur.dp || WC.o) return false;
   const x = find(cur.w, cur.d); if (!x || idOf(x) !== Sp.id) return false;
-  if (Sp.flow === 'full' && flWords(x, au)) return true;
+  if (Sp.all && flWords(x, au)) return true;
+  if (!Sp.cont) return false;
   const y = uxNextArt(x, 1);
   if (!y) { dnToast('這一本已經聽到最後一篇'); return false; }
   return uxListenTo(y, au);

@@ -73,8 +73,8 @@ const vsc=v=>{const n=v.name+' '+v.voiceURI;let s=0;if(/premium|enhanced|增強|
 const isTZ=v=>!!v&&/\b(Tom|Zoe)\b/i.test(v.name);
 const bestVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vsc(b)-vsc(a));return vs.find(v=>/^en[-_]US$/i.test(v.lang)&&/\bZoe\b/i.test(v.name))||vs[0]||null}catch(e){return null}};
 const setVoice=u=>{const v=bestVoice();u.lang=v?v.lang:'en-US';if(v)u.voice=v};
-const Sp = { hlIdx:-2, au:null, mode:'', id:null, text:'', st:'idle', offset:0, pos:0, gotB:false, t0:0, cps:0, tok:0, rate:0.9, speed:1, stopAt:null, one:true, flow:'stop', ext:true, jumpIdx:-1, endIdx:null };
-try { Sp.one = localStorage.getItem('dailyone') !== '0'; const f = localStorage.getItem('dailyflow'); Sp.flow = FLOWS.some(r => r[0] === f) ? f : !Sp.one && localStorage.getItem('dailynext') === '1' ? 'art' : 'stop'; Sp.ext = localStorage.getItem('dailyflowext') !== '0'; } catch(e) {} // one：點句子後播完該句就暫停（預設開）；flow：播完後接什麼（playlist.js；舊的「連續聽」＝art）
+const Sp = { hlIdx:-2, au:null, mode:'', id:null, text:'', st:'idle', offset:0, pos:0, gotB:false, t0:0, cps:0, tok:0, rate:0.9, speed:1, stopAt:null, one:true, all:false, cont:false, full:true, ext:true, jumpIdx:-1, endIdx:null };
+try { Sp.one = localStorage.getItem('dailyone') !== '0'; Object.assign(Sp, flLoad()); } catch(e) {} // one：點句子後播完該句就暫停（預設開）；其餘是播什麼、播完怎樣（playlist.js）
 const SP_SPEEDS = [0.75, 1, 1.25];
 try { const v = parseFloat(localStorage.getItem('dailyspeed')); if (SP_SPEEDS.includes(v)) Sp.speed = v; } catch(e) {}
 Sp.rate = Math.max(0.5, Math.min(2, 0.9 * Sp.speed)); // 語音合成：1× ＝ 原本的 0.9
@@ -402,7 +402,7 @@ function spSeek(id, i) {
     spUI();
   } else spToggle(id, t, end);
 }
-function spOneSet() { // 點句子時：單句 ↔ 連播。整篇播完後接什麼，由「停止／完整／文章」決定（playlist.js）
+function spOneSet() { // 點句子時：單句 ↔ 連播。整篇播完後接什麼，由「文章／全部」「停止／繼續」決定（playlist.js）
   Sp.one = !Sp.one;
   if (!Sp.one) Sp.stopAt = null;
   try { localStorage.setItem('dailyone', Sp.one ? '1' : '0'); } catch(e) {}
@@ -436,7 +436,7 @@ function spRender(el) { // 語速選單開著時（例如單句播完自動暫�
   ['sp-back', 'sp-play', 'sp-top', 'sp-one', 'sp-flow'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
 }
 function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); uxMedia(); uxFinDraw(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden && !flOn() && !(Sp.flow !== 'stop' && Sp.mode === 'audio' && (Sp.st === 'playing' || Sp.st === 'loading'))) spStop(); }); // 完整／文章：鎖定畫面、切到別的 App 也繼續播
+document.addEventListener('visibilitychange', () => { if (document.hidden && !flOn() && !((Sp.all || Sp.cont) && Sp.mode === 'audio' && (Sp.st === 'playing' || Sp.st === 'loading'))) spStop(); }); // 全部、繼續：鎖定畫面、切到別的 App 也繼續播
 window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch(e) {} });
 /* 鍵盤（閱讀頁、正在播放／暫停中才生效）：空白鍵＝暫停／繼續，← 倒轉 4 秒，→ 快轉 4 秒，↑ 這句播完＝重播這句、沒播完＝上一句，↓ 下一句。
    沒在播放時不攔截，空白鍵照常捲動頁面；輸入框、發音練習視窗開著、按住 Ctrl／Alt／Shift 時也不處理。 */

@@ -1,21 +1,39 @@
-/* playlist.js — 文章播完後接什麼：停止／完整／文章，以及「完整」時的單字詳解連續播放（由 daily.html 在 ux.js 之後、daily.js 之前載入）
-   Sp.flow（選擇存在這台裝置 dailyflow）：
-     stop＝播完這一篇就停；full＝文章 → 本篇單字詳解（含延伸）→ 下一篇文章，一直這樣接；art＝文章 → 下一篇文章。
-   Sp.ext（dailyflowext）：「完整」要不要連詳解延伸一起播。
+/* playlist.js — 文章頁的「播什麼、播完怎樣」，以及「全部」時的單字詳解連續播放（由 daily.html 在 ux.js 之後、daily.js 之前載入）
+   四個選擇都存在這台裝置：
+     Sp.all ＝播什麼：false 只播文章；true 全部（文章 → 本篇單字詳解 → 延伸）。
+     Sp.cont＝播完：false 停止；true 繼續（接下一篇，用同樣的方式播）。
+     Sp.full＝單字詳解：true 詳細；false 精簡（單字 → 英文解釋 → 第一個例句）。只在「全部」時出現。
+     Sp.ext ＝含延伸：延伸字一律精簡，不然有的文章會播好幾個小時。只在「全部」時出現。
+   詳細＝單字 → 英文解釋 → 全部例句 → 常用搭配 → 近義 → 易混淆（後三種都是先念那個字／片語，再念例句）。同一個字裡重複的例句、重複的字只播一次；變化形、中文說明不播。
    單字順序：照文章出現的先後；每個字播完，接從它的詳解入庫的延伸字（入庫紀錄的 head），找不到來源的延伸字排最後。句子類不播（文章裡已經聽過）。
-   每個字播：單字 → 英文解釋 → 第一個例句。找 mp3 的規則和詳解頁的 vplay 相同；沒有 mp3 用機器發音，畫面關著（鎖定）時跳過那一段。
+   找 mp3 的規則和詳解頁的 vplay 相同；沒有 mp3 用機器發音，畫面關著（鎖定）時跳過那一段。
    整段沿用文章的同一個 <audio>：手機鎖定時，新的播放器會被擋。這裡播的不算進單字的「聽力次數」。
    樣式在 style.css 最下面「播完後接什麼」。 */
-const FLOWS = [['stop', '停止', '播完這一篇就停'], ['full', '完整', '文章 → 單字詳解 → 下一篇'], ['art', '文章', '播完直接接下一篇文章']];
-const FL_GAP = 350, FL_GAPW = 800; // 同一個字的各段之間、換下一個字之前，停幾毫秒
-let WL = null; // 正在播的單字清單：{ x 文章, items, i 第幾個字, parts, p 第幾段, au, st playing／paused, live au／tts／'', tok, tm }
-
-function flHtml() { // 播放列第二排（daily.js 的 spHtml 呼叫）
-  return `<div id="sp-flow" class="fl-row"><span>播完後</span><div class="fl-sg" role="group" aria-label="這篇播完後">${FLOWS.map(([k, t, d]) => `<button type="button" onclick="spFlowSet('${k}')" aria-pressed="${Sp.flow === k}" title="${d}">${t}</button>`).join('')}</div>${Sp.flow === 'full' ? `<button type="button" class="fl-ex" onclick="spExtSet()" aria-pressed="${Sp.ext}" title="單字詳解播放時，要不要連詳解延伸一起播">${Sp.ext ? '☑' : '☐'} 含延伸</button>` : ''}</div>`;
+const FL_SEG = { // 二選一按鈕：[值, 按鈕字, 說明]
+  all: ['播放', [[false, '文章', '只播文章'], [true, '全部', '文章播完，接著播單字詳解']]],
+  cont: ['播完', [[false, '停止', '播完就停'], [true, '繼續', '播完接下一篇']]],
+  full: ['單字', [[false, '精簡', '每個單字：單字、英文解釋、第一個例句'], [true, '詳細', '單字詳解全部講完：例句、搭配、近義、易混淆']]]
+};
+function flLoad() { // 讀上次的選擇（daily.js 開頭呼叫）；第一次用新版時，從舊的「停止／完整／文章」換過來
+  const g = k => localStorage.getItem(k); let o = null; try { o = JSON.parse(g('dailyplay') || 'null'); } catch (e) {}
+  if (!o) { const f = g('dailyflow') || (g('dailyone') === '0' && g('dailynext') === '1' ? 'art' : 'stop'); o = { all: f === 'full', cont: f !== 'stop', full: true }; }
+  return { all: !!o.all, cont: !!o.cont, full: o.full !== false, ext: g('dailyflowext') !== '0' };
 }
-function spFlowSet(k) {
-  Sp.flow = k; try { localStorage.setItem('dailyflow', k); } catch (e) {}
-  spUI(); dnToast('播完後：' + FLOWS.find(f => f[0] === k)[2]);
+const FL_GAP = 350, FL_GAPW = 800; // 同一個字的各段之間、換下一個字之前，停幾毫秒
+let WL = null; // 正在播的單字清單：{ x 文章, items, i 第幾個字, parts, p 第幾段（每段 { t 文字, src, b 畫面上的哪一塊 }）, au, st playing／paused, live au／tts／'', tok, tm }
+
+function flHtml() { // 播放列第二、三排（daily.js 的 spHtml 呼叫）
+  const seg = k => `<span>${FL_SEG[k][0]}</span><div class="fl-sg" role="group" aria-label="${FL_SEG[k][0]}">${FL_SEG[k][1].map(([v, t, d]) => `<button type="button" onclick="spFlowSet('${k}',${v})" aria-pressed="${Sp[k] === v}" title="${d}">${t}</button>`).join('')}</div>`;
+  return `<div id="sp-flow" class="fl-rows"><div class="fl-row">${seg('all')}${seg('cont')}</div>${Sp.all ? `<div class="fl-row">${seg('full')}<button type="button" class="fl-ex" onclick="spExtSet()" aria-pressed="${Sp.ext}" title="要不要連詳解延伸的字一起播（延伸字一律精簡）">${Sp.ext ? '☑' : '☐'} 含延伸</button></div>` : ''}</div>`;
+}
+function spFlowSet(k, v) {
+  Sp[k] = v; try { localStorage.setItem('dailyplay', JSON.stringify({ all: Sp.all, cont: Sp.cont, full: Sp.full })); } catch (e) {}
+  if (k === 'full' && WL) { // 播到一半切換：從正在念的那一段接下去
+    const now = WL.parts[WL.p], L = flParts(WL.items[WL.i]); let i = L.findIndex(c => c.t === now.t); if (i < 0) i = L.push(now) - 1;
+    WL.parts = L; WL.p = i;
+  }
+  if (WL) flDraw(); spUI();
+  dnToast(k === 'full' ? FL_SEG.full[1][+v][2] : (Sp.all ? '播文章和單字詳解，' : '只播文章，') + (Sp.cont ? '播完接下一篇' : '播完就停'));
 }
 function spExtSet() {
   Sp.ext = !Sp.ext; try { localStorage.setItem('dailyflowext', Sp.ext ? '1' : '0'); } catch (e) {}
@@ -48,12 +66,28 @@ function flSrc(text, suf, fb) { // 和 notes.js 的 vplay 同一套順序：文�
   if (has(VW, wf)) return { url: 'audio/daily/words/' + wf + v(VW) };
   return has(VA, nf) ? { url: 'audio/daily/vocab/' + nf + v(VA) } : null;
 }
-function flParts(o) {
-  const e = o.e, b = e && (e.at || e.text) || o.t, L = [{ n: 'w', t: o.t, src: flSrc(o.t, '', o.t) }]; if (!e) return L;
-  if (e.en) L.push({ n: 'en', t: e.en, src: flSrc(b, '_en', e.en) });
-  const ex = dnArr(e.examples).map(r => typeof r === 'string' ? { en: r } : r)[0];
-  if (ex && ex.en) L.push({ n: 'ex', t: ex.en, zh: ex.zh || '', src: flSrc(b, '_e1', ex.en) });
+const flN = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
+function flParts(o) { // 這個字要播哪幾段。b＝畫面上的一塊：{ sec 段落, h 字或片語, zh, diff 差別, en 例句, ez 例句中文, n 第幾個, of 共幾個 }
+  const e = o.e, T = e && (e.at || e.text) || o.t, L = [{ n: 'w', t: o.t, src: flSrc(o.t, '', o.t) }]; if (!e) return L;
+  if (e.en) L.push({ n: 'en', t: e.en, src: flSrc(T, '_en', e.en) });
+  const full = Sp.full && o.from === null, seen = new Set(), heads = new Map([[flN(T), {}]]), B = [];
+  const ex = (b, r, suf) => { if (!r || !r.en) return; b.en = r.en; b.ez = r.zh || ''; const k = flN(r.en); if (seen.has(k)) return; seen.add(k); L.push({ n: 'x', t: r.en, src: flSrc(T, suf, r.en), b }); };
+  const add = (b, go) => { const n = L.length; go(b); if (L.length > n) B.push(b); };
+  dnArr(e.examples).map(r => typeof r === 'string' ? { en: r } : r).forEach((r, i) => { if (full || !i) add({ sec: '例句' }, b => ex(b, r, '_e' + (i + 1))); });
+  if (full) [['collocations', '搭配', '_cp', '_c'], ['similar', '近義', '_sm', '_sx'], ['confusable', '易混淆', '_cw', '_cf']].forEach(([fld, sec, wS, xS]) => dnArr(e[fld]).forEach((r, i) => {
+    if (typeof r === 'string') r = { phrase: r }; const h = String(r && (r.phrase || r.word) || '').trim(); if (!h) return;
+    const old = heads.get(flN(h)); if (old) { if (r.diff && !old.diff) old.diff = r.diff; return; } // 近義和易混淆都有的字：只講一次
+    add({ sec, h, zh: r.zh || '', diff: r.diff || '' }, b => {
+      heads.set(flN(h), b); const ht = fld === 'confusable' && r.word ? flHet(o, r) : null;
+      L.push({ n: 'h', t: ht ? ht.t : h, src: ht ? ht.src : flSrc(T, wS + (i + 1), h), b }); ex(b, r.example, xS + (i + 1));
+    });
+  }));
+  B.forEach(b => { const S = B.filter(c => c.sec === b.sec); b.n = S.indexOf(b) + 1; b.of = S.length; });
   return L;
+}
+function flHet(o, c) { // 易混淆字是同字不同音時，改播念法相符的專屬音檔（和 pron.js 的 htPatchCf 同一套規則）
+  const s = c.ipa && dnFindExtraAny(WL && WL.x || find(cur.w, cur.d), c.word), hit = s && [...htHet(s)].find(([, h]) => dnNorm(h.w) === dnNorm(c.word) && htIpaN(h.ipa) === htIpaN(c.ipa)); if (!hit) return null;
+  const [k, i] = hit[0].split(':'), src = flSrc(s.text || c.word, { pos_uses: '_hp', senses: '_hs', forms: '_hf' }[k] + (+i + 1), hit[1].say); return src ? { t: hit[1].say, src } : null;
 }
 
 /* ---- 播放 ---- */
@@ -102,6 +136,10 @@ function flStep(d) { // 上一個／下一個單字
   if (!WL) return; flHalt(); const i = Math.max(0, WL.i + d); if (i >= WL.items.length) { flDone(); return; }
   WL.i = i; WL.p = 0; WL.parts = flParts(WL.items[i]); flPlay();
 }
+function flSec() { // 跳過這段：例句 → 搭配 → 近義 → 易混淆 → 下一個單字
+  if (!WL) return; const of = c => c.b ? c.b.sec : '', now = of(WL.parts[WL.p]), i = WL.parts.findIndex((c, k) => k > WL.p && of(c) !== now);
+  if (i < 0) { flStep(1); return; } flHalt(); WL.p = i; flPlay();
+}
 function flToggle() { // 暫停／繼續
   if (!WL) return;
   if (WL.st === 'playing') { flHold(); return; }
@@ -114,9 +152,9 @@ function flHold() { // 暫停，清單留著；別的聲音要播、換頁時也
   flDraw(); spUI();
 }
 function flDrop() { if (!WL) return; flHalt(); WL = null; flDraw(); } // 不播了（改播文章、換到別篇）
-function flDone() { // 單字播完，或按「跳過單字」
+function flDone() { // 單字播完，或按「下一篇／結束」
   const { x, au } = WL; flDrop(); spUI();
-  if (Sp.flow !== 'stop') {
+  if (Sp.cont) {
     if (cur.view !== 'day' || cur.dp || WC.o || find(cur.w, cur.d) !== x) { dnToast('單字播完了'); uxFin(idOf(x)); return; } // 正開著視窗：不換頁
     const y = uxNextArt(x, 1); if (y) { uxListenTo(y, au); return; }
     dnToast('這一本已經聽到最後一篇');
@@ -131,10 +169,11 @@ function flDraw() {
   document.body.classList.toggle('fl-on', !!on);
   if (!on) { if (b) b.remove(); return; }
   if (!b) { b = document.createElement('div'); b.id = 'fl-box'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', '單字詳解連續播放'); document.body.appendChild(b); }
-  const o = WL.items[WL.i], n = (WL.parts[WL.p] || {}).n, ex = WL.parts.find(c => c.n === 'ex'), c = k => n === k ? ' class="on"' : '', go = WL.st === 'playing';
+  const o = WL.items[WL.i], c = WL.parts[WL.p] || {}, B = c.b || (WL.parts.find(p => p.b) || {}).b, on_ = n => c.n === n ? ' class="on"' : '', multi = WL.parts.some(p => p.b && p.b.sec !== '例句');
   b.innerHTML = `<div class="fl-h"><span>單字詳解 ${WL.i + 1} / ${WL.items.length}${o.from ? `　${esc(o.from)} 的延伸` : o.from === '' ? '　延伸' : ''}</span><button type="button" onclick="flStop()" aria-label="關閉單字播放">✕</button></div>
-    <div class="fl-t"><p${c('w')}><b>${esc(o.t)}</b> <i>${esc(o.pos)} ${esc(o.ipa)}</i></p><p class="fl-z">${esc(o.zh)}</p>${o.e && o.e.en ? `<p${c('en')}>${esc(o.e.en)}</p>` : ''}${ex ? `<p${c('ex')}>${esc(ex.t)}${ex.zh ? `<small>${esc(ex.zh)}</small>` : ''}</p>` : ''}</div>
-    <div class="fl-b"><button type="button" onclick="flStep(-1)" ${WL.i ? '' : 'disabled'} class="nv nv-2">上一個</button><button type="button" onclick="flToggle()" class="nv nv-1">${go ? '⏸ 暫停' : '▶ 繼續'}</button><button type="button" onclick="flStep(1)" class="nv nv-2">下一個</button><button type="button" onclick="flDone()" class="nv nv-2">跳過單字</button></div>`;
+    <div class="fl-t"><p${on_('w')}><b>${esc(o.t)}</b> <i>${esc(o.pos)} ${esc(o.ipa)}</i></p><p class="fl-z">${esc(o.zh)}</p>${o.e && o.e.en ? `<p${on_('en')}>${esc(o.e.en)}</p>` : ''}${B ? `<div class="fl-k"><em>${B.sec}${B.of > 1 ? ` ${B.n} / ${B.of}` : ''}</em>${B.h ? `<p${on_('h')}><strong>${esc(B.h)}</strong>　${esc(B.zh)}</p>` : ''}${B.en ? `<p${on_('x')}>${esc(B.en)}${B.ez ? `<small>${esc(B.ez)}</small>` : ''}</p>` : ''}${B.diff ? `<p class="fl-d">${esc(B.diff)}</p>` : ''}</div>` : ''}</div>
+    <div class="fl-b"><button type="button" onclick="flStep(-1)" ${WL.i ? '' : 'disabled'} class="nv nv-2">上一個字</button><button type="button" onclick="flToggle()" class="nv nv-1">${WL.st === 'playing' ? '⏸ 暫停' : '▶ 繼續'}</button><button type="button" onclick="flStep(1)" class="nv nv-2">下一個字</button></div>
+    <div class="fl-b">${multi ? '<button type="button" onclick="flSec()" class="nv nv-2">跳過這段</button>' : ''}<button type="button" onclick="flDone()" class="nv nv-2">${Sp.cont ? '直接到下一篇' : '結束單字'}</button></div>`;
 }
 function flStop() { const x = WL && WL.x; flDrop(); spUI(); if (x) uxFin(idOf(x)); }
 function flRendered() { // 每次 render 之後（ux.js 的 uxAfterRender）：打開別篇文章就不留清單
