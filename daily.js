@@ -247,7 +247,7 @@ function spHtml(id) {
           <select id="sp-speed" onchange="this.blur(); spSetSpeed(this.value)" aria-label="語速" title="語速" class="block min-w-0 w-full min-h-0 flex-1 basis-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-center cursor-pointer" style="text-align-last:center">${SP_SPEEDS.map(v => `<option value="${v}"${v === Sp.speed ? ' selected' : ''}>${v}×</option>`).join('')}</select>
           ${font ? `<div class="flex flex-1 basis-0 min-h-0 gap-1 [&>*]:flex-1 [&>*]:min-w-0 [&>*]:h-full [&>span]:!w-full [&>span]:!gap-0.5 [&_[data-rdlbl]]:!w-auto [&_[data-rdlbl]]:!px-0 [&_[data-rdlbl]]:shrink-0 [&_[data-rdlbl]]:!text-[0.625rem] [&_button]:!flex-1 [&_button]:!h-full [&_button]:!min-h-0 [&_button]:!min-w-0 [&_button]:!px-0 [&_button]:!py-0">${font}</div>` : ''}
         </div>
-        ${flHtml()}
+        ${flHtml(id)}
       </div>`;
 }
 const SP_TS = '#passage-text .tsent, #pair-text .tsent', SP_ZS = '#zh-text .zsent, #pair-text .zsent'; // 英文句／中文句（單語模式或中英對照）

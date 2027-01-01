@@ -22,9 +22,14 @@ function flLoad() { // 讀上次的選擇（daily.js 開頭呼叫）；第一次
 const FL_GAP = 350, FL_GAPW = 800; // 同一個字的各段之間、換下一個字之前，停幾毫秒
 let WL = null; // 正在播的單字清單：{ x 文章, items, i 第幾個字, parts, p 第幾段（每段 { t 文字, src, b 畫面上的哪一塊 }）, au, st playing／paused, live au／tts／'', tok, tm }
 
-function flHtml() { // 播放列第二、三排（daily.js 的 spHtml 呼叫）
+let flOpen = ''; // 設定展開中的文章 id；平常收合，只留一顆按鈕。開始播放、換文章就自動收起來
+function flFold(id) { flOpen = flOpen === id ? '' : id; spUI(); }
+function flHtml(id) { // 播放列第二排：設定按鈕，點開才有下面的選項（daily.js 的 spHtml 呼叫）
+  const op = flOpen === id, name = k => FL_SEG[k][1].find(r => r[0] === Sp[k])[1];
+  const tog = `<button type="button" class="fl-tg" onclick="flFold('${id}')" aria-expanded="${op}" title="播什麼、播完停止或繼續">${name('all')}・${name('cont')} <i aria-hidden="true">${op ? '▴' : '▾'}</i></button>`;
+  if (!op) return `<div id="sp-flow" class="fl-rows">${tog}</div>`;
   const seg = k => `<span>${FL_SEG[k][0]}</span><div class="fl-sg" role="group" aria-label="${FL_SEG[k][0]}">${FL_SEG[k][1].map(([v, t, d]) => `<button type="button" onclick="spFlowSet('${k}',${v})" aria-pressed="${Sp[k] === v}" title="${d}">${t}</button>`).join('')}</div>`;
-  return `<div id="sp-flow" class="fl-rows"><div class="fl-row">${seg('all')}${seg('cont')}</div>${Sp.all ? `<div class="fl-row">${seg('full')}<button type="button" class="fl-ex" onclick="spExtSet()" aria-pressed="${Sp.ext}" title="要不要連詳解延伸的字一起播（延伸字一律精簡）">${Sp.ext ? '☑' : '☐'} 含延伸</button></div>` : ''}</div>`;
+  return `<div id="sp-flow" class="fl-rows">${tog}<div class="fl-row">${seg('all')}${seg('cont')}</div>${Sp.all ? `<div class="fl-row">${seg('full')}<button type="button" class="fl-ex" onclick="spExtSet()" aria-pressed="${Sp.ext}" title="要不要連詳解延伸的字一起播（延伸字一律精簡）">${Sp.ext ? '☑' : '☐'} 含延伸</button></div>` : ''}</div>`;
 }
 function spFlowSet(k, v) {
   Sp[k] = v; try { localStorage.setItem('dailyplay', JSON.stringify({ all: Sp.all, cont: Sp.cont, full: Sp.full })); } catch (e) {}
@@ -151,7 +156,7 @@ function flHold() { // 暫停，清單留著；別的聲音要播、換頁時也
   if (WL.live === 'au') WL.au.pause(); else { flHalt(); WL.live = ''; } // 機器發音、段落之間：繼續時重播那一段
   flDraw(); spUI();
 }
-function flDrop() { if (!WL) return; flHalt(); WL = null; flDraw(); } // 不播了（改播文章、換到別篇）
+function flDrop() { flOpen = ''; if (!WL) return; flHalt(); WL = null; flDraw(); } // 不播了（改播文章、換到別篇）
 function flDone() { // 單字播完，或按「下一篇／結束」
   const { x, au } = WL; flDrop(); spUI();
   if (Sp.cont) {

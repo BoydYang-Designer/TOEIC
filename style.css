@@ -910,6 +910,9 @@ body.bg-slate-50{background-color:#f7f8fa;color:#1c2434}
 
 /* 播完後接什麼：播放列第二、三排（文章／全部、停止／繼續、精簡／詳細、含延伸）；單字詳解連續播放的面板（playlist.js） */
 .fl-rows{grid-column:1/-1;display:grid;gap:.375rem;min-width:0}
+#sp-bar #sp-ctl .fl-tg{justify-self:center;min-height:2rem;padding:0 .875rem;border-radius:.5rem;font-size:.8125rem;font-weight:600;color:#475569;cursor:pointer}
+.fl-tg i{font-style:normal}
+.dark #sp-bar #sp-ctl .fl-tg{color:#cbd5e1}
 .fl-row{display:flex;align-items:center;gap:.5rem;min-width:0;font-size:.75rem}
 .fl-row>span{flex:none;color:#5b6577;white-space:nowrap}
 .fl-sg{display:flex;flex:1;min-width:0;border:1px solid #94a3b8;border-radius:.5rem;overflow:hidden}
