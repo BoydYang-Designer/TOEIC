@@ -73,8 +73,8 @@ const vsc=v=>{const n=v.name+' '+v.voiceURI;let s=0;if(/premium|enhanced|增強|
 const isTZ=v=>!!v&&/\b(Tom|Zoe)\b/i.test(v.name);
 const bestVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vsc(b)-vsc(a));return vs.find(v=>/^en[-_]US$/i.test(v.lang)&&/\bZoe\b/i.test(v.name))||vs[0]||null}catch(e){return null}};
 const setVoice=u=>{const v=bestVoice();u.lang=v?v.lang:'en-US';if(v)u.voice=v};
-const Sp = { hlIdx:-2, au:null, mode:'', id:null, text:'', st:'idle', offset:0, pos:0, gotB:false, t0:0, cps:0, tok:0, rate:0.9, speed:1, stopAt:null, one:true, next:false, jumpIdx:-1, endIdx:null };
-try { Sp.one = localStorage.getItem('dailyone') !== '0'; Sp.next = !Sp.one && localStorage.getItem('dailynext') === '1'; } catch(e) {} // 點句子後播完該句就暫停（預設開）
+const Sp = { hlIdx:-2, au:null, mode:'', id:null, text:'', st:'idle', offset:0, pos:0, gotB:false, t0:0, cps:0, tok:0, rate:0.9, speed:1, stopAt:null, one:true, flow:'stop', ext:true, jumpIdx:-1, endIdx:null };
+try { Sp.one = localStorage.getItem('dailyone') !== '0'; const f = localStorage.getItem('dailyflow'); Sp.flow = FLOWS.some(r => r[0] === f) ? f : !Sp.one && localStorage.getItem('dailynext') === '1' ? 'art' : 'stop'; Sp.ext = localStorage.getItem('dailyflowext') !== '0'; } catch(e) {} // one：點句子後播完該句就暫停（預設開）；flow：播完後接什麼（playlist.js；舊的「連續聽」＝art）
 const SP_SPEEDS = [0.75, 1, 1.25];
 try { const v = parseFloat(localStorage.getItem('dailyspeed')); if (SP_SPEEDS.includes(v)) Sp.speed = v; } catch(e) {}
 Sp.rate = Math.max(0.5, Math.min(2, 0.9 * Sp.speed)); // 語音合成：1× ＝ 原本的 0.9
@@ -85,6 +85,7 @@ function spSetSpeed(v) {
   if (Sp.au) { try { Sp.au.defaultPlaybackRate = v; Sp.au.playbackRate = v; } catch(e) {} }       // mp3：立即生效
   else if (Sp.mode === 'tts' && Sp.st === 'playing') { spCps(); const p = spSnap(Math.round(spNow())); Sp.cps = 0; spRun(p); } // 語音合成：從目前位置換速度重播
   else Sp.cps = 0;
+  if (WL) WL.au.defaultPlaybackRate = WL.au.playbackRate = v; // 正在播單字詳解（playlist.js）
   spUI();
 }
 /* 機器發音提示：只要走到語音合成（沒有 mp3），就跳一個 🤖 提示並記進 TTS_LOG。
@@ -121,7 +122,7 @@ function spRun(from, end) { // end＝只念到這個字元位置就暫停（單�
     setVoice(u); u.rate = Sp.rate;
     UX.fin = ''; Sp.endIdx = null; Sp.offset = from; Sp.pos = from; Sp.gotB = false; Sp.t0 = Date.now(); Sp.st = 'playing';
     u.onboundary = e => { if (tok === Sp.tok) { Sp.gotB = true; Sp.pos = from + e.charIndex; } };
-    u.onend = () => { if (tok === Sp.tok) { if (end) { Sp.st = 'paused'; Sp.pos = end; spMarkEnd(end, true); } else { if (!from && !spQuiet) lisAdd(Sp.id); Sp.st = 'idle'; Sp.pos = 0; spUI(); uxFin(Sp.id); return; } spUI(); } };
+    u.onend = () => { if (tok === Sp.tok) { if (end) { Sp.st = 'paused'; Sp.pos = end; spMarkEnd(end, true); } else { if (!from && !spQuiet) lisAdd(Sp.id); if (!spQuiet && uxEnded(new Audio())) return; Sp.st = 'idle'; Sp.pos = 0; spUI(); uxFin(Sp.id); return; } spUI(); } };
     u.onerror = e => { if (tok === Sp.tok && e.error !== 'canceled' && e.error !== 'interrupted') { Sp.st = 'idle'; spUI(); } };
     speechSynthesis.speak(u);
   } catch(e) { alert('您的瀏覽器不支援即時語音朗讀'); Sp.st = 'idle'; }
@@ -149,7 +150,7 @@ function spPlay(au) {
   });
 }
 function spToggle(id, startAt, stopAt, quiet) {
-  spQuiet = !!quiet; Sp.endIdx = null; // 播放／暫停／繼續；startAt = 從指定秒數開始（點句子時使用）
+  flDrop(); spQuiet = !!quiet; Sp.endIdx = null; // 播放／暫停／繼續；startAt = 從指定秒數開始（點句子時使用）
   spFollowSet(true);
   if (Sp.id !== id) {
     spStop(); const x = DATA.find(d => idOf(d) === id);
@@ -218,6 +219,7 @@ function spSentGo(dir) { // dir＝-1 上一句／+1 下一句（需要 timing；
   return true;
 }
 function spStop() {
+  flHold(); // 正在播單字詳解：先暫停
   uxPlaySave();
   Sp.jumpIdx = -1; Sp.endIdx = null; Sp.stopAt = null; Sp.tok++; Sp.st = 'idle'; Sp.pos = 0; Sp.id = null; Sp.mode = ''; spClearHl();
   if (Sp.au) { Sp.au.onerror = null; Sp.au.onended = null; Sp.au.pause(); Sp.au = null; }
@@ -233,17 +235,19 @@ function spHtml(id) {
   const line = base + 'border-2 border-indigo-500 bg-white hover:bg-indigo-50 text-indigo-700 dark:bg-slate-900 dark:hover:bg-indigo-950 dark:text-indigo-200';
   const ic = c => `<span class="text-xl md:text-base leading-none" aria-hidden="true">${c}</span>`;
   const tip = Sp.mode === 'audio' ? '音檔' : '語音合成';
+  const wl = WL && idOf(WL.x) === id, wlGo = wl && WL.st === 'playing'; // 正在播這篇的單字詳解：播放鈕改成控制單字
   const at = mine ? 0 : uxPlayAt(id); // 上次聽到的秒數（沒有＝0）
   const font = typeof rdBarH === 'function' ? rdBarH() : '';
   return `<div class="sp-grid grid gap-2 w-full md:flex-1 md:min-w-[18rem] md:max-w-[26rem]">
         <button id="sp-back" onclick="spBack()" ${!mine ? 'disabled' : ''} title="倒轉 4 秒（鍵盤 ←）" aria-label="倒轉 4 秒（鍵盤 ←）" class="${soft}">${ic('⏪')}<span>4 秒</span></button>
-        <button id="sp-play" onclick="spToggle('${id}')" title="${mine ? tip : at ? '從上次聽到的 ' + uxClock(at) + ' 接著播' : ''}（鍵盤 空白鍵）" class="${playing || loading ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing ? '⏸' : '▶')}<span>${loading ? '載入' : playing ? '暫停' : (mine ? '繼續' : at ? '接著聽' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
+        <button id="sp-play" onclick="${wl ? 'flToggle()' : `spToggle('${id}')`}" title="${wl ? '單字詳解' : mine ? tip : at ? '從上次聽到的 ' + uxClock(at) + ' 接著播' : ''}（鍵盤 空白鍵）" class="${playing || loading || wlGo ? on : soft}${loading ? ' animate-pulse' : ''}">${ic(loading ? '⏳' : playing || wlGo ? '⏸' : '▶')}<span>${loading ? '載入' : playing || wlGo ? '暫停' : (mine || wl ? '繼續' : at ? '接著聽' : '播放')}${mine && Sp.mode === 'tts' ? '<span title="沒有 mp3，目前是機器發音">🤖</span>' : ''}</span></button>
         <button id="sp-top" onclick="uxRestart('${id}')" title="整篇從頭播" aria-label="整篇從頭播" class="${soft}">${ic('⏮')}<span>從頭播</span></button>
-        <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成整篇連播）' : Sp.next ? '目前：播完自動接下一篇（點一下改成單句）' : '目前：整篇連續播放（點一下改成播完接下一篇）'}" class="${line}">${ic(Sp.one ? '🔂' : Sp.next ? '⏭' : '🔁')}<span>${Sp.one ? '單句' : Sp.next ? '連續聽' : '連播'}</span></button>
+        <button id="sp-one" onclick="spOneSet()" aria-pressed="${Sp.one}" title="${Sp.one ? '目前：點句子只播該句，播完暫停（點一下改成連播）' : '目前：點句子從該句一直播到文章結束（點一下改成單句）'}" class="${line}">${ic(Sp.one ? '🔂' : '🔁')}<span>${Sp.one ? '單句' : '連播'}</span></button>
         <div class="flex flex-col gap-1 min-w-0 h-14">
           <select id="sp-speed" onchange="this.blur(); spSetSpeed(this.value)" aria-label="語速" title="語速" class="block min-w-0 w-full min-h-0 flex-1 basis-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-center cursor-pointer" style="text-align-last:center">${SP_SPEEDS.map(v => `<option value="${v}"${v === Sp.speed ? ' selected' : ''}>${v}×</option>`).join('')}</select>
           ${font ? `<div class="flex flex-1 basis-0 min-h-0 gap-1 [&>*]:flex-1 [&>*]:min-w-0 [&>*]:h-full [&>span]:!w-full [&>span]:!gap-0.5 [&_[data-rdlbl]]:!w-auto [&_[data-rdlbl]]:!px-0 [&_[data-rdlbl]]:shrink-0 [&_[data-rdlbl]]:!text-[0.625rem] [&_button]:!flex-1 [&_button]:!h-full [&_button]:!min-h-0 [&_button]:!min-w-0 [&_button]:!px-0 [&_button]:!py-0">${font}</div>` : ''}
         </div>
+        ${flHtml()}
       </div>`;
 }
 const SP_TS = '#passage-text .tsent, #pair-text .tsent', SP_ZS = '#zh-text .zsent, #pair-text .zsent'; // 英文句／中文句（單語模式或中英對照）
@@ -398,11 +402,11 @@ function spSeek(id, i) {
     spUI();
   } else spToggle(id, t, end);
 }
-function spOneSet() { // 單句 → 連播（播完這一篇）→ 連續聽（播完接下一篇）→ 單句
-  if (Sp.one) { Sp.one = false; Sp.next = false; } else if (!Sp.next) Sp.next = true; else { Sp.one = true; Sp.next = false; }
+function spOneSet() { // 點句子時：單句 ↔ 連播。整篇播完後接什麼，由「停止／完整／文章」決定（playlist.js）
+  Sp.one = !Sp.one;
   if (!Sp.one) Sp.stopAt = null;
-  try { localStorage.setItem('dailyone', Sp.one ? '1' : '0'); localStorage.setItem('dailynext', Sp.next ? '1' : '0'); } catch(e) {}
-  spUI(); if (typeof dnToast === 'function') dnToast(Sp.one ? '點句子：播完該句就暫停' : Sp.next ? '連續聽：播完自動接下一篇' : '點句子：從該句連續播放');
+  try { localStorage.setItem('dailyone', Sp.one ? '1' : '0'); } catch(e) {}
+  spUI(); if (typeof dnToast === 'function') dnToast(Sp.one ? '點句子：播完該句就暫停' : '點句子：從該句連續播放');
 }
 // 單句模式的「句尾暫停」：每 20ms 檢查一次（timeupdate 約 250ms 一次，太粗會多念到下一句）
 setInterval(() => {
@@ -425,14 +429,14 @@ function spMini() { // 手機底部浮動播放列：捲到測驗區時仍可暫
     <button onclick="spToggle(Sp.id)" class="${b}${Sp.st === 'loading' ? ' animate-pulse' : ''}">${Sp.st === 'loading' ? '⏳' : Sp.st === 'playing' ? '⏸' : '▶'}</button>
     <button onclick="spStop()" class="${b}">⏹</button></div>`;
 }
-function spRender(el) { // 語速選單開著時（例如單句播完自動暫停），只換四顆按鈕，避免選單被重繪關掉
+function spRender(el) { // 語速選單開著時（例如單句播完自動暫停），只換按鈕，避免選單被重繪關掉
   const html = spHtml(el.dataset.id), a = document.activeElement;
   if (!a || a.id !== 'sp-speed' || !el.contains(a)) { el.innerHTML = html; return; }
   const t = document.createElement('div'); t.innerHTML = html;
-  ['sp-back', 'sp-play', 'sp-top', 'sp-one'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
+  ['sp-back', 'sp-play', 'sp-top', 'sp-one', 'sp-flow'].forEach(k => el.querySelector('#' + k).replaceWith(t.querySelector('#' + k)));
 }
 function spUI() { const el = document.getElementById('sp-ctl'); if (el) spRender(el); spMini(); spJumpUpdate(); uxMedia(); uxFinDraw(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden && !(Sp.next && Sp.mode === 'audio' && (Sp.st === 'playing' || Sp.st === 'loading'))) spStop(); }); // 連續聽：鎖定畫面、切到別的 App 也繼續播
+document.addEventListener('visibilitychange', () => { if (document.hidden && !flOn() && !(Sp.flow !== 'stop' && Sp.mode === 'audio' && (Sp.st === 'playing' || Sp.st === 'loading'))) spStop(); }); // 完整／文章：鎖定畫面、切到別的 App 也繼續播
 window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch(e) {} });
 /* 鍵盤（閱讀頁、正在播放／暫停中才生效）：空白鍵＝暫停／繼續，← 倒轉 4 秒，→ 快轉 4 秒，↑ 這句播完＝重播這句、沒播完＝上一句，↓ 下一句。
    沒在播放時不攔截，空白鍵照常捲動頁面；輸入框、發音練習視窗開著、按住 Ctrl／Alt／Shift 時也不處理。 */
@@ -3147,7 +3151,7 @@ function openVocabByHash(k) { // k：直接指定單字（單字練習便利貼�
    · 點單字看詳解：練習頁呼叫 prVocab(字) → 關掉便利貼、開詳解；詳解頁按「返回」→ backToVocab 還原原本畫面並重開便利貼。
    · 練習頁的存檔經由這一頁寫入（cloud-sync.js），雲端同步只有這一頁在跑。 */
 /* cloud-sync.js 要重新載入畫面前會先問：測驗作答中、錄音中、單字練習開著 → 不自動重新載入，改成跳出提示 */
-window.csBusy = () => !!(EXR && EXR.sel.size) || QZ.st === 'run' || SK.st !== 'idle' || PR.st !== 'idle' || !!document.getElementById('pr-pop');
+window.csBusy = () => flOn() || !!(EXR && EXR.sel.size) || QZ.st === 'run' || SK.st !== 'idle' || PR.st !== 'idle' || !!document.getElementById('pr-pop');
 let PR_SNAP = null; // 從練習點進詳解之前的畫面
 function openPractice() {
   if (document.getElementById('pr-pop')) return;
