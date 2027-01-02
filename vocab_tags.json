@@ -2747,6 +2747,21 @@
       "review": false
     },
     {
+      "word": "amid",
+      "topic": "TT",
+      "ctx": [
+        "formal",
+        "biz"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "formal",
+      "cefr": "B2+",
+      "why": "新聞常用的介系詞，說明事件背景",
+      "review": false
+    },
+    {
       "word": "amount",
       "topic": "FL",
       "ctx": [
@@ -5517,6 +5532,21 @@
       "review": false
     },
     {
+      "word": "backlash",
+      "topic": "ER",
+      "ctx": [
+        "formal",
+        "biz"
+      ],
+      "cross": [
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "大眾對決定或改變的強烈反彈",
+      "review": false
+    },
+    {
       "word": "backpack",
       "topic": "DC",
       "ctx": [
@@ -8185,6 +8215,21 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "客氣詢問的人際互動用語",
+      "review": false
+    },
+    {
+      "word": "by design",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "BO"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "說明某件事是刻意安排的",
       "review": false
     },
     {
@@ -13994,6 +14039,21 @@
       "review": false
     },
     {
+      "word": "core competencies",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "work"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "人資與商業常用的核心能力",
+      "review": false
+    },
+    {
       "word": "corner",
       "topic": "GP",
       "ctx": [
@@ -15149,6 +15209,21 @@
       "reg": "formal",
       "cefr": "B1",
       "why": "徵才、庫存、公告與自我介紹",
+      "review": false
+    },
+    {
+      "word": "curriculum",
+      "topic": "EC",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "學校或培訓的整套課程",
       "review": false
     },
     {
@@ -18761,6 +18836,21 @@
       "review": true
     },
     {
+      "word": "draw from",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "biz"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "從來源取得資訊或資金",
+      "review": false
+    },
+    {
       "word": "drawback",
       "topic": "AL",
       "ctx": [
@@ -22033,6 +22123,21 @@
       "review": false
     },
     {
+      "word": "experimental",
+      "topic": "EC",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "形容仍在實驗、試辦的做法",
+      "review": false
+    },
+    {
       "word": "expert",
       "topic": "BO",
       "ctx": [
@@ -23469,6 +23574,21 @@
       "review": false
     },
     {
+      "word": "financial literacy",
+      "topic": "FL",
+      "ctx": [
+        "conv",
+        "acad"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "管理金錢的知識與能力",
+      "review": false
+    },
+    {
       "word": "find out",
       "topic": "PB",
       "ctx": [
@@ -23588,6 +23708,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "安全握把、信念與拒絕",
+      "review": false
+    },
+    {
+      "word": "firsthand",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "親身得到的經驗或資訊",
       "review": false
     },
     {
@@ -45422,6 +45557,21 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "提案、會議與合約修改",
+      "review": false
+    },
+    {
+      "word": "proprietary",
+      "topic": "TC",
+      "ctx": [
+        "biz",
+        "work"
+      ],
+      "cross": [
+        "FL"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "公司專有的技術或資料",
       "review": false
     },
     {
