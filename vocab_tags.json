@@ -2048,6 +2048,21 @@
       "review": false
     },
     {
+      "word": "agree to disagree",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "接受彼此意見不同",
+      "review": false
+    },
+    {
       "word": "agreed performance targets",
       "topic": "BW",
       "ctx": [
@@ -2062,6 +2077,21 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "職場事先約定的績效目標",
+      "review": false
+    },
+    {
+      "word": "agreement",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "同意或協議，商務合約常用",
       "review": false
     },
     {
@@ -5308,6 +5338,21 @@
       "review": false
     },
     {
+      "word": "avoidance",
+      "topic": "ER",
+      "ctx": [
+        "acad",
+        "formal"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "迴避問題或風險",
+      "review": false
+    },
+    {
       "word": "await",
       "topic": "AL",
       "ctx": [
@@ -6668,6 +6713,21 @@
       "review": false
     },
     {
+      "word": "benefit of the doubt",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "沒有證據前先相信對方",
+      "review": false
+    },
+    {
       "word": "best intentions",
       "topic": "AL",
       "ctx": [
@@ -7480,6 +7540,21 @@
       "review": false
     },
     {
+      "word": "boundary",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "formal"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "人際或工作上的界線",
+      "review": false
+    },
+    {
       "word": "brainstorm",
       "topic": "BW",
       "ctx": [
@@ -7717,6 +7792,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "會議與行程提前或提出議題，職場常用",
+      "review": false
+    },
+    {
+      "word": "bring up",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "在談話或會議中提起話題",
       "review": false
     },
     {
@@ -8695,6 +8785,21 @@
       "cefr": null,
       "why": "機長船長最典型，亦指隊長",
       "review": true
+    },
+    {
+      "word": "captivate",
+      "topic": "ER",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "形容演講或內容緊緊抓住注意力",
+      "review": false
     },
     {
       "word": "capture",
@@ -13260,6 +13365,21 @@
       "review": false
     },
     {
+      "word": "constructive",
+      "topic": "CE",
+      "ctx": [
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "有建設性的意見或批評",
+      "review": false
+    },
+    {
       "word": "consult",
       "topic": "PB",
       "ctx": [
@@ -14540,6 +14660,20 @@
       "cefr": "B2",
       "why": "保險承保範圍，亦指報導",
       "review": true
+    },
+    {
+      "word": "covertly",
+      "topic": "CE",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "不讓人發現地做某件事",
+      "review": false
     },
     {
       "word": "coworker",
@@ -16528,6 +16662,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "建築物的拆除",
+      "review": false
+    },
+    {
+      "word": "demonize",
+      "topic": "ER",
+      "ctx": [
+        "formal"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "把某群人說成壞人",
       "review": false
     },
     {
@@ -19258,6 +19406,21 @@
       "review": true
     },
     {
+      "word": "dynamics",
+      "topic": "CE",
+      "ctx": [
+        "work",
+        "acad"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "團隊或關係中的互動方式",
+      "review": false
+    },
+    {
       "word": "e-book",
       "topic": "TC",
       "ctx": [
@@ -20067,6 +20230,21 @@
       "review": false
     },
     {
+      "word": "embedded",
+      "topic": "TC",
+      "ctx": [
+        "acad",
+        "work"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "嵌在裡面的內容或功能",
+      "review": false
+    },
+    {
       "word": "embrace",
       "topic": "BO",
       "ctx": [
@@ -20322,6 +20500,20 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "誇張形容時間或數量沒有盡頭",
+      "review": false
+    },
+    {
+      "word": "endlessly",
+      "topic": "AL",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "TT"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "沒完沒了地",
       "review": false
     },
     {
@@ -22850,6 +23042,21 @@
       "review": false
     },
     {
+      "word": "familiar territory",
+      "topic": "ER",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "熟悉的話題或領域",
+      "review": false
+    },
+    {
       "word": "familiarity",
       "topic": "AL",
       "ctx": [
@@ -22955,6 +23162,20 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "比較距離遠近",
+      "review": false
+    },
+    {
+      "word": "fascinated",
+      "topic": "ER",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "對某件事非常著迷",
       "review": false
     },
     {
@@ -23445,6 +23666,21 @@
       "cefr": null,
       "why": "填滿與填補多義，無單一領域",
       "review": true
+    },
+    {
+      "word": "fill in the gaps",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "補上缺少的資訊",
+      "review": false
     },
     {
       "word": "fill out",
@@ -24118,6 +24354,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "語言能力的流利程度",
+      "review": false
+    },
+    {
+      "word": "fluff",
+      "topic": "CE",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "沒有內容的廢話",
       "review": false
     },
     {
@@ -26009,6 +26259,20 @@
       "review": true
     },
     {
+      "word": "go both ways",
+      "topic": "CE",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "雙方都要付出或都適用",
+      "review": false
+    },
+    {
       "word": "go unnoticed",
       "topic": "AL",
       "ctx": [
@@ -26038,6 +26302,21 @@
       "reg": "neutral",
       "cefr": "A2",
       "why": "業績、職涯與球賽",
+      "review": false
+    },
+    {
+      "word": "going in circles",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "討論一直繞圈沒有進展",
       "review": false
     },
     {
@@ -27534,6 +27813,20 @@
       "review": false
     },
     {
+      "word": "heated",
+      "topic": "ER",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "形容爭論激烈",
+      "review": false
+    },
+    {
       "word": "heater",
       "topic": "DC",
       "ctx": [
@@ -28812,6 +29105,20 @@
       "review": false
     },
     {
+      "word": "immature",
+      "topic": "PB",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "形容行為不成熟",
+      "review": false
+    },
+    {
       "word": "immediate",
       "topic": "TQ",
       "ctx": [
@@ -29945,6 +30252,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "不完整的通用形容詞",
+      "review": false
+    },
+    {
+      "word": "inconsiderate",
+      "topic": "PB",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "形容不替別人著想的行為",
       "review": false
     },
     {
@@ -34516,6 +34837,20 @@
       "review": false
     },
     {
+      "word": "lock in",
+      "topic": "AL",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "口語的專心投入，商務上也指鎖定價格",
+      "review": false
+    },
+    {
       "word": "locker",
       "topic": "DC",
       "ctx": [
@@ -35962,6 +36297,21 @@
       "review": false
     },
     {
+      "word": "match up",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "資料或說法互相吻合",
+      "review": false
+    },
+    {
       "word": "match up with",
       "topic": "AL",
       "ctx": [
@@ -36215,6 +36565,21 @@
       "reg": "technical",
       "cefr": null,
       "why": "機械故障與維修，也指機械工程",
+      "review": false
+    },
+    {
+      "word": "mechanics",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "acad"
+      ],
+      "cross": [
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "說明一件事背後的運作方式",
       "review": false
     },
     {
@@ -37915,6 +38280,21 @@
       "review": false
     },
     {
+      "word": "navigate",
+      "topic": "AL",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "應付複雜的狀況或找到方向",
+      "review": false
+    },
+    {
       "word": "nearby",
       "topic": "TT",
       "ctx": [
@@ -38396,6 +38776,21 @@
       "reg": "neutral",
       "cefr": "B1",
       "why": "網購庫存、離職與習慣",
+      "review": false
+    },
+    {
+      "word": "no room for",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "沒有出錯或討論的空間",
       "review": false
     },
     {
@@ -39561,6 +39956,21 @@
       "review": false
     },
     {
+      "word": "on the same page",
+      "topic": "CE",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "職場常用，大家想法一致",
+      "review": false
+    },
+    {
       "word": "on the shelf",
       "topic": "BO",
       "ctx": [
@@ -39725,6 +40135,21 @@
       "reg": "informal",
       "cefr": null,
       "why": "敘事中帶過因果發展",
+      "review": false
+    },
+    {
+      "word": "one-on-one",
+      "topic": "CE",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B1+",
+      "why": "一對一的談話、會議或指導",
       "review": false
     },
     {
@@ -42661,6 +43086,21 @@
       "review": false
     },
     {
+      "word": "pick up on",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "察覺到別人沒有明說的事",
+      "review": false
+    },
+    {
       "word": "picking up",
       "topic": "AL",
       "ctx": [
@@ -43834,6 +44274,21 @@
       "review": true
     },
     {
+      "word": "practicality",
+      "topic": "BW",
+      "ctx": [
+        "biz",
+        "formal"
+      ],
+      "cross": [
+        "AL"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "評估做法是否實際可行",
+      "review": false
+    },
+    {
       "word": "practice",
       "topic": "BO",
       "ctx": [
@@ -44619,6 +45074,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "表示首要最佳的泛用形容詞",
+      "review": false
+    },
+    {
+      "word": "priming",
+      "topic": "ER",
+      "ctx": [
+        "acad",
+        "conv"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "心理學用語，先用話題引出對方的想法",
       "review": false
     },
     {
@@ -46992,6 +47462,21 @@
       "review": false
     },
     {
+      "word": "read the room",
+      "topic": "CE",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "informal",
+      "cefr": "C1",
+      "why": "看場合、察言觀色",
+      "review": false
+    },
+    {
       "word": "readily",
       "topic": "AL",
       "ctx": [
@@ -47004,6 +47489,21 @@
       "reg": "formal",
       "cefr": null,
       "why": "容易輕易的程度副詞",
+      "review": false
+    },
+    {
+      "word": "readily available",
+      "topic": "AL",
+      "ctx": [
+        "biz",
+        "work"
+      ],
+      "cross": [
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "資料或產品馬上就能取得",
       "review": false
     },
     {
@@ -47180,6 +47680,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "價格、客服要求與評論",
+      "review": false
+    },
+    {
+      "word": "reasoning",
+      "topic": "EC",
+      "ctx": [
+        "acad",
+        "work"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "說明想法背後的理由",
       "review": false
     },
     {
@@ -47821,6 +48336,21 @@
       "reg": "neutral",
       "cefr": "B2",
       "why": "減少與折扣，核心為數量變化",
+      "review": false
+    },
+    {
+      "word": "redundant",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "formal"
+      ],
+      "cross": [
+        "TC"
+      ],
+      "reg": "neutral",
+      "cefr": "C1",
+      "why": "多餘重複的，英式也指被裁員",
       "review": false
     },
     {
@@ -50095,6 +50625,21 @@
       "review": true
     },
     {
+      "word": "retrieval",
+      "topic": "TC",
+      "ctx": [
+        "acad",
+        "work"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "formal",
+      "cefr": "C1",
+      "why": "從記憶或系統中把資料取出來",
+      "review": false
+    },
+    {
       "word": "retrieve",
       "topic": "TC",
       "ctx": [
@@ -50853,6 +51398,20 @@
       "review": false
     },
     {
+      "word": "roommate",
+      "topic": "HM",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "A2+",
+      "why": "合租生活常用",
+      "review": false
+    },
+    {
       "word": "root",
       "topic": "EP",
       "ctx": [
@@ -51064,6 +51623,20 @@
       "reg": "neutral",
       "cefr": null,
       "why": "流言屬人際閒談",
+      "review": false
+    },
+    {
+      "word": "run-on sentence",
+      "topic": "EC",
+      "ctx": [
+        "acad"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "寫作常見錯誤，句子沒有適當斷開",
       "review": false
     },
     {
@@ -52244,6 +52817,20 @@
       "reg": "informal",
       "cefr": "A2",
       "why": "手機與社群媒體的自拍文化",
+      "review": false
+    },
+    {
+      "word": "selfish",
+      "topic": "PB",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "形容只想到自己",
       "review": false
     },
     {
@@ -53434,6 +54021,20 @@
       "review": false
     },
     {
+      "word": "shut out",
+      "topic": "ER",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "把人排除在外、不讓人參與",
+      "review": false
+    },
+    {
       "word": "shutdown",
       "topic": "CE",
       "ctx": [
@@ -53980,6 +54581,21 @@
       "reg": "neutral",
       "cefr": "A1",
       "why": "照片題、旁聽會議與座位",
+      "review": false
+    },
+    {
+      "word": "sit through",
+      "topic": "EC",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "耐著性子把會議或影片看完",
       "review": false
     },
     {
@@ -55550,6 +56166,21 @@
       "review": false
     },
     {
+      "word": "stand on its own",
+      "topic": "AL",
+      "ctx": [
+        "conv",
+        "work"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "不靠其他東西也能成立",
+      "review": false
+    },
+    {
       "word": "stand out",
       "topic": "PB",
       "ctx": [
@@ -55562,6 +56193,21 @@
       "reg": "neutral",
       "cefr": "B1+",
       "why": "描述人或事物突出顯眼的特質",
+      "review": false
+    },
+    {
+      "word": "standalone",
+      "topic": "TC",
+      "ctx": [
+        "work",
+        "biz"
+      ],
+      "cross": [
+        "BW"
+      ],
+      "reg": "neutral",
+      "cefr": "B2+",
+      "why": "可以獨立使用的產品或句子",
       "review": false
     },
     {
@@ -56576,6 +57222,21 @@
       "reg": "formal",
       "cefr": "B2",
       "why": "公司組織、建築與寫作",
+      "review": false
+    },
+    {
+      "word": "structured",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "acad"
+      ],
+      "cross": [
+        "EC"
+      ],
+      "reg": "neutral",
+      "cefr": "B2",
+      "why": "有條理、有架構的",
       "review": false
     },
     {
@@ -59708,6 +60369,21 @@
       "review": false
     },
     {
+      "word": "timing",
+      "topic": "BW",
+      "ctx": [
+        "work",
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "neutral",
+      "cefr": "B1",
+      "why": "做事或開口的時機",
+      "review": false
+    },
+    {
       "word": "tipped off",
       "topic": "SP",
       "ctx": [
@@ -61163,6 +61839,20 @@
       "reg": "informal",
       "cefr": "C1",
       "why": "專注工作、考試與聽人說話",
+      "review": false
+    },
+    {
+      "word": "tuned in to",
+      "topic": "CE",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "專心聽、注意到別人的想法",
       "review": false
     },
     {
@@ -64812,6 +65502,20 @@
       "review": false
     },
     {
+      "word": "worked up",
+      "topic": "ER",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "CE"
+      ],
+      "reg": "informal",
+      "cefr": "B2",
+      "why": "情緒激動、很生氣",
+      "review": false
+    },
+    {
       "word": "workflow",
       "topic": "BO",
       "ctx": [
@@ -65355,6 +66059,20 @@
       "reg": "formal",
       "cefr": null,
       "why": "形容人熱忱投入的性格與態度",
+      "review": false
+    },
+    {
+      "word": "zone in on",
+      "topic": "AL",
+      "ctx": [
+        "conv"
+      ],
+      "cross": [
+        "ER"
+      ],
+      "reg": "informal",
+      "cefr": "B2+",
+      "why": "專心在一個重點上",
       "review": false
     },
     {
