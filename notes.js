@@ -863,7 +863,17 @@ function dnBarAdd(t, mode) { // 入庫按鈕：t＝要入庫的字（原形，�
   const s = DN.sel; if (!s) return; s.text = t; if (s.type !== 'sentence') s.type = /\s/.test(t.trim()) ? 'phrase' : 'word';
   dnAddMark(mode || undefined);
 }
-/* 圈選視窗：標題（字＋一個狀態）→ 已收在哪裡（小字）→ 看詳解 → 入庫選項 → deep.js 的「加到深入詳解」。
+function dnBarSay() { // 圈選視窗的 🔊：念圈到的文字（變化形念圈到的拼法）。文章原音 → 已錄的 mp3（和「重錄／檔名」同一個檔）→ 機器發音
+  const s = DN.sel; if (!s) return; const t = s.raw || s.text, a = dnClip(t, '') ? null : dnSelAudio(t, s.type);
+  if (!a || a.todo) { vplay('', t, '', t); return; }
+  const done = spkBtn(), lib = /words\/$/.test(a.dir) ? VW : VA;
+  try { if (dnAu) { dnAu.pause(); dnAu = null; } } catch (e) {}
+  try { spStop(); } catch (e) {}
+  const au = dnAu = new Audio(a.dir + a.name + (lib.v ? '?v=' + lib.v : '')); let bad = false;
+  const fail = e => { if (bad || dnAu !== au || (e && e.name === 'AbortError')) return; bad = true; speak(t, done, a.name + ' 讀不到'); };
+  au.onended = au.onpause = done; au.onerror = () => fail(); au.play().catch(fail);
+}
+/* 圈選視窗：標題（字＋🔊＋一個狀態）→ 已收在哪裡（小字）→ 看詳解 → 入庫選項 → deep.js 的「加到深入詳解」。
    顏色：看詳解＝淺琥珀（粗框）、入庫本篇／延伸詳解＝更淺的琥珀、新單字／單獨入庫＝淺藍。已經收過的地方只寫小字，不再給按鈕 */
 function dnBar() {
   let el = document.getElementById('dn-bar');
@@ -905,7 +915,7 @@ function dnBar() {
   const mkB = auS && !auS.todo ? `<button onmousedown="event.preventDefault()" onclick="dnToggleAuMark()" class="dnb-tp" aria-pressed="${auM}" title="標記這個音檔要重錄"${auM ? ' style="background:#e11d48;color:#fff"' : ''}>${auM ? '🚩 待重錄' : '🚩 重錄'}</button>` : '';
   const keyOn = !!dnKeyMark(S_.text); // ⭐ 重點單字（＝收藏到生詞本）；句子不收，還沒選用哪個字時也先不給
   const keyB = sent || S_.opts ? '' : `<button onmousedown="event.preventDefault()" onclick="dnToggleKey()" class="dnb-tp" aria-pressed="${keyOn}" title="列為重點單字，並收藏到生詞本"${keyOn ? ' style="background:#f59e0b;color:#fff"' : ''}>${keyOn ? '★ 重點' : '☆ 重點'}</button>`;
-  const head = (w, st) => `<div class="dnb-head${nmd ? ' two' : ''}"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(w)}</b>${st}</p>${keyB}${keyB && auS ? '<span aria-hidden="true" style="width:1px;align-self:stretch;margin:4px 2px;background:currentColor;opacity:.2"></span>' : ''}${mkB}${auB}<button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>`;
+  const head = (w, st) => `<div class="dnb-head${nmd || (auS && w.length > 9) ? ' two' : ''}"><p class="dnb-sel"><span>已選</span><b class="dnb-w">${esc(w)}</b><button onmousedown="event.preventDefault()" onclick="dnBarSay()" class="dnb-say" title="朗讀圈選的文字" aria-label="朗讀">🔊</button>${st}</p>${keyB}${keyB && auS ? '<span aria-hidden="true" style="width:1px;align-self:stretch;margin:4px 2px;background:currentColor;opacity:.2"></span>' : ''}${mkB}${auB}<button onmousedown="event.preventDefault()" onclick="dnSelClear()" class="dnb-x" aria-label="關閉">×</button></div>`;
   const tp = (on, t, label) => `<button onmousedown="event.preventDefault()" onclick="${on}(this.dataset.t)" data-t="${esc(t)}" class="dnb-tp">${label}</button>`;
   if (S_.opts) { // 還沒選用哪個字：只顯示選項
     el.innerHTML = `<div class="dnb-main">${head(S_.form, '')}<div class="dnb-row dnb-wf"><span>「${esc(S_.form)}」可能是 ${S_.bases.map(esc).join('／')} 的變化形，也可能是獨立的字。要用哪一個？</span></div><div class="dnb-row dnb-act">${S_.opts.map(t => mb('', 'dnWfUse(this.dataset.t)', `${esc(t)}${t === S_.form ? '（照原文）' : '（原形）'}`, ` data-t="${esc(t)}"`)).join('')}${myB}</div></div>`;

@@ -348,6 +348,9 @@ body[data-view="detail"] #main #dp-box button[onclick^="vplay("]::before,body[da
 #dn-bar .dnb-x{flex:none;width:2rem;height:2rem;border-radius:9999px;font-size:1.25rem;line-height:1;color:#94a3b8;cursor:pointer}
 #dn-bar .dnb-x:hover{background:#f1f5f9;color:#475569}
 .dark #dn-bar .dnb-x:hover{background:#1e293b;color:#cbd5e1}
+#dn-bar .dnb-say{width:2.25rem;height:2.25rem;border-radius:9999px;border:1px solid #cbd5e1;background:#f7f8fa;font-size:1rem;line-height:1;cursor:pointer}
+#dn-bar .dnb-say:hover{background:#e2e8f0}
+.dark #dn-bar .dnb-say{background:#1e293b;border-color:#475569}
 #dn-bar .dnb-main{display:flex;flex-direction:column;gap:.5rem}
 #dn-bar .dnb-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 #dn-bar .dnb-seg{display:flex;flex:1;padding:2px;gap:2px;border-radius:.625rem;background:#f1f5f9}
